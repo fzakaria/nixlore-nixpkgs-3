@@ -1,33 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.03] openssh: 8.1p1 -> 8.2p1
-Date: Sat, 29 Feb 2020 13:07:19 +0000
-Message-ID: <81368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libfido2: linux build only
+Date: Sat, 29 Feb 2020 13:07:20 +0000
+Message-ID: <81368.patch.7f3cf25977bc@nixpkgs.nixlore.dev>
+In-Reply-To: <81368@nixpkgs.nixlore.dev>
+References: <81368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81368/commits/7f3cf25977bca1d9663f5c279d0c514e5a96ba2b
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of OpenSSH 8.2p1 as discussed in https://github.com/NixOS/nixpkgs/pull/80196
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 852d2bcfd402d0076bbe7f6d1ed62ed6763c2a23)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81368
-base-commit: f3fa308f335c834d5367986413202b7e0e626714
+ pkgs/development/libraries/libfido2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
+index a0f44a332205..9736f0b15332 100644
+--- a/pkgs/development/libraries/libfido2/default.nix
++++ b/pkgs/development/libraries/libfido2/default.nix
+@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/Yubico/libfido2;
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ dtzWill ];
+-
++    platforms = platforms.linux;
+   };
+ }
