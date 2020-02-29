@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: use latest openssl
-Date: Sat, 29 Feb 2020 00:12:15 +0000
-Message-ID: <81272.merged.1582935135@nixpkgs.nixlore.dev>
-In-Reply-To: <81272@nixpkgs.nixlore.dev>
-References: <81272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] pythonPackages.setuptools: 44.0.0 -> 45.2.0
+Date: Sat, 29 Feb 2020 00:12:22 +0000
+Message-ID: <81316.c592787017@nixpkgs.nixlore.dev>
+In-Reply-To: <81316@nixpkgs.nixlore.dev>
+References: <81316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81272
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81316#issuecomment-592787017
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10eeabe6d1ba4fdebebf8deab931a70383ea7bb7.
+cc @FRidh look good to you?
