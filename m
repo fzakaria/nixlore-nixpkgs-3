@@ -1,21 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix OfBorg CI
-Date: Sat, 29 Feb 2020 17:53:08 +0000
-Message-ID: <81334.rc386044134@nixpkgs.nixlore.dev>
-In-Reply-To: <81334.rc386001725@nixpkgs.nixlore.dev>
-References: <81334@nixpkgs.nixlore.dev> <81334.rc386001725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: fix enableNumpy option
+Date: Sat, 29 Feb 2020 17:55:01 +0000
+Message-ID: <81313.c592974100@nixpkgs.nixlore.dev>
+In-Reply-To: <81313@nixpkgs.nixlore.dev>
+References: <81313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81334#discussion_r386044134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81313#issuecomment-592974100
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -17899,7 +17899,6 @@ self: {
->         description = "Shell script analysis tool";
->         license = stdenv.lib.licenses.gpl3;
->         hydraPlatforms = stdenv.lib.platforms.none;
-
-That's probably the proper thing to do to get haskellPackages.ShellCheck, however, I just need it so that `pkgs.shellcheck` ran successfully
+ah, I didn't realize it was linking against it :(
