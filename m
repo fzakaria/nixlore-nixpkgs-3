@@ -1,15 +1,27 @@
-From: "denibertovic" <denibertovic@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HomeAssistant fails to start if using dependencies
-Date: Sat, 29 Feb 2020 15:05:15 +0000
-Message-ID: <81222.c592954351@nixpkgs.nixlore.dev>
-In-Reply-To: <81222@nixpkgs.nixlore.dev>
-References: <81222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
+Date: Sat, 29 Feb 2020 15:09:56 +0000
+Message-ID: <81217.rc386034123@nixpkgs.nixlore.dev>
+In-Reply-To: <81217.rc386031857@nixpkgs.nixlore.dev>
+References: <81217@nixpkgs.nixlore.dev> <81217.rc386031857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81222#issuecomment-592954351
-X-GitHub-Login: denibertovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#discussion_r386034123
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for the met component... this is really troublesome since this means that a default install of home-assistant will not work with current nixos-unstable.
+> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
+> @@ -1,23 +1,54 @@
+> [...]
+> -  version = "1.13.2";
+> +  version = "1.15.0";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0h4drpdsmk0b3rlvg6q6cz11k23w0swj1iddk7xdcw4m7r7c52kw";
+> +  src = fetchFromGitHub {
+> +    name = "python-digitalocean-${version}";
+
+@cleverca22 said it makes debugging easier
