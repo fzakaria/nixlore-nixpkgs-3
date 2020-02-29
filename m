@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cage: init
-Date: Sat, 29 Feb 2020 03:38:32 +0000
-Message-ID: <80561.closed.1582947512@nixpkgs.nixlore.dev>
-In-Reply-To: <80561@nixpkgs.nixlore.dev>
-References: <80561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
+Date: Sat, 29 Feb 2020 06:08:03 +0000
+Message-ID: <81033.c592899353@nixpkgs.nixlore.dev>
+In-Reply-To: <81033@nixpkgs.nixlore.dev>
+References: <81033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80561
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-592899353
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ready for final review
