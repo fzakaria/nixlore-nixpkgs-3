@@ -1,19 +1,15 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty does not start more
-Date: Sat, 29 Feb 2020 22:23:11 +0000
-Message-ID: <80936.c593000679@nixpkgs.nixlore.dev>
-In-Reply-To: <80936@nixpkgs.nixlore.dev>
-References: <80936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python.pkgs.slackclient: 1.2.1 -> 2.5.0
+Date: Sat, 29 Feb 2020 22:44:16 +0000
+Message-ID: <80755.c593002190@nixpkgs.nixlore.dev>
+In-Reply-To: <80755@nixpkgs.nixlore.dev>
+References: <80755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-593000679
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80755#issuecomment-593002190
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue after an upgrade. The whole gl context is missing and `glxinfo` also screams 
-`name of display: :1`
-`Error: couldn't find RGB GLX visual or fbconfig`
-
-This doesnt happen on the 19.09 channel
+@GrahamcOfBorg build errbot
