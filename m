@@ -1,42 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.orderedset: 2.0.1 -> 2.0.3
-Date: Sat, 29 Feb 2020 18:42:51 +0000
-Message-ID: <81404.patch.45e199985203@nixpkgs.nixlore.dev>
-In-Reply-To: <81404@nixpkgs.nixlore.dev>
-References: <81404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/networkd: add RoutingPolicyRules-related options
+Date: Sat, 29 Feb 2020 18:45:05 +0000
+Message-ID: <81405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81404/commits/45e199985203af9ec97306973297e8303440f267
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81405
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/orderedset/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#### Motivation for this change
+Mapping the systemd-networkd `RoutingPolicyRules` in the NixOS networkd module.
 
-diff --git a/pkgs/development/python-modules/orderedset/default.nix b/pkgs/development/python-modules/orderedset/default.nix
-index f1e6f1bf918e..ac7b21361c97 100644
---- a/pkgs/development/python-modules/orderedset/default.nix
-+++ b/pkgs/development/python-modules/orderedset/default.nix
-@@ -2,16 +2,16 @@
- 
- buildPythonPackage rec {
-   pname = "orderedset";
--  version = "2.0.1";
-+  version = "2.0.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11643qr12ypxfffcminlsgl9xz751b2d0pnjl6zn8vfhxddjr57f";
-+    sha256 = "0abf19w37kxypsj6v7dz79jj92y1kivjk2zivnrv7rw6bbxwrxdj";
-   };
- 
-   meta = with stdenv.lib; {
-     description = "An Ordered Set implementation in Cython";
--    homepage = https://pypi.python.org/pypi/orderedset;
-+    homepage = "https://pypi.python.org/pypi/orderedset";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.jtojnar ];
-   };
+Check the `RoutingPolicyRule` section in the `systemd.network` for more informations.
+
+###### Things done
+
+- Added the relevant options in the module
+- Modified the current networkd NixOS test to test all these options.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @flokli @fpletz @andir
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81405
+base-commit: 398f9a2335ef8b8debd5003ebb56ee5facde2ea2
