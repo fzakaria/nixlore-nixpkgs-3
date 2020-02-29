@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python.pkgs.slackclient: 1.2.1 -> 2.5.0
-Date: Sat, 29 Feb 2020 02:22:45 +0000
-Message-ID: <80755.c592819584@nixpkgs.nixlore.dev>
-In-Reply-To: <80755@nixpkgs.nixlore.dev>
-References: <80755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chefdk: 2.4.17 -> 4.7.73
+Date: Sat, 29 Feb 2020 03:37:02 +0000
+Message-ID: <80858.c592846485@nixpkgs.nixlore.dev>
+In-Reply-To: <80858@nixpkgs.nixlore.dev>
+References: <80858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80755#issuecomment-592819584
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80858#issuecomment-592846485
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build errbot
+I don't have an aarch64 machine to test on, so I've just marked it broken.
