@@ -1,15 +1,17 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed to load module "canberra-gtk-module"
-Date: Sat, 29 Feb 2020 16:52:31 +0000
-Message-ID: <81374.c592965266@nixpkgs.nixlore.dev>
-In-Reply-To: <81374@nixpkgs.nixlore.dev>
-References: <81374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-generate: upgrade cargo fetcher and cargoSha256
+Date: Sat, 29 Feb 2020 16:57:03 +0000
+Message-ID: <81389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81374#issuecomment-592965266
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81389
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I guess I'll just stick with installing these kinds of programs with `aptitude` instead of `nixpkgs`, they are not too many in my case.
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81389
+base-commit: a62885df5a8c1653dc57ce586964421f4e559a88
