@@ -1,41 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bup: 0.29.2 -> 0.29.3
-Date: Sat, 29 Feb 2020 13:30:48 +0000
-Message-ID: <81370.patch.c0db75f8809c@nixpkgs.nixlore.dev>
-In-Reply-To: <81370@nixpkgs.nixlore.dev>
-References: <81370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlp: force necessary settings
+Date: Sat, 29 Feb 2020 13:36:13 +0000
+Message-ID: <81346.rc386028855@nixpkgs.nixlore.dev>
+In-Reply-To: <81346.patch.9def8e15f815@nixpkgs.nixlore.dev>
+References: <81346@nixpkgs.nixlore.dev> <81346.patch.9def8e15f815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81370/commits/c0db75f8809c1a29199e6d1df7419b54b1f6d873
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81346#discussion_r386028855
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 219ddc54e498cb875b2dd7ac37036e5cb6bf8a3d)
----
- pkgs/tools/backup/bup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+> @@ -37,6 +37,21 @@ in
+>  
+>    ###### implementation
+>    config = mkIf cfg.enable {
+> +    warnings = with builtins.isNull;
+> +    if !isNull config.powerManagement.scsiLinkPolicy then
+> +      [ "You've set a non-null value for powerManagement.scsiLinkPolicy. The TLP module will override that decision." ]
 
-diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
-index 3097756ddf8e..3ff7aed74f5d 100644
---- a/pkgs/tools/backup/bup/default.nix
-+++ b/pkgs/tools/backup/bup/default.nix
-@@ -5,7 +5,7 @@
- 
- assert par2Support -> par2cmdline != null;
- 
--let version = "0.29.2"; in
-+let version = "0.29.3"; in
- 
- with stdenv.lib;
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-     repo = "bup";
-     owner = "bup";
-     rev = version;
--    sha256 = "17lpbyhf43gcln5s43m2zzgichcx7jq6ragcawfklw6svg1vnj89";
-+    sha256 = "1b5ynljd9gs1vzbsa0kggw32s3r4zhbprc2clvjm5qmvnx23hxh8";
-   };
- 
-   buildInputs = [
+This warning seems inaccurate to me.
+Either the user didn't use mkForce, and the warning does not fire because the config is overriden by the module.
+Or the user used something stronger than mkForce, and the "The TLP module will override that decision" part of the sentence is false.
+
+The same applies below.
