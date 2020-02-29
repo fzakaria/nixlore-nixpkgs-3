@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sapi-python-client: init at 0.13.1
-Date: Sat, 29 Feb 2020 18:04:24 +0000
-Message-ID: <81184.rc386044798@nixpkgs.nixlore.dev>
-In-Reply-To: <81184.patch.449cf15159c6@nixpkgs.nixlore.dev>
-References: <81184@nixpkgs.nixlore.dev> <81184.patch.449cf15159c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] click: upgrade cargo fetcher and cargoSha256
+Date: Sat, 29 Feb 2020 18:05:06 +0000
+Message-ID: <81400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81184#discussion_r386044798
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81400
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sapi-python-client/default.nix b/pkgs/development/python-modules/sapi-python-client/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +    doCheck = false; # requires API token and an active keboola bucket
-> +
-> +    nativeBuildInputs = [ git ]; 
-> +
-> +    propagatedBuildInputs = [ setuptools setuptools_scm ]; 
-> +
-> +    buildInputs = [ requests boto3 responses ];
+Infra upgrade as part of #79975; no functional change expected.
 
-python packages should go in propagatedBuildInputs
-```suggestion
-    buildInputs = [ requests boto3 responses ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81400
+base-commit: c6a5cc3fdfd6a08b9538015101cb11a04514a3f6
