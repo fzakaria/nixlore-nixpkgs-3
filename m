@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
-Date: Sat, 29 Feb 2020 16:48:59 +0000
-Message-ID: <80856.c592964914@nixpkgs.nixlore.dev>
-In-Reply-To: <80856@nixpkgs.nixlore.dev>
-References: <80856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsaUtils: 1.2.1 -> 1.2.2
+Date: Sat, 29 Feb 2020 16:52:12 +0000
+Message-ID: <80872.merged.1582995132@nixpkgs.nixlore.dev>
+In-Reply-To: <80872@nixpkgs.nixlore.dev>
+References: <80872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#issuecomment-592964914
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80872
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought @m1cr0man and @arianvp had some insight into the failed test... or maybe it was @flokli?
+Merged into master as c4982cf2efe597b334aadd172b770b7ecd4c276e.
