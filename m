@@ -1,15 +1,26 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Applify: init at 0.21
-Date: Sat, 29 Feb 2020 18:51:22 +0000
-Message-ID: <81121.c592981421@nixpkgs.nixlore.dev>
-In-Reply-To: <81121@nixpkgs.nixlore.dev>
-References: <81121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networkd: add RoutingPolicyRules-related options
+Date: Sat, 29 Feb 2020 18:56:32 +0000
+Message-ID: <81405.rc386048011@nixpkgs.nixlore.dev>
+In-Reply-To: <81405.patch.9897d83f5863@nixpkgs.nixlore.dev>
+References: <81405@nixpkgs.nixlore.dev> <81405.patch.9897d83f5863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81121#issuecomment-592981421
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81405#discussion_r386048011
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for taking the time to review and merge. :+1:
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -535,6 +550,23 @@ let
+>      };
+>    };
+>  
+> +  routingPolicyRulesOptions = {
+> +    options = {
+> +      routingPolicyRuleConfig = mkOption {
+> +        default = { };
+> +        # TODO dd example
+
+Damn, forgot that. Fixing it ><
