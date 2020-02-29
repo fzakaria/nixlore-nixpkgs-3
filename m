@@ -1,100 +1,80 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libfido2: add macOS support
-Date: Sat, 29 Feb 2020 13:07:22 +0000
-Message-ID: <81368.patch.9ea34a5bb877@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] openssh: 8.1p1 -> 8.2p1
+Date: Sat, 29 Feb 2020 13:07:23 +0000
+Message-ID: <81368.patch.f93be3ed1644@nixpkgs.nixlore.dev>
 In-Reply-To: <81368@nixpkgs.nixlore.dev>
 References: <81368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81368/commits/9ea34a5bb87741b18ee71ddfd7f045c68bb883c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81368/commits/f93be3ed164464fbfa30bb6ef0474879f9d758b7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* pass IOKit to libfido2
-* Add a patch so that cmake uses lld flags when linking
-* Upgrade from 1.3.0 to 1.3.1 (based off #80781)
-* Specify CMAKE_INSTALL_LIBDIR so that the demo binaries link
-  correctly on macOS and libfido2.pc specifies correct arguments
+https://www.openssh.com/txt/release-8.2
 
-(cherry picked from commit 099359afc72d34255b78cdcc6291b77b2e7ed2f9)
+add libfido2 to enable hardware tokens support added in this release
+
+(cherry picked from commit 44864b292f041d96696155daa78eda8bd03d796f)
 ---
- pkgs/development/libraries/libfido2/default.nix | 17 +++++++++++------
- .../libraries/libfido2/detect_apple_ld.patch    | 11 +++++++++++
- pkgs/top-level/all-packages.nix                 |  4 +++-
- 3 files changed, 25 insertions(+), 7 deletions(-)
- create mode 100644 pkgs/development/libraries/libfido2/detect_apple_ld.patch
+ pkgs/tools/networking/openssh/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-index 32d19283974c..01a73f4a1308 100644
---- a/pkgs/development/libraries/libfido2/default.nix
-+++ b/pkgs/development/libraries/libfido2/default.nix
-@@ -1,17 +1,22 @@
--{ stdenv, fetchurl, cmake, pkgconfig, libcbor, libressl, udev }:
-+{ stdenv, fetchurl, cmake, pkgconfig, libcbor, libressl, udev, IOKit }:
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 90ecba0891d6..2603200e0f3d 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -4,6 +4,8 @@
+ , withKerberos ? true
+ , withGssapiPatches ? false
+ , kerberos
++, libfido2
++, withFIDO ? stdenv.hostPlatform.isUnix
+ , linkOpenssl? true
+ }:
  
+@@ -12,15 +14,15 @@ let
+   # **please** update this patch when you update to a new openssh release.
+   gssapiPatch = fetchpatch {
+     name = "openssh-gssapi.patch";
+-    url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%258.1p1-2/debian/patches/gssapi.patch";
+-    sha256 = "0zfxx46a5lpjp317z354yyswa2wvmb1pp5p0nxsbhsrzw94jvxsj";
++    url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%258.2p1-1/debian/patches/gssapi.patch";
++    sha256 = "081gryqkfr5zr4f5m4v0piq1sxz06sb38z5lqxccgpivql7pa8d8";
+   };
+ 
+ in
+ with stdenv.lib;
  stdenv.mkDerivation rec {
-   pname = "libfido2";
--  version = "1.3.0";
-+  version = "1.3.1";
-   src = fetchurl {
-     url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
--    sha256 = "1izyl3as9rn7zcxpsvgngjwr55gli5gy822ac3ajzm65qiqkcbhb";
-+    sha256 = "0hdgxbmjbnm9kjwc07nrl2zy87qclvb3rzvdwr5iw35n2qhf4dds";
-   };
+   pname = "openssh";
+-  version = if hpnSupport then "7.8p1" else "8.1p1";
++  version = if hpnSupport then "7.8p1" else "8.2p1";
  
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ libcbor libressl ] ++ stdenv.lib.optionals stdenv.isLinux [ udev ];
-+  buildInputs = [ libcbor libressl ]
-+    ++ stdenv.lib.optionals stdenv.isLinux [ udev ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
+   src = if hpnSupport then
+       fetchurl {
+@@ -30,7 +32,7 @@ stdenv.mkDerivation rec {
+     else
+       fetchurl {
+         url = "mirror://openbsd/OpenSSH/portable/${pname}-${version}.tar.gz";
+-        sha256 = "1zwk3g57gb13br206k6jdhgnp6y1nibwswzraqspbl1m73pxpx82";
++        sha256 = "0wg6ckzvvklbzznijxkk28fb8dnwyjd0w30ra0afwv6gwr8m34j3";
+       };
  
--  cmakeFlags = [ "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d" ];
-+  patches = [ ./detect_apple_ld.patch ];
-+
-+  cmakeFlags = [ "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
-+                 "-DCMAKE_INSTALL_LIBDIR=lib" ];
+   patches =
+@@ -61,6 +63,7 @@ stdenv.mkDerivation rec {
  
-   meta = with stdenv.lib; {
-     description = ''
-@@ -20,6 +25,6 @@ stdenv.mkDerivation rec {
-     homepage = https://github.com/Yubico/libfido2;
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ dtzWill ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/libraries/libfido2/detect_apple_ld.patch b/pkgs/development/libraries/libfido2/detect_apple_ld.patch
-new file mode 100644
-index 000000000000..de972e0f3586
---- /dev/null
-+++ b/pkgs/development/libraries/libfido2/detect_apple_ld.patch
-@@ -0,0 +1,11 @@
-+--- a/CMakeLists.txt	2020-02-19 17:21:59.000000000 +0000
-++++ b/CMakeLists.txt	2020-02-23 15:57:34.241115306 +0000
-+@@ -296,7 +296,7 @@
-+ endif()
-+ 
-+ # export list
-+-if(CMAKE_C_COMPILER_ID STREQUAL "AppleClang")
-++if(APPLE AND CMAKE_C_COMPILER_ID STREQUAL "Clang" OR CMAKE_C_COMPILER_ID STREQUAL "AppleClang")	
-+ 	# clang + lld
-+ 	string(CONCAT CMAKE_SHARED_LINKER_FLAGS ${CMAKE_SHARED_LINKER_FLAGS}
-+ 	    " -exported_symbols_list ${CMAKE_CURRENT_SOURCE_DIR}/src/export.llvm")
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7177286dac8c..d0b00300a2b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12414,7 +12414,9 @@ in
+   nativeBuildInputs = [ pkgconfig ] ++ optional (hpnSupport || withGssapiPatches) autoreconfHook;
+   buildInputs = [ zlib openssl libedit pam ]
++    ++ optional withFIDO libfido2
+     ++ optional withKerberos kerberos;
  
-   libfakekey = callPackage ../development/libraries/libfakekey { };
- 
--  libfido2 = callPackage ../development/libraries/libfido2 { };
-+  libfido2 = callPackage ../development/libraries/libfido2 {
-+    inherit (darwin.apple_sdk.frameworks) IOKit;
-+  };
- 
-   libfilezilla = callPackage ../development/libraries/libfilezilla { };
- 
+   preConfigure = ''
+@@ -80,6 +83,7 @@ stdenv.mkDerivation rec {
+     "--disable-strip"
+     (if pam != null then "--with-pam" else "--without-pam")
+   ] ++ optional (etcDir != null) "--sysconfdir=${etcDir}"
++    ++ optional withFIDO "--with-security-key-builtin=yes"
+     ++ optional withKerberos (assert kerberos != null; "--with-kerberos5=${kerberos}")
+     ++ optional stdenv.isDarwin "--disable-libutil"
+     ++ optional (!linkOpenssl) "--without-openssl";
