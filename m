@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multibootusb: QT error
-Date: Sat, 29 Feb 2020 23:05:23 +0000
-Message-ID: <81408.c593003812@nixpkgs.nixlore.dev>
-In-Reply-To: <81408@nixpkgs.nixlore.dev>
-References: <81408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add policy routing config flag
+Date: Sat, 29 Feb 2020 23:09:28 +0000
+Message-ID: <81415.rc386062098@nixpkgs.nixlore.dev>
+In-Reply-To: <81415.patch.6896b1cb1de8@nixpkgs.nixlore.dev>
+References: <81415@nixpkgs.nixlore.dev> <81415.patch.6896b1cb1de8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81408#issuecomment-593003812
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81415#discussion_r386062098
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #65399
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -180,8 +180,12 @@ let
+> [...]
+>        INET_RAW_DIAG     = whenAtLeast "4.14" module;
+>        INET_DIAG_DESTROY = whenAtLeast "4.9" yes;
+> +    } // optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
+> +      # Needed for policy routing. Present in x86 defaults, absent from the aarch64 ones
+> +      CONFIG_IP_MULTIPLE_TABLES = yes;
+>      };
+>  
+> +
+
+? :)
