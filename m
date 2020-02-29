@@ -1,34 +1,25 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pueue: upgrade cargo fetcher and cargoSha256
-Date: Sat, 29 Feb 2020 15:38:38 +0000
-Message-ID: <81375.patch.02115d3fa15d@nixpkgs.nixlore.dev>
-In-Reply-To: <81375@nixpkgs.nixlore.dev>
-References: <81375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hookup: fix build
+Date: Sat, 29 Feb 2020 15:39:59 +0000
+Message-ID: <81322.rc386035852@nixpkgs.nixlore.dev>
+In-Reply-To: <81322.rc386002605@nixpkgs.nixlore.dev>
+References: <81322@nixpkgs.nixlore.dev> <81322.rc386002605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81375/commits/02115d3fa15d894b9f3cf0a26e589a8111927ed2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81322#discussion_r386035852
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pueue/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1273,6 +1273,11 @@ self: super: {
+>    # Support recent versions of fast-logger.
+>    spacecookie = doJailbreak super.spacecookie;
+>  
+> +  # 2020-02-28 this was broken and is needed by glirc -- Kiwi
+> +  hookup = doJailbreak (super.hookup.override {
+> +    network = self.network_3_0_1_1;
+> +  });
 
-diff --git a/pkgs/applications/misc/pueue/default.nix b/pkgs/applications/misc/pueue/default.nix
-index e283a5381e76..d2ee27ed1d1f 100644
---- a/pkgs/applications/misc/pueue/default.nix
-+++ b/pkgs/applications/misc/pueue/default.nix
-@@ -13,10 +13,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1y33n0dmrssv35l0apfq1mchyh92cfbzjarh0m8zb2nxwhvk7paw";
-+  cargoSha256 = "08zqhj3b0v4fxj8vi323zrxg4xvbp9gndm2khzs6daacglbwbvhk";
- 
-   postInstall = ''
-     installShellCompletion utils/completions/pueue.{bash,fish} --zsh utils/completions/_pueue
+yeah i'd wait for now. at least until i hear back from him if there's a reason he can't yet. but it's likely we can save a commit/merge/noise/space
