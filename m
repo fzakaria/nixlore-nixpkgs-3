@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Sat, 29 Feb 2020 02:25:18 +0000
-Message-ID: <79975.c592820497@nixpkgs.nixlore.dev>
-In-Reply-To: <79975@nixpkgs.nixlore.dev>
-References: <79975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts{,-extra,-cjk}: update
+Date: Sat, 29 Feb 2020 11:08:11 +0000
+Message-ID: <79762.r366792332@nixpkgs.nixlore.dev>
+In-Reply-To: <79762@nixpkgs.nixlore.dev>
+References: <79762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-592820497
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79762#pullrequestreview-366792332
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-especially since rust builds are not light. If this were python packages, it would be significantly easier
+Approved.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
