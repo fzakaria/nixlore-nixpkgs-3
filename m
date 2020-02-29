@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Sat, 29 Feb 2020 14:35:38 +0000
-Message-ID: <80931.r366801133@nixpkgs.nixlore.dev>
-In-Reply-To: <80931@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
+Date: Sat, 29 Feb 2020 14:39:24 +0000
+Message-ID: <80812.c592951921@nixpkgs.nixlore.dev>
+In-Reply-To: <80812@nixpkgs.nixlore.dev>
+References: <80812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#pullrequestreview-366801133
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#issuecomment-592951921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/122
