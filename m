@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyplot not working in ipython
-Date: Sat, 29 Feb 2020 16:24:35 +0000
-Message-ID: <80147.c592962301@nixpkgs.nixlore.dev>
-In-Reply-To: <80147@nixpkgs.nixlore.dev>
-References: <80147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OSMPythonTools: init at 0.2.6
+Date: Sat, 29 Feb 2020 18:09:17 +0000
+Message-ID: <80444.r366811459@nixpkgs.nixlore.dev>
+In-Reply-To: <80444@nixpkgs.nixlore.dev>
+References: <80444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-592962301
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80444#pullrequestreview-366811459
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: I like the idea. To be sure, do you mean the `python.withPackages` defined [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/with-packages.nix)? I could try to implement it: it doesn't seem too difficult.
+Approved.
+
+diff LGTM
+commit LGTM
+
+```
+[4 built, 2 copied (0.1 MiB), 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/80444
+2 package built:
+python37Packages.osmpythontools python38Packages.osmpythontools
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
