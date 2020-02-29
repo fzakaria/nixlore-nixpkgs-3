@@ -1,29 +1,15 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jemalloc: 5.1.0 -> 5.2.1
-Date: Sat, 29 Feb 2020 07:45:30 +0000
-Message-ID: <81354.patch.7bd7109dbfb8@nixpkgs.nixlore.dev>
-In-Reply-To: <81354@nixpkgs.nixlore.dev>
-References: <81354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.libsoup: 2.68.3 -> 2.68.4
+Date: Sat, 29 Feb 2020 07:52:09 +0000
+Message-ID: <81336.c592916531@nixpkgs.nixlore.dev>
+In-Reply-To: <81336@nixpkgs.nixlore.dev>
+References: <81336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81354/commits/7bd7109dbfb85b2a3bc37f1ff1722574fd17c180
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81336#issuecomment-592916531
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jemalloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-index 7ea7bccd6b87..9324279ed100 100644
---- a/pkgs/development/libraries/jemalloc/default.nix
-+++ b/pkgs/development/libraries/jemalloc/default.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "5.1.0";
--  sha256 = "0s3jpcyhzia8d4k0xyc67is78kg416p9yc3c2f9w6fhhqqffd5jk";
-+  version = "5.2.1";
-+  sha256 = "1xl7z0vwbn5iycg7amka9jd6hxd8nmfk7nahi4p9w2bnw9f0wcrl";
- }
+Changelog looks fine.
