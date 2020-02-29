@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
-Date: Sat, 29 Feb 2020 14:39:24 +0000
-Message-ID: <80812.c592951921@nixpkgs.nixlore.dev>
-In-Reply-To: <80812@nixpkgs.nixlore.dev>
-References: <80812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
+Date: Sat, 29 Feb 2020 14:52:30 +0000
+Message-ID: <80856.c592953148@nixpkgs.nixlore.dev>
+In-Reply-To: <80856@nixpkgs.nixlore.dev>
+References: <80856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#issuecomment-592951921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#issuecomment-592953148
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/122
+@GrahamcOfBorg build nixosTests.acme
