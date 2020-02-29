@@ -1,15 +1,19 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Sat, 29 Feb 2020 01:41:13 +0000
-Message-ID: <80402.c592807079@nixpkgs.nixlore.dev>
-In-Reply-To: <80402@nixpkgs.nixlore.dev>
-References: <80402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sat, 29 Feb 2020 02:27:04 +0000
+Message-ID: <80075.c592821122@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-592807079
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-592821122
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. I will have a go at this when I get a chance
+If I build the derivation in a nix-shell works too:
+```bash
+ nix-shell -I nixpkgs=../nixpkgs/ -p hover
+```
+![image](https://user-images.githubusercontent.com/7820865/75599252-c627ce80-5a81-11ea-9023-96d0e2b008d0.png)
