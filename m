@@ -1,17 +1,21 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlp: force necessary settings
-Date: Sat, 29 Feb 2020 04:00:05 +0000
-Message-ID: <81346.c592854605@nixpkgs.nixlore.dev>
-In-Reply-To: <81346@nixpkgs.nixlore.dev>
-References: <81346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix: Patch config.nix.in to reference host platform binaries
+Date: Sat, 29 Feb 2020 04:00:17 +0000
+Message-ID: <81317.rc385998579@nixpkgs.nixlore.dev>
+In-Reply-To: <81317.rc385907137@nixpkgs.nixlore.dev>
+References: <81317@nixpkgs.nixlore.dev> <81317.rc385907137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81346#issuecomment-592854605
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81317#discussion_r385998579
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't say ignored, now it will silently override you and _do-the-right-thing:tm:_ 
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -74,7 +75,18 @@ common =
+>            ''}
+>          '' else ''
+>            configureFlagsArray+=(BDW_GC_LIBS="-lgc -lgccpp")
 
-I agree that it's not ideal that it happens silently. Is there a way to add a warning like "Hey, we're preventing you from being silly, here's my soundcloud"?
+Please make that a separate commit, so we can backport only the fixes to 20.03.
