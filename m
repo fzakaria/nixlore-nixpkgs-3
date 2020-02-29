@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-tour: init at 0.0.1
-Date: Sat, 29 Feb 2020 15:46:02 +0000
-Message-ID: <80323.c592958520@nixpkgs.nixlore.dev>
-In-Reply-To: <80323@nixpkgs.nixlore.dev>
-References: <80323@nixpkgs.nixlore.dev>
+Subject: Re: pyplot not working in ipython
+Date: Sat, 29 Feb 2020 16:24:35 +0000
+Message-ID: <80147.c592962301@nixpkgs.nixlore.dev>
+In-Reply-To: <80147@nixpkgs.nixlore.dev>
+References: <80147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80323#issuecomment-592958520
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80147#issuecomment-592962301
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully today this will get its first release https://gitlab.gnome.org/GNOME/gnome-build-meta/-/merge_requests/514#note_727038, and I believe we should add it for 3.36.
+@FRidh: I like the idea. To be sure, do you mean the `python.withPackages` defined [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/with-packages.nix)? I could try to implement it: it doesn't seem too difficult.
