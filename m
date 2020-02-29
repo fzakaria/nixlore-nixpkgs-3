@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.JSONValidator: 3.18 -> 3.23
-Date: Sat, 29 Feb 2020 16:10:56 +0000
-Message-ID: <81147.c592960906@nixpkgs.nixlore.dev>
-In-Reply-To: <81147@nixpkgs.nixlore.dev>
-References: <81147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gleam: upgrade cargo fetcher and cargoSha256
+Date: Sat, 29 Feb 2020 16:11:30 +0000
+Message-ID: <81382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81147#issuecomment-592960906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81382
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build perldevelPackages.JSONValidator perlPackages.JSONValidator
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81382
+base-commit: 75249fa2a43d6b27a343310d4eacbd3f12ef73ae
