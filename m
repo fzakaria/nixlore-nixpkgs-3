@@ -1,31 +1,30 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] spago: unbreak from upgrade to ghc-8.8.2
-Date: Sat, 29 Feb 2020 08:26:48 +0000
-Message-ID: <81356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] haskellPackages.binary-instances: mark unbroken
+Date: Sat, 29 Feb 2020 08:26:49 +0000
+Message-ID: <81356.patch.a5a49729bddd@nixpkgs.nixlore.dev>
+In-Reply-To: <81356@nixpkgs.nixlore.dev>
+References: <81356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81356/commits/a5a49729bddd0e22bad9b37a5996404f134218cd
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81356
-base-commit: cd0388cd329b07aa71427cd7a26f6f55bcfca48b
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 2b95625ad5e1..90a6b8a0a752 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3095,7 +3095,6 @@ broken-packages:
+   - binary-ext
+   - binary-file
+   - binary-indexed-tree
+-  - binary-instances
+   - binary-protocol
+   - binary-protocol-zmq
+   - binary-search
