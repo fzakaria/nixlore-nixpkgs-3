@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wayvnc, neatvnc: init at 0.1.0
-Date: Sat, 29 Feb 2020 17:45:41 +0000
-Message-ID: <80902.merged.1582998341@nixpkgs.nixlore.dev>
-In-Reply-To: <80902@nixpkgs.nixlore.dev>
-References: <80902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Must-Staple and extra flags
+Date: Sat, 29 Feb 2020 18:08:22 +0000
+Message-ID: <80900.rc386045040@nixpkgs.nixlore.dev>
+In-Reply-To: <80900.rc386034103@nixpkgs.nixlore.dev>
+References: <80900@nixpkgs.nixlore.dev> <80900.rc386034103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80902
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80900#discussion_r386045040
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ec8687047c795687c309f88f44eacee6abcccac.
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -136,6 +136,25 @@ let
+> [...]
+> +
+> +      ocspMustStaple = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Turns on the OCSP Must-Staple TLS extension.
+> +          Make sure you know what you're doing! See:
+> +          https://blog.apnic.net/2019/01/15/is-the-web-ready-for-ocsp-must-staple/
+
+ok, left my 2¢ ^^
