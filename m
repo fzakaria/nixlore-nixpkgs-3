@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: fix exiv2.pc file
-Date: Sat, 29 Feb 2020 00:11:10 +0000
-Message-ID: <81091.merged.1582935070@nixpkgs.nixlore.dev>
-In-Reply-To: <81091@nixpkgs.nixlore.dev>
-References: <81091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix OfBorg CI
+Date: Sat, 29 Feb 2020 00:11:39 +0000
+Message-ID: <81334.c592786834@nixpkgs.nixlore.dev>
+In-Reply-To: <81334@nixpkgs.nixlore.dev>
+References: <81334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81091
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81334#issuecomment-592786834
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04384d56cf6d88bf6fd5fd74b0a39b312b104d42.
+@GrahamcOfBorg eval
