@@ -1,15 +1,15 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.postcss-cli: init at 7.1.0
-Date: Fri, 28 Feb 2020 23:11:19 +0000
-Message-ID: <68171.c592771324@nixpkgs.nixlore.dev>
-In-Reply-To: <68171@nixpkgs.nixlore.dev>
-References: <68171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.GlibObjectIntrospection: needs cairo to build test libs
+Date: Sat, 29 Feb 2020 15:59:53 +0000
+Message-ID: <68115.c592959809@nixpkgs.nixlore.dev>
+In-Reply-To: <68115@nixpkgs.nixlore.dev>
+References: <68115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68171#issuecomment-592771324
-X-GitHub-Login: rileyinman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68115#issuecomment-592959809
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master
+@GrahamcOfBorg build perldevelPackages.GlibObjectIntrospection perlPackages.GlibObjectIntrospection
