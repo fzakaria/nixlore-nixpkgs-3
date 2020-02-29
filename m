@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hookup: fix build
-Date: Sat, 29 Feb 2020 10:25:14 +0000
-Message-ID: <81322.r366790424@nixpkgs.nixlore.dev>
-In-Reply-To: <81322@nixpkgs.nixlore.dev>
-References: <81322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/rdma-core: 27.0 -> 28.0, update RXE module
+Date: Sat, 29 Feb 2020 10:27:07 +0000
+Message-ID: <81277.c592930196@nixpkgs.nixlore.dev>
+In-Reply-To: <81277@nixpkgs.nixlore.dev>
+References: <81277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81322#pullrequestreview-366790424
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81277#issuecomment-592930196
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@GrahamcOfBorg test rxe
