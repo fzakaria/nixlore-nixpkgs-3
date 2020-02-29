@@ -1,23 +1,37 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hookup: fix build
-Date: Sat, 29 Feb 2020 12:27:33 +0000
-Message-ID: <81322.c592940260@nixpkgs.nixlore.dev>
-In-Reply-To: <81322@nixpkgs.nixlore.dev>
-References: <81322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] https-dns-proxy: init at unstable-20200419
+Date: Sat, 29 Feb 2020 12:30:34 +0000
+Message-ID: <81365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81322#issuecomment-592940260
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81365
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti Just for clarification, is it generally okay for people to edit `hackage-packages.nix` by hand to mark a package as not broken, as long as they make sure to also edit `configuration-hackage2nix.nix` and mark the package as not broken?
+###### Motivation for this change
 
-I was under the impression that we don't want people to edit `hackage-packages.nix` (even to simply mark packages as non-broken at the same time they are marked non-broken in `configuration-hackage2nix.nix`) because it occasionally causes merge conflicts.
+Some applications support DNS over HTTPS but using the https-dns-proxy, it is
+now available to all devices on a network.
 
-However, if the file is completely regenerated automatically, maybe this isn't actually a concern?
+This PR was opened on a machine that used a firewall that resolves everything
+via https-dns-proxy, so it works.
 
------------------------------------
+###### Things done
 
-The good thing about marking something as non-broken in `hackage-packages.nix` as well is that you can build the package with ofborg as a double check that it actually builds.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81365
+base-commit: 32029f3c7f901e3da4665f031f874c93422bbd39
