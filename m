@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeseal: 0.9.7 -> 0.9.8
-Date: Sat, 29 Feb 2020 00:20:26 +0000
-Message-ID: <81333.r366754678@nixpkgs.nixlore.dev>
-In-Reply-To: <81333@nixpkgs.nixlore.dev>
-References: <81333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 6.5.1 -> 6.5.3
+Date: Sat, 29 Feb 2020 00:21:00 +0000
+Message-ID: <81083.merged.1582935660@nixpkgs.nixlore.dev>
+In-Reply-To: <81083@nixpkgs.nixlore.dev>
+References: <81083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81333#pullrequestreview-366754678
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81083
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81333
-1 package built:
-kubeseal
-```
-
-CI is being fixed in https://github.com/NixOS/nixpkgs/pull/81334
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 180e5f41b0e149ecec417b36a5188ca8390e84ae.
