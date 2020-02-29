@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Fri, 28 Feb 2020 21:48:06 +0000
-Message-ID: <79975.c592744284@nixpkgs.nixlore.dev>
-In-Reply-To: <79975@nixpkgs.nixlore.dev>
-References: <79975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fonts/gdouros: correct license to unfree
+Date: Sat, 29 Feb 2020 00:22:47 +0000
+Message-ID: <79679.c592789391@nixpkgs.nixlore.dev>
+In-Reply-To: <79679@nixpkgs.nixlore.dev>
+References: <79679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-592744284
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79679#issuecomment-592789391
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple I ran 10 times on Mac and 10 times on NixOS (parinfer-rust) with no problems.
+does this need backporting to 20.03 too?
