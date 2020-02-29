@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: adjust renewal timer options
-Date: Sat, 29 Feb 2020 13:11:51 +0000
-Message-ID: <80856.rc386027514@nixpkgs.nixlore.dev>
-In-Reply-To: <80856.rc386026510@nixpkgs.nixlore.dev>
-References: <80856@nixpkgs.nixlore.dev> <80856.rc386026510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Must-Staple and extra flags
+Date: Sat, 29 Feb 2020 14:01:39 +0000
+Message-ID: <80900.rc386030136@nixpkgs.nixlore.dev>
+In-Reply-To: <80900.rc386024404@nixpkgs.nixlore.dev>
+References: <80900@nixpkgs.nixlore.dev> <80900.rc386024404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80856#discussion_r386027514
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80900#discussion_r386030136
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -399,7 +399,17 @@ in
+> @@ -136,6 +136,25 @@ let
 > [...]
-> +        # to run the check.
-> +        # This allows the coalescing of multiple timer jobs.
-> +        # We divide by the number of certificates so that if you
-> +        # have many certificates, the renewals are distributed over
-> +        # the course of the day to avoid rate limits.
-> +        numCerts = length (attrNames cfg.certs);
-> +        _24hSecs = 60 * 60 * 24;
-> +        AccuracySec = if numCerts == 0 then null else "${toString (builtins.div _24hSecs numCerts)}s";
+> +          Turns on the OCSP Must-Staple TLS extension.
+> +          Make sure you know what you're doing! See:
+> +          https://blog.apnic.net/2019/01/15/is-the-web-ready-for-ocsp-must-staple/
+> +          https://blog.hboeck.de/archives/886-The-Problem-with-OCSP-Stapling-and-Must-Staple-and-why-Certificate-Revocation-is-still-broken.html
+> +        '';
+> +      };
+> +
+> +      additionalLegoRenewFlags = mkOption {
 
-I really hate to keep bringing this point up... but we're mapping over `cfg.certs`... by definition the length of `cfg.certs` can't be zero if we're mapping over it. The `if` really isn't needed and seems to continue to cause confusion here.
+done~
