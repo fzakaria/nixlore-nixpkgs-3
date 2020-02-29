@@ -1,32 +1,36 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Evan Stoll" <evanjsx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postman: 7.18.0 -> 7.19.1
-Date: Sat, 29 Feb 2020 21:50:24 +0000
-Message-ID: <81410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postman: 7.18.0 -> 7.19.1
+Date: Sat, 29 Feb 2020 21:50:25 +0000
+Message-ID: <81410.patch.ea9cb059bd0f@nixpkgs.nixlore.dev>
+In-Reply-To: <81410@nixpkgs.nixlore.dev>
+References: <81410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81410/commits/ea9cb059bd0ffe24b0e3c0592eb62bdfc5661edc
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.postman.com/downloads/release-notes#changelog-linux-app-7.19.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81410
-base-commit: 85c90b91b67f19b32d89d3741e18c35017f64b6b
+ pkgs/development/web/postman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+index 142ce8cd5e8c..647bdf6f3af9 100644
+--- a/pkgs/development/web/postman/default.nix
++++ b/pkgs/development/web/postman/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "postman";
+-  version = "7.18.0";
++  version = "7.19.1";
+ 
+   src = fetchurl {
+     url = "https://dl.pstmn.io/download/version/${version}/linux64";
+-    sha256 = "144yd4w1hqjmcp5v24ghkxh78fxc5ylzbgv7szp7y3vhwdanaiy7";
++    sha256 = "1p3614lhyn0qwqj99iqclpg4xfd3x4n1m34ya79530phqrrmnsh7";
+     name = "${pname}.tar.gz";
+   };
+ 
