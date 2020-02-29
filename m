@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.stack: get building with ghc882
-Date: Sat, 29 Feb 2020 14:37:15 +0000
-Message-ID: <81373.c592951736@nixpkgs.nixlore.dev>
-In-Reply-To: <81373@nixpkgs.nixlore.dev>
-References: <81373@nixpkgs.nixlore.dev>
+Subject: Re: next-browser : UI is blank
+Date: Sat, 29 Feb 2020 14:38:19 +0000
+Message-ID: <81367.c592951831@nixpkgs.nixlore.dev>
+In-Reply-To: <81367@nixpkgs.nixlore.dev>
+References: <81367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81373#issuecomment-592951736
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81367#issuecomment-592951831
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build stack
+I believe this is a bug with visiting certain https websites.
