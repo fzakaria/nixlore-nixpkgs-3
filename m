@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] soulseekqt: fix icons, change unpack method, update homepage, more generic appimage handling
-Date: Sun, 01 Mar 2020 15:52:23 +0000
-Message-ID: <75392.rc386118847@nixpkgs.nixlore.dev>
-In-Reply-To: <75392.rc386117741@nixpkgs.nixlore.dev>
-References: <75392@nixpkgs.nixlore.dev> <75392.rc386117741@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2020 17:11:08 +0000
+Message-ID: <75392.c593120197@nixpkgs.nixlore.dev>
+In-Reply-To: <75392@nixpkgs.nixlore.dev>
+References: <75392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75392#discussion_r386118847
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75392#issuecomment-593120197
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/soulseekqt/default.nix b/pkgs/applications/networking/p2p/soulseekqt/default.nix
-> @@ -14,46 +16,52 @@ mkDerivation rec {
-> [...]
-> +
-> +    unsquashfs -o $offset *.AppImage
-> +    sourceRoot=squashfs-root
-> +  '';
->  
->    patchPhase = ''
-> -    cd squashfs-root/
->      binary="$(readlink AppRun)"
-
-Oh sorry, at a glance I didn't look closely to see all the `$binary` references.
+fix, i did a slight modification by removing patchPhase, i think it's simpler like that.
