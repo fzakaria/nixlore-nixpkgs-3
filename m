@@ -1,15 +1,38 @@
 From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] go_1_14: init at 1.14 and switch to it (backport)
-Date: Sun, 01 Mar 2020 08:20:32 +0000
-Message-ID: <81266.c593069739@nixpkgs.nixlore.dev>
-In-Reply-To: <81266@nixpkgs.nixlore.dev>
-References: <81266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] smartmontools: 7.0 -> 7.1 and devicedb updated to latest
+Date: Sun, 01 Mar 2020 08:25:24 +0000
+Message-ID: <81423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81266#issuecomment-593069739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81423
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/nixos-release-managers
+###### Motivation for this change
+
+https://www.smartmontools.org/browser/tags/RELEASE_7_1/smartmontools/NEWS
+
+Currently, we have 1+ year old devicedb.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/81423)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81423
+base-commit: 4f5c57745c9813fb00933aa6ae2d15991871aed8
