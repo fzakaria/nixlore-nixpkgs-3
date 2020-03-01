@@ -1,49 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] endless-sky: 0.9.10 -> 0.9.11
-Date: Sun, 01 Mar 2020 11:23:04 +0000
-Message-ID: <81429.patch.3c62152e0e65@nixpkgs.nixlore.dev>
-In-Reply-To: <81429@nixpkgs.nixlore.dev>
-References: <81429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2jaqt: make it work again
+Date: Sun, 01 Mar 2020 11:34:07 +0000
+Message-ID: <81301.c593086857@nixpkgs.nixlore.dev>
+In-Reply-To: <81301@nixpkgs.nixlore.dev>
+References: <81301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81429/commits/3c62152e0e657d83bd86106e14786c627ac358dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81301#issuecomment-593086857
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/endless-sky/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Doing random review.
 
-diff --git a/pkgs/games/endless-sky/default.nix b/pkgs/games/endless-sky/default.nix
-index 5d1ed1c11a95..f0950cf4d349 100644
---- a/pkgs/games/endless-sky/default.nix
-+++ b/pkgs/games/endless-sky/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "0.9.10";
-+  version = "0.9.11";
- 
- in
- stdenv.mkDerivation {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "endless-sky";
-     repo = "endless-sky";
-     rev = "v${version}";
--    sha256 = "1wax9qhxakydg6bs92d1jy2fki1n9r0wkps1np02y0pvm1fl189i";
-+    sha256 = "0f4svg448bg8qx49f8fr8l4yzks7an6673jwgva15p3zzfxy6w03";
-   };
- 
-   enableParallelBuilding = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
- 
-   meta = with stdenv.lib; {
-     description = "A sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control";
--    homepage = https://endless-sky.github.io/;
-+    homepage = "https://endless-sky.github.io/";
-     license = with licenses; [
-       gpl3Plus cc-by-sa-30 cc-by-sa-40 publicDomain
-     ];
+For me, this package's binaries don't work at all, in all versions that I checked (`release-19.09`, `master`, and this PR). Here is what I see in all cases:
+
+```
+> faust2jaqt
+which: no qmake-qt5 in (... a long list of directories ...)
+which: no qmake-qt4 in (... a long list of directories ...)
+```
+
+However, if I try to run `faust2jaqt` in a pure nix-shell environment, the result is different.
+
+In `release-19.09`:
+```
+$ faust2jaqt 
+/nix/store/ysqw6aqgxc61albr5j3papksnjcdp3hb-faust2jaqt-2.5.23/bin/.faust2jaqt-wrapped: line 39: which: command not found
+/nix/store/ysqw6aqgxc61albr5j3papksnjcdp3hb-faust2jaqt-2.5.23/bin/.faust2jaqt-wrapped: line 39: which: command not found
+```
+
+In `master`:
+```
+$ faust2jaqt 
+sh: which: command not found
+sh: which: command not found
+sh: which: command not found
+/nix/store/i8v9bask59xs22sfgv882414lc6psyyd-faust2jaqt-2.20.2/bin/.faust2jaqt-wrapped: line 29: which: command not found
+/nix/store/i8v9bask59xs22sfgv882414lc6psyyd-faust2jaqt-2.20.2/bin/.faust2jaqt-wrapped: line 29: which: command not found
+```
+
+With this PR:
+```
+$ faust2jaqt
+which: no qmake-qt5 in (... a long list of directories ...)
+which: no qmake-qt4 in (... a long list of directories ...)
+```
