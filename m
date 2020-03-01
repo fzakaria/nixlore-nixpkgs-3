@@ -1,32 +1,72 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mlpack: init at 3.2.2
-Date: Sun, 01 Mar 2020 19:03:08 +0000
-Message-ID: <81456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ensmallen: init at 2.11.3
+Date: Sun, 01 Mar 2020 19:03:09 +0000
+Message-ID: <81456.patch.69a9e81bd92d@nixpkgs.nixlore.dev>
+In-Reply-To: <81456@nixpkgs.nixlore.dev>
+References: <81456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81456/commits/69a9e81bd92d8874fedb261737c48cdc8e534c93
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shamelessly stolen from https://github.com/NixOS/nixpkgs/pull/73469
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81456
-base-commit: 096a00a7092fc495ab64279af1cccce297b4180b
+ .../libraries/ensmallen/default.nix           | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/libraries/ensmallen/default.nix
+
+diff --git a/pkgs/development/libraries/ensmallen/default.nix b/pkgs/development/libraries/ensmallen/default.nix
+new file mode 100644
+index 000000000000..911b30aec386
+--- /dev/null
++++ b/pkgs/development/libraries/ensmallen/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, fetchFromGitHub
++, cmake, armadillo, openmp
++, enableOpenMP ? true }:
++
++stdenv.mkDerivation rec {
++  pname = "ensmallen";
++  version = "2.11.3";
++
++  src = fetchFromGitHub {
++    owner = "mlpack";
++    repo = pname;
++    rev = version;
++    sha256 = "1z9zflj0k6vams48ar193j3yyz7jzdfv5s9kra81himfz91f6ak3";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ armadillo ] ++ (lib.optional enableOpenMP openmp);
++
++  cmakeFlags = [ "-DUSE_OPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    description = "A header-only C++ library for mathematical optimization";
++    homepage = "https://ensmallen.org/";
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ eadwu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c7bfb8a7acfa..d09a2e9499a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -893,6 +893,10 @@ in
+ 
+   enpass = callPackage ../tools/security/enpass { };
+ 
++  ensmallen = callPackage ../development/libraries/ensmallen {
++    openmp = llvmPackages.openmp;
++  };
++
+   essentia-extractor = callPackage ../tools/audio/essentia-extractor { };
+ 
+   esh = callPackage ../tools/text/esh { };
