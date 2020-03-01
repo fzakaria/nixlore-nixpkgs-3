@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Plack: run some more tests
-Date: Sat, 29 Feb 2020 15:57:18 +0000
-Message-ID: <78587.c592959571@nixpkgs.nixlore.dev>
-In-Reply-To: <78587@nixpkgs.nixlore.dev>
-References: <78587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] MozPhab: init at 0.1.74
+Date: Sun, 01 Mar 2020 16:52:35 +0000
+Message-ID: <79012.r366871874@nixpkgs.nixlore.dev>
+In-Reply-To: <79012@nixpkgs.nixlore.dev>
+References: <79012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78587#issuecomment-592959571
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79012#pullrequestreview-366871874
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais are you going to make your way back around to this at some point?
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
