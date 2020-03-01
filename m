@@ -1,17 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HomeAssistant fails to start if using dependencies
-Date: Sun, 01 Mar 2020 09:33:06 +0000
-Message-ID: <81222.c593075453@nixpkgs.nixlore.dev>
-In-Reply-To: <81222@nixpkgs.nixlore.dev>
-References: <81222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] https-dns-proxy: init at unstable-20200419
+Date: Sun, 01 Mar 2020 09:48:12 +0000
+Message-ID: <81365.c593076887@nixpkgs.nixlore.dev>
+In-Reply-To: <81365@nixpkgs.nixlore.dev>
+References: <81365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81222#issuecomment-593075453
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81365#issuecomment-593076887
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some components don't need any extra dependencies, so it arguably makes sense to keep them listed so that they work "for free".
+Considering that `networking.enableIPv6` is true by default, and it's far more probable to encounter a IPv4-only network rather than IPv6-only network, setting the local `enableIPv6` option to `false` by default makes sense, indeed.
 
-Yes, it's a bit unfortunate that the default install doesn't work, particularly how if no config is specified _all_ the default components will fail (since nixos doesn't know which components are enabled by the config auto-generator). I'm unsure how to solve this problem nicely though.
+(And maybe it should be called `useIPv6`, or even `connectViaIPv6`.)
