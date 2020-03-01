@@ -1,15 +1,30 @@
-From: "ersinakinci" <ersinakinci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iterm2: 3.0.14 -> 3.3.9 & fix build
-Date: Sun, 01 Mar 2020 20:19:18 +0000
-Message-ID: <81443.c593140328@nixpkgs.nixlore.dev>
-In-Reply-To: <81443@nixpkgs.nixlore.dev>
-References: <81443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/knot: allow full configuration by nix values
+Date: Sun, 01 Mar 2020 20:19:24 +0000
+Message-ID: <81460.c593140341@nixpkgs.nixlore.dev>
+In-Reply-To: <81460@nixpkgs.nixlore.dev>
+References: <81460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81443#issuecomment-593140328
-X-GitHub-Login: ersinakinci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81460#issuecomment-593140341
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha! Nice. Thanks for the explanations and the link to your other PR, @tricktron.
+One idea not yet implemented:
+```nix
+{
+       # Example usage:
+       zones.foo = "inline string";
+       zones.bar = ./some-file;
+       zones.baz = some derivation; # e.g. writeText, fetch* or whatever
+
+       # where implementation might be something like:
+       nixConfig.zone = flip mapAttrs zones
+            (n: v: {
+              storage = "/var/lib/knot";
+              file = if isString v then pkgs.writeText n v else v;
+            });
+}
+```
