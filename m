@@ -1,15 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ersinakinci" <ersinakinci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnemosyne: add googletrans and gtts python dependencies
-Date: Sun, 01 Mar 2020 17:05:16 +0000
-Message-ID: <81150.c593119619@nixpkgs.nixlore.dev>
-In-Reply-To: <81150@nixpkgs.nixlore.dev>
-References: <81150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iterm2: 3.0.14 -> 3.3.9 & fix build
+Date: Sun, 01 Mar 2020 17:08:18 +0000
+Message-ID: <81443.rc386124039@nixpkgs.nixlore.dev>
+In-Reply-To: <81443.patch.655dff2ef025@nixpkgs.nixlore.dev>
+References: <81443@nixpkgs.nixlore.dev> <81443.patch.655dff2ef025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81150#issuecomment-593119619
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81443#discussion_r386124039
+X-GitHub-Login: ersinakinci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mnemosyne
+> diff --git a/pkgs/applications/misc/iterm2/default.nix b/pkgs/applications/misc/iterm2/default.nix
+> @@ -1,31 +1,48 @@
+>  { stdenv, fetchFromGitHub }:
+>  
+> + /*
+> + This derivation is impure: it relies on an Xcode toolchain being installed
+> + and available in the expected place. The values of sandboxProfile
+> + are copied pretty directly from the MacVim derivation, which
+> + is also impure. In order to build you at least need the `build-use-chroot`
+> + option set to `relaxed` or set the `sandbox` option to `false`.
+
+What is `build-use-chroot` and where is it documented?
