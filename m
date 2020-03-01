@@ -1,28 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riot-web: accept conf override as attrset and str
-Date: Sun, 01 Mar 2020 21:05:56 +0000
-Message-ID: <81452.rc386140782@nixpkgs.nixlore.dev>
-In-Reply-To: <81452.patch.7d2e1a9b1937@nixpkgs.nixlore.dev>
-References: <81452@nixpkgs.nixlore.dev> <81452.patch.7d2e1a9b1937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.mailman: use RemainAfterExit so settings take effect properly
+Date: Sun, 01 Mar 2020 21:11:28 +0000
+Message-ID: <81465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81452#discussion_r386140782
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81465
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-> @@ -4,11 +4,13 @@
-> [...]
-> +  privacyOverrides = writeText "riot-config-privacy.json" (builtins.toJSON {
->      disable_guests = true; # disable automatic guest account registration at matrix.org
->      piwik = false; # disable analytics
-> -  };
-> -  configOverrides = writeText "riot-config-overrides.json" (builtins.toJSON (noPhoningHome // conf));
-> +  });
-> +  userOverrides = writeText "riot-config-user.json" (
-> +    with builtins; if isAttrs conf then toJSON conf else conf
+###### Motivation for this change
 
-I'm not a fan of options that have no proper type.
-I think it would be better to add a `configFile` option for this: it would still be a breaking change but it would only happen in the next relase, with a mention in the release notes.
+Prior to this fix, changes to certain settings would not be applied automatically and users would have to know to manually restart the affected services.  A prime example of this is `services.mailman.hyperkitty.baseUrl`, or various things that affect `mailman3/settings.py`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: @alyssais @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81465
+base-commit: ec97c20fff7fac51dc3eb3f2d91ff7f0376c8c8f
