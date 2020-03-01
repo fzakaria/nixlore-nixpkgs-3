@@ -1,23 +1,26 @@
-From: "Sergey Makarov" <setser200018@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melpa-packages: 2020-03-01
-Date: Sun, 01 Mar 2020 18:02:38 +0000
-Message-ID: <81451.patch.7a9e41bb923d@nixpkgs.nixlore.dev>
-In-Reply-To: <81451@nixpkgs.nixlore.dev>
-References: <81451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iterm2: 3.0.14 -> 3.3.9 & fix build
+Date: Sun, 01 Mar 2020 18:05:24 +0000
+Message-ID: <81443.rc386127850@nixpkgs.nixlore.dev>
+In-Reply-To: <81443.rc386124039@nixpkgs.nixlore.dev>
+References: <81443@nixpkgs.nixlore.dev> <81443.rc386124039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81451/commits/7a9e41bb923d81d88c755171f3e119f154505b01
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81443#discussion_r386127850
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs-modes/recipes-archive-melpa.json    | 14594 ++++++++++------
- 1 file changed, 8873 insertions(+), 5721 deletions(-)
+> diff --git a/pkgs/applications/misc/iterm2/default.nix b/pkgs/applications/misc/iterm2/default.nix
+> @@ -1,31 +1,48 @@
+>  { stdenv, fetchFromGitHub }:
+>  
+> + /*
+> + This derivation is impure: it relies on an Xcode toolchain being installed
+> + and available in the expected place. The values of sandboxProfile
+> + are copied pretty directly from the MacVim derivation, which
+> + is also impure. In order to build you at least need the `build-use-chroot`
+> + option set to `relaxed` or set the `sandbox` option to `false`.
 
-[nixlore: this patch is 740184 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7a9e41bb923d81d88c755171f3e119f154505b01.patch
+This is the old name for the `sandbox` option.
