@@ -1,17 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: provide fallback for kernels with missing prlimit64
-Date: Sun, 01 Mar 2020 21:55:49 +0000
-Message-ID: <80961.c593150579@nixpkgs.nixlore.dev>
-In-Reply-To: <80961@nixpkgs.nixlore.dev>
-References: <80961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
+Date: Sun, 01 Mar 2020 22:54:27 +0000
+Message-ID: <80812.rc386148976@nixpkgs.nixlore.dev>
+In-Reply-To: <80812.rc386140677@nixpkgs.nixlore.dev>
+References: <80812@nixpkgs.nixlore.dev> <80812.rc386140677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80961#issuecomment-593150579
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#discussion_r386148976
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2464,6 +2464,36 @@ in
+>    conspy = callPackage ../os-specific/linux/conspy {};
+>  
+>    connman = callPackage ../tools/networking/connman { };
+> +  connmanThin = callPackage ../tools/networking/connman {
 
-I realize that I didn't explain my concern well enough (sorry for that!), but @edolstra summarized it pretty well: with those fixes people may expect maintenance for those platforms although we don't (and/or can't provide it properly). But I'm fine with adding a warning like you suggested :+1:
+I'm not sure I understand the idea of this syntax.. Where should I put all of the `enableThis = true/false;` flags?
