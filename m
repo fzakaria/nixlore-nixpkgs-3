@@ -1,16 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 243.4 -> 243.7
-Date: Sun, 01 Mar 2020 15:18:14 +0000
-Message-ID: <80480.c593108647@nixpkgs.nixlore.dev>
-In-Reply-To: <80480@nixpkgs.nixlore.dev>
-References: <80480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [19.09] go_1_13: 1.13.7 -> 1.13.8, go_1_12: 1.12.16 -> 1.12.17 (backport)
+Date: Sun, 01 Mar 2020 15:23:19 +0000
+Message-ID: <80278.merged.1583076199@nixpkgs.nixlore.dev>
+In-Reply-To: <80278@nixpkgs.nixlore.dev>
+References: <80278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80480#issuecomment-593108647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80278
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to staging-20.03 932f2e315724d627e4d1b1ef619bfe37fc7b7e75.
-This commit is now on master since today I believe.
+Merged into release-19.09 as 0252dfb2685af7a01c8b7ac1de511474642ab2b6.
