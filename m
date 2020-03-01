@@ -1,15 +1,24 @@
-From: "mawis" <mawis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab: gitaly throws warnings at the user
-Date: Sun, 01 Mar 2020 15:33:14 +0000
-Message-ID: <79374.c593110248@nixpkgs.nixlore.dev>
-In-Reply-To: <79374@nixpkgs.nixlore.dev>
-References: <79374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add keyFiles option
+Date: Sun, 01 Mar 2020 20:22:17 +0000
+Message-ID: <79266.rc386137471@nixpkgs.nixlore.dev>
+In-Reply-To: <79266.rc376701741@nixpkgs.nixlore.dev>
+References: <79266@nixpkgs.nixlore.dev> <79266.rc376701741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79374#issuecomment-593110248
-X-GitHub-Login: mawis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#discussion_r386137471
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the problem, it occurs on my GitLab server as well since I changed to NixOS 20.03pre.
+> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+> @@ -5,14 +5,16 @@ with lib;
+>  let
+>    cfg = config.services.knot;
+>  
+> -  configFile = pkgs.writeText "knot.conf" cfg.extraConfig;
+> -  socketFile = "/run/knot/knot.sock";
+> +  configFile = pkgs.writeTextFile {
+
+It didn't really go the way I imagined, but let's continue on https://github.com/NixOS/nixpkgs/pull/81460
