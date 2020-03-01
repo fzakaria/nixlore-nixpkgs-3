@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 2.4.3 -> 2.6.0
-Date: Sun, 01 Mar 2020 01:12:45 +0000
-Message-ID: <81342.c593025622@nixpkgs.nixlore.dev>
-In-Reply-To: <81342@nixpkgs.nixlore.dev>
-References: <81342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi: 1.0 -> 1.1
+Date: Sun, 01 Mar 2020 01:27:55 +0000
+Message-ID: <81414.r366829052@nixpkgs.nixlore.dev>
+In-Reply-To: <81414@nixpkgs.nixlore.dev>
+References: <81414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81342#issuecomment-593025622
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81414#pullrequestreview-366829052
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+LGTM
+executable shows usage
+
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/81414
+1 package built:
+wofi
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
