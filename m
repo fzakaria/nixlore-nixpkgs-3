@@ -1,15 +1,23 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge remote-tracking branch 'upstream/master' into sgt-puzzles
-Date: Sun, 01 Mar 2020 23:32:35 +0000
-Message-ID: <81477.patch.02dbcb5872ea@nixpkgs.nixlore.dev>
-In-Reply-To: <81477@nixpkgs.nixlore.dev>
-References: <81477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapGAppsHook: Fix #78803
+Date: Sun, 01 Mar 2020 23:38:31 +0000
+Message-ID: <81475.rc386152866@nixpkgs.nixlore.dev>
+In-Reply-To: <81475.patch.29fc27b4ac35@nixpkgs.nixlore.dev>
+References: <81475@nixpkgs.nixlore.dev> <81475.patch.29fc27b4ac35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81477/commits/02dbcb5872ea7d6b1651d525aaa5148d418e9d5d
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81475#discussion_r386152866
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 02dbcb5872ea7d6b1651d525aaa5148d418e9d5d is a merge and has no patch of its own.]
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+> @@ -2,13 +2,43 @@
+>  gappsWrapperArgs=()
+>  
+>  find_gio_modules() {
+> -    if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
+> +    if [ -d "$1"/lib/gio/modules ] && [ -n "$(ls -A $1/lib/gio/modules)" ] ; then
+
+Why drop the quoting?
