@@ -1,15 +1,27 @@
-From: "smolck" <smolck@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libgccjit (for trying gccemacs)
-Date: Sun, 01 Mar 2020 14:18:15 +0000
-Message-ID: <75288.c593102327@nixpkgs.nixlore.dev>
-In-Reply-To: <75288@nixpkgs.nixlore.dev>
-References: <75288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soulseekqt: fix icons, change unpack method, update homepage, more generic appimage handling
+Date: Sun, 01 Mar 2020 15:07:10 +0000
+Message-ID: <75392.rc386115390@nixpkgs.nixlore.dev>
+In-Reply-To: <75392.patch.b979f51af485@nixpkgs.nixlore.dev>
+References: <75392@nixpkgs.nixlore.dev> <75392.patch.b979f51af485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75288#issuecomment-593102327
-X-GitHub-Login: smolck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75392#discussion_r386115390
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndreaCorallo Thanks for the info! Do you happen to know if there’s a way to tell the libgccjit configure where the header files (which are usually in `/usr/include`) it needs are? Since Nix doesn’t use that directory, I think we’ll either have to find a way to change that directory or use `buildFHSUserEnv` or something similar.
+> diff --git a/pkgs/applications/networking/p2p/soulseekqt/default.nix b/pkgs/applications/networking/p2p/soulseekqt/default.nix
+> @@ -14,46 +16,52 @@ mkDerivation rec {
+> [...]
+> +    cd $sourceRoot
+> +
+> +    # multiarch offset one-liner using same method as AppImage
+> +    offset=$(r2 *.AppImage -nn -Nqc "pfj.elf_header @ 0" |\
+> +      jq 'map({(.name): .value}) | add | .shoff + (.shnum * .shentsize)')
+> +
+> +    unsquashfs -o $offset *.AppImage
+> +    sourceRoot=squashfs-root
+
+this is very terse, what does this do and where is it the same method as AppImage for what?
