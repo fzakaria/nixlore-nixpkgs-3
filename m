@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: riot-web conf override broken
-Date: Sun, 01 Mar 2020 09:20:06 +0000
-Message-ID: <81416.c593074312@nixpkgs.nixlore.dev>
-In-Reply-To: <81416@nixpkgs.nixlore.dev>
-References: <81416@nixpkgs.nixlore.dev>
+Subject: Re: MEGAsync fails to build
+Date: Sun, 01 Mar 2020 09:27:39 +0000
+Message-ID: <81387.c593074975@nixpkgs.nixlore.dev>
+In-Reply-To: <81387@nixpkgs.nixlore.dev>
+References: <81387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81416#issuecomment-593074312
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81387#issuecomment-593074975
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the change intentionally broke compatibility; maybe this should not have been backported to stable. In any case you should rewrite the `conf` option in Nix or if you can't call `builtins.fromJSON` on it.
+Upstream issue: https://github.com/meganz/MEGAsync/issues/366
