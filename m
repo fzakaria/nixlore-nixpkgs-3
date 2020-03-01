@@ -1,81 +1,35 @@
-From: "Bignaux Ronan" <ronan@aimao.org>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sgt-puzzles: add desktop files
-Date: Sun, 01 Mar 2020 22:59:06 +0000
-Message-ID: <81472.patch.1841620b2374@nixpkgs.nixlore.dev>
-In-Reply-To: <81472@nixpkgs.nixlore.dev>
-References: <81472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: mention incompatible config change in release notes
+Date: Sun, 01 Mar 2020 23:11:02 +0000
+Message-ID: <81473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81472/commits/1841620b23744b8b832bc34a8f9be82667ea3621
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81473
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/sgt-puzzles/default.nix | 31 ++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
-index 8349be64264a..7ac32fa2d2fd 100644
---- a/pkgs/games/sgt-puzzles/default.nix
-+++ b/pkgs/games/sgt-puzzles/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, fetchurl, desktop-file-utils
- , gtk3, libX11
- , makeWrapper, pkgconfig, perl, autoreconfHook, wrapGAppsHook
- }:
-@@ -8,17 +8,19 @@ stdenv.mkDerivation rec {
-   version = "20191114.1c0c49d";
- 
-   src = fetchurl {
--   url = "http://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${version}.tar.gz";
--   sha256 = "01fi2f3w71bfbgcfr6gxdp5a9cxh4dshbflv83q2j5rxxs2ll870";
-+    url = "http://www.chiark.greenend.org.uk/~sgtatham/puzzles/puzzles-${version}.tar.gz";
-+    sha256 = "01fi2f3w71bfbgcfr6gxdp5a9cxh4dshbflv83q2j5rxxs2ll870";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook makeWrapper pkgconfig perl wrapGAppsHook ];
-+  nativeBuildInputs = [ autoreconfHook desktop-file-utils makeWrapper
-+    pkgconfig perl wrapGAppsHook ];
- 
-   buildInputs = [ gtk3 libX11 ];
- 
-   makeFlags = ["prefix=$(out)" "gamesdir=$(out)/bin"];
-+
-   preInstall = ''
--    mkdir -p "$out"/{bin,share/doc/sgtpuzzles}
-+    mkdir -p "$out"/{bin,share/doc/sgtpuzzles,share/icons/hicolor/48x48/apps}
-     cp gamedesc.txt LICENCE README "$out/share/doc/sgtpuzzles"
-   '';
-   # SGT Puzzles use generic names like net, map, etc.
-@@ -26,10 +28,27 @@ stdenv.mkDerivation rec {
-   # disambiguation
-   postInstall = ''
-     (
-+      currentSrc=$PWD
-       cd "$out"/bin ;
--      for i in *; do ln -s "$i" "sgt-puzzle-$i"; done
-+      for i in *; do
-+        ln -s "$i" "sgt-puzzle-$i"
-+
-+        install -Dm644 $currentSrc/icons/$i-48d24.png $out/share/icons/hicolor/48x48/apps/
-+
-+        # Generate/validate/install .desktop files.
-+        echo "[Desktop Entry]" > $i.desktop
-+        desktop-file-install --dir $out/share/applications \
-+          --set-key Type --set-value Application \
-+          --set-key Exec --set-value $i \
-+          --set-key Name --set-value $i \
-+          --set-key Comment --set-value "${meta.description}" \
-+          --set-key Categories --set-value LogicGame \
-+          --set-key Icon --set-value $i-48d24 $i.desktop
-+        rm $i.desktop
-+      done
-     )
-   '';
-+
-   preConfigure = ''
-     perl mkfiles.pl
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lX11"
+Mention the changes introduced in commit c9e5cca.
+
+GitHub: closes #81416
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81473
+base-commit: 619a095af0efa15631e311c98b56a015fdf4614b
