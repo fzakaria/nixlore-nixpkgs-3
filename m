@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.orderedset: 2.0.1 -> 2.0.3
-Date: Sun, 01 Mar 2020 10:47:56 +0000
-Message-ID: <81404.c593082487@nixpkgs.nixlore.dev>
-In-Reply-To: <81404@nixpkgs.nixlore.dev>
-References: <81404@nixpkgs.nixlore.dev>
+Subject: Re: riot-web conf override broken
+Date: Sun, 01 Mar 2020 11:02:03 +0000
+Message-ID: <81416.c593083769@nixpkgs.nixlore.dev>
+In-Reply-To: <81416@nixpkgs.nixlore.dev>
+References: <81416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81404#issuecomment-593082487
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81416#issuecomment-593083769
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look okay: https://github.com/simonpercivall/orderedset/blob/3ea350acfa3b698427e7950527d8cad15a3e8f2b/HISTORY.rst
+I liked the fact that I could simply copy/paste JSON into my config and edit it directly.
