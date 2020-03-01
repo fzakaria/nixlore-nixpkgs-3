@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipmitool: migrate to openssl 1.1
-Date: Sun, 01 Mar 2020 13:51:07 +0000
-Message-ID: <80987.c593099651@nixpkgs.nixlore.dev>
-In-Reply-To: <80987@nixpkgs.nixlore.dev>
-References: <80987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 1.9.5 -> 1.9.5c
+Date: Sun, 01 Mar 2020 14:08:22 +0000
+Message-ID: <80733.merged.1583071702@nixpkgs.nixlore.dev>
+In-Reply-To: <80733@nixpkgs.nixlore.dev>
+References: <80733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80987#issuecomment-593099651
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80733
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just waiting on this to build on darwin now.
-It appears @flokli and I have captured your PR @andir :rofl:
+Merged into master as 4583b8eaebed08bab5705c1b23a0fd2e580a89cd.
