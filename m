@@ -1,33 +1,33 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Sgt puzzles
-Date: Sun, 01 Mar 2020 23:32:33 +0000
-Message-ID: <81477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sgt-puzzles: change desktop icon to full path in desktop files.
+Date: Sun, 01 Mar 2020 23:32:34 +0000
+Message-ID: <81477.patch.ab98bf570fff@nixpkgs.nixlore.dev>
+In-Reply-To: <81477@nixpkgs.nixlore.dev>
+References: <81477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81477/commits/ab98bf570fff40b0999907e079158382597bc649
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@7c6f434c
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81477
-base-commit: 619a095af0efa15631e311c98b56a015fdf4614b
+ pkgs/games/sgt-puzzles/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/sgt-puzzles/default.nix b/pkgs/games/sgt-puzzles/default.nix
+index 7ac32fa2d2fd..f43450332732 100644
+--- a/pkgs/games/sgt-puzzles/default.nix
++++ b/pkgs/games/sgt-puzzles/default.nix
+@@ -42,8 +42,8 @@ stdenv.mkDerivation rec {
+           --set-key Exec --set-value $i \
+           --set-key Name --set-value $i \
+           --set-key Comment --set-value "${meta.description}" \
+-          --set-key Categories --set-value LogicGame \
+-          --set-key Icon --set-value $i-48d24 $i.desktop
++          --set-key Categories --set-value Game \
++          --set-key Icon --set-value $out/share/icons/hicolor/48x48/apps/$i-48d24 $i.desktop
+         rm $i.desktop
+       done
+     )
