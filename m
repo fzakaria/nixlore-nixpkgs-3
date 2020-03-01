@@ -1,19 +1,40 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iterm2: 3.0.14 -> 3.3.9 & fix build
-Date: Sun, 01 Mar 2020 18:07:10 +0000
-Message-ID: <81443.r366875866@nixpkgs.nixlore.dev>
-In-Reply-To: <81443@nixpkgs.nixlore.dev>
-References: <81443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riot-web: accept conf override as attrset and str
+Date: Sun, 01 Mar 2020 18:18:25 +0000
+Message-ID: <81452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81443#pullrequestreview-366875866
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81452
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Looks good, alltho I'm not sure if it's really worth maintaining impure packages in nixpkgs.
+c9e5cca changed the type from str to attrset, which broke some people's config.
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+GitHub: closes #81416
+
+@mguentner please test
+
+This probably needs to be back-ported.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81452
+base-commit: 74f5358f13f2421335e1dcea472c3a253c3f015d
