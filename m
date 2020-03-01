@@ -1,45 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-atk: 2.34.1 -> 2.34.2
-Date: Sun, 01 Mar 2020 21:50:48 +0000
-Message-ID: <81466.patch.deec2268c926@nixpkgs.nixlore.dev>
-In-Reply-To: <81466@nixpkgs.nixlore.dev>
-References: <81466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rss-bridge: init at 2020-02-26
+Date: Sun, 01 Mar 2020 21:56:27 +0000
+Message-ID: <81467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81466/commits/deec2268c9268f936aa9094c620cc145eb8ef18c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81467
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-atk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Add [rss-bridge](https://github.com/RSS-Bridge/rss-bridge).
 
-diff --git a/pkgs/development/libraries/at-spi2-atk/default.nix b/pkgs/development/libraries/at-spi2-atk/default.nix
-index f63a341e26ea..f16b38e3fd84 100644
---- a/pkgs/development/libraries/at-spi2-atk/default.nix
-+++ b/pkgs/development/libraries/at-spi2-atk/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-atk";
--  version = "2.34.1";
-+  version = "2.34.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "05ncp7s5nddjinffs26mcvpbd63vk1m3cv5y530p3plgfhqgjvbp";
-+    sha256 = "1w7l4xg00qx3dwhn0zaa64daiv5f073hdvjdxh0mrw7fw37264wh";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig ];
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "D-Bus bridge for Assistive Technology Service Provider Interface (AT-SPI) and Accessibility Toolkit (ATK)";
--    homepage = https://gitlab.gnome.org/GNOME/at-spi2-atk;
-+    homepage = "https://gitlab.gnome.org/GNOME/at-spi2-atk";
-     license = licenses.lgpl21Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.unix;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81467
+base-commit: 4bf857a0f2a0c63b924356c949c0def7c6bf7ae2
