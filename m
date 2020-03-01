@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raspberrypi-bootloader: support new firmware partition concept
-Date: Sat, 29 Feb 2020 15:41:19 +0000
-Message-ID: <67902.c592958029@nixpkgs.nixlore.dev>
-In-Reply-To: <67902@nixpkgs.nixlore.dev>
-References: <67902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nim packages
+Date: Sun, 01 Mar 2020 12:35:33 +0000
+Message-ID: <67878.c593092129@nixpkgs.nixlore.dev>
+In-Reply-To: <67878@nixpkgs.nixlore.dev>
+References: <67878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67902#issuecomment-592958029
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67878#issuecomment-593092129
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works fine for me. I wanted to verify that old installations (with `/boot` on a separate partition) would not be broken, but have never gotten a chance to test this.
+Can I just ask what is going to happen to this PR? It looks fairly complete and it would be a shame to see all that work not get merged.
