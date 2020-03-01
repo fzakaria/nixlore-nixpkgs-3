@@ -1,44 +1,33 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MATE: no screen lock after suspend
-Date: Sun, 01 Mar 2020 13:48:52 +0000
-Message-ID: <81434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] nixos/acme: backport #81369 and #81371
+Date: Sun, 01 Mar 2020 13:49:34 +0000
+Message-ID: <81435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81434
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When using the MATE desktop, the screen lock is not activated after suspending to RAM.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set `services.xserver.desktopManager.mate.enable = true;`
-2. Suspend the screen with `systemctl suspend`.
-3. Wake the screen up again.
+The issues addressed are also valid for 20.03. Backports #81369 and #81371.
 
-**Expected behavior**
-The screen lock should activate, asking the user to input their password.
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.106, NixOS, 19.09.2166.ce9f1aaa39e (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-19.09.2166.ce9f1aaa39e, u-20.09pre215033.ddc2f887f5f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs.mate
-# a list of nixos modules affected by the problem
-module: services.xserver.desktopManager.mate
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81434
+GitHub: https://github.com/NixOS/nixpkgs/pull/81435
+base-commit: 78414b688c3249c6a6136d2e3a85171c3114fdca
