@@ -1,33 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] nixos/acme: backport #81369 and #81371
-Date: Sun, 01 Mar 2020 13:49:34 +0000
-Message-ID: <81435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/acme: renew after rebuild and on boot
+Date: Sun, 01 Mar 2020 13:49:35 +0000
+Message-ID: <81435.patch.bbd9e39758ed@nixpkgs.nixlore.dev>
+In-Reply-To: <81435@nixpkgs.nixlore.dev>
+References: <81435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81435/commits/bbd9e39758edbf6f2f864f9d418ea6abce18b233
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes #81069
 
-The issues addressed are also valid for 20.03. Backports #81369 and #81371.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5ff9441471e4a63be0eb60632a26ad33f2a4afc3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81435
-base-commit: 78414b688c3249c6a6136d2e3a85171c3114fdca
+ nixos/modules/security/acme.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 238c18242c19..9e660b3d6a3b 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -294,6 +294,7 @@ in
+                   description = "Renew ACME Certificate for ${cert}";
+                   after = [ "network.target" "network-online.target" ];
+                   wants = [ "network-online.target" ];
++                  wantedBy = [ "multi-user.target" ];
+                   serviceConfig = {
+                     Type = "oneshot";
+                     # With RemainAfterExit the service is considered active even
