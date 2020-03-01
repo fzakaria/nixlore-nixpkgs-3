@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: add desktop files
-Date: Sun, 01 Mar 2020 23:18:07 +0000
-Message-ID: <81472.merged.1583104687@nixpkgs.nixlore.dev>
-In-Reply-To: <81472@nixpkgs.nixlore.dev>
-References: <81472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riot-web: mention incompatible config change in release notes
+Date: Sun, 01 Mar 2020 23:22:58 +0000
+Message-ID: <81473.r366896688@nixpkgs.nixlore.dev>
+In-Reply-To: <81473@nixpkgs.nixlore.dev>
+References: <81473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81472
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81473#pullrequestreview-366896688
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 987be8e52962d2dcaa0d58fe2a1644d380fd333e.
+Changes requested.
+
+Could you write a small example? People may not be familiar with the fact Nix can encode JSON.
+Also a mention of `builtins.fromJSON` would be helpful in case someone doesn't want to rewrite the configuration.
