@@ -1,16 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add bazel 1 for backwards compatibility
-Date: Sun, 01 Mar 2020 10:57:46 +0000
-Message-ID: <81033.c593083376@nixpkgs.nixlore.dev>
+Date: Sun, 01 Mar 2020 10:59:09 +0000
+Message-ID: <81033.c593083507@nixpkgs.nixlore.dev>
 In-Reply-To: <81033@nixpkgs.nixlore.dev>
 References: <81033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-593083376
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81033#issuecomment-593083507
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gvisor
-@GrahamcOfBorg build bazel_1
+*renamed it to bazel-1
