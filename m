@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: upgrade cargo fetcher and cargoSha256
-Date: Sun, 01 Mar 2020 00:55:22 +0000
-Message-ID: <81382.merged.1583024122@nixpkgs.nixlore.dev>
-In-Reply-To: <81382@nixpkgs.nixlore.dev>
-References: <81382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-pack: upgrade cargo fetcher and cargoSha256
+Date: Sun, 01 Mar 2020 00:55:57 +0000
+Message-ID: <81380.merged.1583024157@nixpkgs.nixlore.dev>
+In-Reply-To: <81380@nixpkgs.nixlore.dev>
+References: <81380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81380
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 702a8ee0288856740950543bdbe4607297d3ff73.
+Merged into master as e30d72c2da2aa805e21d0a5386a30eed8b43a1fd.
