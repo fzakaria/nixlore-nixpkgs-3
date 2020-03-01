@@ -1,26 +1,26 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iterm2: 3.0.14 -> 3.3.9 & fix build
-Date: Sun, 01 Mar 2020 18:59:37 +0000
-Message-ID: <81443.rc386131687@nixpkgs.nixlore.dev>
-In-Reply-To: <81443.rc386124039@nixpkgs.nixlore.dev>
-References: <81443@nixpkgs.nixlore.dev> <81443.rc386124039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: add policy routing config flag
+Date: Sun, 01 Mar 2020 19:01:03 +0000
+Message-ID: <81415.c593132207@nixpkgs.nixlore.dev>
+In-Reply-To: <81415@nixpkgs.nixlore.dev>
+References: <81415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81443#discussion_r386131687
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81415#issuecomment-593132207
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/iterm2/default.nix b/pkgs/applications/misc/iterm2/default.nix
-> @@ -1,31 +1,48 @@
->  { stdenv, fetchFromGitHub }:
->  
-> + /*
-> + This derivation is impure: it relies on an Xcode toolchain being installed
-> + and available in the expected place. The values of sandboxProfile
-> + are copied pretty directly from the MacVim derivation, which
-> + is also impure. In order to build you at least need the `build-use-chroot`
-> + option set to `relaxed` or set the `sandbox` option to `false`.
+Currently testing #81405 with this PR. It doesn't work... Though:
 
-@earksiinni Sorry about the confusion, I corrected my comment in a second commit.
+> depends on: `CONFIG_IP_ADVANCED_ROUTER`
+
+ * https://cateee.net/lkddb/web-lkddb/IP_MULTIPLE_TABLES.html
+
+```
+[samueldr@aarch64:~]$ zgrep 'IP_ADVANCED_ROUTER' /proc/config.gz 
+# CONFIG_IP_ADVANCED_ROUTER is not set
+```
+
+I'm waiting on a new build+test with that set.
