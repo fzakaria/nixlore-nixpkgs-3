@@ -1,35 +1,40 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lazygit: 0.14.3 -> 0.15.7
-Date: Sun, 01 Mar 2020 16:29:49 +0000
-Message-ID: <81446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lazygit: 0.14.3 -> 0.15.7
+Date: Sun, 01 Mar 2020 16:29:50 +0000
+Message-ID: <81446.patch.1869c8590e77@nixpkgs.nixlore.dev>
+In-Reply-To: <81446@nixpkgs.nixlore.dev>
+References: <81446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81446/commits/1869c8590e77c44d175f56eaf7c7c9bef83cb80e
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/jesseduffield/lazygit/releases/tag/v0.15.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/81446)
+ pkgs/development/tools/lazygit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/81446
-base-commit: 1e41aa803044f77802c6764bd8b77c92d1540914
+diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
+index aaccfe8ee762..37c6396e2e3a 100644
+--- a/pkgs/development/tools/lazygit/default.nix
++++ b/pkgs/development/tools/lazygit/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "lazygit";
+-  version = "0.14.3";
++  version = "0.15.7";
+ 
+   goPackagePath = "github.com/jesseduffield/lazygit";
+ 
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "jesseduffield";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "163d05081yrbnzvpkjd7knsl50pkqg9g22ncc2hi54i1i0h5pp80";
++    sha256 = "18scwla36bjpylha4fwis0aa333r14bavzd7xhx4677xgaz7l73j";
+   };
+ 
+   meta = with stdenv.lib; {
