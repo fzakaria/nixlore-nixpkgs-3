@@ -1,17 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sourcehut: include module
-Date: Wed, 26 Feb 2020 22:29:26 +0000
-Message-ID: <65109.c591677725@nixpkgs.nixlore.dev>
-In-Reply-To: <65109@nixpkgs.nixlore.dev>
-References: <65109@nixpkgs.nixlore.dev>
+Subject: Re: podman doesn't work well
+Date: Sun, 01 Mar 2020 14:34:50 +0000
+Message-ID: <65202.c593103989@nixpkgs.nixlore.dev>
+In-Reply-To: <65202@nixpkgs.nixlore.dev>
+References: <65202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65109#issuecomment-591677725
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65202#issuecomment-593103989
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.sr.ht/~eadwu/nixos-configuration/tree/master/nixops/sourcehut
+For some reason configuration files in `~/.config` often break and `podman` expects them in `/etc/containers`. So, I have started running podman in an FHS:
 
-Some configuration options might be missing in this PR.
+https://github.com/danieldk/nix-home/blob/master/overlays/20-podman.nix
+
+So far, so good...
