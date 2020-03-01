@@ -1,60 +1,51 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wf-recorder: 0.1 -> 0.2
-Date: Sun, 01 Mar 2020 17:37:40 +0000
-Message-ID: <81448.patch.31f2ff1d618b@nixpkgs.nixlore.dev>
-In-Reply-To: <81448@nixpkgs.nixlore.dev>
-References: <81448@nixpkgs.nixlore.dev>
+Subject: Sage build is broken
+Date: Sun, 01 Mar 2020 17:39:35 +0000
+Message-ID: <81449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81448/commits/31f2ff1d618ba7d8e16ffb210811c9c41f745c5d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81449
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/wf-recorder/default.nix             | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+**Describe the bug**
+Whenever I run:
 
-diff --git a/pkgs/applications/video/wf-recorder/default.nix b/pkgs/applications/video/wf-recorder/default.nix
-index d52a4a6ab9b9..ef98239f32f2 100644
---- a/pkgs/applications/video/wf-recorder/default.nix
-+++ b/pkgs/applications/video/wf-recorder/default.nix
-@@ -1,26 +1,29 @@
--{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, wayland, wayland-protocols
--, ffmpeg, x264, libpulseaudio
-+{ stdenv, fetchFromGitHub, meson, ninja, pkg-config, wayland, scdoc
-+, wayland-protocols, ffmpeg_4, x264, libpulseaudio, ocl-icd, opencl-headers
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "wf-recorder";
--  version = "0.1";
-+  version = "0.2";
- 
-   src = fetchFromGitHub {
-     owner = "ammen99";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1rl75r87ijja9mfyrwrsz8r4zvjnhm0103qmgyhq2phlrdpkks5d";
-+    sha256 = "1772hrd7j8b32y65x5c392kdijlcn13iqg9hrlagfar92102vsbf";
-   };
- 
--  nativeBuildInputs = [ meson ninja pkgconfig ];
--  buildInputs = [ wayland wayland-protocols ffmpeg x264 libpulseaudio ];
-+  nativeBuildInputs = [ meson ninja pkg-config wayland scdoc ];
-+  buildInputs = [
-+    wayland-protocols ffmpeg_4 x264 libpulseaudio ocl-icd opencl-headers
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "Utility program for screen recording of wlroots-based compositors";
--    homepage = https://github.com/ammen99/wf-recorder;
-+    inherit (src.meta) homepage;
-+    changelog = "https://github.com/ammen99/wf-recorder/releases/tag/v${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ CrazedProgrammer ];
-+    maintainers = with maintainers; [ primeos CrazedProgrammer ];
-     platforms = platforms.linux;
-   };
- }
+```bash
+nixos-rebuild switch --upgrade
+```
+
+with `sagemath` listed in `systemPackages` the sagemath package is rebuilt, even when the latest version of SageMath available (8.9) is installed on my system. This is very irritating given that SageMath's test suite uses up a lot of CPU and RAM and takes around half an hour to an hour to complete and that's assuming it's successful, it frequently fails to run successfully on my PC. 
+
+**To Reproduce**
+Steps to reproduce the behaviour:
+1. Add `sagemath` to /etc/nixos/configuration.nix under systemPackages.
+2. Run `nixos-rebuild switch --upgrade`
+3. After your system has been successfully upgraded run the above command again and if you're observing this bug you should find that nix-build attempts to build sagemath again, despite SageMath already being installed. 
+
+**Expected behaviour**
+I expected SageMath to only be built by Nix when it was a new install (i.e. right after I had added it to systemPackages) or when a new version of SageMath was out.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.22, NixOS, 20.09pre215183.7948e6785b4 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(fusion809): `"nixos-20.09pre215183.7948e6785b4, nixos-unstable"`
+ - channels(root): `"nixos-20.09pre215183.7948e6785b4, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos-unstable`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: sagemath
+# a list of nixos modules affected by the problem
+module: ?
+```
+(Not sure what 'module' to list above).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81449
