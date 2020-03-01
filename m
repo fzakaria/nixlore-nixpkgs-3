@@ -1,78 +1,32 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mlpack: init at 3.2.2
-Date: Sun, 01 Mar 2020 19:03:10 +0000
-Message-ID: <81456.patch.d15e7d946757@nixpkgs.nixlore.dev>
-In-Reply-To: <81456@nixpkgs.nixlore.dev>
-References: <81456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: add qtgraphicaleffects dependency
+Date: Sun, 01 Mar 2020 19:05:25 +0000
+Message-ID: <81457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81456/commits/d15e7d946757bf13d85f2a5460f87635080cef90
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81457
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mlpack/default.nix | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++-
- 2 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/mlpack/default.nix
+###### Motivation for this change
+I noticed this dep was missing looking at the application logs
 
-diff --git a/pkgs/development/libraries/mlpack/default.nix b/pkgs/development/libraries/mlpack/default.nix
-new file mode 100644
-index 000000000000..8d72df478fc8
---- /dev/null
-+++ b/pkgs/development/libraries/mlpack/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, fetchFromGitHub
-+, cmake, armadillo, boost, ensmallen
-+, enableOpenMP ? true }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mlpack";
-+  version = "3.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "mlpack";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0cazsm4gh23lsgdhq94cr8m27jnvdfyxavdvb26wzs1f859xqvhz";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ armadillo boost ensmallen ];
-+
-+  cmakeFlags = [ "-DUSE_OPENMP=${if enableOpenMP then "ON" else "OFF"}" ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "A scalable C++ machine learning library";
-+    homepage = "https://www.mlpack.org/";
-+    license = licenses.bsd3;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ eadwu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d09a2e9499a7..a1db8886adbf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1996,6 +1996,8 @@ in
- 
-   mlarchive2maildir = callPackage ../applications/networking/mailreaders/mlarchive2maildir { };
- 
-+  mlpack = callPackage ../development/libraries/mlpack {};
-+
-   monetdb = callPackage ../servers/sql/monetdb { };
- 
-   mons = callPackage ../tools/misc/mons {};
-@@ -4068,7 +4070,7 @@ in
-   pixd = callPackage ../tools/misc/pixd { };
- 
-   hey = callPackage ../tools/networking/hey { };
--  
-+
-   hhpc = callPackage ../tools/misc/hhpc { };
- 
-   hiera-eyaml = callPackage ../tools/system/hiera-eyaml { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81457
+base-commit: 096a00a7092fc495ab64279af1cccce297b4180b
