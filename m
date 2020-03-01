@@ -1,32 +1,21 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sentencepiece: split into multiple outputs, optional gperftools
-Date: Sun, 01 Mar 2020 15:09:19 +0000
-Message-ID: <81029.rc386115528@nixpkgs.nixlore.dev>
-In-Reply-To: <81029.rc386045081@nixpkgs.nixlore.dev>
-References: <81029@nixpkgs.nixlore.dev> <81029.rc386045081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-mfa: init at v0.0.12
+Date: Sun, 01 Mar 2020 17:00:41 +0000
+Message-ID: <80686.c593119161@nixpkgs.nixlore.dev>
+In-Reply-To: <80686@nixpkgs.nixlore.dev>
+References: <80686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81029#discussion_r386115528
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80686#issuecomment-593119161
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
-> @@ -6,10 +6,13 @@
-> [...]
->    nativeBuildInputs = [ pkgconfig ];
-> -  buildInputs = [ sentencepiece ];
-> +  buildInputs = [ sentencepiece.dev ];
->  
->    sourceRoot = "source/python";
-> +
-> +  # sentencepiece installs 'bin' output.
-> +  meta = builtins.removeAttrs sentencepiece.meta [ "outputsToInstall" ];
+> @jonringer who is they?
 
-If I remove that and inherit `meta` as-is, `meta.outputsToInstall` has an incorrect value of `[ "bin" ]` again. That's also the case when inheriting from `sentencepiece.dev`:
+they is upstream, the ones who created aws-mfa
 
-```
-nix-repl> sentencepiece.dev.meta.outputsToInstall  
-[ "bin" ]
-```
+> What's an `sdist` ?
+
+short for "source distribution", its one of the ways you can publish a package. A .whl file is a `bdist_wheel` format
