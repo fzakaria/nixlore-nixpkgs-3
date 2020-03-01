@@ -1,22 +1,27 @@
-From: "xbreak" <xbreak@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add NVIDIA licenses
-Date: Sat, 29 Feb 2020 11:25:51 +0000
-Message-ID: <76233.rc386021712@nixpkgs.nixlore.dev>
-In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
-References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
+Date: Sun, 01 Mar 2020 14:03:57 +0000
+Message-ID: <76180.rc386110721@nixpkgs.nixlore.dev>
+In-Reply-To: <76180.rc370966133@nixpkgs.nixlore.dev>
+References: <76180@nixpkgs.nixlore.dev> <76180.rc370966133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r386021712
-X-GitHub-Login: xbreak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r386110721
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
-> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
->      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
->      homepage = "https://developer.nvidia.com/cuda-toolkit";
->      platforms = [ "x86_64-linux" ];
-> -    license = licenses.unfree;
+> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  unpackPhase = ''
+> +    tar -xzf Linux_Pentablet_V1.3.0.0.tar.gz
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp Linux_Pentablet_V1.3.0.0/Pentablet_Driver Linux_Pentablet_V1.3.0.0/config.xml $out/bin
 
-Is there a precedence on whether modifying library metadata such as the dynamic section (i.e. `DT_RUNPATH`) constitutes a modification of the object code? I've tried finding an answer but couldn't find anything.
+the xml is a config file required to be next to the executable to run
