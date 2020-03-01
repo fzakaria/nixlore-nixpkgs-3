@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jabref: 3.8.1 -> 4.3.1
-Date: Fri, 28 Feb 2020 02:24:51 +0000
-Message-ID: <72423.c592279054@nixpkgs.nixlore.dev>
-In-Reply-To: <72423@nixpkgs.nixlore.dev>
-References: <72423@nixpkgs.nixlore.dev>
+Subject: Re: Doc: How to check that "all depending packages build"
+Date: Sun, 01 Mar 2020 18:23:34 +0000
+Message-ID: <72403.c593128082@nixpkgs.nixlore.dev>
+In-Reply-To: <72403@nixpkgs.nixlore.dev>
+References: <72403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72423#issuecomment-592279054
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72403#issuecomment-593128082
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v5 beta is available, FWIW: https://github.com/JabRef/jabref/releases/tag/v5.0-beta
-
-Java is bundled now, maybe customized, so seems more of a FHSenv or autopatchelf sort of thing-- not sure.  Anyone poked at this yet?
+I am not quite sure what's todo here. Checked the documentation and for me the section is pretty clear about how and when to do what. If you could maybe make a suggestion what and how you would improve the doc @davidak. Otherwise I'd suggest closing this issue.
