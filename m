@@ -1,29 +1,70 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] orca-c: init at git-2020-02-12
-Date: Mon, 02 Mar 2020 17:59:06 +0000
-Message-ID: <81547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] orca-c: init at git-2020-02-12
+Date: Mon, 02 Mar 2020 17:59:07 +0000
+Message-ID: <81547.patch.cfcf286c55eb@nixpkgs.nixlore.dev>
+In-Reply-To: <81547@nixpkgs.nixlore.dev>
+References: <81547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81547/commits/cfcf286c55ebc6d3730ff02a7ec5861dd5303585
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81547
-base-commit: 09dde57e93d010b786eed4796d53f34a6c6e3891
+ pkgs/applications/audio/orca-c/default.nix | 31 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/audio/orca-c/default.nix
+
+diff --git a/pkgs/applications/audio/orca-c/default.nix b/pkgs/applications/audio/orca-c/default.nix
+new file mode 100644
+index 000000000000..6c7f78d183b7
+--- /dev/null
++++ b/pkgs/applications/audio/orca-c/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, ncurses, portmidi }:
++stdenv.mkDerivation {
++  pname = "orca-c";
++
++  version = "git-2020-02-12";
++
++  src = fetchFromGitHub {
++    owner = "hundredrabbits";
++    repo = "Orca-c";
++    rev = "c6d981d35bb7b93b9b43e1920d45a71f00328dd3";
++    sha256 = "00hmjcadv4w0y4ixbys8c6w43lcma48arjhikjr55grz9krlvwqa";
++  };
++
++  buildInputs = [ ncurses portmidi ];
++
++  patchPhase = ''
++    patchShebangs tool
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install build/orca $out/bin/orca
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Orca is an esoteric programming language designed to quickly create procedural sequencers.";
++    homepage = "https://github.com/hundredrabbits/Orca-c";
++    license = licenses.mit;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9426c0f60f0..44732be8f13a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20896,6 +20896,8 @@ in
+     inherit (pkgs) pkgconfig;
+   };
+ 
++  orca-c = callPackage ../applications/audio/orca-c {};
++
+   osm2xmap = callPackage ../applications/misc/osm2xmap {
+     libyamlcpp = libyamlcpp_0_3;
+   };
