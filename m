@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.17 -> 1.18
-Date: Mon, 02 Mar 2020 17:01:09 +0000
-Message-ID: <80599.c593506082@nixpkgs.nixlore.dev>
-In-Reply-To: <80599@nixpkgs.nixlore.dev>
-References: <80599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sentencepiece: split into multiple outputs, optional gperftools
+Date: Mon, 02 Mar 2020 17:04:07 +0000
+Message-ID: <81029.rc386524467@nixpkgs.nixlore.dev>
+In-Reply-To: <81029.rc386045081@nixpkgs.nixlore.dev>
+References: <81029@nixpkgs.nixlore.dev> <81029.rc386045081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80599#issuecomment-593506082
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81029#discussion_r386524467
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gsasl` now has a `Segmentation fault` in a test, reproducibly, blocking the channels.  [Example log](https://hydra.nixos.org/build/113833908#tabs-summary). (bisected)   Updating `gsasl` to latest stable (1.8.1) didn't help for me.
+> diff --git a/pkgs/development/python-modules/sentencepiece/default.nix b/pkgs/development/python-modules/sentencepiece/default.nix
+> @@ -6,10 +6,13 @@
+> [...]
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ sentencepiece ];
+> +  buildInputs = [ sentencepiece.dev ];
+>  
+>    sourceRoot = "source/python";
+> +
+> +  # sentencepiece installs 'bin' output.
+> +  meta = builtins.removeAttrs sentencepiece.meta [ "outputsToInstall" ];
+
+oh, I didn't realize multiple outputs did this... hmm
