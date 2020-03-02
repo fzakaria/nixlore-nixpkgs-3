@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Fri, 28 Feb 2020 22:49:09 +0000
-Message-ID: <61202.c592764947@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Mon, 02 Mar 2020 09:16:44 +0000
+Message-ID: <61253.c593301009@nixpkgs.nixlore.dev>
+In-Reply-To: <61253@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-592764947
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-593301009
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer This needs a rebase :)
+@tbenst tensorflow should be fixed on master now.
