@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.dash*: bump
-Date: Mon, 02 Mar 2020 15:55:22 +0000
-Message-ID: <81489.c593472633@nixpkgs.nixlore.dev>
-In-Reply-To: <81489@nixpkgs.nixlore.dev>
-References: <81489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] tensorflow: 1.15.0 -> 1.15.1
+Date: Mon, 02 Mar 2020 16:05:25 +0000
+Message-ID: <81495.rc386486623@nixpkgs.nixlore.dev>
+In-Reply-To: <81495.rc386368576@nixpkgs.nixlore.dev>
+References: <81495@nixpkgs.nixlore.dev> <81495.rc386368576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81489#issuecomment-593472633
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81495#discussion_r386486623
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.dash python27Packages.dash-core-components python27Packages.dash-renderer python27Packages.dash-table python37Packages.dash python37Packages.dash-core-components python37Packages.dash-renderer python37Packages.dash-table python38Packages.dash python38Packages.dash-core-components python38Packages.dash-renderer python38Packages.dash-table
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6573,7 +6573,7 @@ in {
+>      cudatoolkit = pkgs.cudatoolkit_10;
+>      cudnn = pkgs.cudnn_cudatoolkit_10;
+>      nccl = pkgs.nccl_cudatoolkit_10;
+> -    openssl = pkgs.openssl_1_0_2;
+> +    openssl = pkgs.openssl_1_1;
+
+What’s the policy since this is a cherry pick of a commit in master?
