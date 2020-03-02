@@ -1,17 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/networkd: add RoutingPolicyRules-related options
-Date: Mon, 02 Mar 2020 01:18:20 +0000
-Message-ID: <81405.r366909201@nixpkgs.nixlore.dev>
-In-Reply-To: <81405@nixpkgs.nixlore.dev>
-References: <81405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CPAN: fix build, patch url content has changed
+Date: Mon, 02 Mar 2020 01:23:19 +0000
+Message-ID: <81480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81405#pullrequestreview-366909201
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81480
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ZHF: #80379
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+The LoadBlessed patch in https://github.com/NixOS/nixpkgs/pull/80471 was included from a GitHub PR without a commit reference, and the contents have changed.
+
+Updated the patch from the merged PR, and stored as a file.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81480
+base-commit: 96b7367491c977be29e4e1c68f08707a8829ae7b
