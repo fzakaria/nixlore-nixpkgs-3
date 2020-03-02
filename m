@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.7.14 -> 1.7.21
-Date: Mon, 02 Mar 2020 15:54:47 +0000
-Message-ID: <80824.r367311039@nixpkgs.nixlore.dev>
-In-Reply-To: <80824@nixpkgs.nixlore.dev>
-References: <80824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmms: 1.2.0-rc7 -> 1.2.1
+Date: Mon, 02 Mar 2020 15:55:03 +0000
+Message-ID: <80789.merged.1583164503@nixpkgs.nixlore.dev>
+In-Reply-To: <80789@nixpkgs.nixlore.dev>
+References: <80789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80824#pullrequestreview-367311039
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80789
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and run with nix-review. Being a bugfix release it makes sense to target 20.03 and 19.09.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 5ecf20ff8f8ed58f2f7cda311186890ba0d1e881.
