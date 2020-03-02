@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] qt5.qtbase: backport cmake macro fix
-Date: Mon, 02 Mar 2020 17:33:09 +0000
-Message-ID: <80963.closed.1583170389@nixpkgs.nixlore.dev>
-In-Reply-To: <80963@nixpkgs.nixlore.dev>
-References: <80963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions: cleanup
+Date: Mon, 02 Mar 2020 19:02:12 +0000
+Message-ID: <80863.merged.1583175732@nixpkgs.nixlore.dev>
+In-Reply-To: <80863@nixpkgs.nixlore.dev>
+References: <80863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80963
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80863
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0eb7bd28dd7a2874afa63259ce55bd6449c512a5.
