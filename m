@@ -1,24 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/knot: add keyFiles option
-Date: Sun, 01 Mar 2020 20:22:17 +0000
-Message-ID: <79266.rc386137471@nixpkgs.nixlore.dev>
-In-Reply-To: <79266.rc376701741@nixpkgs.nixlore.dev>
-References: <79266@nixpkgs.nixlore.dev> <79266.rc376701741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
+Date: Mon, 02 Mar 2020 11:46:46 +0000
+Message-ID: <79532.c593363883@nixpkgs.nixlore.dev>
+In-Reply-To: <79532@nixpkgs.nixlore.dev>
+References: <79532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79266#discussion_r386137471
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-593363883
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-> @@ -5,14 +5,16 @@ with lib;
->  let
->    cfg = config.services.knot;
->  
-> -  configFile = pkgs.writeText "knot.conf" cfg.extraConfig;
-> -  socketFile = "/run/knot/knot.sock";
-> +  configFile = pkgs.writeTextFile {
+@fpletz any reasons against merging this (and backporting at least 44e289f93bcf6d04c3eab231bac57dade06fc0c6 to 20.03)?
 
-It didn't really go the way I imagined, but let's continue on https://github.com/NixOS/nixpkgs/pull/81460
+If not, I'll merge this later today and backport 44e289f93bcf6d04c3eab231bac57dade06fc0c6.
