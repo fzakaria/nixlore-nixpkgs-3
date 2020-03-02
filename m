@@ -1,24 +1,77 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Update Haskell package set to LTS 15.2 (plus other fixes)
-Date: Mon, 02 Mar 2020 17:23:13 +0000
-Message-ID: <81543@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] haskellPackages.pantry: get building with ghc882
+Date: Mon, 02 Mar 2020 17:23:14 +0000
+Message-ID: <81543.patch.2610d5e76203@nixpkgs.nixlore.dev>
+In-Reply-To: <81543@nixpkgs.nixlore.dev>
+References: <81543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543/commits/2610d5e762030a3cb53168eb42527b4855a2f72e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-03-06 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). You can watch this live on Twitch at https://www.twitch.tv/peti343.
-
-## TODO
-
-- [x] Process https://github.com/notifications/beta?query=repo%3ANixOS%2Fcabal2nix.
-- [x] Try to revive `haskell-ci` build.
-- [ ] Try running `krank` on our override files.
-- [ ] https://github.com/NixOS/docker/pull/13
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81543
-base-commit: cc0cc392cb9d54e446bd9ece6a8dac064f892681
+ .../haskell-modules/configuration-common.nix  | 23 +++++++++++++++++++
+ .../configuration-hackage2nix.yaml            |  1 -
+ .../haskell-modules/hackage-packages.nix      |  2 --
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0901af4e7b31..0e7aa40272ef 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1401,4 +1401,27 @@ self: super: {
+   # https://github.com/bergmark/feed/issues/43
+   feed = dontCheck super.feed;
+ 
++  pantry = appendPatches super.pantry [
++    # Pantry has been updated for ghc-8.8 upstream, but there hasn't been a
++    # release yet with this patch. This can probably be removed when a
++    # version of pantry is released after 0.2.0.0.
++    # https://github.com/commercialhaskell/pantry/pull/6
++    (pkgs.fetchpatch {
++      url = "https://github.com/commercialhaskell/pantry/pull/6.diff";
++      sha256 = "0aml06jshpjh3aiscs5av7y33m3d6s6x5pzdvh7pky476izfg87k";
++      excludes = [
++        ".azure/azure-linux-template.yml"
++        ".azure/azure-osx-template.yml"
++        ".azure/azure-windows-template.yml"
++        "package.yaml"
++        "pantry.cabal"
++        "stack-lts-11.yaml"
++        "stack-lts-12.yaml"
++        "stack-nightly.yaml"
++        "stack-windows.yaml"
++        "stack.yaml"
++      ];
++    })
++  ];
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 42223a656f80..5dc173ae6325 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8026,7 +8026,6 @@ broken-packages:
+   - pangraph
+   - panpipe
+   - pansite
+-  - pantry
+   - pantry-tmp
+   - papa
+   - papa-base
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 7f596626cde3..b2775227fb95 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -181165,8 +181165,6 @@ self: {
+        ];
+        description = "Content addressable Haskell package management";
+        license = stdenv.lib.licenses.bsd3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "pantry-tmp" = callPackage
