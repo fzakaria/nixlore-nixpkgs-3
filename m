@@ -1,31 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] all-cabal-hashes: update to Hackage at 2020-03-06T12:35:04Z
-Date: Mon, 02 Mar 2020 17:23:30 +0000
-Message-ID: <81543.patch.4c791cb15aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] haskell-binary-instances: disable test suite to avoid spurious failures
+Date: Mon, 02 Mar 2020 17:23:31 +0000
+Message-ID: <81543.patch.46a81f9a15c5@nixpkgs.nixlore.dev>
 In-Reply-To: <81543@nixpkgs.nixlore.dev>
 References: <81543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543/commits/4c791cb15aba0a13bd0f749b8976461bdd198f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543/commits/46a81f9a15c52b2391b45bd3b24432dc547209d4
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 5c2f71bf2f77..96617bb0f278 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 37f604792510..123493a7694b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1450,4 +1450,7 @@ self: super: {
+   # https://github.com/serokell/nixfmt/pull/62
+   nixfmt = doJailbreak super.nixfmt;
  
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/3ff0be5c9ee1ead33e07158b9a4a579fa2fb7a7f.tar.gz";
--  sha256 = "15jqdjxyzcmg50zvl7szv6s2zi4k82as5wi6mkiwwpbdricg50pl";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/fcb0ed924c8504d54870d6dc2092b9dab8305732.tar.gz";
-+  sha256 = "0b7dxgj40y9svddrx14scnxls20ww4f717zhz3lwigb16dm4crpi";
- }
++  # https://github.com/phadej/binary-orphans/issues/45
++  binary-instances = dontCheck super.binary-instances;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
