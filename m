@@ -1,33 +1,17 @@
-From: "Vincent Laporte" <vbgl@users.noreply.github.com>
+From: "LBensman" <LBensman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] acgtk: split name into pname & version
-Date: Mon, 02 Mar 2020 17:07:46 +0000
-Message-ID: <81539.patch.940f92bce546@nixpkgs.nixlore.dev>
-In-Reply-To: <81539@nixpkgs.nixlore.dev>
-References: <81539@nixpkgs.nixlore.dev>
+Subject: Re: Referencing anything in `pkgs.pkgsMusl` causes hours-long build.
+Date: Mon, 02 Mar 2020 17:08:28 +0000
+Message-ID: <81137.c593509678@nixpkgs.nixlore.dev>
+In-Reply-To: <81137@nixpkgs.nixlore.dev>
+References: <81137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81539/commits/940f92bce54609599610196ba4d1019d9a17556f
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81137#issuecomment-593509678
+X-GitHub-Login: LBensman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Jon <jonringer@users.noreply.github.com>
----
- pkgs/applications/science/logic/acgtk/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+@FRidh, I'm not familiar with hydra and its configurations, so I'm not sure what you're trying to say with the cross-trunk link, nor what do you mean by not gated channels, nor which stdenv for which master?
 
-diff --git a/pkgs/applications/science/logic/acgtk/default.nix b/pkgs/applications/science/logic/acgtk/default.nix
-index 33e57f6731f3..b7dc95712476 100644
---- a/pkgs/applications/science/logic/acgtk/default.nix
-+++ b/pkgs/applications/science/logic/acgtk/default.nix
-@@ -2,7 +2,8 @@
- 
- stdenv.mkDerivation {
- 
--  name = "acgtk-1.5.1";
-+  pname = "acgtk";
-+  version = "1.5.1";
- 
-   src = fetchurl {
-     url = https://acg.loria.fr/software/acg-1.5.1-20191113.tar.gz;
+I've been working with setup that someone else has created for our build/development environment, but otherwise I (still) have somewhat limited knowledge of nix.  I've poked around to more-or-less understand our setup, but not enough to understand your references above.  Can you please clarify what you mean?
