@@ -1,23 +1,36 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] glimpse: init at 0.1.2
-Date: Mon, 02 Mar 2020 22:46:56 +0000
-Message-ID: <81563.rc386697734@nixpkgs.nixlore.dev>
-In-Reply-To: <81563.rc386695419@nixpkgs.nixlore.dev>
-References: <81563@nixpkgs.nixlore.dev> <81563.rc386695419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchpatch: Allow using base64-encoded hash
+Date: Mon, 02 Mar 2020 22:58:02 +0000
+Message-ID: <81564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81563#discussion_r386697734
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81564
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/ufraw/default.nix b/pkgs/applications/graphics/ufraw/default.nix
-> @@ -60,7 +60,7 @@ stdenv.mkDerivation {
->    ] ++ stdenv.lib.optional withGimpPlugin "--with-gimp";
->  
->    postInstall = stdenv.lib.optionalString withGimpPlugin ''
-> -    moveToOutput "lib/gimp" "$gimpPlugin"
-> +    moveToOutput ${gimp.targetPluginDir} "$gimpPlugin"
+###### Motivation for this change
+Nix now returns base64-encoded SRI hashes on hash mismatch. Usually, people copy the returned hashes in TOFU fashion but since base64-encoded strings can contain slashes, they often broke our use of them for temporary file name.
 
-sure
+Escaping them should prevent the failures.
+
+Partially supersedes https://github.com/NixOS/nixpkgs/pull/79987
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81564
+base-commit: ac75010d336f0af3b88db3bb3313aa2b528a5286
