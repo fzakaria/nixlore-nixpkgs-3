@@ -1,33 +1,36 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <mathias.schreck@joyn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sam-cli: 0.41.0 -> 0.43.0
-Date: Mon, 02 Mar 2020 16:26:04 +0000
-Message-ID: <81535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sam-cli: 0.41.0 -> 0.43.0
+Date: Mon, 02 Mar 2020 16:26:05 +0000
+Message-ID: <81535.patch.b97e6203a248@nixpkgs.nixlore.dev>
+In-Reply-To: <81535@nixpkgs.nixlore.dev>
+References: <81535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81535/commits/b97e6203a2480f0b1d87973ef7c8385e2c5ed0c6
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Release Notes](https://github.com/awslabs/aws-sam-cli/releases/tag/v0.43.0)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81535
-base-commit: 70325e63d8a056f8efaab1e47992eb15d2c62232
+ pkgs/development/tools/aws-sam-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index f5a5d0e65d65..38fd32f38b65 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -30,11 +30,11 @@ with py.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "aws-sam-cli";
+-  version = "0.41.0";
++  version = "0.43.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1v21bhylys1mvrsvxqw88cvghl6s46hdni52xn661bbn4byrrv3b";
++    sha256 = "0v852636chil5n4cjqjvh29hhik881pkljs64jy5jiznbrph9ryr";
+   };
+ 
+   # Tests are not included in the PyPI package
