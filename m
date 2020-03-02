@@ -1,16 +1,16 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fprintd, libfprint : update to 1.90.1
-Date: Mon, 02 Mar 2020 11:45:43 +0000
-Message-ID: <75435.c593363489@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2020 12:16:29 +0000
+Message-ID: <75435.c593374171@nixpkgs.nixlore.dev>
 In-Reply-To: <75435@nixpkgs.nixlore.dev>
 References: <75435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#issuecomment-593363489
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75435#issuecomment-593374171
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Elyhaka I'm still not clear about you mean by broken path. Does that mean your packaging work on current build but will fail in the future because the way you package would be broken?
-On my side it's working too.
+@LEXUGE If I refer to the issue you opened, it seems that the storage path has the format `path1:path2` on your system. I'm not sure why it did this on your system to be honest.
+Upstream is working on this support for version `2.0`.
