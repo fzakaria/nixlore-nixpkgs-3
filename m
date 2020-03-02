@@ -1,33 +1,48 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] pkgs/bazel*: Fix path to update-srcDeps.py
-Date: Mon, 02 Mar 2020 12:14:45 +0000
-Message-ID: <81513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/bazel*: Fix path to update-srcDeps.py
+Date: Mon, 02 Mar 2020 12:14:46 +0000
+Message-ID: <81513.patch.8a5661161ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <81513@nixpkgs.nixlore.dev>
+References: <81513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81513/commits/8a5661161ea576ce77594488f1804843d2c7c1d7
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Otherwise, the -small channel fails on the tarball output.
 
-The -small jobset fails.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0723bf3b72eb53103f7c003e0e23eafcefb77a29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81513
-base-commit: 87fc21d6c8a440a011ad92e981d459937f027ce8
+ .../tools/build-managers/bazel/bazel-latest/default.nix         | 2 +-
+ pkgs/development/tools/build-managers/bazel/bazel_1/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-latest/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-latest/default.nix
+index 7dd69a101a9a..7fa7b9737b30 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-latest/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-latest/default.nix
+@@ -289,7 +289,7 @@ stdenv.mkDerivation rec {
+     #!${runtimeShell}
+     cat ${runCommand "bazel-deps.json" {} ''
+         ${unzip}/bin/unzip ${src} WORKSPACE
+-        ${python3}/bin/python3 ${./update-srcDeps.py} ./WORKSPACE > $out
++        ${python3}/bin/python3 ${../update-srcDeps.py} ./WORKSPACE > $out
+     ''} > ${builtins.toString ./src-deps.json}
+   '';
+ 
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_1/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_1/default.nix
+index 2844eb4aec41..ffb5714631ca 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_1/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_1/default.nix
+@@ -290,7 +290,7 @@ stdenv.mkDerivation rec {
+     #!${runtimeShell}
+     cat ${runCommand "bazel-deps.json" {} ''
+         ${unzip}/bin/unzip ${src} WORKSPACE
+-        ${python3}/bin/python3 ${./update-srcDeps.py} ./WORKSPACE > $out
++        ${python3}/bin/python3 ${../update-srcDeps.py} ./WORKSPACE > $out
+     ''} > ${builtins.toString ./src-deps.json}
+   '';
+ 
