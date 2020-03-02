@@ -1,45 +1,45 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.dash-table: 4.6.0 -> 4.6.1
-Date: Mon, 02 Mar 2020 07:28:19 +0000
-Message-ID: <81489.patch.d4c8e73729ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.dash-renderer: 1.2.3 -> 1.2.4
+Date: Mon, 02 Mar 2020 07:28:20 +0000
+Message-ID: <81489.patch.464e48faa447@nixpkgs.nixlore.dev>
 In-Reply-To: <81489@nixpkgs.nixlore.dev>
 References: <81489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81489/commits/d4c8e73729ea8933f6165081119b6c6eebb63419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81489/commits/464e48faa4473939474755c9dd86c1d3f3ce726b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dash-table/default.nix | 6 +++---
+ pkgs/development/python-modules/dash-renderer/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dash-table/default.nix b/pkgs/development/python-modules/dash-table/default.nix
-index 4a9a6c42ff48..3a0e0c401768 100644
---- a/pkgs/development/python-modules/dash-table/default.nix
-+++ b/pkgs/development/python-modules/dash-table/default.nix
+diff --git a/pkgs/development/python-modules/dash-renderer/default.nix b/pkgs/development/python-modules/dash-renderer/default.nix
+index 97942a13043b..d009ce192d7b 100644
+--- a/pkgs/development/python-modules/dash-renderer/default.nix
++++ b/pkgs/development/python-modules/dash-renderer/default.nix
 @@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "dash_table";
--  version = "4.6.0";
-+  version = "4.6.1";
+   pname = "dash_renderer";
+-  version = "1.2.3";
++  version = "1.2.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "01wzac09ac6nr27if1liaxafzdf67x00vw1iq5vaad1147rdh36k";
-+    sha256 = "0xwwkp7zsmrcnl3fswm5f319cxk7hk4dzacvfsarll2b47rmm434";
+-    sha256 = "1ccsykv24dz9xj24106aaj7f0w7x7sv7mamjbx0m6k0wyhh58vw1";
++    sha256 = "1w6mpmvfj6nv5rdzikwc7wwhrgscbh50d0azzydhsa9jccxvkakl";
    };
  
    # No tests in archive
 @@ -17,7 +17,7 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     description = "A First-Class Interactive DataTable for Dash";
--    homepage = https://dash.plot.ly/datatable;
-+    homepage = "https://dash.plot.ly/datatable";
+     description = "Renderer for the Dash framework";
+-    homepage = https://dash.plot.ly/;
++    homepage = "https://dash.plot.ly/";
      license = licenses.mit;
      maintainers = [ maintainers.antoinerg ];
    };
