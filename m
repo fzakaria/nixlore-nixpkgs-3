@@ -1,40 +1,31 @@
-From: "Jeffry Molanus" <jeffry.molanus@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.libvirt: 0.5.1 -> 0.6.1
-Date: Mon, 02 Mar 2020 09:35:41 +0000
-Message-ID: <81497.patch.c1b5cfe26783@nixpkgs.nixlore.dev>
-In-Reply-To: <81497@nixpkgs.nixlore.dev>
-References: <81497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vmfs-tools: minor cleanup
+Date: Mon, 02 Mar 2020 09:43:09 +0000
+Message-ID: <81498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81497/commits/c1b5cfe26783ec0483be8cfa8ec6ec3e94d31f34
-X-GitHub-Login: gila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81498
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/libvirt/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Move a few things to buildInputs where they belong and install documentation.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-index 23c4f4bfa8b3..40a6bb11c7da 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-@@ -19,7 +19,7 @@
- 
- buildGoPackage rec {
-   pname = "terraform-provider-libvirt";
--  version = "0.5.1";
-+  version = "0.6.1";
- 
-   goPackagePath = "github.com/dmacvicar/terraform-provider-libvirt";
- 
-@@ -27,7 +27,7 @@ buildGoPackage rec {
-     owner = "dmacvicar";
-     repo = "terraform-provider-libvirt";
-     rev = "v${version}";
--    sha256 = "0shnj5byqj3qzyqniiy1dcygd8xw1h2bx9z6mgcydw8k64fkm4bw";
-+    sha256 = "1l2n97nj6g44n7bhnbjwmv36xi6754p4iq2qnpkdh39x4384a0zz";
-   };
- 
-   buildInputs = [ libvirt pkgconfig makeWrapper ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81498
+base-commit: 34296980d1b35ad40752fe9330f9814ba2186428
