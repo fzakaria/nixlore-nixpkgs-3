@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
-Date: Mon, 02 Mar 2020 10:02:11 +0000
-Message-ID: <80812.c593321398@nixpkgs.nixlore.dev>
-In-Reply-To: <80812@nixpkgs.nixlore.dev>
-References: <80812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLayeredImage: Allow empty store, no paths to add
+Date: Mon, 02 Mar 2020 13:03:38 +0000
+Message-ID: <80921.c593390860@nixpkgs.nixlore.dev>
+In-Reply-To: <80921@nixpkgs.nixlore.dev>
+References: <80921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#issuecomment-593321398
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80921#issuecomment-593390860
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks again @erikarvstedt . PR should be ready now.
+This also solves https://github.com/hercules-ci/arion/issues/91 according to manveru.
