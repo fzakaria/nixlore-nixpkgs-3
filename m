@@ -1,33 +1,44 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.nixfmt: Unbreak
-Date: Mon, 02 Mar 2020 11:05:51 +0000
-Message-ID: <81504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.nixfmt: Unbreak
+Date: Mon, 02 Mar 2020 11:05:52 +0000
+Message-ID: <81504.patch.11454b29e358@nixpkgs.nixlore.dev>
+In-Reply-To: <81504@nixpkgs.nixlore.dev>
+References: <81504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81504/commits/11454b29e35806931746fbcf3e420aa9c0bdcaea
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unbreak `nixfmt`, which needs some upper version bounds relaxed (serokell/nixfmt#62).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81504
-base-commit: c7670248f7ff3c3e31a5d092ce4246e6cabc1cfd
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1543a15227f8..38eb035e9c77 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1443,4 +1443,7 @@ self: super: {
+     })
+   ];
+ 
++  # https://github.com/serokell/nixfmt/pull/62
++  nixfmt = doJailbreak super.nixfmt;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index ccabe8ae8180..1ebb27005d32 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -7802,7 +7802,6 @@ broken-packages:
+   - nix-eval
+   - nix-freeze-tree
+   - nix-tools
+-  - nixfmt
+   - nixfromnpm
+   - nixpkgs-update
+   - nkjp
