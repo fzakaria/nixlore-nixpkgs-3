@@ -1,28 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cocotb: 1.2.0 -> 1.3.0
-Date: Mon, 02 Mar 2020 16:57:17 +0000
-Message-ID: <81417.c593504148@nixpkgs.nixlore.dev>
-In-Reply-To: <81417@nixpkgs.nixlore.dev>
-References: <81417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python: add pythonRemoveTestsDirHook
+Date: Mon, 02 Mar 2020 16:59:24 +0000
+Message-ID: <81538.c593505191@nixpkgs.nixlore.dev>
+In-Reply-To: <81538@nixpkgs.nixlore.dev>
+References: <81538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81417#issuecomment-593504148
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81538#issuecomment-593505191
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change
-```
-homepage = https://github.com/cocotb/cocotb;
-```
-to
-```
-homepage = "https://github.com/cocotb/cocotb";
-```
+@jonringer I recently implemented the same fix for poetry2nix as a hook: https://github.com/nix-community/poetry2nix/blob/master/hooks/fixup-hook.sh.
 
-:)
-
-otherwise LGTM
-
-https://github.com/NixOS/rfcs/pull/45
+It's better as a hook in regards to overrides.
