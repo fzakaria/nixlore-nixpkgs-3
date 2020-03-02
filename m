@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zerotierone: prevent systemd from changing MAC address
-Date: Mon, 02 Mar 2020 04:18:38 +0000
-Message-ID: <77405.c593211109@nixpkgs.nixlore.dev>
-In-Reply-To: <77405@nixpkgs.nixlore.dev>
-References: <77405@nixpkgs.nixlore.dev>
+Subject: Re: package request: Glimpse (re-branding of GIMP)
+Date: Mon, 02 Mar 2020 22:36:40 +0000
+Message-ID: <77157.c593659612@nixpkgs.nixlore.dev>
+In-Reply-To: <77157@nixpkgs.nixlore.dev>
+References: <77157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77405#issuecomment-593211109
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77157#issuecomment-593659612
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes
-
-Basically, check out the branch, `git cherry-pick -x <original hash>`, and open a PR against the branch.
+as promised, i created a [pull request](https://github.com/NixOS/nixpkgs/pull/81563) once a release tarball became available (via https://github.com/glimpse-editor/Glimpse/issues/242)
