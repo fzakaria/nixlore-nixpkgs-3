@@ -1,15 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "LBensman" <LBensman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin: 1.14.0 -> 2.1.0
-Date: Mon, 02 Mar 2020 22:31:24 +0000
-Message-ID: <81278.c593657799@nixpkgs.nixlore.dev>
-In-Reply-To: <81278@nixpkgs.nixlore.dev>
-References: <81278@nixpkgs.nixlore.dev>
+Subject: Re: Referencing anything in `pkgs.pkgsMusl` causes hours-long build.
+Date: Mon, 02 Mar 2020 22:35:06 +0000
+Message-ID: <81137.c593659072@nixpkgs.nixlore.dev>
+In-Reply-To: <81137@nixpkgs.nixlore.dev>
+References: <81137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278#issuecomment-593657799
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81137#issuecomment-593659072
+X-GitHub-Login: LBensman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since there seem to be many people who are very interested in keeping it working, it would be nice if some of them could add themselves as additional maintainers. Due to time constraints maintaining it isn't a very high priority for me personally right now.
+@matthewbauer, Ah, if I understand correctly what you're saying, it would get pre-built if it were a cross-compilation definition (run in one architecture and target a different one for output), but b/c its same architecture, it's not part of that cross-trunk job?
+
+Yes, I think just building `pkgsMusl.stdenv` should get most of those long-compiling dependent derivations taken care of where one could just build their final target(s) directly.
+
+The only other thing I'd suggest including with `pkgsMusl.stdenv` is `pkgsMusl.llvmPackages_latest` to include not just gcc-based toolchain, but clang/llvm toolchain as well so that environment is ready for both (as many use clang for C/C++ compilation).  But if clang/llvm is too much, then at least `pkgsMusl.stdenv` would already go a long way in making that whole section useful!!!
