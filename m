@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: 5.1.0 -> 5.2.0
-Date: Mon, 02 Mar 2020 07:42:14 +0000
-Message-ID: <81469.r366996187@nixpkgs.nixlore.dev>
-In-Reply-To: <81469@nixpkgs.nixlore.dev>
-References: <81469@nixpkgs.nixlore.dev>
+Subject: Re: Inclusion of tests in Python package installations is causing collisions
+Date: Mon, 02 Mar 2020 07:57:49 +0000
+Message-ID: <81482.c593269181@nixpkgs.nixlore.dev>
+In-Reply-To: <81482@nixpkgs.nixlore.dev>
+References: <81482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81469#pullrequestreview-366996187
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81482#issuecomment-593269181
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-
-```
-[12 built, 6 copied (0.3 MiB), 0.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81469
-2 package built:
-chicken egg2nix
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+They're included in a tarball through `MANIFEST` file. They are installed depending on the contents of `setup.py`. Maybe if if `find_packages` is used, and a tests folder is present, it is considered a package. I have not checked this, but if it is the case, then this would typically be the case when fetching from say GitHub. cc @jonringer
