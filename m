@@ -1,69 +1,48 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CPAN: fix build, patch url content was changed
-Date: Mon, 02 Mar 2020 01:23:20 +0000
-Message-ID: <81480.patch.558bc8a9df8c@nixpkgs.nixlore.dev>
-In-Reply-To: <81480@nixpkgs.nixlore.dev>
-References: <81480@nixpkgs.nixlore.dev>
+Subject: Inclusion of tests in Python package installations is causing collisions
+Date: Mon, 02 Mar 2020 01:55:59 +0000
+Message-ID: <81482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81480/commits/558bc8a9df8c9aa9a68d4fe99caa8d4ded5fa4f2
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81482
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LoadBlessed patch in PR 80471 was included from a GitHub PR
-without a commit reference, and the contents have changed.
+**Describe the bug**
+Many Python packages store their tests in a top-level `tests` package, and include this in their sdist tarballs, which is typically what nixpkgs installs from. Combining said packages in a Python environment thus results in multiple `tests` packages being installed, with a decent chance of collision.
 
-Updated the patch from the merged PR, and stored as a file.
+**To Reproduce**
+Example collision:
+```
+shados@forcedperspective[~] λ nix-build -E 'with import <nixpkgs> { }; python38.withPackages(ps: with ps; [poetry])'
+these derivations will be built:
+  /nix/store/bfkjlxi7v6amg0kf2jyx69j3nkxnwkh4-python3-3.8.1-env.drv
+building '/nix/store/bfkjlxi7v6amg0kf2jyx69j3nkxnwkh4-python3-3.8.1-env.drv'...
+collision between `/nix/store/7fmcrha8ars9zq5lpakad3cf6yc2nmlv-python3.8-tomlkit-0.5.8/lib/python3.8/site-packages/tests/__pycache__/__init__.cpython-38.pyc' and `/nix/store/wmzbyb7r9qf4g3wqxamv1b228zdk603v-python3.8-cachy-0.3.0/lib/python3.8/site-packages/tests/__pycache__/__init__.cpython-38.pyc'
+builder for '/nix/store/bfkjlxi7v6amg0kf2jyx69j3nkxnwkh4-python3-3.8.1-env.drv' failed with exit code 255
+error: build of '/nix/store/bfkjlxi7v6amg0kf2jyx69j3nkxnwkh4-python3-3.8.1-env.drv' failed
+```
+**Expected behavior**
+I would expect the above command to succeed, and produce a working Python environment.
+
+**Additional context**
+Arguably, Python packages that wish to include their tests in their sdist tarball should not be marking them as an installable package. However, this practice doesn't really cause any issues outside of Nix-land; tests are never run from the *installed* `tests` package, and we're unfortunately the only ones who care about file collisions.
+
+As a result, I'm not sure we'd have much luck convincing package maintainers to alter their behaviour, so we might be better off working around the issue in nixpkgs. Possibly we could either prevent installation of `tests` somehow, or remove the `tests` package in post-install.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.0, NixOS, 20.09.git.353f2215dc6 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(shados): `"home-manager"`
+ - channels(root): `"nixos-20.09pre215333.42f0be81ae0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+@FRidh
+
 ---
- ...YAML-modules-default-for-LoadBlessed.patch | 22 +++++++++++++++++++
- pkgs/top-level/perl-packages.nix              |  6 +----
- 2 files changed, 23 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/perl-modules/perl-CPAN-YAML-modules-default-for-LoadBlessed.patch
-
-diff --git a/pkgs/development/perl-modules/perl-CPAN-YAML-modules-default-for-LoadBlessed.patch b/pkgs/development/perl-modules/perl-CPAN-YAML-modules-default-for-LoadBlessed.patch
-new file mode 100644
-index 000000000000..70e40ab22540
---- /dev/null
-+++ b/pkgs/development/perl-modules/perl-CPAN-YAML-modules-default-for-LoadBlessed.patch
-@@ -0,0 +1,22 @@
-+diff --git a/lib/CPAN.pm b/lib/CPAN.pm
-+index 2d87f47f..2e28c9fc 100644
-+--- a/lib/CPAN.pm
-++++ b/lib/CPAN.pm
-+@@ -558,7 +558,9 @@ sub _yaml_loadfile {
-+         # 5.6.2 could not do the local() with the reference
-+         # so we do it manually instead
-+         my $old_loadcode = ${"$yaml_module\::LoadCode"};
-++        my $old_loadblessed = ${"$yaml_module\::LoadBlessed"};
-+         ${ "$yaml_module\::LoadCode" } = $CPAN::Config->{yaml_load_code} || 0;
-++        ${ "$yaml_module\::LoadBlessed" } = 1;
-+ 
-+         my ($code, @yaml);
-+         if ($code = UNIVERSAL::can($yaml_module, "LoadFile")) {
-+@@ -582,6 +584,7 @@ sub _yaml_loadfile {
-+             }
-+         }
-+         ${"$yaml_module\::LoadCode"} = $old_loadcode;
-++        ${"$yaml_module\::LoadBlessed"} = $old_loadblessed;
-+         return \@yaml;
-+     } else {
-+         # this shall not be done by the frontend
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 316be1531529..7912546b819a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3295,11 +3295,7 @@ let
-       sha256 = "b4b1471a2881e2d616f59e723879b4110ae485b79d5962f115119c28cf69e07f";
-     };
-     patches = [
--      (fetchpatch {
--        url = "https://patch-diff.githubusercontent.com/raw/andk/cpanpm/pull/133.diff";
--        name = "patch-YAML-modules-default-for-LoadBlessed-was-changed-to-false";
--        sha256 = "0i8648cwshzzd0b34gyfn68s1vs85d8336ggk2kl99awah1ydsfr";
--      })
-+      ../development/perl-modules/perl-CPAN-YAML-modules-default-for-LoadBlessed.patch
-     ];
-     propagatedBuildInputs = [ ArchiveZip CPANChecksums CPANPerlReleases Expect FileHomeDir LWP LogLog4perl ModuleBuild TermReadKey YAML YAMLLibYAML YAMLSyck ];
-     meta = {
+GitHub: https://github.com/NixOS/nixpkgs/issues/81482
