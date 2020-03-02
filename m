@@ -1,31 +1,31 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] haskellPackages.pantry_0_2_0_0: Mark dontCheck
-Date: Mon, 02 Mar 2020 17:23:29 +0000
-Message-ID: <81543.patch.354111dffb72@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] all-cabal-hashes: update to Hackage at 2020-03-06T12:35:04Z
+Date: Mon, 02 Mar 2020 17:23:30 +0000
+Message-ID: <81543.patch.4c791cb15aba@nixpkgs.nixlore.dev>
 In-Reply-To: <81543@nixpkgs.nixlore.dev>
 References: <81543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543/commits/354111dffb726186fd566dfd31f5a1a6b996d9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543/commits/4c791cb15aba0a13bd0f749b8976461bdd198f17
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ff589b3b455c..37f604792510 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1423,7 +1423,7 @@ self: super: {
-   # https://github.com/bergmark/feed/issues/43
-   feed = dontCheck super.feed;
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index 5c2f71bf2f77..96617bb0f278 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
  
--  pantry_0_2_0_0 = appendPatches super.pantry_0_2_0_0 [
-+  pantry_0_2_0_0 = appendPatches (dontCheck super.pantry_0_2_0_0) [
-     # pantry-0.2.0.0 doesn't build with ghc-8.8, but there is a PR adding support.
-     # https://github.com/commercialhaskell/pantry/pull/6
-     # Currently stack-2.1.3.1 requires pantry-0.2.0.0, but when a newer version of
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/3ff0be5c9ee1ead33e07158b9a4a579fa2fb7a7f.tar.gz";
+-  sha256 = "15jqdjxyzcmg50zvl7szv6s2zi4k82as5wi6mkiwwpbdricg50pl";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/fcb0ed924c8504d54870d6dc2092b9dab8305732.tar.gz";
++  sha256 = "0b7dxgj40y9svddrx14scnxls20ww4f717zhz3lwigb16dm4crpi";
+ }
