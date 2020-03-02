@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gleam: 0.6.0 -> 0.7.1
-Date: Mon, 02 Mar 2020 14:34:08 +0000
-Message-ID: <81501.r367243595@nixpkgs.nixlore.dev>
-In-Reply-To: <81501@nixpkgs.nixlore.dev>
-References: <81501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/service-runner.nix: Allow quotes in commands + test
+Date: Mon, 02 Mar 2020 14:37:53 +0000
+Message-ID: <81292.c593433321@nixpkgs.nixlore.dev>
+In-Reply-To: <81292@nixpkgs.nixlore.dev>
+References: <81292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81501#pullrequestreview-367243595
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81292#issuecomment-593433321
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+@GrahamcOfBorg test service-runner
