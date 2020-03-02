@@ -1,46 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libgit2-glib: 0.28.0.1 -> 0.99.0.1
-Date: Mon, 02 Mar 2020 09:13:13 +0000
-Message-ID: <81496.patch.6a23ca8c8527@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_python3.pkgs.pygit2:_1.0.3_=E2=86=92_1.1.1?=
+Date: Mon, 02 Mar 2020 09:13:14 +0000
+Message-ID: <81496.patch.b0be93769ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <81496@nixpkgs.nixlore.dev>
 References: <81496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81496/commits/6a23ca8c8527a7042a31292b6fd47ffcdf76bb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81496/commits/b0be93769ba339f037c62c8fa13955d04648914e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/libgit2-glib/0.99/libgit2-glib-0.99.0.1.news
+https://github.com/libgit2/pygit2/compare/v1.0.3...v1.1.1#diff-de0a9b67ffe2874a076b5fdb15bad484
 ---
- pkgs/development/libraries/libgit2-glib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygit2/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgit2-glib/default.nix b/pkgs/development/libraries/libgit2-glib/default.nix
-index d5edefc5d54b..f3e07b509176 100644
---- a/pkgs/development/libraries/libgit2-glib/default.nix
-+++ b/pkgs/development/libraries/libgit2-glib/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index cd2994a4dc0f..013ce9ae9162 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -1,19 +1,25 @@
+-{ stdenv, lib, buildPythonPackage, fetchPypi, isPyPy, isPy3k, libgit2, pytestCheckHook, cffi, cacert }:
++{ stdenv, lib, buildPythonPackage, fetchPypi, isPyPy, isPy3k, libgit2, cached-property, pytestCheckHook, cffi, cacert }:
  
- stdenv.mkDerivation rec {
-   pname = "libgit2-glib";
--  version = "0.28.0.1";
-+  version = "0.99.0.1";
+ buildPythonPackage rec {
+   pname = "pygit2";
+-  version = "1.0.3";
++  version = "1.1.1";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0a0g7aw66rfgnqr4z7fgbk5zzcjq66m4rp8v4val3a212941h0g7";
-+    sha256 = "1pmrcnsa7qdda73c3dxf47733mwprmj5ljpw3acxbj6r8k27anp0";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1ql7hkcxrh8yszglrg7d3y0ivh1l56xdc3j34j2fjy4qq06ifv6y";
++    sha256 = "klXVB9XYe/It/VeZeniQgBAzH8IfmoPsoSGlP2V76zw=";
    };
  
-   postPatch = ''
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+   preConfigure = lib.optionalString stdenv.isDarwin ''
+     export DYLD_LIBRARY_PATH="${libgit2}/lib"
+   '';
  
-   meta = with stdenv.lib; {
-     description = "A glib wrapper library around the libgit2 git access library";
--    homepage = https://wiki.gnome.org/Projects/Libgit2-glib;
-+    homepage = "https://wiki.gnome.org/Projects/Libgit2-glib";
-     license = licenses.lgpl21;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.linux;
+-  propagatedBuildInputs = [ libgit2 ] ++ lib.optional (!isPyPy) cffi;
++  buildInputs = [
++    libgit2
++  ];
++
++  propagatedBuildInputs = [
++    cached-property
++  ] ++ lib.optional (!isPyPy) cffi;
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
