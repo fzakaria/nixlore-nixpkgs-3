@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.vim-instant-markdown: init at 2019-09-06
-Date: Mon, 02 Mar 2020 07:11:36 +0000
-Message-ID: <78579.c593254182@nixpkgs.nixlore.dev>
-In-Reply-To: <78579@nixpkgs.nixlore.dev>
-References: <78579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackmagic: v1.6.1-317-gc9c8b08 -> v1.6.1-409-g7a595ea (add new targets)
+Date: Mon, 02 Mar 2020 15:00:30 +0000
+Message-ID: <79026.r367265316@nixpkgs.nixlore.dev>
+In-Reply-To: <79026@nixpkgs.nixlore.dev>
+References: <79026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78579#issuecomment-593254182
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79026#pullrequestreview-367265316
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
