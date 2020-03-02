@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: More sensible /run/keys behavior in NixOS
-Date: Sat, 08 Feb 2020 14:52:21 +0000
-Message-ID: <42344.closed.1581173541@nixpkgs.nixlore.dev>
-In-Reply-To: <42344@nixpkgs.nixlore.dev>
-References: <42344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
+Date: Mon, 02 Mar 2020 12:33:07 +0000
+Message-ID: <42371.c593379972@nixpkgs.nixlore.dev>
+In-Reply-To: <42371@nixpkgs.nixlore.dev>
+References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42344
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-593379972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/debugging-broken-builds/3138/5
