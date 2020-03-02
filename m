@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'master' into gleam-0.7.0
-Date: Mon, 02 Mar 2020 10:12:37 +0000
-Message-ID: <81501.patch.d7148b67592c@nixpkgs.nixlore.dev>
-In-Reply-To: <81501@nixpkgs.nixlore.dev>
-References: <81501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk3: fix build on darwin
+Date: Mon, 02 Mar 2020 10:27:10 +0000
+Message-ID: <81485.merged.1583144830@nixpkgs.nixlore.dev>
+In-Reply-To: <81485@nixpkgs.nixlore.dev>
+References: <81485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81501/commits/d7148b67592caa97f3616cc9e78541e0280c7678
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81485
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d7148b67592caa97f3616cc9e78541e0280c7678 is a merge and has no patch of its own.]
+Merged into master as d7fa8dae65ec4a7c5f3ba7cd89908f818c964b8c.
