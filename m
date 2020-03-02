@@ -1,15 +1,22 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS for Pentesting Overview
-Date: Mon, 02 Mar 2020 17:16:24 +0000
-Message-ID: <81418.c593513419@nixpkgs.nixlore.dev>
-In-Reply-To: <81418@nixpkgs.nixlore.dev>
-References: <81418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python: add pythonRemoveTestsDirHook
+Date: Mon, 02 Mar 2020 17:17:50 +0000
+Message-ID: <81538.c593514046@nixpkgs.nixlore.dev>
+In-Reply-To: <81538@nixpkgs.nixlore.dev>
+References: <81538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-593513419
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81538#issuecomment-593514046
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`radare2` is in nixpkgs.
+this does solve the related issue:
+
+```
+[09:15:33] jon@jon-desktop /home/jon/projects/nixpkgs (avoid-test-dir)
+$ nix-shell -p "with import ./. {}; python38.withPackages(ps: with ps; [poetry])"
+
+[nix-shell:/home/jon/projects/nixpkgs]$
+```
