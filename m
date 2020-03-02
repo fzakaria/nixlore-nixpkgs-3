@@ -1,17 +1,33 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] icon-lang: 9.5.1 -> unstable-2020-02-05
-Date: Mon, 02 Mar 2020 16:35:39 +0000
-Message-ID: <81038.c593493433@nixpkgs.nixlore.dev>
-In-Reply-To: <81038@nixpkgs.nixlore.dev>
-References: <81038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mssql-server: init at 15.0.4003.23-3
+Date: Mon, 02 Mar 2020 16:59:22 +0000
+Message-ID: <80609.rc386521501@nixpkgs.nixlore.dev>
+In-Reply-To: <80609.patch.698f5d7d612d@nixpkgs.nixlore.dev>
+References: <80609@nixpkgs.nixlore.dev> <80609.patch.698f5d7d612d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81038#issuecomment-593493433
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80609#discussion_r386521501
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly, but version 9.5.1 is seven years old, which is why I decided to do so. Perhaps if you want to stick with releases, `ok2018j` might be better. But anyway, I didn't notice someone else also fixed this; I fixed noweb with #81042 which should work on top of your now merged fix too (hopefully, I haven't tested it yet).
+> diff --git a/pkgs/servers/sql/mssql/server/default.nix b/pkgs/servers/sql/mssql/server/default.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    runHook preInstall
+> +    rpmextract $src
+> +    mkdir -p $out/bin
+> +    mv opt $out
+> +    mv usr $out
+> +    fix_bash() 
+> +    {
+> +      substituteInPlace $1 \
 
-EDIT: Tested, replied in more detail on #80714
+```suggestion
+      substituteInPlace $@ \
+```
+and then you would be able to pass many file names:
+```
+fix_bash $out/opt/mssql/lib/mssql-conf/{invokesqlservr,checkinstall}.sh
+```
