@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: unbreak lsp-related packages
-Date: Mon, 02 Mar 2020 21:52:42 +0000
-Message-ID: <81553.merged.1583185962@nixpkgs.nixlore.dev>
-In-Reply-To: <81553@nixpkgs.nixlore.dev>
-References: <81553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
+Date: Mon, 02 Mar 2020 22:06:11 +0000
+Message-ID: <81217.rc386679489@nixpkgs.nixlore.dev>
+In-Reply-To: <81217.rc386031857@nixpkgs.nixlore.dev>
+References: <81217@nixpkgs.nixlore.dev> <81217.rc386031857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81553
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#discussion_r386679489
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as bad67d39474e24e1d2ee5f8a9162475d49ceab77.
+> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
+> @@ -1,23 +1,54 @@
+> [...]
+> -  version = "1.13.2";
+> +  version = "1.15.0";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0h4drpdsmk0b3rlvg6q6cz11k23w0swj1iddk7xdcw4m7r7c52kw";
+> +  src = fetchFromGitHub {
+> +    name = "python-digitalocean-${version}";
+
+yeah what jon said :+1:
