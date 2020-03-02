@@ -1,15 +1,19 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd: 0.21.19 -> 0.21.20
-Date: Mon, 02 Mar 2020 17:44:18 +0000
-Message-ID: <81527.merged.1583171058@nixpkgs.nixlore.dev>
-In-Reply-To: <81527@nixpkgs.nixlore.dev>
-References: <81527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.dash*: bump
+Date: Mon, 02 Mar 2020 17:50:35 +0000
+Message-ID: <81489.c593529537@nixpkgs.nixlore.dev>
+In-Reply-To: <81489@nixpkgs.nixlore.dev>
+References: <81489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81527
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81489#issuecomment-593529537
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6096d6b1efe4ee1869a0dff850683ccef1bc836f.
+> Thank you @jonringer for taking this on!
+> 
+> Dash is the main package that users usually install via pip. In turns it installs all the other dependencies that it strictly depends on (https://github.com/plotly/dash/blob/v1.9.1/requires-install.txt). Therefore one has to bump the entire package set whenever a new version of Dash comes out.
+
+Yep, that's what I determined as well, :)
