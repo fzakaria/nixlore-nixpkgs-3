@@ -1,15 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdc: init at 9.3.0
-Date: Fri, 28 Feb 2020 15:01:00 +0000
-Message-ID: <69144.c592551161@nixpkgs.nixlore.dev>
-In-Reply-To: <69144@nixpkgs.nixlore.dev>
-References: <69144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dash: init at 1.3.0
+Date: Mon, 02 Mar 2020 17:48:01 +0000
+Message-ID: <69110.c593528234@nixpkgs.nixlore.dev>
+In-Reply-To: <69110@nixpkgs.nixlore.dev>
+References: <69110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69144#issuecomment-592551161
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69110#issuecomment-593528234
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, seems to work, but it's still a bit ugly and I don't know how to prevent all -idirafter flags, or why libphobos doesn't want to be built in parallel.
+dash-1.9.1 is available on master
+
+```
+[09:47:27] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix-build -A python3Packages.dash
+/nix/store/cjs2n1hj31f9ag824w2nkj1a4m91w7dv-python3.7-dash-1.9.1
+```
