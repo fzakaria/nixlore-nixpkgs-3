@@ -1,46 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modemmanager: 1.12.4 -> 1.12.6
-Date: Mon, 02 Mar 2020 15:12:48 +0000
-Message-ID: <81530.patch.42ad25931dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <81530@nixpkgs.nixlore.dev>
-References: <81530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercury: 14.01.1 -> 20.01, subsumes #78737, fixes #74142
+Date: Mon, 02 Mar 2020 15:13:10 +0000
+Message-ID: <81445.c593451165@nixpkgs.nixlore.dev>
+In-Reply-To: <81445@nixpkgs.nixlore.dev>
+References: <81445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81530/commits/42ad25931dd4a94ab1aa194c75497b2b5e46fa4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81445#issuecomment-593451165
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/modem-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 70107d2c74da..e9d925fb930c 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -3,12 +3,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "modem-manager";
--  version = "1.12.4";
-+  version = "1.12.6";
- 
-   package = "ModemManager";
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
-+    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
-   };
- 
-   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "WWAN modem manager, part of NetworkManager";
--    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
-+    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
-     license = licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = platforms.linux;
+@GrahamcOfBorg build mercury
+(to confirm darwin here)
