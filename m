@@ -1,33 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cage: init
-Date: Mon, 02 Mar 2020 21:45:04 +0000
-Message-ID: <81327.rc386669222@nixpkgs.nixlore.dev>
-In-Reply-To: <81327.rc385998536@nixpkgs.nixlore.dev>
-References: <81327@nixpkgs.nixlore.dev> <81327.rc385998536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux config: Set TCP_CONG_CUBIC=yes to restore the default
+Date: Mon, 02 Mar 2020 21:46:03 +0000
+Message-ID: <81500.c593639486@nixpkgs.nixlore.dev>
+In-Reply-To: <81500@nixpkgs.nixlore.dev>
+References: <81500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81327#discussion_r386669222
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81500#issuecomment-593639486
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    # https://github.com/Hjdskes/cage/wiki/Starting-Cage-on-boot-with-systemd.
-> +    systemd.services."cage-tty1" = {
-> +      enable = true;
-> +      after = [
-> +        "systemd-user-sessions.service"
-> +        "plymouth-start.service"
-> +        "plymouth-quit.service"
-> +        "dbus.socket"
+> I think you want to set `DEFAULT_CUBIC` instead since we dont care if it is builtin or module.
 
-https://github.com/Hjdskes/cage/wiki/Starting-Cage-on-boot-with-systemd mentions
-
-> D-Bus is necessary for contacting logind, which is required.
-
-However, `systemd-logind.service` itself pulls in `dbus.socket` since https://github.com/systemd/systemd/commit/8f9c6fe5ff1d59001aecbf3fbf9ca0ed7ff28ba7, so we can drop it.
-
-I did this, and the test still succeeds.
+No, that wasn't my intention but I didn't check if that would work as well (i.e. automatically load the module - this might not work and especially at early boot it wouldn't). The upstream default is `TCP_CONG_CUBIC=y` (via `CONFIG_TCP_CONG_ADVANCED=y` on x86_64) which automatically propagates `DEFAULT_CUBIC=y` and `DEFAULT_TCP_CONG="cubic"` (and this is e.g. also what Debian and Ubuntu do). Additionally I don't see a real advantage of using a module here (since we'd have to always load it anyway).
