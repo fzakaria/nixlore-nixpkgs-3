@@ -1,49 +1,28 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "xxxserxxx" <xxxserxxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantalaimon: 0.4 -> 0.5.1
-Date: Mon, 02 Mar 2020 21:53:25 +0000
-Message-ID: <81559.patch.b1237f5569b7@nixpkgs.nixlore.dev>
-In-Reply-To: <81559@nixpkgs.nixlore.dev>
-References: <81559@nixpkgs.nixlore.dev>
+Subject: Update upstream gotop package
+Date: Mon, 02 Mar 2020 21:57:52 +0000
+Message-ID: <81560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559/commits/b1237f5569b78c846e0d5e1c201087ab939c7198
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81560
+X-GitHub-Login: xxxserxxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/pantalaimon/default.nix      | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+**Project description**
+gotop is already a Nix package.  The upstream maintainer is no longer maintaining the package, and a new repository and maintainer (myself) is developing and maintaining the software.  I'm requesting that the Nix package point at the new upstream repository, and version bump to the latest release (3.3.2).
 
-diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-index 2fcf65dfc1c2..c7d8ce4b56d5 100644
---- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPythonApplication, fetchPypi, pythonOlder,
-+{ lib, stdenv, buildPythonApplication, fetchFromGitHub, pythonOlder,
-   attrs, aiohttp, appdirs, click, keyring, Logbook, peewee, janus,
-   prompt_toolkit, matrix-nio, dbus-python, pydbus, notify2, pygobject3,
- 
-@@ -9,13 +9,16 @@
- 
- buildPythonApplication rec {
-   pname = "pantalaimon";
--  version = "0.4";
-+  version = "0.5.1";
- 
-   disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1canj9w72wh1rcw6fivrvaahpxy13gb6gh1k8nss6bgixalvnq9m";
-+  # pypi tarball miss tests
-+  src = fetchFromGitHub {
-+    owner = "matrix-org";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "18jihvqlfk8lx97hxcr36zdkp2sffg2l8mkg5lflylwcgwy1dx0y";
-   };
- 
-   propagatedBuildInputs = [
+The original repository README includes an out-of-maintenance notice as well as a link to the new repository.
+
+**Metadata**
+
+* homepage URL: https://github.com/xxxserxxx/gotop
+* source URL: https://github.com/xxxserxxx/gotop
+* license: Same as before, AGPL 3.0
+* platforms: Windows, Darwin, FreeBSD 386 & amd64; Linux 386, amd64, ARM 5-7, ARM64
+
+I gave updating the package myself a shot but eventually got stuck with deps.nix; while generated and referenced, `nix-build` is ignoring it so I'm doing something wrong. It's probably better if the package maintainer manage this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81560
