@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Mon, 02 Mar 2020 13:38:39 +0000
-Message-ID: <79699.c593406372@nixpkgs.nixlore.dev>
-In-Reply-To: <79699@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot: 3.1.2 -> 3.2
+Date: Mon, 02 Mar 2020 13:44:56 +0000
+Message-ID: <79957.r367207229@nixpkgs.nixlore.dev>
+In-Reply-To: <79957@nixpkgs.nixlore.dev>
+References: <79957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#issuecomment-593406372
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79957#pullrequestreview-367207229
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/106
++1, tested execution with sandbox build and the FPS demo project
+
+Reviewed-by: Moredread <Moredread@users.noreply.github.com>
