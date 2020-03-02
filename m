@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python: add pythonRemoveTestsDirHook
-Date: Mon, 02 Mar 2020 16:51:47 +0000
-Message-ID: <81538.c593501437@nixpkgs.nixlore.dev>
-In-Reply-To: <81538@nixpkgs.nixlore.dev>
-References: <81538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.36.1 -> 0.37.0
+Date: Mon, 02 Mar 2020 16:52:26 +0000
+Message-ID: <81528.r367359094@nixpkgs.nixlore.dev>
+In-Reply-To: <81528@nixpkgs.nixlore.dev>
+References: <81528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81538#issuecomment-593501437
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81528#pullrequestreview-367359094
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38Packages.poetry
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
