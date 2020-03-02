@@ -1,17 +1,27 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Mon, 02 Mar 2020 17:40:11 +0000
-Message-ID: <80379.c593524641@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd-confinement: Port to Python
+Date: Mon, 02 Mar 2020 22:15:14 +0000
+Message-ID: <80103.rc386683693@nixpkgs.nixlore.dev>
+In-Reply-To: <80103.rc380801499@nixpkgs.nixlore.dev>
+References: <80103@nixpkgs.nixlore.dev> <80103.rc380801499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-593524641
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80103#discussion_r386683693
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a regression in 20.03 (ebtables command renamed with no replacement).
+> diff --git a/nixos/tests/systemd-confinement.nix b/nixos/tests/systemd-confinement.nix
+> @@ -34,52 +34,53 @@ import ./make-test.nix {
+> [...]
+>  
+> -      __testSteps = lib.mkOrder num ''
+> -        subtest '${lib.escape ["\\" "'"] description}', sub {
+> -          $machine->succeed('echo ${toString num} > /teststep');
+> -          ${testScript}
+> -        };
+> -      '';
+> +      __testSteps = lib.mkOrder num (''
 
-https://github.com/NixOS/nixpkgs/pull/81545
+I meant, let's just get rid of `__testSteps` alltogether, it doesn't do much.
