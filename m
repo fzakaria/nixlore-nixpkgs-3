@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "antoinerg" <antoinerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python: add pythonRemoveTestsDirHook
-Date: Mon, 02 Mar 2020 17:32:10 +0000
-Message-ID: <81538.c593521034@nixpkgs.nixlore.dev>
-In-Reply-To: <81538@nixpkgs.nixlore.dev>
-References: <81538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.dash*: bump
+Date: Mon, 02 Mar 2020 17:32:21 +0000
+Message-ID: <81489.c593521094@nixpkgs.nixlore.dev>
+In-Reply-To: <81489@nixpkgs.nixlore.dev>
+References: <81489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81538#issuecomment-593521034
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81489#issuecomment-593521094
+X-GitHub-Login: antoinerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we have a good mechanism to determine this, as both will hand us a tar.gz. 
+Thank you @jonringer for taking this on! 
 
-Right, it would be a Nix function building a derivation, e.g. `buildSetuptoolsSdist`.
+Dash is the main package that users usually install via pip. In turns it installs all the other dependencies that it strictly depends on (https://github.com/plotly/dash/blob/v1.9.1/requires-install.txt). Therefore one has to bump the entire package set whenever a new version of Dash comes out.
