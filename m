@@ -1,34 +1,29 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
-Date: Sun, 01 Mar 2020 21:04:14 +0000
-Message-ID: <76180.rc386140636@nixpkgs.nixlore.dev>
-In-Reply-To: <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
-References: <76180@nixpkgs.nixlore.dev> <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.bacpypes: init at 0.18.0
+Date: Mon, 02 Mar 2020 17:07:24 +0000
+Message-ID: <76191.rc386526292@nixpkgs.nixlore.dev>
+In-Reply-To: <76191.patch.baeff618620e@nixpkgs.nixlore.dev>
+References: <76191@nixpkgs.nixlore.dev> <76191.patch.baeff618620e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r386140636
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76191#discussion_r386526292
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/python-modules/bacpypes/default.nix b/pkgs/development/python-modules/bacpypes/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    libXtst
-> +    qt5.qtbase
-> +    libglvnd
-> +    stdenv.cc.cc.lib
+> +  dontUseSetuptoolsCheck = true;
+> +  disabledTests = [
+> +    # Test fails with a an error: AssertionError: assert 30 == 31
+> +    "test_recurring_task_5"
 > +  ];
 > +
-> +  unpackPhase = ''
-> +    tar -xzf Linux_Pentablet_V1.3.0.0.tar.gz
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/JoelBender/bacpypes;
 
-Probably can just do
+```suggestion
+    homepage = "https://github.com/JoelBender/bacpypes";
 ```
-src = fetchzip {
-  url = "https://download01.xp-pen.com/file/2019/08/Linux%20Beta%20Driver(${version}).zip";
-  sha256 = "091kfqxxj90pdmwncgfl8ldi70pdhwryh3cls30654983m8cgnby";
-} + ./Linux_Pentablet_V1.3.0.0.tar.gz;
-```
-and drop the custom unpackPhase
