@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [backport-19.09] zfs: 0.8.2 -> 0.8.3
-Date: Mon, 02 Mar 2020 16:45:51 +0000
-Message-ID: <80008.merged.1583167551@nixpkgs.nixlore.dev>
-In-Reply-To: <80008@nixpkgs.nixlore.dev>
-References: <80008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/52] Update Haskell package set to LTS 15.1 (plus other fixes)
+Date: Mon, 02 Mar 2020 17:23:45 +0000
+Message-ID: <79819.c593517027@nixpkgs.nixlore.dev>
+In-Reply-To: <79819@nixpkgs.nixlore.dev>
+References: <79819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80008
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79819#issuecomment-593517027
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 84f47bfe9ae892042fcb04f319ffe208cd0dbfd9.
+Next week we'll merge https://github.com/NixOS/nixpkgs/pull/81543.
