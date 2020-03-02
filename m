@@ -1,15 +1,21 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julia: 1.1 -> 1.3
-Date: Mon, 02 Mar 2020 18:48:07 +0000
-Message-ID: <79174.c593556863@nixpkgs.nixlore.dev>
-In-Reply-To: <79174@nixpkgs.nixlore.dev>
-References: <79174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/stage-1: fix predictable interface names in initrd
+Date: Mon, 02 Mar 2020 18:59:04 +0000
+Message-ID: <79532.c593561758@nixpkgs.nixlore.dev>
+In-Reply-To: <79532@nixpkgs.nixlore.dev>
+References: <79532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79174#issuecomment-593556863
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79532#issuecomment-593561758
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You either have to do some text substitution on the test file (e.g., use sed to put a # in front of the line that runs the test) or remove or zero the test file itself. I'll submit my suggested cleanups when I get the chance (currently just having problems with one more test that I'm tracking down).
+> and I'd also have preferred if those were part of the initial PR
+
+Sorry for that, hit the PR-button too early :/
+
+> I'd personally say that's fine to backport as well
+
+You're right, just missed it!
