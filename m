@@ -1,38 +1,34 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gitlab-workhorse: 8.20.0 -> 8.21.0
-Date: Mon, 02 Mar 2020 20:41:12 +0000
-Message-ID: <81556.patch.3a857edb74bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] gitlab-shell: Change name from gitlab-shell-go to gitlab-shell
+Date: Mon, 02 Mar 2020 20:41:13 +0000
+Message-ID: <81556.patch.d184389caa6c@nixpkgs.nixlore.dev>
 In-Reply-To: <81556@nixpkgs.nixlore.dev>
 References: <81556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81556/commits/3a857edb74bd7a47369e52d67c01992d91eea37b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81556/commits/d184389caa6c03e54ddeadf4316320c7d5a68d5e
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is left over from when gitlab-shell had a ruby part and a go
+part. The ruby part is now gone, so let's call the go part
+gitlab-shell.
 ---
- .../version-management/gitlab/gitlab-workhorse/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/gitlab/gitlab-shell/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 9506a9a86c30..937c3576fc33 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index 38cb8767e785..7327f7e02a8f 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitLab, buildGoPackage, ruby }:
+ 
  buildGoPackage rec {
-   pname = "gitlab-workhorse";
- 
--  version = "8.20.0";
-+  version = "8.21.0";
- 
+-  pname = "gitlab-shell-go";
++  pname = "gitlab-shell";
+   version = "11.0.0";
    src = fetchFromGitLab {
      owner = "gitlab-org";
-     repo = "gitlab-workhorse";
-     rev = "v${version}";
--    sha256 = "0a64qrbyxvpqgf5ksczn3kisbhyx6fcw58g5nlag4jnjj6w5i0wr";
-+    sha256 = "04vhshm9lwnx77q9l7znxwkvvwm3gxgxw12y1xwahfilj352xr7q";
-   };
- 
-   goPackagePath = "gitlab.com/gitlab-org/gitlab-workhorse";
