@@ -1,59 +1,49 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.matrix-nio: 0.7.1 -> 0.8.0
-Date: Mon, 02 Mar 2020 21:53:24 +0000
-Message-ID: <81559.patch.39c1774d9f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantalaimon: 0.4 -> 0.5.1
+Date: Mon, 02 Mar 2020 21:53:25 +0000
+Message-ID: <81559.patch.b1237f5569b7@nixpkgs.nixlore.dev>
 In-Reply-To: <81559@nixpkgs.nixlore.dev>
 References: <81559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559/commits/39c1774d9f06b45f9dcb53ed40b4e4a22e20ccfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559/commits/b1237f5569b78c846e0d5e1c201087ab939c7198
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
- pkgs/development/tools/misc/luarocks/default.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../instant-messengers/pantalaimon/default.nix      | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index c7631f0c5b25..f8c1222fb3ff 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+index 2fcf65dfc1c2..c7d8ce4b56d5 100644
+--- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, buildPythonApplication, fetchPypi, pythonOlder,
++{ lib, stdenv, buildPythonApplication, fetchFromGitHub, pythonOlder,
+   attrs, aiohttp, appdirs, click, keyring, Logbook, peewee, janus,
+   prompt_toolkit, matrix-nio, dbus-python, pydbus, notify2, pygobject3,
  
- buildPythonPackage rec {
-   pname = "nio";
--  version = "0.7.1";
-+  version = "0.8.0";
+@@ -9,13 +9,16 @@
  
-   src = fetchFromGitHub {
-     owner = "poljar";
-     repo = "matrix-nio";
-     rev = version;
--    sha256 = "05cggfhsfa0irvzc7x3fndv6n0zszxxhmlv89r5rkrl5wvrhbb2h";
-+    sha256 = "151c59a913y6kx99g7g3mhpgbgavwic1mh21nfrr9x0rm98ilay9";
+ buildPythonApplication rec {
+   pname = "pantalaimon";
+-  version = "0.4";
++  version = "0.5.1";
+ 
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1canj9w72wh1rcw6fivrvaahpxy13gb6gh1k8nss6bgixalvnq9m";
++  # pypi tarball miss tests
++  src = fetchFromGitHub {
++    owner = "matrix-org";
++    repo = pname;
++    rev = version;
++    sha256 = "18jihvqlfk8lx97hxcr36zdkp2sffg2l8mkg5lflylwcgwy1dx0y";
    };
  
-   nativeBuildInputs = [
-diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
-index 565b6a5ca041..fa19b2494076 100644
---- a/pkgs/development/tools/misc/luarocks/default.nix
-+++ b/pkgs/development/tools/misc/luarocks/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luarocks";
--  version = "3.3.1";
-+  version = "3.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "luarocks";
-     repo = "luarocks";
-     rev = "v${version}";
--    sha256 = "0859k2b9pihmcw45fdsbwx936npcj3vbp3hxi1v3j7n61dkw7r0s";
-+    sha256 = "0viiafmb8binksda79ah828q1dfnb6jsqlk7vyndl2xvx9yfn4y2";
-   };
- 
-   patches = [ ./darwin-3.1.3.patch ];
+   propagatedBuildInputs = [
