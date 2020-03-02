@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop: 1.13.0 -> 1.14.0
-Date: Mon, 02 Mar 2020 14:51:53 +0000
-Message-ID: <80910.r367257819@nixpkgs.nixlore.dev>
-In-Reply-To: <80910@nixpkgs.nixlore.dev>
-References: <80910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rt: fix build error
+Date: Mon, 02 Mar 2020 15:08:48 +0000
+Message-ID: <80677.c593448956@nixpkgs.nixlore.dev>
+In-Reply-To: <80677@nixpkgs.nixlore.dev>
+References: <80677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80910#pullrequestreview-367257819
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80677#issuecomment-593448956
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'd say this depends on  #81438.
