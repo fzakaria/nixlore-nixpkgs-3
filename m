@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ocamlnet: disable for Ocaml<4.02
-Date: Mon, 02 Mar 2020 15:31:26 +0000
-Message-ID: <81508.merged.1583163086@nixpkgs.nixlore.dev>
+Date: Mon, 02 Mar 2020 15:31:35 +0000
+Message-ID: <81508.c593460390@nixpkgs.nixlore.dev>
 In-Reply-To: <81508@nixpkgs.nixlore.dev>
 References: <81508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81508#issuecomment-593460390
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f01b25ee6d8397d1b98327586638dcd4d33c60b0.
+Thanks.
