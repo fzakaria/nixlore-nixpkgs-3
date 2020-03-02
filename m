@@ -1,45 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osinfo-db: 20200203 -> 20200214
-Date: Mon, 02 Mar 2020 17:57:47 +0000
-Message-ID: <81546.patch.512d890263a4@nixpkgs.nixlore.dev>
-In-Reply-To: <81546@nixpkgs.nixlore.dev>
-References: <81546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] orca-c: init at git-2020-02-12
+Date: Mon, 02 Mar 2020 17:59:06 +0000
+Message-ID: <81547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81546/commits/512d890263a46b147130099b40b67b02b51d9f57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81547
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/osinfo-db/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Things done
 
-diff --git a/pkgs/data/misc/osinfo-db/default.nix b/pkgs/data/misc/osinfo-db/default.nix
-index 96fd9ad33f16..9afe4a9e4001 100644
---- a/pkgs/data/misc/osinfo-db/default.nix
-+++ b/pkgs/data/misc/osinfo-db/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "osinfo-db";
--  version = "20200203";
-+  version = "20200214";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
--    sha256 = "1zjq1dhlci00j17dij7s3l30hybzmaykpk5b6bd5xbllp745njn5";
-+    sha256 = "1fpdb8r8kzwp1k5dc9xyy9jr2jr3haq7n9b6spamm599zvzf8nb6";
-   };
- 
-   nativeBuildInputs = [ osinfo-db-tools intltool libxml2 ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Osinfo database of information about operating systems for virtualization provisioning tools";
--    homepage = https://libosinfo.org/;
-+    homepage = "https://libosinfo.org/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.bjornfor ];
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81547
+base-commit: 09dde57e93d010b786eed4796d53f34a6c6e3891
