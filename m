@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] gnome3.lightsoff: 3.34.0 -> 3.36.0
-Date: Tue, 03 Mar 2020 15:30:57 +0000
-Message-ID: <81626.patch.d83c89109306@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] gnome3.tali: 3.32.1 -> 3.36.0
+Date: Tue, 03 Mar 2020 15:30:58 +0000
+Message-ID: <81626.patch.47e451bc2264@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/d83c89109306dad4fbf0e0cd827705c65b03d9b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/47e451bc22641204bd1dad221dadb1f577d1fea8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/games/lightsoff/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/games/tali/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/lightsoff/default.nix b/pkgs/desktops/gnome-3/games/lightsoff/default.nix
-index 0a236d0425a0..3d0c3f72396b 100644
---- a/pkgs/desktops/gnome-3/games/lightsoff/default.nix
-+++ b/pkgs/desktops/gnome-3/games/lightsoff/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/desktops/gnome-3/games/tali/default.nix b/pkgs/desktops/gnome-3/games/tali/default.nix
+index f196ada38504..3fa76704a502 100644
+--- a/pkgs/desktops/gnome-3/games/tali/default.nix
++++ b/pkgs/desktops/gnome-3/games/tali/default.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "lightsoff";
--  version = "3.34.0";
+   pname = "tali";
+-  version = "3.32.1";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/lightsoff/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1yyq0962fv16rab3alq5saf4gpii9xvcfy5vbq85hhhgjpbqrfns";
-+    sha256 = "0qvafpciqbqmpan9i8ans3lqs29v02zblz6k0hzj4p3qq4sch3a3";
+     url = "mirror://gnome/sources/tali/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0na7sswfh63wj44aibcnqdsbb24yfngcwgi07lv8rky6rry0kqgz";
++    sha256 = "0knq2vwnbkzhb6yc0f8iznaz76yf5hwgg2z2xr079nz407p46v22";
    };
  
-   nativeBuildInputs = [
+   passthru = {
