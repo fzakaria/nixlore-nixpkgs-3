@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: force-renewing certificates is unreasonably difficult
-Date: Tue, 03 Mar 2020 17:34:54 +0000
-Message-ID: <81634.c594073832@nixpkgs.nixlore.dev>
-In-Reply-To: <81634@nixpkgs.nixlore.dev>
-References: <81634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glimpse: init at 0.1.2
+Date: Tue, 03 Mar 2020 17:49:58 +0000
+Message-ID: <81563.c594080454@nixpkgs.nixlore.dev>
+In-Reply-To: <81563@nixpkgs.nixlore.dev>
+References: <81563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81634#issuecomment-594073832
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81563#issuecomment-594080454
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interface/implementation sketch, after discussing with @yegortimoshenko: `acme-force-renew-${domain}.service` omits the `validMinDays` option handling so that lego always renews the certificate. We could then also hook things up so that it automatically runs when options like `ocspMustStaple` are changed.
-
-This would require some reorganization in the acme module to avoid duplicating the service logic, so it would probably be a good idea to clean it up at the same time. I'll try and get around to doing it if nobody else does, but don't want to block anyone who feels like taking it on themselves.
+i've decided to duplicate the derivation because while glimpse doesn't change much from its upstream at the moment, the plan is for it to evolve into an entirely separate project. it would be difficult to maintain if we packaged it as an override.
