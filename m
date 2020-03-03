@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talloc: 2.1.16 -> 2.3.1
-Date: Tue, 03 Mar 2020 19:10:21 +0000
-Message-ID: <81644.patch.43568a2f048b@nixpkgs.nixlore.dev>
-In-Reply-To: <81644@nixpkgs.nixlore.dev>
-References: <81644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix folks package
+Date: Tue, 03 Mar 2020 19:22:24 +0000
+Message-ID: <81645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81644/commits/43568a2f048b22a9941bdf46407e9b8ec92a91cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81645
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/talloc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
-index 4c0b16c140b6..9e9bc1c804bb 100644
---- a/pkgs/development/libraries/talloc/default.nix
-+++ b/pkgs/development/libraries/talloc/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "talloc";
--  version = "2.1.16";
-+  version = "2.3.1";
- 
-   src = fetchurl {
-     url = "mirror://samba/talloc/${pname}-${version}.tar.gz";
--    sha256 = "1aajda08yf7njgvg6r21ccxlvkarb9bwvf4jqh8yn3871a1zcnqr";
-+    sha256 = "0xwzgzrqamfdlklwacp9d219pqkah0yfrhxb1j7bxlmgzp924j7g";
-   };
- 
-   nativeBuildInputs = [ pkgconfig fixDarwinDylibNames python wafHook
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Hierarchical pool based memory allocator with destructors";
--    homepage = https://tdb.samba.org/;
-+    homepage = "https://tdb.samba.org/";
-     license = licenses.gpl3;
-     platforms = platforms.all;
-   };
+This fixes the hydra build failure: https://hydra.nixos.org/build/113851386/nixlog/1
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81645
+base-commit: 1bb8a2baaf15dfd1802b73754475ed2a58efa424
