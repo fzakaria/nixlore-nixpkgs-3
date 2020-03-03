@@ -1,32 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satallax: fix build with GCC 9
-Date: Tue, 03 Mar 2020 06:03:39 +0000
-Message-ID: <81588.patch.6de5517bc3e8@nixpkgs.nixlore.dev>
-In-Reply-To: <81588@nixpkgs.nixlore.dev>
-References: <81588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon: 0.4 -> 0.5.1
+Date: Tue, 03 Mar 2020 06:11:26 +0000
+Message-ID: <81559.rc386816412@nixpkgs.nixlore.dev>
+In-Reply-To: <81559.rc386715518@nixpkgs.nixlore.dev>
+References: <81559@nixpkgs.nixlore.dev> <81559.rc386715518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81588/commits/6de5517bc3e884f4d32ab49556b81b6718df8892
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559#discussion_r386816412
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/satallax/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+> @@ -9,13 +9,16 @@
+> [...]
+>  
+>    disabled = pythonOlder "3.6";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "1canj9w72wh1rcw6fivrvaahpxy13gb6gh1k8nss6bgixalvnq9m";
+> +  # pypi tarball miss tests
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/applications/science/logic/satallax/default.nix b/pkgs/applications/science/logic/satallax/default.nix
-index 7249eb991d38..3881f8aabea2 100644
---- a/pkgs/applications/science/logic/satallax/default.nix
-+++ b/pkgs/applications/science/logic/satallax/default.nix
-@@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  # Fix build with GCC 9
-+  NIX_CFLAGS_COMPILE = "-fpermissive";
-+
-   postBuild = "echo testing; ! (bash ./test | grep ERROR)";
- 
-   installPhase = ''
+yes.
