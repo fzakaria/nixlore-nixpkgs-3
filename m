@@ -1,47 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] gnome3.libgnome-games-support: 1.4.4 -> 1.6.0.1
-Date: Tue, 03 Mar 2020 15:30:59 +0000
-Message-ID: <81626.patch.e0e99537ad0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] gnomeExtensions.gsconnect: 31 -> 35
+Date: Tue, 03 Mar 2020 15:31:00 +0000
+Message-ID: <81626.patch.a786b8bc42c2@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/e0e99537ad0cede6eedf1d44180d6c70152f00fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/a786b8bc42c275a1bc82d93291c609fd2b737a56
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Port to meson
 ---
- .../gnome-3/misc/libgnome-games-support/default.nix    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/extensions/gsconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-index d591fb6033d0..c4c280fa7333 100644
---- a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, gettext, gnome3
--, libintl }:
-+{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, gettext, vala, gnome3
-+, libintl, meson, ninja }:
+diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
+index 26d7f157240e..d7e599105111 100644
+--- a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
+@@ -4,13 +4,13 @@
  
- let
-   pname = "libgnome-games-support";
--  version = "1.4.4";
-+  version = "1.6.0.1";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-gsconnect";
+-  version = "31";
++  version = "35";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1zkbmnrn161p74qg6jhsn9f66yjjzxfm13pl1klv9av8k1bax9pq";
-+    sha256 = "0xifkj5dg4n3cy0hi76zy1ixyssxxpgy4yi4li7iq39cqbnkc9d8";
+   src = fetchFromGitHub {
+     owner = "andyholmes";
+     repo = "gnome-shell-extension-gsconnect";
+     rev = "v${version}";
+-    sha256 = "0nricm31jh4akncs0rkkilmq9afg7kgbj5cy7w26pfqb3l4nhifg";
++    sha256 = "GqM2S9FIOHw+8AK2K7fpEBq34JqgKRCsW8I9Ve6c6IM=";
    };
  
--  nativeBuildInputs = [ pkgconfig gettext ];
-+  nativeBuildInputs = [ meson ninja pkgconfig gettext vala ];
-   buildInputs = [ libintl ];
-   propagatedBuildInputs = [
-     # Required by libgnome-games-support-1.pc
+   patches = [
