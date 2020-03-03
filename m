@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.sapi-python-client: init at 0.13.1
-Date: Tue, 03 Mar 2020 21:08:06 +0000
-Message-ID: <81184.c594169265@nixpkgs.nixlore.dev>
-In-Reply-To: <81184@nixpkgs.nixlore.dev>
-References: <81184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
+Date: Tue, 03 Mar 2020 21:09:10 +0000
+Message-ID: <81217.merged.1583269750@nixpkgs.nixlore.dev>
+In-Reply-To: <81217@nixpkgs.nixlore.dev>
+References: <81217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81184#issuecomment-594169265
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.sapi-python-client
+Merged into master as 539706cd0464874fc0a3745b083e13d000d8c969.
