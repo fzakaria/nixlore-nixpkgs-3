@@ -1,23 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 2.67 -> 2.68
-Date: Tue, 03 Mar 2020 19:23:06 +0000
-Message-ID: <81639.rc387240505@nixpkgs.nixlore.dev>
-In-Reply-To: <81639.patch.16caa1e6aaa9@nixpkgs.nixlore.dev>
-References: <81639@nixpkgs.nixlore.dev> <81639.patch.16caa1e6aaa9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gitlab: 12.7.6 -> 12.8.1
+Date: Tue, 03 Mar 2020 19:26:26 +0000
+Message-ID: <81556.rc387242337@nixpkgs.nixlore.dev>
+In-Reply-To: <81556.rc387200515@nixpkgs.nixlore.dev>
+References: <81556@nixpkgs.nixlore.dev> <81556.rc387200515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81639#discussion_r387240505
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81556#discussion_r387242337
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/tixati/default.nix b/pkgs/applications/networking/p2p/tixati/default.nix
-> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "Torrent client";
-> -    homepage = http://www.tixati.com;
-> +    homepage = "http://www.tixati.com";
+> diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+> @@ -16,15 +17,24 @@ let
+>          };
+>        };
+>    };
+> +  libgit2_0_27 = libgit2.overrideAttrs (oldAttrs: rec {
 
-@volth the bot doesn't analyze the URL at all it just quotes it. Later, I would like to have it automatically try to upgrade URLs to https.
+Sure!
