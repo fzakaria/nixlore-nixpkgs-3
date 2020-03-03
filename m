@@ -1,27 +1,15 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.bravado-core: init at 5.16.1
-Date: Tue, 03 Mar 2020 10:57:08 +0000
-Message-ID: <81186.rc386943326@nixpkgs.nixlore.dev>
-In-Reply-To: <81186.rc385837940@nixpkgs.nixlore.dev>
-References: <81186@nixpkgs.nixlore.dev> <81186.rc385837940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.libvirt: 0.5.1 -> 0.6.1
+Date: Tue, 03 Mar 2020 11:30:48 +0000
+Message-ID: <81497.merged.1583235048@nixpkgs.nixlore.dev>
+In-Reply-To: <81497@nixpkgs.nixlore.dev>
+References: <81497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81186#discussion_r386943326
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81497
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bravado-core/default.nix b/pkgs/development/python-modules/bravado-core/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  checkInputs = [
-> +    mypy-extensions
-> +    pytest
-> +    mock
-> +    pytest-benchmark
-> +  ];
-> +
-> +  checkPhase = ''python -m pytest  --benchmark-skip'';
-
-👍
+Merged into master as ab86bf9db9bb0123bc9419953ef0103cf1f96226.
