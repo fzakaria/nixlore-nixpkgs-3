@@ -1,15 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cmd2: 0.9.25 -> 0.10.1
-Date: Mon, 02 Mar 2020 23:52:55 +0000
-Message-ID: <81570.c593683438@nixpkgs.nixlore.dev>
-In-Reply-To: <81570@nixpkgs.nixlore.dev>
-References: <81570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-keyvault: 2.0.0 -> 2.1.1
+Date: Tue, 03 Mar 2020 00:01:06 +0000
+Message-ID: <81566.r367617165@nixpkgs.nixlore.dev>
+In-Reply-To: <81566@nixpkgs.nixlore.dev>
+References: <81566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81570#issuecomment-593683438
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81566#pullrequestreview-367617165
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is already the 1.0 version so this PR is outdated https://github.com/python-cmd2/cmd2/tree/1.0.0
+Approved.
+
+LGTM
+
+```
+[7 built, 293 copied (2326.7 MiB), 452.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/81566
+4 package built:
+azure-cli fluidasserts python27Packages.azure-mgmt-keyvault python37Packages.azure-mgmt-keyvault
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
