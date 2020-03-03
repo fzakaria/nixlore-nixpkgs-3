@@ -1,21 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh: 8.1p1 -> 8.2p1
-Date: Mon, 02 Mar 2020 22:49:45 +0000
-Message-ID: <80196.rc386698866@nixpkgs.nixlore.dev>
-In-Reply-To: <80196.rc386080451@nixpkgs.nixlore.dev>
-References: <80196@nixpkgs.nixlore.dev> <80196.rc386080451@nixpkgs.nixlore.dev>
+Subject: Re: `haskellPackages.cron` incorrectly marked as broken
+Date: Tue, 03 Mar 2020 02:29:14 +0000
+Message-ID: <80336.c593734328@nixpkgs.nixlore.dev>
+In-Reply-To: <80336@nixpkgs.nixlore.dev>
+References: <80336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80196#discussion_r386698866
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80336#issuecomment-593734328
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-> @@ -41,15 +43,7 @@ stdenv.mkDerivation rec {
->        ./dont_create_privsep_path.patch
->  
->        ./ssh-keysign.patch
-
-Okay, thanks!
+On the `haskell-updates` branch as of rev 2586e9169, `haskellPackages.cron` is no longer marked broken.
