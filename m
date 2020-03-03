@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruby-modules: eliminate BUNDLE_PATH
-Date: Tue, 03 Mar 2020 11:50:45 +0000
-Message-ID: <81612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruby-modules: eliminate BUNDLE_PATH
+Date: Tue, 03 Mar 2020 11:50:46 +0000
+Message-ID: <81612.patch.772a1fdf3051@nixpkgs.nixlore.dev>
+In-Reply-To: <81612@nixpkgs.nixlore.dev>
+References: <81612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81612/commits/772a1fdf30513a219fe0cb4362560dffb678b03b
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,29 +22,48 @@ The ruby infrastructure doesn't need to direct bundler where to
 install gems, only where to find already installed gems. The simplest
 configuration that works with all current versions of ruby and bundler
 is to stop using bundler's `path`, and rely on GEM_HOME and GEM_PATH.
-
-###### Motivation for this change
-
-Make the ruby infrastructure nixpkgs compatible with bundler 2.
-
-Related PRs and issues: #81442, #78242
-
-**I have not tested this beyond a few simple tests.**
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81612
-base-commit: fe898d5f76131477e6fe5bdeda90d07bac682751
+ pkgs/development/ruby-modules/bundled-common/default.nix      | 1 -
+ pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb | 3 ++-
+ pkgs/development/ruby-modules/bundler-app/default.nix         | 1 -
+ 3 files changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 0812ff590a50..3248214790d7 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -122,7 +122,6 @@ let
+           for i in ${ruby}/bin/*; do
+             makeWrapper "$i" $out/bin/$(basename "$i") \
+               --set BUNDLE_GEMFILE ${confFiles}/Gemfile \
+-              --set BUNDLE_PATH ${basicEnv}/${ruby.gemPath} \
+               --set BUNDLE_FROZEN 1 \
+               --set GEM_HOME ${basicEnv}/${ruby.gemPath} \
+               --set GEM_PATH ${basicEnv}/${ruby.gemPath}
+diff --git a/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb b/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
+index add5db56d1d0..db32068cf98e 100644
+--- a/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
++++ b/pkgs/development/ruby-modules/bundled-common/gen-bin-stubs.rb
+@@ -32,8 +32,9 @@ paths.each do |path|
+ #
+ 
+ ENV["BUNDLE_GEMFILE"] = #{gemfile.dump}
+-ENV["BUNDLE_PATH"] = #{bundle_path.dump}
+ ENV['BUNDLE_FROZEN'] = '1'
++ENV["GEM_HOME"] = #{bundle_path.dump}
++ENV["GEM_PATH"] = #{bundle_path.dump}
+ 
+ $LOAD_PATH.unshift #{bundler_path.dump} + "/lib"
+ 
+diff --git a/pkgs/development/ruby-modules/bundler-app/default.nix b/pkgs/development/ruby-modules/bundler-app/default.nix
+index 2fa706643234..3d69a8d17f69 100644
+--- a/pkgs/development/ruby-modules/bundler-app/default.nix
++++ b/pkgs/development/ruby-modules/bundler-app/default.nix
+@@ -53,7 +53,6 @@ in
+     ${(lib.concatMapStrings (x: "ln -s '${basicEnv}/bin/${x}' $out/bin/${x};\n") exes)}
+     ${(lib.concatMapStrings (s: "makeWrapper $out/bin/$(basename ${s}) $srcdir/${s} " +
+                                 "--set BUNDLE_GEMFILE ${basicEnv.confFiles}/Gemfile "+
+-                                "--set BUNDLE_PATH ${basicEnv}/${ruby.gemPath} "+
+                                 "--set BUNDLE_FROZEN 1 "+
+                                 "--set GEM_HOME ${basicEnv}/${ruby.gemPath} "+
+                                 "--set GEM_PATH ${basicEnv}/${ruby.gemPath} "+
