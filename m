@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zabbix: 3.0.29 -> 3.0.30, 4.0.17 -> 4.0.18, 4.4.5 -> 4.4.6
-Date: Tue, 03 Mar 2020 10:36:59 +0000
-Message-ID: <81179.merged.1583231819@nixpkgs.nixlore.dev>
-In-Reply-To: <81179@nixpkgs.nixlore.dev>
-References: <81179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bravado-core: init at 5.16.1
+Date: Tue, 03 Mar 2020 10:57:08 +0000
+Message-ID: <81186.rc386943326@nixpkgs.nixlore.dev>
+In-Reply-To: <81186.rc385837940@nixpkgs.nixlore.dev>
+References: <81186@nixpkgs.nixlore.dev> <81186.rc385837940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81179
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81186#discussion_r386943326
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca5d04f3eba035af237a967d7f573bc3de2ccc7.
+> diff --git a/pkgs/development/python-modules/bravado-core/default.nix b/pkgs/development/python-modules/bravado-core/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  checkInputs = [
+> +    mypy-extensions
+> +    pytest
+> +    mock
+> +    pytest-benchmark
+> +  ];
+> +
+> +  checkPhase = ''python -m pytest  --benchmark-skip'';
+
+👍
