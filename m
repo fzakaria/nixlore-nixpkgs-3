@@ -1,36 +1,47 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] gnome3.tali: 3.32.1 -> 3.36.0
-Date: Tue, 03 Mar 2020 15:30:58 +0000
-Message-ID: <81626.patch.47e451bc2264@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] gnome3.libgnome-games-support: 1.4.4 -> 1.6.0.1
+Date: Tue, 03 Mar 2020 15:30:59 +0000
+Message-ID: <81626.patch.e0e99537ad0c@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/47e451bc22641204bd1dad221dadb1f577d1fea8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/e0e99537ad0cede6eedf1d44180d6c70152f00fb
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Port to meson
 ---
- pkgs/desktops/gnome-3/games/tali/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/misc/libgnome-games-support/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/games/tali/default.nix b/pkgs/desktops/gnome-3/games/tali/default.nix
-index f196ada38504..3fa76704a502 100644
---- a/pkgs/desktops/gnome-3/games/tali/default.nix
-+++ b/pkgs/desktops/gnome-3/games/tali/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+index d591fb6033d0..c4c280fa7333 100644
+--- a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
++++ b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, gettext, gnome3
+-, libintl }:
++{ stdenv, fetchurl, pkgconfig, glib, gtk3, libgee, gettext, vala, gnome3
++, libintl, meson, ninja }:
  
- stdenv.mkDerivation rec {
-   pname = "tali";
--  version = "3.32.1";
-+  version = "3.36.0";
+ let
+   pname = "libgnome-games-support";
+-  version = "1.4.4";
++  version = "1.6.0.1";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/tali/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0na7sswfh63wj44aibcnqdsbb24yfngcwgi07lv8rky6rry0kqgz";
-+    sha256 = "0knq2vwnbkzhb6yc0f8iznaz76yf5hwgg2z2xr079nz407p46v22";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1zkbmnrn161p74qg6jhsn9f66yjjzxfm13pl1klv9av8k1bax9pq";
++    sha256 = "0xifkj5dg4n3cy0hi76zy1ixyssxxpgy4yi4li7iq39cqbnkc9d8";
    };
  
-   passthru = {
+-  nativeBuildInputs = [ pkgconfig gettext ];
++  nativeBuildInputs = [ meson ninja pkgconfig gettext vala ];
+   buildInputs = [ libintl ];
+   propagatedBuildInputs = [
+     # Required by libgnome-games-support-1.pc
