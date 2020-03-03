@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust rls 1.41 does not build on Darwin
-Date: Tue, 03 Mar 2020 21:15:33 +0000
-Message-ID: <80915.closed.1583270133@nixpkgs.nixlore.dev>
-In-Reply-To: <80915@nixpkgs.nixlore.dev>
-References: <80915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: 1.17 -> 1.18
+Date: Tue, 03 Mar 2020 21:20:11 +0000
+Message-ID: <80599.c594174669@nixpkgs.nixlore.dev>
+In-Reply-To: <80599@nixpkgs.nixlore.dev>
+References: <80599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80915
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80599#issuecomment-594174669
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+For reference, others here resolved it: https://github.com/NixOS/nixpkgs/pull/81601
