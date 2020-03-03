@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ipykernel: fix build on darwin
-Date: Tue, 03 Mar 2020 17:51:17 +0000
-Message-ID: <80940.merged.1583257877@nixpkgs.nixlore.dev>
-In-Reply-To: <80940@nixpkgs.nixlore.dev>
-References: <80940@nixpkgs.nixlore.dev>
+Subject: Re: Darwin: cross compilation of glibc fails
+Date: Tue, 03 Mar 2020 18:16:20 +0000
+Message-ID: <80754.c594092596@nixpkgs.nixlore.dev>
+In-Reply-To: <80754@nixpkgs.nixlore.dev>
+References: <80754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80940
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80754#issuecomment-594092596
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 344d914a87950aec039fdbb053a2fc22df7acc0a.
+I don't think so, it shouldn't happen for both darwin->linux as well as linux->darwin and that would only handle one of those. It also seems brittle, the infiix salt is an implementation detail of the ld wrappers.
+
+Perhaps somebody with more knowledge of the cross infrastructure has an idea on how to add this without polluting stdenv/generic with these details. This is kind of the problem I'm running into https://gist.github.com/LnL7/137a46fb81d03aeeeec96017f7a58fc1.
+@Ericson2314
