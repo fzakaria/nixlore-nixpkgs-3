@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: 1.17 -> 1.18
-Date: Tue, 03 Mar 2020 21:20:11 +0000
-Message-ID: <80599.c594174669@nixpkgs.nixlore.dev>
-In-Reply-To: <80599@nixpkgs.nixlore.dev>
-References: <80599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mssql-server: init at 15.0.4003.23-3
+Date: Tue, 03 Mar 2020 21:27:52 +0000
+Message-ID: <80609.rc387303638@nixpkgs.nixlore.dev>
+In-Reply-To: <80609.rc386521501@nixpkgs.nixlore.dev>
+References: <80609@nixpkgs.nixlore.dev> <80609.rc386521501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80599#issuecomment-594174669
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80609#discussion_r387303638
+X-GitHub-Login: xavierzwirtz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, others here resolved it: https://github.com/NixOS/nixpkgs/pull/81601
+> diff --git a/pkgs/servers/sql/mssql/server/default.nix b/pkgs/servers/sql/mssql/server/default.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    runHook preInstall
+> +    rpmextract $src
+> +    mkdir -p $out/bin
+> +    mv opt $out
+> +    mv usr $out
+> +    fix_bash() 
+> +    {
+> +      substituteInPlace $1 \
+
+Not a problem, the comment showed me things I didn't know about glob expansion.
