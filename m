@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tribler: 7.4.1 -> 7.4.4
-Date: Tue, 03 Mar 2020 19:29:20 +0000
-Message-ID: <81646.patch.b66896f2224d@nixpkgs.nixlore.dev>
-In-Reply-To: <81646@nixpkgs.nixlore.dev>
-References: <81646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] python3Packages.monosat: Fix Python 3.8 build
+Date: Tue, 03 Mar 2020 19:35:01 +0000
+Message-ID: <81647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81646/commits/b66896f2224d0fdd9ff4cfbc61c581732d7571d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81647
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/tribler/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Backport: #81562 #81638
+ZHF: #80379
 
-diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
-index 8bd536624086..e9c5f2741432 100644
---- a/pkgs/applications/networking/p2p/tribler/default.nix
-+++ b/pkgs/applications/networking/p2p/tribler/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tribler";
--  version = "7.4.1";
-+  version = "7.4.4";
- 
-   src = fetchurl {
-     url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.xz";
--    sha256 = "1s9hzr0n00d3hb1z2srq75j7mbml6csylb14hzy9psw27q2c0fqs";
-+    sha256 = "0hxiyf1k07ngym2p8r1b5mcx1y2crkyz43gi9sgvsvsyijyaff3p";
-   };
- 
-   nativeBuildInputs = [
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     maintainers = with maintainers; [ xvapx ];
--    homepage = https://www.tribler.org/;
-+    homepage = "https://www.tribler.org/";
-     description = "A completely decentralised P2P filesharing client based on the Bittorrent protocol";
-     license = licenses.lgpl21;
-     platforms = platforms.linux;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81647
+base-commit: 899cf4ba29271b629cd621a421922ed2cb7eefc2
