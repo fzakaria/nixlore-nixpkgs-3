@@ -1,46 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.ipdb: 0.12.3 -> 0.13.0
-Date: Tue, 03 Mar 2020 07:23:54 +0000
-Message-ID: <81596.patch.6e686dd6817b@nixpkgs.nixlore.dev>
-In-Reply-To: <81596@nixpkgs.nixlore.dev>
-References: <81596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nat: fix multiple destination ports with loopback
+Date: Tue, 03 Mar 2020 07:48:47 +0000
+Message-ID: <81597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81596/commits/6e686dd6817b3f79517616a780b03d83e64dc47d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81597
+X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ipdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/ipdb/default.nix b/pkgs/development/python-modules/ipdb/default.nix
-index 49b0991f1fd0..5de9e25bcf1f 100644
---- a/pkgs/development/python-modules/ipdb/default.nix
-+++ b/pkgs/development/python-modules/ipdb/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "ipdb";
--  version = "0.12.3";
-+  version = "0.13.0";
-   disabled = isPyPy;  # setupterm: could not find terminfo database
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1zbj7xjhkr44grfyv1hb7ff5n1218f9jjabgzica29vh7c74m6jx";
-+    sha256 = "0nbs9m2pqg4j10m7c31vyb8h7wy29d9s8kiv0k2igbr821k1y3xr";
-   };
- 
-   propagatedBuildInputs = [ ipython ];
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/gotcha/ipdb;
-+    homepage = "https://github.com/gotcha/ipdb";
-     description = "IPython-enabled pdb";
-     license = licenses.bsd0;
-     maintainers = [ maintainers.costrouc ];
+When using the nat module to forward multiple ports in an entry, applying the firewall fails because the port format is wrong. For the `--dport` argument, port ranges are of the form `from:to` but for the `--destination` argument it's `from-to`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81597
+base-commit: b538012f89f312845c6cd3af079bb879698367c5
