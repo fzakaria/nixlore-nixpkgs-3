@@ -1,46 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.31.0 -> 3.31.1
-Date: Tue, 03 Mar 2020 19:46:34 +0000
-Message-ID: <81648.patch.15b4beb62747@nixpkgs.nixlore.dev>
-In-Reply-To: <81648@nixpkgs.nixlore.dev>
-References: <81648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gitlab: 12.7.6 -> 12.8.1
+Date: Tue, 03 Mar 2020 20:01:45 +0000
+Message-ID: <81556.rc387261362@nixpkgs.nixlore.dev>
+In-Reply-To: <81556.rc387196234@nixpkgs.nixlore.dev>
+References: <81556@nixpkgs.nixlore.dev> <81556.rc387196234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81648/commits/15b4beb627471a1326c08eaa3b749788091493cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81556#discussion_r387261362
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitlab/gitaly/deps.nix b/pkgs/applications/version-management/gitlab/gitaly/deps.nix
+> @@ -1319,8 +1319,8 @@
+>      fetch = {
+>        type = "git";
+>        url = "https://github.com/ugorji/go";
+> -      rev = "d75b2dcb6bc8";
+> -      sha256 = "0di1k35gpq9bp958ywranpbskx2vdwlb38s22vl9rybm3wa5g3ps";
+> +      rev = "v1.1.4";
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index fe0eb54cf114..a59325ba6caf 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -10,12 +10,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite";
--  version = "3.31.0";
-+  version = "3.31.1";
- 
-   # NB! Make sure to update analyzer.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "1w7i954349sjd5a6rvy118prra43k07y9hy8rpajs6vmjmnnx7bw";
-+    sha256 = "1bj936svd8i5g25xd1bj52hj4zca01fgl3sqkj86z9q5pkz4wa32";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "A self-contained, serverless, zero-configuration, transactional SQL database engine";
-     downloadPage = https://sqlite.org/download.html;
--    homepage = https://www.sqlite.org/;
-+    homepage = "https://www.sqlite.org/";
-     license = licenses.publicDomain;
-     maintainers = with maintainers; [ eelco np ];
-     platforms = platforms.unix ++ platforms.windows;
+Seems like it was not done on purpose so it should be fine
