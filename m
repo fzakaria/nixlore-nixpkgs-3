@@ -1,47 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpgtk: 6.0.12 -> 6.0.13
-Date: Tue, 03 Mar 2020 21:31:48 +0000
-Message-ID: <81653.patch.35dcd3b2f65a@nixpkgs.nixlore.dev>
-In-Reply-To: <81653@nixpkgs.nixlore.dev>
-References: <81653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [20.03] gitlab: 12.7.6 -> 12.8.1
+Date: Tue, 03 Mar 2020 21:38:06 +0000
+Message-ID: <81654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81653/commits/35dcd3b2f65a18d6463d92c75b17c3e5ccf7bbae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81654
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/wpgtk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Backport of #81556
 
-diff --git a/pkgs/tools/X11/wpgtk/default.nix b/pkgs/tools/X11/wpgtk/default.nix
-index f85878528dbd..4125229237ae 100644
---- a/pkgs/tools/X11/wpgtk/default.nix
-+++ b/pkgs/tools/X11/wpgtk/default.nix
-@@ -3,13 +3,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "wpgtk";
--  version = "6.0.12";
-+  version = "6.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "deviantfero";
-     repo = "wpgtk";
-     rev = version;
--    sha256 = "1wqdjq3pjgwb1da549izw3bzi1bk6q7d1hjw3i2zg5nhig1vvxw6";
-+    sha256 = "1fphv6k2hqfi3fzazjqmvip7sz9fhy5ccsgpqv68vfylrf8g1f92";
-   };
- 
-   buildInputs = [
-@@ -43,7 +43,7 @@ python3Packages.buildPythonApplication rec {
- 
-      INFO: To work properly, this tool needs "programs.dconf.enable = true" on nixos or dconf installed. A reboot may be required after installing dconf.
-      '';
--    homepage = https://github.com/deviantfero/wpgtk;
-+    homepage = "https://github.com/deviantfero/wpgtk";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.melkor333 ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81654
+base-commit: 899cf4ba29271b629cd621a421922ed2cb7eefc2
