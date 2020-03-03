@@ -1,15 +1,15 @@
-From: "DrPyser" <DrPyser@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Mindustry
-Date: Mon, 02 Mar 2020 14:46:53 +0000
-Message-ID: <72001.c593437578@nixpkgs.nixlore.dev>
-In-Reply-To: <72001@nixpkgs.nixlore.dev>
-References: <72001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow-tensorboard: 1.14.0 -> 2.0.0
+Date: Tue, 03 Mar 2020 04:27:31 +0000
+Message-ID: <71890.c593761551@nixpkgs.nixlore.dev>
+In-Reply-To: <71890@nixpkgs.nixlore.dev>
+References: <71890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72001#issuecomment-593437578
-X-GitHub-Login: DrPyser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71890#issuecomment-593761551
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Thanks. How do I "switch to unstable"? You mean using an unstable channel?
+#81278 bumps tensorboard to 2.1.0, so this PR shouldn't be needed anymore.
