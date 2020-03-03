@@ -1,15 +1,19 @@
-From: "kylewlacy" <kylewlacy@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] plex-media-player: 2.40.0.1007 -> 2.55.0.1069 + update script
-Date: Sat, 29 Feb 2020 06:51:28 +0000
-Message-ID: <68938.c592910486@nixpkgs.nixlore.dev>
-In-Reply-To: <68938@nixpkgs.nixlore.dev>
-References: <68938@nixpkgs.nixlore.dev>
+Subject: Re: Enhancing `lib.makeScope`
+Date: Tue, 03 Mar 2020 15:34:44 +0000
+Message-ID: <68967.c594012663@nixpkgs.nixlore.dev>
+In-Reply-To: <68967@nixpkgs.nixlore.dev>
+References: <68967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68938#issuecomment-592910486
-X-GitHub-Login: kylewlacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68967#issuecomment-594012663
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so I was added to the NixOS GitHub org, but for some reason I'm still not able to merge this PR... I'm still completely in the dark on how to get this merged in
+Regarding splicing, I noticed that an evaluation like
+```
+NIX_SHOW_STATS=1 NIX_COUNT_CALLS=1 nix-instantiate --dry-run ~/Dev/nixpkgs/nixos/release-combined.nix -A nixos.tests.simple.x86_64-linux
+```
+calls the function `merge` in `splice.nix` 24627 times. The comment in `splice.nix` "for performance reasons, rather than uniformally splice in all cases, we only do so when `pkgs` and `buildPackages` are distinct" suggests that `splice.nix` should be a no-op when we're not cross-compiling, but apparently it's doing quite a lot. @Ericson2314 Is that expected/intended behaviour?
