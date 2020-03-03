@@ -1,33 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: continue trimming also if one pool fails
-Date: Tue, 03 Mar 2020 11:22:29 +0000
-Message-ID: <81610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: continue trimming also if one pool fails
+Date: Tue, 03 Mar 2020 11:22:30 +0000
+Message-ID: <81610.patch.8f543ed80d45@nixpkgs.nixlore.dev>
+In-Reply-To: <81610@nixpkgs.nixlore.dev>
+References: <81610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81610/commits/8f543ed80d450556f6b442d32a8a433731b49f01
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes https://github.com/NixOS/nixpkgs/issues/81602
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81610
-base-commit: aca5d04f3eba035af237a967d7f573bc3de2ccc7
+ nixos/modules/tasks/filesystems/zfs.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index d14ba98ec48b..09c7e074e121 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -623,7 +623,11 @@ in
+         after = [ "zfs-import.target" ];
+         path = [ packages.zfsUser ];
+         startAt = cfgTrim.interval;
+-        serviceConfig.ExecStart = "${pkgs.runtimeShell} -c 'zpool list -H -o name | xargs --no-run-if-empty -n1 zpool trim'";
++        # By default we ignore errors returned by the trim command, in case:
++        # - HDDs are mixed with SSDs
++        # - There is a SSDs in a pool that is currently trimmed.
++        # - There are only HDDs and we would set the system in a degraded state
++        serviceConfig.ExecStart = ''${pkgs.runtimeShell} -c 'for pool in $(zpool list -H -o name); do zpool trim $pool;  done || true' '';
+       };
+     })
+   ];
