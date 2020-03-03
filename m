@@ -1,37 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] cogl: 1.22.4 -> 1.22.6
-Date: Tue, 03 Mar 2020 15:31:13 +0000
-Message-ID: <81626.patch.39fbc6d02054@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] folks: 0.13.2 -> 0.14.0
+Date: Tue, 03 Mar 2020 15:31:14 +0000
+Message-ID: <81626.patch.1e35791c3f30@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/39fbc6d020548956a7a19a479d5d48c0c97aefbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/1e35791c3f3074e43162bf9efcd46a09e6d59be7
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/cogl/-/blob/1.22.6/NEWS
 ---
- pkgs/development/libraries/cogl/default.nix | 4 ++--
+ pkgs/development/libraries/folks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-index e122c1e7b120..3557f1cf1a2a 100644
---- a/pkgs/development/libraries/cogl/default.nix
-+++ b/pkgs/development/libraries/cogl/default.nix
-@@ -7,11 +7,11 @@ let
-   pname = "cogl";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
--  version = "1.22.4";
-+  version = "1.22.6";
+diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
+index 89b7938de1e4..d44f279d8dec 100644
+--- a/pkgs/development/libraries/folks/default.nix
++++ b/pkgs/development/libraries/folks/default.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "folks";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1q0drs82a8f6glg1v29bb6g2nf15fw0rvdx3d0rgcgfarfaby5sj";
-+    sha256 = "0x8v4n61q89qy27v824bqswpz6bmn801403w2q3pa1lcwk9ln4vd";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0wq14yjs7m3axziy679a854vc7r7fj1l38p9jnyapb21vswdcqq2";
++    sha256 = "1f9b52vmwnq7s51vj26w2618dn2ph5g12ibbkbyk6fvxcgd7iryn";
    };
  
-   patches = [
+   mesonFlags = [
