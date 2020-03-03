@@ -1,27 +1,19 @@
-From: "xavierzwirtz" <xavierzwirtz@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql-server: init at 15.0.4003.23-3
-Date: Tue, 03 Mar 2020 20:36:16 +0000
-Message-ID: <80609.rc387278504@nixpkgs.nixlore.dev>
-In-Reply-To: <80609.rc386521501@nixpkgs.nixlore.dev>
-References: <80609@nixpkgs.nixlore.dev> <80609.rc386521501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
+Date: Tue, 03 Mar 2020 20:45:48 +0000
+Message-ID: <80812.c594159740@nixpkgs.nixlore.dev>
+In-Reply-To: <80812@nixpkgs.nixlore.dev>
+References: <80812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80609#discussion_r387278504
-X-GitHub-Login: xavierzwirtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#issuecomment-594159740
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mssql/server/default.nix b/pkgs/servers/sql/mssql/server/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    runHook preInstall
-> +    rpmextract $src
-> +    mkdir -p $out/bin
-> +    mv opt $out
-> +    mv usr $out
-> +    fix_bash() 
-> +    {
-> +      substituteInPlace $1 \
+> How should I construct the inputs in such a way...
 
-Take a look at the latest version, I think it captures the spirit of this review.
+connman calls these binaries by their absolute store paths. So, for private use, you could pass wrapper binaries to the build that call the main binary in PATH. (Drop me a mail if you need more help here.)
+
+But this is inappropriate for `nixpkgs` where all dependencies should be made explicit.
