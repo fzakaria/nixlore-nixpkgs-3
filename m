@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-mpv-shim: init at 1.7.12
-Date: Mon, 02 Mar 2020 17:09:42 +0000
-Message-ID: <77884.c593510236@nixpkgs.nixlore.dev>
-In-Reply-To: <77884@nixpkgs.nixlore.dev>
-References: <77884@nixpkgs.nixlore.dev>
+Subject: Re: pandoc-2.9.1.1 build failing on nixpkgs-unstable
+Date: Tue, 03 Mar 2020 02:31:59 +0000
+Message-ID: <77869.c593735089@nixpkgs.nixlore.dev>
+In-Reply-To: <77869@nixpkgs.nixlore.dev>
+References: <77869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77884#issuecomment-593510236
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77869#issuecomment-593735089
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build plex-mpv-shim python37Packages.python-mpv-jsonipc python38Packages.python-mpv-jsonipc
+`haskell-updates` has been updated to LTS-15, which  contains `pandoc-2.9.1.1`.  This version of pandoc is not building correctly.
