@@ -1,20 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ppp is at v2.4.8
-Date: Tue, 03 Mar 2020 08:42:04 +0000
-Message-ID: <81598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.bayesian-optimization: 1.0.1 -> 1.1.0
+Date: Tue, 03 Mar 2020 08:50:21 +0000
+Message-ID: <81576.c593836083@nixpkgs.nixlore.dev>
+In-Reply-To: <81576@nixpkgs.nixlore.dev>
+References: <81576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81598
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81576#issuecomment-593836083
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ppp` was recently updated to v2.4.8:
-
-https://github.com/paulusmack/ppp/
-
-I've tried packaging this myself, but there are some NixOS bits in the current port that I don't particularly understand.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81598
+Tested. LGTM.
