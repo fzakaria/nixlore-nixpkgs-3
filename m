@@ -1,53 +1,62 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] gnomeExtensions.arc-menu: 33 -> 43
-Date: Tue, 03 Mar 2020 15:31:01 +0000
-Message-ID: <81626.patch.954baa67514f@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] gnomeExtensions.night-theme-switcher: 2.1 -> 19
+Date: Tue, 03 Mar 2020 15:31:02 +0000
+Message-ID: <81626.patch.fbca8c8b9fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/954baa67514f9ce6eea1c05ecfee308fad018f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/fbca8c8b9fbb2f9b9e57b6710662ad1ea4d50b0c
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Is now hosted on gitlab.
 ---
- pkgs/desktops/gnome-3/extensions/arc-menu/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../night-theme-switcher/default.nix          | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix b/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
-index f85b91d354d4..db1741e72bb5 100644
---- a/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/arc-menu/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix b/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
+index 8d3a775e949e..be6c1916ab42 100644
+--- a/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/night-theme-switcher/default.nix
+@@ -1,21 +1,31 @@
+-{ stdenv, fetchgit }:
++{ stdenv, fetchFromGitLab }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-shell-arc-menu";
--  version = "33";
-+  version = "43";
+   pname = "gnome-shell-extension-night-theme-switcher";
+-  version = "2.1";
++  version = "19";
  
-   src = fetchFromGitLab {
-     owner = "LinxGem33";
-     repo = "Arc-Menu";
-     rev = "v${version}-Stable";
--    sha256 = "0ncb19jlwy2y9jcj8g6cdbasdv6n7hm96qv9l251z6qgrmg28x4z";
-+    sha256 = "1rspl89bxqy0wla8cj0h1d29gp38xg1vmvhc1qg7bl46ank4yp5q";
+-  src = fetchgit {
+-    url = "https://git.romainvigier.fr/Romain/nightthemeswitcher-gnome-shell-extension";
++  src = fetchFromGitLab {
++    owner = "rmnvgr";
++    repo = "nightthemeswitcher-gnome-shell-extension";
+     rev = "v${version}";
+-    sha256 = "1md44vmc83cp35riszhdvysnvl8pmkcpf5j6n4i2b3wwcjwxqwfy";
++    sha256 = "1ll0yf1skf51wa10mlrajd1dy459w33kx0i3vhfcx2pdk7mw5a3c";
    };
  
-   patches = [
-@@ -22,12 +22,12 @@ stdenv.mkDerivation rec {
-     glib gettext
-   ];
- 
--  makeFlags = [ "INSTALL_BASE=${placeholder "out"}/share/gnome-shell/extensions" ];
-+  makeFlags = [ "INSTALLBASE=${placeholder "out"}/share/gnome-shell/extensions" ];
+-  makeFlags = [ "GSEXT_DIR_LOCAL=${placeholder "out"}/share/gnome-shell/extensions" ];
++  # makefile tries to do install in home directory using
++  # `gnome-extensions install`
++  dontBuild = true;
++
++  uuid = "nightthemeswitcher@romainvigier.fr";
++
++  installPhase = ''
++    mkdir -p $out/share/gnome-shell/extensions/
++    cp -r src/ $out/share/gnome-shell/extensions/${uuid}
++  '';
  
    meta = with stdenv.lib; {
-     description = "Gnome shell extension designed to replace the standard menu found in Gnome 3";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dkabot ];
--    homepage = https://gitlab.com/LinxGem33/Arc-Menu;
-+    homepage = "https://gitlab.com/LinxGem33/Arc-Menu";
+     description = "Automatically change the GTK theme to dark variant when Night Light activates";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jonafato ];
+-    homepage = https://git.romainvigier.fr/Romain/nightthemeswitcher-gnome-shell-extension;
++    homepage = "https://gitlab.com/rmnvgr/nightthemeswitcher-gnome-shell-extension/";
    };
  }
