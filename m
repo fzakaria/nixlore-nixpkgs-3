@@ -1,15 +1,15 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zpool-trim.service fails by default in NixOS 20.03 in many scenarios
-Date: Tue, 03 Mar 2020 09:44:54 +0000
-Message-ID: <81602.c593859118@nixpkgs.nixlore.dev>
-In-Reply-To: <81602@nixpkgs.nixlore.dev>
-References: <81602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.bayesian-optimization: 1.0.1 -> 1.1.0
+Date: Tue, 03 Mar 2020 09:47:56 +0000
+Message-ID: <81576.merged.1583228876@nixpkgs.nixlore.dev>
+In-Reply-To: <81576@nixpkgs.nixlore.dev>
+References: <81576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81602#issuecomment-593859118
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81576
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @Mic92
+Merged into master as fad94709ce8c11c86e00eb56b7b12e43edee07a8.
