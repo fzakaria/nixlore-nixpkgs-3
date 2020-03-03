@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.identify: 1.4.10 -> 1.4.11
-Date: Tue, 03 Mar 2020 06:26:59 +0000
-Message-ID: <81591.patch.d3c652001193@nixpkgs.nixlore.dev>
-In-Reply-To: <81591@nixpkgs.nixlore.dev>
-References: <81591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kepubify: 3.0.0 -> 3.1.0
+Date: Tue, 03 Mar 2020 06:27:35 +0000
+Message-ID: <81592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81591/commits/d3c65200119330e4e11eada8e4e43ebc5aa73e17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81592
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/identify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/geek1011/kepubify/releases/tag/v3.1.0
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index 86d1617852b8..7102995cdf24 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "identify";
--  version = "1.4.10";
-+  version = "1.4.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0q1k22n8w7mmab1vh2r3bsqbxkxbb2zka548rcnn2rd9yg8rxnca";
-+    sha256 = "15kbcgqz6zf9qqvyw3pwy611knv1lyaqmc213ivmqciq3zifn96q";
-   };
- 
-   # Tests not included in PyPI tarball
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "File identification library for Python";
--    homepage = https://github.com/chriskuehl/identify;
-+    homepage = "https://github.com/chriskuehl/identify";
-     license = licenses.mit;
-   };
- }
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81592
+base-commit: 3fe7a65e236e55dfb70ad722b174177426e5cecf
