@@ -1,25 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] https-dns-proxy: init at unstable-20200419
-Date: Tue, 03 Mar 2020 00:19:11 +0000
-Message-ID: <81365.rc386730065@nixpkgs.nixlore.dev>
-In-Reply-To: <81365.rc386502836@nixpkgs.nixlore.dev>
-References: <81365@nixpkgs.nixlore.dev> <81365.rc386502836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
+Date: Tue, 03 Mar 2020 00:40:24 +0000
+Message-ID: <81217.rc386736424@nixpkgs.nixlore.dev>
+In-Reply-To: <81217.rc386031857@nixpkgs.nixlore.dev>
+References: <81217@nixpkgs.nixlore.dev> <81217.rc386031857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81365#discussion_r386730065
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#discussion_r386736424
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/https-dns-proxy.nix b/nixos/modules/services/networking/https-dns-proxy.nix
-> @@ -0,0 +1,86 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +  cfg = config.services.https-dns-proxy;
-> +
-> +  providerCfg =
-> +    if cfg.provider == "cloudflare"
+> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
+> @@ -1,23 +1,54 @@
+> [...]
+> -  version = "1.13.2";
+> +  version = "1.15.0";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0h4drpdsmk0b3rlvg6q6cz11k23w0swj1iddk7xdcw4m7r7c52kw";
+> +  src = fetchFromGitHub {
+> +    name = "python-digitalocean-${version}";
 
-How about a `custom` option? So cf, google or custom and you then need to provide the servers yourself?
+If we feel so strongly about changing this for fetchers derivations, this PR isn't the place to spread this. All it does is confuse contributors and divide our codebase. If we think https://github.com/NixOS/nixpkgs/commit/c3255fe8ec326d2c8fe9462d49ed83aa64d3e68f wasn't a good choice, let's change that everywhere, not just here.
