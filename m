@@ -1,33 +1,39 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamspeak_server: 3.10.2 -> 3.11.0
-Date: Tue, 03 Mar 2020 18:07:19 +0000
-Message-ID: <81640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamspeak_server: 3.10.2 -> 3.11.0
+Date: Tue, 03 Mar 2020 18:07:20 +0000
+Message-ID: <81640.patch.f22aadbc896c@nixpkgs.nixlore.dev>
+In-Reply-To: <81640@nixpkgs.nixlore.dev>
+References: <81640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81640/commits/f22aadbc896c2935a68f0f60a20d9e3b8bf9738a
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update teamspeak_server, fixes errors in https://github.com/NixOS/nixpkgs/pull/78831
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81640
-base-commit: 344d914a87950aec039fdbb053a2fc22df7acc0a
+ .../networking/instant-messengers/teamspeak/server.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+index 9c57ac829afb..1cc3cf9cdd59 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+@@ -4,13 +4,13 @@ let
+   arch = if stdenv.is64bit then "amd64" else "x86";
+ in stdenv.mkDerivation rec {
+   pname = "teamspeak-server";
+-  version = "3.10.2";
++  version = "3.11.0";
+ 
+   src = fetchurl {
+     url = "https://files.teamspeak-services.com/releases/server/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2";
+     sha256 = if stdenv.is64bit
+-      then "03c717qjlbym02nwy82l6jhrkbidsdm1jv5k8p3c10p6a46jy9nl"
+-      else "1ay0lmbv2rw9klz289yg0hhsac83kfzzlbwwhjpi28xndl2lq4bf";
++      then "18hsr119dq46rvhz5sb9snn2gfxwiig37g6bfzk24x6wlga3xihq"
++      else "1lyazw328azi0asvgvcsxglc1saqih6ss0g8pc8f5pzqngk9p953";
+   };
+ 
+   buildInputs = [ stdenv.cc.cc ];
