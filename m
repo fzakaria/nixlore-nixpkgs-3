@@ -1,37 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] satallax: fix build with GCC 9
-Date: Tue, 03 Mar 2020 06:03:38 +0000
-Message-ID: <81588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] satallax: fix build with GCC 9
+Date: Tue, 03 Mar 2020 06:03:39 +0000
+Message-ID: <81588.patch.6de5517bc3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <81588@nixpkgs.nixlore.dev>
+References: <81588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81588/commits/6de5517bc3e884f4d32ab49556b81b6718df8892
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It does not build with gcc9
-
-ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Ping @NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81588
-base-commit: 66a7f5d4e2f6a1eb9d28c0de18b11917dd64d9ad
+ pkgs/applications/science/logic/satallax/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/satallax/default.nix b/pkgs/applications/science/logic/satallax/default.nix
+index 7249eb991d38..3881f8aabea2 100644
+--- a/pkgs/applications/science/logic/satallax/default.nix
++++ b/pkgs/applications/science/logic/satallax/default.nix
+@@ -35,6 +35,9 @@ stdenv.mkDerivation rec {
+     )
+   '';
+ 
++  # Fix build with GCC 9
++  NIX_CFLAGS_COMPILE = "-fpermissive";
++
+   postBuild = "echo testing; ! (bash ./test | grep ERROR)";
+ 
+   installPhase = ''
