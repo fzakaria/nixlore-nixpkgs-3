@@ -1,27 +1,27 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pantalaimon: 0.4 -> 0.5.1
-Date: Tue, 03 Mar 2020 10:35:46 +0000
-Message-ID: <81559.rc386931126@nixpkgs.nixlore.dev>
-In-Reply-To: <81559.rc386715518@nixpkgs.nixlore.dev>
-References: <81559@nixpkgs.nixlore.dev> <81559.rc386715518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dafny: pin z3 and Boogie version
+Date: Tue, 03 Mar 2020 10:52:37 +0000
+Message-ID: <81608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559#discussion_r386931126
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81608
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-> @@ -9,13 +9,16 @@
-> [...]
->  
->    disabled = pythonOlder "3.6";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "1canj9w72wh1rcw6fivrvaahpxy13gb6gh1k8nss6bgixalvnq9m";
-> +  # pypi tarball miss tests
-> +  src = fetchFromGitHub {
+###### Motivation for this change
 
-heh, of course. derp :)
+Dafny was broken by mismatched updates to z3 and Boogie
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81608
+base-commit: 61f857abaaaba2d9b85b8b78fa5148b666f8bd50
