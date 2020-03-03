@@ -1,45 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.traitsui: 6.1.1 -> 6.1.3
-Date: Tue, 03 Mar 2020 10:34:48 +0000
-Message-ID: <81607.patch.b2fd04d6a46b@nixpkgs.nixlore.dev>
-In-Reply-To: <81607@nixpkgs.nixlore.dev>
-References: <81607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon: 0.4 -> 0.5.1
+Date: Tue, 03 Mar 2020 10:35:46 +0000
+Message-ID: <81559.rc386931126@nixpkgs.nixlore.dev>
+In-Reply-To: <81559.rc386715518@nixpkgs.nixlore.dev>
+References: <81559@nixpkgs.nixlore.dev> <81559.rc386715518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81607/commits/b2fd04d6a46b1106a95db361939cddac637d758b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81559#discussion_r386931126
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/traitsui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+> @@ -9,13 +9,16 @@
+> [...]
+>  
+>    disabled = pythonOlder "3.6";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "1canj9w72wh1rcw6fivrvaahpxy13gb6gh1k8nss6bgixalvnq9m";
+> +  # pypi tarball miss tests
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/development/python-modules/traitsui/default.nix b/pkgs/development/python-modules/traitsui/default.nix
-index 7711b24f44ed..8e7a5643d70e 100644
---- a/pkgs/development/python-modules/traitsui/default.nix
-+++ b/pkgs/development/python-modules/traitsui/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "traitsui";
--  version = "6.1.1";
-+  version = "6.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "080fq9hag7hvcnsd5c5fn74zjmjl6rjq40r0zwdz2bjlk9049xpi";
-+    sha256 = "0kw1xy5ax6l0lzmk7pfzjw6qs0idv78k3118my7cbvw1n5iiff28";
-   };
- 
-   propagatedBuildInputs = [ traits pyface wxPython ];
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Traits-capable windowing framework";
--    homepage = https://github.com/enthought/traitsui;
-+    homepage = "https://github.com/enthought/traitsui";
-     maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-     license = licenses.bsdOriginal;
-   };
+heh, of course. derp :)
