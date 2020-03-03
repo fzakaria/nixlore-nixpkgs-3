@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.digital-ocean: 1.13.2 -> 1.15.0
-Date: Tue, 03 Mar 2020 21:10:05 +0000
-Message-ID: <81217.c594170218@nixpkgs.nixlore.dev>
-In-Reply-To: <81217@nixpkgs.nixlore.dev>
-References: <81217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitaly: fix build
+Date: Tue, 03 Mar 2020 21:14:31 +0000
+Message-ID: <81506.c594172234@nixpkgs.nixlore.dev>
+In-Reply-To: <81506@nixpkgs.nixlore.dev>
+References: <81506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81217#issuecomment-594170218
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81506#issuecomment-594172234
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Kiwi
+Fix is included in #81556.
