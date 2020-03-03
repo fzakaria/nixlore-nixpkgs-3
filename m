@@ -1,46 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] gnomeExtensions.dash-to-panel: 26 -> 31
-Date: Tue, 03 Mar 2020 15:31:03 +0000
-Message-ID: <81626.patch.66268bfe2cd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] gnome3.gnome-screenshot: 3.34.0 -> 3.36.0
+Date: Tue, 03 Mar 2020 15:31:04 +0000
+Message-ID: <81626.patch.965b8120bc6a@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/66268bfe2cd35b3c167a816f32d1751af3d21aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626/commits/965b8120bc6a2c165429c4632b0d5ad0f56de41d
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-index 33261472487f..84662505a374 100644
---- a/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/dash-to-panel/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+index 34ff87932247..03a790967c3a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-screenshot/default.nix
+@@ -4,13 +4,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-dash-to-panel";
--  version = "26";
-+  version = "31";
+ let
+   pname = "gnome-screenshot";
+-  version = "3.34.0";
++  version = "3.36.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
-   src = fetchFromGitHub {
-     owner = "home-sweet-gnome";
-     repo = "dash-to-panel";
-     rev = "v${version}";
--    sha256 = "1phfx2pblygpcvsppsqqqflm7qnz46mqkw29hj0nv2dn69hf4xbc";
-+    sha256 = "A8Ft+tLNv8KlTnVUzrWGavBWpP0u2rhkuG5LZls1A24=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1rmiq890j7gfn5mcz31xy6jfnnxgc17dq67bhn2k9m5ylbvza2n8";
++    sha256 = "0rhj6fkpxfm26jv3vsn7yb2ybkc2k86ggy23nxa945q74y4msj9k";
    };
  
-   buildInputs = [
-@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
-     description = "An icon taskbar for Gnome Shell";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ mounium ];
--    homepage = https://github.com/jderose9/dash-to-panel;
-+    homepage = "https://github.com/jderose9/dash-to-panel";
-   };
- }
+   doCheck = true;
