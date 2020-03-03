@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "tkerber" <tkerber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] EVDI: 2019-01-16 -> 2019-02-25
-Date: Tue, 03 Mar 2020 13:16:06 +0000
-Message-ID: <81012.rc387010620@nixpkgs.nixlore.dev>
-In-Reply-To: <81012.patch.473c80526ae8@nixpkgs.nixlore.dev>
-References: <81012@nixpkgs.nixlore.dev> <81012.patch.473c80526ae8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
+Date: Tue, 03 Mar 2020 13:59:38 +0000
+Message-ID: <80952.c593964115@nixpkgs.nixlore.dev>
+In-Reply-To: <80952@nixpkgs.nixlore.dev>
+References: <80952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81012#discussion_r387010620
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952#issuecomment-593964115
+X-GitHub-Login: tkerber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-> @@ -2,25 +2,25 @@
-> [...]
-> -    (fetchpatch {
-> -      url    = "https://crazy.dev.frugalware.org/evdi-all-in-one-fixes.patch";
-> -      sha256 = "03hs68v8c2akf8a4rc02m15fzyp14ay70rcx8kwg2y98qkqh7w30";
-> -    })
-> -  ];
-> +#  patches = [
-> +#    (fetchpatch {
-> +#      url    = "https://crazy.dev.frugalware.org/evdi-all-in-one-fixes.patch";
-
-Was this merged upstream or why do we no longer need this?
+This also affects `qutebrowser` and thereby likely any `qtwebengine`-based system. https://www.ssllabs.com/ssltest/analyze.html marks TLS 1.2 as "not supported". Is it possible that what we are witnessing relates to browser efforts to deprecate old TLS versions, maybe deprecating ciphers which previously propped up our TLS 1.2 support? That would at least explain why bisecting doesn't help, if the regression stems from a client change rather than a server one.
