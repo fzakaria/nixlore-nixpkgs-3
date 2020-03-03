@@ -1,46 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 8.2.0227 -> 8.2.0343
-Date: Tue, 03 Mar 2020 23:12:18 +0000
-Message-ID: <81660.patch.3a30f76a7631@nixpkgs.nixlore.dev>
-In-Reply-To: <81660@nixpkgs.nixlore.dev>
-References: <81660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_ssh_agent_auth: Honour services.openssh.authorizedKeysFiles
+Date: Tue, 03 Mar 2020 23:40:22 +0000
+Message-ID: <81661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81660/commits/3a30f76a763181bce2ceefcdbe61df5ab269bd9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81661
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+If a system administrator has explicitly configured key locations this should be taken into account by `sudo`.
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index e5ee1da75801..03b7d57b49dc 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,12 +1,12 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "8.2.0227";
-+  version = "8.2.0343";
- 
-   src = fetchFromGitHub {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    sha256 = "1yi7l2yd214iv6i8pr52m272mlzps5v3h6xdgr1770xfz4y1yc0h";
-+    sha256 = "063i52h8v7f87zamrw2ph057f0x2nzwf1s0izrm2psy41cyf4wa3";
-   };
- 
-   enableParallelBuilding = true;
-@@ -22,7 +22,7 @@ rec {
- 
-   meta = with lib; {
-     description = "The most popular clone of the VI editor";
--    homepage    = http://www.vim.org;
-+    homepage    = "http://www.vim.org";
-     license     = licenses.vim;
-     maintainers = with maintainers; [ lovek323 equirosa ];
-     platforms   = platforms.unix;
+**Note** This needs some things before merging:
+~- A test~  - see comment
+- [x] A release note with **big fat red warning stickers** :warning: :rotating_light:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81661
+base-commit: 5917193cefbac368bb979500e62bf6ace4cfa8b4
