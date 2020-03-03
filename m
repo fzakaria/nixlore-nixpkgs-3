@@ -1,15 +1,39 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cmd2: 0.9.25 -> 0.10.1
-Date: Tue, 03 Mar 2020 02:34:18 +0000
-Message-ID: <81570.closed.1583202858@nixpkgs.nixlore.dev>
-In-Reply-To: <81570@nixpkgs.nixlore.dev>
-References: <81570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] spago: fix again after bump to lts-15
+Date: Tue, 03 Mar 2020 03:09:17 +0000
+Message-ID: <81574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81570
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81574
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+I sent https://github.com/NixOS/nixpkgs/pull/81356 which unbroke `spago` after the update to LTS-15.
+
+I merged https://github.com/NixOS/nixpkgs/pull/81356 in to the `haskell-updates` branch, but now it appears to be missing.
+
+My guess is that the commits were accidentally lost during a `git rebase` on the `haskell-updates` branch.
+
+ping @peti
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81574
+base-commit: 2586e916943e105293db4dd187761aa444a6631d
