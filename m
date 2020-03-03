@@ -1,17 +1,32 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.monosat: Fix Python 3.8 build
-Date: Tue, 03 Mar 2020 12:31:35 +0000
-Message-ID: <81562.c593927053@nixpkgs.nixlore.dev>
-In-Reply-To: <81562@nixpkgs.nixlore.dev>
-References: <81562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_gom:_0.3.3_=E2=86=92_0.4?=
+Date: Tue, 03 Mar 2020 12:41:39 +0000
+Message-ID: <81616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81562#issuecomment-593927053
-X-GitHub-Login: acairncross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81616
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh dear, the `fetchpatch` failed (wrong `sha256`) so it broke the builds: https://hydra.nixos.org/eval/1573587!
+###### Motivation for this change
+Update gom & fix folks & add docs for folks.
 
-The way I had it building locally was that I ran `nix-prefetch-url` on the patch URL and used the hash produced by that. But this hash disagrees with the hash `fetchpatch` expects, so was this the wrong thing to do/is this expected behaviour?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81616
+base-commit: dbb9fab27fbfc2b4adba20abdd711d3a091266c7
