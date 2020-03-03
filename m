@@ -1,33 +1,60 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elpi: 1.7.0 -> 1.10.2; coq-elpi: 1.1 -> 1.3
-Date: Tue, 03 Mar 2020 13:17:49 +0000
-Message-ID: <81618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elpi: 1.7.0 -> 1.10.2; coq-elpi: 1.1 -> 1.3
+Date: Tue, 03 Mar 2020 13:17:50 +0000
+Message-ID: <81618.patch.dc1621dd52fc@nixpkgs.nixlore.dev>
+In-Reply-To: <81618@nixpkgs.nixlore.dev>
+References: <81618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81618/commits/dc1621dd52fceaa7ab8f5574e64f840fc9927264
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `ocamlPackages.elpi` and  `coqPackages.coq-elpi` consequently.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81618
-base-commit: df444c855e6539c3f94ec97d3768eff78ef532a7
+ pkgs/development/coq-modules/coq-elpi/default.nix | 9 +++++++--
+ pkgs/development/ocaml-modules/elpi/default.nix   | 4 ++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+index 56aa005c4a92..0dd8817ab3f3 100644
+--- a/pkgs/development/coq-modules/coq-elpi/default.nix
++++ b/pkgs/development/coq-modules/coq-elpi/default.nix
+@@ -2,9 +2,14 @@
+ 
+ let params = {
+   "8.10" = rec {
+-    version = "1.1.0";
++    version = "1.3.0";
+     rev = "v${version}";
+-    sha256 = "06jyw7n27ylg02jvlaa3hs13hg8qgx47yn4dxhg9as1xri9a2rvm";
++    sha256 = "1bbadh4qmsm0c5qw41apf4k8va6d44rpw294mc6pg556nmma87ra";
++  };
++  "8.11" = rec {
++    version = "1.3.1";
++    rev = "v${version}";
++    sha256 = "06dg0i1jay9anhx68jfki5qs2g481n3s4q3m124qniyadlx80bh3";
+   };
+ };
+   param = params.${coq.coq-version};
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index b69a4900f6f1..1c71f7fceb78 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -4,13 +4,13 @@
+ 
+ buildDunePackage rec {
+   pname = "elpi";
+-  version = "1.7.0";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "LPCIC";
+     repo = "elpi";
+     rev = "v${version}";
+-    sha256 = "1q6s3x4gba0hdymlgj4rf1bny4v7ac4jj7q134cwd3sxiwqcyhww";
++    sha256 = "0w5z0pxyshqawq7w5rw3nqii49y88rizvwqf202pl11xqi14icsn";
+   };
+ 
+   minimumOCamlVersion = "4.04";
