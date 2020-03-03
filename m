@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satallax: fix build with GCC 9
-Date: Tue, 03 Mar 2020 13:53:29 +0000
-Message-ID: <81588.r367994488@nixpkgs.nixlore.dev>
-In-Reply-To: <81588@nixpkgs.nixlore.dev>
-References: <81588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elpi: 1.7.0 -> 1.10.2; coq-elpi: 1.1 -> 1.3
+Date: Tue, 03 Mar 2020 13:57:43 +0000
+Message-ID: <81618.merged.1583243863@nixpkgs.nixlore.dev>
+In-Reply-To: <81618@nixpkgs.nixlore.dev>
+References: <81618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81588#pullrequestreview-367994488
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81618
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-With `NIX_CFLAGS_COMPILE = "-fpermissive";` it builds with GCC9 as well ;)
+Merged into master as 66a7f5d4e2f6a1eb9d28c0de18b11917dd64d9ad.
