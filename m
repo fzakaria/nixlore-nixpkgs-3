@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql-server: init at 15.0.4003.23-3
-Date: Tue, 03 Mar 2020 21:09:20 +0000
-Message-ID: <80609.rc387294857@nixpkgs.nixlore.dev>
-In-Reply-To: <80609.rc386521501@nixpkgs.nixlore.dev>
-References: <80609@nixpkgs.nixlore.dev> <80609.rc386521501@nixpkgs.nixlore.dev>
+Subject: Re: Rust rls 1.41 does not build on Darwin
+Date: Tue, 03 Mar 2020 21:15:33 +0000
+Message-ID: <80915.c594172635@nixpkgs.nixlore.dev>
+In-Reply-To: <80915@nixpkgs.nixlore.dev>
+References: <80915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80609#discussion_r387294857
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80915#issuecomment-594172635
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mssql/server/default.nix b/pkgs/servers/sql/mssql/server/default.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +    runHook preInstall
-> +    rpmextract $src
-> +    mkdir -p $out/bin
-> +    mv opt $out
-> +    mv usr $out
-> +    fix_bash() 
-> +    {
-> +      substituteInPlace $1 \
-
-I apologize, I really thought those helpers were able to take many arguments.
-
-Don't really want to you churn on bike-shedding issues
+Thank you, I've been using rls with 1.41 for a while now, just forgot about this ticket.
