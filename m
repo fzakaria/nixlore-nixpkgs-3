@@ -1,21 +1,25 @@
-From: "xxxserxxx" <xxxserxxx@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update upstream gotop package
-Date: Tue, 03 Mar 2020 16:02:14 +0000
-Message-ID: <81560.c594026794@nixpkgs.nixlore.dev>
-In-Reply-To: <81560@nixpkgs.nixlore.dev>
-References: <81560@nixpkgs.nixlore.dev>
+Subject: foldingathome client version 7
+Date: Tue, 03 Mar 2020 16:08:23 +0000
+Message-ID: <81632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81560#issuecomment-594026794
-X-GitHub-Login: xxxserxxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81632
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was quick; thank you.
+**Project description**
+Due to the recent Corona virus outbreak, the project needs more computing power, see
 
-Did I follow the right process, or is there another way of flagging packages as needing update?
+https://foldingathome.org/2020/02/27/foldinghome-takes-up-the-fight-against-covid-19-2019-ncov/
 
-How do I ensure that only released versions are picked up?  v3.3.2 is the version that's been released; v3.4.5 is in soak test.  It should be fine, but it's a beta.  Is this an issue, and if so, what can I do to make the right thing happen?
+The package in NixOS is old (version 6) and only i686 ready. Here is the current version:
 
-Thanks again.  I appreciate your efforts.
+https://foldingathome.org/start-folding/
+
+Available as a deb and rpm, apparently. I have no experience with this type of packaging, so I cannot do it myself in a reasonable amount of time, I think.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81632
