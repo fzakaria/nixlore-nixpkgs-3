@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake-format: 0.6.8 -> 0.6.9
-Date: Wed, 04 Mar 2020 02:22:10 +0000
-Message-ID: <81674.patch.f50cedf9fb02@nixpkgs.nixlore.dev>
-In-Reply-To: <81674@nixpkgs.nixlore.dev>
-References: <81674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] client-ip-echo: 0.1.0.4 -> 0.1.0.5
+Date: Wed, 04 Mar 2020 02:24:53 +0000
+Message-ID: <81675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81674/commits/f50cedf9fb0252510578a09bb8457396d5d9b002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81675
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cmake-format/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/cmake-format/default.nix b/pkgs/development/tools/cmake-format/default.nix
-index da9dfc9a8193..cdf15f3ad707 100644
---- a/pkgs/development/tools/cmake-format/default.nix
-+++ b/pkgs/development/tools/cmake-format/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonApplication rec {
-   pname = "cmake-format";
--  version = "0.6.8";
-+  version = "0.6.9";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "cmake_format";
--    sha256 = "0zpx7g5j8wv52zj0s7bk7cj5v82icn4il0jfydc1cmg4p5krf5iy";
-+    sha256 = "082d7949gsk5v72ap7k4p3vgmc126a0bfm195xpi4lb6khpbzy5j";
-   };
- 
-   propagatedBuildInputs = [ autopep8 flake8 jinja2 pylint pyyaml ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81675
+base-commit: 66c169a23589d2aba4620edd4ceb5f608125e626
