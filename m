@@ -1,46 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwipe: 0.26 -> 0.27
-Date: Wed, 04 Mar 2020 08:31:46 +0000
-Message-ID: <81700.patch.37f9f898aded@nixpkgs.nixlore.dev>
-In-Reply-To: <81700@nixpkgs.nixlore.dev>
-References: <81700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawpile: 2.1.16 -> 2.1.17
+Date: Wed, 04 Mar 2020 08:32:53 +0000
+Message-ID: <81701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81700/commits/37f9f898adedd14657759a57684e00c34655be68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81701
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nwipe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/tools/security/nwipe/default.nix b/pkgs/tools/security/nwipe/default.nix
-index 62d7fb3b34a3..b2ead19a2011 100644
---- a/pkgs/tools/security/nwipe/default.nix
-+++ b/pkgs/tools/security/nwipe/default.nix
-@@ -1,20 +1,20 @@
- { stdenv, fetchFromGitHub, ncurses, parted, automake, autoconf, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  version = "0.26";
-+  version = "0.27";
-   pname = "nwipe";
-   src = fetchFromGitHub {
-     owner = "martijnvanbrummelen";
-     repo = "nwipe";
-     rev = "v${version}";
--    sha256 = "072gg7hafq4vncpgm62yswshg6qgbi9mg2hl0p22c7if908p4vaa";
-+    sha256 = "1rfqv5nxb20g7rfcmqaxwkbz5v294ak0kfsndncx3m4m1791fw04";
-   };
-   nativeBuildInputs = [ automake autoconf pkgconfig ];
-   buildInputs = [ ncurses parted ];
-   preConfigure = "sh init.sh || :";
-   meta = with stdenv.lib; {
-     description = "Securely erase disks";
--    homepage = https://github.com/martijnvanbrummelen/nwipe;
-+    homepage = "https://github.com/martijnvanbrummelen/nwipe";
-     license = licenses.gpl2;
-     maintainers = [ maintainers.woffs ];
-     platforms = platforms.linux;
+https://drawpile.net/news/release-2.1.17/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81701
+base-commit: 9d0fac46fd037d7839248d8baec3296776d60263
