@@ -1,32 +1,70 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "Stephane Schitter" <stephane@github.frozenid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adminer: init at 4.7.6
-Date: Wed, 04 Mar 2020 12:12:12 +0000
-Message-ID: <81717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adminer: init at 4.7.6
+Date: Wed, 04 Mar 2020 12:12:13 +0000
+Message-ID: <81717.patch.950cde99c112@nixpkgs.nixlore.dev>
+In-Reply-To: <81717@nixpkgs.nixlore.dev>
+References: <81717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81717/commits/950cde99c112a506b682c4cfefce8071e1266da5
 X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Creation of the Adminer package that can then be used in an nginx with php (or other web server) instance to publish the service. This is a web-based database admin tool.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81717
-base-commit: 6e0494a1dc9e3a91465b3b592ec8873f56fc51c7
+ pkgs/servers/adminer/default.nix | 31 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/adminer/default.nix
+
+diff --git a/pkgs/servers/adminer/default.nix b/pkgs/servers/adminer/default.nix
+new file mode 100644
+index 000000000000..6d7b12df56d4
+--- /dev/null
++++ b/pkgs/servers/adminer/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, libbsd, fetchurl, phpPackages, php }:
++
++stdenv.mkDerivation rec {
++  version = "4.7.6";
++  pname = "adminer";
++
++  # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
++  src = fetchurl {
++    url = "https://github.com/vrana/adminer/releases/download/v${version}/adminer-${version}.tar.gz";
++    sha256 = "1zgvscz7jk32qga8hp2dg89h7y72v05vz4yh4lq2ahhwwkbnsxpi";
++  };
++
++  nativeBuildInputs = with phpPackages; [ php composer ];
++
++  buildPhase = ''
++    composer --no-cache run compile
++  '';
++
++  installPhase = ''
++    mkdir $out
++    cp adminer-${version}.php $out/adminer.php
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Database management in a single PHP file";
++    homepage = "https://www.adminer.org";
++    license = with licenses; [ asl20 gpl2 ];
++    maintainers = with maintainers; [ sstef ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d8b08c97b03..b0ff8ff4f4fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -541,6 +541,8 @@ in
+     pname = "OPNplug";
+   };
+ 
++  adminer = callPackage ../servers/adminer { };
++
+   advancecomp = callPackage ../tools/compression/advancecomp {};
+ 
+   aefs = callPackage ../tools/filesystems/aefs { };
