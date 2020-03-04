@@ -1,45 +1,56 @@
 From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] gnvim: upgrade cargo fetcher and cargoSha256 (#82015)
-Date: Wed, 04 Mar 2020 07:30:10 +0000
-Message-ID: <81698.patch.fa353a0f0a4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cloudflare-wranger: upgrade cargoSha256 (#82022)
+Date: Wed, 04 Mar 2020 07:30:11 +0000
+Message-ID: <81698.patch.a38ad34271e0@nixpkgs.nixlore.dev>
 In-Reply-To: <81698@nixpkgs.nixlore.dev>
 References: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/fa353a0f0a4f275779bd49aa22dc8ea0203afbc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/a38ad34271e03b7f6fae267c8d61dc6927ffc1fc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+General infrastructure improvement as part of #79975,
+no functional changes expected.
 ---
- pkgs/applications/editors/neovim/gnvim/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ .../development/tools/cloudflare-wrangler/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/editors/neovim/gnvim/default.nix b/pkgs/applications/editors/neovim/gnvim/default.nix
-index a9b2abd0cb3b..e9f42d2b9b5e 100644
---- a/pkgs/applications/editors/neovim/gnvim/default.nix
-+++ b/pkgs/applications/editors/neovim/gnvim/default.nix
-@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "11gb59lhc1sp5dxj2fdm6072f4nxxay0war3kmchdwsk41nvxlrh";
+diff --git a/pkgs/development/tools/cloudflare-wrangler/default.nix b/pkgs/development/tools/cloudflare-wrangler/default.nix
+index d2d4669ad646..a13433e784b1 100644
+--- a/pkgs/development/tools/cloudflare-wrangler/default.nix
++++ b/pkgs/development/tools/cloudflare-wrangler/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, darwin
+-}:
++{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cloudflare-wrangler";
+@@ -8,13 +7,11 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "wrangler";
+-    rev = "v" + version;
++    rev = "v${version}";
+     sha256 = "0lh06cnjddmy5h5xvbkg8f97vw2v0wr5fi7vrs3nnidiz7x4rsja";
    };
  
 -  # Delete this on next update; see #79975 for details
 -  legacyCargoFetcher = true;
--
--  cargoSha256 = "00r5jf5qdw02vcv3522qqrnwj14mip0l58prcncbvyg4pxlm2rb2";
-+  cargoSha256 = "0ay7hx5bzchp772ywgxzia12c44kbyarrshl689cmqh59wphsrx5";
+-  cargoSha256 = "0s07143vsrb2vwj4rarx5w3wcz1zh0gi8al6cdrfqyl7nhm1mshm";
++  cargoSha256 = "1q7vilh0bynhdz5bbpig5ibaqvk2153n07gmc715qb80w92sjw7w";
  
-   buildInputs = [ gtk webkitgtk ];
+   nativeBuildInputs = [ pkg-config ];
  
-@@ -43,8 +40,7 @@ rustPlatform.buildRustPackage rec {
+@@ -29,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
+ 
    meta = with stdenv.lib; {
-     description = "GUI for neovim, without any web bloat";
-     homepage = "https://github.com/vhakulinen/gnvim";
--    license     = licenses.mit;
--    maintainers =  with maintainers; [ minijackson ];
--    inherit version;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ minijackson ];
-   };
- }
+-    description = "A CLI tool designed for folks who are interested in using Cloudflare Workers.";
++    description = "A CLI tool designed for folks who are interested in using Cloudflare Workers";
+     homepage = "https://github.com/cloudflare/wrangler";
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ ];
