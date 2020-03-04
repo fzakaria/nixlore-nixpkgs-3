@@ -1,38 +1,58 @@
-From: "Luis Hebendanz" <luis.nixos@gmail.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] rmount: 1.0.1 -> 1.1.0
-Date: Wed, 04 Mar 2020 07:31:29 +0000
-Message-ID: <81698.patch.b074365fd4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] environment.etc: fix typo
+Date: Wed, 04 Mar 2020 07:31:30 +0000
+Message-ID: <81698.patch.cc90ececa78a@nixpkgs.nixlore.dev>
 In-Reply-To: <81698@nixpkgs.nixlore.dev>
 References: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/b074365fd4a0b979f63d5e503195ddd8bfe1a048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/cc90ececa78a269bcf185e62e160a0eed4d45a14
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/rmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/etc/etc.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
-index 46be9e30f70f..72172ef5baa2 100644
---- a/pkgs/tools/filesystems/rmount/default.nix
-+++ b/pkgs/tools/filesystems/rmount/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
- 
-   pname   = "rmount";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "Luis-Hebendanz";
-     repo = "rmount";
--    sha256 = "1wjmfvbsq3126z51f2ivj85cjmkrzdm2acqsiyqs57qga2g6w5p9";
-+    sha256 = "0j1ayncw1nnmgna7vyx44vwinh4ah1b0l5y8agc7i4s8clbvy3h0";
-   };
- 
-   buildInputs = [ makeWrapper ];
+diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
+index 57ade2880962..1f4d54a1ae20 100644
+--- a/nixos/modules/system/etc/etc.nix
++++ b/nixos/modules/system/etc/etc.nix
+@@ -94,7 +94,7 @@ in
+               default = 0;
+               type = types.int;
+               description = ''
+-                UID of created file. Only takes affect when the file is
++                UID of created file. Only takes effect when the file is
+                 copied (that is, the mode is not 'symlink').
+                 '';
+             };
+@@ -103,7 +103,7 @@ in
+               default = 0;
+               type = types.int;
+               description = ''
+-                GID of created file. Only takes affect when the file is
++                GID of created file. Only takes effect when the file is
+                 copied (that is, the mode is not 'symlink').
+               '';
+             };
+@@ -113,7 +113,7 @@ in
+               type = types.str;
+               description = ''
+                 User name of created file.
+-                Only takes affect when the file is copied (that is, the mode is not 'symlink').
++                Only takes effect when the file is copied (that is, the mode is not 'symlink').
+                 Changing this option takes precedence over <literal>uid</literal>.
+               '';
+             };
+@@ -123,7 +123,7 @@ in
+               type = types.str;
+               description = ''
+                 Group name of created file.
+-                Only takes affect when the file is copied (that is, the mode is not 'symlink').
++                Only takes effect when the file is copied (that is, the mode is not 'symlink').
+                 Changing this option takes precedence over <literal>gid</literal>.
+               '';
+             };
