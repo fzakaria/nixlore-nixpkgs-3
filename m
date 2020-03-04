@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-overlayfs: 0.7.6 -> 0.7.7
-Date: Wed, 04 Mar 2020 12:47:21 +0000
-Message-ID: <81702.c594500248@nixpkgs.nixlore.dev>
-In-Reply-To: <81702@nixpkgs.nixlore.dev>
-References: <81702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: continue trimming also if one pool fails
+Date: Wed, 04 Mar 2020 12:49:14 +0000
+Message-ID: <81610.c594501201@nixpkgs.nixlore.dev>
+In-Reply-To: <81610@nixpkgs.nixlore.dev>
+References: <81610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81702#issuecomment-594500248
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81610#issuecomment-594501201
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+backport:
+
+[detached HEAD 876085e8f75] nixos/zfs: continue trimming also if one pool fails
