@@ -1,30 +1,32 @@
 From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] codimd: 1.5.0 -> 1.6.0
-Date: Wed, 04 Mar 2020 19:54:14 +0000
-Message-ID: <81757.patch.9cefdd7de212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/codimd: update useCDN default to false
+Date: Wed, 04 Mar 2020 19:54:15 +0000
+Message-ID: <81757.patch.0419b78866b9@nixpkgs.nixlore.dev>
 In-Reply-To: <81757@nixpkgs.nixlore.dev>
 References: <81757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81757/commits/9cefdd7de212d4d129b3fe04967394dc3713a93d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81757/commits/0419b78866b91967a12e42684369f5b6ea655696
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c2284090a6fb234f7267cd8b1d1c3225de7516a)
+(cherry picked from commit 68410b08bea2e47ac2cd6be0749c41c0201a76ce)
 ---
- pkgs/servers/web-apps/codimd/default.nix  |    4 +-
- pkgs/servers/web-apps/codimd/package.json |   61 +-
- pkgs/servers/web-apps/codimd/yarn.lock    | 5969 +++++++--------------
- pkgs/servers/web-apps/codimd/yarn.nix     | 5536 ++++++-------------
- 4 files changed, 3605 insertions(+), 7965 deletions(-)
+ nixos/modules/services/web-apps/codimd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 783672 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/codimd/default.nix b/pkgs/servers/web-apps/codimd/default.nix
-diff --git a/pkgs/servers/web-apps/codimd/package.json b/pkgs/servers/web-apps/codimd/package.json
-diff --git a/pkgs/servers/web-apps/codimd/yarn.lock b/pkgs/servers/web-apps/codimd/yarn.lock
-diff --git a/pkgs/servers/web-apps/codimd/yarn.nix b/pkgs/servers/web-apps/codimd/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9cefdd7de212d4d129b3fe04967394dc3713a93d.patch
+diff --git a/nixos/modules/services/web-apps/codimd.nix b/nixos/modules/services/web-apps/codimd.nix
+index 5f56f8ed5a09..751f81649ddb 100644
+--- a/nixos/modules/services/web-apps/codimd.nix
++++ b/nixos/modules/services/web-apps/codimd.nix
+@@ -156,7 +156,7 @@ in
+       };
+       useCDN = mkOption {
+         type = types.bool;
+-        default = true;
++        default = false;
+         description = ''
+           Whether to use CDN resources or not.
+         '';
