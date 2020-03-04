@@ -1,23 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radare2: 4.2.1 -> 4.3.0
-Date: Wed, 04 Mar 2020 17:09:00 +0000
-Message-ID: <81730.r368962806@nixpkgs.nixlore.dev>
-In-Reply-To: <81730@nixpkgs.nixlore.dev>
-References: <81730@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ppx=5Fimport:_1.5-3_=E2=86=92_1.7.1?=
+Date: Wed, 04 Mar 2020 17:15:27 +0000
+Message-ID: <81740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81730#pullrequestreview-368962806
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81740
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Hi,
+Support for OCaml ≥ 4.08
 
-I have built and tested the update. Everything seems fine. nix-review is mostly happy (except for unityhub which is also broken in master due to invalid hash).
+###### Things done
 
-You should probably quote the homepage url in `meta.homepage` (c.f. [RFC45](https://github.com/NixOS/rfcs/pull/45) ).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Except for this minor update request, ok for me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81740
+base-commit: 85befe90b0e041984c1d5d3116385ae49f0ecf88
