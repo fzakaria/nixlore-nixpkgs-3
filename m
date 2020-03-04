@@ -1,45 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closurecompiler: 20200204 -> 20200224
-Date: Wed, 04 Mar 2020 18:57:03 +0000
-Message-ID: <81749.patch.c5f077c0c146@nixpkgs.nixlore.dev>
-In-Reply-To: <81749@nixpkgs.nixlore.dev>
-References: <81749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-13_x: 13.9.0 -> 13.10.0
+Date: Wed, 04 Mar 2020 19:02:44 +0000
+Message-ID: <81750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81749/commits/c5f077c0c146b18f3407c77db8918fa5459b2310
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81750
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/closure/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/nodejs/node/releases/tag/v13.10.0
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index f90e6b4bcfe0..0efdabcde2ee 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20200204";
-+  version = "20200224";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
--    sha256 = "0diqnvyfh8w7yf7l5zqvb4msw07n50k9grz0k2znykaqwmjsidx9";
-+    sha256 = "0qlnpnd64rrlyz7ybdnp7zk5ns2s0071zs1fcrcq9ba2lnhfbmmb";
-   };
- 
-   sourceRoot = ".";
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A tool for making JavaScript download and run faster";
--    homepage = https://developers.google.com/closure/compiler/;
-+    homepage = "https://developers.google.com/closure/compiler/";
-     license = licenses.asl20;
-     platforms = platforms.all;
-   };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81750
+base-commit: fe48f44f713bbde8dc5ec8dc4fb36d019019b6b6
