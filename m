@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mandelbulber: 2.20 -> 2.21
-Date: Wed, 04 Mar 2020 07:29:46 +0000
-Message-ID: <81697.patch.375c42c3a1bf@nixpkgs.nixlore.dev>
-In-Reply-To: <81697@nixpkgs.nixlore.dev>
-References: <81697@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] curl: 7.68.0 -> 7.69.1
+Date: Wed, 04 Mar 2020 07:30:09 +0000
+Message-ID: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81697/commits/375c42c3a1bf161d147c449e91e6230fb638da99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/mandelbulber/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://curl.haxx.se/changes.html#7_69_1
 
-diff --git a/pkgs/applications/graphics/mandelbulber/default.nix b/pkgs/applications/graphics/mandelbulber/default.nix
-index 0a3368ec2abe..53d1c5c3f732 100644
---- a/pkgs/applications/graphics/mandelbulber/default.nix
-+++ b/pkgs/applications/graphics/mandelbulber/default.nix
-@@ -19,13 +19,13 @@ assert withOpenCL -> ocl-icd != null;
- 
- mkDerivation rec {
-   pname = "mandelbulber";
--  version = "2.20";
-+  version = "2.21";
- 
-   src = fetchFromGitHub {
-     owner = "buddhi1980";
-     repo = "mandelbulber2";
-     rev = version;
--    sha256 = "043dks9fimhradyhdzqdc6lb9z0x9lkj3szj10751g424lppp207";
-+    sha256 = "1bmk71vbxc1n8cnizlmzfqlvgxjb95cydbzxlvq1s5givxr2jwli";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81698
+base-commit: d17060fd4b8d975010c93e3b07c637c650ec320e
