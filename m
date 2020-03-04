@@ -1,48 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chafa: 1.2.1 -> 1.2.2
-Date: Wed, 04 Mar 2020 02:00:20 +0000
-Message-ID: <81671.patch.e08e974e12fb@nixpkgs.nixlore.dev>
-In-Reply-To: <81671@nixpkgs.nixlore.dev>
-References: <81671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] macvim: 8.1.2234 -> 8.2.319
+Date: Wed, 04 Mar 2020 02:04:18 +0000
+Message-ID: <81672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81671/commits/e08e974e12fb0e5dbcb46703fe5143a887e1b7fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81672
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chafa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/macvim-dev/macvim/releases/tag/snapshot-162
 
-diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-index 5055ce67d306..e3cc8c938ead 100644
---- a/pkgs/tools/misc/chafa/default.nix
-+++ b/pkgs/tools/misc/chafa/default.nix
-@@ -2,14 +2,14 @@
- 
- 
- stdenv.mkDerivation rec{
--  version = "1.2.1";
-+  version = "1.2.2";
-   pname = "chafa";
- 
-   src = fetchFromGitHub {
-     owner = "hpjansson";
-     repo = "chafa";
-     rev = version;
--    sha256 = "19dck47v4hd07q9742mgb928h7y1y9638qlh2rzsvqsfqvqmxh85";
-+    sha256 = "10in960wzvmb25biifi480dz87c034vwb8mcshclssl7gmzgpzdn";
-   };
- 
-   nativeBuildInputs = [ autoconf
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec{
- 
-   meta = with stdenv.lib; {
-     description = "Terminal graphics for the 21st century.";
--    homepage = https://hpjansson.org/chafa/;
-+    homepage = "https://hpjansson.org/chafa/";
-     license = licenses.lgpl3Plus;
-     platforms = platforms.all;
-     maintainers = [ maintainers.mog ];
+MacVim now natively supports disabling Sparkle so we can remove most of our patch there. We still want to avoid copying the framework into the result though as it's several megabytes, so we just strip all lines referencing it from the project.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81672
+base-commit: 66c169a23589d2aba4620edd4ceb5f608125e626
