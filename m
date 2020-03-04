@@ -1,35 +1,47 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox-pro: 1.2.2 -> 1.3.0
-Date: Wed, 04 Mar 2020 04:27:48 +0000
-Message-ID: <81685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox-pro: 1.2.2 -> 1.3.0
+Date: Wed, 04 Mar 2020 04:27:49 +0000
+Message-ID: <81685.patch.0ed977b2363d@nixpkgs.nixlore.dev>
+In-Reply-To: <81685@nixpkgs.nixlore.dev>
+References: <81685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81685/commits/0ed977b2363d3505c7049366d79c101139043c6a
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating a package to its latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc maintainers @cawilliamson
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81685
-base-commit: 167bec981f14ce02df4a2ff3d6ddb270f4d7a0ea
+ .../networking/instant-messengers/rambox/pro.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+index df4675b04497..494068521a27 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rambox-pro";
+-  version = "1.2.2";
++  version = "1.3.0";
+ 
+   dontBuild = true;
+   dontStrip = true;
+@@ -12,12 +12,12 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ramboxapp/download/releases/download/v${version}/RamboxPro-${version}-linux-x64.tar.gz";
+-    sha256 = "1zzlfk86gzg20qapqz9s8p9vmak8vj1smkwn9yrzs2yisfqh0gpc";
++    sha256 = "1ipyhksni9pvlmkh1s6y8yqcnlv30b6807fwh6awxzf894gg45l5";
+   };
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/opt/RamboxPro $out/share/applications
+-    asar e resources/app.asar $out/opt/RamboxPro/resources/app.asar.unpacked   
++    asar e resources/app.asar $out/opt/RamboxPro/resources/app.asar.unpacked
+     ln -s ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ 
