@@ -1,33 +1,40 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Your Name" <you@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: 0.104.3 -> 0.106.5
-Date: Wed, 04 Mar 2020 10:40:31 +0000
-Message-ID: <81711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: 0.104.3 -> 0.106.5
+Date: Wed, 04 Mar 2020 10:40:32 +0000
+Message-ID: <81711.patch.5c12da630827@nixpkgs.nixlore.dev>
+In-Reply-To: <81711@nixpkgs.nixlore.dev>
+References: <81711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81711/commits/5c12da6308276f76f6688e070b0dc23e603a0e92
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-This upgrades `home-assistant` to latest stable (currently `0.106.5`).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81711
-base-commit: bbbf224c7d7071985d75c80ce64e29d825dcfe72
+ pkgs/servers/home-assistant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9f7b3fed4a56..9179e6e138d8 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -67,7 +67,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "0.106.1";
++  hassVersion = "0.106.5";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -84,7 +84,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "home-assistant";
+     rev = version;
+-    sha256 = "0i261hzjfhqnq7j8dwsnj2h2vmr4vnxkvk2ff910am1knzni3a2z";
++    sha256 = "1hddgnyxz0kcjlc40523kchd9bvc4fgvmarp1mqcy9lfijnr0fff";
+   };
+ 
+   propagatedBuildInputs = [
