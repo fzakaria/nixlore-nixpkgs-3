@@ -1,15 +1,31 @@
-From: "brano543" <brano543@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd ignoring special prefixes
-Date: Wed, 04 Mar 2020 15:27:54 +0000
-Message-ID: <81727.c594600600@nixpkgs.nixlore.dev>
-In-Reply-To: <81727@nixpkgs.nixlore.dev>
-References: <81727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radare2: 4.2.1 -> 4.3.0
+Date: Wed, 04 Mar 2020 15:31:39 +0000
+Message-ID: <81730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81727#issuecomment-594600600
-X-GitHub-Login: brano543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81730
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would be your advice? I should just install the newer systemd from my distribution instead?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81730
+base-commit: bf83a7cc66f6e4157fd6514e22096495e1a3b5e0
