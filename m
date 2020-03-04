@@ -1,34 +1,34 @@
 From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] diesel-cli: upgrade cargo fetcher and cargoSha256 (#82089)
-Date: Wed, 04 Mar 2020 07:30:49 +0000
-Message-ID: <81698.patch.e6180f61b390@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] eidolon: upgrade cargo fetcher and cargoSha256 (#82090)
+Date: Wed, 04 Mar 2020 07:30:50 +0000
+Message-ID: <81698.patch.98493add79d0@nixpkgs.nixlore.dev>
 In-Reply-To: <81698@nixpkgs.nixlore.dev>
 References: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/e6180f61b39042e4d56b9464b3c81e163dbe42fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/98493add79d048438b51150ec9a56649b04dcfad
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/diesel-cli/default.nix | 5 +----
+ pkgs/games/eidolon/default.nix | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/diesel-cli/default.nix b/pkgs/development/tools/diesel-cli/default.nix
-index d2888dc616a6..5c59703af3e7 100644
---- a/pkgs/development/tools/diesel-cli/default.nix
-+++ b/pkgs/development/tools/diesel-cli/default.nix
-@@ -37,10 +37,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "--no-default-features --features \"${features}\"" ];
+diff --git a/pkgs/games/eidolon/default.nix b/pkgs/games/eidolon/default.nix
+index f6bc271ec02b..5461304d3343 100644
+--- a/pkgs/games/eidolon/default.nix
++++ b/pkgs/games/eidolon/default.nix
+@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
+   };
    cargoPatches = [ ./cargo-lock.patch ];
+ 
 -  # Delete this on next update; see #79975 for details
 -  legacyCargoFetcher = true;
 -
--  cargoSha256 = "0xlcskddhy7xsiwj54gmn1xlgkfxb4dwrys7rbamfz1h8aa6ixjx";
-+  cargoSha256 = "1vbb7r0dpmq8363i040bkhf279pz51c59kcq9v5qr34hs49ish8g";
+-  cargoSha256 = "1887fjkk641cn6dpmyc5r3r2li61yw1nvfb0f2dp3169gycka15h";
++  cargoSha256 = "1i8qfphynwi42pkhhgllxq42dnw9f0dd6f829z94a3g91czyqvsw";
  
    nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ openssl ]
+   buildInputs = [ openssl ];
