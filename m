@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zimg: 2.9.2 -> 2.9.3
-Date: Wed, 04 Mar 2020 16:56:20 +0000
-Message-ID: <81725.c594658962@nixpkgs.nixlore.dev>
-In-Reply-To: <81725@nixpkgs.nixlore.dev>
-References: <81725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "defaultGemConfig: remove asciidoctor-diagram JARs"
+Date: Wed, 04 Mar 2020 16:56:45 +0000
+Message-ID: <81737.r368953324@nixpkgs.nixlore.dev>
+In-Reply-To: <81737@nixpkgs.nixlore.dev>
+References: <81737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81725#issuecomment-594658962
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81737#pullrequestreview-368953324
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vapoursynth
+Approved.
+
+LGTM, brief local testing successful.
+
+Reviewed-by: nomeata <nomeata@users.noreply.github.com>
