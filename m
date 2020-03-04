@@ -1,32 +1,42 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uvcdynctrl: fix udev files
-Date: Wed, 04 Mar 2020 06:43:44 +0000
-Message-ID: <81693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uvcdynctrl: fix udev files
+Date: Wed, 04 Mar 2020 06:43:45 +0000
+Message-ID: <81693.patch.fe9b7e628114@nixpkgs.nixlore.dev>
+In-Reply-To: <81693@nixpkgs.nixlore.dev>
+References: <81693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81693/commits/fe9b7e6281147fcedc2dd32a0e20928c2bd99b88
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I tried adding uvcdynctrl to `services.udev.packages` and it (rightfully) exploded complaining about broken paths in the rules. This fixes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81693
-base-commit: 926a875def3d08fbf32643937a623dd6f4f1e419
+ pkgs/os-specific/linux/uvcdynctrl/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/uvcdynctrl/default.nix b/pkgs/os-specific/linux/uvcdynctrl/default.nix
+index cfb93684f3bd..c2afa23efc06 100644
+--- a/pkgs/os-specific/linux/uvcdynctrl/default.nix
++++ b/pkgs/os-specific/linux/uvcdynctrl/default.nix
+@@ -15,9 +15,16 @@ stdenv.mkDerivation {
+   buildInputs = [ libxml2 ];
+ 
+   prePatch = ''
+-    substituteInPlace uvcdynctrl/CMakeLists.txt \
+-      --replace "/etc/udev" "$out/etc/udev" \
+-      --replace "/lib/udev" "$out/lib/udev"
++    local fixup_list=(
++      uvcdynctrl/CMakeLists.txt
++      uvcdynctrl/udev/rules/80-uvcdynctrl.rules
++      uvcdynctrl/udev/scripts/uvcdynctrl
++    )
++    for f in "''${fixup_list[@]}"; do
++      substituteInPlace "$f" \
++        --replace "/etc/udev" "$out/etc/udev" \
++        --replace "/lib/udev" "$out/lib/udev"
++    done
+   '';
+ 
+   meta = with stdenv.lib; {
