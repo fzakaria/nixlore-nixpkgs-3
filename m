@@ -1,15 +1,19 @@
 From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deja-dup 40.6 - unable to backup to google drive in xfce
-Date: Wed, 04 Mar 2020 03:39:11 +0000
-Message-ID: <79673.closed.1583293151@nixpkgs.nixlore.dev>
-In-Reply-To: <79673@nixpkgs.nixlore.dev>
-References: <79673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: 0.4.4-4 -> 0.4.8-1
+Date: Wed, 04 Mar 2020 03:41:17 +0000
+Message-ID: <79872.r368486583@nixpkgs.nixlore.dev>
+In-Reply-To: <79872@nixpkgs.nixlore.dev>
+References: <79872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79872#pullrequestreview-368486583
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
