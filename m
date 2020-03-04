@@ -1,33 +1,63 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conmon: 2.0.10 -> 2.0.11
-Date: Wed, 04 Mar 2020 21:52:16 +0000
-Message-ID: <81765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conmon: 2.0.10 -> 2.0.11
+Date: Wed, 04 Mar 2020 21:52:17 +0000
+Message-ID: <81765.patch.f14ee5bce58f@nixpkgs.nixlore.dev>
+In-Reply-To: <81765@nixpkgs.nixlore.dev>
+References: <81765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81765/commits/f14ee5bce58fc4e63fda449e9d1370a85465a8b0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/conmon/releases/tag/v2.0.11
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81765
-base-commit: 308d840f03b805ea97ba596432dc73623ce0a585
+ .../virtualization/conmon/default.nix           | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
+index 802272c4b5d7..53a31c656346 100644
+--- a/pkgs/applications/virtualization/conmon/default.nix
++++ b/pkgs/applications/virtualization/conmon/default.nix
+@@ -1,31 +1,30 @@
+ { stdenv
+ , fetchFromGitHub
+-, pkgconfig
++, pkg-config
+ , glib
+ , glibc
+ , systemd
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  project = "conmon";
+-  name = "${project}-${version}";
+-  version = "2.0.10";
++  pname = "conmon";
++  version = "2.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+-    repo = project;
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "194wach3yrkvll2xaj0x77hzlngk2016mflgnd5k8knjn2b9dgvl";
++    sha256 = "1mdnfkbbv41g590a1ja4rfw69z6kp03znyhikdmg6zqp4qsv32ib";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib systemd ] ++
+     stdenv.lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
+ 
+-  installPhase = "install -Dm755 bin/${project} $out/bin/${project}";
++  installPhase = "install -Dm755 bin/${pname} $out/bin/${pname}";
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://github.com/containers/conmon;
++    homepage = "https://github.com/containers/conmon";
+     description = "An OCI container runtime monitor";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ vdemeester saschagrunert ];
