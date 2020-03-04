@@ -1,44 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipgrab: 3.8.7 -> 3.8.11
-Date: Wed, 04 Mar 2020 19:47:26 +0000
-Message-ID: <81756.patch.deb059c39021@nixpkgs.nixlore.dev>
-In-Reply-To: <81756@nixpkgs.nixlore.dev>
-References: <81756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] codimd: 1.5.0 -> 1.6.0
+Date: Wed, 04 Mar 2020 19:54:13 +0000
+Message-ID: <81757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81756/commits/deb059c390217aa2f51ebbbc7b1f214fd3e22acf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81757
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/clipgrab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/clipgrab/default.nix b/pkgs/applications/video/clipgrab/default.nix
-index c0075d506728..34e0d33bcbc0 100644
---- a/pkgs/applications/video/clipgrab/default.nix
-+++ b/pkgs/applications/video/clipgrab/default.nix
-@@ -5,10 +5,10 @@
- 
- mkDerivation rec {
-   pname = "clipgrab";
--  version = "3.8.7";
-+  version = "3.8.11";
- 
-   src = fetchurl {
--    sha256 = "1mjkq487w168537qzw4pd010lp25vm1s2zji6cykcaa2cxcd6p7p";
-+    sha256 = "0jpfdmyzjasq4x1xvk7b1cmhhq6fz6ydvvbwz2wclph367x496xk";
-     # The .tar.bz2 "Download" link is a binary blob, the source is the .tar.gz!
-     url = "https://download.clipgrab.org/${pname}-${version}.tar.gz";
-   };
-@@ -49,7 +49,7 @@ mkDerivation rec {
-       Dailymotion and many other online video sites. It converts downloaded
-       videos to MPEG4, MP3 or other formats in just one easy step.
-     '';
--    homepage = https://clipgrab.org/;
-+    homepage = "https://clipgrab.org/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+Backport of #81281 to 20.03.
+
+###### Things done
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81757
+base-commit: 08bcfe14ae29450e742efd8b98b1fb299d6ea6b0
