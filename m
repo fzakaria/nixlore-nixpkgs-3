@@ -1,32 +1,42 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "David Wood" <david@davidtw.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] delta: 0.0.16 -> 0.0.17
-Date: Wed, 04 Mar 2020 13:48:57 +0000
-Message-ID: <81723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delta: 0.0.16 -> 0.0.17
+Date: Wed, 04 Mar 2020 13:48:58 +0000
+Message-ID: <81723.patch.a54908f15e81@nixpkgs.nixlore.dev>
+In-Reply-To: <81723@nixpkgs.nixlore.dev>
+References: <81723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81723/commits/a54908f15e81b5b8fa08e6018c1f914597d7bcc0
 X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade delta to [0.0.17](https://github.com/dandavison/delta/releases/tag/0.0.17).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81723
-base-commit: a7454c0a18d82d24546f08bf45cf4121bfd83fe3
+ .../version-management/git-and-tools/delta/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+index 91c448e78575..dff06d384dc7 100644
+--- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "delta";
+-  version = "0.0.16";
++  version = "0.0.17";
+ 
+   src = fetchFromGitHub {
+     owner = "dandavison";
+     repo = pname;
+     rev = version;
+-    sha256 = "01jiqizg1ywvrrwhqzfqzbaqrzyfaqm66sixas0mpyzmd6cdwmh6";
++    sha256 = "1j01h60snciqp4psyxf67j3gbmi02c1baprsg9frzjacawbx8cz7";
+   };
+ 
+-  cargoSha256 = "0hah0qfgnl4w2h0djyh4xx1jks5dkzwin01qw001dqiasl60prn2";
++  cargoSha256 = "176bfd57gc9casvk0p10ilvzw3q3rkkv7qflja778vrwr9zrmkzq";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/dandavison/delta";
