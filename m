@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: init at 4.7.6
-Date: Wed, 04 Mar 2020 20:59:16 +0000
-Message-ID: <81717.rc387930805@nixpkgs.nixlore.dev>
-In-Reply-To: <81717.rc387724369@nixpkgs.nixlore.dev>
-References: <81717@nixpkgs.nixlore.dev> <81717.rc387724369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tixati: 2.67 -> 2.68
+Date: Wed, 04 Mar 2020 21:03:05 +0000
+Message-ID: <81639.rc387932565@nixpkgs.nixlore.dev>
+In-Reply-To: <81639.patch.16caa1e6aaa9@nixpkgs.nixlore.dev>
+References: <81639@nixpkgs.nixlore.dev> <81639.patch.16caa1e6aaa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81717#discussion_r387930805
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81639#discussion_r387932565
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/adminer/default.nix b/pkgs/servers/adminer/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
-> +  src = fetchurl {
-> +    url = "https://github.com/vrana/adminer/releases/download/v${version}/adminer-${version}.tar.gz";
-> +    sha256 = "1zgvscz7jk32qga8hp2dg89h7y72v05vz4yh4lq2ahhwwkbnsxpi";
-> +  };
-> +
-> +  buildInputs = with phpPackages; [ php composer ];
+> diff --git a/pkgs/applications/networking/p2p/tixati/default.nix b/pkgs/applications/networking/p2p/tixati/default.nix
+> @@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "Torrent client";
+> -    homepage = http://www.tixati.com;
+> +    homepage = "http://www.tixati.com";
 
-We do have some CLI applications there but you are right that there are no web apps.
+It's not a false memory! It used to do that for src URLs but the feature got lost at some point!
