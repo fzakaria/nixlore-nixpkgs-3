@@ -1,77 +1,77 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.threadpoolctl: init at 2.0.0
-Date: Wed, 04 Mar 2020 17:08:06 +0000
-Message-ID: <81739.patch.1b4bb4405000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.batchgenerators: init at 0.19.7
+Date: Wed, 04 Mar 2020 17:08:07 +0000
+Message-ID: <81739.patch.03fa4006bc06@nixpkgs.nixlore.dev>
 In-Reply-To: <81739@nixpkgs.nixlore.dev>
 References: <81739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81739/commits/1b4bb4405000126842956c7d66517554795ab6cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81739/commits/03fa4006bc06fed6cf222f18e7bd4430af8999c9
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/threadpoolctl/default.nix  | 38 +++++++++++++++++++
+ .../batchgenerators/default.nix               | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/threadpoolctl/default.nix
+ create mode 100644 pkgs/development/python-modules/batchgenerators/default.nix
 
-diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
+diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
 new file mode 100644
-index 000000000000..e57b5c3b1567
+index 000000000000..001c3cc19a5e
 --- /dev/null
-+++ b/pkgs/development/python-modules/threadpoolctl/default.nix
++++ b/pkgs/development/python-modules/batchgenerators/default.nix
 @@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, isPy27
-+, fetchFromGitHub
-+, flit
++, fetchPypi
 +, pytest
-+, pytestcov
++, unittest2
++, future
 +, numpy
 +, scipy
++, scikitlearn
++, scikitimage
++, threadpoolctl
 +}:
 +
++
 +buildPythonPackage rec {
-+  pname = "threadpoolctl";
-+  version = "2.0.0";
++  pname = "batchgenerators";
++  version = "0.19.7";
 +
 +  disabled = isPy27;
-+  format = "flit";
 +
-+  src = fetchFromGitHub {
-+    owner = "joblib";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "16z4n82f004i4l1jw6qrzazda1m6v2yjnpqlp71ipa8mzy9kw7dw";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0qqzwqf5r0q6jh8avz4f9kf8x96crvdnkznhf24pbm0faf8yk67q";
 +  };
 +
-+  checkInputs = [ pytest pytestcov numpy scipy ];
++  propagatedBuildInputs = [ future numpy scipy scikitlearn scikitimage threadpoolctl ];
++  checkInputs = [ pytest unittest2 ];
 +
-+  checkPhase = "pytest tests -k 'not test_nested_prange_blas'";
-+  # cython doesn't get run on the tests when added to nativeBuildInputs, breaking this test
++  checkPhase = "pytest tests";
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/joblib/threadpoolctl";
-+    description = "Helpers to limit number of threads used in native libraries";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ bcdarwin ];
++  meta = {
++    description = "2D and 3D image data augmentation for deep learning";
++    homepage = "https://github.com/MIC-DKFZ/batchgenerators";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74f2112f0ec4..9dc1546de7a3 100644
+index 9dc1546de7a3..e3bc6397121c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6708,6 +6708,8 @@ in {
+@@ -1782,6 +1782,8 @@ in {
  
-   threadpool = callPackage ../development/python-modules/threadpool { };
+   base58 = callPackage ../development/python-modules/base58 {};
  
-+  threadpoolctl = callPackage ../development/python-modules/threadpoolctl { };
++  batchgenerators = callPackage ../development/python-modules/batchgenerators { };
 +
-   rocket-errbot = callPackage ../development/python-modules/rocket-errbot {  };
+   batinfo = callPackage ../development/python-modules/batinfo {};
  
-   Yapsy = callPackage ../development/python-modules/yapsy { };
+   bcdoc = callPackage ../development/python-modules/bcdoc {};
