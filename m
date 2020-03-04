@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperopt: init at 0.2.2
-Date: Fri, 28 Feb 2020 18:24:15 +0000
-Message-ID: <74783.c592661521@nixpkgs.nixlore.dev>
-In-Reply-To: <74783@nixpkgs.nixlore.dev>
-References: <74783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exult: 1.4.9rc1 -> 1.5.0git
+Date: Wed, 04 Mar 2020 08:07:38 +0000
+Message-ID: <74962.rc387502679@nixpkgs.nixlore.dev>
+In-Reply-To: <74962.patch.e3d7877cec4b@nixpkgs.nixlore.dev>
+References: <74962@nixpkgs.nixlore.dev> <74962.patch.e3d7877cec4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74783#issuecomment-592661521
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74962#discussion_r387502679
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's just to refactor out the logic, the important part is passing it to setup() https://github.com/hyperopt/hyperopt/blob/b593d18ada68abe96e84b43055dec0cc799a5891/setup.py#L146
+> diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
+> @@ -12,35 +12,30 @@ let
+> [...]
+> +    owner = "exult";
+> +    repo = "exult";
+> +    rev = "b727abfffc08a54e528bc1194d0de8562d18d74e";
+> +    sha256 = "1nvxpsycn7r2yiqlyjq8rx9wy2ywc8lnqivh6jzdh9rxryq05j94";
+>    };
+>  
+> -  configureFlags = [ "--disable-tools" ];
+> +  preConfigure = "./autogen.sh";
 
-either way, both parts are necessary, and the data should be getting exported if it's able to correctly find the data
+Add `autoreconfHook` (instead of `automake` and `autoconf` and `libtool`) to `nativeBuildInputs`.
