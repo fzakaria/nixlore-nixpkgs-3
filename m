@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [WIP] gcc: put target-specific libs in lib output
-Date: Wed, 04 Mar 2020 04:54:48 +0000
-Message-ID: <58606.rc387448524@nixpkgs.nixlore.dev>
-In-Reply-To: <58606.patch.44d32d510082@nixpkgs.nixlore.dev>
-References: <58606@nixpkgs.nixlore.dev> <58606.patch.44d32d510082@nixpkgs.nixlore.dev>
+Date: Wed, 04 Mar 2020 16:43:52 +0000
+Message-ID: <58606.rc387793413@nixpkgs.nixlore.dev>
+In-Reply-To: <58606.rc387448524@nixpkgs.nixlore.dev>
+References: <58606@nixpkgs.nixlore.dev> <58606.rc387448524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58606#discussion_r387448524
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/58606#discussion_r387793413
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # set this var to use in builder.sh
 > +  target_triple = targetPlatform.config;
 
-you can use targetConfig below, actually
+Does this also need to be done for later gccs (8, 9) for this PR to apply to them?
