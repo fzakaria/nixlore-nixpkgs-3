@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 1.3.61 -> 1.3.70
-Date: Wed, 04 Mar 2020 12:45:55 +0000
-Message-ID: <81689.merged.1583325955@nixpkgs.nixlore.dev>
-In-Reply-To: <81689@nixpkgs.nixlore.dev>
-References: <81689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: 0.7.6 -> 0.7.7
+Date: Wed, 04 Mar 2020 12:47:13 +0000
+Message-ID: <81702.merged.1583326033@nixpkgs.nixlore.dev>
+In-Reply-To: <81702@nixpkgs.nixlore.dev>
+References: <81702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81689
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81702
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a81f313766a2537088890cec7f7bc96d2722395f.
+Merged into master as 7b3aae052c71dfbb4f46df207cffc0360ca9ed71.
