@@ -1,39 +1,66 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] joplin: clean up dependencies
-Date: Wed, 04 Mar 2020 00:38:50 +0000
-Message-ID: <81664.patch.699b2d40c907@nixpkgs.nixlore.dev>
-In-Reply-To: <81664@nixpkgs.nixlore.dev>
-References: <81664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerad: 0.2.1 -> 0.2.2
+Date: Wed, 04 Mar 2020 00:41:33 +0000
+Message-ID: <81665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81664/commits/699b2d40c9073d0c45c46882cf31e3734f653c2c
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81665
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vips now propagates the requirements correctly
----
- pkgs/development/node-packages/default-v10.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/node-packages/default-v10.nix b/pkgs/development/node-packages/default-v10.nix
-index 54bd0337fade..5d7e2c7668f2 100644
---- a/pkgs/development/node-packages/default-v10.nix
-+++ b/pkgs/development/node-packages/default-v10.nix
-@@ -115,12 +115,9 @@ nodePackages // {
-   joplin = nodePackages.joplin.override {
-     nativeBuildInputs = [ pkgs.pkg-config ];
-     buildInputs = with pkgs; [
--      # sharp, dep list:
--      # http://sharp.pixelplumbing.com/en/stable/install/
--      cairo expat fontconfig freetype fribidi gettext giflib
--      glib harfbuzz lcms libcroco libexif libffi libgsf
--      libjpeg_turbo libpng librsvg libtiff vips
--      libwebp libxml2 pango pixman zlib
-+      # required by sharp
-+      # https://sharp.pixelplumbing.com/install
-+      vips
- 
-       nodePackages.node-pre-gyp
-     ];
+New beta release of CoreRAD, which also supports linking in the current version and tag timestamp.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Built and tested on NixOS:
+```
+[matt@routnerr-2:~/src/nixpkgs]$ nix-build -A corerad
+these derivations will be built:
+  /nix/store/71axxsdxc3jqiz9bh87pa3i5p9c12qhd-corerad-0.2.2.drv
+building '/nix/store/71axxsdxc3jqiz9bh87pa3i5p9c12qhd-corerad-0.2.2.drv'...
+[...]
+
+[matt@routnerr-2:~/src/nixpkgs]$ ./result/bin/corerad -h
+CoreRAD v0.2.2 BETA (2020-03-03)
+flags:
+  -c string
+        path to configuration file (default "corerad.toml")
+  -init
+        write out a default configuration file to "corerad.toml" and exit
+
+[matt@routnerr-2:~/src/nixpkgs]$ ./result/bin/corerad -init
+
+[matt@routnerr-2:~/src/nixpkgs]$ ./result/bin/corerad
+2020/03/03 19:22:16 CoreRAD v0.2.2 BETA (2020-03-03) starting with configuration file "corerad.toml"
+2020/03/03 19:22:16 eth0: advertise is false, skipping initialization
+2020/03/03 19:22:16 starting HTTP debug listener on "localhost:9430": prometheus: false, pprof: false
+^C2020/03/03 19:22:18 received interrupt, shutting down
+```
+The latest git tag's timestamp is hardcoded at the moment, but it uses the git tag's timestamp:
+```
+$ git log -1 --format=%ct v0.2.2
+1583280117
+```
+I haven't found an easy way to incorporate the above shell command into the package build, but would appreciate suggestions!
+
+/cc @jonringer @kalbasit @danderson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81665
+base-commit: b7a94c332a464ffb515940d4cc44ed7fd9b3689c
