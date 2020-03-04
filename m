@@ -1,37 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib.setupHook: run glibPreFixupPhase before gappsWrapperArgsHook
-Date: Wed, 04 Mar 2020 20:27:06 +0000
-Message-ID: <81759.patch.8e4f502fc6a3@nixpkgs.nixlore.dev>
-In-Reply-To: <81759@nixpkgs.nixlore.dev>
-References: <81759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adminer: init at 4.7.6
+Date: Wed, 04 Mar 2020 20:35:01 +0000
+Message-ID: <81717.c594820061@nixpkgs.nixlore.dev>
+In-Reply-To: <81717@nixpkgs.nixlore.dev>
+References: <81717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81759/commits/8e4f502fc6a3736f402e320ba7ab3ec630a4cbac
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81717#issuecomment-594820061
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we split wrapGAppsHook and move its variable initialization to preFixupPhases in #81475, it was getting run before glibPreFixupPhase which sets GSETTINGS_SCHEMAS_PATH variable gappsWrapperArgsHook depends on. Let's introduce this ugly hack to ensure glibPreFixupPhase will run before gappsWrapperArgsHook.
----
- pkgs/development/libraries/glib/setup-hook.sh | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-index 37c750b8db66..5d9c330b62eb 100644
---- a/pkgs/development/libraries/glib/setup-hook.sh
-+++ b/pkgs/development/libraries/glib/setup-hook.sh
-@@ -24,4 +24,12 @@ glibPreFixupPhase() {
- 
-     addToSearchPath GSETTINGS_SCHEMAS_PATH "${!outputLib}/share/gsettings-schemas/$name"
- }
--preFixupPhases+=" glibPreFixupPhase"
-+
-+# gappsWrapperArgsHook expects GSETTINGS_SCHEMAS_PATH variable to be set by this.
-+# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
-+if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
-+    preFixupPhases+=" "
-+    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
-+else
-+    preFixupPhases+=" glibPreFixupPhase"
-+fi
+@jtojnar no I do not use any extra functionality, just the basic adminer. However feel free to suggest changes to package to include extra plugins or themes.
