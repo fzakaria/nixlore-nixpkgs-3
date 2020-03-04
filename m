@@ -1,33 +1,63 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bgpq3: init at 0.1.35
-Date: Wed, 04 Mar 2020 18:37:08 +0000
-Message-ID: <81748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bgpq3: init at 0.1.35
+Date: Wed, 04 Mar 2020 18:37:09 +0000
+Message-ID: <81748.patch.06c1906d991b@nixpkgs.nixlore.dev>
+In-Reply-To: <81748@nixpkgs.nixlore.dev>
+References: <81748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81748/commits/06c1906d991be1806e5868c07341604919e31bc7
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `bgpq3` package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81748
-base-commit: b38344b54ce44c4789aad64b939881b9ad71ebc5
+ pkgs/tools/networking/bgpq3/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/networking/bgpq3/default.nix
+
+diff --git a/pkgs/tools/networking/bgpq3/default.nix b/pkgs/tools/networking/bgpq3/default.nix
+new file mode 100644
+index 000000000000..e3d2218b0c97
+--- /dev/null
++++ b/pkgs/tools/networking/bgpq3/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "bgpq3";
++  version = "0.1.35";
++
++  src = fetchFromGitHub {
++    owner = "snar";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0fd5a3krq0i906m0iivgphiqq88cw6c0w1q4n7lmzyq9201mb8wj";
++  };
++
++  # Fix binary install location. Remove with next upstream release.
++  preInstall = "mkdir -p $out/bin";
++
++  meta = with stdenv.lib; {
++    description = "bgp filtering automation tool";
++    homepage = "https://github.com/snar/bgpq3";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ b4dm4n ];
++    platforms = with platforms; unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfbcbf194151..f1df7dfd4a50 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18436,6 +18436,8 @@ in
+ 
+   bgpdump = callPackage ../tools/networking/bgpdump { };
+ 
++  bgpq3 = callPackage ../tools/networking/bgpq3 { };
++
+   blackbox = callPackage ../applications/version-management/blackbox { };
+ 
+   bleachbit = callPackage ../applications/misc/bleachbit { };
