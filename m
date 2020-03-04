@@ -1,38 +1,35 @@
-From: "Greg Roodt" <greg@canva.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo: 2.6.0 -> 2.6.1
-Date: Wed, 04 Mar 2020 22:22:11 +0000
-Message-ID: <81767.patch.e468301c1924@nixpkgs.nixlore.dev>
-In-Reply-To: <81767@nixpkgs.nixlore.dev>
-References: <81767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foldingathome: 6.02 -> 7.5.1
+Date: Wed, 04 Mar 2020 22:23:10 +0000
+Message-ID: <81768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81767/commits/e468301c1924fae3983fe5896a4fcaebafc2d071
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81768
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update "folding at home".
+Fix #81632
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 52da70bc8b86..f02b64e92c8b 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,13 +19,13 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "2.6.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "0hlvsi706jwlf43mdwic6j7iriii4daxjr82qgi80ac4h4x0z3h2";
-+    sha256 = "12wq79h4m8wlzf18r66965mbbjjb62kvnxdj50ra7nxa8jjxpsmf";
-   };
- 
-   modSha256 = "1394bav1k1xv9n1rvji0j9a09mibk97xpha24640jkgmy9bnmg45";
+There does not seem to be a 32bit version of 7.5.1, so this removes 32bit support and adds 64bit support.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81768
+base-commit: 99a29107333c31be2db999d83bd0a5ba33afa8f7
