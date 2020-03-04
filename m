@@ -1,15 +1,15 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "Enteee" <Enteee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird DBUS_SESSION_BUS_ADDRESS breaks applications that use dbus
-Date: Mon, 02 Mar 2020 09:00:14 +0000
-Message-ID: <68498.c593293644@nixpkgs.nixlore.dev>
-In-Reply-To: <68498@nixpkgs.nixlore.dev>
-References: <68498@nixpkgs.nixlore.dev>
+Subject: Re: getent, getconf fail to build with musl
+Date: Wed, 04 Mar 2020 19:45:21 +0000
+Message-ID: <68482.c594789519@nixpkgs.nixlore.dev>
+In-Reply-To: <68482@nixpkgs.nixlore.dev>
+References: <68482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68498#issuecomment-593293644
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68482#issuecomment-594789519
+X-GitHub-Login: Enteee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does this affect anything other than programs that use (now old) versions of the dbus library? If not then it can probably be closed.
+@yorickvP  I am struggling to reproduce this.  Please provide the error that you are getting as well as the version of nixpkgs you see this happening. If you can not reproduce this yourself I'd suggest closing this issue.
