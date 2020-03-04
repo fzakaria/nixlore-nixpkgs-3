@@ -1,15 +1,19 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc: Place target system libraries in a separate output
-Date: Wed, 04 Mar 2020 14:29:53 +0000
-Message-ID: <81716.c594557055@nixpkgs.nixlore.dev>
-In-Reply-To: <81716@nixpkgs.nixlore.dev>
-References: <81716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] appimage: refactoring extractType2 to avoid use of appimage packer
+Date: Wed, 04 Mar 2020 14:47:32 +0000
+Message-ID: <81572.r368838502@nixpkgs.nixlore.dev>
+In-Reply-To: <81572@nixpkgs.nixlore.dev>
+References: <81572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81716#issuecomment-594557055
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81572#pullrequestreview-368838502
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I'm pretty sure this is the reason build-system paths are still making it into the closure for cross-compiled `nix`, just not sure how to fix it.
+Approved.
+
+Unityhub fails with and without this PR, nix-review is good for everything else.
+
+Reviewed-by: tilpner <tilpner@users.noreply.github.com>
