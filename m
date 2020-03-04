@@ -1,27 +1,35 @@
-From: "haskelious" <haskelious@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: init at 4.7.6
-Date: Wed, 04 Mar 2020 20:41:12 +0000
-Message-ID: <81717.rc387921733@nixpkgs.nixlore.dev>
-In-Reply-To: <81717.rc387724369@nixpkgs.nixlore.dev>
-References: <81717@nixpkgs.nixlore.dev> <81717.rc387724369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support/rust: specify proper path to Cargo.lock
+Date: Wed, 04 Mar 2020 20:56:12 +0000
+Message-ID: <81762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81717#discussion_r387921733
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81762
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/adminer/default.nix b/pkgs/servers/adminer/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  # not using fetchFromGitHub as the git repo relies on submodules that are included in the tar file
-> +  src = fetchurl {
-> +    url = "https://github.com/vrana/adminer/releases/download/v${version}/adminer-${version}.tar.gz";
-> +    sha256 = "1zgvscz7jk32qga8hp2dg89h7y72v05vz4yh4lq2ahhwwkbnsxpi";
-> +  };
-> +
-> +  buildInputs = with phpPackages; [ php composer ];
+###### Motivation for this change
 
-I do not think this should go to `phpPackages` as it makes use of PHP but is not an extension of PHP in the same way as the other packages in `phpPackages` are. Those are mainly PECL packages, and I could not find in that list a web app like `adminer` is.
+When building a crate from a subdir (specified by `sourceRoot`), the
+diffing fails as the builder tries to compare `source/Cargo.lock` to the
+one in `$cargoDepsCopy`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81762
+base-commit: 6e0494a1dc9e3a91465b3b592ec8873f56fc51c7
