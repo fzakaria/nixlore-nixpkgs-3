@@ -1,47 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitcoin-abc: 0.20.12 -> 0.21.1
-Date: Wed, 04 Mar 2020 01:03:17 +0000
-Message-ID: <81666.patch.e20585f7f4f7@nixpkgs.nixlore.dev>
-In-Reply-To: <81666@nixpkgs.nixlore.dev>
-References: <81666@nixpkgs.nixlore.dev>
+Subject: Can't install vinyl, or anything that depends on it
+Date: Wed, 04 Mar 2020 01:04:20 +0000
+Message-ID: <81667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81666/commits/e20585f7f4f7effc429621ce45381628fb326a7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81667
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/bitcoin-abc.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/blockchains/bitcoin-abc.nix b/pkgs/applications/blockchains/bitcoin-abc.nix
-index 6b339091701c..1fb4078696b8 100644
---- a/pkgs/applications/blockchains/bitcoin-abc.nix
-+++ b/pkgs/applications/blockchains/bitcoin-abc.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- mkDerivation rec {
- 
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-abc-" + version;
--  version = "0.20.12";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-ABC";
-     repo = "bitcoin-abc";
-     rev = "v${version}";
--    sha256 = "0ar3syrz7psf83bh24hn2y0mxjgn7cjqk2h8q4cgdp7mq55v8ynj";
-+    sha256 = "1aswgmzqk3vhxhp5k0m0awk22lf5ayaqg2cmlqy12jvfmpka9lrj";
-   };
- 
-   patches = [ ./fix-bitcoin-qt-build.patch ];
-@@ -37,7 +37,7 @@ mkDerivation rec {
- 
-       Bitcoin ABC is a fork of the Bitcoin Core software project.
-     '';
--    homepage = https://bitcoinabc.org/;
-+    homepage = "https://bitcoinabc.org/";
-     maintainers = with maintainers; [ lassulus ];
-     license = licenses.mit;
-     broken = stdenv.isDarwin;
+I went to install the haskell package `pkgs.haskellPackages.Frames`, and but it fails, since a package it depends on, vinyl, depends on an older version of hspec. It gives the error:
+```
+Setup: Encountered missing dependencies:
+hspec >=2.2.4 && <2.7
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. nix-env -iA haskellPackages.Frames
+
+**Expected behavior**
+
+I can install this haskell package.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.7, NixOS, 20.09pre215333.42f0be81ae0 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(jon): `"home-manager, home-manager-sway, nixpkgs-20.09pre214168.686274ea62c"`
+ - channels(root): `"nixos-20.09pre215333.42f0be81ae0"`
+ - nixpkgs: `/home/jon/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81667
