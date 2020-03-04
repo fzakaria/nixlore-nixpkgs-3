@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.25.0 -> 0.27.0
-Date: Wed, 04 Mar 2020 08:34:49 +0000
-Message-ID: <79695.merged.1583310889@nixpkgs.nixlore.dev>
-In-Reply-To: <79695@nixpkgs.nixlore.dev>
-References: <79695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brscan4: 0.4.4-4 -> 0.4.8-1
+Date: Wed, 04 Mar 2020 21:47:32 +0000
+Message-ID: <79872.merged.1583358452@nixpkgs.nixlore.dev>
+In-Reply-To: <79872@nixpkgs.nixlore.dev>
+References: <79872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79695
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79872
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b538012f89f312845c6cd3af079bb879698367c5.
+Merged into master as 308d840f03b805ea97ba596432dc73623ce0a585.
