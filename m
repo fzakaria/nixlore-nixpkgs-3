@@ -1,96 +1,34 @@
-From: "brano543" <brano543@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd ignoring special prefixes
-Date: Wed, 04 Mar 2020 14:55:17 +0000
-Message-ID: <81727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_libnotify:_0.7.8_=E2=86=92_0.7.9?=
+Date: Wed, 04 Mar 2020 14:56:48 +0000
+Message-ID: <81728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81727
-X-GitHub-Login: brano543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81728
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have installed systemd 243 from nixpkgs repository and I am having trouble using special executable prefixes in service files. Every time I use prefix + or !, the respective line gets ignored.
+###### Motivation for this change
+We added manpage upstream 🎉 (https://gitlab.gnome.org/GNOME/libnotify/issues/4)
 
-**To Reproduce**
-Modified /usr/lib/systemd/system/sshd.service
-```
-[Unit]
-Description=OpenSSH server daemon
-Documentation=man:sshd(8) man:sshd_config(5)
-After=network.target sshd-keygen.service
-Wants=sshd-keygen.service
+https://ftp.gnome.org/pub/GNOME/sources/libnotify/0.7/libnotify-0.7.9.news
 
-[Service]
-Type=notify
-EnvironmentFile=/etc/sysconfig/sshd
-ExecStartPre=!/bin/echo 'test'
-ExecStart=/usr/sbin/sshd -D $OPTIONS
-ExecReload=/bin/kill -HUP $MAINPID
-KillMode=process
-Restart=on-failure
-RestartSec=42s
+###### Things done
 
-[Install]
-WantedBy=multi-user.target
-```
-the output doesn't contain the echo.
-```
-sshd.service - OpenSSH server daemon
-   Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2020-03-04 15:53:57 CET; 4s ago
-     Docs: man:sshd(8)
-           man:sshd_config(5)
- Main PID: 24336 (sshd)
-    Tasks: 1
-   CGroup: /system.slice/sshd.service
-           └─24336 /usr/sbin/sshd -D
-
-Mar 04 15:53:57 pandora systemd[1]: Starting OpenSSH server daemon...
-Mar 04 15:53:57 pandora sshd[24336]: Server listening on 0.0.0.0 port 22.
-Mar 04 15:53:57 pandora sshd[24336]: Server listening on :: port 22.
-Mar 04 15:53:57 pandora systemd[1]: Started OpenSSH server daemon.
-```
-
-**Expected behavior**
-Output of systemctl status sshd should be following.
-```
-sshd.service - OpenSSH server daemon
-   Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; vendor preset: enabled)
-   Active: active (running) since Wed 2020-03-04 15:43:23 CET; 6s ago
-     Docs: man:sshd(8)
-           man:sshd_config(5)
-  Process: 23168 ExecStartPre=/bin/echo test (code=exited, status=0/SUCCESS)
- Main PID: 23170 (sshd)
-    Tasks: 1
-   CGroup: /system.slice/sshd.service
-           └─23170 /usr/sbin/sshd -D
-
-Mar 04 15:43:23 pandora systemd[1]: Starting OpenSSH server daemon...
-Mar 04 15:43:23 pandora echo[23168]: test
-Mar 04 15:43:23 pandora sshd[23170]: Server listening on 0.0.0.0 port 22.
-Mar 04 15:43:23 pandora sshd[23170]: Server listening on :: port 22.
-Mar 04 15:43:23 pandora systemd[1]: Started OpenSSH server daemon.
-
-```
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/81727
+GitHub: https://github.com/NixOS/nixpkgs/pull/81728
+base-commit: fb3d53070db3667996739a58e3447ba28431cd31
