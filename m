@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc-2.9.1.1 build failing on nixpkgs-unstable
-Date: Tue, 03 Mar 2020 02:31:59 +0000
-Message-ID: <77869.closed.1583202719@nixpkgs.nixlore.dev>
-In-Reply-To: <77869@nixpkgs.nixlore.dev>
-References: <77869@nixpkgs.nixlore.dev>
+Subject: Re: libopenshot-audio: does not install [SOLVED]
+Date: Wed, 04 Mar 2020 12:04:22 +0000
+Message-ID: <77736.c594482290@nixpkgs.nixlore.dev>
+In-Reply-To: <77736@nixpkgs.nixlore.dev>
+References: <77736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77869
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77736#issuecomment-594482290
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm experiencing this issue, too. It also prevents installing OpenShot itself. Pinging the maintainer manually: @AndersonTorres
