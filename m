@@ -1,20 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLayeredImage: Allow empty store, no paths to add
-Date: Wed, 04 Mar 2020 18:14:25 +0000
-Message-ID: <80921.c594720385@nixpkgs.nixlore.dev>
-In-Reply-To: <80921@nixpkgs.nixlore.dev>
-References: <80921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gtk: init
+Date: Wed, 04 Mar 2020 22:51:50 +0000
+Message-ID: <80865.c594911293@nixpkgs.nixlore.dev>
+In-Reply-To: <80865@nixpkgs.nixlore.dev>
+References: <80865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80921#issuecomment-594720385
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80865#issuecomment-594911293
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test docker-tools
+I think having a simple script verifying that the setting apply in different environments (i3, Sway, Plasma, GNOME Shell) should be good.
 
-I'm surprised by the timeout. Output seems to have stopped around here https://github.com/NixOS/nixpkgs/pull/80921/files#diff-1635c3330be60719346294be6c07f88fR153
+Something like https://github.com/NixOS/nixpkgs/blob/ef34994d9a4407954c2207b3e72cb3a16fc9be56/nixos/tests/fontconfig-default-fonts.nix#L28-L31
 
-The preceding test produced output and it should return immediately. 
-I've tested this locally. `(exec -a custom-true busybox) |& grep custom-true` and `docker run --rm no-store-paths:latest custom-true |& grep custom-true` return immediately. Local testing was on 19.09 though.
+Looking at https://lazka.github.io/pgi-docs/#Gtk-3.0/classes/Settings.html#Gtk.Settings.props.gtk_theme_name, I would expect something like this to work but it does not seem to:
+
+```
+nix-shell -p gobject-introspection -p gtk3 -p 'python3.withPackages (p: with p; [pygobject3])' --run "python3 -c \"import gi; gi.require_version('Gtk', '3.0'); from gi.repository import Gtk; s = Gtk.Settings.get_default(); print(s.props.gtk_theme_name)\""
+```
