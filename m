@@ -1,36 +1,75 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python27Packages.jenkins-job-builder: 3.2.0 -> 3.3.0
-Date: Wed, 04 Mar 2020 07:31:19 +0000
-Message-ID: <81698.patch.d140b5f8f713@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] fetchsvn: Fix for cross
+Date: Wed, 04 Mar 2020 07:31:20 +0000
+Message-ID: <81698.patch.2607aae93fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <81698@nixpkgs.nixlore.dev>
 References: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/d140b5f8f713226d3f24c23c5c14fb96550235ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698/commits/2607aae93fc9db7b05541d8338a7e6bb9871d057
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just use `nativeBuildInputs` at build time.
 ---
- .../python-modules/jenkins-job-builder/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchsvn/builder.sh  |  4 ----
+ pkgs/build-support/fetchsvn/default.nix | 19 ++++++++++++++-----
+ 2 files changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-index a5015f4d3267..26b7ab5d622f 100644
---- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
-+++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/build-support/fetchsvn/builder.sh b/pkgs/build-support/fetchsvn/builder.sh
+index c386a3f3489f..ed3e65f07695 100644
+--- a/pkgs/build-support/fetchsvn/builder.sh
++++ b/pkgs/build-support/fetchsvn/builder.sh
+@@ -2,10 +2,6 @@ source $stdenv/setup
  
- buildPythonPackage rec {
-   pname = "jenkins-job-builder";
--  version = "3.2.0";
-+  version = "3.3.0";
+ header "exporting $url (r$rev) into $out"
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1njxww53d92cpgrqlr09w2n0pk6wamjcb0mvpns1mr2pn5hy1jhi";
-+    sha256 = "0znnw1vnvnm8a6gfrk479s2b9hzlxi4qy57c9a47qphvx3mklm8x";
-   };
+-if test "$sshSupport"; then
+-    export SVN_SSH="$openssh/bin/ssh"
+-fi
+-
+ if test -n "$http_proxy"; then
+     # Configure proxy
+     mkdir .subversion
+diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
+index 68433d1471d6..06f0ea0a3d1f 100644
+--- a/pkgs/build-support/fetchsvn/default.nix
++++ b/pkgs/build-support/fetchsvn/default.nix
+@@ -1,7 +1,13 @@
+-{stdenvNoCC, subversion, glibcLocales, sshSupport ? true, openssh ? null}:
+-{url, rev ? "HEAD", md5 ? "", sha256 ? ""
++{ stdenvNoCC, buildPackages
++, subversion, glibcLocales, sshSupport ? true, openssh ? null
++}:
++
++{ url, rev ? "HEAD", md5 ? "", sha256 ? ""
+ , ignoreExternals ? false, ignoreKeywords ? false, name ? null
+-, preferLocalBuild ? true }:
++, preferLocalBuild ? true
++}:
++
++assert sshSupport -> openssh != null;
  
-   postPatch = ''
+ let
+   repoName = with stdenvNoCC.lib;
+@@ -32,13 +38,16 @@ else
+ stdenvNoCC.mkDerivation {
+   name = name_;
+   builder = ./builder.sh;
+-  nativeBuildInputs = [ subversion glibcLocales ];
++  nativeBuildInputs = [ subversion glibcLocales ]
++    ++ stdenvNoCC.lib.optional sshSupport openssh;
++
++  SVN_SSH = if sshSupport then "${buildPackages.openssh}/bin/ssh" else null;
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "recursive";
+   outputHash = sha256;
+ 
+-  inherit url rev sshSupport openssh ignoreExternals ignoreKeywords;
++  inherit url rev ignoreExternals ignoreKeywords;
+ 
+   impureEnvVars = stdenvNoCC.lib.fetchers.proxyImpureEnvVars;
+   inherit preferLocalBuild;
