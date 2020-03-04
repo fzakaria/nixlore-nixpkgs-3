@@ -1,22 +1,20 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
-Date: Wed, 04 Mar 2020 17:56:51 +0000
-Message-ID: <80812.rc387835437@nixpkgs.nixlore.dev>
-In-Reply-To: <80812.rc387341499@nixpkgs.nixlore.dev>
-References: <80812@nixpkgs.nixlore.dev> <80812.rc387341499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLayeredImage: Allow empty store, no paths to add
+Date: Wed, 04 Mar 2020 18:14:25 +0000
+Message-ID: <80921.c594720385@nixpkgs.nixlore.dev>
+In-Reply-To: <80921@nixpkgs.nixlore.dev>
+References: <80921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#discussion_r387835437
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80921#issuecomment-594720385
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/connman/connman.nix b/pkgs/tools/networking/connman/connman.nix
-> @@ -21,7 +21,6 @@
->  , enableVpnc ? true
->  , vpnc ? true
->  , enablePolkit ? true
-> -, polkit ? null
+@GrahamcOfBorg test docker-tools
 
-Okay, agreed.
+I'm surprised by the timeout. Output seems to have stopped around here https://github.com/NixOS/nixpkgs/pull/80921/files#diff-1635c3330be60719346294be6c07f88fR153
+
+The preceding test produced output and it should return immediately. 
+I've tested this locally. `(exec -a custom-true busybox) |& grep custom-true` and `docker run --rm no-store-paths:latest custom-true |& grep custom-true` return immediately. Local testing was on 19.09 though.
