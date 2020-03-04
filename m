@@ -1,31 +1,48 @@
-From: "Alexander Bakker" <ab@alexbakker.me>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsgi: use pyhome instead of pythonpath for uwsgi vassals
-Date: Wed, 04 Mar 2020 19:22:07 +0000
-Message-ID: <81752.patch.7bbf7fa6936f@nixpkgs.nixlore.dev>
-In-Reply-To: <81752@nixpkgs.nixlore.dev>
-References: <81752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] chromium: 80.0.3987.122 -> 80.0.3987.132 (backport)
+Date: Wed, 04 Mar 2020 19:27:31 +0000
+Message-ID: <81753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81752/commits/7bbf7fa6936fcec1de0241bb301a2a155e59664b
-X-GitHub-Login: alexbakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81753
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/uwsgi.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://chromereleases.googleblog.com/2020/03/stable-channel-update-for-desktop.html
 
-diff --git a/nixos/modules/services/web-servers/uwsgi.nix b/nixos/modules/services/web-servers/uwsgi.nix
-index 3481b5e60403..4b74c329e3dc 100644
---- a/nixos/modules/services/web-servers/uwsgi.nix
-+++ b/nixos/modules/services/web-servers/uwsgi.nix
-@@ -32,7 +32,7 @@ let
-               inherit plugins;
-             } // removeAttrs c [ "type" "pythonPackages" ]
-               // optionalAttrs (python != null) {
--                pythonpath = "${pythonEnv}/${python.sitePackages}";
-+                pyhome = "${pythonEnv}";
-                 env =
-                   # Argh, uwsgi expects list of key-values there instead of a dictionary.
-                   let env' = c.env or [];
+This update includes 4 security fixes.
+
+CVEs:
+CVE-2020-6420
+
+(cherry picked from commit 51b6f9c6ae277652572bfbc9d85caa298f4c5415)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/81704.
+
+| platform | attribute | status | tester |
+| --- | --- | --- | --- |
+| x86_64 | chromium | :heavy_check_mark: | @Frostman |
+| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
+| x86_64 | google-chrome | :heavy_check_mark: | @primeos |
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81753
+base-commit: d1918bb0d90ee99601b18be55bba0fd78904e2a3
