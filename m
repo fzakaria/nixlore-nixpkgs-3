@@ -1,38 +1,33 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rclone: 1.50.2 -> 1.51.0
-Date: Wed, 04 Mar 2020 03:05:29 +0000
-Message-ID: <81678.patch.58ea5f3a177b@nixpkgs.nixlore.dev>
-In-Reply-To: <81678@nixpkgs.nixlore.dev>
-References: <81678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.stem: 1.7.1 -> 1.8.0
+Date: Wed, 04 Mar 2020 03:06:03 +0000
+Message-ID: <81679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81678/commits/58ea5f3a177b0eb50497f60be136c94c1d70c2c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81679
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/rclone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/applications/networking/sync/rclone/default.nix b/pkgs/applications/networking/sync/rclone/default.nix
-index 71421eaf1e71..c40b1573e566 100644
---- a/pkgs/applications/networking/sync/rclone/default.nix
-+++ b/pkgs/applications/networking/sync/rclone/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "rclone";
--  version = "1.50.2";
-+  version = "1.51.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yaspkh88q8i58i8g8mm6sqb75hczavz2lvzdd1iif1bqgi6b5fz";
-+    sha256 = "0z4kaq6wnj5dgl52g7f86phxlvnk5pbpda7prgh3hahpyhxj0z7d";
-   };
- 
-   goPackagePath = "github.com/rclone/rclone";
+This updates the python package `stem` to its latest stable version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81679
+base-commit: 8198f4ef0af7a2bc52e27a1eca095e66df6cac63
