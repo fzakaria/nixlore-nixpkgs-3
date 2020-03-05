@@ -1,10 +1,12 @@
-From: "chrbauer" <chrbauer@users.noreply.github.com>
+From: "Christoph Bauer" <mail@christoph-bauer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pwsafe: 1.08.2 -> 1.09.0
-Date: Thu, 05 Mar 2020 13:29:41 +0000
-Message-ID: <81823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pwsafe -> 1.9.0
+Date: Thu, 05 Mar 2020 13:29:42 +0000
+Message-ID: <81823.patch.0b2047d71299@nixpkgs.nixlore.dev>
+In-Reply-To: <81823@nixpkgs.nixlore.dev>
+References: <81823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81823/commits/0b2047d71299577e3edef4ca4b7f3b6b3d0c4a19
 X-GitHub-Login: chrbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +20,46 @@ line 107
 So I use wxGTK30
 
 file is a new depedency
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81823
-base-commit: 5c992241ed707763ad91ca5eeb454801f559cd99
+ pkgs/applications/misc/pwsafe/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
+index b1f4e5f9e42b..91845abc8b21 100644
+--- a/pkgs/applications/misc/pwsafe/default.nix
++++ b/pkgs/applications/misc/pwsafe/default.nix
+@@ -1,27 +1,28 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, zip, gettext, perl
+-, wxGTK31, libXext, libXi, libXt, libXtst, xercesc
++, wxGTK30, libXext, libXi, libXt, libXtst, xercesc
+ , qrencode, libuuid, libyubikey, yubikey-personalization
+-, curl, openssl
++, curl, openssl, file
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pwsafe";
+-  version = "1.08.2";
++  version = "1.09.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "${version}BETA";
+-    sha256 = "14qwk3cv5psj7ll71ikyv452x55c7iwjw9765yrpij6741r4yjln";
++    rev = "${version}";
++    sha256 = "0dmazm95d53wq74qvsjvhl7r6fr4dv11nzf8sgdy47nyxv06xs1b";
+   };
+ 
+   nativeBuildInputs = [ 
+     cmake gettext perl pkgconfig zip
+   ];
+   buildInputs = [
+-    libXext libXi libXt libXtst wxGTK31
++    libXext libXi libXt libXtst wxGTK30
+     curl qrencode libuuid openssl xercesc
+     libyubikey yubikey-personalization
++    file
+   ];
+ 
+   cmakeFlags = [
