@@ -1,31 +1,40 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "chrbauer" <chrbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.postgrest broken
-Date: Thu, 05 Mar 2020 13:22:47 +0000
-Message-ID: <81801.c595226490@nixpkgs.nixlore.dev>
-In-Reply-To: <81801@nixpkgs.nixlore.dev>
-References: <81801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pwsafe: 1.08.2 -> 1.09.0
+Date: Thu, 05 Mar 2020 13:29:41 +0000
+Message-ID: <81823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81801#issuecomment-595226490
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81823
+X-GitHub-Login: chrbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can't see base libraries for some reason
+fixes the broken build
+there is a problem with wxGTK 3.1.2
+maybe related to
+https://github.com/pwsafe/pwsafe/blob/master/src/ui/wxWidgets/TreeCtrl.cpp
+line 107
+So I use wxGTK30
 
-Here's the error in question:
-```
-Setup: Encountered missing or private dependencies:
-base >=4.8.2 && <4.13
-...
-builder for '/nix/store/mjcbv7sffywbb4d0idcdbxsj74wvq5wm-configurator-pg-0.1.0.3.drv' failed with exit code 1
-...
-```
-What appears to be happening here is that [`configurator-pg-0.1.0.3`](https://hackage.haskell.org/package/configurator-pg-0.1.0.3) has a dependency on `base (>=4.8.2 && <4.13)`, however  GHC-8.8 contains `base-4.13`:
+file is a new depedency
 
-https://gitlab.haskell.org/ghc/ghc/wikis/commentary/libraries/version-history
+###### Motivation for this change
 
-The easiest way to fix this would be to get a fix upstream released (or even just a Hackage revision if that is all that is needed).
+###### Things done
 
-Otherwise, we could have a temporary fix here in nixpkgs.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81823
+base-commit: 5c992241ed707763ad91ca5eeb454801f559cd99
