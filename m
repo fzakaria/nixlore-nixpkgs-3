@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
-Date: Thu, 05 Mar 2020 14:03:31 +0000
-Message-ID: <81785.c595245302@nixpkgs.nixlore.dev>
-In-Reply-To: <81785@nixpkgs.nixlore.dev>
-References: <81785@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2020 14:06:37 +0000
+Message-ID: <81785.rc388313864@nixpkgs.nixlore.dev>
+In-Reply-To: <81785.rc388310612@nixpkgs.nixlore.dev>
+References: <81785@nixpkgs.nixlore.dev> <81785.rc388310612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#issuecomment-595245302
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#discussion_r388313864
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note, I'll release paperwm-36.0 soon, which have gnome 3.36 support. But I guess it doesn't hurt to get this in.
+> diff --git a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    owner = "paperwm";
+> +    repo = "PaperWM";
+> +    rev = version;
+> +    sha256 = "1qry75f696pgmd9yzqvwhq5h6cipin2fvk7h881g29cjcpxim37a";
+> +  };
+> +
+> +  uuid = "paperwm@hedning:matrix.org";
+> +
+
+Updated.
