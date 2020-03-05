@@ -1,38 +1,53 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] standardnotes: 3.0.15 -> 3.3.3
-Date: Thu, 05 Mar 2020 08:53:36 +0000
-Message-ID: <81812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] standardnotes: 3.0.15 -> 3.3.3
+Date: Thu, 05 Mar 2020 08:53:37 +0000
+Message-ID: <81812.patch.b316cec9b66f@nixpkgs.nixlore.dev>
+In-Reply-To: <81812@nixpkgs.nixlore.dev>
+References: <81812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81812/commits/b316cec9b66fa79f89a36decf669a8f2978e0af8
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This package use appimage-run that i think is not intended to be used in such derivation! it lands to file in ~/.cache/appimage-run/6366d0a37cbf2cf51008a666e40bada763dd1539173de01e093bcbe4146a6bd8/squashfs-root
-. Imho , we should not allow to do that.
-
-I can't test i386 and i don't really care this package btw. but it still better than the current expression.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @tilpner @M-Gregoire
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81812
-base-commit: c4f21fdafc448a9ebdbd9a902879bfd89e1977e5
+ pkgs/applications/editors/standardnotes/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
+index 5a13d91aef2c..d076cfe343a3 100644
+--- a/pkgs/applications/editors/standardnotes/default.nix
++++ b/pkgs/applications/editors/standardnotes/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, appimage-run, fetchurl, runtimeShell }:
+ 
+ let
+-  version = "3.0.15";
++  version = "3.3.3";
+ 
+   plat = {
+-    i386-linux = "i386";
+-    x86_64-linux = "x86_64";
++    i386-linux = "-i386";
++    x86_64-linux = "";
+   }.${stdenv.hostPlatform.system};
+ 
+   sha256 = {
+-    i386-linux = "0v2nsis6vb1lnhmjd28vrfxqwwpycv02j0nvjlfzcgj4b3400j7a";
+-    x86_64-linux = "130n586cw0836zsbwqcz3pp3h0d4ny74ngqs4k4cvfb92556r7xh";
++    i386-linux = "2ccdf23588b09d645811e562d4fd7e02ac0e367bf2b34e373d8470d48544036d";
++    x86_64-linux = "6366d0a37cbf2cf51008a666e40bada763dd1539173de01e093bcbe4146a6bd8";
+   }.${stdenv.hostPlatform.system};
+ in
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   inherit version;
+ 
+   src = fetchurl {
+-    url = "https://github.com/standardnotes/desktop/releases/download/v${version}/standard-notes-${version}-${plat}.AppImage";
++    url = "https://github.com/standardnotes/desktop/releases/download/v${version}/standard-notes-${version}${plat}.AppImage";
+     inherit sha256;
+   };
+ 
