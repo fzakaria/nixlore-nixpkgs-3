@@ -1,34 +1,30 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "Michael Eden" <themichaeleden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] gcc: Move target libraries to `lib` output when building a cross compiler
-Date: Thu, 05 Mar 2020 00:03:13 +0000
-Message-ID: <81781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] glibc: remove sotruss in cross builds to not depend on build-time bash
+Date: Thu, 05 Mar 2020 00:03:14 +0000
+Message-ID: <81781.patch.6891bb5605a9@nixpkgs.nixlore.dev>
+In-Reply-To: <81781@nixpkgs.nixlore.dev>
+References: <81781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81781/commits/6891bb5605a97872f37914e8e908b12526c3f1d6
 X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Programs and libraries cross-compiled with nixpkgs gcc often had the entire gcc store path in their closure, since gcc's target libraries wound up in the main store output. See #58501
-
-###### Things done
-
-Adjust `pkgs/development/compilers/gcc/builder.sh` to put target system libraries in the `lib` output.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81781
-base-commit: 0d877fbb2932ebfaf0b936db473a541ea6eba476
+ pkgs/development/libraries/glibc/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 33c8e5076daa..76aa817a8340 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -216,6 +216,6 @@ stdenv.mkDerivation ({
+ 
+   # To avoid a dependency on the build system 'bash'.
+   preFixup = ''
+-    rm -f $bin/bin/{ldd,tzselect,catchsegv,xtrace}
++    rm -f $bin/bin/{ldd,tzselect,catchsegv,xtrace,sotruss}
+   '';
+ })
