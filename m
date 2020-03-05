@@ -1,63 +1,88 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.pywebview: init at 3.2
-Date: Thu, 05 Mar 2020 11:04:24 +0000
-Message-ID: <81817.patch.721890b5e5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] jellyfin-mpv-shim: init at 1.4.1
+Date: Thu, 05 Mar 2020 11:04:25 +0000
+Message-ID: <81817.patch.cd39e297eadf@nixpkgs.nixlore.dev>
 In-Reply-To: <81817@nixpkgs.nixlore.dev>
 References: <81817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817/commits/721890b5e5e7bd30a24abbf045045703a6f53e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817/commits/cd39e297eadfe685909fc64b980b2fb2dcde9e27
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pywebview/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pywebview/default.nix
+ .../video/jellyfin-mpv-shim/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/video/jellyfin-mpv-shim/default.nix
 
-diff --git a/pkgs/development/python-modules/pywebview/default.nix b/pkgs/development/python-modules/pywebview/default.nix
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
 new file mode 100644
-index 000000000000..f12d943aad7c
+index 000000000000..7842c48a78a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pywebview/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchFromGitHub }:
++++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv, buildPythonApplication, fetchFromGitHub, fetchurl
++, mpv, python-mpv-jsonipc, jellyfin-apiclient-python
++, pillow, tkinter, pystray, jinja2, pywebview }:
 +
-+buildPythonPackage rec {
-+  pname = "pywebview";
-+  version = "3.2";
++buildPythonApplication rec {
++  pname = "jellyfin-mpv-shim";
++  version = "1.4.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "r0x0r";
-+    repo = "pywebview";
-+    rev = version;
-+    sha256 = "0anwm6s0pp7xmgylr4m52v7lw825sdby7fajcl929l099n757gq7";
++    owner = "iwalton3";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "195vplq4182pq62sn6ci0a8p57k6zv8pk1gmifmwdv69wzaph043";
++    fetchSubmodules = true; # needed for display_mirror css file
 +  };
 +
-+  # disabled due to error in loading unittest
-+  # don't know how to make test from: None
-+  doCheck = false;
++  # override $HOME directory:
++  #   error: [Errno 13] Permission denied: '/homeless-shelter'
++  #
++  # remove jellyfin_mpv_shim/win_utils.py:
++  #   ModuleNotFoundError: No module named 'win32gui'
++  preCheck = ''
++    export HOME=$TMPDIR
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/r0x0r/pywebview";
-+    description = "Lightweight cross-platform wrapper around a webview.";
-+    license = licenses.bsd3;
++    rm jellyfin_mpv_shim/win_utils.py
++  '';
++
++  propagatedBuildInputs = [
++    jellyfin-apiclient-python
++    mpv
++    pillow
++    python-mpv-jsonipc
++
++    # gui dependencies
++    pystray
++    tkinter
++
++    # display_mirror dependencies
++    jinja2
++    pywebview
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/iwalton3/jellyfin-mpv-shim";
++    description = "Allows casting of videos to MPV via the jellyfin mobile and web app.";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ jojosch ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbe18819ff4b..f0e2eee12c26 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1347,6 +1347,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b864a2b57f0..04c618ca8044 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1904,6 +1904,8 @@ in
  
-   pywebpush = callPackage ../development/python-modules/pywebpush { };
+   jellyfin = callPackage ../servers/jellyfin { ffmpeg = ffmpeg_4; };
  
-+  pywebview = callPackage ../development/python-modules/pywebview { };
++  jellyfin-mpv-shim = python3Packages.callPackage ../applications/video/jellyfin-mpv-shim { };
 +
-   pywick = callPackage ../development/python-modules/pywick { };
+   jotta-cli = callPackage ../applications/misc/jotta-cli { };
  
-   pyxml = disabledIf isPy3k (callPackage ../development/python-modules/pyxml{ });
+   jwt-cli = callPackage ../tools/security/jwt-cli {
