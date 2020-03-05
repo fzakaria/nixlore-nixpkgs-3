@@ -1,26 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.callPackages(With): guard against a repeated mistake
-Date: Thu, 05 Mar 2020 10:04:45 +0000
-Message-ID: <81713.rc388191467@nixpkgs.nixlore.dev>
-In-Reply-To: <81713.patch.b63f684b3d0b@nixpkgs.nixlore.dev>
-References: <81713@nixpkgs.nixlore.dev> <81713.patch.b63f684b3d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages: add tf-random package
+Date: Thu, 05 Mar 2020 10:06:10 +0000
+Message-ID: <81813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81713#discussion_r388191467
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81813
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -131,7 +131,10 @@ rec {
->        origArgs = auto // args;
->        pkgs = f origArgs;
->        mkAttrOverridable = name: _: makeOverridable (newArgs: (f newArgs).${name}) origArgs;
-> -    in lib.mapAttrs mkAttrOverridable pkgs;
-> +    in
-> +      if lib.isDerivation pkgs then throw
-> +        "function callPackages called on a *single* derivation `${pkgs.name or "<unknown-name>"}`."
-> +      else lib.mapAttrs mkAttrOverridable pkgs;
+###### Motivation for this change
 
-Parenthetical to this PR but doing a `mapAttrs` over all of `pkgs` seems like a really bad idea for performance. Hadn't noticed that before.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81813
+base-commit: ecce3a7bc9a35415b82169630d352abddf6bcdd2
