@@ -1,33 +1,67 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
-Date: Thu, 05 Mar 2020 01:14:07 +0000
-Message-ID: <81785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.paperwm: init at 36.0
+Date: Thu, 05 Mar 2020 01:14:08 +0000
+Message-ID: <81785.patch.967c4ad50593@nixpkgs.nixlore.dev>
+In-Reply-To: <81785@nixpkgs.nixlore.dev>
+References: <81785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785/commits/967c4ad50593eeed3b281385b8aa4dd5d85861f7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @hedning @jtojnar @worldofpeace
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81785
-base-commit: a0d2bed3835fda39895c82a656079a03e2c55adf
+ .../gnome-3/extensions/paperwm/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+
+diff --git a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+new file mode 100644
+index 000000000000..7a79b691a4df
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-shell-extension-paperwm";
++  version = "36.0";
++
++  src = fetchFromGitHub {
++    owner = "paperwm";
++    repo = "PaperWM";
++    rev = version;
++    sha256 = "1ssnabwxrns36c61ppspjkr9i3qifv08pf2jpwl7cjv3pvyn4kly";
++  };
++
++  uuid = "paperwm@hedning:matrix.org";
++
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/share/gnome-shell/extensions/${uuid}
++    cp -r . $out/share/gnome-shell/extensions/${uuid}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Tiled scrollable window management for Gnome Shell";
++    homepage = "https://github.com/paperwm/PaperWM";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ hedning zowoq ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a00adec661d1..cb56d346b61f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23854,6 +23854,7 @@ in
+     mpris-indicator-button = callPackage ../desktops/gnome-3/extensions/mpris-indicator-button { };
+     night-theme-switcher = callPackage ../desktops/gnome-3/extensions/night-theme-switcher { };
+     no-title-bar = callPackage ../desktops/gnome-3/extensions/no-title-bar { };
++    paperwm = callPackage ../desktops/gnome-3/extensions/paperwm { };
+     pidgin-im-integration = callPackage ../desktops/gnome-3/extensions/pidgin-im-integration { };
+     remove-dropdown-arrows = callPackage ../desktops/gnome-3/extensions/remove-dropdown-arrows { };
+     sound-output-device-chooser = callPackage ../desktops/gnome-3/extensions/sound-output-device-chooser { };
