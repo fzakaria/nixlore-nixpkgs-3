@@ -1,33 +1,30 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libksi: Bump openssl dependency for rsyslogd
-Date: Thu, 05 Mar 2020 23:18:00 +0000
-Message-ID: <81851.patch.fdccb96eeae1@nixpkgs.nixlore.dev>
-In-Reply-To: <81851@nixpkgs.nixlore.dev>
-References: <81851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.16 -> 0.7.17
+Date: Thu, 05 Mar 2020 23:18:50 +0000
+Message-ID: <81731.r369981798@nixpkgs.nixlore.dev>
+In-Reply-To: <81731@nixpkgs.nixlore.dev>
+References: <81731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81851/commits/fdccb96eeae1d5c0bab3ebfb5c99c794670628df
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81731#pullrequestreview-369981798
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5574d0cc76aa..bb98033a0b14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12878,9 +12878,7 @@ in
- 
-   libksba = callPackage ../development/libraries/libksba { };
- 
--  libksi = callPackage ../development/libraries/libksi {
--    openssl = openssl_1_0_2;
--  };
-+  libksi = callPackage ../development/libraries/libksi { };
- 
-   liblinear = callPackage ../development/libraries/liblinear { };
- 
+regression in `gnome3.geary`
+
+```
+[66 built (1 failed), 247 copied (2530.8 MiB), 227.0 MiB DL]
+error: build of '/nix/store/ryvhbav93rsb42yppcp13qcylza5jqzi-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/81731
+1 package failed to build:
+gnome3.geary
+
+43 package built:
+akira-unstable appstream-glib celluloid cozy deja-dup discover drawing empathy envelope feedreader flatpak flatpak-builder gnome-builder gnome-firmware-updater gnome-multi-writer gnome-tour gnome3.cheese gnome3.devhelp gnome3.gnome-contacts gnome3.gnome-control-center gnome3.gnome-dictionary gnome3.gnome-klotski gnome3.gnome-music gnome3.gnome-screenshot gnome3.gnome-software gnome3.gpaste gnome3.lightsoff gnome3.polari gnome3.pomodoro ibus-engines.hangul lollypop pantheon.appcenter pantheon.elementary-calendar pantheon.sideload parlatype peek piper pithos transmission-remote-gtk uberwriter xdg-desktop-portal xdg-desktop-portal-gtk zathura
+```
+
+cc @worldofpeace
