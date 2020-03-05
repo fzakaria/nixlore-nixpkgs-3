@@ -1,36 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercury: 14.01.1 -> 20.01.1
-Date: Thu, 05 Mar 2020 11:41:49 +0000
-Message-ID: <81820.patch.b2bda5710449@nixpkgs.nixlore.dev>
-In-Reply-To: <81820@nixpkgs.nixlore.dev>
-References: <81820@nixpkgs.nixlore.dev>
+Subject: Re: FOSS music trackers packaging effort
+Date: Thu, 05 Mar 2020 11:42:55 +0000
+Message-ID: <81815.c595187596@nixpkgs.nixlore.dev>
+In-Reply-To: <81815@nixpkgs.nixlore.dev>
+References: <81815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81820/commits/b2bda57104495e5bf89ac325c1d2205c9697164d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-595187596
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mercury/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> - [ ] `bambootracker`
 
-diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
-index 0327e0dc2155..5c26d5ab117b 100644
---- a/pkgs/development/compilers/mercury/default.nix
-+++ b/pkgs/development/compilers/mercury/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mercury";
--  version = "14.01.1";
-+  version = "20.01.1";
- 
-   src = fetchurl {
-     url    = "https://dl.mercurylang.org/release/mercury-srcdist-${version}.tar.gz";
--    sha256 = "12z8qi3da8q50mcsjsy5bnr4ia6ny5lkxvzy01a3c9blgbgcpxwq";
-+    sha256 = "0vxp9f0jmr228n13p6znhbxncav6ay0bnl4ypy6r3lw5lh7z172p";
-   };
- 
-   buildInputs = [ gcc flex bison texinfo jdk erlang makeWrapper
+I have been sitting on a derivation for BambooTracker since the big Qt infrastructure awhile ago, been meaning to open a PR for it once the ever-approaching 0.4 release is out. I can open a PR for the current state later today, you can give it a look if you want.
+
+> - [ ] `0cc-famitracker`
+
+FT and any fork thereof is Windows-only, though some forks improve Wine support by alot. I don't think packaging Wine-based applications is something we do in nixpkgs.
+In any case, you should give [j0CC-FamiTracker](https://github.com/jimbo1qaz/j0CC-FamiTracker) a look instead for your personal use.
+
+> - [ ] `schismtracker` - was already in nixpkgs, needs a .desktop file
+
+I still have an update PR outstanding for schismtracker, can look into adding a .desktop file while I'm at it. https://github.com/NixOS/nixpkgs/pull/76725
+
+Something that's missing from your list would be [CheeseCutter](https://github.com/theyamo/CheeseCutter), which is stuck waiting for GDC to get packaged (https://github.com/NixOS/nixpkgs/pull/69144 needs to get merged first) - I tried building it with the other Dlang compilers already in nixpkgs but it relies on GDC's support of legacy syntax to compile.
