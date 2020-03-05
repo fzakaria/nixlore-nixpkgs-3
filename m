@@ -1,53 +1,152 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
-Date: Thu, 05 Mar 2020 17:54:28 +0000
-Message-ID: <81833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] appimage-run: replace writeScript to a standalone appimage-exec.sh
+Date: Thu, 05 Mar 2020 17:54:29 +0000
+Message-ID: <81833.patch.349e923e00cf@nixpkgs.nixlore.dev>
+In-Reply-To: <81833@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833/commits/349e923e00cf46fa33f118bfd22024f392e95a79
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-appimage-run :
-* doesn't patchelf the appimage packer (?) so not using it using appimageTools method would prevent issue.
-* share same unpack/autopatchelf/... needs that appimageTools.
-* separate shell script let me fix with linter ( for example fi missing ), add custom hooks etc.
-
-[/home/genesis/tmp/''/home/genesis/.cache/appimage-run/37e15e46f3c5fb6958c22c752050f4effc096745afb3c4f6a97a5c98607bfbe6/squashfs-root/AppRun: line 101: 10002 Segmentation fault      (core dumped) pidof appimaged 2> /dev/null
-](url)
-avoiding AppRun in both would avoid such useless issue, as issue on packer. I'm working on it too.
-
-one goal here is provide an improved appimage-run closer to appimageTools so the first really help to package with the second.
-
-###### Things done
-
-* unify both using a common shell script
-* rewrite a clean? cmdline option parsing via getopts
-* unify output of unpacking job
-* simplify appimage-run that it could now be merge in appimageTools (some comment?)
-* shellcheck checked!
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @tilpner
-cc @timokau
-cc @jtojnar
-cc @volth
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81833
-base-commit: 84f862ed9142a773cd9491b68d56a956afe154be
+ .../appimage-run/appimage-exec.sh             | 43 ++++++++++++
+ .../appimage-run/default.nix                  | 69 ++++++-------------
+ 2 files changed, 65 insertions(+), 47 deletions(-)
+ create mode 100755 pkgs/tools/package-management/appimage-run/appimage-exec.sh
+
+diff --git a/pkgs/tools/package-management/appimage-run/appimage-exec.sh b/pkgs/tools/package-management/appimage-run/appimage-exec.sh
+new file mode 100755
+index 000000000000..cdce727af4f3
+--- /dev/null
++++ b/pkgs/tools/package-management/appimage-run/appimage-exec.sh
+@@ -0,0 +1,43 @@
++#!@bash@/bin/bash
++if [ $# -eq 0 ]; then
++  echo "Usage: $0 FILE [OPTION...]"
++  echo
++  echo 'Options are passed on to the appimage.'
++  echo "If you want to execute a custom command in the appimage's environment, set the APPIMAGE_DEBUG_EXEC environment variable."
++  exit 1
++fi
++APPIMAGE="$(realpath "$1")"
++shift
++
++if [ ! -x "$APPIMAGE" ]; then
++  echo "fatal: $APPIMAGE is not executable"
++  exit 1
++fi
++
++SHA256="$(@coreutils@/bin/sha256sum "$APPIMAGE" | cut -d ' ' -f 1)"
++SQUASHFS_ROOT="''${XDG_CACHE_HOME:-$HOME/.cache}/appimage-run/$SHA256/"
++mkdir -p "$SQUASHFS_ROOT"
++
++export APPDIR="$SQUASHFS_ROOT/squashfs-root"
++if [ ! -x "$APPDIR" ]; then
++  cd "$SQUASHFS_ROOT"
++
++  if @file@/bin/file --mime-type --brief --keep-going "$APPIMAGE" | grep -q iso; then
++    # is type-1 appimage
++    mkdir "$APPDIR"
++    @libarchive@/bin/bsdtar -x -C "$APPDIR" -f "$APPIMAGE"
++  else
++    # is type-2 appimage
++    "$APPIMAGE" --appimage-extract 2>/dev/null
++  fi
++fi
++
++cd "$APPDIR"
++export PATH="$PATH:$PWD/usr/bin"
++export APPIMAGE_SILENT_INSTALL=1
++
++if [ -n "$APPIMAGE_DEBUG_EXEC" ]; then
++  exec "$APPIMAGE_DEBUG_EXEC"
++fi
++
++exec ./AppRun "$@"
+diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
+index 426cc7943e5a..3eeaa752f029 100644
+--- a/pkgs/tools/package-management/appimage-run/default.nix
++++ b/pkgs/tools/package-management/appimage-run/default.nix
+@@ -1,56 +1,31 @@
+-{ writeScript, buildFHSUserEnv, coreutils, file, libarchive, runtimeShell
+-, extraPkgs ? pkgs: [], appimageTools }:
++{ buildFHSUserEnv, coreutils, file, libarchive, runtimeShell
++, extraPkgs ? pkgs: [], appimageTools, stdenv, bash }:
+ 
+ let
+-  fhsArgs = appimageTools.defaultFhsEnvArgs;
+-in buildFHSUserEnv (fhsArgs // {
+-  name = "appimage-run";
+-
+-  targetPkgs = pkgs: fhsArgs.targetPkgs pkgs ++ extraPkgs pkgs;
+-
+-  runScript = writeScript "appimage-exec" ''
+-    #!${runtimeShell}
+-    if [ $# -eq 0 ]; then 
+-      echo "Usage: $0 FILE [OPTION...]"
+-      echo
+-      echo 'Options are passed on to the appimage.'
+-      echo "If you want to execute a custom command in the appimage's environment, set the APPIMAGE_DEBUG_EXEC environment variable."
+-      exit 1
+-    fi
+-    APPIMAGE="$(realpath "$1")"
+-    shift
+ 
+-    if [ ! -x "$APPIMAGE" ]; then
+-      echo "fatal: $APPIMAGE is not executable"
+-      exit 1
+-    fi
+-
+-    SHA256="$(${coreutils}/bin/sha256sum "$APPIMAGE" | cut -d ' ' -f 1)"
+-    SQUASHFS_ROOT="''${XDG_CACHE_HOME:-$HOME/.cache}/appimage-run/$SHA256/"
+-    mkdir -p "$SQUASHFS_ROOT"
++  name = "appimage-run";
++  version = "1.0";
++  fhsArgs = appimageTools.defaultFhsEnvArgs;
+ 
+-    export APPDIR="$SQUASHFS_ROOT/squashfs-root"
+-    if [ ! -x "$APPDIR" ]; then
+-      cd "$SQUASHFS_ROOT"
++  appimage-exec = stdenv.mkDerivation {
++     #inherit pname version;
++     name = "appimage-exec";
+ 
+-      if ${file}/bin/file --mime-type --brief --keep-going "$APPIMAGE" | grep -q iso; then
+-        # is type-1 appimage
+-        mkdir "$APPDIR"
+-        ${libarchive}/bin/bsdtar -x -C "$APPDIR" -f "$APPIMAGE"
+-      else
+-        # is type-2 appimage
+-        "$APPIMAGE" --appimage-extract 2>/dev/null
+-      fi
+-    fi
++     inherit coreutils file libarchive bash;
+ 
+-    cd "$APPDIR"
+-    export PATH="$PATH:$PWD/usr/bin"
+-    export APPIMAGE_SILENT_INSTALL=1
++     buildCommand = ''
++       mkdir -p $out/bin/
++       substituteAll ${./appimage-exec.sh} $out/bin/appimage-exec.sh
++       chmod +x $out/bin/appimage-exec.sh
++    '';
++  };
+ 
+-    if [ -n "$APPIMAGE_DEBUG_EXEC" ]; then
+-      exec "$APPIMAGE_DEBUG_EXEC"
+-    fi
++in buildFHSUserEnv (fhsArgs // {
++  inherit name;
+ 
+-    exec ./AppRun "$@"
+-  '';
++  targetPkgs = pkgs:
++    [ appimage-exec
++    ] ++ fhsArgs.targetPkgs pkgs ++ extraPkgs pkgs;
++  #extraInstallCommands = '''';
++  runScript = "appimage-exec.sh";
+ })
