@@ -1,29 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/activation: propagate system to nested configurations
-Date: Wed, 04 Mar 2020 22:43:28 +0000
-Message-ID: <81241.rc387979125@nixpkgs.nixlore.dev>
-In-Reply-To: <81241.patch.ce416779bbb5@nixpkgs.nixlore.dev>
-References: <81241@nixpkgs.nixlore.dev> <81241.patch.ce416779bbb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/opensmtpd: bump test (&build) timeout to 30m from 30s
+Date: Thu, 05 Mar 2020 00:13:26 +0000
+Message-ID: <81060.c594956194@nixpkgs.nixlore.dev>
+In-Reply-To: <81060@nixpkgs.nixlore.dev>
+References: <81060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81241#discussion_r387979125
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81060#issuecomment-594956194
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-> @@ -216,6 +216,14 @@ in
-> [...]
->        '';
->      };
-> +
-> +    initialSystem = mkOption {
-> +      type = types.str;
-> +      internal = true;
-> +      description = ''
-> +        Preserved value of `system` passed to `eval-config.nix`.
+Oh wow, I didn't even imagine `meta.timeout` working this way when multiple builds are involved. IMHO this is a significant flaw in how it works, as the build time of a derivation can as a consequence vary hugely between builds, but I guess that's the way it is.
 
-```suggestion
-        Preserved value of <literal>system</literal> passed to <literal>eval-config.nix</literal>.
-```
+Anyway, thank you for having handled this!
