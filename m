@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsasl: export LOCALDOMAIN before running tests
-Date: Thu, 05 Mar 2020 21:08:02 +0000
-Message-ID: <81601.c595447877@nixpkgs.nixlore.dev>
-In-Reply-To: <81601@nixpkgs.nixlore.dev>
-References: <81601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.03.01 -> 2020.03.06
+Date: Thu, 05 Mar 2020 21:26:31 +0000
+Message-ID: <81846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81601#issuecomment-595447877
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81846
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/krb5/krb5/commit/cd82bf377e7fad2409c76bf8b241920692f34fda is the upstream fix that should be in the next krb5 release
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.03.06
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81846
+base-commit: 23aa5ff8783958bb39a02428fa566a944f8aad2e
