@@ -1,33 +1,37 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <mathias.schreck@joyn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sam-cli: fix incorrect dependency version of tomlkit
-Date: Thu, 05 Mar 2020 14:42:36 +0000
-Message-ID: <81826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sam-cli: fix incorrect dependency version of tomlkit
+Date: Thu, 05 Mar 2020 14:42:37 +0000
+Message-ID: <81826.patch.8eff72145d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <81826@nixpkgs.nixlore.dev>
+References: <81826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81826/commits/8eff72145d7d171a2bfb6bc6e1e25492022a6278
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since #81620 the `aws-sam-cli` package is broken.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81826
-base-commit: 0e5d4573d4b408ba13711f2e3a48e1f3f4e043dc
+ pkgs/development/tools/aws-sam-cli/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index 38fd32f38b65..33f7c6a38eaa 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -21,6 +21,14 @@ let
+           sha256 = "0glsvaz8igi2wy1hsnhm9fkn6560vdvdixzvkq6dn20z3hpaa5hk";
+         };
+       });
++
++      tomlkit = super.tomlkit.overridePythonAttrs (oldAttrs: rec {
++        version = "0.5.8";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "0sf2a4q61kf344hjbw8kb6za1hlccl89j9lzqw0l2zpddp0hrh9j";
++        };
++      });
+     };
+   };
+ 
