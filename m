@@ -1,17 +1,38 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] brave 1.4.95 to 1.4.96
-Date: Thu, 05 Mar 2020 15:23:46 +0000
-Message-ID: <81793.c595286862@nixpkgs.nixlore.dev>
-In-Reply-To: <81793@nixpkgs.nixlore.dev>
-References: <81793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 19.03.6 -> 19.03.7
+Date: Thu, 05 Mar 2020 15:24:37 +0000
+Message-ID: <81828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81793#issuecomment-595286862
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81828
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+###### Motivation for this change
 
-https://discourse.nixos.org/t/pr-approved-browser-brave-backport/6122/1
+https://github.com/docker/docker-ce/releases/tag/v19.03.7
+
+`nixos/tests/docker` passed
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/81828)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81828
+base-commit: 93fd4b7f0074e1fa3b277b301bd7e0a08100b29a
