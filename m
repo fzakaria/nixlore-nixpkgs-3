@@ -1,17 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: 0.9.11 -> 0.9.18
-Date: Thu, 05 Mar 2020 06:38:07 +0000
-Message-ID: <81806.r369324536@nixpkgs.nixlore.dev>
-In-Reply-To: <81806@nixpkgs.nixlore.dev>
-References: <81806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon: 2.0.10 -> 2.0.11
+Date: Thu, 05 Mar 2020 06:38:43 +0000
+Message-ID: <81765.r369324740@nixpkgs.nixlore.dev>
+In-Reply-To: <81765@nixpkgs.nixlore.dev>
+References: <81765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81806#pullrequestreview-369324536
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81765#pullrequestreview-369324740
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
