@@ -1,48 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] link-grammar: 5.7.0 -> 5.8.0
-Date: Thu, 05 Mar 2020 08:05:09 +0000
-Message-ID: <81808.patch.ebd985439fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <81808@nixpkgs.nixlore.dev>
-References: <81808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] users.groups.disnix instead of a list
+Date: Thu, 05 Mar 2020 08:10:40 +0000
+Message-ID: <81809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81808/commits/ebd985439fc1071a45a27be9ddd2e836db1c120c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81809
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/link-grammar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+related to #63103.
 
-diff --git a/pkgs/tools/text/link-grammar/default.nix b/pkgs/tools/text/link-grammar/default.nix
-index ce9b0bfa8838..25a5d129c81b 100644
---- a/pkgs/tools/text/link-grammar/default.nix
-+++ b/pkgs/tools/text/link-grammar/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, pkgconfig, python3, sqlite, libedit, zlib }:
- 
- stdenv.mkDerivation rec {
--  version = "5.7.0";
-+  version = "5.8.0";
-   pname = "link-grammar";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "http://www.abisource.com/downloads/${pname}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0ak1v469k56v3511kxxkxvx1nw6zcxcl0f1kcvc82ffacqbr4y96";
-+    sha256 = "1v8ngx77nachxln68xpvyw2lh7z59pzsi99h8j0mnrm0gjsacrdd";
-   };
- 
-   nativeBuildInputs = [ pkgconfig python3 ];
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A Grammar Checking library";
--    homepage = https://www.abisource.com/projects/link-grammar/;
-+    homepage = "https://www.abisource.com/projects/link-grammar/";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81809
+base-commit: c667aba79ce4fd8fe0922024e0cb2826daf6a7c5
