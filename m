@@ -1,20 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-lsp: init at 2019-12-17
-Date: Wed, 04 Mar 2020 03:22:12 +0000
-Message-ID: <76109.c594304817@nixpkgs.nixlore.dev>
-In-Reply-To: <76109@nixpkgs.nixlore.dev>
-References: <76109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add NVIDIA licenses
+Date: Thu, 05 Mar 2020 16:27:50 +0000
+Message-ID: <76233.rc388408947@nixpkgs.nixlore.dev>
+In-Reply-To: <76233.rc360863398@nixpkgs.nixlore.dev>
+References: <76233@nixpkgs.nixlore.dev> <76233.rc360863398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76109#issuecomment-594304817
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76233#discussion_r388408947
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This plugin will trigger a failure when used since its vimscript plugin will try to become a build system of its own, and 'install' things.
-```
-Error detected while processing /nix/store/v587bnyaydim9fal8l4p7s2v276lxbxn-vimplugin-nvim-lsp-3bcc387/share/vim-plugins/nvim-lsp/plugin/nvim_lsp.vim:
-  line    9:
-  E5108: Error executing lua Vim:E739: Cannot create directory /homeless-shelter: permission denied
-```
+> diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+> @@ -214,7 +214,6 @@ stdenv.mkDerivation rec {
+>      description = "A compiler for NVIDIA GPUs, math libraries, and tools";
+>      homepage = "https://developer.nvidia.com/cuda-toolkit";
+>      platforms = [ "x86_64-linux" ];
+> -    license = licenses.unfree;
+
+Good thought, xbreak! I've reached out to Nvidia asking to confirm this interpretation.
