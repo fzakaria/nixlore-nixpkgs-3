@@ -1,17 +1,17 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package update: Freenet 1485
-Date: Thu, 05 Mar 2020 17:29:47 +0000
-Message-ID: <80964.c595351420@nixpkgs.nixlore.dev>
-In-Reply-To: <80964@nixpkgs.nixlore.dev>
-References: <80964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
+Date: Thu, 05 Mar 2020 20:11:42 +0000
+Message-ID: <80952.c595424437@nixpkgs.nixlore.dev>
+In-Reply-To: <80952@nixpkgs.nixlore.dev>
+References: <80952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80964#issuecomment-595351420
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952#issuecomment-595424437
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Freenet has changed from the Ant build system to Gradle since this package was last updated.
-http://downloads.freenetproject.org is now a dead link, at least on my system.
-This will probably require quite a bit of effort to update.
+I really think we should switch over to the Mozilla intermediate cipher set ASAP to resolve these issues in a future-proof and dependably secure way, and probably backport it to 20.03 too.
+
+If nobody else feels like doing that I'll try and get it done within the next week.
