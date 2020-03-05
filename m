@@ -1,33 +1,35 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] users.groups.disnix instead of a list
-Date: Thu, 05 Mar 2020 08:10:40 +0000
-Message-ID: <81809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] users.groups.disnix instead of a list
+Date: Thu, 05 Mar 2020 08:10:41 +0000
+Message-ID: <81809.patch.bbc2cd89ef4a@nixpkgs.nixlore.dev>
+In-Reply-To: <81809@nixpkgs.nixlore.dev>
+References: <81809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81809/commits/bbc2cd89ef4aa3788fc8664f7940f6e15aec8cbb
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 related to #63103.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81809
-base-commit: c667aba79ce4fd8fe0922024e0cb2826daf6a7c5
+ nixos/modules/services/misc/disnix.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
+index c21cb2afc3ca..b7b6eb7cd66e 100644
+--- a/nixos/modules/services/misc/disnix.nix
++++ b/nixos/modules/services/misc/disnix.nix
+@@ -61,10 +61,7 @@ in
+       ++ optional cfg.useWebServiceInterface "${pkgs.dbus_java}/share/java/dbus.jar";
+     services.tomcat.webapps = optional cfg.useWebServiceInterface pkgs.DisnixWebService;
+ 
+-    users.groups = singleton
+-      { name = "disnix";
+-        gid = config.ids.gids.disnix;
+-      };
++    users.groups.disnix.gid = config.ids.gids.disnix;
+ 
+     systemd.services = {
+       disnix = mkIf cfg.enableMultiUser {
