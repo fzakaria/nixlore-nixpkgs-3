@@ -1,53 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-wrangler: 1.7.0 -> 1.8.1
-Date: Thu, 05 Mar 2020 17:34:55 +0000
-Message-ID: <81832.patch.39bdf9eb679a@nixpkgs.nixlore.dev>
-In-Reply-To: <81832@nixpkgs.nixlore.dev>
-References: <81832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
+Date: Thu, 05 Mar 2020 17:54:28 +0000
+Message-ID: <81833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81832/commits/39bdf9eb679a041e103851a5b47679bdf97b8b01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cloudflare-wrangler/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/cloudflare-wrangler/default.nix b/pkgs/development/tools/cloudflare-wrangler/default.nix
-index 88c52318da46..d2d4669ad646 100644
---- a/pkgs/development/tools/cloudflare-wrangler/default.nix
-+++ b/pkgs/development/tools/cloudflare-wrangler/default.nix
-@@ -3,18 +3,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloudflare-wrangler";
--  version = "1.7.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "wrangler";
-     rev = "v" + version;
--    sha256 = "0vc7f3jki2fdwlgpwhaxzm58g2898wpwbib7dmibb9kxv4jna8gj";
-+    sha256 = "0lh06cnjddmy5h5xvbkg8f97vw2v0wr5fi7vrs3nnidiz7x4rsja";
-   };
- 
-   # Delete this on next update; see #79975 for details
-   legacyCargoFetcher = true;
--  cargoSha256 = "1f3gy3agpdg6pck5acxjfrd89hyp9x1byqhfizlizbfmwrqs4il8";
-+  cargoSha256 = "0s07143vsrb2vwj4rarx5w3wcz1zh0gi8al6cdrfqyl7nhm1mshm";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "A CLI tool designed for folks who are interested in using Cloudflare Workers.";
--    homepage = https://github.com/cloudflare/wrangler;
-+    homepage = "https://github.com/cloudflare/wrangler";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ ];
-     platforms = platforms.all;
+appimage-run :
+* doesn't patchelf the appimage packer (?) so not using it using appimageTools method would prevent issue.
+* share same unpack/autopatchelf/... needs that appimageTools.
+* separate shell script let me fix with linter ( for example fi missing ), add custom hooks etc.
+
+[/home/genesis/tmp/''/home/genesis/.cache/appimage-run/37e15e46f3c5fb6958c22c752050f4effc096745afb3c4f6a97a5c98607bfbe6/squashfs-root/AppRun: line 101: 10002 Segmentation fault      (core dumped) pidof appimaged 2> /dev/null
+](url)
+avoiding AppRun in both would avoid such useless issue, as issue on packer. I'm working on it too.
+
+one goal here is provide an improved appimage-run closer to appimageTools so the first really help to package with the second.
+
+###### Things done
+
+* unify both using a common shell script
+* rewrite a clean? cmdline option parsing via getopts
+* unify output of unpacking job
+* simplify appimage-run that it could now be merge in appimageTools (some comment?)
+* shellcheck checked!
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @tilpner
+cc @timokau
+cc @jtojnar
+cc @volth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81833
+base-commit: 84f862ed9142a773cd9491b68d56a956afe154be
