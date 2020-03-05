@@ -1,65 +1,70 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.jellyfin-apiclient-python: init at 1.4.0
-Date: Thu, 05 Mar 2020 11:04:22 +0000
-Message-ID: <81817.patch.6dc8b5a45aa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.pystray: init at 0.15.0
+Date: Thu, 05 Mar 2020 11:04:23 +0000
+Message-ID: <81817.patch.e6cb72795f15@nixpkgs.nixlore.dev>
 In-Reply-To: <81817@nixpkgs.nixlore.dev>
 References: <81817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817/commits/6dc8b5a45aa873cdcb3c02ac01562b1a6f7100ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817/commits/e6cb72795f15e2281f6440f01f9fd502e6bb1d9e
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jellyfin-apiclient-python/default.nix     | 26 +++++++++++++++++++
+ .../python-modules/pystray/default.nix        | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pystray/default.nix
 
-diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
 new file mode 100644
-index 000000000000..15aed1502b17
+index 000000000000..a2652fe1edc3
 --- /dev/null
-+++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, requests
-+, websocket_client, pythonOlder }:
++++ b/pkgs/development/python-modules/pystray/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchFromGitHub
++, pillow, xlib, six, xvfb_run, sphinx }:
 +
 +buildPythonPackage rec {
-+  pname = "jellyfin-apiclient-python";
-+  version = "1.4.0";
-+  disabled = pythonOlder "3.6";
++  pname = "pystray";
++  version = "0.15.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "iwalton3";
-+    repo = "jellyfin-apiclient-python";
++    owner = "moses-palmer";
++    repo = "pystray";
 +    rev = "v${version}";
-+    sha256 = "0b4ij19xjwn0wm5076fx8n4phjbsfx84x9qdrwm8c2r3ld8w7hk4";
++    sha256 = "0m5raxahyix3lmmbjbrsfd9yhr4vdil8gcy155hh6lqm2b1fmmss";
 +  };
 +
-+  propagatedBuildInputs = [ requests websocket_client ];
++  propagatedBuildInputs = [ pillow xlib six ];
++  nativeBuildInputs = [ sphinx ];
++  checkInputs = [ xvfb_run ];
 +
-+  pythonImportsCheck = [ "jellyfin_apiclient_python" ];
++  checkPhase = ''
++    rm tests/icon_tests.py # test needs user input
++
++    xvfb-run -s '-screen 0 800x600x24' python setup.py test
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/iwalton3/jellyfin-apiclient-python";
-+    description = "Python API client for Jellyfin";
-+    license = licenses.gpl3;
++    homepage = "https://github.com/moses-palmer/pystray";
++    description = "This library allows you to create a system tray icon";
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ jojosch ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74f2112f0ec4..a0b0f03b3f9f 100644
+index a0b0f03b3f9f..dbe18819ff4b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -805,6 +805,8 @@ in {
+@@ -1245,6 +1245,8 @@ in {
  
-   jc = callPackage ../development/python-modules/jc { };
+   pystache = callPackage ../development/python-modules/pystache { };
  
-+  jellyfin-apiclient-python = callPackage ../development/python-modules/jellyfin-apiclient-python { };
++  pystray = callPackage ../development/python-modules/pystray { };
 +
-   jira = callPackage ../development/python-modules/jira { };
+   pytelegrambotapi = callPackage ../development/python-modules/pyTelegramBotAPI { };
  
-   jsonpath = callPackage ../development/python-modules/jsonpath { };
+   pytesseract = callPackage ../development/python-modules/pytesseract { };
