@@ -1,27 +1,17 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "xiorcale" <xiorcale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r8125: init at 9.003.02
-Date: Thu, 05 Mar 2020 20:31:31 +0000
-Message-ID: <81835.rc388547487@nixpkgs.nixlore.dev>
-In-Reply-To: <81835.rc388525000@nixpkgs.nixlore.dev>
-References: <81835@nixpkgs.nixlore.dev> <81835.rc388525000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khronos: 1.0.5 -> 1.0.6
+Date: Thu, 05 Mar 2020 20:38:45 +0000
+Message-ID: <81845.r369896577@nixpkgs.nixlore.dev>
+In-Reply-To: <81845@nixpkgs.nixlore.dev>
+References: <81845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81835#discussion_r388547487
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81845#pullrequestreview-369896577
+X-GitHub-Login: xiorcale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  makeFlags = [
-> +    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-> +  ];
-> +
-> +  buildFlags = [ "modules" ];
-> +
-> +  meta = with lib; {
-> +    description = "Realtek r8125 driver";
+Approved.
 
-Should it link to https://www.realtek.com/en/component/zoo/category/network-interface-controllers-10-100-1000m-gigabit-ethernet-pci-express-software ?
+Reviewed-by: xiorcale <xiorcale@users.noreply.github.com>
