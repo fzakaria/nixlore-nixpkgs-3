@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 3.2.1 -> 3.2.2
-Date: Thu, 05 Mar 2020 18:45:38 +0000
-Message-ID: <81770.c595385617@nixpkgs.nixlore.dev>
-In-Reply-To: <81770@nixpkgs.nixlore.dev>
-References: <81770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 20200121T234305 -> 20200305T151710
+Date: Thu, 05 Mar 2020 18:50:52 +0000
+Message-ID: <81838.c595387872@nixpkgs.nixlore.dev>
+In-Reply-To: <81838@nixpkgs.nixlore.dev>
+References: <81838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81770#issuecomment-595385617
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81838#issuecomment-595387872
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb Ah that's even better :)
-@ryantm can you please do the backport as well? :)
+This package is already in auto-update: https://github.com/NixOS/nixpkgs/pull/81831
