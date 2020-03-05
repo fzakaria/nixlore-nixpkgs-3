@@ -1,34 +1,63 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "Daniel Schaefer" <daniel.schaefer@hpe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] satallax: Fix build with GCC9
-Date: Thu, 05 Mar 2020 04:20:14 +0000
-Message-ID: <81796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] satallax: Fix build with GCC9
+Date: Thu, 05 Mar 2020 04:20:15 +0000
+Message-ID: <81796.patch.bc5617503453@nixpkgs.nixlore.dev>
+In-Reply-To: <81796@nixpkgs.nixlore.dev>
+References: <81796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81796/commits/bc5617503453c9b7e32bc8d7bc75e0a938a85841
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Build was broken because GCC9 doesn't accept this declaration anymore.
-
-Unfortunately upstream doesn't seem to continue developmente anymore :/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81796
-base-commit: 1426c3e9ed03f3dce40301cdd84c54c3178742d5
+ .../science/logic/satallax/default.nix        |  5 +++++
+ .../logic/satallax/fix-declaration-gcc9.patch | 21 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/satallax/fix-declaration-gcc9.patch
+
+diff --git a/pkgs/applications/science/logic/satallax/default.nix b/pkgs/applications/science/logic/satallax/default.nix
+index 7249eb991d38..d3ceeadbf9a7 100644
+--- a/pkgs/applications/science/logic/satallax/default.nix
++++ b/pkgs/applications/science/logic/satallax/default.nix
+@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1kvxn8mc35igk4vigi5cp7w3wpxk2z3bgwllfm4n3h2jfs0vkpib";
+   };
+ 
++  patches = [
++    # GCC9 doesn't allow default value in friend declaration.
++    ./fix-declaration-gcc9.patch
++  ];
++
+   preConfigure = ''
+     mkdir fake-tools
+     echo "echo 'Nix-build-host.localdomain'" > fake-tools/hostname
+diff --git a/pkgs/applications/science/logic/satallax/fix-declaration-gcc9.patch b/pkgs/applications/science/logic/satallax/fix-declaration-gcc9.patch
+new file mode 100644
+index 000000000000..1933fc25c4da
+--- /dev/null
++++ b/pkgs/applications/science/logic/satallax/fix-declaration-gcc9.patch
+@@ -0,0 +1,21 @@
++diff --git i/minisat/core/SolverTypes.h w/minisat/core/SolverTypes.h
++--- i/minisat/core/SolverTypes.h
+++++ w/minisat/core/SolverTypes.h
++@@ -47,7 +47,7 @@ struct Lit {
++     int     x;
++ 
++     // Use this as a constructor:
++-    friend Lit mkLit(Var var, bool sign = false);
+++    friend Lit mkLit(Var var, bool sign);
++ 
++     bool operator == (Lit p) const { return x == p.x; }
++     bool operator != (Lit p) const { return x != p.x; }
++@@ -55,7 +55,7 @@ struct Lit {
++ };
++ 
++ 
++-inline  Lit  mkLit     (Var var, bool sign) { Lit p; p.x = var + var + (int)sign; return p; }
+++inline  Lit  mkLit     (Var var, bool sign = false) { Lit p; p.x = var + var + (int)sign; return p; }
++ inline  Lit  operator ~(Lit p)              { Lit q; q.x = p.x ^ 1; return q; }
++ inline  Lit  operator ^(Lit p, bool b)      { Lit q; q.x = p.x ^ (unsigned int)b; return q; }
++ inline  bool sign      (Lit p)              { return p.x & 1; }
