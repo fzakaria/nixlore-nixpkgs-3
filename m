@@ -1,45 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jruby: 9.2.10.0 -> 9.2.11.0
-Date: Thu, 05 Mar 2020 02:42:26 +0000
-Message-ID: <81792.patch.d08fb3b92238@nixpkgs.nixlore.dev>
-In-Reply-To: <81792@nixpkgs.nixlore.dev>
-References: <81792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] brave 1.4.95 to 1.4.96
+Date: Thu, 05 Mar 2020 02:43:37 +0000
+Message-ID: <81793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81792/commits/d08fb3b92238d8abe6bd909b2b19b7b4ce56d29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81793
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/jruby/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update brave from the version 1.4.95 to 1.4.96.
 
-diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index 82624d2272b2..3784b6ab282f 100644
---- a/pkgs/development/interpreters/jruby/default.nix
-+++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -6,11 +6,11 @@ rubyVersion = callPackage ../ruby/ruby-version.nix {} "2" "3" "3" "";
- jruby = stdenv.mkDerivation rec {
-   pname = "jruby";
- 
--  version = "9.2.10.0";
-+  version = "9.2.11.0";
- 
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/jruby.org/downloads/${version}/jruby-bin-${version}.tar.gz";
--    sha256 = "0lwmqyg06rv3iyhmfnqcg4xzaxcfrgjivjrc4ljwb0y629vp16ci";
-+    sha256 = "01yzpasnpqqm0vfc0ki8vkxbzijjfws135jw8k0r50b5lahjvs4a";
-   };
- 
-   buildInputs = [ makeWrapper ];
-@@ -48,7 +48,7 @@ jruby = stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Ruby interpreter written in Java";
--    homepage = http://jruby.org/;
-+    homepage = "http://jruby.org/";
-     license = with stdenv.lib.licenses; [ cpl10 gpl2 lgpl21 ];
-     platforms = stdenv.lib.platforms.unix;
-   };
+(cherry picked from commit 3f6d356654db6641895d274b1fdac8a15c452c06)
+Reason: Keep the browser to the latest stable version
+
+Backport the PR #81788
+
+###### Motivation for this change
+
+The browser should be kept up-to-date
+
+###### Things done
+Update the version and update the checksum accordingly
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81793
+base-commit: 08bcfe14ae29450e742efd8b98b1fb299d6ea6b0
