@@ -1,56 +1,48 @@
 From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] appimageTools: fix appimage-exec.sh passing arguments
-Date: Thu, 05 Mar 2020 17:54:32 +0000
-Message-ID: <81833.patch.95dc1ef1f0d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] appimageTools: wrapType1 = wrapType2;
+Date: Thu, 05 Mar 2020 17:54:33 +0000
+Message-ID: <81833.patch.49e7871196ea@nixpkgs.nixlore.dev>
 In-Reply-To: <81833@nixpkgs.nixlore.dev>
 References: <81833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833/commits/95dc1ef1f0d5da42f3b92d9af00cbb0179cb5ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833/commits/49e7871196ea43f6b8b6c81801f632f57ab892de
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/appimage/appimage-exec.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/appimage/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
-index b209ce983e58..ee952db0fd74 100755
---- a/pkgs/build-support/appimage/appimage-exec.sh
-+++ b/pkgs/build-support/appimage/appimage-exec.sh
-@@ -3,7 +3,6 @@ if [ -n "$DEBUG" ] ; then
-   set -x
- fi
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index 4df0f15d84d8..eb9a2a5ee085 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -20,8 +20,7 @@ rec {
+   # for compatibility, deprecated
+   extractType1 = extract;
+   extractType2 = extract;
+-  #wrapType2 = wrapAppImage;
+-  #wrapType1 = wrapAppImage;
++  wrapType1 = wrapType2;
  
--#export PATH=@path@
- PATH="@path@:$PATH"
- #DEBUG=0
+   wrapAppImage = args@{ name, src, extraPkgs, ... }: buildFHSUserEnv (defaultFhsEnvArgs // {
+     inherit name;
+@@ -32,14 +31,9 @@ rec {
+     runScript = "appimage-exec.sh -w -d ${src}";
+   } // (removeAttrs args (builtins.attrNames (builtins.functionArgs wrapAppImage))));
  
-@@ -69,7 +68,6 @@ apprun() {
-   fi
+-  wrapType1 = args@{ name, src, extraPkgs ? pkgs: [], ... }: wrapAppImage (args // {
+-    inherit name extraPkgs;
+-    src = extractType1 { inherit name src; };
+-  });
+-
+   wrapType2 = args@{ name, src, extraPkgs ? pkgs: [], ... }: wrapAppImage (args // {
+     inherit name extraPkgs;
+-    src = extractType2 { inherit name src; };
++    src = extract { inherit name src; };
+   });
  
-   export PATH="$PATH:$PWD/usr/bin"
--  wrap "$@"
- }
- 
- wrap() {
-@@ -98,6 +96,7 @@ while getopts ":a:d:xrw" option; do
-         a)  #AppImage file
-             # why realpath?
-             APPIMAGE="$(realpath "${OPTARG}")"
-+            break
-             ;;
-         d)  #appimage Directory
-             export APPDIR=${OPTARG}
-@@ -124,7 +123,8 @@ if [[ $unpack_opt = true ]] && [[ -f "$APPIMAGE" ]]; then
- fi
- 
- if [[ $apprun_opt = true ]] && [[ -f "$APPIMAGE" ]]; then
--  apprun "$@"
-+  apprun
-+  wrap "$@"
-   exit
- fi
- 
+   defaultFhsEnvArgs = {
