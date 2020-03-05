@@ -2,14 +2,14 @@ From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gsasl doesn't build on x86_64-linux
 Date: Thu, 05 Mar 2020 22:58:01 +0000
-Message-ID: <81511.c595488403@nixpkgs.nixlore.dev>
+Message-ID: <81511.closed.1583449081@nixpkgs.nixlore.dev>
 In-Reply-To: <81511@nixpkgs.nixlore.dev>
 References: <81511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81511#issuecomment-595488403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81511
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have been resolved.
+Closed.
