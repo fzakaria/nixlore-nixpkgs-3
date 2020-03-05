@@ -1,27 +1,15 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r8125: init at 9.003.02
-Date: Thu, 05 Mar 2020 21:45:43 +0000
-Message-ID: <81835.rc388584357@nixpkgs.nixlore.dev>
-In-Reply-To: <81835.rc388525000@nixpkgs.nixlore.dev>
-References: <81835@nixpkgs.nixlore.dev> <81835.rc388525000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: place cross-compiled target libraries in lib output
+Date: Thu, 05 Mar 2020 21:47:47 +0000
+Message-ID: <81844.c595464285@nixpkgs.nixlore.dev>
+In-Reply-To: <81844@nixpkgs.nixlore.dev>
+References: <81844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81835#discussion_r388584357
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81844#issuecomment-595464285
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  makeFlags = [
-> +    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
-> +  ];
-> +
-> +  buildFlags = [ "modules" ];
-> +
-> +  meta = with lib; {
-> +    description = "Realtek r8125 driver";
-
-Done
+Yeah, this is definitely an improvement over the multi part if statements. If @illegalprime and @eamsden are okay with it, I'll merge this one and close out the other two.
