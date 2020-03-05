@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snd: 20.0 -> 20.1
-Date: Thu, 05 Mar 2020 12:36:53 +0000
-Message-ID: <81630.merged.1583411813@nixpkgs.nixlore.dev>
-In-Reply-To: <81630@nixpkgs.nixlore.dev>
-References: <81630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.2.1 -> 3.2.2
+Date: Thu, 05 Mar 2020 12:38:35 +0000
+Message-ID: <81770.r369533623@nixpkgs.nixlore.dev>
+In-Reply-To: <81770@nixpkgs.nixlore.dev>
+References: <81770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81630
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81770#pullrequestreview-369533623
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c188255f7274cde86e8e99db5d7a280b40fe0f8.
+Approved.
+
+Bot was faster than me, had the same change locally applied which is working fine :)
+
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
