@@ -1,33 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: 0.12.2.1 -> 0.13
-Date: Thu, 05 Mar 2020 21:42:19 +0000
-Message-ID: <81847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: 0.12.2.1 -> 0.13
+Date: Thu, 05 Mar 2020 21:42:20 +0000
+Message-ID: <81847.patch.66aea3292fe0@nixpkgs.nixlore.dev>
+In-Reply-To: <81847@nixpkgs.nixlore.dev>
+References: <81847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81847/commits/66aea3292fe073f7574183d31ee6dc1819f3d583
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/crun/releases/tag/0.13
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81847
-base-commit: 93ba4ecd58602d3f69f74f9d45d60a8f949544e2
+ pkgs/applications/virtualization/crun/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index c82e29eb9a64..35b88d7e4474 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -33,13 +33,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.12.2.1";
++  version = "0.13";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "16hjkkr1fp542ycyp87pj626mzfrza5mcb82hhkp4a8m8bqmpzp4";
++    sha256 = "0c5acf916yv2zv3xjvxk1sa4h3n2wljc5hw61php7q37pbjc1ppn";
+     fetchSubmodules = true;
+   };
+ 
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A fast and lightweight fully featured OCI runtime and C library for running containers";
+-    license = licenses.gpl3;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     inherit (src.meta) homepage;
+   };
