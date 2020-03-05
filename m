@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.sound-output-device-chooser: 24 -> 25
-Date: Thu, 05 Mar 2020 01:09:24 +0000
-Message-ID: <81779.c594974687@nixpkgs.nixlore.dev>
-In-Reply-To: <81779@nixpkgs.nixlore.dev>
-References: <81779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.50.2 -> 1.51.0
+Date: Thu, 05 Mar 2020 01:12:56 +0000
+Message-ID: <81678.merged.1583370776@nixpkgs.nixlore.dev>
+In-Reply-To: <81678@nixpkgs.nixlore.dev>
+References: <81678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81779#issuecomment-594974687
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81678
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied patch for the “new” pulse accessor. Tested in nested GNOME Shell.
+Merged into master as 9b99706ee2e3d38381c0106e00dae9207978543c.
