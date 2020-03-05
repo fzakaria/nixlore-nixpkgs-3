@@ -1,13 +1,13 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Afterburn module
-Date: Wed, 04 Mar 2020 06:20:08 +0000
-Message-ID: <68702.rc387468081@nixpkgs.nixlore.dev>
+Date: Thu, 05 Mar 2020 13:33:55 +0000
+Message-ID: <68702.rc388294608@nixpkgs.nixlore.dev>
 In-Reply-To: <68702.rc333258482@nixpkgs.nixlore.dev>
 References: <68702@nixpkgs.nixlore.dev> <68702.rc333258482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68702#discussion_r387468081
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68702#discussion_r388294608
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +(rustPlatform.buildRustPackage rec {
 
-TenX has a cargo2nix tool https://github.com/tenx-tech/cargo2nix
+@edolstra now that Nix also uses some rust, do you have some new insights in how you would like to see these kind of things one in a reproducible manner?
