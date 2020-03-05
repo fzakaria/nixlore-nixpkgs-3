@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: place cross-compiled target libraries in lib output
-Date: Thu, 05 Mar 2020 21:47:47 +0000
-Message-ID: <81844.c595464285@nixpkgs.nixlore.dev>
-In-Reply-To: <81844@nixpkgs.nixlore.dev>
-References: <81844@nixpkgs.nixlore.dev>
+Subject: Re: FOSS music trackers packaging effort
+Date: Thu, 05 Mar 2020 21:58:42 +0000
+Message-ID: <81815.c595468487@nixpkgs.nixlore.dev>
+In-Reply-To: <81815@nixpkgs.nixlore.dev>
+References: <81815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81844#issuecomment-595464285
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81815#issuecomment-595468487
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this is definitely an improvement over the multi part if statements. If @illegalprime and @eamsden are okay with it, I'll merge this one and close out the other two.
+@OPNA2608 thanks for the interest! I added your prs and cheesecutter to the list
+
+> FT and any fork thereof is Windows-only
+
+oops, I thought I filtered out all of those, thanks
