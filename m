@@ -1,23 +1,15 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Fix gcc multi line libc-cflags
-Date: Fri, 06 Mar 2020 09:36:21 +0000
-Message-ID: <81191.rc388799729@nixpkgs.nixlore.dev>
-In-Reply-To: <81191.rc388700941@nixpkgs.nixlore.dev>
-References: <81191@nixpkgs.nixlore.dev> <81191.rc388700941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
+Date: Fri, 06 Mar 2020 10:20:37 +0000
+Message-ID: <81161.c595701951@nixpkgs.nixlore.dev>
+In-Reply-To: <81161@nixpkgs.nixlore.dev>
+References: <81161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81191#discussion_r388799729
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-595701951
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -362,6 +362,10 @@ stdenv.mkDerivation {
->      ''
->  
->      + ''
-> +      # There are a few tools (to name one libstdcxx5) which do not work
-> +      # well with multi line flags, so make the flags single line again
-
-Done :)
+With 6.0.0 frezing start server.
