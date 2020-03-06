@@ -1,22 +1,32 @@
-From: "dmeijboom" <dmeijboom@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Feature/update and fix pulumi
-Date: Fri, 06 Mar 2020 17:49:29 +0000
-Message-ID: <81879.rc389051106@nixpkgs.nixlore.dev>
-In-Reply-To: <81879.rc389037055@nixpkgs.nixlore.dev>
-References: <81879@nixpkgs.nixlore.dev> <81879.rc389037055@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notable: 1.7 -> 1.8
+Date: Fri, 06 Mar 2020 17:52:05 +0000
+Message-ID: <81912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81879#discussion_r389051106
-X-GitHub-Login: dmeijboom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81912
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-> @@ -17,9 +17,10 @@ in stdenv.mkDerivation {
->    installPhase = ''
->      mkdir -p $out/bin
->      cp * $out/bin/
-> +    wrapProgram $out/bin/pulumi --set LD_LIBRARY_PATH "${stdenv.cc.cc.lib}/lib"
+###### Motivation for this change
+cc @dtzWill
 
-I tried that but it didn't work. Maybe I was doing something wrong but when I ran "ldd" against the binary it didn't show libstdc++. The error happened at runtime while running it against a python project. It looked like it was trying to load the library at that stage. Not sure though, no expert on Nix nor Pulumi 😅
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81912
+base-commit: 389f5ce9f19ad909b1f5800c13c151d230d6d2cf
