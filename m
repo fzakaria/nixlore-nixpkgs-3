@@ -1,34 +1,46 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/41] python39: 3.9.0.a3 -> 3.9.0.a4
-Date: Fri, 06 Mar 2020 02:35:40 +0000
-Message-ID: <81863.patch.fe4580359e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/41] modemmanager: 1.12.4 -> 1.12.6
+Date: Fri, 06 Mar 2020 02:35:41 +0000
+Message-ID: <81863.patch.fe898d5f7613@nixpkgs.nixlore.dev>
 In-Reply-To: <81863@nixpkgs.nixlore.dev>
 References: <81863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/fe4580359e6402fcdfe75dc4ca3e7d4de846ec33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/fe898d5f76131477e6fe5bdeda90d07bac682751
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/modem-manager/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 1ddd7cd366fa..3cc0eecb1b08 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -119,9 +119,9 @@ in {
-       major = "3";
-       minor = "9";
-       patch = "0";
--      suffix = "a3";
-+      suffix = "a4";
-     };
--    sha256 = "09l68jyfhhass3cqyqyp2cv3a3i86qs0x736isidmpbrbxsincva";
-+    sha256 = "0qzy0wlq0izxk8ii28gy70v138g6xnz9sgsxpyayls2j04l6b5vz";
-     inherit (darwin) configd;
-     inherit passthruFun;
+diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+index 70107d2c74da..e9d925fb930c 100644
+--- a/pkgs/tools/networking/modem-manager/default.nix
++++ b/pkgs/tools/networking/modem-manager/default.nix
+@@ -3,12 +3,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "modem-manager";
+-  version = "1.12.4";
++  version = "1.12.6";
+ 
+   package = "ModemManager";
+   src = fetchurl {
+     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
+-    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
++    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
    };
+ 
+   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "WWAN modem manager, part of NetworkManager";
+-    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
++    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
+     license = licenses.gpl2Plus;
+     maintainers = [ ];
+     platforms = platforms.linux;
