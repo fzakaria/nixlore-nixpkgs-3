@@ -1,48 +1,15 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Sat, 29 Feb 2020 15:23:59 +0000
-Message-ID: <55179.c592956150@nixpkgs.nixlore.dev>
-In-Reply-To: <55179@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev>
+Subject: Re: Use pyhome instead of pythonpath for uwsgi vassals
+Date: Fri, 06 Mar 2020 13:16:27 +0000
+Message-ID: <55221.closed.1583500587@nixpkgs.nixlore.dev>
+In-Reply-To: <55221@nixpkgs.nixlore.dev>
+References: <55221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#issuecomment-592956150
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55221
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any documentation for this?
-
----
-
-**Figured it out:**
-
-Here is an example:
-
-```
-{ config, pkgs, ... }:
-
-{
-
-  config.docker-containers = {
-    hackagecompare = {
-      image = "chrissound/hackagecomparestats-webserver:latest";
-      ports = ["127.0.0.1:3010:3010"];
-      volumes = [
-        "/root/hackagecompare/packageStatistics.json:/root/hackagecompare/packageStatistics.json"
-      ];
-      cmd = [
-        "--base-url"
-        "\"/hackagecompare\""
-      ];
-    };
-  };
-}
-```
-
-And then the usual systemd interface:
-```
-journalctl -u docker-hackagecompare.service
-systemctl status docker-hackagecompare.service
-```
+Closed.
