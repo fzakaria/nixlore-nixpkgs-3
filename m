@@ -1,81 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] gstreamer: needs extra build inputs
-Date: Fri, 06 Mar 2020 01:59:32 +0000
-Message-ID: <81858.patch.5198179adc19@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] bubblewrap: use buildInputs instead of nativeBuildInputs
+Date: Fri, 06 Mar 2020 01:59:33 +0000
+Message-ID: <81858.patch.8c3160b6191b@nixpkgs.nixlore.dev>
 In-Reply-To: <81858@nixpkgs.nixlore.dev>
 References: <81858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858/commits/5198179adc19176cbcee4f7d7f68d0490ecaf5d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858/commits/8c3160b6191b94f9e90cf42aab5810ed042bac89
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross needs some extra native tools:
-
-- glib
-- wayland
-- orc
-- glib is needed in nativeBuildInputs
-
-Also:
-
-- bash-completion needs to be available for PKG_CONFIG_PATH
+these are all libraries.
 ---
- pkgs/development/libraries/gstreamer/base/default.nix | 5 ++++-
- pkgs/development/libraries/gstreamer/core/default.nix | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/bubblewrap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
-index 178f6a1fe893..79405e5077e0 100644
---- a/pkgs/development/libraries/gstreamer/base/default.nix
-+++ b/pkgs/development/libraries/gstreamer/base/default.nix
-@@ -37,6 +37,7 @@
- , enableGl ? (enableX11 || enableWayland || enableCocoa)
- , enableCdparanoia ? (!stdenv.isDarwin)
- , cdparanoia
-+, glib
- }:
+diff --git a/pkgs/tools/admin/bubblewrap/default.nix b/pkgs/tools/admin/bubblewrap/default.nix
+index 8e2ef7c87e1d..311e97060be2 100644
+--- a/pkgs/tools/admin/bubblewrap/default.nix
++++ b/pkgs/tools/admin/bubblewrap/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "08r0f4c3fjkb4zjrb4kkax1zfcgcgic702vb62sjjw5xfhppvzp5";
+   };
  
- stdenv.mkDerivation rec {
-@@ -60,13 +61,15 @@ stdenv.mkDerivation rec {
-     pkgconfig
-     python3
-     gettext
-+    orc
-+    glib
-     gobject-introspection
+-  nativeBuildInputs = [ libcap libxslt docbook_xsl ];
++  buildInputs = [ libcap libxslt docbook_xsl ];
  
-     # docs
-     gtk-doc
-     docbook_xsl
-     docbook_xml_dtd_43
--  ];
-+  ] ++ lib.optional enableWayland wayland;
- 
-   buildInputs = [
-     orc
-diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
-index 3dd7a547de96..67a0aa9f3f89 100644
---- a/pkgs/development/libraries/gstreamer/core/default.nix
-+++ b/pkgs/development/libraries/gstreamer/core/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-     flex
-     python3
-     makeWrapper
-+    glib
-     gobject-introspection
-     bash-completion
- 
-@@ -57,7 +58,9 @@ stdenv.mkDerivation rec {
-     docbook_xml_dtd_43
-   ];
- 
--  buildInputs = lib.optionals stdenv.isLinux [
-+  buildInputs = [
-+    bash-completion
-+  ] ++ lib.optionals stdenv.isLinux [
-     libcap
-     libunwind
-     elfutils
+   meta = with stdenv.lib; {
+     description = "Unprivileged sandboxing tool";
