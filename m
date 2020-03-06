@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 1.4.0 -> 1.8.1
-Date: Fri, 06 Mar 2020 10:18:29 +0000
-Message-ID: <77948.closed.1583489909@nixpkgs.nixlore.dev>
-In-Reply-To: <77948@nixpkgs.nixlore.dev>
-References: <77948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Fri, 06 Mar 2020 17:08:52 +0000
+Message-ID: <77752.c595867067@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77948
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-595867067
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jonringer ping
