@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: add EECDH+AESGCM and EDH+AESGCM SSL ciphers
-Date: Fri, 06 Mar 2020 14:30:29 +0000
-Message-ID: <80952.closed.1583505029@nixpkgs.nixlore.dev>
-In-Reply-To: <80952@nixpkgs.nixlore.dev>
-References: <80952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mongodb: fix ssl by upgrading 3.4.22 -> 3.4.24
+Date: Fri, 06 Mar 2020 15:58:04 +0000
+Message-ID: <81027.c595833609@nixpkgs.nixlore.dev>
+In-Reply-To: <81027@nixpkgs.nixlore.dev>
+References: <81027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80952
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81027#issuecomment-595833609
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@erictapen @tricktron as this is based on the work of @jarjee in #40082 I think it would make sense to create two commits, so each author is credited appropriately.
