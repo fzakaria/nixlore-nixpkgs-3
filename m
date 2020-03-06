@@ -1,29 +1,32 @@
-From: "atlaua" <atlaua@users.noreply.github.com>
+From: "Luis Ressel" <aranea@aixah.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireguard: Fix typo in error message
-Date: Fri, 06 Mar 2020 15:19:52 +0000
-Message-ID: <81907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireguard: Fix typo in error message
+Date: Fri, 06 Mar 2020 15:19:53 +0000
+Message-ID: <81907.patch.b19c485b221a@nixpkgs.nixlore.dev>
+In-Reply-To: <81907@nixpkgs.nixlore.dev>
+References: <81907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81907/commits/b19c485b221a6486a46626664da5c8c446b1eac5
 X-GitHub-Login: atlaua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 generatePrivateKey -> generatePrivateKeyFile
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81907
-base-commit: 8d178aeed27482df666208a96b04357afc9726ad
+ nixos/modules/services/networking/wireguard.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index ff8e54a1ce20..e8f83f6dd8bf 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -428,7 +428,7 @@ in
+       ++ (attrValues (
+         mapAttrs (name: value: {
+           assertion = value.generatePrivateKeyFile -> (value.privateKey == null);
+-          message = "networking.wireguard.interfaces.${name}.generatePrivateKey must not be set if networking.wireguard.interfaces.${name}.privateKey is set.";
++          message = "networking.wireguard.interfaces.${name}.generatePrivateKeyFile must not be set if networking.wireguard.interfaces.${name}.privateKey is set.";
+         }) cfg.interfaces))
+         ++ map ({ interfaceName, peer, ... }: {
+           assertion = (peer.presharedKey == null) || (peer.presharedKeyFile == null);
