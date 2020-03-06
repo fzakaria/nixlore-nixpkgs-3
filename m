@@ -1,45 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-sudoku: 3.34.1 -> 3.36.0
-Date: Fri, 06 Mar 2020 11:07:54 +0000
-Message-ID: <81888.patch.c1bc70991f83@nixpkgs.nixlore.dev>
-In-Reply-To: <81888@nixpkgs.nixlore.dev>
-References: <81888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.callPackages(With): guard against a repeated mistake
+Date: Fri, 06 Mar 2020 11:08:49 +0000
+Message-ID: <81713.rc388844430@nixpkgs.nixlore.dev>
+In-Reply-To: <81713.patch.b63f684b3d0b@nixpkgs.nixlore.dev>
+References: <81713@nixpkgs.nixlore.dev> <81713.patch.b63f684b3d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81888/commits/c1bc70991f83fcd8670f33ec8c89e731f5881ce4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81713#discussion_r388844430
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-sudoku/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -131,7 +131,10 @@ rec {
+>        origArgs = auto // args;
+>        pkgs = f origArgs;
+>        mkAttrOverridable = name: _: makeOverridable (newArgs: (f newArgs).${name}) origArgs;
+> -    in lib.mapAttrs mkAttrOverridable pkgs;
+> +    in
+> +      if lib.isDerivation pkgs then throw
+> +        "function callPackages called on a *single* derivation `${pkgs.name or "<unknown-name>"}`."
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-sudoku/default.nix b/pkgs/desktops/gnome-3/games/gnome-sudoku/default.nix
-index 53cd073af348..890fea6ad9be 100644
---- a/pkgs/desktops/gnome-3/games/gnome-sudoku/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-sudoku/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-sudoku";
--  version = "3.34.1";
-+  version = "3.36.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "025y85r4qqardivvwiwhbmgarziykdy224m8zlrq8b79zv82793b";
-+    sha256 = "17a1r2jk5yygrxil1dycmamxyvyi64mr29mbyfgcx5hm2fylxxwm";
-   };
- 
-   nativeBuildInputs = [ meson ninja vala pkgconfig gobject-introspection gettext itstool libxml2 python3 desktop-file-utils wrapGAppsHook ];
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://wiki.gnome.org/Apps/Sudoku;
-+    homepage = "https://wiki.gnome.org/Apps/Sudoku";
-     description = "Test your logic skills in this number grid puzzle";
-     maintainers = gnome3.maintainers;
-     license = licenses.gpl2;
+I suggest this message instead: "`callPackages` was called on a single derivation `${pkgs.name or "<unknown-name>"}`, but it should be called on a set of derivations instead"
