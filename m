@@ -1,40 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] du-dust: Change derivation name from dust to du-dust
-Date: Fri, 06 Mar 2020 23:36:24 +0000
-Message-ID: <81938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] du-dust: Change derivation name from dust to du-dust
+Date: Fri, 06 Mar 2020 23:36:25 +0000
+Message-ID: <81938.patch.ad126ee28ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <81938@nixpkgs.nixlore.dev>
+References: <81938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81938/commits/ad126ee28ef52a7a3d6512aaa4e8cb514e160d25
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This prevents confusion by nix-env when installing packages by
 derivation name, since there is another package named dust already
-
-Fixes https://github.com/NixOS/nixpkgs/issues/81288
-
-Ping @SFrijters
-
-Should be backported
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81938
-base-commit: dcfccdfc3361dbf9b07893e5e6021740cf3793a6
+ pkgs/tools/misc/dust/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/dust/default.nix b/pkgs/tools/misc/dust/default.nix
+index 7fa9ac9c9712..53594494a83f 100644
+--- a/pkgs/tools/misc/dust/default.nix
++++ b/pkgs/tools/misc/dust/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  pname = "dust";
++  pname = "du-dust";
+   version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
+     '';
+   };
+ 
+-  cargoSha256 = "1sjzcawyg1xsi4xrx2zwnj8yavzph8k1wgxsffgp55wghzypafwl";
++  cargoSha256 = "0s8z8cg9q0gfqm0ann8rkxwp5y25si97kgginh6b6lbnaai7y4fj";
+ 
+   doCheck = false;
+ 
