@@ -1,46 +1,97 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] modemmanager: 1.12.4 -> 1.12.6
-Date: Fri, 06 Mar 2020 02:35:41 +0000
-Message-ID: <81863.patch.fe898d5f7613@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] python: add pythonRemoveTestsDirHook
+Date: Fri, 06 Mar 2020 02:35:42 +0000
+Message-ID: <81863.patch.3973a3c79c25@nixpkgs.nixlore.dev>
 In-Reply-To: <81863@nixpkgs.nixlore.dev>
 References: <81863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/fe898d5f76131477e6fe5bdeda90d07bac682751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/3973a3c79c255db358a82f1ffc88dc2cda0f03d6
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This will automatically remove a top-level "tests"
+directory from being installed.
 ---
- pkgs/tools/networking/modem-manager/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../interpreters/python/hooks/default.nix         |  8 ++++++++
+ .../python/hooks/python-remove-tests-dir-hook.sh  | 15 +++++++++++++++
+ .../interpreters/python/mk-python-derivation.nix  |  2 ++
+ pkgs/top-level/python-packages.nix                |  2 +-
+ 4 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
 
-diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
-index 70107d2c74da..e9d925fb930c 100644
---- a/pkgs/tools/networking/modem-manager/default.nix
-+++ b/pkgs/tools/networking/modem-manager/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 159637ae9d5f..47690320e81e 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -94,6 +94,14 @@ in rec {
+       name = "python-remove-bin-bytecode-hook";
+     } ./python-remove-bin-bytecode-hook.sh) {};
  
- stdenv.mkDerivation rec {
-   pname = "modem-manager";
--  version = "1.12.4";
-+  version = "1.12.6";
++  pythonRemoveTestsDirHook = callPackage ({ }:
++    makeSetupHook {
++      name = "python-remove-tests-dir-hook";
++      substitutions = {
++        inherit pythonSitePackages;
++      };
++    } ./python-remove-tests-dir-hook.sh) {};
++
+   setuptoolsBuildHook = callPackage ({ setuptools, wheel }:
+     makeSetupHook {
+       name = "setuptools-setup-hook";
+diff --git a/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh b/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
+new file mode 100644
+index 000000000000..83bea786db6d
+--- /dev/null
++++ b/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
+@@ -0,0 +1,15 @@
++# Clean up top-level tests directory in site-package installation.
++echo "Sourcing python-remove-tests-dir-hook"
++
++pythonRemoveTestsDir() {
++    echo "Executing pythonRemoveTestsDir"
++
++    rm -rf $out/@pythonSitePackages@/tests
++
++    echo "Finished executing pythonRemoveTestsDir"
++}
++
++if [ -z "${dontUsePythonRemoveTestsDir-}" ]; then
++    postFixupHooks+=(pythonRemoveTestsDir)
++fi
++
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 020298cc8e9f..180bc63857c2 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -17,6 +17,7 @@
+ , pythonCatchConflictsHook
+ , pythonImportsCheckHook
+ , pythonRemoveBinBytecodeHook
++, pythonRemoveTestsDirHook
+ , setuptoolsBuildHook
+ , setuptoolsCheckHook
+ , wheelUnpackHook
+@@ -108,6 +109,7 @@ let
+     python
+     wrapPython
+     ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
++    pythonRemoveTestsDirHook
+   ] ++ lib.optionals catchConflicts [
+     setuptools pythonCatchConflictsHook
+   ] ++ lib.optionals removeBinBytecode [
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1ce9b7627a93..d260567f1c6c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -108,7 +108,7 @@ in {
+   inherit buildSetupcfg;
  
-   package = "ModemManager";
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
--    sha256 = "0nx9b6wfz2r29gb3wgsi5vflycibfhnij5wvc068s6hcbrsn2bc5";
-+    sha256 = "0k32rjh06p3q9yq054gxya6c7n39bilhi4s23p2hb02iwlz3bcrf";
-   };
+   inherit (callPackage ../development/interpreters/python/hooks { })
+-    eggUnpackHook eggBuildHook eggInstallHook flitBuildHook pipBuildHook pipInstallHook pytestCheckHook pythonCatchConflictsHook pythonImportsCheckHook pythonRemoveBinBytecodeHook setuptoolsBuildHook setuptoolsCheckHook venvShellHook wheelUnpackHook;
++    eggUnpackHook eggBuildHook eggInstallHook flitBuildHook pipBuildHook pipInstallHook pytestCheckHook pythonCatchConflictsHook pythonImportsCheckHook pythonRemoveBinBytecodeHook pythonRemoveTestsDirHook setuptoolsBuildHook setuptoolsCheckHook venvShellHook wheelUnpackHook;
  
-   nativeBuildInputs = [ vala gobject-introspection gettext pkgconfig ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   # helpers
  
-   meta = with stdenv.lib; {
-     description = "WWAN modem manager, part of NetworkManager";
--    homepage = https://www.freedesktop.org/wiki/Software/ModemManager/;
-+    homepage = "https://www.freedesktop.org/wiki/Software/ModemManager/";
-     license = licenses.gpl2Plus;
-     maintainers = [ ];
-     platforms = platforms.linux;
