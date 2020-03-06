@@ -1,40 +1,116 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/41] pythonPackages.setuptools: 44.0.0 -> 45.2.0
-Date: Fri, 06 Mar 2020 02:35:37 +0000
-Message-ID: <81863.patch.6181bfc353e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/41] python2Packages.setuptools: freeze at 44.0.0
+Date: Fri, 06 Mar 2020 02:35:38 +0000
+Message-ID: <81863.patch.c3c47544e06c@nixpkgs.nixlore.dev>
 In-Reply-To: <81863@nixpkgs.nixlore.dev>
 References: <81863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/6181bfc353e32e4c8c3db1a1998a85f78a5ae8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/c3c47544e06cc028f1a9b590e7e16edddce8b2ee
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/setuptools/44.0.nix        | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  5 +-
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/setuptools/44.0.nix
 
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 194b90cb42ad..93c6c0ca38e5 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/setuptools/44.0.nix b/pkgs/development/python-modules/setuptools/44.0.nix
+new file mode 100644
+index 000000000000..194b90cb42ad
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools/44.0.nix
+@@ -0,0 +1,74 @@
++{ stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, python
++, wrapPython
++, unzip
++, callPackage
++, bootstrapped-pip
++, lib
++, pipInstallHook
++, setuptoolsBuildHook
++}:
++
++let
++  pname = "setuptools";
++  version = "44.0.0";
++
++  # Create an sdist of setuptools
++  sdist = stdenv.mkDerivation rec {
++    name = "${pname}-${version}-sdist.tar.gz";
++
++    src = fetchFromGitHub {
++      owner = "pypa";
++      repo = pname;
++      rev = "v${version}";
++      sha256 = "0z3q0qinyp1rmnxkw3y5f6nbsxhqlfq5k7skfrqa6ymb3zr009y1";
++      name = "${pname}-${version}-source";
++    };
++
++    buildPhase = ''
++      ${python.pythonForBuild.interpreter} bootstrap.py
++      ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
++    '';
++
++    installPhase = ''
++      echo "Moving sdist..."
++      mv dist/*.tar.gz $out
++    '';
++  };
++in buildPythonPackage rec {
++  inherit pname version;
++  # Because of bootstrapping we don't use the setuptoolsBuildHook that comes with format="setuptools" directly.
++  # Instead, we override it to remove setuptools to avoid a circular dependency.
++  # The same is done for pip and the pipInstallHook.
++  format = "other";
++
++  src = sdist;
++
++  nativeBuildInputs = [
++    bootstrapped-pip
++    (pipInstallHook.override{pip=null;})
++    (setuptoolsBuildHook.override{setuptools=null; wheel=null;})
++  ];
++
++  preBuild = lib.strings.optionalString (!stdenv.hostPlatform.isWindows) ''
++    export SETUPTOOLS_INSTALL_WINDOWS_SPECIFIC_FILES=0
++  '';
++
++  pipInstallFlags = [ "--ignore-installed" ];
++
++  # Adds setuptools to nativeBuildInputs causing infinite recursion.
++  catchConflicts = false;
++
++  # Requires pytest, causing infinite recursion.
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Utilities to facilitate the installation of Python packages";
++    homepage = https://pypi.python.org/pypi/setuptools;
++    license = with licenses; [ psfl zpl20 ];
++    platforms = python.meta.platforms;
++    priority = 10;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53b7eba5f30c..1ce9b7627a93 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -121,7 +121,10 @@ in {
  
- let
-   pname = "setuptools";
--  version = "44.0.0";
-+  version = "45.2.0";
+   recursivePthLoader = callPackage ../development/python-modules/recursive-pth-loader { };
  
-   # Create an sdist of setuptools
-   sdist = stdenv.mkDerivation rec {
-@@ -23,7 +23,7 @@ let
-       owner = "pypa";
-       repo = pname;
-       rev = "v${version}";
--      sha256 = "0z3q0qinyp1rmnxkw3y5f6nbsxhqlfq5k7skfrqa6ymb3zr009y1";
-+      sha256 = "003iflm3ifjab3g1bnmhpwx1v3vpl4w90vwcvn8jf9449302d0md";
-       name = "${pname}-${version}-source";
-     };
+-  setuptools = callPackage ../development/python-modules/setuptools { };
++  setuptools = if isPy27 then
++    callPackage ../development/python-modules/setuptools/44.0.nix { }
++  else
++    callPackage ../development/python-modules/setuptools { };
+ 
+   vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { };
  
