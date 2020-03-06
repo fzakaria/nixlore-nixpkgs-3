@@ -1,18 +1,15 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update shiboken2 (eventually)
-Date: Fri, 06 Mar 2020 13:43:40 +0000
-Message-ID: <81894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: Move target libraries to `lib` output when building a cross compiler
+Date: Fri, 06 Mar 2020 13:50:09 +0000
+Message-ID: <81781.c595775868@nixpkgs.nixlore.dev>
+In-Reply-To: <81781@nixpkgs.nixlore.dev>
+References: <81781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81894
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81781#issuecomment-595775868
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gebner pending an update of Qt to > 5.12.3, https://github.com/NixOS/nixpkgs/blob/0107ee8c322e57cdb2ebcc1c9c4286ff7db53d5c/pkgs/development/python-modules/shiboken2/nix_compile_cflags.patch does not apply cleanly to newer versions of shiboken.
-
-re: https://github.com/NixOS/nixpkgs/issues/74355
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81894
+Great. Glad this is fixed :)
