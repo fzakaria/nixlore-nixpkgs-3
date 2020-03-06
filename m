@@ -1,31 +1,31 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix #81873: xsession file generated for xmonad blocks on xmonad if the configuration is set
-Date: Fri, 06 Mar 2020 07:58:07 +0000
-Message-ID: <81876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix https://github.com/NixOS/nixpkgs/issues/81873
+Date: Fri, 06 Mar 2020 07:58:08 +0000
+Message-ID: <81876.patch.f22a91b16379@nixpkgs.nixlore.dev>
+In-Reply-To: <81876@nixpkgs.nixlore.dev>
+References: <81876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81876/commits/f22a91b16379758ad803742e3357e7467951c823
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81876
-base-commit: 53ae5f76a20257a61e231f250196066a7d0667bc
+ nixos/modules/services/x11/window-managers/xmonad.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+index 30c59b88f82f..5d1e134906d0 100644
+--- a/nixos/modules/services/x11/window-managers/xmonad.nix
++++ b/nixos/modules/services/x11/window-managers/xmonad.nix
+@@ -83,7 +83,7 @@ in
+       session = [{
+         name = "xmonad";
+         start = if (cfg.config != null) then ''
+-          ${xmonadBin}
++          ${xmonadBin} &
+           waitPID=$!
+         '' else ''
+           systemd-cat -t xmonad ${xmonad}/bin/xmonad &
