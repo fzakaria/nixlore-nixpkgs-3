@@ -1,42 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: phpfpm.pools.<name>.socket path not clear
-Date: Fri, 06 Mar 2020 15:32:36 +0000
-Message-ID: <81908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf2djvu: 0.9.14 -> 0.9.17
+Date: Fri, 06 Mar 2020 15:45:51 +0000
+Message-ID: <81883.r370421655@nixpkgs.nixlore.dev>
+In-Reply-To: <81883@nixpkgs.nixlore.dev>
+References: <81883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81908
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81883#pullrequestreview-370421655
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The description of `services.phpfpm.pools.<name>.socket` is:
+Approved.
 
->Path to the unix socket file on which to accept FastCGI requests.
-This option is read-only and managed by NixOS.
+@peterhoeg Thank you for the clean up and the update. LGTM.
 
-So i can't set it. But how can i figure out how the socket path is now?
-
-Please add an example to the description!
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. See option desciption https://nixos.org/nixos/options.html#fpm
-
-**Expected behavior**
-Useful description.
-
-**Metadata**
-same in 19.09 and 20.03
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: services.phpfpm
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/81908
+Reviewed-by: pSub <pSub@users.noreply.github.com>
