@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I fix a corrupt manifest.nix?
-Date: Wed, 26 Feb 2020 23:57:39 +0000
-Message-ID: <18279.c591705367@nixpkgs.nixlore.dev>
-In-Reply-To: <18279@nixpkgs.nixlore.dev>
-References: <18279@nixpkgs.nixlore.dev>
+Subject: Re: Migrate to Python 3 as default install
+Date: Fri, 06 Mar 2020 20:13:45 +0000
+Message-ID: <18185.c595946725@nixpkgs.nixlore.dev>
+In-Reply-To: <18185@nixpkgs.nixlore.dev>
+References: <18185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18279#issuecomment-591705367
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-595946725
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/home-manager-stopped-working-on-my-non-nixos/6023/15
+pep394 [has been changed](https://github.com/python/peps/pull/989) since this discussion dropped off. I'm surprised this isn't a 20.03 milestone.
