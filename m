@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backport js_of_ocaml: 3.4.0 -> 3.5.2 (and other required changes)
-Date: Fri, 06 Mar 2020 09:59:43 +0000
-Message-ID: <81882.c595693610@nixpkgs.nixlore.dev>
-In-Reply-To: <81882@nixpkgs.nixlore.dev>
-References: <81882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Feature/update and fix pulumi
+Date: Fri, 06 Mar 2020 10:13:55 +0000
+Message-ID: <81879.merged.1583489635@nixpkgs.nixlore.dev>
+In-Reply-To: <81879@nixpkgs.nixlore.dev>
+References: <81879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81882#issuecomment-595693610
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81879
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build acgtk eff framac jackline ocaml-crunch stog why3
+Merged into master as 4afc287a064dcd1437854fee45792edc1c991172.
