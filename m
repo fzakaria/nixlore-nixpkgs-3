@@ -1,52 +1,58 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/prometheus-snmp-exporter: update log options
-Date: Fri, 06 Mar 2020 01:10:42 +0000
-Message-ID: <81854.patch.87f87fb3e98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/prometheus-snmp-exporter: fix assertion
+Date: Fri, 06 Mar 2020 01:10:43 +0000
+Message-ID: <81854.patch.2a080ac43498@nixpkgs.nixlore.dev>
 In-Reply-To: <81854@nixpkgs.nixlore.dev>
 References: <81854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81854/commits/87f87fb3e98d49bc7e48b22fb5086de75af46736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81854/commits/2a080ac4349899a9d1d103ba42b0c8ecba95dba0
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The allowed values have changed in bd3319d28c43580c74839a10dca5d348cc3e0b29.
-
-0.15:
-      --log.level="info"        Only log messages with the given severity or above. Valid levels: [debug, info, warn, error, fatal]
-      --log.format="logger:stderr"
-                                Set the log target and format. Example: "logger:syslog?appname=bob&local=7" or "logger:stdout?json=true"
-
-0.17:
-      --log.level=info          Only log messages with the given severity or above. One of: [debug, info, warn, error]
-      --log.format=logfmt       Output format of log messages. One of: [logfmt, json]
+The assertion was printed when user explicitly defined only the
+configurationPath option.
 ---
- .../services/monitoring/prometheus/exporters/snmp.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/monitoring/prometheus/exporters.nix    | 4 +++-
+ .../modules/services/monitoring/prometheus/exporters/snmp.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 36ebffa44636..e9845fc4bb86 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -197,7 +197,9 @@ in
+ 
+   config = mkMerge ([{
+     assertions = [ {
+-      assertion = (cfg.snmp.configurationPath == null) != (cfg.snmp.configuration == null);
++      assertion = cfg.snmp.enable -> (
++        (cfg.snmp.configurationPath == null) != (cfg.snmp.configuration == null)
++      );
+       message = ''
+         Please ensure you have either `services.prometheus.exporters.snmp.configuration'
+           or `services.prometheus.exporters.snmp.configurationPath' set!
 diff --git a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
-index 606c9162059a..ddde3c104810 100644
+index ddde3c104810..045e48a3d0f8 100644
 --- a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
 +++ b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
-@@ -36,15 +36,15 @@ in
-     };
+@@ -19,7 +19,7 @@ in
  
-     logFormat = mkOption {
--      type = types.str;
--      default = "logger:stderr";
-+      type = types.enum ["logfmt" "json"];
-+      default = "logfmt";
+     configuration = mkOption {
+       type = types.nullOr types.attrs;
+-      default = {};
++      default = null;
        description = ''
--        Set the log target and format.
-+        Output format of log messages.
+         Snmp exporter configuration as nix attribute set. Mutually exclusive with 'configurationPath' option.
        '';
-     };
- 
-     logLevel = mkOption {
--      type = types.enum ["debug" "info" "warn" "error" "fatal"];
-+      type = types.enum ["debug" "info" "warn" "error"];
-       default = "info";
-       description = ''
-         Only log messages with the given severity or above.
+@@ -54,7 +54,7 @@ in
+   serviceOpts = let
+     configFile = if cfg.configurationPath != null
+                  then cfg.configurationPath
+-                 else "${pkgs.writeText "snmp-eporter-conf.yml" (builtins.toJSON cfg.configuration)}";
++                 else "${pkgs.writeText "snmp-exporter-conf.yml" (builtins.toJSON cfg.configuration)}";
+     in {
+     serviceConfig = {
+       ExecStart = ''
