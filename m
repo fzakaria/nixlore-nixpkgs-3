@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.03.01 -> 2020.03.06
-Date: Fri, 06 Mar 2020 09:36:14 +0000
-Message-ID: <81846.c595683946@nixpkgs.nixlore.dev>
-In-Reply-To: <81846@nixpkgs.nixlore.dev>
-References: <81846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-mikrotik-exporter: init
+Date: Fri, 06 Mar 2020 09:38:29 +0000
+Message-ID: <81857.rc388800789@nixpkgs.nixlore.dev>
+In-Reply-To: <81857.rc388784142@nixpkgs.nixlore.dev>
+References: <81857@nixpkgs.nixlore.dev> <81857.rc388784142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81846#issuecomment-595683946
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81857#discussion_r388800789
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Backported as 5c3564790af3ba47b2dd0163139e332ebd9d3f3e.
+> diff --git a/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix b/pkgs/servers/monitoring/prometheus/mikrotik-exporter.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "mikrotik-exporter";
+> +  version = "20200210-${stdenv.lib.strings.substring 0 7 src.rev}";
+
+Updated, please take a look.
