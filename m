@@ -1,32 +1,47 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notable: 1.7 -> 1.8
-Date: Fri, 06 Mar 2020 17:52:05 +0000
-Message-ID: <81912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notable: 1.7.3 -> 1.8.4
+Date: Fri, 06 Mar 2020 17:52:06 +0000
+Message-ID: <81912.patch.0904686bccf7@nixpkgs.nixlore.dev>
+In-Reply-To: <81912@nixpkgs.nixlore.dev>
+References: <81912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81912/commits/0904686bccf7d9e890c059ae7c52200af17fbf33
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cc @dtzWill
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81912
-base-commit: 389f5ce9f19ad909b1f5800c13c151d230d6d2cf
+ pkgs/applications/misc/notable/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
+index 085dff7ce04e..f66d46597d64 100644
+--- a/pkgs/applications/misc/notable/default.nix
++++ b/pkgs/applications/misc/notable/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "notable";
+-  version = "1.7.3";
++  version = "1.8.4";
+ in
+ appimageTools.wrapType2 rec {
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/notable/notable/releases/download/v${version}/Notable-${version}.AppImage";
+-    sha256 = "1a7xpdk23np398nrgivyp8z54idqm72dfwx67i2rmxa3dnmcxkvl";
++    sha256 = "0rvz8zwsi62kiq89pv8n2wh9h5yb030kvdr1vf65xwqkhqcrzrby";
+   };
+ 
+   profile = ''
+@@ -22,7 +22,7 @@ appimageTools.wrapType2 rec {
+ 
+   meta = with lib; {
+     description = "The markdown-based note-taking app that doesn't suck";
+-    homepage = https://github.com/notable/notable;
++    homepage = "https://github.com/notable/notable";
+     license = licenses.agpl3;
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ dtzWill ];
