@@ -1,13 +1,13 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Fri, 06 Mar 2020 19:34:12 +0000
-Message-ID: <80402.rc389100342@nixpkgs.nixlore.dev>
-In-Reply-To: <80402.patch.a4191571d666@nixpkgs.nixlore.dev>
-References: <80402@nixpkgs.nixlore.dev> <80402.patch.a4191571d666@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2020 20:20:11 +0000
+Message-ID: <80402.rc389124316@nixpkgs.nixlore.dev>
+In-Reply-To: <80402.rc389100342@nixpkgs.nixlore.dev>
+References: <80402@nixpkgs.nixlore.dev> <80402.rc389100342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r389100342
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#discussion_r389124316
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  in appimageTools.extractType2 {
 > +    inherit name;
 
-`name` doesn't exist anymore.
+ah, I apologize, 
+```suggestion
+    name = "${pname}-${version}";
+```
