@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: add patch to use utf-8 when LANG is unset
-Date: Wed, 04 Mar 2020 17:06:38 +0000
-Message-ID: <61202.c594666643@nixpkgs.nixlore.dev>
-In-Reply-To: <61202@nixpkgs.nixlore.dev>
-References: <61202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_6.compiler-rt: Backport cross-compilation fixes...
+Date: Fri, 06 Mar 2020 18:36:00 +0000
+Message-ID: <61500.closed.1583519760@nixpkgs.nixlore.dev>
+In-Reply-To: <61500@nixpkgs.nixlore.dev>
+References: <61500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61202#issuecomment-594666643
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61500
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got a osx vm now and could actually test the patch I proposed here: https://github.com/NixOS/nixpkgs/pull/54485#issuecomment-461748252
+Closed without merging.
