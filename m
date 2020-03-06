@@ -1,21 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ldub" <ldub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Afterburn module
-Date: Thu, 05 Mar 2020 13:33:55 +0000
-Message-ID: <68702.rc388294608@nixpkgs.nixlore.dev>
-In-Reply-To: <68702.rc333258482@nixpkgs.nixlore.dev>
-References: <68702@nixpkgs.nixlore.dev> <68702.rc333258482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk: add darwin support, set myself as maintainer
+Date: Fri, 06 Mar 2020 21:47:58 +0000
+Message-ID: <68709.c595979249@nixpkgs.nixlore.dev>
+In-Reply-To: <68709@nixpkgs.nixlore.dev>
+References: <68709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68702#discussion_r388294608
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68709#issuecomment-595979249
+X-GitHub-Login: ldub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/afterburn/default.nix b/pkgs/tools/admin/afterburn/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, lib, openssl, pkg-config, fetchCrate, rustPlatform }:
-> +
-> +(rustPlatform.buildRustPackage rec {
-
-@edolstra now that Nix also uses some rust, do you have some new insights in how you would like to see these kind of things one in a reproducible manner?
+@reset looks like #73262 has been merged. Any chance you're still working on getting dotnet-sdk to work on darwin?
