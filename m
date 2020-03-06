@@ -1,32 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] glade: add libxml2 to nativeBuildInputs
-Date: Fri, 06 Mar 2020 01:59:42 +0000
-Message-ID: <81858.patch.439704b092f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] libsoup: needs glib in nativeBuildInputs
+Date: Fri, 06 Mar 2020 01:59:43 +0000
+Message-ID: <81858.patch.895ef236587b@nixpkgs.nixlore.dev>
 In-Reply-To: <81858@nixpkgs.nixlore.dev>
 References: <81858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858/commits/439704b092f065effc995b0bb1ae96f32e9ad80c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858/commits/895ef236587b2fbf105d96ddf62d376d3ac43d13
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some build tools are needed from here
 ---
- pkgs/desktops/gnome-3/apps/glade/default.nix | 2 +-
+ pkgs/development/libraries/libsoup/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/glade/default.nix b/pkgs/desktops/gnome-3/apps/glade/default.nix
-index 367bcdef4723..7449e22d69d6 100644
---- a/pkgs/desktops/gnome-3/apps/glade/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/glade/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 2d2f2da6a399..7c6336b5b45c 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
-   nativeBuildInputs = [
--    pkgconfig intltool itstool wrapGAppsHook docbook_xsl libxslt gobject-introspection
-+    pkgconfig intltool itstool wrapGAppsHook docbook_xsl libxslt libxml2 gobject-introspection
-   ];
-   buildInputs = [
-     gtk3 glib libxml2 python3 python3.pkgs.pygobject3
+   buildInputs = [ python3 sqlite libpsl brotli ];
+-  nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection vala ];
++  nativeBuildInputs = [ meson ninja pkgconfig gobject-introspection vala glib ];
+   propagatedBuildInputs = [ glib libxml2 ];
+ 
+   mesonFlags = [
