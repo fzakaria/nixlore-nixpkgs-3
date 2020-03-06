@@ -1,97 +1,169 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/41] python: add pythonRemoveTestsDirHook
-Date: Fri, 06 Mar 2020 02:35:42 +0000
-Message-ID: <81863.patch.3973a3c79c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/41] wrapGAppsHook: Fix #78803
+Date: Fri, 06 Mar 2020 02:35:43 +0000
+Message-ID: <81863.patch.29fc27b4ac35@nixpkgs.nixlore.dev>
 In-Reply-To: <81863@nixpkgs.nixlore.dev>
 References: <81863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/3973a3c79c255db358a82f1ffc88dc2cda0f03d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81863/commits/29fc27b4ac358b5325ad356f90da54adf941e663
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will automatically remove a top-level "tests"
-directory from being installed.
+Add to gappsWrapperArgs in preFixupPhases.
 ---
- .../interpreters/python/hooks/default.nix         |  8 ++++++++
- .../python/hooks/python-remove-tests-dir-hook.sh  | 15 +++++++++++++++
- .../interpreters/python/mk-python-derivation.nix  |  2 ++
- pkgs/top-level/python-packages.nix                |  2 +-
- 4 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
+ .../setup-hooks/wrap-gapps-hook.sh            | 127 +++++++++---------
+ 1 file changed, 66 insertions(+), 61 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 159637ae9d5f..47690320e81e 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -94,6 +94,14 @@ in rec {
-       name = "python-remove-bin-bytecode-hook";
-     } ./python-remove-bin-bytecode-hook.sh) {};
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+index ff0cda7eaf0d..1a46e075dbe7 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+@@ -9,6 +9,37 @@ find_gio_modules() {
  
-+  pythonRemoveTestsDirHook = callPackage ({ }:
-+    makeSetupHook {
-+      name = "python-remove-tests-dir-hook";
-+      substitutions = {
-+        inherit pythonSitePackages;
-+      };
-+    } ./python-remove-tests-dir-hook.sh) {};
+ addEnvHooks "${targetOffset:?}" find_gio_modules
+ 
++gappsWrapperArgsHook() {
++    if [ -n "$GDK_PIXBUF_MODULE_FILE" ]; then
++        gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
++    fi
 +
-   setuptoolsBuildHook = callPackage ({ setuptools, wheel }:
-     makeSetupHook {
-       name = "setuptools-setup-hook";
-diff --git a/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh b/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
-new file mode 100644
-index 000000000000..83bea786db6d
---- /dev/null
-+++ b/pkgs/development/interpreters/python/hooks/python-remove-tests-dir-hook.sh
-@@ -0,0 +1,15 @@
-+# Clean up top-level tests directory in site-package installation.
-+echo "Sourcing python-remove-tests-dir-hook"
++    if [ -n "$XDG_ICON_DIRS" ]; then
++        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
++    fi
 +
-+pythonRemoveTestsDir() {
-+    echo "Executing pythonRemoveTestsDir"
++    if [ -n "$GSETTINGS_SCHEMAS_PATH" ]; then
++        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH")
++    fi
 +
-+    rm -rf $out/@pythonSitePackages@/tests
++    # Check for prefix as well
++    if [ -d "${prefix:?}/share" ]; then
++        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$prefix/share")
++    fi
 +
-+    echo "Finished executing pythonRemoveTestsDir"
++    if [ -d "$prefix/lib/gio/modules" ] && [ -n "$(ls -A "$prefix/lib/gio/modules")" ]; then
++        gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$prefix/lib/gio/modules")
++    fi
++
++    for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
++        if [ -n "${!v}" ]; then
++            gappsWrapperArgs+=(--prefix "$v" : "${!v}")
++        fi
++    done
 +}
 +
-+if [ -z "${dontUsePythonRemoveTestsDir-}" ]; then
-+    postFixupHooks+=(pythonRemoveTestsDir)
-+fi
++preFixupPhases+=" gappsWrapperArgsHook"
 +
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 020298cc8e9f..180bc63857c2 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -17,6 +17,7 @@
- , pythonCatchConflictsHook
- , pythonImportsCheckHook
- , pythonRemoveBinBytecodeHook
-+, pythonRemoveTestsDirHook
- , setuptoolsBuildHook
- , setuptoolsCheckHook
- , wheelUnpackHook
-@@ -108,6 +109,7 @@ let
-     python
-     wrapPython
-     ensureNewerSourcesForZipFilesHook  # move to wheel installer (pip) or builder (setuptools, flit, ...)?
-+    pythonRemoveTestsDirHook
-   ] ++ lib.optionals catchConflicts [
-     setuptools pythonCatchConflictsHook
-   ] ++ lib.optionals removeBinBytecode [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1ce9b7627a93..d260567f1c6c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -108,7 +108,7 @@ in {
-   inherit buildSetupcfg;
+ wrapGApp() {
+     local program="$1"
+     shift 1
+@@ -17,72 +48,46 @@ wrapGApp() {
  
-   inherit (callPackage ../development/interpreters/python/hooks { })
--    eggUnpackHook eggBuildHook eggInstallHook flitBuildHook pipBuildHook pipInstallHook pytestCheckHook pythonCatchConflictsHook pythonImportsCheckHook pythonRemoveBinBytecodeHook setuptoolsBuildHook setuptoolsCheckHook venvShellHook wheelUnpackHook;
-+    eggUnpackHook eggBuildHook eggInstallHook flitBuildHook pipBuildHook pipInstallHook pytestCheckHook pythonCatchConflictsHook pythonImportsCheckHook pythonRemoveBinBytecodeHook pythonRemoveTestsDirHook setuptoolsBuildHook setuptoolsCheckHook venvShellHook wheelUnpackHook;
+ # Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
+ wrapGAppsHook() {
+-  # guard against running multiple times (e.g. due to propagation)
+-  [ -z "$wrapGAppsHookHasRun" ] || return 0
+-  wrapGAppsHookHasRun=1
+-
+-  if [ -n "$GDK_PIXBUF_MODULE_FILE" ]; then
+-    gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
+-  fi
+-
+-  if [ -n "$XDG_ICON_DIRS" ]; then
+-    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
+-  fi
+-
+-  if [ -n "$GSETTINGS_SCHEMAS_PATH" ]; then
+-    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH")
+-  fi
+-
+-  if [ -d "${prefix:?}/share" ]; then
+-    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$prefix/share")
+-  fi
++    # guard against running multiple times (e.g. due to propagation)
++    [ -z "$wrapGAppsHookHasRun" ] || return 0
++    wrapGAppsHookHasRun=1
  
-   # helpers
+-  if [ -d "$prefix/lib/gio/modules" ] && [ -n "$(ls -A "$prefix/lib/gio/modules")" ] ; then
+-    gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$prefix/lib/gio/modules")
+-  fi
++    if [[ -z "${dontWrapGApps:-}" ]]; then
++        targetDirsThatExist=()
++        targetDirsRealPath=()
  
+-  for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
+-    if [ -n "${!v}" ]; then
+-      gappsWrapperArgs+=(--prefix "$v" : "${!v}")
+-    fi
+-  done
+-
+-  if [[ -z "${dontWrapGApps:-}" ]]; then
+-    targetDirsThatExist=()
+-    targetDirsRealPath=()
+-
+-    # wrap binaries
+-    targetDirs=( "${prefix}/bin" "${prefix}/libexec" )
+-    for targetDir in "${targetDirs[@]}"; do
+-      if [[ -d "${targetDir}" ]]; then
+-        targetDirsThatExist+=("${targetDir}")
+-        targetDirsRealPath+=("$(realpath "${targetDir}")/")
+-        find "${targetDir}" -type f -executable -print0 \
+-          | while IFS= read -r -d '' file; do
+-          echo "Wrapping program '${file}'"
+-          wrapGApp "${file}"
++        # wrap binaries
++        targetDirs=("${prefix}/bin" "${prefix}/libexec")
++        for targetDir in "${targetDirs[@]}"; do
++            if [[ -d "${targetDir}" ]]; then
++                targetDirsThatExist+=("${targetDir}")
++                targetDirsRealPath+=("$(realpath "${targetDir}")/")
++                find "${targetDir}" -type f -executable -print0 |
++                    while IFS= read -r -d '' file; do
++                        echo "Wrapping program '${file}'"
++                        wrapGApp "${file}"
++                    done
++            fi
+         done
+-      fi
+-    done
+ 
+-    # wrap links to binaries that point outside targetDirs
+-    # Note: links to binaries within targetDirs do not need
+-    #       to be wrapped as the binaries have already been wrapped
+-    if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
+-      find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 \
+-        | while IFS= read -r -d '' linkPath; do
+-        linkPathReal=$(realpath "${linkPath}")
+-        for targetPath in "${targetDirsRealPath[@]}"; do
+-          if [[ "$linkPathReal" == "$targetPath"* ]]; then
+-            echo "Not wrapping link: '$linkPath' (already wrapped)"
+-            continue 2
+-          fi
+-        done
+-        echo "Wrapping link: '$linkPath'"
+-        wrapGApp "${linkPath}"
+-      done
++        # wrap links to binaries that point outside targetDirs
++        # Note: links to binaries within targetDirs do not need
++        #       to be wrapped as the binaries have already been wrapped
++        if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
++            find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
++                while IFS= read -r -d '' linkPath; do
++                    linkPathReal=$(realpath "${linkPath}")
++                    for targetPath in "${targetDirsRealPath[@]}"; do
++                        if [[ "$linkPathReal" == "$targetPath"* ]]; then
++                            echo "Not wrapping link: '$linkPath' (already wrapped)"
++                            continue 2
++                        fi
++                    done
++                    echo "Wrapping link: '$linkPath'"
++                    wrapGApp "${linkPath}"
++                done
++        fi
+     fi
+-  fi
+ }
+ 
+ fixupOutputHooks+=(wrapGAppsHook)
