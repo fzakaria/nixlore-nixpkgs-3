@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2djvu: 0.9.14 -> 0.9.17
-Date: Fri, 06 Mar 2020 09:48:35 +0000
-Message-ID: <81883.c595689093@nixpkgs.nixlore.dev>
-In-Reply-To: <81883@nixpkgs.nixlore.dev>
-References: <81883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellcheck: add manpage and docs
+Date: Fri, 06 Mar 2020 09:51:37 +0000
+Message-ID: <81877.r370199934@nixpkgs.nixlore.dev>
+In-Reply-To: <81877@nixpkgs.nixlore.dev>
+References: <81877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81883#issuecomment-595689093
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81877#pullrequestreview-370199934
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
