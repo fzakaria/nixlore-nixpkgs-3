@@ -1,45 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-chess: 3.34.0 -> 3.36.0
-Date: Fri, 06 Mar 2020 11:35:05 +0000
-Message-ID: <81890.patch.c854d5da151d@nixpkgs.nixlore.dev>
-In-Reply-To: <81890@nixpkgs.nixlore.dev>
-References: <81890@nixpkgs.nixlore.dev>
+Subject: Re: haskell cabal multiple versions of same package
+Date: Fri, 06 Mar 2020 11:36:48 +0000
+Message-ID: <81889.c595729804@nixpkgs.nixlore.dev>
+In-Reply-To: <81889@nixpkgs.nixlore.dev>
+References: <81889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81890/commits/c854d5da151d24de0b0bce6f2fcb59af82ce3b10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81889#issuecomment-595729804
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-chess/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+From my ubuntu machine:
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-index 72c4bdf1d297..c1d9a137aaca 100644
---- a/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-chess/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-chess";
--  version = "3.34.0";
-+  version = "3.36.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-chess/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1n1vjg6xhwppmddrmqmkk6b3jkgphshp06rjbv5h3270k520a135";
-+    sha256 = "1a9fgi749gy1f60vbcyrqqkab9vqs42hji70q73k1xx8rv0agmg0";
-   };
- 
-   nativeBuildInputs = [ meson ninja vala pkgconfig gettext itstool libxml2 python3 wrapGAppsHook gobject-introspection ];
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://wiki.gnome.org/Apps/Chess;
-+    homepage = "https://wiki.gnome.org/Apps/Chess";
-     description = "Play the classic two-player boardgame of chess";
-     maintainers = gnome3.maintainers;
-     license = licenses.gpl2;
+```
+sundials@sundials:~/nix-reverse-deps-of-haskell-package$ nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/19.09.tar.gz -p nix-info --run\
+ "nix-info -m"
+these paths will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/3s75kd2k27m4s3va1zc4pr67c94wfqpw-nix-info
+copying path '/nix/store/3s75kd2k27m4s3va1zc4pr67c94wfqpw-nix-info' from 'https://cache.nixos.org'...
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.0.0-1027-azure, Ubuntu, 18.04.2 LTS (Bionic Beaver)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.2.2`
+ - channels(sundials): `"nixpkgs-19.09pre186574.88d9f776091"`
+ - nixpkgs: `/home/sundials/.nix-defexpr/channels/nixpkgs`
