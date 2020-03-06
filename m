@@ -1,19 +1,37 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-cryptonite does not work on older CPUs
-Date: Fri, 06 Mar 2020 19:47:37 +0000
-Message-ID: <81915.c595932919@nixpkgs.nixlore.dev>
-In-Reply-To: <81915@nixpkgs.nixlore.dev>
-References: <81915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox: wrapper: add libva to libs
+Date: Fri, 06 Mar 2020 20:02:02 +0000
+Message-ID: <81917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-595932919
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I **personally** like stuff to be as optimal as it can be by default. In this case, despite obvious complications, I think we should stick to building faster binary that works on most machines. That way all users unaware of this issue will get the fast version which will most likely work for them. For users with older CPUs, they will need to opt-out from optimization and probably rebuild a lot of packages but at least it would be explicit action one takes so such users will be aware of the trade-off.
+#### Motivation for this change
 
-If we decide to go with disabling `AES-NI` I will personally define overlay. Not because I necessary believe this would have a great impact on performance but because I don't want to have this as a variable when ever I'm debugging performance related issues.
+This change allows VA-API to work in Firefox Nightly builds as provided by `nixpkgs-mozilla`.
 
-As for the hydra specifically, I think this is unfortunate but there likely be similar issues with packages outside of Haskell set as well. Maybe we can bring more maintainers together and find some general approach that works for all such issues?
+Two changes:
+* add `libva` to the Firefox wrapper
+* move to `ffmpeg_4` (without it, `(firefox/ffmpeg)` doesn't attempt to use libva/vaapi)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81917
+base-commit: c01ac3ed129fafeff69025882b227f8612f0aeb7
