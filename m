@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django_compat: fix tests and re-enable
-Date: Fri, 06 Mar 2020 20:30:58 +0000
-Message-ID: <81904.c595952943@nixpkgs.nixlore.dev>
-In-Reply-To: <81904@nixpkgs.nixlore.dev>
-References: <81904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] signal-desktop: 1.31.0 -> 1.32.0 (backport)
+Date: Fri, 06 Mar 2020 20:31:41 +0000
+Message-ID: <81818.c595953181@nixpkgs.nixlore.dev>
+In-Reply-To: <81818@nixpkgs.nixlore.dev>
+References: <81818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81904#issuecomment-595952943
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81818#issuecomment-595953181
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.django_compat python37Packages.django_hijack python37Packages.django_hijack_admin python38Packages.django_compat python38Packages.django_hijack python38Packages.django_hijack_admin
+`nixosTests.signal-desktop` also OOM'ed locally or timed out (something else is probably broken), but running Signal-Desktop in a test VM seemed fine.
