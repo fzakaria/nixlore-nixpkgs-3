@@ -1,37 +1,39 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Fri, 06 Mar 2020 20:02:02 +0000
-Message-ID: <81917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: wrapper: add libva to libs
+Date: Fri, 06 Mar 2020 20:02:03 +0000
+Message-ID: <81917.patch.730d542ae023@nixpkgs.nixlore.dev>
+In-Reply-To: <81917@nixpkgs.nixlore.dev>
+References: <81917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917/commits/730d542ae02305c6f0fc2b02673bf886a3a8ad00
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-This change allows VA-API to work in Firefox Nightly builds as provided by `nixpkgs-mozilla`.
-
-Two changes:
-* add `libva` to the Firefox wrapper
-* move to `ffmpeg_4` (without it, `(firefox/ffmpeg)` doesn't attempt to use libva/vaapi)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81917
-base-commit: c01ac3ed129fafeff69025882b227f8612f0aeb7
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 0afa8ca7b834..7505e7e21967 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -9,6 +9,7 @@
+ , fx_cast_bridge
+ , udev
+ , kerberos
++, libva
+ }:
+ 
+ ## configurability of the wrapper itself
+@@ -64,7 +65,7 @@ let
+           ++ lib.optional (cfg.enableFXCastBridge or false) fx_cast_bridge
+           ++ extraNativeMessagingHosts
+         );
+-      libs =   lib.optional stdenv.isLinux udev
++      libs =   lib.optionals stdenv.isLinux [ udev libva ]
+             ++ lib.optional ffmpegSupport ffmpeg
+             ++ lib.optional gssSupport kerberos
+             ++ lib.optional gdkWayland libglvnd
