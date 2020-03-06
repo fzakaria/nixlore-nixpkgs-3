@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exult: 1.4.9rc1 -> 1.5.0git
-Date: Wed, 04 Mar 2020 08:12:33 +0000
-Message-ID: <74962.rc387504675@nixpkgs.nixlore.dev>
-In-Reply-To: <74962.patch.e3d7877cec4b@nixpkgs.nixlore.dev>
-References: <74962@nixpkgs.nixlore.dev> <74962.patch.e3d7877cec4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlang: 0.1.21 -> 0.1.23.1
+Date: Fri, 06 Mar 2020 12:06:50 +0000
+Message-ID: <74985.c595739880@nixpkgs.nixlore.dev>
+In-Reply-To: <74985@nixpkgs.nixlore.dev>
+References: <74985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74962#discussion_r387504675
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74985#issuecomment-595739880
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
-> @@ -12,35 +12,30 @@ let
-> [...]
-> -  configureFlags = [ "--disable-tools" ];
-> +  preConfigure = "./autogen.sh";
->  
-> -  patches =
-> -    [ # Arch Linux patch set.
-> -      ./arch.patch
-> -    ];
-> +  configureFlags = [ "--disable-tools" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This seems like an interesting feature. Could you perhaps add a `enableTools` to the derivation's arguments and use `lib.optionals` here?
+https://discourse.nixos.org/t/making-a-lib-available-to-compiler-without-using-nix-shell-p/6128/5
