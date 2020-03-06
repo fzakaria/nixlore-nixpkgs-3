@@ -1,15 +1,26 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.8.0 -> 0.8.1
-Date: Fri, 06 Mar 2020 21:27:27 +0000
-Message-ID: <81859.merged.1583530047@nixpkgs.nixlore.dev>
-In-Reply-To: <81859@nixpkgs.nixlore.dev>
-References: <81859@nixpkgs.nixlore.dev>
+Subject: Package request: Session Messenger
+Date: Fri, 06 Mar 2020 21:31:24 +0000
+Message-ID: <81927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81859
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81927
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40877c81a5685348dc5eb0574ff835dd7d661073.
+**Project description**
+"Session is an end-to-end encrypted messenger that removes sensitive metadata collection, and is designed for people who want privacy and freedom from any forms of surveillance."
+Session is a fork of [Signal](https://www.signal.org/) designed to be used on top of the [Loki Network](https://loki.network/) for onion routing and storage. 
+
+The existing `signal-desktop` package can probably be adapted for this.
+**Metadata**
+
+* homepage URL: https://getsession.org/
+* source URL: https://github.com/loki-project/session-desktop
+* license: GPL3 ...
+* platforms: linux, electron ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81927
