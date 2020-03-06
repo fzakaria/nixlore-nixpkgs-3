@@ -1,39 +1,65 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] Cross compilation fixes (march 2020)
-Date: Fri, 06 Mar 2020 01:59:25 +0000
-Message-ID: <81858@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] elfutils: remove unneeded custom cross build/install phase
+Date: Fri, 06 Mar 2020 01:59:26 +0000
+Message-ID: <81858.patch.bad6770d2771@nixpkgs.nixlore.dev>
+In-Reply-To: <81858@nixpkgs.nixlore.dev>
+References: <81858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858/commits/bad6770d277125a7eb2140d16dbe2446c4804e13
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-These changes are spun off from my branch at https://github.com/matthewbauer/nixpkgs/tree/kiosk. These should be safe changes for master (versus my other branch that has some more questionable cross fixes).
-
-Mostly the changes are variants of:
-
-- things not being correctly in buildInputs or nativeBuildInputs
-- rework bad configure flags
-- build caches with native rather than cross dependency
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is no longer needed. elfutils compiles out of the box!
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81858
-base-commit: b8cff61c330400e39dbac22b8993fe58fb35ec13
+ .../tools/misc/elfutils/default.nix           | 35 -------------------
+ 1 file changed, 35 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index 06f1e2895c02..7d6f3758fd5b 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -28,41 +28,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  # This program does not cross-build fine. So I only cross-build some parts
+-  # I need for the linux perf tool.
+-  # On the awful cross-building:
+-  # http://comments.gmane.org/gmane.comp.sysutils.elfutils.devel/2005
+-  #
+-  # I wrote this testing for the nanonote.
+-
+-  buildPhase = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    pushd libebl
+-    make
+-    popd
+-    pushd libelf
+-    make
+-    popd
+-    pushd libdwfl
+-    make
+-    popd
+-    pushd libdw
+-    make
+-    popd
+-  '';
+-
+-  installPhase = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+-    pushd libelf
+-    make install
+-    popd
+-    pushd libdwfl
+-    make install
+-    popd
+-    pushd libdw
+-    make install
+-    popd
+-    cp version.h $out/include
+-  '';
+-
+   doCheck = false; # fails 3 out of 174 tests
+   doInstallCheck = false; # fails 70 out of 174 tests
+ 
