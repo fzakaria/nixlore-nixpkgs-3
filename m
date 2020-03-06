@@ -1,41 +1,42 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] samba: 4.11.5 -> 4.12.0
-Date: Fri, 06 Mar 2020 21:05:28 +0000
-Message-ID: <81924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.ParserYapp: init ad 1.21
+Date: Fri, 06 Mar 2020 21:05:29 +0000
+Message-ID: <81924.patch.34d3bdf0377b@nixpkgs.nixlore.dev>
+In-Reply-To: <81924@nixpkgs.nixlore.dev>
+References: <81924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81924/commits/34d3bdf0377b54ba953484ac8fa66dc5701c0098
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest samba version.
-
-[Changelog](https://www.samba.org/samba/history/samba-4.12.0.html)
-
-###### Things done
-
-Backported patch removed.
-
-Tested as file server.
-
-Samba test in `nixos/tests/samba.nix` sucessfully executed.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81924
-base-commit: db4ccde60dcb66dec6735e0af8f4b12239325216
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 316be1531529..5848aaa7e787 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14493,6 +14493,19 @@ let
+     };
+   };
+ 
++  ParseYapp = buildPerlPackage {
++    pname = "Parser-Yapp";
++    version = "1.21";
++    src = fetchurl {
++      url = mirror://cpan/authors/id/W/WB/WBRASWELL/Parse-Yapp-1.21.tar.gz;
++      sha256 = "1r8kbyk0qd4ficmabj753kjpq0ib0csk01169w7jxflg62cfj41q";
++    };
++    meta = {
++      description = "Perl extension for generating and using LALR parsers";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   PathClass = buildPerlModule {
+     pname = "Path-Class";
+     version = "0.37";
