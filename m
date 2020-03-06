@@ -1,17 +1,30 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notable: 1.7 -> 1.8
-Date: Fri, 06 Mar 2020 18:35:33 +0000
-Message-ID: <81912.r370539328@nixpkgs.nixlore.dev>
-In-Reply-To: <81912@nixpkgs.nixlore.dev>
-References: <81912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] r8125: init at 9.003.02
+Date: Fri, 06 Mar 2020 18:36:26 +0000
+Message-ID: <81835.rc389073160@nixpkgs.nixlore.dev>
+In-Reply-To: <81835.patch.cedb58102ee2@nixpkgs.nixlore.dev>
+References: <81835@nixpkgs.nixlore.dev> <81835.patch.cedb58102ee2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81912#pullrequestreview-370539328
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81835#discussion_r389073160
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  makeFlags = [
+> +    "BASEDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}"
+> +  ];
+> +
+> +  buildFlags = [ "modules" ];
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/louistakepillz/r8125;
 
-Actually, can the commit message be changed to `notable: 1.7.3 -> 1.8.4` to more accurately reflect the change?
+please change homepage to match new github repo. And quote
+```suggestion
+    homepage = "https://github.com/louistakepillz/r8125";
+```
