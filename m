@@ -1,49 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreswan: 3.30 -> 3.31
-Date: Fri, 06 Mar 2020 19:37:27 +0000
-Message-ID: <81916.patch.bce33c5d7412@nixpkgs.nixlore.dev>
-In-Reply-To: <81916@nixpkgs.nixlore.dev>
-References: <81916@nixpkgs.nixlore.dev>
+Subject: Re: haskell-cryptonite does not work on older CPUs
+Date: Fri, 06 Mar 2020 19:47:37 +0000
+Message-ID: <81915.c595932919@nixpkgs.nixlore.dev>
+In-Reply-To: <81915@nixpkgs.nixlore.dev>
+References: <81915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81916/commits/bce33c5d74127f2f980a089aab3677be6990d4d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-595932919
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/libreswan/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I **personally** like stuff to be as optimal as it can be by default. In this case, despite obvious complications, I think we should stick to building faster binary that works on most machines. That way all users unaware of this issue will get the fast version which will most likely work for them. For users with older CPUs, they will need to opt-out from optimization and probably rebuild a lot of packages but at least it would be explicit action one takes so such users will be aware of the trade-off.
 
-diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index afe37dc07706..71fdcc947d3a 100644
---- a/pkgs/tools/networking/libreswan/default.nix
-+++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -6,7 +6,7 @@
- 
- let
-   optional = stdenv.lib.optional;
--  version = "3.30";
-+  version = "3.31";
-   name = "libreswan-${version}";
-   binPath = stdenv.lib.makeBinPath [
-     bash iproute iptables procps coreutils gnused gawk nss.tools which python
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.libreswan.org/${name}.tar.gz";
--    sha256 = "1bww4w5r6hx0xf9xdxvkfmcv7zyas58ls1mklk6k197kv2i0p24w";
-+    sha256 = "1wxqsv11nqgfj5and5xzfgh6ayqvl47midcghd5ryynh60mp7naa";
-   };
- 
-   # These flags were added to compile v3.18. Try to lift them when updating.
-@@ -83,7 +83,7 @@ stdenv.mkDerivation {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://libreswan.org;
-+    homepage = "https://libreswan.org";
-     description = "A free software implementation of the VPN protocol based on IPSec and the Internet Key Exchange";
-     platforms = platforms.linux ++ platforms.darwin ++ platforms.freebsd;
-     license = licenses.gpl2;
+If we decide to go with disabling `AES-NI` I will personally define overlay. Not because I necessary believe this would have a great impact on performance but because I don't want to have this as a variable when ever I'm debugging performance related issues.
+
+As for the hydra specifically, I think this is unfortunate but there likely be similar issues with packages outside of Haskell set as well. Maybe we can bring more maintainers together and find some general approach that works for all such issues?
