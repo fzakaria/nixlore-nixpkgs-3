@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "madjar" <madjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cabal2nix: split into a lightweight version and a wrapper
-Date: Fri, 06 Mar 2020 14:16:39 +0000
-Message-ID: <81125.rc388926212@nixpkgs.nixlore.dev>
-In-Reply-To: <81125.patch.9f46e2b2ce9a@nixpkgs.nixlore.dev>
-References: <81125@nixpkgs.nixlore.dev> <81125.patch.9f46e2b2ce9a@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2020 14:37:20 +0000
+Message-ID: <81125.rc388937935@nixpkgs.nixlore.dev>
+In-Reply-To: <81125.rc388926212@nixpkgs.nixlore.dev>
+References: <81125@nixpkgs.nixlore.dev> <81125.rc388926212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125#discussion_r388926212
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81125#discussion_r388937935
+X-GitHub-Login: madjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          --prefix PATH ":" "${nix}/bin" \
 >          --prefix PATH ":" "${nix-prefetch-scripts}/bin"
 
-I recommend this instead:
-```
-  --prefix PATH : "${lib.makeBinPath [ nix nix-prefetch-scripts ]}"
-```
-
-`makeBinPath` takes care of appending `/bin` and using the `bin` output if necessary
+Oh, that's cool! I'll do that right away.
