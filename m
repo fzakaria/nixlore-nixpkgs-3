@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] connman: 1.37 -> 1.38
-Date: Fri, 06 Mar 2020 02:36:23 +0000
-Message-ID: <80812.c595568359@nixpkgs.nixlore.dev>
-In-Reply-To: <80812@nixpkgs.nixlore.dev>
-References: <80812@nixpkgs.nixlore.dev>
+Subject: Re: AMD Radeon RX 5700XT "(EE) No devices detected"
+Date: Fri, 06 Mar 2020 03:01:15 +0000
+Message-ID: <80815.c595575287@nixpkgs.nixlore.dev>
+In-Reply-To: <80815@nixpkgs.nixlore.dev>
+References: <80815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80812#issuecomment-595568359
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80815#issuecomment-595575287
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Allow me to summon @worldofpeace to judge on this issue as he (they) supported this approach in [#79864 (comment)](https://github.com/NixOS/nixpkgs/pull/79864#issuecomment-591089959)
+@lukego, have you tried setting `services.xserver.videoDrivers = []` yet? See if that loads a different driver, which could indicate some weird card detection problem. Another thing you can try is specifying the `vesa` driver and see if you get anything to display, in case it's a faulty card.
 
-We do not address worldofpeace like this. I understand they have already made it plain to you that it is not appropriate to call them “he”, including “he (they)”. In case this is still not clear, a phrasing that is not disrespectful to worldofpeace would have been:
-
-“Allow me to summon @worldofpeace to judge on this issue as they supported this approach in…”
+Another possibility, given your previous trouble with an nvidia card as well, is that the motherboard is at fault here.
