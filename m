@@ -1,21 +1,30 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.tensorflow: 1.15.0 -> 2.0.0
-Date: Thu, 27 Feb 2020 07:33:12 +0000
-Message-ID: <70910.c591825491@nixpkgs.nixlore.dev>
-In-Reply-To: <70910@nixpkgs.nixlore.dev>
-References: <70910@nixpkgs.nixlore.dev>
+Subject: Re: Journalbeat service fails to start
+Date: Fri, 06 Mar 2020 10:16:02 +0000
+Message-ID: <70949.c595700079@nixpkgs.nixlore.dev>
+In-Reply-To: <70949@nixpkgs.nixlore.dev>
+References: <70949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70910#issuecomment-591825491
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70949#issuecomment-595700079
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, is there some workaround for applications?
+This issue just popped up for me, totally forgot it.
+I can not get it to work, for me journalbeat starts and immediately stops without indicating any error.
 
-The PR that @mjlbach referenced would be of high use to the scientific community. Deeplabcut has been used in dozens or more high profile papers, and popularity is only increasing. 
+```nix
+journalbeat = {
+  enable = true;
+  extraConfig = ''
+    output.logstash:
+      hosts: ["some-host.some-domain.tld:5044"]
+      ssl.certificate_authorities: ['/etc/ssl/certs/ca-bundle.crt']
+  ''
+};
+```
 
-Unfortunately the package is a PITA to install and neither conda nor docker are fully functional due to various restrictions. Nix would really shine here, and it’s a gateway to growing nix datascience community.
-
-TF1 vs TF2 is more analogous to Python 2 vs Python 3 than a typical package update. There’s a huge ecosystem dependent on tf1 that is not switching in the foreseeable future.
+With the config generated from this snippet, I succeed the `test config` and `test output` commands.
+@azazel75 could you post your working config for me to compare?
