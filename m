@@ -1,13 +1,13 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/prometheus-mikrotik-exporter: init
-Date: Fri, 06 Mar 2020 09:38:29 +0000
-Message-ID: <81857.rc388800789@nixpkgs.nixlore.dev>
+Date: Fri, 06 Mar 2020 09:39:13 +0000
+Message-ID: <81857.rc388801166@nixpkgs.nixlore.dev>
 In-Reply-To: <81857.rc388784142@nixpkgs.nixlore.dev>
 References: <81857@nixpkgs.nixlore.dev> <81857.rc388784142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81857#discussion_r388800789
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81857#discussion_r388801166
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "mikrotik-exporter";
 > +  version = "20200210-${stdenv.lib.strings.substring 0 7 src.rev}";
 
-Updated, please take a look.
+@Ma27 oh thanks for noticing, I wasn't aware of that issue :+1:
