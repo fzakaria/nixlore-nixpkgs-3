@@ -1,35 +1,49 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gerbil: add wrapper to set GERBIL_HOME
-Date: Fri, 06 Mar 2020 14:30:43 +0000
-Message-ID: <81901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gerbil: add wrapper to set GERBIL_HOME
+Date: Fri, 06 Mar 2020 14:30:44 +0000
+Message-ID: <81901.patch.c09a763644e1@nixpkgs.nixlore.dev>
+In-Reply-To: <81901@nixpkgs.nixlore.dev>
+References: <81901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81901/commits/c09a763644e1d8e54cbbfd6e96fefea4ed757d6d
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gxpkg, gxtags, and gxprof all need GERBIL_HOME set in order to function.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @fare
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81901
-base-commit: 391b7b31d8ca0ef1d6e4fb31f66f1238fa0294f5
+ pkgs/development/compilers/gerbil/build.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
+index 21c2936fa0f8..27756cb62c36 100644
+--- a/pkgs/development/compilers/gerbil/build.nix
++++ b/pkgs/development/compilers/gerbil/build.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, makeStaticLibraries,
++{ stdenv, makeStaticLibraries, makeWrapper,
+   coreutils, rsync, bash,
+   openssl, zlib, sqlite, libxml2, libyaml, libmysqlclient, lmdb, leveldb, postgresql,
+   version, git-version, gambit, src }:
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   buildInputs_libraries = [ openssl zlib sqlite libxml2 libyaml libmysqlclient lmdb leveldb postgresql ];
+   buildInputs_staticLibraries = map makeStaticLibraries buildInputs_libraries;
+ 
+-  buildInputs = [ gambit rsync bash ]
++  buildInputs = [ gambit rsync bash makeWrapper ]
+     ++ buildInputs_libraries ++ buildInputs_staticLibraries;
+ 
+   NIX_CFLAGS_COMPILE = "-I${libmysqlclient}/include/mysql -L${libmysqlclient}/lib/mysql";
+@@ -85,6 +85,11 @@ else
+   exec ${gambit}/bin/gsi \$GSIOPTIONS \$GERBIL_HOME/lib/gxi-init "\$@"
+ fi
+ EOF
++
++    for exe in gxpkg gxprof gxtags; do
++      wrapProgram "$out/bin/$exe" --set-default GERBIL_HOME "$out"
++    done
++
+     runHook postInstall
+   '';
+ 
