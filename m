@@ -1,35 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pantry_0_2_0_0: Mark dontCheck
-Date: Fri, 06 Mar 2020 02:21:28 +0000
-Message-ID: <81861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pantry_0_2_0_0: Mark dontCheck
+Date: Fri, 06 Mar 2020 02:21:29 +0000
+Message-ID: <81861.patch.0a1aa865d7c7@nixpkgs.nixlore.dev>
+In-Reply-To: <81861@nixpkgs.nixlore.dev>
+References: <81861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81861/commits/0a1aa865d7c7d99ccdc8a8de3b4e63ad870d8f28
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The tests for `pantry-0.2.0.0` appear to access the network, so they have been disabled.
-
-This PR finally gets `stack` building again.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81861
-base-commit: 3bc694a03468a991c821c7f83159d42e62b5decc
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 45f9d5c08445..16d001f011c8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1422,7 +1422,7 @@ self: super: {
+   # https://github.com/bergmark/feed/issues/43
+   feed = dontCheck super.feed;
+ 
+-  pantry_0_2_0_0 = appendPatches super.pantry_0_2_0_0 [
++  pantry_0_2_0_0 = appendPatches (dontCheck super.pantry_0_2_0_0) [
+     # pantry-0.2.0.0 doesn't build with ghc-8.8, but there is a PR adding support.
+     # https://github.com/commercialhaskell/pantry/pull/6
+     # Currently stack-2.1.3.1 requires pantry-0.2.0.0, but when a newer version of
