@@ -1,32 +1,42 @@
-From: "Luis Ressel" <aranea@aixah.de>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireguard: Fix typo in error message
-Date: Fri, 06 Mar 2020 15:19:53 +0000
-Message-ID: <81907.patch.b19c485b221a@nixpkgs.nixlore.dev>
-In-Reply-To: <81907@nixpkgs.nixlore.dev>
-References: <81907@nixpkgs.nixlore.dev>
+Subject: Doc: phpfpm.pools.<name>.socket path not clear
+Date: Fri, 06 Mar 2020 15:32:36 +0000
+Message-ID: <81908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81907/commits/b19c485b221a6486a46626664da5c8c446b1eac5
-X-GitHub-Login: atlaua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81908
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generatePrivateKey -> generatePrivateKeyFile
----
- nixos/modules/services/networking/wireguard.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+The description of `services.phpfpm.pools.<name>.socket` is:
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index ff8e54a1ce20..e8f83f6dd8bf 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -428,7 +428,7 @@ in
-       ++ (attrValues (
-         mapAttrs (name: value: {
-           assertion = value.generatePrivateKeyFile -> (value.privateKey == null);
--          message = "networking.wireguard.interfaces.${name}.generatePrivateKey must not be set if networking.wireguard.interfaces.${name}.privateKey is set.";
-+          message = "networking.wireguard.interfaces.${name}.generatePrivateKeyFile must not be set if networking.wireguard.interfaces.${name}.privateKey is set.";
-         }) cfg.interfaces))
-         ++ map ({ interfaceName, peer, ... }: {
-           assertion = (peer.presharedKey == null) || (peer.presharedKeyFile == null);
+>Path to the unix socket file on which to accept FastCGI requests.
+This option is read-only and managed by NixOS.
+
+So i can't set it. But how can i figure out how the socket path is now?
+
+Please add an example to the description!
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. See option desciption https://nixos.org/nixos/options.html#fpm
+
+**Expected behavior**
+Useful description.
+
+**Metadata**
+same in 19.09 and 20.03
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services.phpfpm
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/81908
