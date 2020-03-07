@@ -1,33 +1,50 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocsigen-i18n:_3.4.0_=E2=86=92_3.5.0?=
-Date: Sat, 07 Mar 2020 09:22:57 +0000
-Message-ID: <81964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocsigen-i18n:_3.4.0_=E2=86=92_3.5.0?=
+Date: Sat, 07 Mar 2020 09:22:58 +0000
+Message-ID: <81964.patch.1494d43bbaa1@nixpkgs.nixlore.dev>
+In-Reply-To: <81964@nixpkgs.nixlore.dev>
+References: <81964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81964/commits/1494d43bbaa17b934b84f3253a75adcfbffdee78
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with OCaml 4.08
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81964
-base-commit: dcfccdfc3361dbf9b07893e5e6021740cf3793a6
+ pkgs/development/tools/ocaml/ocsigen-i18n/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix b/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
+index 09ab9587ddba..5144af97f759 100644
+--- a/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
++++ b/pkgs/development/tools/ocaml/ocsigen-i18n/default.nix
+@@ -1,12 +1,11 @@
+-{ stdenv, fetchurl, ocamlPackages }:
++{ stdenv, fetchzip, ocamlPackages }:
+ 
+ stdenv.mkDerivation rec
+ {
+   pname = "ocsigen-i18n";
+-  version = "3.4.0";
+-
+-  buildInputs = with ocamlPackages; [ ocaml findlib ];
++  version = "3.5.0";
+ 
++  buildInputs = with ocamlPackages; [ ocaml findlib ppx_tools ];
+ 
+   dontStrip = true;
+ 
+@@ -15,9 +14,9 @@ stdenv.mkDerivation rec
+     make bindir=$out/bin install
+   '';
+ 
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://github.com/besport/${pname}/archive/${version}.tar.gz";
+-    sha256 = "0i7cck6zlgwjpksb4s1jpy193h85jixf4d0nmqj09y3zcpn2i8gb";
++    sha256 = "1qsgwfl64b53w235wm7nnchqinzgsvd2gb52xm0kra2wlwp69rfq";
+   };
+ 
+   meta = {
