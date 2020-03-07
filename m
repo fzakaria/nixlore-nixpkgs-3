@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: Revive the haproxy user and group
-Date: Fri, 06 Mar 2020 23:25:11 +0000
-Message-ID: <80904.c596006590@nixpkgs.nixlore.dev>
-In-Reply-To: <80904@nixpkgs.nixlore.dev>
-References: <80904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suricata: 5.0.1 -> 5.0.2
+Date: Sat, 07 Mar 2020 07:59:37 +0000
+Message-ID: <80738.merged.1583567977@nixpkgs.nixlore.dev>
+In-Reply-To: <80738@nixpkgs.nixlore.dev>
+References: <80738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80904#issuecomment-596006590
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80738
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely getting what this TLS issue is exactly, but there's settings like `ReadOnlyPaths` (`man systemd.exec`) which allow configuring access to other paths, which should work with `DynamicUser`
+Merged into master as 155d9c9be85255410c846634b56ce6e8e4cc7097.
