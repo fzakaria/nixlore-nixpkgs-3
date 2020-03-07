@@ -1,38 +1,47 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amp: 0.6.1 -> 0.6.2
-Date: Sat, 07 Mar 2020 20:53:08 +0000
-Message-ID: <82021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amp: 0.6.1 -> 0.6.2
+Date: Sat, 07 Mar 2020 20:53:09 +0000
+Message-ID: <82021.patch.099b52dabf39@nixpkgs.nixlore.dev>
+In-Reply-To: <82021@nixpkgs.nixlore.dev>
+References: <82021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82021/commits/099b52dabf39101cac50d709819761a5e74f50c9
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The build also happens to be broken on master; this fixes it, along with
-upgrading the cargoSha256 for https://github.com/NixOS/nixpkgs/issues/79975.
-
-Minus the cargo sha changes, this should be backported to 20.03 for
-
-ZHF: #80379
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+upgrading the cargoSha256.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82021
-base-commit: db4ccde60dcb66dec6735e0af8f4b12239325216
+ pkgs/applications/editors/amp/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/amp/default.nix b/pkgs/applications/editors/amp/default.nix
+index e4248e32447c..625a5d3c0abe 100644
+--- a/pkgs/applications/editors/amp/default.nix
++++ b/pkgs/applications/editors/amp/default.nix
+@@ -3,19 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "amp";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jmacdonald";
+     repo = pname;
+     rev = version;
+-    sha256 = "0jhxyl27nwp7rp0lc3kic69g8x55d0azrwlwwhz3z74icqa8f03j";
++    sha256 = "0l1vpcfq6jrq2dkrmsa4ghwdpp7c54f46gz3n7nk0i41b12hnigw";
+   };
+ 
+-  # Delete this on next update; see #79975 for details
+-  legacyCargoFetcher = true;
+-
+-  cargoSha256 = "0rk5c8knx8swqzmj7wd18hq2h5ndkzvcbq4lzggpavkk01a8hlb1";
++  cargoSha256 = "09v991rl2w4c4jh7ga7q1lk6wyl2vr71j5cpniij8mcvszrz78qf";
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+   buildInputs = [ openssl python3 xorg.libxcb libgit2 ] ++ stdenv.lib.optionals stdenv.isDarwin
