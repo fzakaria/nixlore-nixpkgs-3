@@ -1,39 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-cryptonite does not work on older CPUs
-Date: Sat, 07 Mar 2020 03:18:16 +0000
-Message-ID: <81915.c596040252@nixpkgs.nixlore.dev>
-In-Reply-To: <81915@nixpkgs.nixlore.dev>
-References: <81915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
+Date: Sat, 07 Mar 2020 03:30:03 +0000
+Message-ID: <81940.rc389223604@nixpkgs.nixlore.dev>
+In-Reply-To: <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
+References: <81940@nixpkgs.nixlore.dev> <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81915#issuecomment-596040252
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r389223604
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we conditionally disable AES-NI with CPP?
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -252,10 +286,30 @@ in
+> [...]
+>        mkDefault (if versionAtLeast config.system.stateVersion "17.09" then "/var/lib/mysql"
+>                   else "/var/mysql");
+>  
+> +    services.mysql.plugins = optional (cfg.ensureUsers != []) "auth_socket.so";
+> +
+> +    services.mysql.settings.mysqld = mkMerge [
+> +      {
+> +        basedir = "${cfg.package}";
 
-I don't think this will necessarily help with Nixpkgs.
-
-If a hydra builder builds it with AES-NI and that package gets into the shared nix cache, users without recent CPUs will get hard-to-debug errors when trying to use it.
-
-However, if a hydra builder builds it witout AES-NI and that package gets into the shared nix cache, users with recent CPUs will have worse performance.
-
-Nixpkgs should probably default to either disabling or enabling it by default, not letting it be decided by the CPU on the hydra builder that just happens to get to it.
-
-----------------------------------
-
-Here are a couple other packages I found by grepping that deal with AES-NI:
-
-- https://github.com/NixOS/nixpkgs/blob/4f69262c190845ca36de255e857d8b54e2faf4b4/pkgs/tools/misc/cpuminer-multi/default.nix#L2
-
-    This defaults to compiling with aes-ni support.
-
-- https://github.com/NixOS/nixpkgs/blob/4f69262c190845ca36de255e857d8b54e2faf4b4/pkgs/tools/networking/i2pd/default.nix#L4
-
-    This defaults to compiling without aes-ni support.
-
-- https://github.com/NixOS/nixpkgs/blob/4f69262c190845ca36de255e857d8b54e2faf4b4/pkgs/tools/networking/strongswan/default.nix#L75
-
-    This enables aes-ni if on x86_64.
+`basedir` wasn't set previously, so is this here needed? Also fyi this should be the same as just `basedir = cfg.package`
