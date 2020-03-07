@@ -1,56 +1,33 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-wranger: upgrade cargoSha256
-Date: Sat, 07 Mar 2020 21:15:35 +0000
-Message-ID: <82022.patch.ff42d3b2f3ca@nixpkgs.nixlore.dev>
-In-Reply-To: <82022@nixpkgs.nixlore.dev>
-References: <82022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: add CVEs
+Date: Sat, 07 Mar 2020 21:21:14 +0000
+Message-ID: <82023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82022/commits/ff42d3b2f3cab3f81e68f6ffc732135c3084e6d2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82023
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General infrastructure improvement as part of #79975,
-no functional changes expected.
----
- .../development/tools/cloudflare-wrangler/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+https://www.twistlock.com/labs-blog/breaking-out-of-coresos-rkt-3-new-cves/
 
-diff --git a/pkgs/development/tools/cloudflare-wrangler/default.nix b/pkgs/development/tools/cloudflare-wrangler/default.nix
-index d2d4669ad646..a13433e784b1 100644
---- a/pkgs/development/tools/cloudflare-wrangler/default.nix
-+++ b/pkgs/development/tools/cloudflare-wrangler/default.nix
-@@ -1,5 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, darwin
--}:
-+{ stdenv, fetchFromGitHub, rustPlatform, pkg-config, openssl, curl, darwin }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloudflare-wrangler";
-@@ -8,13 +7,11 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "wrangler";
--    rev = "v" + version;
-+    rev = "v${version}";
-     sha256 = "0lh06cnjddmy5h5xvbkg8f97vw2v0wr5fi7vrs3nnidiz7x4rsja";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--  cargoSha256 = "0s07143vsrb2vwj4rarx5w3wcz1zh0gi8al6cdrfqyl7nhm1mshm";
-+  cargoSha256 = "1q7vilh0bynhdz5bbpig5ibaqvk2153n07gmc715qb80w92sjw7w";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-@@ -29,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
--    description = "A CLI tool designed for folks who are interested in using Cloudflare Workers.";
-+    description = "A CLI tool designed for folks who are interested in using Cloudflare Workers";
-     homepage = "https://github.com/cloudflare/wrangler";
-     license = with licenses; [ asl20 /* or */ mit ];
-     maintainers = with maintainers; [ ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82023
+base-commit: db4ccde60dcb66dec6735e0af8f4b12239325216
