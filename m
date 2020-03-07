@@ -1,25 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigen: fetch source from gitlab
-Date: Sat, 07 Mar 2020 18:40:41 +0000
-Message-ID: <81998.rc389302982@nixpkgs.nixlore.dev>
-In-Reply-To: <81998.patch.805e06805997@nixpkgs.nixlore.dev>
-References: <81998@nixpkgs.nixlore.dev> <81998.patch.805e06805997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nemu: init at 2.6.0
+Date: Sat, 07 Mar 2020 18:41:57 +0000
+Message-ID: <82004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81998#discussion_r389302982
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82004
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eigen/default.nix b/pkgs/development/libraries/eigen/default.nix
-> @@ -22,7 +20,7 @@ stdenv.mkDerivation {
->    meta = with stdenv.lib; {
->      description = "C++ template library for linear algebra: vectors, matrices, and related algorithms";
->      license = licenses.lgpl3Plus;
-> -    homepage = http://eigen.tuxfamily.org ;
-> +    homepage = https://eigen.tuxfamily.org;
+Can someone help me with the install step here?
 
-```suggestion
-    homepage = "https://eigen.tuxfamily.org";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82004
+base-commit: 4a3774f7dfed33271f4d353f2a5a786cf557070c
