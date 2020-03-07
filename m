@@ -1,44 +1,39 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "timds" <timds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-wireguard-exporter: upgrade cargo fetcher and cargoSha256
-Date: Sat, 07 Mar 2020 14:47:25 +0000
-Message-ID: <81977.patch.29000587d495@nixpkgs.nixlore.dev>
-In-Reply-To: <81977@nixpkgs.nixlore.dev>
-References: <81977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix zxcvbn-hs & zxcvbn-dvorak
+Date: Sat, 07 Mar 2020 14:48:31 +0000
+Message-ID: <81978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81977/commits/29000587d495fa7bf83361c442155ddeaf082546
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81978
+X-GitHub-Login: timds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/wireguard-exporter.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix b/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-index 15802510da3c..1a7a2ebdf211 100644
---- a/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/wireguard-exporter.nix
-@@ -11,10 +11,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "18khym7ygj29w98zf6i1l5c2pz84zla2z34l5jnh595xvwfl94pc";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1bi9nr1dhyv322pq6fjrhs12h3wdak53mvwkbyim1hmrp62vky4m";
-+  cargoSha256 = "0m7xa610k260gxn2xg6bc2y6fww0p72mvvik7278j2d15044c4yl";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
-@@ -26,8 +23,8 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with lib; {
-     description = "A Prometheus exporter for WireGuard, written in Rust.";
-+    homepage = "https://github.com/MindFlavor/prometheus_wireguard_exporter";
-     license = licenses.mit;
--    homepage = https://github.com/MindFlavor/prometheus_wireguard_exporter;
-     maintainers = with maintainers; [ ma27 globin ];
-   };
- }
+The zxcvbn-hs and zxcvbn-dvorak packages work fine, so I unmarked them as broken.
+```
+> nix-build --no-out-link -A haskellPackages.zxcvbn-dvorak --arg config '{ allowBroken = true; }'
+/nix/store/nfkq4fdszd7xd060rkiwvkajbgdj36d9-zxcvbn-dvorak-0.1.0.0
+
+> nix-build --no-out-link -A haskellPackages.zxcvbn-hs --arg config '{ allowBroken = true; }'
+/nix/store/cwxs6z1kj48jrkn7nf4rik59vxb6wfvz-zxcvbn-hs-0.2.1.0
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81978
+base-commit: 2167fc90d5ee4a8492a768b892d01992fa5a0bc1
