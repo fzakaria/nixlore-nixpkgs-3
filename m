@@ -1,66 +1,66 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pythonPackages.fastcore: init at 0.1.15
-Date: Sat, 07 Mar 2020 17:35:48 +0000
-Message-ID: <81999.patch.e59cf47a937f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] pythonPackages.fastprogress: init at 0.2.2
+Date: Sat, 07 Mar 2020 17:35:49 +0000
+Message-ID: <81999.patch.91db2cde9f31@nixpkgs.nixlore.dev>
 In-Reply-To: <81999@nixpkgs.nixlore.dev>
 References: <81999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81999/commits/e59cf47a937f243cf5390777c3082c73ac632aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81999/commits/91db2cde9f3127c4beb82bf7267494bd9b6d0f91
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fastai/core.nix            | 27 +++++++++++++++++++
+ .../python-modules/fastai/progress.nix        | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastai/core.nix
+ create mode 100644 pkgs/development/python-modules/fastai/progress.nix
 
-diff --git a/pkgs/development/python-modules/fastai/core.nix b/pkgs/development/python-modules/fastai/core.nix
+diff --git a/pkgs/development/python-modules/fastai/progress.nix b/pkgs/development/python-modules/fastai/progress.nix
 new file mode 100644
-index 000000000000..83ce32179feb
+index 000000000000..3079f5473529
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastai/core.nix
++++ b/pkgs/development/python-modules/fastai/progress.nix
 @@ -0,0 +1,27 @@
 +{ stdenv, fetchFromGitHub, buildPythonPackage
-+, numpy }:
++, packaging }:
 +
 +buildPythonPackage rec {
-+  pname = "fastcore";
-+  version = "0.1.15";
++  pname = "fastprogress";
++  version = "0.2.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "fastai";
 +    repo = pname;
-+    rev = "dd36d6fb921af5fa8dc23d54701c18b831576fd6";
-+    sha256 = "0pm4w47i444wfix5kmbmvrx59p19ccnmr3z7smxv75bnbrxybjf6";
++    rev = "90e3ed8f950a9a170f1141f2b40e8694736eff34";
++    sha256 = "17p67280lrwc534xdynbafbzixm8rxbh5ncqr8rzvyb9px7vqc1j";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
++    packaging
 +  ];
 +
 +  dontUseSetuptoolsCheck = true;
 +
 +  meta = with stdenv.lib; {
-+    description = "Core functionality of fastai";
-+    homepage = "https://github.com/fastai/fastcore";
++    description = "Simple and flexible progress bar for Jupyter Notebook and console";
++    homepage = "https://github.com/fastai/fastprogress";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ eadwu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 446f5a1055fb..383768472414 100644
+index 383768472414..37c687cf22e9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3501,6 +3501,8 @@ in {
+@@ -3505,6 +3505,8 @@ in {
  
-   fastimport = callPackage ../development/python-modules/fastimport { };
- 
-+  fastcore = callPackage ../development/python-modules/fastai/core.nix { };
-+
    fastpair = callPackage ../development/python-modules/fastpair { };
  
++  fastprogress = callPackage ../development/python-modules/fastai/progress.nix { };
++
    fastrlock = callPackage ../development/python-modules/fastrlock {};
+ 
+   feedgen = callPackage ../development/python-modules/feedgen { };
