@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phoronix-test-suite: 9.4.0 -> 9.4.1
-Date: Sat, 07 Mar 2020 04:42:52 +0000
-Message-ID: <81953.patch.6609c367eeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <81953@nixpkgs.nixlore.dev>
-References: <81953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matomo: 3.13.2 -> 3.13.3
+Date: Sat, 07 Mar 2020 04:43:24 +0000
+Message-ID: <81954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81953/commits/6609c367eeb4fccfb7fa5b394809998095b69e63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81954
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/phoronix-test-suite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated both matomo and matomo-beta to the latest version
 
-diff --git a/pkgs/tools/misc/phoronix-test-suite/default.nix b/pkgs/tools/misc/phoronix-test-suite/default.nix
-index b9a59dffae7a..00ed2db1073b 100644
---- a/pkgs/tools/misc/phoronix-test-suite/default.nix
-+++ b/pkgs/tools/misc/phoronix-test-suite/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "phoronix-test-suite";
--  version = "9.4.0";
-+  version = "9.4.1";
- 
-   src = fetchurl {
-     url = "https://phoronix-test-suite.com/releases/${pname}-${version}.tar.gz";
--    sha256 = "108h3zs7p9vmb56dwlw7wicv9z4kxbndl82075sx4c12rzrmssi9";
-+    sha256 = "1c33c8aihsfdxaqkwy4isrvmjam5j5rdz98vv2apy73638vx3q04";
-   };
- 
-   buildInputs = [ php ];
+###### Motivation for this change
+get rid of the "a new version came out almost 2 weeks ago you slacker" message
+
+###### Things done
+Updated, tested install, updated my server from my branch
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81954
+base-commit: 4f69262c190845ca36de255e857d8b54e2faf4b4
