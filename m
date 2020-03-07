@@ -1,15 +1,15 @@
-From: "DanielFabian" <DanielFabian@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy390 causes a collision
-Date: Sat, 07 Mar 2020 00:22:27 +0000
-Message-ID: <81933.c596018479@nixpkgs.nixlore.dev>
-In-Reply-To: <81933@nixpkgs.nixlore.dev>
-References: <81933@nixpkgs.nixlore.dev>
+Subject: Re: chromium failed to build with vaapi enabled
+Date: Sat, 07 Mar 2020 00:25:57 +0000
+Message-ID: <81909.c596019093@nixpkgs.nixlore.dev>
+In-Reply-To: <81909@nixpkgs.nixlore.dev>
+References: <81909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81933#issuecomment-596018479
-X-GitHub-Login: DanielFabian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81909#issuecomment-596019093
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not actively. It must be pulled in through some kind of default, I think. Any idea how I could trace it? My config does not explicitly state `nvidia` (current) anywhere, I don't think.
+cc @bendlas @thefloweringash @primeos
