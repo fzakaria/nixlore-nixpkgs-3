@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.appindicator: 30 -> 32
-Date: Sat, 07 Mar 2020 12:10:23 +0000
-Message-ID: <81309.c596081771@nixpkgs.nixlore.dev>
-In-Reply-To: <81309@nixpkgs.nixlore.dev>
-References: <81309@nixpkgs.nixlore.dev>
+Subject: Re: nix-env update changes dust package
+Date: Sat, 07 Mar 2020 12:41:10 +0000
+Message-ID: <81288.closed.1583584870@nixpkgs.nixlore.dev>
+In-Reply-To: <81288@nixpkgs.nixlore.dev>
+References: <81288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81309#issuecomment-596081771
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81288
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, backported in d61616bfe5dbe5d2668e6e865e585b5fda8be2ee.
+Closed.
