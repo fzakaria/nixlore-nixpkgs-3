@@ -1,71 +1,41 @@
-From: "Marius Bergmann" <marius@yeai.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythondialog: init at 3.4.0
-Date: Sat, 07 Mar 2020 03:59:54 +0000
-Message-ID: <81952.patch.a7151595f312@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python38Packages.pythondialog: 3.4.0 -> 3.5.0
+Date: Sat, 07 Mar 2020 03:59:55 +0000
+Message-ID: <81952.patch.216279830486@nixpkgs.nixlore.dev>
 In-Reply-To: <81952@nixpkgs.nixlore.dev>
 References: <81952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952/commits/a7151595f31295163ccd3d0f088b59e94f3a73a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952/commits/2162798304860ce25f09dc5060e2baf0318c598b
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required to install protonvpn-cli-ng
+Keep the version of pythondialog up-to-date
 
-(cherry picked from commit ebaedb0e11c6513fce3d007395452f2f2339efe0)
-Reason: The supported version of protonvpn-cli-ng requires this
-dependency
+(cherry picked from commit 875524df3df721f768df96f55af538886f8c858a)
+Reason: Required for the supported version of protonvpn-cli-ng
 ---
- .../python-modules/pythondialog/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/pythondialog/default.nix
+ pkgs/development/python-modules/pythondialog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pythondialog/default.nix b/pkgs/development/python-modules/pythondialog/default.nix
-new file mode 100644
-index 000000000000..d2c82cf83f14
---- /dev/null
+index d2c82cf83f14..d19fbd271164 100644
+--- a/pkgs/development/python-modules/pythondialog/default.nix
 +++ b/pkgs/development/python-modules/pythondialog/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pythondialog";
-+  version = "3.4.0";
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1728ghsran47jczn9bhlnkvk5bvqmmbihabgif5h705b84r1272c";
-+  };
-+
-+  patchPhase = ''
-+    substituteInPlace dialog.py --replace ":/bin:/usr/bin" ":$out/bin"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A Python interface to the UNIX dialog utility and mostly-compatible programs";
-+    homepage = "http://pythondialog.sourceforge.net/";
-+    license = licenses.lgpl3;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1614ba4e4d9b..7c0e5560dd35 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3194,6 +3194,8 @@ in {
-     cudaSupport = false;
+@@ -6,12 +6,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pythondialog";
+-  version = "3.4.0";
++  version = "3.5.0";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1728ghsran47jczn9bhlnkvk5bvqmmbihabgif5h705b84r1272c";
++    sha256 = "11ydvllwll23qmcd3saachcxzn1dj5if3kc36p37ncf06xc5c0m4";
    };
  
-+  pythondialog = callPackage ../development/python-modules/pythondialog { };
-+
-   python2-pythondialog = callPackage ../development/python-modules/python2-pythondialog { };
- 
-   pyRFC3339 = callPackage ../development/python-modules/pyrfc3339 { };
+   patchPhase = ''
