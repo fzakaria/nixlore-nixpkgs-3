@@ -1,17 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: remove
-Date: Sat, 07 Mar 2020 21:21:20 +0000
-Message-ID: <81860.c596138722@nixpkgs.nixlore.dev>
-In-Reply-To: <81860@nixpkgs.nixlore.dev>
-References: <81860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.11.5 -> 4.12.0
+Date: Sat, 07 Mar 2020 21:24:56 +0000
+Message-ID: <81924.rc389313198@nixpkgs.nixlore.dev>
+In-Reply-To: <81924.rc389259092@nixpkgs.nixlore.dev>
+References: <81924@nixpkgs.nixlore.dev> <81924.rc389259092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81860#issuecomment-596138722
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81924#discussion_r389313198
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> just use `meta.knownVulnerabilities` for now 
+> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+> @@ -34,17 +34,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    })
+>    ];
+>  
+>    nativeBuildInputs = optionals stdenv.isDarwin [ rpcgen fixDarwinDylibNames ];
+>  
+>    buildInputs = [
+> -    python pkgconfig perl libxslt docbook_xsl docbook_xml_dtd_42 /*
+> +    python pkgconfig perl perl.pkgs.ParseYapp libxslt docbook_xsl docbook_xml_dtd_42 /*
 
-Opened https://github.com/NixOS/nixpkgs/pull/82023
+I tought that too. But wasn't sure.
