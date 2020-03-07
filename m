@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-{web,desktop}: 1.5.10 -> 1.5.12
-Date: Sat, 07 Mar 2020 15:53:31 +0000
-Message-ID: <81849.c596102070@nixpkgs.nixlore.dev>
-In-Reply-To: <81849@nixpkgs.nixlore.dev>
-References: <81849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.batchgenerators: init at 0.19.7
+Date: Sat, 07 Mar 2020 15:58:12 +0000
+Message-ID: <81739.c596102525@nixpkgs.nixlore.dev>
+In-Reply-To: <81739@nixpkgs.nixlore.dev>
+References: <81739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81849#issuecomment-596102070
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81739#issuecomment-596102525
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, that's the detail I was missing :)
-Then it's alright I guess.
+`python38Packages.numexpr` is timing on out Darwin.
