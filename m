@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-dit: mark as broken
-Date: Sat, 07 Mar 2020 15:53:01 +0000
-Message-ID: <81984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-dit: mark as broken
+Date: Sat, 07 Mar 2020 15:53:02 +0000
+Message-ID: <81984.patch.f908cf4de86f@nixpkgs.nixlore.dev>
+In-Reply-To: <81984@nixpkgs.nixlore.dev>
+References: <81984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81984/commits/f908cf4de86f5db899e73f0062d6351934245731
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,34 @@ patching or a new release from upstream before it will build.
 
 Note that we can still recompute the `cargoSha256` for #79975; the package
 is broken in the identical way.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81984
-base-commit: 0ba1c9f4aff52a49a89fa90888fbefe9aac9bc09
+ .../version-management/git-and-tools/git-dit/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-dit/default.nix b/pkgs/applications/version-management/git-and-tools/git-dit/default.nix
+index 571125ee1134..9ec4e2530424 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-dit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-dit/default.nix
+@@ -26,10 +26,7 @@ buildRustPackage rec {
+     sha256 = "1sx6sc2dj3l61gbiqz8vfyhw5w4xjdyfzn1ixz0y8ipm579yc7a2";
+   };
+ 
+-  # Delete this on next update; see #79975 for details
+-  legacyCargoFetcher = true;
+-
+-  cargoSha256 = "10852131aizfw9j1yl4gz180h4gd8y5ymx3wmf5v9cmqiqxy8bgy";
++  cargoSha256 = "1wjbwd3scx71l2fpxgvgwaw05lkpw13rm6d2i1x5crhs7py96ky6";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -51,6 +48,10 @@ buildRustPackage rec {
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
+     description = "Decentralized Issue Tracking for git";
++    # This has not had a release in years and its cargo vendored dependencies
++    # fail to compile. It also depends on an unsupported openssl:
++    # https://github.com/NixOS/nixpkgs/issues/77503
++    broken = true;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ Profpatsch matthiasbeyer ];
+   };
