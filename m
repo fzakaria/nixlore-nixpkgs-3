@@ -1,17 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate to Python 3 as default install
-Date: Sat, 07 Mar 2020 07:32:25 +0000
-Message-ID: <18185.c596057367@nixpkgs.nixlore.dev>
-In-Reply-To: <18185@nixpkgs.nixlore.dev>
-References: <18185@nixpkgs.nixlore.dev>
+Subject: Re: Enable debug symbols for all packages
+Date: Sat, 07 Mar 2020 21:12:42 +0000
+Message-ID: <18530.c596138021@nixpkgs.nixlore.dev>
+In-Reply-To: <18530@nixpkgs.nixlore.dev>
+References: <18530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18185#issuecomment-596057367
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18530#issuecomment-596138021
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That PEP is about the executable and it has been like this for years in Nixpkgs (Python refers to 2 and 3 but if both present 3 takes precedence). It's also a relatively unimportant issue for us.
+Debug symbols for large packages like Qt, Firefox and LibreOffice would be very welcome. The amount of work a user needs to do to write useful bug reports for upstream is unrealistic.
 
-Anyway, there are not many Python 2 applications left and we as a project do not have project milestones, but our members may have.
+I do not know how to enable debug symbols for libraries. I figured out that for leaf packages I can add an overlay like so:
+```nix
+self: super:
+{
+  kcalc = super.kcalc.overrideAttrs (oldAttrs: rec {
+    separateDebugInfo = true;
+  });
+}
+```
+in `~/.config/nixpkgs/overlays/`. But that just lets me debug the top layer of the stack.
+
+To send useful crash reports to projects or do debugging, debug info for the entire stack is needed.
+
+How can I enable debug info for all Qt and KDE libraries?
