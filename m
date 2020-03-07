@@ -1,68 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] capitaine-cursors: 3 -> 4
-Date: Sat, 07 Mar 2020 17:29:27 +0000
-Message-ID: <81995.patch.7a07e72188f9@nixpkgs.nixlore.dev>
-In-Reply-To: <81995@nixpkgs.nixlore.dev>
-References: <81995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pytorch-bin: init at 1.4.0
+Date: Sat, 07 Mar 2020 17:30:43 +0000
+Message-ID: <81996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81995/commits/7a07e72188f93e885e21a321c9664662af68db0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81996
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/capitaine-cursors/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Not perfect, literally clumped together by copying bits from `tensorflow-bin`.
+###### Motivation for this change
+But in case anyone comes by and wants a CUDA-enabled pytorch without compiling from source for Linux.
 
-diff --git a/pkgs/data/icons/capitaine-cursors/default.nix b/pkgs/data/icons/capitaine-cursors/default.nix
-index 46d6c1a731ec..d842e4d0a42a 100644
---- a/pkgs/data/icons/capitaine-cursors/default.nix
-+++ b/pkgs/data/icons/capitaine-cursors/default.nix
-@@ -1,35 +1,38 @@
- { stdenv, fetchFromGitHub
--, inkscape, xcursorgen }:
-+, bc, inkscape, xcursorgen }:
- 
- stdenv.mkDerivation rec {
-   pname = "capitaine-cursors";
--  version = "3";
-+  version = "4";
- 
-   src = fetchFromGitHub {
-     owner = "keeferrourke";
-     repo = pname;
-     rev = "r${version}";
--    sha256 = "0pnfbmrn9nv8pryv6cbjcq5hl9366hzvz1kd8vsdkgb2nlfv5gdv";
-+    sha256 = "0652ydy73x29z7wc6ccyqihmfg4bk0ksl7yryycln6c7i0iqfmc9";
-   };
- 
-   postPatch = ''
-     patchShebangs .
-   '';
- 
--  buildInputs  =[
-+  buildInputs = [
-+    bc
-     inkscape
-     xcursorgen
-   ];
- 
-   buildPhase = ''
--    # https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/emojione/default.nix#L16
--    HOME="$NIX_BUILD_ROOT" ./build.sh
-+    # Shut up inkscape's warnings
-+    export HOME="$NIX_BUILD_ROOT"
-+
-+    ./build.sh --max-dpi xxxhd --type dark --platform unix
-+    ./build.sh --max-dpi xxxhd --type light --platform unix
-   '';
- 
-   installPhase = ''
-     install -dm 0755 $out/share/icons
-     cp -pr dist $out/share/icons/capitaine-cursors
--    cp -pr dist-white $out/share/icons/capitaine-cursors-white
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81996
+base-commit: c5e223e1202424a5cef48d37f1f0c400f9a1b72b
