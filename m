@@ -1,57 +1,66 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pythonPackages.nvidia-ml-py3: init at 7.352.0
-Date: Sat, 07 Mar 2020 17:35:46 +0000
-Message-ID: <81999.patch.fd5a82df5691@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pythonPackages.azure-cognitiveservices-search-imagesearch: init at 2.0.0
+Date: Sat, 07 Mar 2020 17:35:47 +0000
+Message-ID: <81999.patch.b8fdba9effe2@nixpkgs.nixlore.dev>
 In-Reply-To: <81999@nixpkgs.nixlore.dev>
 References: <81999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81999/commits/fd5a82df5691d42544d410f47756a028eb240877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81999/commits/b8fdba9effe256bdea154b607109d432c2a46b9a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nvidia-ml-py3/default.nix   | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/nvidia-ml-py3/default.nix
+ .../default.nix                               | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-cognitiveservices-search-imagesearch/default.nix
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py3/default.nix b/pkgs/development/python-modules/nvidia-ml-py3/default.nix
+diff --git a/pkgs/development/python-modules/azure-cognitiveservices-search-imagesearch/default.nix b/pkgs/development/python-modules/azure-cognitiveservices-search-imagesearch/default.nix
 new file mode 100644
-index 000000000000..54c883b2f39b
+index 000000000000..ab2c31f9fb5a
 --- /dev/null
-+++ b/pkgs/development/python-modules/nvidia-ml-py3/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, fetchPypi, buildPythonPackage }:
++++ b/pkgs/development/python-modules/azure-cognitiveservices-search-imagesearch/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchPypi, buildPythonPackage
++, azure-common, msrestazure }:
 +
 +buildPythonPackage rec {
-+  pname = "nvidia-ml-py3";
-+  version = "7.352.0";
++  pname = "azure-cognitiveservices-search-imagesearch";
++  version = "2.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0xqjypqj0cv7aszklyaad7x3fsqs0q0k3iwq7bk3zmz9ks8h43rr";
++    sha256 = "0s8h1ip6ylm030i498bq0wpr3l68my7hbij7jgvj490379v909da";
++
++    extension = "zip";
 +  };
 +
++  propagatedBuildInputs = [
++    azure-common msrestazure
++  ];
++
++  dontUseSetuptoolsCheck = true;
++
 +  meta = with stdenv.lib; {
-+    description = "Python Bindings for the NVIDIA Management Library";
-+    homepage = "https://www.nvidia.com/en-us/";
-+    license = licenses.bsd3;
++    description = "Azure SDK for Python";
++    homepage = "https://docs.microsoft.com/en-us/azure/python/?view=azure-python";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ eadwu ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29fbf3cd8a14..ac4b2c2a5573 100644
+index ac4b2c2a5573..446f5a1055fb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -935,6 +935,8 @@ in {
+@@ -272,6 +272,8 @@ in {
  
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+   azure-batch = callPackage ../development/python-modules/azure-batch { };
  
-+  nvidia-ml-py3 = callPackage ../development/python-modules/nvidia-ml-py3 { };
++  azure-cognitiveservices-search-imagesearch = callPackage ../development/python-modules/azure-cognitiveservices-search-imagesearch { };
 +
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
+   azure-core = callPackage ../development/python-modules/azure-core { };
  
-   oath = callPackage ../development/python-modules/oath { };
+   azure-cosmosdb-nspkg = callPackage ../development/python-modules/azure-cosmosdb-nspkg { };
