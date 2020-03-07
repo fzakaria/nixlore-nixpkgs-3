@@ -1,31 +1,41 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/networkd: support PrefixDelegationHint in DHCPv6 section
-Date: Sat, 07 Mar 2020 22:37:06 +0000
-Message-ID: <82026.patch.00215e5bc0f0@nixpkgs.nixlore.dev>
-In-Reply-To: <82026@nixpkgs.nixlore.dev>
-References: <82026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: do not strip modSha256 from derivation
+Date: Sat, 07 Mar 2020 22:37:39 +0000
+Message-ID: <82027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026/commits/00215e5bc0f046b0da8af5f5955b13ee8d915d51
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82027
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With sytemd v244 we will have support for this option.
----
- nixos/modules/system/boot/networkd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Normally the only reason to strip an attr from a derivation is to prevent a
+rebuild when the attr changes or hide a private implementation detail, but this
+attribute is a meaningful part of the package, so causing a rebuild on it
+changing is not an issue. Keeping it as part of the derivation allows us to
+inspect the `modSha256` in tools like [nixpkgs-update](https://github.com/ryantm/nixpkgs-update).
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index b06808fd64a0..9b34b12e73a5 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -303,6 +303,7 @@ let
-   checkDhcpV6 = checkUnitConfig "DHCPv6" [
-     (assertOnlyFields [
-       "UseDns" "UseNTP" "RapidCommit" "ForceDHCPv6PDOtherInformation"
-+      "PrefixDelegationHint"
-     ])
-     (assertValueOneOf "UseDNS" boolValues)
-     (assertValueOneOf "UseNTP" boolValues)
+Specifically, this allows us to run a cmd like `nix eval -f . pkgs.tflint.drvAttrs.modSha256`
+to get the current value, which is how the bot finds it to replace with the new
+version in the Rust ecosystem.
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82027
+base-commit: 4df960191e5e11d8f3f246775a3b6771613bbd7f
