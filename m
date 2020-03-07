@@ -1,36 +1,50 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sit: mark as broken
-Date: Sat, 07 Mar 2020 20:31:50 +0000
-Message-ID: <82018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sit: mark as broken
+Date: Sat, 07 Mar 2020 20:31:51 +0000
+Message-ID: <82018.patch.a2514c22a805@nixpkgs.nixlore.dev>
+In-Reply-To: <82018@nixpkgs.nixlore.dev>
+References: <82018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82018/commits/a2514c22a8054b85b5123bf5a35891e7c2177ca4
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Dependencies in the Cargo.lock fail to build due to mutable self borrows.
-
-Note that we can still compute the newer cargoSha256 for https://github.com/NixOS/nixpkgs/issues/79975, because both builds fail
-in the same way.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82018
-base-commit: b33062005407bbcb7ea489a0a1171d40f6a6a442
+ pkgs/applications/version-management/sit/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sit/default.nix b/pkgs/applications/version-management/sit/default.nix
+index 0a1f4c72da6f..aa2cdfab82ac 100644
+--- a/pkgs/applications/version-management/sit/default.nix
++++ b/pkgs/applications/version-management/sit/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform, cmake, libzip, gnupg, 
++{ stdenv, fetchFromGitHub, rustPlatform, cmake, libzip, gnupg,
+   # Darwin
+   libiconv, CoreFoundation, Security }:
+ 
+@@ -20,10 +20,7 @@ rustPlatform.buildRustPackage rec {
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  # Delete this on next update; see #79975 for details
+-  legacyCargoFetcher = true;
+-
+-  cargoSha256 = "0kijx7s7zh6yisrsjz213h9x5jx43ixr44vy5rb3wwbn9dgsr528";
++  cargoSha256 = "092yfpr2svp1qy7xis1q0sdkbsjmmswmdwb0rklrc0yhydcsghp9";
+ 
+   meta = with stdenv.lib; {
+     description = "Serverless Information Tracker";
+@@ -31,5 +28,8 @@ rustPlatform.buildRustPackage rec {
+     license = with licenses; [ asl20 /* or */ mit ];
+     maintainers = with maintainers; [ dywedir yrashk ];
+     platforms = platforms.all;
++    # Upstream has not had a release in several years, and dependencies no
++    # longer compile with the latest Rust compiler.
++    broken = true;
+   };
+ }
