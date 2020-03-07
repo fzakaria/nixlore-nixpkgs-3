@@ -1,46 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvswitch: 2.12.0 -> 2.13.0
-Date: Sat, 07 Mar 2020 00:57:28 +0000
-Message-ID: <81944.patch.c8523fe00387@nixpkgs.nixlore.dev>
-In-Reply-To: <81944@nixpkgs.nixlore.dev>
-References: <81944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages{,_latest,_next}_hardened_ia32Emulation: init
+Date: Sat, 07 Mar 2020 01:09:37 +0000
+Message-ID: <81943.r370707006@nixpkgs.nixlore.dev>
+In-Reply-To: <81943@nixpkgs.nixlore.dev>
+References: <81943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81944/commits/c8523fe0038739ddee2aa653b1927e219830c78b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81943#pullrequestreview-370707006
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/openvswitch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/openvswitch/default.nix b/pkgs/os-specific/linux/openvswitch/default.nix
-index 53fc986d9f63..f0fb0a834ffe 100644
---- a/pkgs/os-specific/linux/openvswitch/default.nix
-+++ b/pkgs/os-specific/linux/openvswitch/default.nix
-@@ -8,12 +8,12 @@ let
-   _kernel = kernel;
-   pythonEnv = python3.withPackages (ps: with ps; [ six ]);
- in stdenv.mkDerivation rec {
--  version = "2.12.0";
-+  version = "2.13.0";
-   pname = "openvswitch";
- 
-   src = fetchurl {
-     url = "https://www.openvswitch.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "1y78ix5inhhcvicbvyy2ij38am1215nr55vydhab3d4065q45z8k";
-+    sha256 = "0cd5vmfr6zwgcnkwys6rag6cmz68v0librpaplianv734xs74pyx";
-   };
- 
-   kernel = optional (_kernel != null) _kernel.dev;
-@@ -58,7 +58,7 @@ in stdenv.mkDerivation rec {
-       support distribution across multiple physical servers similar
-       to VMware's vNetwork distributed vswitch or Cisco's Nexus 1000V.
-       '';
--    homepage = https://www.openvswitch.org/;
-+    homepage = "https://www.openvswitch.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ netixx kmcopper ];
-   };
+Binary emulation does increase attack surface, so another kernel build seems to make sense. Note the new `hadenedLinuxPackagesFor` function signature.
+
+Reviewed-by: lukateras <lukateras@users.noreply.github.com>
