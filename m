@@ -1,38 +1,71 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "Marius Bergmann" <marius@yeai.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [19.09] backport protonvpn cli ng
-Date: Sat, 07 Mar 2020 03:59:53 +0000
-Message-ID: <81952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythondialog: init at 3.4.0
+Date: Sat, 07 Mar 2020 03:59:54 +0000
+Message-ID: <81952.patch.a7151595f312@nixpkgs.nixlore.dev>
+In-Reply-To: <81952@nixpkgs.nixlore.dev>
+References: <81952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952/commits/a7151595f31295163ccd3d0f088b59e94f3a73a5
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This is required to install protonvpn-cli-ng
 
-protonvpn-cli is not supported anymore by protonvpn. protonvpn-cli-ng is the cli recommanded by ProtonVPN
-
-(see https://github.com/ProtonVPN/protonvpn-cli-ng).
-
-###### Things done
-
-For pythondialog, it brings init from PR #68636 and update from #75361 and #76059 .
-For protonvpn-cli-ngL it brings init from PR #77407 and update to 2.2.2 from PR #81735 .
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ebaedb0e11c6513fce3d007395452f2f2339efe0)
+Reason: The supported version of protonvpn-cli-ng requires this
+dependency
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81952
-base-commit: 71c6a1c4a83b8b799e50a34bed3671676e44c0ae
+ .../python-modules/pythondialog/default.nix   | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pythondialog/default.nix
+
+diff --git a/pkgs/development/python-modules/pythondialog/default.nix b/pkgs/development/python-modules/pythondialog/default.nix
+new file mode 100644
+index 000000000000..d2c82cf83f14
+--- /dev/null
++++ b/pkgs/development/python-modules/pythondialog/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "pythondialog";
++  version = "3.4.0";
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1728ghsran47jczn9bhlnkvk5bvqmmbihabgif5h705b84r1272c";
++  };
++
++  patchPhase = ''
++    substituteInPlace dialog.py --replace ":/bin:/usr/bin" ":$out/bin"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A Python interface to the UNIX dialog utility and mostly-compatible programs";
++    homepage = "http://pythondialog.sourceforge.net/";
++    license = licenses.lgpl3;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1614ba4e4d9b..7c0e5560dd35 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3194,6 +3194,8 @@ in {
+     cudaSupport = false;
+   };
+ 
++  pythondialog = callPackage ../development/python-modules/pythondialog { };
++
+   python2-pythondialog = callPackage ../development/python-modules/python2-pythondialog { };
+ 
+   pyRFC3339 = callPackage ../development/python-modules/pyrfc3339 { };
