@@ -1,19 +1,36 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages{,_latest,_next}_hardened_ia32Emulation: init
-Date: Sat, 07 Mar 2020 01:09:37 +0000
-Message-ID: <81943.r370707006@nixpkgs.nixlore.dev>
-In-Reply-To: <81943@nixpkgs.nixlore.dev>
-References: <81943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Introduce `networking.hostFiles` option
+Date: Sat, 07 Mar 2020 01:14:01 +0000
+Message-ID: <81945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81943#pullrequestreview-370707006
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81945
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+When blocklists are built with a derivation, using `extraHosts` would
+require IFD (import-from-derivation), since the result of the derivation needs to be converted to
+a string again.
 
-Binary emulation does increase attack surface, so another kernel build seems to make sense. Note the new `hadenedLinuxPackagesFor` function signature.
+By introducing this option no IFD is needed for such use-cases, since
+the fetched files can be assigned directly.
 
-Reviewed-by: lukateras <lukateras@users.noreply.github.com>
+A second commit changes the cjdns module to use this new option so no IFD is needed. A third commit just fixes a doc rendering issue in the cjdns module.
+
+This change will be useful for https://github.com/NixOS/nixpkgs/pull/80113 as well, so ping @pasqui23 
+
+Ping @oxij @regellosigkeitsaxiom for the networking module
+
+Ping @ehmry @joachifm for related issues https://github.com/NixOS/nixpkgs/issues/20422 and https://github.com/NixOS/nixpkgs/pull/21592
+
+###### Things done
+
+- [x] Built `nix-build nixos --arg configuration ./config.nix -A config.environment.etc.hosts.source` before and after this change, making sure nothing changes, even with `extraHosts` and `services.cjdns` enabled (and configured).
+- [x] Built the docs with `nix-build nixos/release.nix -A manualHTML.x86_64-linux` successfully
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81945
+base-commit: eea3542153fec1cf1ec075db3361e1aad7086bcb
