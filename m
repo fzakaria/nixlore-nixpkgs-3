@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkt: remove
-Date: Sat, 07 Mar 2020 13:39:01 +0000
-Message-ID: <81860.c596089551@nixpkgs.nixlore.dev>
-In-Reply-To: <81860@nixpkgs.nixlore.dev>
-References: <81860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
+Date: Sat, 07 Mar 2020 13:40:46 +0000
+Message-ID: <81785.c596089697@nixpkgs.nixlore.dev>
+In-Reply-To: <81785@nixpkgs.nixlore.dev>
+References: <81785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81860#issuecomment-596089551
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#issuecomment-596089697
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As there are [those CVEs](https://www.twistlock.com/labs-blog/breaking-out-of-coresos-rkt-3-new-cves/), an alternative is to just use `meta.knownVulnerabilities` for now :man_shrugging:
+Updated to 36.0.
