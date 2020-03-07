@@ -1,46 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] profile-sync-daemon: 6.35 -> 6.36
-Date: Sat, 07 Mar 2020 07:13:36 +0000
-Message-ID: <81960.patch.ad450e99b9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <81960@nixpkgs.nixlore.dev>
-References: <81960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maturin: 0.7.6 -> 0.7.9
+Date: Sat, 07 Mar 2020 07:25:44 +0000
+Message-ID: <81961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81960/commits/ad450e99b9d445eeda92616889657ad6ac042b7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81961
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/profile-sync-daemon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/profile-sync-daemon/default.nix b/pkgs/tools/misc/profile-sync-daemon/default.nix
-index c1496e0dbc9e..9c07254e5873 100644
---- a/pkgs/tools/misc/profile-sync-daemon/default.nix
-+++ b/pkgs/tools/misc/profile-sync-daemon/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, utillinux}:
- 
- stdenv.mkDerivation rec {
--  version = "6.35";
-+  version = "6.36";
-   pname = "profile-sync-daemon";
- 
-   src = fetchurl {
-     url = "https://github.com/graysky2/profile-sync-daemon/archive/v${version}.tar.gz";
--    sha256 = "0hd3cjhf9nv4q5gvc8lbh5c82095lll7mxll1mj5hkzmnijzsf0v";
-+    sha256 = "0zw9fqpfiz1ld443cw2vp54y86maksmq4mnjs73nlp00nn5z2047";
-   };
- 
-   installPhase = ''
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-       between the two. One of the major design goals of psd is a completely
-       transparent user experience.
-     '';
--    homepage = https://github.com/graysky2/profile-sync-daemon;
-+    homepage = "https://github.com/graysky2/profile-sync-daemon";
-     downloadPage = https://github.com/graysky2/profile-sync-daemon/releases;
-     license = licenses.mit;
-     maintainers = [ maintainers.prikhi ];
+Changelog:
+https://github.com/PyO3/maturin/blob/master/Changelog.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81961
+base-commit: b13f8788dc0f9e584ad26786e0558be1734b77c2
