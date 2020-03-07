@@ -1,34 +1,42 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "ymeister" <ymeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripasso-cursive: upgrade cargo fetcher and cargoSha256
-Date: Sat, 07 Mar 2020 16:21:21 +0000
-Message-ID: <81988.patch.6eb60d946647@nixpkgs.nixlore.dev>
-In-Reply-To: <81988@nixpkgs.nixlore.dev>
-References: <81988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] alsaequal: init at 0.6
+Date: Sat, 07 Mar 2020 16:22:31 +0000
+Message-ID: <81989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81988/commits/6eb60d946647724e1629dabb225c75b3bdb9316a
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81989
+X-GitHub-Login: ymeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ripasso/cursive.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
+**Project description**
+Alsaequal is a real-time adjustable equalizer plugin for ALSA. It can be adjusted using an ALSA compatible mixer, like alsamixergui or alsamixer.
 
-diff --git a/pkgs/tools/security/ripasso/cursive.nix b/pkgs/tools/security/ripasso/cursive.nix
-index f0e9cb8959dc..70c4ee864b64 100644
---- a/pkgs/tools/security/ripasso/cursive.nix
-+++ b/pkgs/tools/security/ripasso/cursive.nix
-@@ -12,10 +12,7 @@ buildRustPackage rec {
-     sha256 = "164da20j727p8l7hh37j2r8pai9sj402nhswvg0nrlgj53nr6083";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1vyhdbia7khh0ixim00knai5d270jl5a5crqik1qaz7bkwc02bsp";
-+  cargoSha256 = "1wpn67v0xmxhn1dgzhh1pwz1yc3cizmfxhpb7qv9b27ynx4486ji";
- 
-   cargoBuildFlags = [ "-p ripasso-cursive -p ripasso-man" ];
- 
+Alsaequal uses the Eq CAPS LADSPA Plugin as it's default equalizer but you can change it to use almost any LADSPA plugin, like mbeq from the swh-plugin package. Though alsaequal is primarily intended to be used as an equalizer you should be able to use it to control any LADSPA plugin. It's similar in functionality to the LADSPA plugin provided with ALSA but allows for real-time controls as opposed to static controls defined in the asoundrc file.
+
+**Metadata**
+
+* homepage URL: https://thedigitalmachine.net/alsaequal.html
+* source URL: https://thedigitalmachine.net/alsaequal.html
+* license: gpl2
+* platforms: linux
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81989
+base-commit: 0ba1c9f4aff52a49a89fa90888fbefe9aac9bc09
