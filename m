@@ -1,34 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Sat, 07 Mar 2020 01:16:13 +0000
-Message-ID: <80113.rc389211898@nixpkgs.nixlore.dev>
-In-Reply-To: <80113.patch.03e9184b587d@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev> <80113.patch.03e9184b587d@nixpkgs.nixlore.dev>
+Date: Sat, 07 Mar 2020 01:19:18 +0000
+Message-ID: <80113.rc389212311@nixpkgs.nixlore.dev>
+In-Reply-To: <80113.patch.3138e3676b2f@nixpkgs.nixlore.dev>
+References: <80113@nixpkgs.nixlore.dev> <80113.patch.3138e3676b2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r389211898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r389212311
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/StevenBlack-hosts.nix b/nixos/modules/services/networking/StevenBlack-hosts.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/applications/networking/StevenBlack-hosts/default.nix b/pkgs/applications/networking/StevenBlack-hosts/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +
-> +      services.stevenBlackHost.flags={
-> +        compress = mkDefault true;
-> +        skipstatichosts = mkDefault true;
-> +      };
-> +
-> +      networking.extraHosts =
-> +        builtins.readFile (pkgs.StevenBlack-hosts.override{
+> +            noupdate = true;
+> +            out = ".";
+> +          })
+> +        }
+> +    '';
+> +  
+> +  installPhase = ''
+> +    cp hosts $out
 
-This is a bit ugly here, I think this is IFD (import-from-derivation), where a derivation needs to be built during evaluation time. I just created https://github.com/NixOS/nixpkgs/pull/81945 to get around this, after which you will be able to do
-```nix
-{
-  networking.hostFiles = [
-    (pkgs.StevenBlack-hosts.override { /* ... */ })
-  ];
-}
-```
+It might be a good idea to not put this in `$out` directly, but rather `$out/share/StevenBlack-hosts/hosts`. This then also allows people to install the package with `environment.systemPackages` or so, after which the hosts file will be in `/run/current-system/sw/share/StevenBlack-hosts/hosts`
