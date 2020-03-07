@@ -1,15 +1,15 @@
-From: "probonopd" <probonopd@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
-Date: Sat, 07 Mar 2020 19:58:39 +0000
-Message-ID: <81833.c596132151@nixpkgs.nixlore.dev>
-In-Reply-To: <81833@nixpkgs.nixlore.dev>
-References: <81833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubie: init at 0.7.1
+Date: Sat, 07 Mar 2020 20:00:25 +0000
+Message-ID: <82011.c596132299@nixpkgs.nixlore.dev>
+In-Reply-To: <82011@nixpkgs.nixlore.dev>
+References: <82011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#issuecomment-596132151
-X-GitHub-Login: probonopd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82011#issuecomment-596132299
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't quite understand what you are doing there but you seem to have a plan ;-)
+Thanks for the contribution! Rebased to master in 0f9179137cb28622986a8726e909e02faa0963ce.
