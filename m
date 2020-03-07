@@ -1,17 +1,15 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomatrix: init at 101.0.0
-Date: Sat, 07 Mar 2020 12:00:14 +0000
-Message-ID: <81799.r370740510@nixpkgs.nixlore.dev>
-In-Reply-To: <81799@nixpkgs.nixlore.dev>
-References: <81799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Paperwork update
+Date: Sat, 07 Mar 2020 12:31:12 +0000
+Message-ID: <81921.closed.1583584272@nixpkgs.nixlore.dev>
+In-Reply-To: <81921@nixpkgs.nixlore.dev>
+References: <81921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81799#pullrequestreview-370740510
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81921
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Valodim <Valodim@users.noreply.github.com>
+Closed without merging.
