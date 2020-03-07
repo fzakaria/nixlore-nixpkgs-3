@@ -1,15 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appimage-run: Hyper 3 does not run
-Date: Sat, 07 Mar 2020 12:49:17 +0000
-Message-ID: <81726.closed.1583585357@nixpkgs.nixlore.dev>
-In-Reply-To: <81726@nixpkgs.nixlore.dev>
-References: <81726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
+Date: Sat, 07 Mar 2020 12:51:00 +0000
+Message-ID: <81940.c596085053@nixpkgs.nixlore.dev>
+In-Reply-To: <81940@nixpkgs.nixlore.dev>
+References: <81940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81726
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#issuecomment-596085053
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Infinisil I just realized I missed something here... any thoughts on how to deal with this? https://dev.mysql.com/doc/refman/8.0/en/option-files.html#option-file-inclusions
