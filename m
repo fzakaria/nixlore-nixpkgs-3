@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "Shou" <Shou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-timesyncd fails at step STATE_DIRECTORY on semi-clean install
-Date: Sun, 16 Feb 2020 03:20:31 +0000
-Message-ID: <64922.c586664267@nixpkgs.nixlore.dev>
-In-Reply-To: <64922@nixpkgs.nixlore.dev>
-References: <64922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spago: init at 0.8.5.0
+Date: Sat, 07 Mar 2020 23:56:35 +0000
+Message-ID: <64704.c596149776@nixpkgs.nixlore.dev>
+In-Reply-To: <64704@nixpkgs.nixlore.dev>
+References: <64704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64922#issuecomment-586664267
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64704#issuecomment-596149776
+X-GitHub-Login: Shou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My general installation practice writes over /etc/nixos/configuration.nix with a git checkout so, yes, I did miss this.  Could we add this to the description on NixOS options?  In that description it says this doesn't need to stick around and can be deleted (at least that's how I read it).  This is also getting off-topic so let me know if another issue or other media would be appropriate.
+(I'm late but I'll close this now given the above)
