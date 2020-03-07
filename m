@@ -1,47 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdepend: 2.9.1 -> 2.10
-Date: Sat, 07 Mar 2020 20:52:24 +0000
-Message-ID: <82020.patch.b848abe4c6cb@nixpkgs.nixlore.dev>
-In-Reply-To: <82020@nixpkgs.nixlore.dev>
-References: <82020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amp: 0.6.1 -> 0.6.2
+Date: Sat, 07 Mar 2020 20:53:08 +0000
+Message-ID: <82021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82020/commits/b848abe4c6cbb744d9464cfe8b9b06b026bb94c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82021
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/jdepend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The build also happens to be broken on master; this fixes it, along with
+upgrading the cargoSha256 for https://github.com/NixOS/nixpkgs/issues/79975.
 
-diff --git a/pkgs/development/tools/analysis/jdepend/default.nix b/pkgs/development/tools/analysis/jdepend/default.nix
-index 455ff7722fa9..c903833a731a 100644
---- a/pkgs/development/tools/analysis/jdepend/default.nix
-+++ b/pkgs/development/tools/analysis/jdepend/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jdepend";
--  version = "2.9.1";
-+  version = "2.10";
- 
-   src = fetchFromGitHub {
-     owner = "clarkware";
-     repo = "jdepend";
-     rev = version;
--    sha256 = "1sxkgj4k4dhg8vb772pvisyzb8x0gwvlfqqir30ma4zvz3rfz60p";
-+    sha256 = "1lxf3j9vflky7a2py3i59q7cwd1zvjv2b88l3za39vc90s04dz6k";
-   };
- 
-   nativeBuildInputs = [ ant jdk ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Traverses Java class file directories and generates design quality metrics for each Java package";
--    homepage = http://www.clarkware.com/software/JDepend.html;
-+    homepage = "http://www.clarkware.com/software/JDepend.html";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ pSub ];
+Minus the cargo sha changes, this should be backported to 20.03 for
+
+ZHF: #80379
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82021
+base-commit: db4ccde60dcb66dec6735e0af8f4b12239325216
