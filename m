@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: 5.0.1 -> 5.0.2
-Date: Sat, 07 Mar 2020 07:59:37 +0000
-Message-ID: <80738.merged.1583567977@nixpkgs.nixlore.dev>
-In-Reply-To: <80738@nixpkgs.nixlore.dev>
-References: <80738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.12 -> 1.13
+Date: Sat, 07 Mar 2020 15:18:37 +0000
+Message-ID: <80569.r370749068@nixpkgs.nixlore.dev>
+In-Reply-To: <80569@nixpkgs.nixlore.dev>
+References: <80569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80738
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80569#pullrequestreview-370749068
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 155d9c9be85255410c846634b56ce6e8e4cc7097.
+Approved.
+
+Binary works properly with beancount file.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
