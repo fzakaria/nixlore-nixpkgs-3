@@ -1,57 +1,77 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/networkd: add ipv6PrefixDelegationConfig to networkd
-Date: Sat, 07 Mar 2020 22:37:04 +0000
-Message-ID: <82026.patch.5abd9a74fc49@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/networkd: add ipv6Prefix
+Date: Sat, 07 Mar 2020 22:37:05 +0000
+Message-ID: <82026.patch.10ad353d8bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <82026@nixpkgs.nixlore.dev>
 References: <82026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026/commits/5abd9a74fc493c2e8be869bfb28a2f5d60ae0d6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026/commits/10ad353d8bb256339a30b48da3747c809f2ad0ab
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/networkd.nix | 31 ++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ nixos/modules/system/boot/networkd.nix | 44 ++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
 diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 887d1de95ff3..ea86762db121 100644
+index ea86762db121..b06808fd64a0 100644
 --- a/nixos/modules/system/boot/networkd.nix
 +++ b/nixos/modules/system/boot/networkd.nix
-@@ -310,6 +310,20 @@ let
-     (assertValueOneOf "ForceDHCPv6PDOtherInformation" boolValues)
+@@ -324,6 +324,18 @@ let
+     (assertMinimum "DNSLifetimeSec" 0)
    ];
  
-+  checkIpv6PrefixDelegation = checkUnitConfig "IPv6PrefixDelegation" [
++  checkIpv6Prefix = checkUnitConfig "IPv6Prefix" [
 +    (assertOnlyFields [
-+      "Managed"  "OtherInformation"  "RouterLifetimeSec"
-+      "RouterPreference"  "EmitDNS"  "DNS"  "EmitDomains"  "Domains"
-+      "DNSLifetimeSec"
++      "AddressAutoconfiguration"  "OnLink"  "Prefix"
++      "PreferredLifetimeSec" "ValidLifetimeSec"
 +    ])
-+    (assertValueOneOf "Managed" boolValues)
-+    (assertValueOneOf "OtherInformation" boolValues)
-+    (assertValueOneOf "RouterPreference" ["high" "medium" "low" "normal" "default"])
-+    (assertValueOneOf "EmitDNS" boolValues)
-+    (assertValueOneOf "EmitDomains" boolValues)
-+    (assertMinimum "DNSLifetimeSec" 0)
++    (assertValueOneOf "AddressAutoconfiguration" boolValues)
++    (assertValueOneOf "OnLink" boolValues)
++    (assertMinimum "PreferredLifetimeSec" 0)
++    (assertMinimum "ValidLifetimeSec" 0)
 +  ];
++
 +
    checkDhcpServer = checkUnitConfig "DHCPServer" [
      (assertOnlyFields [
        "PoolOffset" "PoolSize" "DefaultLeaseTimeSec" "MaxLeaseTimeSec"
-@@ -679,6 +693,18 @@ let
+@@ -647,6 +659,22 @@ let
+     };
+   };
+ 
++  ipv6PrefixOptions = {
++    options = {
++      ipv6PrefixConfig = mkOption {
++        default = {};
++        example = { Prefix = "fd00::/64"; };
++        type = types.addCheck (types.attrsOf unitOption) checkIpv6Prefix;
++        description = ''
++          Each attribute in this set specifies an option in the
++          <literal>[IPv6Prefix]</literal> section of the unit.  See
++          <citerefentry><refentrytitle>systemd.network</refentrytitle>
++          <manvolnum>5</manvolnum></citerefentry> for details.
++        '';
++      };
++    };
++  };
++
+ 
+   networkOptions = commonNetworkOptions // {
+ 
+@@ -705,6 +733,17 @@ let
        '';
      };
  
-+    ipv6PrefixDelegationConfig = mkOption {
-+      default = {};
-+      example = { EmitDNS = true; Managed = true; OtherInformation = true; };
-+      type = types.addCheck (types.attrsOf unitOption) checkIpv6PrefixDelegation;
++    ipv6Prefixes = mkOption {
++      default = [];
++      example = { AddressAutoconfiguration = true; OnLink = true; };
++      type = with types; listOf (submodule ipv6PrefixOptions);
 +      description = ''
-+        Each attribute in this set specifies an option in the
-+        <literal>[IPv6PrefixDelegation]</literal> section of the unit.  See
++        A list of ipv6Prefix sections to be added to the unit.  See
 +        <citerefentry><refentrytitle>systemd.network</refentrytitle>
 +        <manvolnum>5</manvolnum></citerefentry> for details.
 +      '';
@@ -60,15 +80,15 @@ index 887d1de95ff3..ea86762db121 100644
      dhcpServerConfig = mkOption {
        default = {};
        example = { PoolOffset = 50; EmitDNS = false; };
-@@ -1013,6 +1039,11 @@ let
-             [DHCPv6]
-             ${attrsToSection def.dhcpV6Config}
+@@ -1045,6 +1084,11 @@ let
+             ${attrsToSection def.ipv6PrefixDelegationConfig}
  
-+          ''}
-+          ${optionalString (def.ipv6PrefixDelegationConfig != {}) ''
-+            [IPv6PrefixDelegation]
-+            ${attrsToSection def.ipv6PrefixDelegationConfig}
-+
            ''}
++          ${flip concatMapStrings def.ipv6Prefixes (x: ''
++            [IPv6Prefix]
++            ${attrsToSection x.ipv6PrefixConfig}
++
++          '')}
            ${optionalString (def.dhcpServerConfig != { }) ''
              [DHCPServer]
+             ${attrsToSection def.dhcpServerConfig}
