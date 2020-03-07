@@ -1,60 +1,35 @@
-From: "edef" <edef@edef.eu>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-codereview: init at 2020-01-15
-Date: Sat, 07 Mar 2020 10:26:24 +0000
-Message-ID: <81966.patch.609650a3e8aa@nixpkgs.nixlore.dev>
-In-Reply-To: <81966@nixpkgs.nixlore.dev>
-References: <81966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] brutespray: init at 1.6.6
+Date: Sat, 07 Mar 2020 10:32:41 +0000
+Message-ID: <81967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81966/commits/609650a3e8aa434df971a483fa075dd059f3d3b1
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81967
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/default.nix                 |  2 ++
- .../git-and-tools/git-codereview/default.nix  | 21 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index a7008bf44b39..79d2b8190f47 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -70,6 +70,8 @@ let
- 
-   git-codeowners = callPackage ./git-codeowners { };
- 
-+  git-codereview = callPackage ./git-codereview { };
-+
-   git-cola = callPackage ./git-cola { };
- 
-   git-crypt = callPackage ./git-crypt { };
-diff --git a/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix b/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
-new file mode 100644
-index 000000000000..902814078485
---- /dev/null
-+++ b/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage {
-+  pname = "git-codereview";
-+  version = "2020-01-15";
-+  goPackagePath = "golang.org/x/review";
-+
-+  src = fetchFromGitHub {
-+    owner = "golang";
-+    repo = "review";
-+    rev = "f51a73253c4da005cfdf18a036e11185c04c8ce3";
-+    sha256 = "0c4vsyy5zp7pngqn4q87xipndghxyw2x57dkv1kxnrffckx1s3pc";
-+  };
-+
-+  meta = with lib; {
-+    description = "Manage the code review process for Git changes using a Gerrit server";
-+    homepage = "https://golang.org/x/review/git-codereview";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.edef ];
-+  };
-+}
+`brutespray` automatically attempts (default) creds on services found via `nmap` scans.
+
+See also #81418 (cc @JoshuaFern)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81967
+base-commit: 0eb0ddc4dbe3cd5415c6b6e657538eb809fc3778
