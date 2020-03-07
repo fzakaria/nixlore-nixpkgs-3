@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
-Date: Sat, 07 Mar 2020 11:18:16 +0000
-Message-ID: <81940.rc389247525@nixpkgs.nixlore.dev>
-In-Reply-To: <81940.rc389223604@nixpkgs.nixlore.dev>
-References: <81940@nixpkgs.nixlore.dev> <81940.rc389223604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkt: remove
+Date: Sat, 07 Mar 2020 11:23:10 +0000
+Message-ID: <81860.c596077981@nixpkgs.nixlore.dev>
+In-Reply-To: <81860@nixpkgs.nixlore.dev>
+References: <81860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r389247525
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81860#issuecomment-596077981
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -252,10 +286,30 @@ in
-> [...]
->        mkDefault (if versionAtLeast config.system.stateVersion "17.09" then "/var/lib/mysql"
->                   else "/var/mysql");
->  
-> +    services.mysql.plugins = optional (cfg.ensureUsers != []) "auth_socket.so";
-> +
-> +    services.mysql.settings.mysqld = mkMerge [
-> +      {
-> +        basedir = "${cfg.package}";
+It seems that last year the CNCF archived it and Gentoo removed it because of security issues and an inactive upstream.
 
-Oh, never mind then, I guess it would need a `types.package` in the `oneOf` listing for it to work. Though one could argue that the `str` type is at fault for not accepting string-coercible types.
+https://bugs.gentoo.org/687100
+https://github.com/cncf/toc/pull/262
+https://www.cncf.io/blog/2019/08/16/cncf-archives-the-rkt-project/
+https://github.com/rkt/rkt/issues/3999
+https://www.twistlock.com/labs-blog/breaking-out-of-coresos-rkt-3-new-cves/
