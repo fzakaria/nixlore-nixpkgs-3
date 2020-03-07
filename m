@@ -1,100 +1,52 @@
-From: "Julien Coolen" <jtcoolen@pm.me>
+From: "Jeff Labonte" <jeff.labonte12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] protonvpn-cli-ng: init at 2.2.0
-Date: Sat, 07 Mar 2020 03:59:57 +0000
-Message-ID: <81952.patch.2bf7911f2523@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] protonvpn-cli-ng: 2.2.0 -> 2.2.2
+Date: Sat, 07 Mar 2020 03:59:58 +0000
+Message-ID: <81952.patch.5d604244c98c@nixpkgs.nixlore.dev>
 In-Reply-To: <81952@nixpkgs.nixlore.dev>
 References: <81952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952/commits/2bf7911f2523d3688b857e55d57b6299fb3ad6e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81952/commits/5d604244c98c69819c390ce460cbeea56f6caca5
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take the supported version of protonvpn
+Simply keep up to date the cli since it is used to connect to a VPN.
 
-(cherry picked from commit b45c4d2d88c9ca2df1e8b10df18e39551762f143)
-Reason: protonvpn-cli is not supported anymore, it has been replaced by
-this package
+(cherry picked from commit eb96574e9df3aba387c4abe902b154398271becf)
+Reason: A tool to communicate with a VPN provider should be kept
+up-to-date
 ---
- maintainers/maintainer-list.nix               | 10 ++++++
- .../networking/protonvpn-cli-ng/default.nix   | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/networking/protonvpn-cli-ng/default.nix
+ pkgs/applications/networking/protonvpn-cli-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7c5b9ab2b1b3..5f2b0894bf8a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3184,6 +3184,16 @@
-     githubId = 4611077;
-     name = "Raymond Gauthier";
-   };
-+  jtcoolen = {
-+    email = "jtcoolen@pm.me";
-+    name = "Julien Coolen";
-+    github = "jtcoolen";
-+    githubId = 54635632;
-+    keys = [{
-+      longkeyid = "rsa4096/0x19642151C218F6F5";
-+      fingerprint = "4C68 56EE DFDA 20FB 77E8  9169 1964 2151 C218 F6F5";
-+    }];
-+  };
-   jtobin = {
-     email = "jared@jtobin.io";
-     github = "jtobin";
 diff --git a/pkgs/applications/networking/protonvpn-cli-ng/default.nix b/pkgs/applications/networking/protonvpn-cli-ng/default.nix
-new file mode 100644
-index 000000000000..03d1a665273e
---- /dev/null
+index 03d1a665273e..8bddeb9e0a2b 100644
+--- a/pkgs/applications/networking/protonvpn-cli-ng/default.nix
 +++ b/pkgs/applications/networking/protonvpn-cli-ng/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, lib, fetchFromGitHub, python3Packages, openvpn, dialog }:
-+
-+python3Packages.buildPythonApplication rec {
-+  name = "protonvpn-cli-ng";
-+  version = "2.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "protonvpn";
-+    repo = "protonvpn-cli-ng";
-+    rev = "v${version}";
-+    sha256 = "11fvnnr5p3qdc4y10815jnydcjvxlxwkkq9kvaajg0yszq84rwkz";
-+  };
-+
-+  propagatedBuildInputs = (with python3Packages; [
-+      requests
-+      docopt
-+      setuptools
-+      pythondialog
-+    ]) ++ [
-+      dialog
-+      openvpn
-+    ];
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Linux command-line client for ProtonVPN";
-+    homepage = "https://github.com/protonvpn/protonvpn-cli-ng";
-+    maintainers = [ maintainers.jtcoolen ];
-+    license = licenses.gpl3;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 883ac34c81e1..9adc099371ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20074,6 +20074,8 @@ in
+@@ -2,13 +2,13 @@
  
-   protonvpn-cli = callPackage ../applications/networking/protonvpn-cli { };
+ python3Packages.buildPythonApplication rec {
+   name = "protonvpn-cli-ng";
+-  version = "2.2.0";
++  version = "2.2.2";
  
-+  protonvpn-cli-ng = callPackage ../applications/networking/protonvpn-cli-ng { };
-+
-   ps2client = callPackage ../applications/networking/ps2client { };
+   src = fetchFromGitHub {
+     owner = "protonvpn";
+     repo = "protonvpn-cli-ng";
+     rev = "v${version}";
+-    sha256 = "11fvnnr5p3qdc4y10815jnydcjvxlxwkkq9kvaajg0yszq84rwkz";
++    sha256 = "0ixjb02kj4z79whm1izd8mrn2h0rp9cmw4im1qvp93rahqxdd4n8";
+   };
  
-   psi = callPackage ../applications/networking/instant-messengers/psi { };
+   propagatedBuildInputs = (with python3Packages; [
+@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with stdenv.lib; {
+     description = "Linux command-line client for ProtonVPN";
+     homepage = "https://github.com/protonvpn/protonvpn-cli-ng";
+-    maintainers = [ maintainers.jtcoolen ];
++    maintainers = [ maintainers.jtcoolen maintainers.jefflabonte ];
+     license = licenses.gpl3;
+     platforms = platforms.unix;
+   };
