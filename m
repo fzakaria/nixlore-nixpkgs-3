@@ -1,39 +1,55 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/orangefs: fix module and build
-Date: Sat, 07 Mar 2020 15:00:43 +0000
-Message-ID: <81980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/orangefs: fix a bug in handle calculation
+Date: Sat, 07 Mar 2020 15:00:44 +0000
+Message-ID: <81980.patch.04c021d402eb@nixpkgs.nixlore.dev>
+In-Reply-To: <81980@nixpkgs.nixlore.dev>
+References: <81980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81980/commits/04c021d402ebee4f75bc19e8ca85439f6019dc1f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes a bug in the module that generates a wrong list of handles with a just a single server.
-The latest glibc update (>2.28) broke the build.
-
-Needs backport to 20.03 (https://github.com/NixOS/nixpkgs/issues/80379)
-
-###### Things done
-* Fix handle calculation in module
-* Add option to build with lmdb (faster meta data)
-* Enable read ahead cache
-* Add patches for glibc > 2.28
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Wrong step size calcuation caused last handle range
+to produce a negative number via overflow.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/81980
-base-commit: b0737acd28332cc178db8c130cd5e0c47e2a5917
+ .../services/network-filesystems/orangefs/server.nix     | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
+index 74ebdc134024..29198896969b 100644
+--- a/nixos/modules/services/network-filesystems/orangefs/server.nix
++++ b/nixos/modules/services/network-filesystems/orangefs/server.nix
+@@ -10,8 +10,11 @@ let
+   # Maximum handle number is 2^63
+   maxHandle = 9223372036854775806;
+ 
++  # handles start at 3
++  offset = 3;
++
+   # One range of handles for each meta/data instance
+-  handleStep = maxHandle / (length aliases) / 2;
++  handleStep = (maxHandle - offset) / (length aliases) / 2;
+ 
+   fileSystems = mapAttrsToList (name: fs: ''
+     <FileSystem>
+@@ -25,7 +28,7 @@ let
+       ${concatStringsSep "\n" (
+           imap0 (i: alias:
+             let
+-              begin = i * handleStep + 3;
++              begin = i * handleStep + offset;
+               end = begin + handleStep - 1;
+             in "Range ${alias} ${toString begin}-${toString end}") aliases
+        )}
+@@ -35,7 +38,7 @@ let
+       ${concatStringsSep "\n" (
+           imap0 (i: alias:
+             let
+-              begin = i * handleStep + 3 + (length aliases) * handleStep;
++              begin = i * handleStep + (length aliases) * handleStep + offset;
+               end = begin + handleStep - 1;
+             in "Range ${alias} ${toString begin}-${toString end}") aliases
+        )}
