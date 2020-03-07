@@ -1,27 +1,15 @@
-From: "timds" <timds_pub@icloud.com>
+From: "DanielFabian" <DanielFabian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zxcvbn-dvorak: unmark as broken
-Date: Sat, 07 Mar 2020 14:48:33 +0000
-Message-ID: <81978.patch.807a5e852f01@nixpkgs.nixlore.dev>
-In-Reply-To: <81978@nixpkgs.nixlore.dev>
-References: <81978@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 causes a collision
+Date: Sat, 07 Mar 2020 14:51:59 +0000
+Message-ID: <81933.c596096337@nixpkgs.nixlore.dev>
+In-Reply-To: <81933@nixpkgs.nixlore.dev>
+References: <81933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81978/commits/807a5e852f019a7e8e13a119f09a38156b8a66e3
-X-GitHub-Login: timds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81933#issuecomment-596096337
+X-GitHub-Login: DanielFabian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 61abd7cff6dc..3895e489bf59 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -10962,4 +10962,3 @@ broken-packages:
-   - ztar
-   - zuramaru
-   - Zwaluw
--  - zxcvbn-dvorak
+Another update. It does look some it's somehow related to `bumblebee`, if I disable bumblebee, it seems to install.
