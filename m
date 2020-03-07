@@ -1,19 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages{,_latest,_next}_hardened_ia32Emulation: init
-Date: Sat, 07 Mar 2020 11:14:03 +0000
-Message-ID: <81943.c596077188@nixpkgs.nixlore.dev>
-In-Reply-To: <81943@nixpkgs.nixlore.dev>
-References: <81943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
+Date: Sat, 07 Mar 2020 11:18:16 +0000
+Message-ID: <81940.rc389247525@nixpkgs.nixlore.dev>
+In-Reply-To: <81940.rc389223604@nixpkgs.nixlore.dev>
+References: <81940@nixpkgs.nixlore.dev> <81940.rc389223604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81943#issuecomment-596077188
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r389247525
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the hardened kernel and profile were first added, the idea was to enable as many mitigations as possible, even to the detriment of features and performance. Now, I'll grant that there's plenty of room for reasonable disagreement about what an acceptable loss of performance/features is versus hardening, but I for one consider breaking proprietary applications and drivers acceptable.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -252,10 +286,30 @@ in
+> [...]
+>        mkDefault (if versionAtLeast config.system.stateVersion "17.09" then "/var/lib/mysql"
+>                   else "/var/mysql");
+>  
+> +    services.mysql.plugins = optional (cfg.ensureUsers != []) "auth_socket.so";
+> +
+> +    services.mysql.settings.mysqld = mkMerge [
+> +      {
+> +        basedir = "${cfg.package}";
 
-If we could control this feature at boot or runtime, it'd be a no-brainer to make it available and leave it for the admin to decide.  Deferring to the admin is my preferred approach for a distro kernel, but in cases where you have to make a yes/no decision at compile time, I think the hardened config must err on the side of hardening.
-
-In any case, I agree with @Mic92 that adding 3 additional package sets to accommodate a single option is probably too much. I think the community has to decide what hardened is supposed to mean and instead adjust the main hardened config accordingly.
+Oh, never mind then, I guess it would need a `types.package` in the `oneOf` listing for it to work. Though one could argue that the `str` type is at fault for not accepting string-coercible types.
