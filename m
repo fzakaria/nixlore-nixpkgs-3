@@ -1,36 +1,40 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/applications/misc/nemu/default.nix
-Date: Sat, 07 Mar 2020 18:41:59 +0000
-Message-ID: <82004.patch.1a082ef2bb99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fixup! nemu: init at 2.6.0
+Date: Sat, 07 Mar 2020 18:42:00 +0000
+Message-ID: <82004.patch.302773e58051@nixpkgs.nixlore.dev>
 In-Reply-To: <82004@nixpkgs.nixlore.dev>
 References: <82004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82004/commits/1a082ef2bb999f4e89617ac9549f6821aeeb5b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82004/commits/302773e58051c2d00e59293b31e2ccf0f5e92783
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just leave me alone with this bikeshedding for gods sake.
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
  pkgs/applications/misc/nemu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/nemu/default.nix b/pkgs/applications/misc/nemu/default.nix
-index 0347f4690ed9..da6c6a5d794e 100644
+index da6c6a5d794e..4e2e3d72e8fb 100644
 --- a/pkgs/applications/misc/nemu/default.nix
 +++ b/pkgs/applications/misc/nemu/default.nix
-@@ -51,8 +51,8 @@ stdenv.mkDerivation rec {
+@@ -3,7 +3,7 @@
+ , pkg-config
+ , gettext
+ , libpthreadstubs
+-, libudev
++, udev
+ , libusb1
+ , ncurses
+ , qemu
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     gettext
+     libarchive
+     libpthreadstubs
+-    libudev
++    udev
+     libusb1
+     libxml2
      ncurses
-     qemu
-     sqlite
--  ] ++ (lib.optional withNetworkMap graphviz)
--    ++ (lib.optional withDbus dbus);
-+  ] ++ lib.optional withNetworkMap graphviz
-+    ++ lib.optional withDbus dbus;
- 
-   cmakeFlags = lib.optional debugBuild "-DNM_DEBUG=ON"
-     ++ lib.optional ovfSupport "-DNM_WITH_OVF_SUPPORT=ON"
