@@ -1,33 +1,28 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
-Date: Sat, 07 Mar 2020 13:12:13 +0000
-Message-ID: <81940.c596087032@nixpkgs.nixlore.dev>
-In-Reply-To: <81940@nixpkgs.nixlore.dev>
-References: <81940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] dhall-nix: Fix build
+Date: Sat, 07 Mar 2020 13:17:51 +0000
+Message-ID: <81970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#issuecomment-596087032
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81970
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This appears to be a bug in `master`, unrelated to this PR. Can you possibly test and confirm?
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/81834
 
-Yes, this bug in `master`
-```
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 8d520b82fb5..d1f06e2b328 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -398,7 +398,7 @@ in
-                         # Execute initial script
-                         # using toString to avoid copying the file to nix store if given as path instead of string,
-                         # as it might contain credentials
--                        cat ${toString cfg.initialScript} | ${mysql}/bin/mysql -u root -N
-+                        cat ${toString cfg.initialScript} | ${mariadb.client}/bin/mysql -u root -N
-                       ''}
+The fix on master is different, but I'll do that too once https://github.com/haskell-nix/hnix-store/pull/55#issuecomment-596086239 is ready
 
-                     rm /tmp/mysql_init
-```
-Only this option will not work with MySQL 5.7 and 8.0.
+I also simplified some related overrides using `overrideScope`
+
+I updated `haskell-packages.nix` to unmark it as broken, since it doesn't get updates anymore on this branch
+
+###### Things done
+
+- [x] Built `dhall-nix` and `haskellPackages.dhall-nix` successfully on NixOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81970
+base-commit: d61616bfe5dbe5d2668e6e865e585b5fda8be2ee
