@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
-Date: Sat, 07 Mar 2020 12:51:00 +0000
-Message-ID: <81940.c596085053@nixpkgs.nixlore.dev>
-In-Reply-To: <81940@nixpkgs.nixlore.dev>
-References: <81940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
+Date: Sat, 07 Mar 2020 12:53:56 +0000
+Message-ID: <81785.c596085320@nixpkgs.nixlore.dev>
+In-Reply-To: <81785@nixpkgs.nixlore.dev>
+References: <81785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#issuecomment-596085053
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#issuecomment-596085320
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I just realized I missed something here... any thoughts on how to deal with this? https://dev.mysql.com/doc/refman/8.0/en/option-files.html#option-file-inclusions
+Yep, that's probably.
+
+How do you push to PRs again (I now I've done it before, but seem to have forgotten)?
