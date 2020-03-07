@@ -1,39 +1,45 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.32.1 -> 0.33.0
-Date: Sat, 07 Mar 2020 05:16:48 +0000
-Message-ID: <81946.r370723761@nixpkgs.nixlore.dev>
-In-Reply-To: <81946@nixpkgs.nixlore.dev>
-References: <81946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] howard-hinnant-date: allow access to zoneinfo
+Date: Sat, 07 Mar 2020 05:23:02 +0000
+Message-ID: <81958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81946#pullrequestreview-370723761
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81958
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't build on NixOS 19.09, here is the error:
+This fixes the situtation where, if `/usr/share/zoneinfo` was
+inaccessible/didn't otherwise exist, `howard-hinnant-date` would
+download and drop a `~/Downloads/tzdata` directory containing some
+timezone information from IANA [1]. To avoid this, we make use of the
+`tzdata`'s `zoneinfo`, preventing the dropping of random directories and
+files.
 
-```bash
-[6 built (1 failed), 49 copied (1088.9 MiB), 199.6 MiB DL]
-error: build of '/nix/store/zdc3cx6ygfrhlz71ap1cd4zd3b6d7s50-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/81946
-1 package marked as broken and skipped:
-icr
+[1] https://data.iana.org/time-zones/releases/tzdata2019c.tar.gz
 
-7 package failed to build:
-ameba crystal crystal2nix gitAndTools.thicket mint scry shards
+(cherry picked from commit 25057960cec97234e3a6cabbc96c9fcb0f18b933)
 
-[0.0 MiB DL]
-error: build log of '/nix/store/dm3cswmmn56j764sjm04irzhvvry2hxz-ameba-0.11.0.drv' is not available
-[0.0 MiB DL]
-error: build log of '/nix/store/rgqjqcgin7hfwq1qvsxjl7c73li4md8g-crystal2nix-unstable-2018-07-31.drv' is not available
-[0.0 MiB DL]
-error: build log of '/nix/store/a7k47iczax4g2l94z1ifnk910pl5h67x-thicket-0.1.3.drv' is not available
-[0.0 MiB DL]
-error: build log of '/nix/store/6qh1kxh8i0nadw14v16ay2mgsi8zvn06-mint-0.7.1.drv' is not available
-[0.0 MiB DL]
-error: build log of '/nix/store/c1rm3i3ikka7jhdp52k18ksx4xzd921m-scry-0.8.1.drv' is not available
-[0.0 MiB DL]
-error: build log of '/nix/store/sgljhw4wk6z75jbs38jlb1y7bpfm0ib7-shards-0.9.0.drv' is not available
-```
+This fixes a bug which breaks the clock module. See
+<https://github.com/Alexays/Waybar/issues/566>.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81958
+base-commit: b780aefc621d0cd6131c68907ec0c9fb28e65650
