@@ -1,22 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [r19.03] ghostscript: catch up with many CVE patches
-Date: Wed, 04 Mar 2020 20:53:58 +0000
-Message-ID: <75121.rc387928075@nixpkgs.nixlore.dev>
-In-Reply-To: <75121.rc387497292@nixpkgs.nixlore.dev>
-References: <75121@nixpkgs.nixlore.dev> <75121.rc387497292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phoronix-test-suite: add tests
+Date: Sat, 07 Mar 2020 15:43:56 +0000
+Message-ID: <75117.c596101198@nixpkgs.nixlore.dev>
+In-Reply-To: <75117@nixpkgs.nixlore.dev>
+References: <75117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75121#discussion_r387928075
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75117#issuecomment-596101198
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -51,6 +51,37 @@ stdenv.mkDerivation rec {
->        url = "http://git.ghostscript.com/?p=ghostpdl.git;a=patch;h=d3537a54740d78c5895ec83694a07b3e4f616f61";
->        sha256 = "1hr8bpi87bbg1kvv28kflmfh1dhzxw66p9q0ddvbrj72qd86p3kx";
->      })
-> +    ./9.26-CVE-2019-3835-part-1.patch
+All remarks are resolved so this is ready to merge.
 
-I think a couple of them needed manual adaptation. But this was a long time ago now.
+There were no further comments, so this seems to be fine.
+
+I already reviewed 2 updates where this would have been helpful.
