@@ -1,38 +1,33 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: include libdrm and libgbm
-Date: Sat, 07 Mar 2020 17:32:29 +0000
-Message-ID: <81997.patch.a77b14b84e14@nixpkgs.nixlore.dev>
-In-Reply-To: <81997@nixpkgs.nixlore.dev>
-References: <81997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eigen: fetch source from gitlab
+Date: Sat, 07 Mar 2020 17:33:23 +0000
+Message-ID: <81998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81997/commits/a77b14b84e142803e5a4b3f901dae9d26fa6b7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81998
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@svanderburg @7c6f434c
+###### Motivation for this change
+Migrated over to Gitlab.
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index d0e1114bdd3a..a1d41c5c4f0b 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -5,6 +5,7 @@
- , libuuid
- , gstreamer, gst-plugins-base, libxml2
- , glib, gtk3, pango, gdk-pixbuf, cairo, atk, at-spi2-atk, at-spi2-core, gnome2
-+, libdrm, mesa
- , nss, nspr
- , patchelf, makeWrapper
- , isSnapshot ? false
-@@ -37,6 +38,7 @@ in stdenv.mkDerivation rec {
-     atk at-spi2-atk at-spi2-core alsaLib dbus cups gtk3 gdk-pixbuf libexif ffmpeg systemd
-     freetype fontconfig libXrender libuuid expat glib nss nspr
-     gstreamer libxml2 gst-plugins-base pango cairo gnome2.GConf
-+    libdrm mesa
-   ] ++ stdenv.lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs;
- 
-   libPath = stdenv.lib.makeLibraryPath buildInputs
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81998
+base-commit: 8d72e6bd5fa8fb40f7aafe955c2ec888231b846b
