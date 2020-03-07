@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch install ISOs & netboot to overlayfs from unionfs-fuse
-Date: Wed, 05 Feb 2020 12:46:05 +0000
-Message-ID: <32897.closed.1580906765@nixpkgs.nixlore.dev>
-In-Reply-To: <32897@nixpkgs.nixlore.dev>
-References: <32897@nixpkgs.nixlore.dev>
+Subject: Re: How to build a mirror of cache.nixos.org or anything else to speed up nixos-install?
+Date: Sat, 07 Mar 2020 11:12:53 +0000
+Message-ID: <32659.c596077097@nixpkgs.nixlore.dev>
+In-Reply-To: <32659@nixpkgs.nixlore.dev>
+References: <32659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32897
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32659#issuecomment-596077097
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/announcing-tuna-nix-mirror/6144/2
