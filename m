@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] du-dust: Change derivation name from dust to du-dust
-Date: Sat, 07 Mar 2020 14:46:03 +0000
-Message-ID: <81938.c596095778@nixpkgs.nixlore.dev>
-In-Reply-To: <81938@nixpkgs.nixlore.dev>
-References: <81938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-wireguard-exporter: upgrade cargo fetcher and cargoSha256
+Date: Sat, 07 Mar 2020 14:47:24 +0000
+Message-ID: <81977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81938#issuecomment-596095778
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81977
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.03 in 4b003af75393144da9fe8388853d0cde42dd16d5
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/81977
+base-commit: b0737acd28332cc178db8c130cd5e0c47e2a5917
