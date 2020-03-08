@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "boi4" <boi4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Sun, 08 Mar 2020 16:47:29 +0000
-Message-ID: <82051.c596225622@nixpkgs.nixlore.dev>
-In-Reply-To: <82051@nixpkgs.nixlore.dev>
-References: <82051@nixpkgs.nixlore.dev>
+Subject: Re: vscode-with-extensions: invalid extension path when using VSCodium
+Date: Sun, 08 Mar 2020 16:47:49 +0000
+Message-ID: <82047.c596225665@nixpkgs.nixlore.dev>
+In-Reply-To: <82047@nixpkgs.nixlore.dev>
+References: <82047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82051#issuecomment-596225622
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82047#issuecomment-596225665
+X-GitHub-Login: boi4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see; I assumed staging hadn't been merged yet. I'll build it for armv6l then.
+Yes, you are right. My bad.
