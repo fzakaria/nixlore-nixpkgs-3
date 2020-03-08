@@ -1,33 +1,45 @@
-From: "timds" <timds@users.noreply.github.com>
+From: "timds" <timds_pub@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saltine: fix build by disabling tests
-Date: Sun, 08 Mar 2020 10:05:17 +0000
-Message-ID: <82041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saltine: fix build by disabling tests
+Date: Sun, 08 Mar 2020 10:05:18 +0000
+Message-ID: <82041.patch.6b2803a14fe1@nixpkgs.nixlore.dev>
+In-Reply-To: <82041@nixpkgs.nixlore.dev>
+References: <82041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82041/commits/6b2803a14fe1ea9abfc726f13ad6580e934cf55f
 X-GitHub-Login: timds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The tests fail to compile because of a missing module but would otherwise be fine. I opened a PR in the repo but I'm not sure how long it will take for a new release, and whether it's expected that nixpkgs should just wait for upstream fixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The tests fail to compile because of a missing module but would
+otherwise be fine.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82041
-base-commit: 2e10e6c7683481ddcedc408ea6f1e667a50d9646
+ pkgs/development/haskell-modules/configuration-common.nix       | 1 +
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3f28ebebd224..1fec29f20379 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -376,6 +376,7 @@ self: super: {
+   Rlang-QQ = dontCheck super.Rlang-QQ;
+   safecopy = dontCheck super.safecopy;
+   sai-shape-syb = dontCheck super.sai-shape-syb;
++  saltine = dontCheck super.saltine; # https://github.com/tel/saltine/pull/56
+   scp-streams = dontCheck super.scp-streams;
+   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
+   sdl2-ttf = dontCheck super.sdl2-ttf; # as of version 0.2.1, the test suite requires user intervention
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 3895e489bf59..3e65ee728f1b 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8979,7 +8979,6 @@ broken-packages:
+   - sajson
+   - salak-toml
+   - Salsa
+-  - saltine
+   - saltine-quickcheck
+   - salvia
+   - salvia-demo
