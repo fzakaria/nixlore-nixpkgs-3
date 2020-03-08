@@ -1,38 +1,25 @@
-From: "Ivan Timokhin" <dev@ivan.timokhin.name>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] junicode: split name into pname and version
-Date: Sun, 08 Mar 2020 11:23:00 +0000
-Message-ID: <82044.patch.9c7dc00719c9@nixpkgs.nixlore.dev>
-In-Reply-To: <82044@nixpkgs.nixlore.dev>
-References: <82044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Cross compilation fixes (march 2020)
+Date: Sun, 08 Mar 2020 11:30:25 +0000
+Message-ID: <81858.rc389360071@nixpkgs.nixlore.dev>
+In-Reply-To: <81858.patch.e9c2957c1465@nixpkgs.nixlore.dev>
+References: <81858@nixpkgs.nixlore.dev> <81858.patch.e9c2957c1465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044/commits/9c7dc00719c9414ea3a2b04a77da250dd25694e7
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858#discussion_r389360071
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/junicode/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -89,6 +98,8 @@ stdenv.mkDerivation rec {
+>      pkgconfig
+>      python3
+>      ruby
+> +    glib
+> +    wayland
 
-diff --git a/pkgs/data/fonts/junicode/default.nix b/pkgs/data/fonts/junicode/default.nix
-index 950a909235f3..1e1341932f56 100644
---- a/pkgs/data/fonts/junicode/default.nix
-+++ b/pkgs/data/fonts/junicode/default.nix
-@@ -1,9 +1,12 @@
- { lib, fetchzip }:
- 
--fetchzip {
--  name = "junicode-1.002";
-+let
-+  pname = "junicode";
-+  version = "1.002";
-+in fetchzip {
-+  name = "${pname}-${version}";
- 
--  url = mirror://sourceforge/junicode/junicode/junicode-1.002/junicode-1.002.zip;
-+  url = "mirror://sourceforge/junicode/junicode/junicode-${version}/junicode-${version}.zip";
- 
-   postFetch = ''
-     mkdir -p $out/share/fonts
+```suggestion
+    wayland # for wayland-scanner
+```
