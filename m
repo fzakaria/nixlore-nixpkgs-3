@@ -1,27 +1,19 @@
-From: "fishi0x01" <fishi0x01@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] creddump: init at 0.3
-Date: Sun, 08 Mar 2020 22:34:37 +0000
-Message-ID: <78483.rc389412708@nixpkgs.nixlore.dev>
-In-Reply-To: <78483.rc389412264@nixpkgs.nixlore.dev>
-References: <78483@nixpkgs.nixlore.dev> <78483.rc389412264@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2020 22:36:09 +0000
+Message-ID: <78483.r370863446@nixpkgs.nixlore.dev>
+In-Reply-To: <78483@nixpkgs.nixlore.dev>
+References: <78483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78483#discussion_r389412708
-X-GitHub-Login: fishi0x01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78483#pullrequestreview-370863446
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/creddump/default.nix b/pkgs/tools/security/creddump/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    rev = "debian%2F${version}-1kali2"; # %2F = urlquote("/")
-> +    sha256 = "0r3rs2hggsvv619l3fh3c0jli6d3ryyj30ni3hz0nz670z5smzcf";
-> +  };
-> +
-> +  # No setup.py is available
-> +  dontBuild = true;
-> +  doCheck = false;
-> +  propagatedBuildInputs = [ python2 python2Packages.pycrypto ];
+Approved.
 
-You are right. It works without `python2`
+Awesome :) Now your PR is perfect (in my eyes). Thank you for your contribution.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
