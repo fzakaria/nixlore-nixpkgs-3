@@ -1,27 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
-Date: Sun, 08 Mar 2020 17:22:18 +0000
-Message-ID: <82003.rc389388816@nixpkgs.nixlore.dev>
-In-Reply-To: <82003.rc389350041@nixpkgs.nixlore.dev>
-References: <82003@nixpkgs.nixlore.dev> <82003.rc389350041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
+Date: Sun, 08 Mar 2020 17:56:00 +0000
+Message-ID: <81940.rc389391419@nixpkgs.nixlore.dev>
+In-Reply-To: <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
+References: <81940@nixpkgs.nixlore.dev> <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389388816
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r389391419
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +      type plug;
-> +      slave.pcm plugequal;
-> +    }
-> +    EOF
-> +
-> +    mkdir -p "$out/bin"
-> +    cat << EOF >> "$out/bin/alsaequal"
-> +    #!/bin/sh
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -21,6 +21,17 @@ let
+>    installOptions =
+>      "${mysqldOptions} ${lib.optionalString isMysqlAtLeast57 "--insecure"}";
+>  
+> +  # slight modification of lib.generators.mkKeyValueDefault: bit of a hack until lib.generators.toINI supports lists
+> +  mkKeyValueMysql = {
 
-I approve removing the shell script `alsaequal`. As for `etc/asound.conf`, it's your choice to make, but as a general rule of thumb, it's considered best practice to stick to upstream's intentions as much as possible :).
+@Infinisil what are the chances `toINI` is going to get list handling built right in?
