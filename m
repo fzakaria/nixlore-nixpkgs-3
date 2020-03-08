@@ -1,22 +1,27 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
-Date: Sun, 08 Mar 2020 11:35:28 +0000
-Message-ID: <80719.c596195630@nixpkgs.nixlore.dev>
-In-Reply-To: <80719@nixpkgs.nixlore.dev>
-References: <80719@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2020 11:52:01 +0000
+Message-ID: <80719.rc389361795@nixpkgs.nixlore.dev>
+In-Reply-To: <80719.rc382839305@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev> <80719.rc382839305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#issuecomment-596195630
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#discussion_r389361795
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar @7c6f434c Thank you for your detailed code reviews!
+> diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    find ./ -type f -exec sed -i 's/<xlocale.h>/<locale.h>/g' {} \;
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake bison re2c ];
+> +
+> +  cmakeFlags = [
+> +    "-DCLINGCON_MANAGE_RPATH=ON"
+> +    "-DCLINGO_BUILD_WITH_PYTHON=OFF"
 
-I have incorporated most suggestions and retested the binary, however
-* left the git revision to be the commit hash because of Michael's auto-update concerns
-* left the inherited version in the meta descriptions because of Michael's suggestion for easier auto-updated
-* did not include the lua and python bindings as it seems they will be deprecated in future
-
-Is this OK now, or should we add further modifications?
+Makes sense, mark this and https://github.com/NixOS/nixpkgs/pull/80719/files#r382840015 as resolved.
