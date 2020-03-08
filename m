@@ -1,38 +1,42 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "Ivan Timokhin" <dev@ivan.timokhin.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] junicode: update to 1.002 and correct license
-Date: Sun, 08 Mar 2020 11:22:55 +0000
-Message-ID: <82044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] junicode: 0.7.8 -> 1.002
+Date: Sun, 08 Mar 2020 11:22:56 +0000
+Message-ID: <82044.patch.95a968cd324d@nixpkgs.nixlore.dev>
+In-Reply-To: <82044@nixpkgs.nixlore.dev>
+References: <82044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044/commits/95a968cd324d152ed4f4ae514321824b66b55d54
 X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Junicode to the latest available version. Among other changes, Greek alphabet has been moved into a separate font, Foulis Greek, included alongside Junicode variants.
-
-While at it, I have noticed that the license in the metadata doesn't match the one on the [project site](http://junicode.sourceforge.net/), and changed that as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  The fonts at least look correct in fontforge.
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  Decreased from 3.0M to 2.2M
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-  `meta.maintainers` is not set; other than that, I think everything fits.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82044
-base-commit: 045384ac98ced4f34b735a9dc56c974759d2d52c
+ pkgs/data/fonts/junicode/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/junicode/default.nix b/pkgs/data/fonts/junicode/default.nix
+index 1cfe1d5d4b00..26455cd2f401 100644
+--- a/pkgs/data/fonts/junicode/default.nix
++++ b/pkgs/data/fonts/junicode/default.nix
+@@ -1,16 +1,16 @@
+ { lib, fetchzip }:
+ 
+ fetchzip {
+-  name = "junicode-0.7.8";
++  name = "junicode-1.002";
+ 
+-  url = mirror://sourceforge/junicode/junicode/junicode-0-7-8/junicode-0-7-8.zip;
++  url = mirror://sourceforge/junicode/junicode/junicode-1.002/junicode-1.002.zip;
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts
+     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/junicode-ttf
+   '';
+ 
+-  sha256 = "0q4si9pnbif36154sv49kzc7ygivgflv81nzmblpz3b2p77g9956";
++  sha256 = "1n170gw41lr0zr5958z5cgpg6i1aa7kj7iq9s6gdh1cqq7hhgd08";
+ 
+   meta = {
+     homepage = http://junicode.sourceforge.net/;
