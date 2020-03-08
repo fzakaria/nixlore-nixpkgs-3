@@ -1,19 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-trim: init at 0.2.3
-Date: Sun, 08 Mar 2020 09:31:28 +0000
-Message-ID: <81992.r370816447@nixpkgs.nixlore.dev>
-In-Reply-To: <81992@nixpkgs.nixlore.dev>
-References: <81992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cached-nix-shell: init at 0.1.2
+Date: Sun, 08 Mar 2020 09:34:28 +0000
+Message-ID: <81919.rc389351968@nixpkgs.nixlore.dev>
+In-Reply-To: <81919.patch.821527fae8f4@nixpkgs.nixlore.dev>
+References: <81919@nixpkgs.nixlore.dev> <81919.patch.821527fae8f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81992#pullrequestreview-370816447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81919#discussion_r389351968
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/nix/cached-nix-shell/default.nix b/pkgs/tools/nix/cached-nix-shell/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  '';
+> +
+> +  CNS_IN_NIX_BUILD = "1";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Instant startup time for nix-shell";
+> +    homepage = "https://github.com/xzfc/cached-nix-shell";
+> +    license = with licenses; [ unlicense /* or */ mit ];
 
-What an awesome package! Tested to work on Linux, though there seems like an upstream bug: see https://github.com/foriequal0/git-trim/issues/55 . I'll approve the package in the meantime as it all LGTM, but if upstream fixes that issue, it'd be nice to `fetchpatch` a fix for it while this PR is still open :).
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+No big deal but why do you have 2 license files? :)
