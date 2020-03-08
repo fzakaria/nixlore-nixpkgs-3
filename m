@@ -1,21 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Sun, 08 Mar 2020 13:27:40 +0000
-Message-ID: <82051.c596205779@nixpkgs.nixlore.dev>
-In-Reply-To: <82051@nixpkgs.nixlore.dev>
-References: <82051@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_borgbackup:_1.1.10_=E2=86=92_1.1.11?=
+Date: Sun, 08 Mar 2020 13:35:43 +0000
+Message-ID: <82054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82051#issuecomment-596205779
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82054
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ehh....
+## Motivation for this change
 
-```
-hash mismatch in fixed-output derivation '/nix/store/crk7rqpclwd6c282lkzjpakk76iv8p7y-7a7a0266d4687eb1b44496d4d185b9ffa9b1c6260c5df1c40a4999c612312bbd':
-  wanted: sha256:1g9b649cd6a91b2g2p8c4v3b3agzp62x3m4n8jsb2zk8sik04yks
-  got:    sha256:18qc6w2yykh7nvhjklsqb2zb3fjh4p9r22nvmgj32jr1mjflcsjn
-```
+New upstream release.
+
+Backport of #82052
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@flokli @globin @dotlambda @lsix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82054
+base-commit: fb34ac13e465f319b2490eecf4e5bd588bcc3271
