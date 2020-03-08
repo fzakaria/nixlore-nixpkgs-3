@@ -1,33 +1,31 @@
-From: "Luca Favatella" <lucafavatella@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] androidenv: fix packages xsl used in generate.sh
-Date: Sun, 08 Mar 2020 17:42:36 +0000
-Message-ID: <82067.patch.de119ca8eaf8@nixpkgs.nixlore.dev>
-In-Reply-To: <82067@nixpkgs.nixlore.dev>
-References: <82067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bs-platform: 7.0.1 -> 7.2.0
+Date: Sun, 08 Mar 2020 17:45:31 +0000
+Message-ID: <82068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82067/commits/de119ca8eaf85eb6efcf8ca31ba9091cc670e868
-X-GitHub-Login: lucafavatella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82068
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Entry `<remotePackage path="cmdline-tools;latest">` resulted in a
-duplicated `"cmdline-tools"."1.0"`.
----
- pkgs/development/mobile/androidenv/convertpackages.xsl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/mobile/androidenv/convertpackages.xsl b/pkgs/development/mobile/androidenv/convertpackages.xsl
-index 9623e01abcd7..5c36deb73c08 100644
---- a/pkgs/development/mobile/androidenv/convertpackages.xsl
-+++ b/pkgs/development/mobile/androidenv/convertpackages.xsl
-@@ -28,7 +28,7 @@
- 
- {
-   <!-- Convert all remote packages -->
--  <xsl:for-each select="remotePackage"><xsl:sort select="@path" />
-+  <xsl:for-each select="remotePackage[not(contains(@path, ';') and substring-after(@path, ';') = 'latest')]"><xsl:sort select="@path" />
- 
-   <!-- Extract the package name from the path -->
-   <xsl:variable name="name">
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82068
+base-commit: d008a348ac0ea05bf1e8382f397f7ec32bb62156
