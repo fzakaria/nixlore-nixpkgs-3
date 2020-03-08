@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocsigen-i18n:_3.4.0_=E2=86=92_3.5.0?=
-Date: Sun, 08 Mar 2020 17:09:23 +0000
-Message-ID: <81964.merged.1583687363@nixpkgs.nixlore.dev>
-In-Reply-To: <81964@nixpkgs.nixlore.dev>
-References: <81964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
+Date: Sun, 08 Mar 2020 17:09:52 +0000
+Message-ID: <81833.c596227898@nixpkgs.nixlore.dev>
+In-Reply-To: <81833@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81964
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#issuecomment-596227898
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e468ef98191e2a68a2975b737a697d3f1cb5f9d.
+Thanks @timokau , i don't touch that immediatly since it's the current behavior. i really think we would enjoy something like i said, but i'd like to listen people feeling.
+```
+wrap() {
+
+  rarun2 setenv=APPIMAGE_SILENT_INSTALL=1 chdir="$APPDIR" program=./AppRun "$@"
+}
+```
