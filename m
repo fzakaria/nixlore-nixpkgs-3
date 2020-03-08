@@ -1,27 +1,17 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
-Date: Sun, 08 Mar 2020 18:28:36 +0000
-Message-ID: <80719.rc389393727@nixpkgs.nixlore.dev>
-In-Reply-To: <80719.rc382836826@nixpkgs.nixlore.dev>
-References: <80719@nixpkgs.nixlore.dev> <80719.rc382836826@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2020 18:28:40 +0000
+Message-ID: <80719.r370849120@nixpkgs.nixlore.dev>
+In-Reply-To: <80719@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#discussion_r389393727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#pullrequestreview-370849120
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  cmakeFlags = [
-> +    "-DCLINGCON_MANAGE_RPATH=ON"
-> +    "-DCLINGO_BUILD_WITH_PYTHON=OFF"
-> +    "-DCLINGO_BUILD_WITH_LUA=OFF"
-> +  ];
-> +
-> +  meta = {
-> +    inherit version;
+Approved.
 
-Well, good luck with that :) I tend to count on @r-ryantm to do the dirty job for me when possible...
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
