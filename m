@@ -1,23 +1,24 @@
 From: "lucafavatella" <lucafavatella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP: Updating android sdk and related tools to version 26.
-Date: Sun, 08 Mar 2020 14:38:52 +0000
-Message-ID: <36112.rc389375287@nixpkgs.nixlore.dev>
-In-Reply-To: <36112.patch.b608f49f8f53@nixpkgs.nixlore.dev>
-References: <36112@nixpkgs.nixlore.dev> <36112.patch.b608f49f8f53@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2020 14:48:06 +0000
+Message-ID: <36112.r370834529@nixpkgs.nixlore.dev>
+In-Reply-To: <36112@nixpkgs.nixlore.dev>
+References: <36112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36112#discussion_r389375287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36112#pullrequestreview-370834529
 X-GitHub-Login: lucafavatella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/androidsdk.nix b/pkgs/development/mobile/androidenv/androidsdk.nix
-> @@ -12,12 +12,12 @@ let inherit (stdenv.lib) makeLibraryPath; in
->  
->  stdenv.mkDerivation rec {
->    name = "android-sdk-${version}";
-> -  version = "25.2.5";
-> +  version = "26.0.1";
+@eskimor Could you please consider closing this PR? Please find analysis below.
 
-Seems superseded in current master branch: https://github.com/NixOS/nixpkgs/blob/4120419e10d1edcf9f3835b6e1e3ffe8f285b56d/pkgs/development/mobile/androidenv/generated/packages.nix#L1907-L1920
+----
+
+Based on PR title and quick review of PR content, I understand intention of this PR is to update Android-related dev tools to version 26. Based on current master branch, the changes of this PR are superseded.
+
+In the comments of this PR in Oct 2018 there were concerns re license - e.g.:
+> Furthermore, there is something else you need to take into account -- the newer Android SDK's license has changed and mandates people to accept an EULA. This means that in Nixpkgs, we must prevent the SDK from being downloaded automatically because this violates the terms and conditions.
+
+EULA-related changes were introduced in 2019 e.g. https://github.com/NixOS/nixpkgs/pull/54915 so the comments in this PR are superseded.
