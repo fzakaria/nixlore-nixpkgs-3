@@ -1,36 +1,35 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 20200213 -> 20200227
-Date: Sun, 08 Mar 2020 22:06:39 +0000
-Message-ID: <82078.patch.ab41c5bc80c5@nixpkgs.nixlore.dev>
-In-Reply-To: <82078@nixpkgs.nixlore.dev>
-References: <82078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flyctl: init at 0.0.102
+Date: Sun, 08 Mar 2020 22:40:18 +0000
+Message-ID: <82079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82078/commits/ab41c5bc80c57202b26a7e69a25dfb6cdeec7516
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82079
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/chirp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
-index f88687b076e0..2944c9f52ec8 100644
---- a/pkgs/applications/radio/chirp/default.nix
-+++ b/pkgs/applications/radio/chirp/default.nix
-@@ -4,11 +4,11 @@
- }:
- python2.pkgs.buildPythonApplication rec {
-   pname = "chirp-daily";
--  version = "20200213";
-+  version = "20200227";
- 
-   src = fetchurl {
-     url = "https://trac.chirp.danplanet.com/chirp_daily/daily-${version}/${pname}-${version}.tar.gz";
--    sha256 = "189kg3425wggib1cggcj49bk01pq3j4b8mks7najpp1rjsl5f2i1";
-+    sha256 = "1my9q0xdw2nq68lh2gsd8qkjbcq60ryxd08py04nkdfs1wy6hpdp";
-   };
- 
-   propagatedBuildInputs = with python2.pkgs; [
+`flyctl` is a tool for a platform ([fly.io](https://fly.io)) very similar to [now.sh](https://now.sh). I am in no way affiliated with fly.io apart from being a very happy user.
+
+I tested this derivation by using it to setup a fully working fly.io service.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82079
+base-commit: 508a2c684964b66d4c3e56c912b0dd52248abd04
