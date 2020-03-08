@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 4.11.2 -> 4.12.0
-Date: Sun, 08 Mar 2020 05:27:47 +0000
-Message-ID: <82033.patch.42a32fad41fd@nixpkgs.nixlore.dev>
-In-Reply-To: <82033@nixpkgs.nixlore.dev>
-References: <82033@nixpkgs.nixlore.dev>
+Subject: Re: qgnomeplatform requires gsettings-desktop-schemas
+Date: Sun, 08 Mar 2020 05:34:11 +0000
+Message-ID: <81866.c596168958@nixpkgs.nixlore.dev>
+In-Reply-To: <81866@nixpkgs.nixlore.dev>
+References: <81866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82033/commits/42a32fad41fd4bf24d78cf6cd91ae3db29f97127
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81866#issuecomment-596168958
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Alright, I can confirm that this is an issue, but seems to only affect zoom.
+```
+❯ zoom-us
+ZoomLauncher started.
+cmd line:
+CreateReportChannel bp_server_fd=4
+$HOME = /home/bemeurer
+export SSB_HOME=/home/bemeurer/.zoom; export QSG_INFO=1; export LD_LIBRARY_PATH=/nix/store/0isgrnbqfxm2315ljylp9i86m6n584zb-zoom-us-3.5.361976.0301/share/zoom-us; export BREAKPAD_CLIENT_FD=3; /nix/store/0isgrnbqfxm2315ljylp9i86m6n584zb-zoom-us-3.5.361976.0301/share/zoom-us/zoom ""
+zoom started.
+Client: Breakpad is using Client-Server Mode! client fd = 3
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 07612c96beef..e29a8ebfd19d 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -30,11 +30,11 @@ let
- in
- mkDerivation rec {
-   pname = "calibre";
--  version = "4.11.2";
-+  version = "4.12.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
--    sha256 = "0fxmpygc2ybx8skwhp9j6gnk9drlfiz2cl9g55h10zgxkfzqzqgv";
-+    sha256 = "144vl5p0adcywcqaarrriq5zd8q5i934yfjg9himiq1vdp9vy4fi";
-   };
- 
-   patches = [
+(process:14377): GLib-GIO-ERROR **: 21:32:14.611: No GSettings schemas are installed on the system
+ZoomLauncher: new dump generated from pid 14377, path: /home/bemeurer/.zoom/logs/6086842b-5784-4b01-50abb6a0-075f0aa0.dmp
+$HOME = /home/bemeurer
+sh: line 1: 14377 Trace/breakpoint trap   (core dumped) /nix/store/0isgrnbqfxm2315ljylp9i86m6n584zb-zoom-us-3.5.361976.0301/share/zoom-us/zoom ""
+success to create child process,status is 34048.
+zoom exited normally.
+Something went wrong while running zoom,exit code is 133.
+ZoomLauncher exit.
+```
+
+cc. @jtojnar @worldofpeace
