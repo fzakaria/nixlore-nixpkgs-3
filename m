@@ -1,22 +1,33 @@
 From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud upgrade path from 19.09 to 20.03 broken
-Date: Sun, 08 Mar 2020 16:27:25 +0000
-Message-ID: <82056.c596223767@nixpkgs.nixlore.dev>
-In-Reply-To: <82056@nixpkgs.nixlore.dev>
-References: <82056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] nextcloud: 18.0.0 -> 18.0.2 [security]
+Date: Sun, 08 Mar 2020 16:35:33 +0000
+Message-ID: <82061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82056#issuecomment-596223767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82061
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get around this issue I made an override with Nextcloud 17.0.3 and then used `nextcloud-occ upgrade`. Then I removed that override and made the final upgrade to Nextcloud 18.
-The override in my configuration:
-```
-  nixpkgs.config.packageOverrides = super: let self = super.pkgs; in {
-    nextcloud = super.nextcloud.overrideAttrs (oldAttrs: rec {version = "17.0.3"; src = pkgs.fetchurl { url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2"; sha256 = "0i3lwk86xcz2qmqjjw69r6k706ygsfw8b9bxl0q2kps7iy4527ch"; }; });
-  };
-```
-As I also executed a lot of other commands that lead to various errors I'm not sure that those two upgrade steps I mentioned are enough, but I really don't feel like restoring from backup to the old version and trying the upgrade again.
+###### Motivation for this change
+
+The Changelog shows several fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82061
+base-commit: aae661cefe53b8569989c00d61975239a839431a
