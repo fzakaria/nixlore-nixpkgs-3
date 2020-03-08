@@ -1,60 +1,34 @@
-From: "boi4" <boi4@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-with-extensions: invalid extension path when using VSCodium
-Date: Sun, 08 Mar 2020 11:52:34 +0000
-Message-ID: <82047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchmail: 6.3.26 -> 6.4.2 [security] [20.03]
+Date: Sun, 08 Mar 2020 11:57:21 +0000
+Message-ID: <82048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82047
-X-GitHub-Login: boi4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82048
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using https://nixos.wiki/wiki/VSCodium to install VSCodium with extensions, VSCodium is not able to start.
-The reason behind this is, that the extension path in the wrapper is false and VSCode will try to create the extension directory in a read-only filesystem.
-```
-~ % cat $(which codium)
-#! /nix/store/8gy2bmpz3qawxr3g8hqhfgkf32wb0wfl-bash-4.4-p23/bin/bash -e
-exec "/nix/store/17f7f6psymqdv46nzim3z787aqj8bqsa-vscodium-1.42.1/bin/codium"  --extensions-dir /nix/store/bbri15rl2j5d3j0zxnplahwfl9nxdrvh-vscodium-extensions-1.42.1/share/vscodium/extensions "$@"
- ~ % ls /nix/store/bbri15rl2j5d3j0zxnplahwfl9nxdrvh-vscodium-extensions-1.42.1/share/                   
-vscode
-```
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Add content of https://nixos.wiki/wiki/VSCodium to configuration.nix
-2. run the following:
-```
-~ % codium --verbose
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-[29214:0308/124529.045951:ERROR:sandbox_linux.cc(369)] InitializeSandbox() called with multiple threads in process gpu-process.
-[main 2020-03-08T11:45:29.058Z] Error: ENOENT: no such file or directory, mkdir
-[main 2020-03-08T11:45:29.060Z] Lifecycle#kill()
-```
+Without this patch fetchmail is practically broken as it still uses an unsupported version of openssl.
+This also fixes several security issues that were fixed in fetchmail 6.4.
 
-**Expected behavior**
-VSCodium should start and load the right extensions.
+###### Things done
 
-.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.7, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(f): `"nixo-19.09pre180443.4dd5c93998d"`
- - channels(root): `"nixos-20.09pre215947.82b54d49066"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - pkgs.vscode-with-extensions
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82047
+GitHub: https://github.com/NixOS/nixpkgs/pull/82048
+base-commit: fb34ac13e465f319b2490eecf4e5bd588bcc3271
