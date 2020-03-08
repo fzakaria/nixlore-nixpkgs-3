@@ -1,15 +1,25 @@
-From: "pille" <pille@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for booting ISO image via grub
-Date: Sun, 08 Mar 2020 16:12:58 +0000
-Message-ID: <70859.c596222198@nixpkgs.nixlore.dev>
-In-Reply-To: <70859@nixpkgs.nixlore.dev>
-References: <70859@nixpkgs.nixlore.dev>
+Subject: Re: Journalbeat service fails to start
+Date: Sun, 08 Mar 2020 19:40:05 +0000
+Message-ID: <70949.c596243601@nixpkgs.nixlore.dev>
+In-Reply-To: <70949@nixpkgs.nixlore.dev>
+References: <70949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70859#issuecomment-596222198
-X-GitHub-Login: pille
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70949#issuecomment-596243601
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mrVanDalo: i've left this here as-is, to take care of documenting a feature that i requested. i'm not working on this, since i'm not using NixOS and can't compile the docs.
+Thanks @azazel75!
+
+It seems that starting with 19.09 we must configure some input (the empty path list seems to work fine) to make journalbeat work:
+```nix
+  extraConfig = ''
+    journalbeat.inputs:
+      - paths: []
+  '';
+```
+
+I wonder whether we should adopt the default config and/or add it to the example value for `extraConfig`?
