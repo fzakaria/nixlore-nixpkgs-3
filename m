@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etesync-dav: 0.14.2 -> 0.15.0
-Date: Sun, 08 Mar 2020 07:09:57 +0000
-Message-ID: <82037.patch.3f02faf82556@nixpkgs.nixlore.dev>
-In-Reply-To: <82037@nixpkgs.nixlore.dev>
-References: <82037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeoffice: 973 -> 974
+Date: Sun, 08 Mar 2020 07:29:33 +0000
+Message-ID: <82038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82037/commits/3f02faf825564982c14102bed11f3d511a4a5211
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82038
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/etesync-dav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
-index d99d1890563e..27ce4708ac3b 100644
---- a/pkgs/applications/misc/etesync-dav/default.nix
-+++ b/pkgs/applications/misc/etesync-dav/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "etesync-dav";
--  version = "0.14.2";
-+  version = "0.15.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "05kzy74r2hd44sqjgd0bc588ganrzbz5brpiginb8sh8z38igb60";
-+    sha256 = "1rjp4lhxs6g5yw99rrdg5v98vcvagsabkqf51k1fhhsmbj47mdsm";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Changelog:
+
+https://www.freeoffice.com/en/download/servicepacks
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82038
+base-commit: 0eb0ddc4dbe3cd5415c6b6e657538eb809fc3778
