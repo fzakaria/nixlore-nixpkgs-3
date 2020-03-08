@@ -1,25 +1,29 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "AtkinsChang" <AtkinsChang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vale: install documentation and example styles
-Date: Sun, 08 Mar 2020 15:10:07 +0000
-Message-ID: <81085.rc389378132@nixpkgs.nixlore.dev>
-In-Reply-To: <81085.rc384452026@nixpkgs.nixlore.dev>
-References: <81085@nixpkgs.nixlore.dev> <81085.rc384452026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: Fix AArch64 build
+Date: Sun, 08 Mar 2020 15:22:28 +0000
+Message-ID: <81211.rc389379228@nixpkgs.nixlore.dev>
+In-Reply-To: <81211.rc387771234@nixpkgs.nixlore.dev>
+References: <81211@nixpkgs.nixlore.dev> <81211.rc387771234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81085#discussion_r389378132
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81211#discussion_r389379228
+X-GitHub-Login: AtkinsChang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
-> @@ -1,10 +1,11 @@
-> -{ stdenv, buildGoPackage, fetchFromGitHub }:
-> +{ stdenv, buildGoModule, fetchFromGitHub }:
->  
-> -buildGoPackage rec {
-> +buildGoModule rec {
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -93,16 +93,18 @@ stdenv.mkDerivation ({
+> [...]
+>    patches = [
+>      ./env_var_for_system_dir.patch
+> -  ] ++ lib.optionals (stdenv.isAarch64) [
+> -    (fetchpatch {
+> -      url = "https://raw.githubusercontent.com/archlinuxarm/PKGBUILDs/09c7fa0dc1d87922e3b464c0fa084df1227fca79/extra/firefox/arm.patch";
+> -      sha256 = "1vbpih23imhv5r3g21m3m541z08n9n9j1nvmqax76bmyhn7mxp32";
+> -    })
+> +  ] ++ lib.optionals (stdenv.isAarch64) ([
 
-Does it mean that documentation is inaccurate? This [section of Nixpkgs manual](https://nixos.org/nixpkgs/manual/#ssec-go-legacy) says exactly opposite:
-
-    The function buildGoPackage builds legacy Go programs, not supporting Go modules.
+I just build successfully without opus patch.
+upstream info:
+https://bugzilla.mozilla.org/show_bug.cgi?id=1530659
