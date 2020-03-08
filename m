@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-codereview: init at 2020-01-15
-Date: Sun, 08 Mar 2020 17:16:59 +0000
-Message-ID: <81966.rc389388423@nixpkgs.nixlore.dev>
+Date: Sun, 08 Mar 2020 17:19:03 +0000
+Message-ID: <81966.rc389388572@nixpkgs.nixlore.dev>
 In-Reply-To: <81966.rc389350401@nixpkgs.nixlore.dev>
 References: <81966@nixpkgs.nixlore.dev> <81966.rc389350401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81966#discussion_r389388423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81966#discussion_r389388572
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildGoPackage {
 
-OK, so no `deps.nix`. But have you tried using `buildGoModule`?
+`buildGoPackage` is considered deprecated, just as other Go dependency management systems are considered deprecated by Google.
