@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxcfs: 3.1.2 -> 4.0.0
-Date: Sun, 08 Mar 2020 18:43:36 +0000
-Message-ID: <82070.patch.b99feeb269e0@nixpkgs.nixlore.dev>
-In-Reply-To: <82070@nixpkgs.nixlore.dev>
-References: <82070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: remove unnecessary attribute
+Date: Sun, 08 Mar 2020 19:06:20 +0000
+Message-ID: <82071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82070/commits/b99feeb269e074f92a799f524a5e49fbcb221ad5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82071
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lxcfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The default value when left unspecified is now false, so no need to state this explicitly.  No change to package hash and no rebuilds.
+https://github.com/NixOS/nixpkgs/issues/79975
 
-diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
-index 7acee410a4e7..15a3fa5f04ff 100644
---- a/pkgs/os-specific/linux/lxcfs/default.nix
-+++ b/pkgs/os-specific/linux/lxcfs/default.nix
-@@ -3,13 +3,13 @@
- 
- with stdenv.lib;
- stdenv.mkDerivation rec {
--  name = "lxcfs-3.1.2";
-+  name = "lxcfs-4.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "lxc";
-     repo = "lxcfs";
-     rev = name;
--    sha256 = "195skz6wc2gfcf99f1fz1yaw29ngzg9lphnkag7yxnk3ffbhv40s";
-+    sha256 = "0p9fl7zya65wsxg2vabdc0jrhw6mdz081cacd7np4zrppv16v6dx";
-   };
- 
-   nativeBuildInputs = [ pkgconfig help2man autoreconfHook ];
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = https://linuxcontainers.org/lxcfs;
-+    homepage = "https://linuxcontainers.org/lxcfs";
-     description = "FUSE filesystem for LXC";
-     license = licenses.asl20;
-     platforms = platforms.linux;
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82071
+base-commit: d008a348ac0ea05bf1e8382f397f7ec32bb62156
