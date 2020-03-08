@@ -1,34 +1,36 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dune: 2.3.1 -> 2.4.0
-Date: Sun, 08 Mar 2020 18:01:24 +0000
-Message-ID: <82069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dune: 2.3.1 -> 2.4.0
+Date: Sun, 08 Mar 2020 18:01:25 +0000
+Message-ID: <82069.patch.b95eba19b482@nixpkgs.nixlore.dev>
+In-Reply-To: <82069@nixpkgs.nixlore.dev>
+References: <82069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82069/commits/b95eba19b482079c3f51f46339332bdbb7c693ff
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/ocaml/dune/releases/tag/2.4.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @marsam @vbgl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82069
-base-commit: d008a348ac0ea05bf1e8382f397f7ec32bb62156
+ pkgs/development/tools/ocaml/dune/2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
+index 45a2a3123041..47e71c41568d 100644
+--- a/pkgs/development/tools/ocaml/dune/2.nix
++++ b/pkgs/development/tools/ocaml/dune/2.nix
+@@ -6,11 +6,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "dune";
+-  version = "2.3.1";
++  version = "2.4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+-    sha256 = "1jzm29z58l34kpqll9jcz5dkkhh36lncba1yb32ghknkvyfdvcxj";
++    sha256 = "096wp6aawgh1ffhbnjfxgakwqd02kfkz2i6m6cc040w1g554iw98";
+   };
+ 
+   buildInputs = [ ocaml findlib ];
