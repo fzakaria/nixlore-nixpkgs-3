@@ -1,64 +1,68 @@
-From: "royneary" <christian@ulrich.earth>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.git-bug: 0.6.0 -> 0.7.0
-Date: Sun, 08 Mar 2020 12:39:24 +0000
-Message-ID: <82050.patch.1cd54c9f36a5@nixpkgs.nixlore.dev>
-In-Reply-To: <82050@nixpkgs.nixlore.dev>
-References: <82050@nixpkgs.nixlore.dev>
+Subject: Re: haskell cabal multiple versions of same package
+Date: Sun, 08 Mar 2020 12:44:41 +0000
+Message-ID: <81889.c596201723@nixpkgs.nixlore.dev>
+In-Reply-To: <81889@nixpkgs.nixlore.dev>
+References: <81889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82050/commits/1cd54c9f36a5aa51b6028705a3e6e7bd40f2ca54
-X-GitHub-Login: royneary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81889#issuecomment-596201723
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to version 0.7.0. Includes switch to buildGoModule because Gopkg.toml
-has been removed upstream.
----
- .../git-and-tools/git-bug/default.nix         | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+@idontgetoutmuch Here's a nix file that I think you'll be able to use:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-index fa3970c4b158..ed0c8680d753 100644
---- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
-@@ -1,18 +1,20 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "git-bug";
--  version = "0.6.0";
--  rev = "fc568209f073b9d775a09e0dbb8289cf9e5749bf";
-+  version = "0.7.0";
-+  rev = "71580c41a931a1ad2c04682e0fd701661b716c95";
-   goPackagePath = "github.com/MichaelMure/git-bug";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "MichaelMure";
-     repo = "git-bug";
--    sha256 = "1s18lzip52qpf52ad6m20j306mr16vnwhz9f7rirsa6b7srmcgli";
-+    sha256 = "0mhqvcwa6y3hrrv88vbp22k7swzr8xw6ipm80gdpx85yp8j2wdkh";
-   };
- 
-+  modSha256 = "1cfn49cijiarzzczrpd28x1k7ib98xyzlvn3zghwk2ngfgiah3ld";
-+
-   buildFlagsArray = ''
-     -ldflags= 
-       -X ${goPackagePath}/commands.GitCommit=${rev}
-@@ -21,10 +23,9 @@ buildGoPackage rec {
-   '';
- 
-   postInstall = ''
--    cd go/src/${goPackagePath}
--    install -D -m 0644 misc/bash_completion/git-bug "$bin/etc/bash_completion.d/git-bug"
--    install -D -m 0644 misc/zsh_completion/git-bug "$bin/share/zsh/site-functions/git-bug"
--    install -D -m 0644 -t "$bin/share/man/man1" doc/man/*
-+    install -D -m 0644 misc/bash_completion/git-bug "$out/etc/bash_completion.d/git-bug"
-+    install -D -m 0644 misc/zsh_completion/git-bug "$out/share/zsh/site-functions/git-bug"
-+    install -D -m 0644 -t "$out/share/man/man1" doc/man/*
-   '';
- 
-   meta = with stdenv.lib; {
+```nix
+let
+  myHaskellPackageOverlay = self: super: {
+    myHaskellPackages = super.haskellPackages.override {
+      overrides = hself: hsuper: {
+        mkDerivation = args: hsuper.mkDerivation (args // {
+          doCheck = false;
+          doHaddock = false;
+          jailbreak = true;
+        });
+
+        random =
+          let
+            newRandomSrc = builtins.fetchGit {
+              url = "https://github.com/idontgetoutmuch/random.git";
+              rev = "023e812545d2fac849ae64058d64590a63d2fe89";
+              ref = "avoid-name-clash";
+            };
+          in
+          # you don't need dontCheck here because you already set it to false in the mkDerivation thing above
+          hself.callCabal2nix "random" newRandomSrc {};
+
+        splitmix =
+          let
+            splitmixSrc = builtins.fetchGit {
+              url = "https://github.com/idontgetoutmuch/splitmix-1.git";
+              rev = "1822b43149cd11ef4e5a0c1b2099b454cb0e6790";
+              ref = "master";
+            };
+          in
+          # no dontCheck or doJailbreak needed here either
+          hself.callCabal2nix "splitmix" splitmixSrc { };
+      };
+    };
+  };
+
+  src = builtins.fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/a81842b6994ce710ebad13303fde29438f610e8c.tar.gz";
+    sha256 = "0ch8mnx4iicsh8j6a2a6sgdshbgn6wxhzgf35pnq72avc9pdf2xi";
+  };
+
+  nixpkgs = import src { overlays = [ myHaskellPackageOverlay ]; };
+in
+nixpkgs.buildEnv {
+  name = "minimal";
+  paths = [ nixpkgs.myHaskellPackages.random-fu ];
+}
+```
+
+As far as I can tell, in the definition of `random`, you don't actually have to get `callCabal2nix` from a different Haskell package set.  In fact, I think this was the source of the error, since the random package ended up coming from a separate Haskell package set.
+
+(Although I think I might have been the one that suggested this to you in another issue.  Maybe that was a mistake?  It looks like here using `callCabal2nix` from this same package set doesn't cause any problems.)
