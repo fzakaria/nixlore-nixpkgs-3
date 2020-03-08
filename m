@@ -1,44 +1,31 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] persistent-mysql: fix build
-Date: Sun, 08 Mar 2020 19:25:28 +0000
-Message-ID: <82072.patch.fe4741ae6313@nixpkgs.nixlore.dev>
-In-Reply-To: <82072@nixpkgs.nixlore.dev>
-References: <82072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] capitaine-cursors: 3 -> 4
+Date: Sun, 08 Mar 2020 19:27:10 +0000
+Message-ID: <82073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82072/commits/fe4741ae63135cd3e5577462f629917e7770b456
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82073
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests need a running mysql instance, so disable them
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix     | 2 --
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1fec29f20379..f113f5204453 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1468,4 +1468,6 @@ self: super: {
-   # haskell-ci-0.8 needs cabal-install-parsers ==0.1, but we have 0.2.
-   haskell-ci = doJailbreak super.haskell-ci;
- 
-+  persistent-mysql = dontCheck super.persistent-mysql;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1f497c34464b..4b1724aef130 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -185456,8 +185456,6 @@ self: {
-        ];
-        description = "Backend for the persistent library using MySQL database server";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "persistent-mysql-haskell" = callPackage
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82073
+base-commit: 5e8c897901bdc856dec4229ea03eed2be389ab3d
