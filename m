@@ -1,46 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extremetuxracer: 0.7.5 -> 0.8.0
-Date: Sun, 08 Mar 2020 08:16:07 +0000
-Message-ID: <82039.patch.e7e4bcba3512@nixpkgs.nixlore.dev>
-In-Reply-To: <82039@nixpkgs.nixlore.dev>
-References: <82039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/networkd: update configuration options
+Date: Sun, 08 Mar 2020 08:49:00 +0000
+Message-ID: <82026.c596181097@nixpkgs.nixlore.dev>
+In-Reply-To: <82026@nixpkgs.nixlore.dev>
+References: <82026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82039/commits/e7e4bcba351291f3cb6cfa5e0794a1c4fde6c8bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026#issuecomment-596181097
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/extremetuxracer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Awesome, it was on my todo list! (shame on me: I still use `extraConfig` for that part ><)
 
-diff --git a/pkgs/games/extremetuxracer/default.nix b/pkgs/games/extremetuxracer/default.nix
-index c7c618c0c189..1c0a47e4b617 100644
---- a/pkgs/games/extremetuxracer/default.nix
-+++ b/pkgs/games/extremetuxracer/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.7.5";
-+  version = "0.8.0";
-   pname = "extremetuxracer";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/extremetuxracer/etr-${version}.tar.xz";
--    sha256 = "1ly63316c07i0gyqqmyzsyvygsvygn0fpk3bnbg25fi6li99rlsg";
-+    sha256 = "05ysaxvsgps9fxc421kdifsxmc1sn6n79cjaa0k0i3fs9qqrja2b";
-   };
- 
-   buildInputs = [
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-       ExtremeTuxRacer - Tux lies on his belly and accelerates down ice slopes.
-     '';
-     license = stdenv.lib.licenses.gpl2Plus;
--    homepage = https://sourceforge.net/projects/extremetuxracer/;
-+    homepage = "https://sourceforge.net/projects/extremetuxracer/";
-     maintainers = with stdenv.lib.maintainers; [ ];
-     platforms = with stdenv.lib.platforms; linux;
-   };
+One thing though: the systemd configuration parser won't error when encountering some unknown keys. That's kind of an issue when we'll update systemd and a key has been removed/renamed. The module could silently break.
+
+One way to mitigate that problem is to add some nixos tests and check that each networkd directive has indeed been applied to a test network. We started doing that in nixos/tests/systemd-networkd.nix.
+
+Do you plan to add some tests for the RA/DHCPv6 setup? If you don't, could you please wait for me to add some RA-related tests before merging that?
