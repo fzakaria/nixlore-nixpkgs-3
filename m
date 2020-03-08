@@ -1,17 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: obfuscate stateVersion to discourage modification
-Date: Sat, 07 Mar 2020 22:25:30 +0000
-Message-ID: <80907.c596143602@nixpkgs.nixlore.dev>
-In-Reply-To: <80907@nixpkgs.nixlore.dev>
-References: <80907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gtk: init
+Date: Sun, 08 Mar 2020 09:06:49 +0000
+Message-ID: <80865.rc389349980@nixpkgs.nixlore.dev>
+In-Reply-To: <80865.rc382974199@nixpkgs.nixlore.dev>
+References: <80865@nixpkgs.nixlore.dev> <80865.rc382974199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80907#issuecomment-596143602
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80865#discussion_r389349980
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil My idea was that the `init-version` file handling would be done entirely at activation time, which would happen on the deployed machine in the case of nixops. If the file is missing the script writes the value of `stateVersion` to it. If it exists, the script reads the file content and checks it against the current value of `stateVersion` and errors out if they differ. If the configuration contains `i.really.know.what.stateVersion.does = true` then this check would be omitted from the activation script.
+> diff --git a/nixos/modules/config/gtk/gtk.nix b/nixos/modules/config/gtk/gtk.nix
+> @@ -0,0 +1,160 @@
+> [...]
+> +        type = types.str;
+> +      };
+> +    };
+> +  };
+> +  themeType = types.submodule {
+> +    options = {
+> +      package = mkOption {
+> +        internal = true;
 
-Note, this is just a half baked idea that I have no plan of implementing anywhere but have as a backup plan in case I start getting inundated with complaints related to `stateVersion`. It is my "nuke it from orbit" plan 🙂
+@Infinisil the package for option may be already provided in other place, for e.g. in `qt` module or it maybe a common font. There is no reason to force user set package for every option here.
