@@ -1,45 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn: 1.22.0 -> 1.22.2
-Date: Sun, 08 Mar 2020 02:27:17 +0000
-Message-ID: <82031.patch.dac3a7e3f934@nixpkgs.nixlore.dev>
-In-Reply-To: <82031@nixpkgs.nixlore.dev>
-References: <82031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.rtl88x2bu: init at 2020-03-05
+Date: Sun, 08 Mar 2020 03:07:19 +0000
+Message-ID: <82032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82031/commits/dac3a7e3f9345dc8ea1dbdae69d9339648956409
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82032
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yarn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+This got my TP-Link Archer T3U working on 19.09. Also seems to build fine with newer kernels. Not sure how we'll know if/when upstream gets support, or whether that's even a possibility.
 
-diff --git a/pkgs/development/tools/yarn/default.nix b/pkgs/development/tools/yarn/default.nix
-index daf46ec48967..9db4472f6720 100644
---- a/pkgs/development/tools/yarn/default.nix
-+++ b/pkgs/development/tools/yarn/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yarn";
--  version = "1.22.0";
-+  version = "1.22.2";
- 
-   src = fetchzip {
-     url = "https://github.com/yarnpkg/yarn/releases/download/v${version}/yarn-v${version}.tar.gz";
--    sha256 = "0hbsdbrqx5xhr171ik862v51xwjzbfncic92pgbnhnlmxy2y974x";
-+    sha256 = "1av52k5hl7xylxz5c0h64akz6ccd1vm64v0pzmny1661pbihiwp5";
-   };
- 
-   buildInputs = [ nodejs ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://yarnpkg.com/;
-+    homepage = "https://yarnpkg.com/";
-     description = "Fast, reliable, and secure dependency management for javascript";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ offline screendriver ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82032
+base-commit: b084cf2d3096cd600d0d4d21c733bdb78646ee9a
