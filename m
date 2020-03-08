@@ -1,103 +1,35 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] OCaml: default to version 4.08
-Date: Sun, 08 Mar 2020 17:16:46 +0000
-Message-ID: <82064.patch.e38800ae8676@nixpkgs.nixlore.dev>
-In-Reply-To: <82064@nixpkgs.nixlore.dev>
-References: <82064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] glibc: provide fallback for kernels with missing prlimit64
+Date: Sun, 08 Mar 2020 17:21:16 +0000
+Message-ID: <82065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82064/commits/e38800ae8676e5351d7be66d74a0f9db8b8ed515
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82065
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix   | 20 +++++++++++++++-----
- pkgs/top-level/ocaml-packages.nix |  2 +-
- 2 files changed, 16 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10ac2304b152..9ae5909ddfdb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4535,6 +4535,7 @@ in
- 
-   liquidsoap = callPackage ../tools/audio/liquidsoap/full.nix {
-     ffmpeg = ffmpeg-full;
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
-   };
- 
-   lksctp-tools = callPackage ../os-specific/linux/lksctp-tools { };
-@@ -8341,7 +8342,9 @@ in
- 
-   fsharp41 = callPackage ../development/compilers/fsharp41 { mono = mono6; };
- 
--  fstar = callPackage ../development/compilers/fstar { };
-+  fstar = callPackage ../development/compilers/fstar {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
-+  };
- 
-   dotnetPackages = recurseIntoAttrs (callPackage ./dotnet-packages.nix {});
- 
-@@ -10144,6 +10147,7 @@ in
-   fffuu = haskell.lib.justStaticExecutables (haskellPackages.callPackage ../tools/misc/fffuu { });
- 
-   flow = callPackage ../development/tools/analysis/flow {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
- 
-@@ -21693,7 +21697,7 @@ in
- 
-   stalonetray = callPackage ../applications/window-managers/stalonetray {};
- 
--  inherit (ocamlPackages) stog;
-+  inherit (ocaml-ng.ocamlPackages_4_07) stog;
- 
-   stp = callPackage ../applications/science/logic/stp { };
- 
-@@ -24379,7 +24383,9 @@ in
- 
-   abc-verifier = callPackage ../applications/science/logic/abc {};
- 
--  abella = callPackage ../applications/science/logic/abella {};
-+  abella = callPackage ../applications/science/logic/abella {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
-+  };
- 
-   acgtk = callPackage ../applications/science/logic/acgtk {};
- 
-@@ -24387,7 +24393,9 @@ in
- 
-   aspino = callPackage ../applications/science/logic/aspino {};
- 
--  beluga = callPackage ../applications/science/logic/beluga { };
-+  beluga = callPackage ../applications/science/logic/beluga {
-+    ocamlPackages = ocaml-ng.ocamlPackages_4_07;
-+  };
- 
-   boogie = dotnetPackages.Boogie;
- 
-@@ -24735,7 +24743,9 @@ in
-   golly = callPackage ../applications/science/misc/golly { wxGTK = wxGTK30; };
-   golly-beta = callPackage ../applications/science/misc/golly/beta.nix { wxGTK = wxGTK30; };
- 
--  megam = callPackage ../applications/science/misc/megam { };
-+  megam = callPackage ../applications/science/misc/megam {
-+    inherit (ocaml-ng.ocamlPackages_4_07) ocaml;
-+  };
- 
-   netlogo = callPackage ../applications/science/misc/netlogo { };
- 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0a3cbc6f1c3a..e8a6bc21035b 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1229,5 +1229,5 @@ in let inherit (pkgs) callPackage; in rec
- 
-   ocamlPackages_latest = ocamlPackages_4_10;
- 
--  ocamlPackages = ocamlPackages_4_07;
-+  ocamlPackages = ocamlPackages_4_08;
- }
+#80961 has landed on master. This provides its backport to 20.03.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - other Linux distributions
+      - [x] RHEL6-like
+      - [x] RHEL7-like
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82065
+base-commit: e544e03110063eee62ca1f1b407c4f7e0739c432
