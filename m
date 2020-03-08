@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanod | nixos/nanod: init at 20.0
-Date: Sun, 08 Mar 2020 13:09:54 +0000
-Message-ID: <80161.r370827609@nixpkgs.nixlore.dev>
-In-Reply-To: <80161@nixpkgs.nixlore.dev>
-References: <80161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-bootstrap-tools: add libssp to allow stack protector to work
+Date: Sun, 08 Mar 2020 16:10:38 +0000
+Message-ID: <80497.c596221940@nixpkgs.nixlore.dev>
+In-Reply-To: <80497@nixpkgs.nixlore.dev>
+References: <80497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80161#pullrequestreview-370827609
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80497#issuecomment-596221940
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Also it's unclear to me how to choose between `*.a` and `*.so` for bootGCC libs; static ones seem safer if they work, with respect to the risk of retaining references when using the resulting boodstrap tools... so +1 for choosing that here.
 
-Thanks for your contribution to nixpkgs! I'm glad you want to join the maintainer team. I've left some comments which I hope are helpful.
-
-I hope I can convince @mmahut to take a quick look at this too. I'm pretty sure crypto stuff is his cup of tea, and I'm out of my element here.
+I originally tried adding the .so, and it resulted in a reference to the bootstrap tools. From what I can tell, GCC normally prefers the static library anyway, even if both are available.
