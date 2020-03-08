@@ -1,18 +1,19 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
-Date: Sun, 08 Mar 2020 16:16:12 +0000
-Message-ID: <80719.c596222541@nixpkgs.nixlore.dev>
-In-Reply-To: <80719@nixpkgs.nixlore.dev>
-References: <80719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: add override/merging capabilities from the module system to the `nixpkgs.config` option
+Date: Sun, 08 Mar 2020 16:22:36 +0000
+Message-ID: <80582.c596223297@nixpkgs.nixlore.dev>
+In-Reply-To: <80582@nixpkgs.nixlore.dev>
+References: <80582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#issuecomment-596222541
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80582#issuecomment-596223297
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c 
-> If upstream doesn't provide a nicely named version tag for releases.
+What we need here is a new module system feature. Being able to define unspecified options is more generally useful. For example
+ - as an upgrade path from `types.attrsOf types.unspecified` to `types.submoduleWith`
+ - as a better `extraConfig` https://github.com/NixOS/rfcs/pull/42. @Infinisil 
 
-But it does -> The [v3.3.0 tag](https://github.com/potassco/clingcon/tree/v3.3.0) points exactly to the [desired revision d36fd](https://github.com/potassco/clingcon/commit/d36fd87c8937b0ae2b39593aab26f3eb717749d3).
+By supporting it in the module system, we don't have to maintain one or more hacky reimplementations of this feature.
