@@ -1,33 +1,64 @@
-From: "royneary" <royneary@users.noreply.github.com>
+From: "royneary" <christian@ulrich.earth>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.git-bug: 0.6.0 -> 0.7.0
-Date: Sun, 08 Mar 2020 12:39:23 +0000
-Message-ID: <82050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.git-bug: 0.6.0 -> 0.7.0
+Date: Sun, 08 Mar 2020 12:39:24 +0000
+Message-ID: <82050.patch.1cd54c9f36a5@nixpkgs.nixlore.dev>
+In-Reply-To: <82050@nixpkgs.nixlore.dev>
+References: <82050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82050/commits/1cd54c9f36a5aa51b6028705a3e6e7bd40f2ca54
 X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Update to version 0.7.0. Includes switch to buildGoModule because Gopkg.toml
 has been removed upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82050
-base-commit: d7a68e9bce3ceb302aa12e4339cce119575cbd33
+ .../git-and-tools/git-bug/default.nix         | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
+index fa3970c4b158..ed0c8680d753 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-bug/default.nix
+@@ -1,18 +1,20 @@
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "git-bug";
+-  version = "0.6.0";
+-  rev = "fc568209f073b9d775a09e0dbb8289cf9e5749bf";
++  version = "0.7.0";
++  rev = "71580c41a931a1ad2c04682e0fd701661b716c95";
+   goPackagePath = "github.com/MichaelMure/git-bug";
+ 
+   src = fetchFromGitHub {
+     inherit rev;
+     owner = "MichaelMure";
+     repo = "git-bug";
+-    sha256 = "1s18lzip52qpf52ad6m20j306mr16vnwhz9f7rirsa6b7srmcgli";
++    sha256 = "0mhqvcwa6y3hrrv88vbp22k7swzr8xw6ipm80gdpx85yp8j2wdkh";
+   };
+ 
++  modSha256 = "1cfn49cijiarzzczrpd28x1k7ib98xyzlvn3zghwk2ngfgiah3ld";
++
+   buildFlagsArray = ''
+     -ldflags= 
+       -X ${goPackagePath}/commands.GitCommit=${rev}
+@@ -21,10 +23,9 @@ buildGoPackage rec {
+   '';
+ 
+   postInstall = ''
+-    cd go/src/${goPackagePath}
+-    install -D -m 0644 misc/bash_completion/git-bug "$bin/etc/bash_completion.d/git-bug"
+-    install -D -m 0644 misc/zsh_completion/git-bug "$bin/share/zsh/site-functions/git-bug"
+-    install -D -m 0644 -t "$bin/share/man/man1" doc/man/*
++    install -D -m 0644 misc/bash_completion/git-bug "$out/etc/bash_completion.d/git-bug"
++    install -D -m 0644 misc/zsh_completion/git-bug "$out/share/zsh/site-functions/git-bug"
++    install -D -m 0644 -t "$out/share/man/man1" doc/man/*
+   '';
+ 
+   meta = with stdenv.lib; {
