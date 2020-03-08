@@ -1,15 +1,21 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xxHash: 0.7.2 -> 0.7.3
-Date: Sun, 08 Mar 2020 17:10:24 +0000
-Message-ID: <81862.merged.1583687424@nixpkgs.nixlore.dev>
-In-Reply-To: <81862@nixpkgs.nixlore.dev>
-References: <81862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-codereview: init at 2020-01-15
+Date: Sun, 08 Mar 2020 17:16:59 +0000
+Message-ID: <81966.rc389388423@nixpkgs.nixlore.dev>
+In-Reply-To: <81966.rc389350401@nixpkgs.nixlore.dev>
+References: <81966@nixpkgs.nixlore.dev> <81966.rc389350401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81862
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81966#discussion_r389388423
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d008a348ac0ea05bf1e8382f397f7ec32bb62156.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix b/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
+> @@ -0,0 +1,21 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage {
+
+OK, so no `deps.nix`. But have you tried using `buildGoModule`?
