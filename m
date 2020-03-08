@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ymeister" <ymeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] java-service-wrapper: 3.5.42 -> 3.5.43
-Date: Sun, 08 Mar 2020 13:11:26 +0000
-Message-ID: <82053.patch.ff54badc6168@nixpkgs.nixlore.dev>
-In-Reply-To: <82053@nixpkgs.nixlore.dev>
-References: <82053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
+Date: Sun, 08 Mar 2020 13:12:18 +0000
+Message-ID: <82003.rc389368133@nixpkgs.nixlore.dev>
+In-Reply-To: <82003.rc389350031@nixpkgs.nixlore.dev>
+References: <82003@nixpkgs.nixlore.dev> <82003.rc389350031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82053/commits/ff54badc616887c9823cf81a89981d3ed5dde791
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389368133
+X-GitHub-Login: ymeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/java-service-wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    sha256 = "1w3g9q5z3nrn3mwdhaq6zsg0jila8d102dgwgrhj9vfx58apsvli";
+> +  };
+> +
+> +  buildInputs = [ alsaLib ];
+> +
+> +  makeFlags = [ "DESTDIR=$(out)" ];
+> +
+> +  patches = [ ./makefile.patch ./false_error.patch ./caps_9.x.patch ];
 
-diff --git a/pkgs/tools/system/java-service-wrapper/default.nix b/pkgs/tools/system/java-service-wrapper/default.nix
-index 512bb7341ca9..758942c05494 100644
---- a/pkgs/tools/system/java-service-wrapper/default.nix
-+++ b/pkgs/tools/system/java-service-wrapper/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "java-service-wrapper";
--  version = "3.5.42";
-+  version = "3.5.43";
- 
-   src = fetchurl {
-     url = "https://wrapper.tanukisoftware.com/download/${version}/wrapper_${version}_src.tar.gz";
--    sha256 = "1gi4zc7fhqm7rb1ajpnxx0n7ngpa06ja46mb5p65h025mz567ywd";
-+    sha256 = "19cx3854rk7b2056z8pvxnf4simsg5js7czsy2bys7jl6vh2x02b";
-   };
- 
-   buildInputs = [ jdk ];
+These patches are taken from arch linux AUR package "alsaequal".
+
+- "makefile.patch" adds executable permissions to resulting libraries and changes their destination directory from "usr/lib/alsa-lib" to "lib/alsa-lib" to better align with nixpkgs filesystem hierarchy.
+
+- "false_error.patch" fixes control port check, which resulted in false error.
+
+- "caps_9.x.patch" is due to name change of an "Eq" to "Eq10" method in version 9 of caps library.
