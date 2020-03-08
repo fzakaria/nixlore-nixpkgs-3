@@ -1,45 +1,16 @@
-From: "timds" <timds_pub@icloud.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saltine: fix build by disabling tests
-Date: Sun, 08 Mar 2020 10:05:18 +0000
-Message-ID: <82041.patch.6b2803a14fe1@nixpkgs.nixlore.dev>
-In-Reply-To: <82041@nixpkgs.nixlore.dev>
-References: <82041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_10: rc2 -> rc3
+Date: Sun, 08 Mar 2020 10:11:02 +0000
+Message-ID: <81819.c596188161@nixpkgs.nixlore.dev>
+In-Reply-To: <81819@nixpkgs.nixlore.dev>
+References: <81819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82041/commits/6b2803a14fe1ea9abfc726f13ad6580e934cf55f
-X-GitHub-Login: timds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81819#issuecomment-596188161
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests fail to compile because of a missing module but would
-otherwise be fine.
----
- pkgs/development/haskell-modules/configuration-common.nix       | 1 +
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3f28ebebd224..1fec29f20379 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -376,6 +376,7 @@ self: super: {
-   Rlang-QQ = dontCheck super.Rlang-QQ;
-   safecopy = dontCheck super.safecopy;
-   sai-shape-syb = dontCheck super.sai-shape-syb;
-+  saltine = dontCheck super.saltine; # https://github.com/tel/saltine/pull/56
-   scp-streams = dontCheck super.scp-streams;
-   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
-   sdl2-ttf = dontCheck super.sdl2-ttf; # as of version 0.2.1, the test suite requires user intervention
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3895e489bf59..3e65ee728f1b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8979,7 +8979,6 @@ broken-packages:
-   - sajson
-   - salak-toml
-   - Salsa
--  - saltine
-   - saltine-quickcheck
-   - salvia
-   - salvia-demo
+@ggreif LGTM. It compiles without problems and polly is only available for the polly-variant.
+Moving to the monorepository layout is in my opinion a good idea, but out of scope for this change.
