@@ -1,33 +1,26 @@
-From: "ymeister" <ymeister@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
-Date: Sun, 08 Mar 2020 13:12:18 +0000
-Message-ID: <82003.rc389368133@nixpkgs.nixlore.dev>
-In-Reply-To: <82003.rc389350031@nixpkgs.nixlore.dev>
-References: <82003@nixpkgs.nixlore.dev> <82003.rc389350031@nixpkgs.nixlore.dev>
+Subject: Re: security.acme timeout because services.nginx takes time to start
+Date: Sun, 08 Mar 2020 13:18:04 +0000
+Message-ID: <81842.c596204919@nixpkgs.nixlore.dev>
+In-Reply-To: <81842@nixpkgs.nixlore.dev>
+References: <81842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389368133
-X-GitHub-Login: ymeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81842#issuecomment-596204919
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    sha256 = "1w3g9q5z3nrn3mwdhaq6zsg0jila8d102dgwgrhj9vfx58apsvli";
-> +  };
-> +
-> +  buildInputs = [ alsaLib ];
-> +
-> +  makeFlags = [ "DESTDIR=$(out)" ];
-> +
-> +  patches = [ ./makefile.patch ./false_error.patch ./caps_9.x.patch ];
+> @arianvp Should adding to after what is already added to wants fix the issue?
 
-These patches are taken from arch linux AUR package "alsaequal".
+I'm scared that won't work. The lack of `after` here is very deliberate
 
-- "makefile.patch" adds executable permissions to resulting libraries and changes their destination directory from "usr/lib/alsa-lib" to "lib/alsa-lib" to better align with nixpkgs filesystem hierarchy.
+`nginx` pulls in `acme-selfsigned-${cert}.service` (Through `after=` and `wants=`) to create fake certs, as nginx crashes hard when certificate paths aren't present.  
+We want `nginx` to start up _before_ the acme challenge is initiated, as nginx is responsible for serving the `acme-challenge` director to complete it. If `acme-${cert}` starts before nginx, it will always fail.
 
-- "false_error.patch" fixes control port check, which resulted in false error.
 
-- "caps_9.x.patch" is due to name change of an "Eq" to "Eq10" method in version 9 of caps library.
+It's all a bit mind-boggling and the dependencies are a bit complicated. I wish it was a bit more simpler too.
+
+
+However; isn't what we want here `Before=` instead?  We want to guarentee that `nginx` is running _before_ the certificate request is fired off.  So adding a   `Before=acme-${cert}.service` to `nginx.service` might work? I'll see if that fixes it..
