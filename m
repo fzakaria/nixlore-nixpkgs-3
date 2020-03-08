@@ -1,15 +1,15 @@
-From: "eamsden" <eamsden@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_6.compiler-rt: Backport cross-compilation fixes...
-Date: Fri, 06 Mar 2020 18:36:00 +0000
-Message-ID: <61500.closed.1583519760@nixpkgs.nixlore.dev>
-In-Reply-To: <61500@nixpkgs.nixlore.dev>
-References: <61500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
+Date: Sun, 08 Mar 2020 20:32:14 +0000
+Message-ID: <61253.c596249164@nixpkgs.nixlore.dev>
+In-Reply-To: <61253@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61500
-X-GitHub-Login: eamsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-596249164
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@tbenst Does this build with https://github.com/NixOS/nixpkgs/pull/81922 now?
