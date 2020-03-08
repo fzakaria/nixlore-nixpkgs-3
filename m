@@ -1,17 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dynamic libraries are not linked in ghci when using `nix-shell --run cabal new-repl`
-Date: Sat, 07 Mar 2020 14:14:58 +0000
-Message-ID: <56860.c596092804@nixpkgs.nixlore.dev>
-In-Reply-To: <56860@nixpkgs.nixlore.dev>
-References: <56860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkchromecast: init at 0.3.8.1
+Date: Sun, 08 Mar 2020 00:14:13 +0000
+Message-ID: <57033.c596151139@nixpkgs.nixlore.dev>
+In-Reply-To: <57033@nixpkgs.nixlore.dev>
+References: <57033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56860#issuecomment-596092804
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/57033#issuecomment-596151139
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I use:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`cabal configure $(tr <<< "$NIX_LDFLAGS" ' ' '\n' | sed  's|-L|--extra-lib-dirs=|;t;d')`
+https://discourse.nixos.org/t/prs-already-reviewed/2617/110
