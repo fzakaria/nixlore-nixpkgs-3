@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.15.2 -> 1.15.3
-Date: Sun, 08 Mar 2020 16:02:15 +0000
-Message-ID: <82060.patch.57cbcbc542ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.15.2 -> 1.15.3
+Date: Sun, 08 Mar 2020 16:12:22 +0000
+Message-ID: <82060.c596222137@nixpkgs.nixlore.dev>
 In-Reply-To: <82060@nixpkgs.nixlore.dev>
 References: <82060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82060/commits/57cbcbc542cee4945be4c0e7e777c274e0eda205
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82060#issuecomment-596222137
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 2c84379aa8e5..42bd20e92947 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "libinput";
--  version = "1.15.2";
-+  version = "1.15.3";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${pname}-${version}.tar.xz";
--    sha256 = "0ivpb4sghl80cs7jg3xrs53kckif6wy81cny3a8mry94nszky74p";
-+    sha256 = "0kb9i1xav8hmrl6g0qdq7jii589i9sjjrbh43fsc5284smyl44jv";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+The news, so should mostly be bug fixes:
+> libinput 1.15.3 is now available. The main change here is an end to the
+regressions we've seen since 1.15.1 caused by the code to adjust the slot
+count. This code had side-effects on multiple devices (including identifying
+an issue in libevdev) but since it's only needed on serial ALPS devices, it
+is now restricted to ALPS devices only.
+> 
+> Two coverity fixes, some minor fixes with libinput record/replay and a fix
+for the test suite. Everything else is CI-related.
