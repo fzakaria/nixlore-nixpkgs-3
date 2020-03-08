@@ -1,23 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
-Date: Sun, 08 Mar 2020 17:56:00 +0000
-Message-ID: <81940.rc389391419@nixpkgs.nixlore.dev>
-In-Reply-To: <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
-References: <81940@nixpkgs.nixlore.dev> <81940.patch.641b94bdd0b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbeams: init at 1.0.3
+Date: Sun, 08 Mar 2020 18:00:24 +0000
+Message-ID: <82007.rc389391705@nixpkgs.nixlore.dev>
+In-Reply-To: <82007.patch.2e9cfaf3cf16@nixpkgs.nixlore.dev>
+References: <82007@nixpkgs.nixlore.dev> <82007.patch.2e9cfaf3cf16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r389391419
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82007#discussion_r389391705
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -21,6 +21,17 @@ let
->    installOptions =
->      "${mysqldOptions} ${lib.optionalString isMysqlAtLeast57 "--insecure"}";
->  
-> +  # slight modification of lib.generators.mkKeyValueDefault: bit of a hack until lib.generators.toINI supports lists
-> +  mkKeyValueMysql = {
+> diff --git a/pkgs/misc/cbeams/default.nix b/pkgs/misc/cbeams/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    sed -i "s/docopt==0.6.1/docopt/; s/blessings==1.6/blessings/" setup.py
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tartley/cbeams";
+> +    description = "I've seen things you people wouldn't believe.";
 
-@Infinisil what are the chances `toINI` is going to get list handling built right in?
+Descriptions should be descriptive. Even people familiar with the quote won't be able to tell what this is about. Check [Repology](https://repology.org/project/python:cbeams/information) for example.
