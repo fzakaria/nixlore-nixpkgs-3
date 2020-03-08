@@ -1,35 +1,71 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Aaron Janse" <aaron@ajanse.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyctl: init at 0.0.102
-Date: Sun, 08 Mar 2020 22:40:18 +0000
-Message-ID: <82079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyctl: init at 0.0.102
+Date: Sun, 08 Mar 2020 22:40:19 +0000
+Message-ID: <82079.patch.b862939683da@nixpkgs.nixlore.dev>
+In-Reply-To: <82079@nixpkgs.nixlore.dev>
+References: <82079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82079/commits/b862939683da629340a35c80d51f895feca68454
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`flyctl` is a tool for a platform ([fly.io](https://fly.io)) very similar to [now.sh](https://now.sh). I am in no way affiliated with fly.io apart from being a very happy user.
-
-I tested this derivation by using it to setup a fully working fly.io service.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82079
-base-commit: 508a2c684964b66d4c3e56c912b0dd52248abd04
+ pkgs/development/web/flyctl/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/web/flyctl/default.nix
+
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+new file mode 100644
+index 000000000000..85165d501d97
+--- /dev/null
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -0,0 +1,32 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "flyctl";
++  version = "0.0.102";
++
++  src = fetchFromGitHub {
++    owner = "superfly";
++    repo = "flyctl";
++    rev = "v${version}";
++    sha256 = "181j248i8j9g7kz5krg0bkbxkvmcwpz2vlknii5q3dy7yhgg19h3";
++  };
++
++  preBuild = ''
++    go generate ./...
++  '';
++
++  preFixup = ''
++    rm $out/bin/doc
++    rm $out/bin/helpgen
++  '';
++
++  modSha256 = "1mqkc7hnavvpbqar9f1d2vnm47p4car9abnk2ikyf27jr5glwmsd";
++
++  meta = with lib; {
++    description = "Command line tools for fly.io services";
++    homepage = "https://fly.io/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ aaronjanse ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0274ef06ac6..60521450d2c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8002,6 +8002,8 @@ in
+   };
+   fasm-bin = callPackage ../development/compilers/fasm/bin.nix { };
+ 
++  flyctl = callPackage ../development/web/flyctl { };
++
+   fpc = callPackage ../development/compilers/fpc { };
+ 
+   gambit = callPackage ../development/compilers/gambit { stdenv = gccStdenv; };
