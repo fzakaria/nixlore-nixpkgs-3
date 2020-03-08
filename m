@@ -1,29 +1,87 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] OCaml: default to version 4.08
-Date: Sun, 08 Mar 2020 17:16:39 +0000
-Message-ID: <82064@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/7]_ocamlPackages.sedlex=5F2:_fix_build_with_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
+Date: Sun, 08 Mar 2020 17:16:40 +0000
+Message-ID: <82064.patch.d2281c626162@nixpkgs.nixlore.dev>
+In-Reply-To: <82064@nixpkgs.nixlore.dev>
+References: <82064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82064/commits/d2281c626162a623758f6df388294fef5a32c4e2
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82064
-base-commit: d008a348ac0ea05bf1e8382f397f7ec32bb62156
+ pkgs/development/ocaml-modules/sedlex/2.nix | 26 +++++++--------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/sedlex/2.nix b/pkgs/development/ocaml-modules/sedlex/2.nix
+index 09390a27343f..26c35b983392 100644
+--- a/pkgs/development/ocaml-modules/sedlex/2.nix
++++ b/pkgs/development/ocaml-modules/sedlex/2.nix
+@@ -1,16 +1,15 @@
+-{ stdenv
++{ lib
+ , fetchFromGitHub
+ , fetchurl
++, buildDunePackage
+ , ocaml
+-, dune
+-, findlib
+ , gen
+ , ppx_tools_versioned
+ , ocaml-migrate-parsetree
+ , uchar
+ }:
+ 
+-if stdenv.lib.versionOlder ocaml.version "4.02.3"
++if lib.versionOlder ocaml.version "4.02.3"
+ then throw "sedlex is not available for OCaml ${ocaml.version}"
+ else
+ 
+@@ -28,8 +27,8 @@ let
+     sha256 = "0gsb1jpj3mnqbjgbavi4l95gl6g4agq58j82km22fdfg63j3w3fk";
+   };
+ in
+-stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-sedlex-${version}";
++buildDunePackage rec {
++  pname = "sedlex";
+   version = "2.1";
+ 
+   src = fetchFromGitHub {
+@@ -39,7 +38,7 @@ stdenv.mkDerivation rec {
+     sha256 = "05f6qa8x3vhpdz1fcnpqk37fpnyyq13icqsk2gww5idjnh6kng26";
+   };
+ 
+-  buildInputs = [ ocaml findlib dune ppx_tools_versioned ocaml-migrate-parsetree ];
++  buildInputs = [ ppx_tools_versioned ocaml-migrate-parsetree ];
+ 
+   propagatedBuildInputs = [ gen uchar ];
+ 
+@@ -49,21 +48,14 @@ stdenv.mkDerivation rec {
+     ln -s ${PropList} src/generator/data/PropList.txt
+   '';
+ 
+-  buildFlags = [ "build" ];
+-
+-  installPhase = ''
+-    make INSTALL_ARGS="--prefix=$out --libdir=$OCAMLFIND_DESTDIR" install
+-  '';
+-
+-  createFindlibDestdir = true;
++  doCheck = true;
+ 
+   dontStrip = true;
+ 
+   meta = {
+     homepage = https://github.com/ocaml-community/sedlex;
+     description = "An OCaml lexer generator for Unicode";
+-    license = stdenv.lib.licenses.mit;
+-    inherit (ocaml.meta) platforms;
+-    maintainers = [ stdenv.lib.maintainers.marsam ];
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.marsam ];
+   };
+ }
