@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: add override/merging capabilities from the module system to the `nixpkgs.config` option
-Date: Sun, 08 Mar 2020 16:30:06 +0000
-Message-ID: <80582.c596224025@nixpkgs.nixlore.dev>
-In-Reply-To: <80582@nixpkgs.nixlore.dev>
-References: <80582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
+Date: Sun, 08 Mar 2020 17:03:57 +0000
+Message-ID: <80719.c596227333@nixpkgs.nixlore.dev>
+In-Reply-To: <80719@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80582#issuecomment-596224025
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#issuecomment-596227333
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By supporting it in the module system, we don't have to maintain one or more hacky reimplementations of this feature.
-
-So you're basically suggesting that this should be made generally useful, right? I don't see a problem with it, I kept it in the `nixpkgs`-module for now as a POC :)
+Then it is better to use this tag in `rev`
