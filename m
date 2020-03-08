@@ -1,31 +1,73 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "dawidsowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] capitaine-cursors: 3 -> 4
-Date: Sun, 08 Mar 2020 19:27:10 +0000
-Message-ID: <82073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] capitaine-cursors: 3 -> 4
+Date: Sun, 08 Mar 2020 19:27:11 +0000
+Message-ID: <82073.patch.14c9441a28df@nixpkgs.nixlore.dev>
+In-Reply-To: <82073@nixpkgs.nixlore.dev>
+References: <82073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82073/commits/14c9441a28df2ea5133659e4ba677c9deec73c97
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82073
-base-commit: 5e8c897901bdc856dec4229ea03eed2be389ab3d
+ pkgs/data/icons/capitaine-cursors/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/data/icons/capitaine-cursors/default.nix b/pkgs/data/icons/capitaine-cursors/default.nix
+index 46d6c1a731ec..09491b904ef1 100644
+--- a/pkgs/data/icons/capitaine-cursors/default.nix
++++ b/pkgs/data/icons/capitaine-cursors/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchFromGitHub
+-, inkscape, xcursorgen }:
++, inkscape, xcursorgen, bc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "capitaine-cursors";
+-  version = "3";
++  version = "4";
+ 
+   src = fetchFromGitHub {
+     owner = "keeferrourke";
+     repo = pname;
+     rev = "r${version}";
+-    sha256 = "0pnfbmrn9nv8pryv6cbjcq5hl9366hzvz1kd8vsdkgb2nlfv5gdv";
++    sha256 = "0652ydy73x29z7wc6ccyqihmfg4bk0ksl7yryycln6c7i0iqfmc9";
+   };
+ 
+   postPatch = ''
+@@ -19,24 +19,27 @@ stdenv.mkDerivation rec {
+   buildInputs  =[
+     inkscape
+     xcursorgen
++    bc
+   ];
+ 
+   buildPhase = ''
++    for variant in dark light ; do
+     # https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/emojione/default.nix#L16
+-    HOME="$NIX_BUILD_ROOT" ./build.sh
++      HOME="$NIX_BUILD_ROOT" ./build.sh --max-dpi xhd --type $variant
++    done
+   '';
+ 
+   installPhase = ''
+     install -dm 0755 $out/share/icons
+-    cp -pr dist $out/share/icons/capitaine-cursors
+-    cp -pr dist-white $out/share/icons/capitaine-cursors-white
++    cp -pr dist/dark $out/share/icons/capitaine-cursors
++    cp -pr dist/light $out/share/icons/capitaine-cursors-white
+   '';
+ 
+   meta = with stdenv.lib; {
+     description = ''
+       An x-cursor theme inspired by macOS and based on KDE Breeze
+     '';
+-    homepage = https://github.com/keeferrourke/capitaine-cursors;
++    homepage = "https://github.com/keeferrourke/capitaine-cursors";
+     license = licenses.lgpl3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [
