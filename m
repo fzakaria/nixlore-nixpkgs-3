@@ -1,17 +1,35 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-bootstrap-tools: add libssp to allow stack protector to work
-Date: Sun, 08 Mar 2020 16:10:38 +0000
-Message-ID: <80497.c596221940@nixpkgs.nixlore.dev>
-In-Reply-To: <80497@nixpkgs.nixlore.dev>
-References: <80497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Sun, 08 Mar 2020 17:27:09 +0000
+Message-ID: <80447.rc389389158@nixpkgs.nixlore.dev>
+In-Reply-To: <80447.rc389249622@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev> <80447.rc389249622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80497#issuecomment-596221940
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#discussion_r389389158
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also it's unclear to me how to choose between `*.a` and `*.so` for bootGCC libs; static ones seem safer if they work, with respect to the risk of retaining references when using the resulting boodstrap tools... so +1 for choosing that here.
+> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+> @@ -669,30 +669,43 @@ in {
+> [...]
+> +            ${pg.package}/bin/createdb \
+> +            --owner=${cfg.database_user} \
+> +            --encoding=UTF8 \
+> +            --lc-collate=C \
+> +            --lc-ctype=C \
+> +            --template=template0 \
+> +            ${cfg.database_name}
+> +          touch "${cfg.dataDir}/db-created"
 
-I originally tried adding the .so, and it resulted in a reference to the bootstrap tools. From what I can tell, GCC normally prefers the static library anyway, even if both are available.
+This PR is now open since 19 days and stalled because of @grahamc 's opinion on `ensureDatabases`. 
+
+> I would prefer to not see this part of this PR merge.
+-- @grahamc 
+
+This is clearly resolved. We cannot guarantee the state of postgresql. State may change outside of Nix's control, whether we like it or not. We will and should not solve this issue here.
+Can we please get this into master and backport this to 19.09 already?
+
+@Ma27 I will ping you concerning the SQL stanza.
