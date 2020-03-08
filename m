@@ -1,47 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "boi4" <boi4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-driver: 19.3.0 -> 19.4.0r
-Date: Sun, 08 Mar 2020 11:51:56 +0000
-Message-ID: <82046.patch.efc919ad3a70@nixpkgs.nixlore.dev>
-In-Reply-To: <82046@nixpkgs.nixlore.dev>
-References: <82046@nixpkgs.nixlore.dev>
+Subject: vscode-with-extensions: invalid extension path when using VSCodium
+Date: Sun, 08 Mar 2020 11:52:34 +0000
+Message-ID: <82047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82046/commits/efc919ad3a70fab52384e64861af32e452e1a91f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82047
+X-GitHub-Login: boi4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-driver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+When using https://nixos.wiki/wiki/VSCodium to install VSCodium with extensions, VSCodium is not able to start.
+The reason behind this is, that the extension path in the wrapper is false and VSCode will try to create the extension directory in a read-only filesystem.
+```
+~ % cat $(which codium)
+#! /nix/store/8gy2bmpz3qawxr3g8hqhfgkf32wb0wfl-bash-4.4-p23/bin/bash -e
+exec "/nix/store/17f7f6psymqdv46nzim3z787aqj8bqsa-vscodium-1.42.1/bin/codium"  --extensions-dir /nix/store/bbri15rl2j5d3j0zxnplahwfl9nxdrvh-vscodium-extensions-1.42.1/share/vscodium/extensions "$@"
+ ~ % ls /nix/store/bbri15rl2j5d3j0zxnplahwfl9nxdrvh-vscodium-extensions-1.42.1/share/                   
+vscode
+```
 
-diff --git a/pkgs/development/libraries/intel-media-driver/default.nix b/pkgs/development/libraries/intel-media-driver/default.nix
-index 176f28093048..ac4bdb4b14c9 100644
---- a/pkgs/development/libraries/intel-media-driver/default.nix
-+++ b/pkgs/development/libraries/intel-media-driver/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-driver";
--  version = "19.3.0";
-+  version = "19.4.0r";
- 
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "media-driver";
-     rev    = "intel-media-${version}";
--    sha256 = "1vzh11qr7dwmi3d10nq46k754h3q1yya71nk2jgicaj2mm0ylzx6";
-+    sha256 = "0gnd82z0wgiw5my1hnqlk9hcjjqpsgasqq5xcdrbkfa40wpb132a";
-   };
- 
-   cmakeFlags = [
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libva libpciaccess intel-gmmlib libX11 ];
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/intel/media-driver;
-+    homepage = "https://github.com/intel/media-driver";
-     license = with licenses; [ bsd3 mit ];
-     description = "Intel Media Driver for VAAPI — Broadwell+ iGPUs";
-     platforms = platforms.linux;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add content of https://nixos.wiki/wiki/VSCodium to configuration.nix
+2. run the following:
+```
+~ % codium --verbose
+Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
+[29214:0308/124529.045951:ERROR:sandbox_linux.cc(369)] InitializeSandbox() called with multiple threads in process gpu-process.
+[main 2020-03-08T11:45:29.058Z] Error: ENOENT: no such file or directory, mkdir
+[main 2020-03-08T11:45:29.060Z] Lifecycle#kill()
+```
+
+**Expected behavior**
+VSCodium should start and load the right extensions.
+
+.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.7, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(f): `"nixo-19.09pre180443.4dd5c93998d"`
+ - channels(root): `"nixos-20.09pre215947.82b54d49066"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - pkgs.vscode-with-extensions
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82047
