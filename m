@@ -1,27 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Sun, 08 Mar 2020 07:04:27 +0000
-Message-ID: <79699.rc389341858@nixpkgs.nixlore.dev>
-In-Reply-To: <79699.rc386414951@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev> <79699.rc386414951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] romdirfs: init at 1.2
+Date: Sun, 08 Mar 2020 12:34:38 +0000
+Message-ID: <80013.rc389365101@nixpkgs.nixlore.dev>
+In-Reply-To: <80013.patch.a201e3dbc494@nixpkgs.nixlore.dev>
+References: <80013@nixpkgs.nixlore.dev> <80013.patch.a201e3dbc494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#discussion_r389341858
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80013#discussion_r389365101
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/tools/filesystems/romdirfs/default.nix b/pkgs/tools/filesystems/romdirfs/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
 > +  src = fetchFromGitHub {
-> +    owner = "morgan-stanley";
-> +    repo = "hobbes";
-> +    rev = "8f920f320223f301a3e732e478a2facafd94687a";
-> +    sha256 = "0av6wp3gsjnil2j8xfn3rkx2r50sfcaq19d7a8bpnfhq2z8q67kg";
+> +    owner = "mlafeldt";
+> +    repo = "romdirfs";
+> +    rev = "v${version}";
+> +    sha256 = "1jbsmpklrycz5q86qmzvbz4iz2g5fvd7p9nca160aw2izwpws0g7";
 > +  };
 > +
-> +  nativeBuildInputs = [
+> +  buildInputs = [ cmake fuse pkgconfig ];
 
-Did you try to put Python in `checkInputs`? Looks ok otherwise. Can't do a proper review though, since I can't test this package + I can't merge PRs ;).
+`cmake` and `pkgconfig` should be in `nativeBuildInputs`.
