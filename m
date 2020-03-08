@@ -1,26 +1,37 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Sun, 08 Mar 2020 13:40:53 +0000
-Message-ID: <82051.rc389370566@nixpkgs.nixlore.dev>
-In-Reply-To: <82051.patch.6b361c3a3119@nixpkgs.nixlore.dev>
-References: <82051@nixpkgs.nixlore.dev> <82051.patch.6b361c3a3119@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[19.09]_borgbackup:_1.1.10_=E2=86=92_1.1.11?=
+Date: Sun, 08 Mar 2020 13:41:59 +0000
+Message-ID: <82055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82051#discussion_r389370566
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82055
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/bootstrap-files/armv5tel.nix b/pkgs/stdenv/linux/bootstrap-files/armv5tel.nix
-> @@ -1,12 +1,17 @@
->  {
-> +  # Note: do not use Hydra as a source URL. Ask a member of the
-> +  # infrastructure team to mirror the job.
->    busybox = import <nix/fetchurl.nix> {
-> -    url = https://hydra.nixos.org/build/112609163/download/2/busybox;
-> -    sha256 = "0dc5471dc6a5f69ad98eb7445f51a61e88aa5792d7a677025bf012bdb513b763";
-> +    # from job: https://hydra.nixos.org/job/nixpkgs/cross-trunk/bootstrapTools.armv5tel.dist/latest
-> +    # from build: https://hydra.nixos.org/build/113692702
+###### Motivation for this change
 
-The build url in the comment is the same for all three architectures, and points to an armv7l build.
+New upstream release.
+
+Backport of #82052
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@flokli @globin @dotlambda @lsix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82055
+base-commit: a81842b6994ce710ebad13303fde29438f610e8c
