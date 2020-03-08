@@ -1,53 +1,27 @@
-From: "barakber" <barakber@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS CLI version 2
-Date: Sun, 08 Mar 2020 09:41:03 +0000
-Message-ID: <80956.c596185548@nixpkgs.nixlore.dev>
-In-Reply-To: <80956@nixpkgs.nixlore.dev>
-References: <80956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clingcon: init at 3.3.0
+Date: Sun, 08 Mar 2020 11:30:59 +0000
+Message-ID: <80719.rc389360166@nixpkgs.nixlore.dev>
+In-Reply-To: <80719.rc382839305@nixpkgs.nixlore.dev>
+References: <80719@nixpkgs.nixlore.dev> <80719.rc382839305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80956#issuecomment-596185548
-X-GitHub-Login: barakber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80719#discussion_r389360166
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ATM I'm using something like this if it helps:
-~~~ nix
-let
-  pkgs = import <nixpkgs> {};
-  awscli = with pkgs; stdenv.mkDerivation {
-    name = "awscli";
-    src = fetchzip {
-      url = https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip;
-      sha256 = "1pqvqhxbikqnji7nazvaqnk2czlmr3kvs1zyl13w96ym4if3np1v";
-    };
-    propagatedBuildInputs = with pkgs; [
-    ];
-    installPhase = ''
-      mkdir -p $out/bin
-      ./install -i $out -b $out/bin
-    '';
-};
-in pkgs.buildFHSUserEnv {
-  name = "awscli";
-  targetPkgs = pkgs: with pkgs; [
-    awscli
-    groff
-  ];
-  profile = ''
-    export C_INCLUDE_PATH=/usr/include:$C_INCLUDE_PATH
-    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:${awscli}/v2/dist
-  '';
-}
-~~~
+> diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    find ./ -type f -exec sed -i 's/<xlocale.h>/<locale.h>/g' {} \;
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake bison re2c ];
+> +
+> +  cmakeFlags = [
+> +    "-DCLINGCON_MANAGE_RPATH=ON"
+> +    "-DCLINGO_BUILD_WITH_PYTHON=OFF"
 
-Then
-~~~ shell
-11:39 barak@berkos:/tmp/awscli $ nix-build
-/nix/store/8kmna6m3d46n74ffd2lfq5808sw49c5j-awscli
-11:39 barak@berkos:/tmp/awscli $ ./result/bin/awscli
-awscli-chrootenv:barak@berkos:/tmp/awscli$
-awscli-chrootenv:barak@berkos:/tmp/awscli$ aws cloudformation help
-...
-~~~
+Seems like [clingcon's next version](https://github.com/potassco/clingcon/blob/wip/CHANGES.md) will drop support for lua and python bindings. Maybe it's not worth the effort, as @7c6f434c suggests, to add it now.
