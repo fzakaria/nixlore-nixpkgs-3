@@ -1,87 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/7]_ocamlPackages.sedlex=5F2:_fix_build_with_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
-Date: Sun, 08 Mar 2020 17:16:40 +0000
-Message-ID: <82064.patch.d2281c626162@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] unison: move out of ocamlPackages
+Date: Sun, 08 Mar 2020 17:16:41 +0000
+Message-ID: <82064.patch.615c412e2b99@nixpkgs.nixlore.dev>
 In-Reply-To: <82064@nixpkgs.nixlore.dev>
 References: <82064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82064/commits/d2281c626162a623758f6df388294fef5a32c4e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82064/commits/615c412e2b999666c9cbdd5bcddb2729f8cf8d57
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/sedlex/2.nix | 26 +++++++--------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ pkgs/applications/networking/sync/unison/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                      | 5 ++++-
+ pkgs/top-level/ocaml-packages.nix                    | 4 ----
+ 3 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/sedlex/2.nix b/pkgs/development/ocaml-modules/sedlex/2.nix
-index 09390a27343f..26c35b983392 100644
---- a/pkgs/development/ocaml-modules/sedlex/2.nix
-+++ b/pkgs/development/ocaml-modules/sedlex/2.nix
-@@ -1,16 +1,15 @@
--{ stdenv
-+{ lib
- , fetchFromGitHub
- , fetchurl
-+, buildDunePackage
- , ocaml
--, dune
--, findlib
- , gen
- , ppx_tools_versioned
- , ocaml-migrate-parsetree
- , uchar
- }:
+diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+index cada3f93f55a..c29bd3a486cc 100644
+--- a/pkgs/applications/networking/sync/unison/default.nix
++++ b/pkgs/applications/networking/sync/unison/default.nix
+@@ -1,6 +1,8 @@
+-{stdenv, fetchFromGitHub, ocaml, lablgtk, fontschumachermisc, xset, makeWrapper, ncurses
++{stdenv, fetchFromGitHub, ocamlPackages, fontschumachermisc, xset, makeWrapper, ncurses
+ , enableX11 ? true}:
  
--if stdenv.lib.versionOlder ocaml.version "4.02.3"
-+if lib.versionOlder ocaml.version "4.02.3"
- then throw "sedlex is not available for OCaml ${ocaml.version}"
- else
++let inherit (ocamlPackages) ocaml lablgtk; in
++
+ stdenv.mkDerivation (rec {
  
-@@ -28,8 +27,8 @@ let
-     sha256 = "0gsb1jpj3mnqbjgbavi4l95gl6g4agq58j82km22fdfg63j3w3fk";
-   };
- in
--stdenv.mkDerivation rec {
--  name = "ocaml${ocaml.version}-sedlex-${version}";
-+buildDunePackage rec {
-+  pname = "sedlex";
-   version = "2.1";
+   pname = "unison";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0274ef06ac6..10ac2304b152 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22016,7 +22016,10 @@ in
  
-   src = fetchFromGitHub {
-@@ -39,7 +38,7 @@ stdenv.mkDerivation rec {
-     sha256 = "05f6qa8x3vhpdz1fcnpqk37fpnyyq13icqsk2gww5idjnh6kng26";
-   };
+   unigine-valley = callPackage ../applications/graphics/unigine-valley { };
  
--  buildInputs = [ ocaml findlib dune ppx_tools_versioned ocaml-migrate-parsetree ];
-+  buildInputs = [ ppx_tools_versioned ocaml-migrate-parsetree ];
+-  inherit (ocaml-ng.ocamlPackages_4_05) unison;
++  unison = callPackage ../applications/networking/sync/unison {
++    enableX11 = config.unison.enableX11 or true;
++    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
++  };
  
-   propagatedBuildInputs = [ gen uchar ];
+   unpaper = callPackage ../tools/graphics/unpaper { };
  
-@@ -49,21 +48,14 @@ stdenv.mkDerivation rec {
-     ln -s ${PropList} src/generator/data/PropList.txt
-   '';
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 002e3bebbb2c..0a3cbc6f1c3a 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1198,10 +1198,6 @@ let
  
--  buildFlags = [ "build" ];
+     google-drive-ocamlfuse = callPackage ../applications/networking/google-drive-ocamlfuse { };
+ 
+-    unison = callPackage ../applications/networking/sync/unison {
+-      enableX11 = config.unison.enableX11 or true;
+-    };
 -
--  installPhase = ''
--    make INSTALL_ARGS="--prefix=$out --libdir=$OCAMLFIND_DESTDIR" install
--  '';
--
--  createFindlibDestdir = true;
-+  doCheck = true;
+     hol_light = callPackage ../applications/science/logic/hol_light { };
  
-   dontStrip = true;
- 
-   meta = {
-     homepage = https://github.com/ocaml-community/sedlex;
-     description = "An OCaml lexer generator for Unicode";
--    license = stdenv.lib.licenses.mit;
--    inherit (ocaml.meta) platforms;
--    maintainers = [ stdenv.lib.maintainers.marsam ];
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.marsam ];
-   };
- }
+   })).overrideScope' liftJaneStreet;
