@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
-Date: Mon, 09 Mar 2020 17:37:18 +0000
-Message-ID: <82158.rc389850868@nixpkgs.nixlore.dev>
-In-Reply-To: <82158@nixpkgs.nixlore.dev>
-References: <82158@nixpkgs.nixlore.dev>
+Subject: Re: pkg builds in nix-shell, but not in nix-env
+Date: Mon, 09 Mar 2020 17:39:04 +0000
+Message-ID: <82145.c596675118@nixpkgs.nixlore.dev>
+In-Reply-To: <82145@nixpkgs.nixlore.dev>
+References: <82145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#discussion_r389850868
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82145#issuecomment-596675118
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/appimage-packages.nix b/pkgs/top-level/appimage-packages.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +      meta = {
-> +        license = stdenv.lib.licenses.unfree;
-> +        platforms = [ "x86_64-linux" ];
-> +        description = throw "please write meta.description";
-> +      } // attrs.meta;
-> +  });
-> +
-> +  beakerbrowser = buildAppImage rec {
-
-Are you using any of these packages? I would prefer if we have a maintainer and actual user who keeps the packages up to date/in a working state.
+What error are you seeing?
