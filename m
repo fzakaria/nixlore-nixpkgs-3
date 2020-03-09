@@ -1,43 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.dominate: 2.4.0 -> 2.5.1
-Date: Mon, 09 Mar 2020 07:26:25 +0000
-Message-ID: <82133.patch.8e967e8b8db3@nixpkgs.nixlore.dev>
-In-Reply-To: <82133@nixpkgs.nixlore.dev>
-References: <82133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: openssl 1.0.2 -> openssl 1.1
+Date: Mon, 09 Mar 2020 07:34:09 +0000
+Message-ID: <82081.rc389497716@nixpkgs.nixlore.dev>
+In-Reply-To: <82081.rc389431781@nixpkgs.nixlore.dev>
+References: <82081@nixpkgs.nixlore.dev> <82081.rc389431781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82133/commits/8e967e8b8db3abf045f60a7cc49bc1bfd1fe168f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82081#discussion_r389497716
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dominate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8966,7 +8966,7 @@ in
+>    swift = callPackage ../development/compilers/swift { };
+>  
+>    swiProlog = callPackage ../development/compilers/swi-prolog {
+> -    openssl = openssl_1_0_2;
+> +    openssl = openssl_1_1;
 
-diff --git a/pkgs/development/python-modules/dominate/default.nix b/pkgs/development/python-modules/dominate/default.nix
-index 7288dee77631..3881bf2dd864 100644
---- a/pkgs/development/python-modules/dominate/default.nix
-+++ b/pkgs/development/python-modules/dominate/default.nix
-@@ -2,17 +2,17 @@
- 
- buildPythonPackage rec {
-   pname = "dominate";
--  version = "2.4.0";
-+  version = "2.5.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1775cz6lipb43hmjll77m2pxh72pikng74lpg30v9n1b66s78959";
-+    sha256 = "0y4xzch6kwzddwz6pmk8cd09r3dpkxm1bh4q1byhm37a0lb4h1cv";
-   };
- 
-   doCheck = !isPy3k;
- 
-   meta = with lib; {
--    homepage = https://github.com/Knio/dominate/;
-+    homepage = "https://github.com/Knio/dominate/";
-     description = "Dominate is a Python library for creating and manipulating HTML documents using an elegant DOM API";
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ ];
+I'm not sure which of the two approaches is better; not a big deal, most likely.
