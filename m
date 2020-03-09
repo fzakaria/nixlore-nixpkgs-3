@@ -1,15 +1,36 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pysolfc: 2.6.4 -> 2.8.0
-Date: Mon, 09 Mar 2020 22:47:14 +0000
-Message-ID: <82183.c596815304@nixpkgs.nixlore.dev>
-In-Reply-To: <82183@nixpkgs.nixlore.dev>
-References: <82183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cura: 4.4.0 -> 4.5.0
+Date: Mon, 09 Mar 2020 22:50:45 +0000
+Message-ID: <82196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183#issuecomment-596815304
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82196
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i don't want to tell you :3
+###### Motivation for this change
+
+New release of ultimaker cura: 4.5.0
+Based on #81746
+
+I have created one commit which also updates the dependencies, since it looks like they have to be updated in sync.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82196
+base-commit: f1b69e4d76f2db2633bfccc48ef706e7ff782d07
