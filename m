@@ -1,34 +1,17 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-geiger: upgrade cargo fetcher and cargoSha256
-Date: Mon, 09 Mar 2020 00:41:59 +0000
-Message-ID: <82087.patch.b2e21944b876@nixpkgs.nixlore.dev>
-In-Reply-To: <82087@nixpkgs.nixlore.dev>
-References: <82087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-series: upgrade cargo fetcher and cargoSha256
+Date: Mon, 09 Mar 2020 00:47:03 +0000
+Message-ID: <82088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82087/commits/b2e21944b876a4b63334e266bcb620bb9ef3c03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82088
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-geiger/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Infra upgrade as part of #79975; no functional change expected.
 
-diff --git a/pkgs/development/tools/rust/cargo-geiger/default.nix b/pkgs/development/tools/rust/cargo-geiger/default.nix
-index b6f3bb7af000..7678db0a3866 100644
---- a/pkgs/development/tools/rust/cargo-geiger/default.nix
-+++ b/pkgs/development/tools/rust/cargo-geiger/default.nix
-@@ -15,10 +15,7 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "0kvmjahyx5dcjhry2hkvcshi0lbgipfj0as74a3h3bllfvdfkkg0";
-   };
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "0aykhhxk416p237safmqh5dhwjgrhvgc6zikkmxi9rq567ypp914";
-+  cargoSha256 = "0v50fkyf0a77l7whxalwnfqfi8lxy82z2gpd0fa0ib80qjla2n5z";
-   cargoPatches = [ ./cargo-lock.patch ];
- 
-   # Multiple tests require internet connectivity, so they are disabled here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82088
+base-commit: f613ff282fe64ce38dca56dd18e77c4f72b29e42
