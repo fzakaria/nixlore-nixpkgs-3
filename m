@@ -1,63 +1,82 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hepmc3: 3.1.2 -> 3.2.0
-Date: Mon, 09 Mar 2020 18:41:11 +0000
-Message-ID: <82170.patch.fb9a0c55a76b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] hepmc3: add python support
+Date: Mon, 09 Mar 2020 18:41:12 +0000
+Message-ID: <82170.patch.621b18917c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <82170@nixpkgs.nixlore.dev>
 References: <82170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82170/commits/fb9a0c55a76bbf79bb53dfcacb89c1ad53b98696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82170/commits/621b18917c9cf4eed936633c894e9116268db6c2
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/physics/hepmc3/default.nix      | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../libraries/physics/hepmc3/default.nix          | 15 ++++++++++++---
+ pkgs/top-level/all-packages.nix                   |  4 +++-
+ pkgs/top-level/python-packages.nix                |  4 ++++
+ 3 files changed, 19 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/physics/hepmc3/default.nix b/pkgs/development/libraries/physics/hepmc3/default.nix
-index d8aff555e556..ceb0669d855b 100644
+index ceb0669d855b..a07c3c19a1bb 100644
 --- a/pkgs/development/libraries/physics/hepmc3/default.nix
 +++ b/pkgs/development/libraries/physics/hepmc3/default.nix
-@@ -2,27 +2,31 @@
+@@ -1,4 +1,9 @@
+-{ stdenv, fetchurl, cmake, coreutils, root }:
++{ stdenv, fetchurl, cmake, coreutils, python, root }:
++
++let
++  pythonVersion = with stdenv.lib.versions; "${major python.version}${minor python.version}";
++  withPython = python != null;
++in
  
  stdenv.mkDerivation rec {
    pname = "hepmc3";
--  version = "3.1.2";
-+  version = "3.2.0";
- 
-   src = fetchurl {
-     url = "http://hepmc.web.cern.ch/hepmc/releases/HepMC3-${version}.tar.gz";
--    sha256 = "1izcldnjbyn6myr7nv7b4jivf2vmdi64ng9gk1vjh998755hfcs1";
-+    sha256 = "1z491x3blqs0a2jxmhzhmh4kqdw3ddcbvw69gidg4w6icdvkhcpi";
+@@ -10,10 +15,14 @@ stdenv.mkDerivation rec {
    };
  
--  buildInputs = [ cmake root ];
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ root ];
-+
-+  cmakeFlags = [
-+    "-DHEPMC3_ENABLE_PYTHON=OFF"
-+  ];
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ root ];
++  buildInputs = [ root ]
++    ++ stdenv.lib.optional withPython python;
+ 
+   cmakeFlags = [
+-    "-DHEPMC3_ENABLE_PYTHON=OFF"
++    "-DHEPMC3_ENABLE_PYTHON=${if withPython then "ON" else "OFF"}"
++  ] ++ stdenv.lib.optionals withPython [
++    "-DHEPMC3_PYTHON_VERSIONS=${if python.isPy3k then "3.X" else "2.X"}"
++    "-DHEPMC3_Python_SITEARCH${pythonVersion}=${placeholder "out"}/${python.sitePackages}"
+   ];
  
    postInstall = ''
-     substituteInPlace "$out"/bin/HepMC3-config \
--      --replace 'greadlink' '${coreutils}/bin/readlink'
-+      --replace 'greadlink' '${coreutils}/bin/readlink' \
-+      --replace 'readlink' '${coreutils}/bin/readlink'
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 340408715117..ead46fda60eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24799,7 +24799,9 @@ in
  
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "The HepMC package is an object oriented, C++ event record for High Energy Physics Monte Carlo generators and simulation";
--    license     = licenses.gpl3;
--    homepage    = http://hepmc.web.cern.ch/hepmc/;
--    platforms   = platforms.unix;
-+    license = licenses.gpl3;
-+    homepage = "http://hepmc.web.cern.ch/hepmc/";
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ veprbl ];
-   };
- }
+   hepmc2 = callPackage ../development/libraries/physics/hepmc2 { };
+ 
+-  hepmc3 = callPackage ../development/libraries/physics/hepmc3 { };
++  hepmc3 = callPackage ../development/libraries/physics/hepmc3 {
++    python = null;
++  };
+ 
+   herwig = callPackage ../development/libraries/physics/herwig { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e3510d004b0..39577c27ba5e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2236,6 +2236,10 @@ in {
+ 
+   jsonrpc-websocket = callPackage ../development/python-modules/jsonrpc-websocket { };
+ 
++  hepmc3 = toPythonModule (pkgs.hepmc3.override {
++    inherit python;
++  });
++
+   onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
+ 
+   tablib = callPackage ../development/python-modules/tablib { };
