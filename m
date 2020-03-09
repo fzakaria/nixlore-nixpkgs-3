@@ -1,59 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polkadot: upgrade cargoSha256 and add maintainer note
-Date: Mon, 09 Mar 2020 04:03:58 +0000
-Message-ID: <82120.patch.a709184ba318@nixpkgs.nixlore.dev>
-In-Reply-To: <82120@nixpkgs.nixlore.dev>
-References: <82120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: upgrade cargo fetcher and cargoSha256
+Date: Mon, 09 Mar 2020 04:07:43 +0000
+Message-ID: <82115.merged.1583726863@nixpkgs.nixlore.dev>
+In-Reply-To: <82115@nixpkgs.nixlore.dev>
+References: <82115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82120/commits/a709184ba31804321ef23ca626445b9b754b97e2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82115
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the package is broken and does not build, we can still recompute the
-cargoSha256. I attempted to upgrade to the latest release, but that doesn't
-build either.
----
- .../applications/blockchains/polkadot/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index cf83be9b50dc..a919a3054196 100644
---- a/pkgs/applications/blockchains/polkadot/default.nix
-+++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -11,24 +11,27 @@ rustPlatform.buildRustPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "paritytech";
-+    # N.B. In 2018, the thing that was "polkadot" was split off into its own
-+    # repo, so if this package is ever updated it should be changed to
-+    # paritytech/polkadot, as per comment here:
-+    # https://github.com/paritytech/polkadot#note
-     repo = "substrate";
-     rev = "19f4f4d4df3bb266086b4e488739f73d3d5e588c";
-     sha256 = "0v7g03rbml2afw0splmyjh9nqpjg0ldjw09hyc0jqd3qlhgxiiyj";
--  }; 
--
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
-+  };
- 
--  cargoSha256 = "0gc3w0cwdyk8f7cgpp9sfawczk3n6wd7q0nhfvk87sry71b8vvwq";
-+  cargoSha256 = "1h5v7c7xi2r2wzh1pj6xidrg7dx23w3rjm88mggpq7574arijk4i";
- 
-   buildInputs = [ pkgconfig openssl openssl.dev ];
- 
-   meta = with stdenv.lib; {
-     description = "Polkadot Node Implementation";
--    homepage = https://polkadot.network;
-+    homepage = "https://polkadot.network";
-     license = licenses.gpl3;
-     maintainers = [ maintainers.akru ];
-     platforms = platforms.linux;
-+    # Last attempt at building this was on v0.7.22
-+    # https://github.com/paritytech/polkadot/releases
-     broken = true;
-   };
- }
+Merged into master as 3f22f3a044c4e4d86d28b00d8fb26e9138db6576.
