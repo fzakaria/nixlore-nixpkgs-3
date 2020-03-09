@@ -1,34 +1,34 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-raze: upgrade cargo fetcher and cargoSha256
-Date: Mon, 09 Mar 2020 00:51:20 +0000
-Message-ID: <82091.patch.03b892ec2b19@nixpkgs.nixlore.dev>
-In-Reply-To: <82091@nixpkgs.nixlore.dev>
-References: <82091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.TextBibTeX: fix on darwin
+Date: Mon, 09 Mar 2020 01:01:42 +0000
+Message-ID: <82092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82091/commits/03b892ec2b1915a81702a19a6e34d8a871c1484a
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82092
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-raze/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
-index 48579e431064..f892263dd690 100644
---- a/pkgs/development/tools/rust/cargo-raze/default.nix
-+++ b/pkgs/development/tools/rust/cargo-raze/default.nix
-@@ -13,10 +13,7 @@ rustPlatform.buildRustPackage rec {
-   };
-   sourceRoot = "source/impl";
- 
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "06rl7v0f1lgj9ii07fcnaxmhn28ckr03cpf5b93q8ripm5qh7my9";
-+  cargoSha256 = "1z20xc508a3slc1ii3hy09swvlyib14zwf9akxc0h24d5m48as1c";
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ curl libgit2 openssl ]
+Fixes: #82034
+Fixes: 6d8539c1d8f ('perl: Enable threading on darwin')
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82092
+base-commit: 0623c70586ee013b14ec6a7a3c9e2f4fa8b6e7d9
