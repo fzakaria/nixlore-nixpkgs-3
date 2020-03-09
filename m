@@ -1,29 +1,33 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ankisyncd, nixos/ankisyncd: init at 2.1.0
-Date: Mon, 09 Mar 2020 22:05:45 +0000
-Message-ID: <82185.rc389988058@nixpkgs.nixlore.dev>
-In-Reply-To: <82185.patch.1968755fff9c@nixpkgs.nixlore.dev>
-References: <82185@nixpkgs.nixlore.dev> <82185.patch.1968755fff9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix grammar / typo in NixPkgs GNOME manual
+Date: Mon, 09 Mar 2020 22:06:25 +0000
+Message-ID: <82191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185#discussion_r389988058
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82191
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +, anki
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "ankisyncd";
-> +  version = "2.1.0";
-> +  src = fetchFromGitHub {
-> +    owner = "tsudoko";
+###### Motivation for this change
 
-@tsudoko Have you tried to ask for getting in @ankicommunity, so that it would be possible to have the more legitimate-looking url here?
+Without this change, the sentence doesn't make much sense.
 
-This concern is not blocking merging though, as internet appears to confirm that the ankicommunity one is dead for the time being and yours is the current one.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82191
+base-commit: dc55150bff1e16517d352cb583c85fe64f7c7792
