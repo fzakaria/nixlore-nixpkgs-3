@@ -1,20 +1,18 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Paperwork update
-Date: Mon, 09 Mar 2020 22:25:42 +0000
-Message-ID: <82187.c596808685@nixpkgs.nixlore.dev>
-In-Reply-To: <82187@nixpkgs.nixlore.dev>
-References: <82187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ankisyncd, nixos/ankisyncd: init at 2.1.0
+Date: Mon, 09 Mar 2020 22:27:10 +0000
+Message-ID: <82185.r371557617@nixpkgs.nixlore.dev>
+In-Reply-To: <82185@nixpkgs.nixlore.dev>
+References: <82185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82187#issuecomment-596808685
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185#pullrequestreview-371557617
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it makes sense to skip these tests for `aarch64-linux`:
+This looks great, thank you! Feel free to ignore the two nits, which are mostly “this is the style I prefer” changes. However, the question about the name of the executable is important, I think, in order to avoid future breaking changes should it have been a mistake.
 
-```
-FAILED tests/tests_cuneiform.py::TestContext::test_version - AttributeError: ...
-FAILED tests/tests_cuneiform.py::TestContext::test_langs - AssertionError: as...
-```
+Also, I see you created the users with `users.users` and created the directory with `systemd.tmpfiles`. This works perfectly well, but nowadays we try to limit our user creation and use `DynamicUsers` as much as possible, like https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/freeswitch.nix#L86-L101 .
+Do you think that this solution would be possible to apply to anki-sync-server?
