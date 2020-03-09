@@ -1,45 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syslogng: 3.25.1 -> 3.26.1
-Date: Mon, 09 Mar 2020 23:09:51 +0000
-Message-ID: <82198.patch.ccc502f07a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <82198@nixpkgs.nixlore.dev>
-References: <82198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] texlive: 2019 -> 2019-final
+Date: Mon, 09 Mar 2020 23:29:12 +0000
+Message-ID: <82199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82198/commits/ccc502f07a0c22029c49921de230f614a4ed5499
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82199
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/syslog-ng/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
-index 8066f07afa93..ed104f3a9ba1 100644
---- a/pkgs/tools/system/syslog-ng/default.nix
-+++ b/pkgs/tools/system/syslog-ng/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "syslog-ng";
--  version = "3.25.1";
-+  version = "3.26.1";
- 
-   src = fetchurl {
-     url = "https://github.com/${pname}/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "05v8vgs4fbzslqjca9zjk7hkiyb6yj4i2v0fi51xan6ypirrdjrl";
-+    sha256 = "1kb2rdhfw4vcdxpvr7rcpg5ysr14ib43bfqdm3755wjdhqil48ch";
-   };
- 
-   nativeBuildInputs = [ pkgconfig which ];
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.syslog-ng.com;
-+    homepage = "https://www.syslog-ng.com";
-     description = "Next-generation syslogd with advanced networking and filtering capabilities";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ fpletz ];
+Bump to the latest version of texlive-2019.
+This is WIP until the snapshot is frozen completely (expected soon).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Fixes: #81544
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82199
+base-commit: a0cb913949b2cd8154c26ad0257e944bffadca6e
