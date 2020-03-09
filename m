@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] EVDI: 2019-01-16 -> 2019-02-25
-Date: Mon, 09 Mar 2020 18:00:18 +0000
-Message-ID: <81012.c596686723@nixpkgs.nixlore.dev>
-In-Reply-To: <81012@nixpkgs.nixlore.dev>
-References: <81012@nixpkgs.nixlore.dev>
+Subject: Re: Repackage `geogebra` at version 6.x
+Date: Mon, 09 Mar 2020 18:26:58 +0000
+Message-ID: <80593.c596701164@nixpkgs.nixlore.dev>
+In-Reply-To: <80593@nixpkgs.nixlore.dev>
+References: <80593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81012#issuecomment-596686723
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80593#issuecomment-596701164
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for merging. I hope all the *pings* weren't too much :)
+It may take some time until I can work on this, so feel free to work on this if you want to :)
