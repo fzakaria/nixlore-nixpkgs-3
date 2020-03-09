@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpfs: upgrade cargo fetcher and cargoSha256
-Date: Mon, 09 Mar 2020 07:41:51 +0000
-Message-ID: <82112.merged.1583739711@nixpkgs.nixlore.dev>
-In-Reply-To: <82112@nixpkgs.nixlore.dev>
-References: <82112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: openssl 1.0.2 -> openssl 1.1
+Date: Mon, 09 Mar 2020 08:56:35 +0000
+Message-ID: <82081.c596405478@nixpkgs.nixlore.dev>
+In-Reply-To: <82081@nixpkgs.nixlore.dev>
+References: <82081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82112
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82081#issuecomment-596405478
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db20939c73cf4f5337f6a6e6c58299428a120446.
+Hmm, the aarch64 problem when building docs might be just not handling too large make-parallelism well.  We do have at least one recent successful build: https://hydra.nixos.org/build/112550303
