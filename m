@@ -1,27 +1,27 @@
-From: "ymeister" <ymeister@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
-Date: Mon, 09 Mar 2020 10:41:45 +0000
-Message-ID: <82003.rc389581413@nixpkgs.nixlore.dev>
-In-Reply-To: <82003.rc389552930@nixpkgs.nixlore.dev>
-References: <82003@nixpkgs.nixlore.dev> <82003.rc389552930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
+Date: Mon, 09 Mar 2020 10:47:37 +0000
+Message-ID: <81833.rc389584223@nixpkgs.nixlore.dev>
+In-Reply-To: <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev> <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389581413
-X-GitHub-Login: ymeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r389584223
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
+> @@ -0,0 +1,142 @@
 > [...]
-> +  ];
+> +unpack() {
+> +  local src=$1
+> +  local out=$2
+> +  local appimageSignature=""
+> +  local appimageType=0
 > +
-> +  postPatch = ''
-> +    sed -i 's#/usr/lib/ladspa/caps\.so#${caps}/lib/ladspa/caps\.so#g' ctl_equal.c pcm_equal.c
-> +  '';
-> +
-> +  preInstall = ''
-> +    mkdir -p "$out/lib/alsa-lib"
+> +  # https://github.com/AppImage/libappimage/blob/ca8d4b53bed5cbc0f3d0398e30806e0d3adeaaab/src/libappimage/utils/MagicBytesChecker.cpp#L45-L63
+> +  eval "$(r2 "$src" -nn -Nqc "p8j 3 @ 8" |
 
-What is this for?
+Does this just extract 3 bytes at file offset 8?
