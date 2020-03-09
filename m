@@ -1,64 +1,105 @@
 From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.pysol_cards: init at 0.8.8
-Date: Mon, 09 Mar 2020 21:23:52 +0000
-Message-ID: <82183.patch.98358f42bdc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pysolfc: 2.6.4 -> 2.8.0
+Date: Mon, 09 Mar 2020 21:23:53 +0000
+Message-ID: <82183.patch.f7618a27fccf@nixpkgs.nixlore.dev>
 In-Reply-To: <82183@nixpkgs.nixlore.dev>
 References: <82183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183/commits/98358f42bdc131f8aadf0b25f487119c867c2f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183/commits/f7618a27fccfcf692ee173c25b6c2b3df43c35b5
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysol_cards/default.nix    | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysol_cards/default.nix
+ pkgs/games/pysolfc/default.nix           | 29 +++++++++---------------
+ pkgs/games/pysolfc/pysolfc-datadir.patch | 19 ----------------
+ 2 files changed, 11 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/games/pysolfc/pysolfc-datadir.patch
 
-diff --git a/pkgs/development/python-modules/pysol_cards/default.nix b/pkgs/development/python-modules/pysol_cards/default.nix
-new file mode 100644
-index 000000000000..b488d7a78ea8
---- /dev/null
-+++ b/pkgs/development/python-modules/pysol_cards/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchPypi, python }:
-+
-+python.pkgs.buildPythonPackage rec {
-+  pname   = "pysol_cards";
-+  version = "0.8.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0w0waj7r1kqlpic6g3pyg4208i393gc0zxb6n6k0vqhm6nivdcs5";
-+  };
-+
-+  propagatedBuildInputs = with python.pkgs; [ pbr random2 six ];
-+
-+  ## Need to fix test deps, relies on stestr and a few other packages that aren't available on nixpkgs
-+  #checkInputs = with python.pkgs; [ pbr testtools stestr ];
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/shlomif/pysol_cards";
-+    description = "Allow the python developer to generate the initial deals of some PySol FC games";
-+    license = licenses.mit; # expat version
-+    maintainers = with maintainers; [ genesis ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf5918c27480..73f386d998e8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5130,6 +5130,8 @@ in {
+diff --git a/pkgs/games/pysolfc/default.nix b/pkgs/games/pysolfc/default.nix
+index 48c06c0eab63..6d9b9d5a5e79 100644
+--- a/pkgs/games/pysolfc/default.nix
++++ b/pkgs/games/pysolfc/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchzip, buildPythonApplication, python3Packages
+-  , desktop-file-utils, freecell-solver }:
++, freecell-solver }:
  
-   pysocks = callPackage ../development/python-modules/pysocks { };
+ buildPythonApplication rec {
+   pname = "PySolFC";
+-  version = "2.6.4";
++  version = "2.8.0";
  
-+  pysol_cards = callPackage ../development/python-modules/pysol_cards { };
+   src = fetchzip {
+     url = "https://versaweb.dl.sourceforge.net/project/pysolfc/PySolFC/PySolFC-${version}/PySolFC-${version}.tar.xz";
+-    sha256 = "1bd84law5b1yga3pryggdvlfvm0l62gci2q8y3q79cysdk3z4w3z";
++    sha256 = "01j7lyp7hbybmvph2ww67a6jp455a5ln7pzbs9d1762r323yz5sy";
+   };
+ 
+   cardsets = fetchzip {
+@@ -15,30 +15,23 @@ buildPythonApplication rec {
+     sha256 = "0h0fibjv47j8lkc1bwnlbbvrx2nr3l2hzv717kcgagwhc7v2mrqh";
+   };
+ 
++  postPatch = ''
++    sed -i s:/usr/share/PySolFC:$out/share/PySolFC: pysollib/settings.py
++  '';
 +
-   python_fedora = callPackage ../development/python-modules/python_fedora {};
++  dontUseSetuptoolsCheck = true;
++
+   propagatedBuildInputs = with python3Packages; [
+-    tkinter six random2
+-    # optional :
++    attrs configobj six random2 pysol_cards pycotap tkinter
++    #  optional :
+     pygame freecell-solver pillow
+   ];
  
-   python-simple-hipchat = callPackage ../development/python-modules/python-simple-hipchat {};
+-  patches = [
+-    ./pysolfc-datadir.patch
+-  ];
+-
+-  nativeBuildInputs = [ desktop-file-utils ];
+-  postPatch = ''
+-    desktop-file-edit --set-key Icon --set-value ${placeholder "out"}/share/icons/pysol01.png data/pysol.desktop
+-    desktop-file-edit --set-key Comment --set-value "${meta.description}" data/pysol.desktop
+-  '';
+-
+   postInstall = ''
+     mkdir $out/share/PySolFC/cardsets
+     cp -r $cardsets/* $out/share/PySolFC/cardsets
+   '';
+ 
+-  # No tests in archive
+-  doCheck = false;
+-
+   meta = with stdenv.lib; {
+     description = "A collection of more than 1000 solitaire card games";
+     homepage = https://pysolfc.sourceforge.io;
+diff --git a/pkgs/games/pysolfc/pysolfc-datadir.patch b/pkgs/games/pysolfc/pysolfc-datadir.patch
+deleted file mode 100644
+index d9f1cf4e09f5..000000000000
+--- a/pkgs/games/pysolfc/pysolfc-datadir.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/pysollib/util.py b/pysollib/util.py
+-index 8de3f00..26f4bc7 100644
+---- a/pysollib/util.py
+-+++ b/pysollib/util.py
+-@@ -110,13 +110,7 @@ class DataLoader:
+-         head, tail = os.path.split(argv0)
+-         if not head:
+-             head = os.curdir
+--        # dir where placed startup script
+--        path.append(head)
+--        path.append(os.path.join(head, "data"))
+--        path.append(os.path.join(head, os.pardir, "data"))
+--        # dir where placed pysol package
+--        path.append(os.path.join(sys.path[0], "data"))
+--        path.append(os.path.join(sys.path[0], "pysollib", "data"))
+-+        path.append(os.path.join(head, "..", "share", "PySolFC"))
+-         # from settings.py
+-         path.extend(DATA_DIRS)
+-         # check path for valid directories
