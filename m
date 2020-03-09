@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.2.1 -> 4.3.0
-Date: Mon, 09 Mar 2020 02:18:21 +0000
-Message-ID: <82098.c596301786@nixpkgs.nixlore.dev>
-In-Reply-To: <82098@nixpkgs.nixlore.dev>
-References: <82098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pax-rs: upgrade cargo fetcher and cargoSha256
+Date: Mon, 09 Mar 2020 02:21:28 +0000
+Message-ID: <82104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82098#issuecomment-596301786
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82104
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcOfBorg test pdns-recursor
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82104
+base-commit: ab0c847d8cecf0034f72fb61a79ac80d66268592
