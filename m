@@ -1,33 +1,56 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.salmon-mail: 3.1.1 -> 3.2.0
-Date: Mon, 09 Mar 2020 16:34:11 +0000
-Message-ID: <82166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.salmon-mail: 3.1.1 -> 3.2.0
+Date: Mon, 09 Mar 2020 16:34:12 +0000
+Message-ID: <82166.patch.ef8643038476@nixpkgs.nixlore.dev>
+In-Reply-To: <82166@nixpkgs.nixlore.dev>
+References: <82166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82166/commits/ef8643038476aff2ba5dcb3fe2b1068a018ef49a
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade Python package salmon-mail.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82166
-base-commit: 6572d7bc52400d7d4c922b9aa59409a0e82f6e45
+ .../python-modules/salmon-mail/default.nix     | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
+index afd915ed8407..92def3935e72 100644
+--- a/pkgs/development/python-modules/salmon-mail/default.nix
++++ b/pkgs/development/python-modules/salmon-mail/default.nix
+@@ -1,22 +1,26 @@
+-{ stdenv, buildPythonPackage, fetchPypi, nose, dnspython
+-,  chardet, lmtpd, python-daemon, six, jinja2, mock }:
++{ stdenv, buildPythonPackage, fetchPypi, dnspython, chardet, lmtpd
++, python-daemon, six, jinja2, mock, click }:
+ 
+ buildPythonPackage rec {
+   pname = "salmon-mail";
+-  version = "3.1.1";
++  version = "3.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0ddd9nwdmiibk3jaampznm8nai5b7zalp0f8c65l71674300bqnw";
++    sha256 = "0q2m6xri1b7qv46rqpv2qfdgk2jvswj8lpaacnxwjna3m685fhfx";
+   };
+ 
+-  checkInputs = [ nose jinja2 mock ];
+-  propagatedBuildInputs = [ chardet dnspython lmtpd python-daemon six ];
++  checkInputs = [ jinja2 mock ];
++  propagatedBuildInputs = [ chardet dnspython lmtpd python-daemon six click ];
++
++  # Darwin tests fail without this. See:
++  # https://github.com/NixOS/nixpkgs/pull/82166#discussion_r399909846
++  __darwinAllowLocalNetworking = true;
+ 
+   # The tests use salmon executable installed by salmon itself so we need to add
+   # that to PATH
+   checkPhase = ''
+-    PATH=$out/bin:$PATH nosetests .
++    PATH=$out/bin:$PATH python setup.py test
+   '';
+ 
+   meta = with stdenv.lib; {
