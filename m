@@ -1,17 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] amp: 0.6.1 -> 0.6.2
-Date: Mon, 09 Mar 2020 02:24:12 +0000
-Message-ID: <81463.r370888765@nixpkgs.nixlore.dev>
-In-Reply-To: <81463@nixpkgs.nixlore.dev>
-References: <81463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mma: 19.08 -> 20.02
+Date: Mon, 09 Mar 2020 04:07:07 +0000
+Message-ID: <81311.merged.1583726827@nixpkgs.nixlore.dev>
+In-Reply-To: <81311@nixpkgs.nixlore.dev>
+References: <81311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81463#pullrequestreview-370888765
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81311
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as 5e3344ef36ae5b25668cc166f89851e2b932b406.
