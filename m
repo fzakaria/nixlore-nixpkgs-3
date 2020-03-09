@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-sql: 0.16.0 -> 0.17.0
-Date: Mon, 09 Mar 2020 04:35:24 +0000
-Message-ID: <82123.patch.c7874f018fdc@nixpkgs.nixlore.dev>
-In-Reply-To: <82123@nixpkgs.nixlore.dev>
-References: <82123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btrfs-dedupe: remove broken and abandoned package
+Date: Mon, 09 Mar 2020 04:37:05 +0000
+Message-ID: <82124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82123/commits/c7874f018fdce0d55561d6f8ba54c50f33144406
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82124
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-sql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This package was last released in 2017, and no longer compiles with the latest
+Rust compiler. It has just 1 commit from someone other than the original author
+and appears to be a dead project.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-sql/default.nix b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
-index 0929ca3ff5c2..a81f336df066 100644
---- a/pkgs/development/python-modules/azure-mgmt-sql/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-sql";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "ddbdc29c1dca437275b0cb5a6fe2d86fa6886ccefb2270287357f07afe80a4ac";
-+    sha256 = "1kp1wzcydgyc2mzkxigfv6rqzwzf3d0cnbqc6w7h907qbb4lw2r0";
-   };
- 
-   propagatedBuildInputs = [
+ZHF: https://github.com/NixOS/nixpkgs/issues/80379
+
+Also removes a legacy cargo fetcher call for https://github.com/NixOS/nixpkgs/issues/79975
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82124
+base-commit: 3f22f3a044c4e4d86d28b00d8fb26e9138db6576
