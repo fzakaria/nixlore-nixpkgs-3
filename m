@@ -1,106 +1,117 @@
 From: "Matt Snider" <matt.snider@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ankisyncd: init at 2.1.0
-Date: Mon, 09 Mar 2020 21:25:32 +0000
-Message-ID: <82185.patch.1968755fff9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/ankisyncd: init at 2.1.0
+Date: Mon, 09 Mar 2020 21:25:33 +0000
+Message-ID: <82185.patch.acba458b7ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <82185@nixpkgs.nixlore.dev>
 References: <82185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185/commits/1968755fff9c5673b9436dbe3f5c952c5bf359ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185/commits/acba458b7ed7f64336081dd2a29856be9cb8de00
 X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/ankisyncd/default.nix | 67 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/servers/ankisyncd/default.nix
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/misc/ankisyncd.nix | 79 +++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+ create mode 100644 nixos/modules/services/misc/ankisyncd.nix
 
-diff --git a/pkgs/servers/ankisyncd/default.nix b/pkgs/servers/ankisyncd/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e70a853624bf..0c7b58c37fea 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -405,6 +405,7 @@
+   ./services/mail/sympa.nix
+   ./services/mail/nullmailer.nix
+   ./services/misc/airsonic.nix
++  ./services/misc/ankisyncd.nix
+   ./services/misc/apache-kafka.nix
+   ./services/misc/autofs.nix
+   ./services/misc/autorandr.nix
+diff --git a/nixos/modules/services/misc/ankisyncd.nix b/nixos/modules/services/misc/ankisyncd.nix
 new file mode 100644
-index 000000000000..e10986701237
+index 000000000000..5fc19649d3d9
 --- /dev/null
-+++ b/pkgs/servers/ankisyncd/default.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+, anki
-+}:
++++ b/nixos/modules/services/misc/ankisyncd.nix
+@@ -0,0 +1,79 @@
++{ config, lib, pkgs, ... }:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ankisyncd";
-+  version = "2.1.0";
-+  src = fetchFromGitHub {
-+    owner = "tsudoko";
-+    repo = "anki-sync-server";
-+    rev = version;
-+    sha256 = "6a140afa94fdb1725fed716918875e3d2ad0092cb955136e381c9d826cc4927c";
-+  };
-+  format = "other";
++with lib;
 +
-+  installPhase = ''
-+    runHook preInstall
++let
++  cfg = config.services.ankisyncd;
 +
-+    mkdir -p $out/${python3.sitePackages}
++  name = "ankisyncd";
 +
-+    cp -r ankisyncd utils ankisyncd.conf $out/${python3.sitePackages}
-+    mkdir $out/share
-+    cp ankisyncctl.py $out/share/
++  stateDir = "/var/lib/${name}";
 +
-+    runHook postInstall
-+  '';
++  authDbPath = "${stateDir}/auth.db";
 +
-+  fixupPhase = ''
-+    PYTHONPATH="$PYTHONPATH:$out/${python3.sitePackages}:${anki}"
++  sessionDbPath = "${stateDir}/session.db";
 +
-+    makeWrapper "${python3.interpreter}" "$out/bin/ankisyncd" \
-+          --set PYTHONPATH $PYTHONPATH \
-+          --add-flags "-m ankisyncd"
++  configFile = pkgs.writeText "ankisyncd.conf" (lib.generators.toINI {} {
++    sync_app = {
++      host = cfg.host;
++      port = cfg.port;
++      data_root = stateDir;
++      auth_db_path = authDbPath;
++      session_db_path = sessionDbPath;
 +
-+    makeWrapper "${python3.interpreter}" "$out/bin/ankisyncctl" \
-+          --set PYTHONPATH $PYTHONPATH \
-+          --add-flags "$out/share/ankisyncctl.py"
-+  '';
++      base_url = "/sync/";
++      base_media_url = "/msync/";
++    };
++  });
++in
++  {
++    options.services.ankisyncd = {
++      enable = mkEnableOption "ankisyncd";
 +
-+  checkInputs = with python3.pkgs; [
-+    pytest
-+    webtest
-+  ];
++      package = mkOption {
++        type = types.package;
++        default = pkgs.ankisyncd;
++        defaultText = literalExample "pkgs.ankisyncd";
++        description = "The package to use for the ankisyncd command.";
++      };
 +
-+  buildInputs = [ ];
++      host = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "ankisyncd host";
++      };
 +
-+  propagatedBuildInputs = [ anki ];
++      port = mkOption {
++        type = types.int;
++        default = 27701;
++        description = "ankisyncd port";
++      };
 +
-+  checkPhase = ''
-+    # Exclude tests that require sqlite's sqldiff command, since
-+    # it isn't yet packaged for NixOS, although 2 PRs exist:
-+    # - https://github.com/NixOS/nixpkgs/pull/69112
-+    # - https://github.com/NixOS/nixpkgs/pull/75784
-+    # Once this is merged, these tests can be run as well.
-+    pytest --ignore tests/test_web_media.py tests/
-+  '';
++      openFirewall = mkOption {
++        default = false;
++        type = types.bool;
++        description = "Whether to open the firewall for the specified port.";
++      };
++    };
 +
-+  meta = with lib; {
-+    description = "Self-hosted Anki sync server";
-+    maintainers = with maintainers; [ matt-snider ];
-+    homepage = "https://github.com/tsudoko/anki-sync-server";
-+    license = licenses.agpl3;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68851738f9e2..51d5b8a01268 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -126,6 +126,8 @@ in
- 
-   addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };
- 
-+  ankisyncd = callPackage ../servers/ankisyncd { };
++    config = mkIf cfg.enable {
++      networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
 +
-   avro-tools = callPackage ../development/tools/avro-tools { };
- 
-   # Zip file format only allows times after year 1980, which makes e.g. Python wheel building fail with:
++      environment.etc."ankisyncd/ankisyncd.conf".source = configFile;
++
++      systemd.services.ankisyncd = {
++        description = "ankisyncd - Anki sync server";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++        path = [ cfg.package ];
++
++        serviceConfig = {
++          Type = "simple";
++          DynamicUser = true;
++          StateDirectory = name;
++          ExecStart = "${cfg.package}/bin/ankisyncd";
++          Restart = "always";
++        };
++      };
++    };
++  }
