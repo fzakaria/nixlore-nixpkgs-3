@@ -1,51 +1,43 @@
-From: "Andy Tockman" <andy@tck.mn>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qxw: 20190909 -> 20200708
-Date: Mon, 09 Mar 2020 19:32:22 +0000
-Message-ID: <82175.patch.56cb90bddf1a@nixpkgs.nixlore.dev>
-In-Reply-To: <82175@nixpkgs.nixlore.dev>
-References: <82175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: 2020-02-06 -> 2020-03-04
+Date: Mon, 09 Mar 2020 19:36:37 +0000
+Message-ID: <82176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82175/commits/56cb90bddf1a06249a6a2b4e4cabcea0e65391ff
-X-GitHub-Login: tckmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82176
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/qxw/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/qxw/default.nix b/pkgs/applications/editors/qxw/default.nix
-index 7c5b6408ceae..aed69e4f568b 100644
---- a/pkgs/applications/editors/qxw/default.nix
-+++ b/pkgs/applications/editors/qxw/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkg-config, gtk2, pcre }:
- 
--let version = "20190909"; in stdenv.mkDerivation {
--  inherit version;
-+stdenv.mkDerivation rec {
-   pname = "qxw";
-+  version = "20200708";
- 
-   src = fetchurl {
-     url = "https://www.quinapalus.com/qxw-${version}.tar.gz";
--    sha256 = "1w6f2c70lbdbi2dvh3rm463ai20fhfnnxf205kyyl46gz141kz48";
-+    sha256 = "1si3ila7137c7x4mp3jv1q1mh3jp0p4khir1yz1rwy0mp3znwv7d";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -23,9 +23,9 @@ let version = "20190909"; in stdenv.mkDerivation {
- 
-   meta = with stdenv.lib; {
-     description = "A program to help create and publish crosswords";
--    homepage    = https://www.quinapalus.com/qxw.html;
--    license     = licenses.gpl2;
-+    homepage = "https://www.quinapalus.com/qxw.html";
-+    license = licenses.gpl2;
-     maintainers = [ maintainers.tckmn ];
--    platforms   = platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+:warning: I only tested the migration in a local setup and not yet on my Hydra instance.
+
+Updates Hydra to the latest `master` (and `flake`) revision to incorporate the massive performance improvements.
+
+Before this is mergable, the following things should be discussed:
+
+* I had to split the sources for several hydra variants (a.k.a. flake-support, unstable and stable), however `hydra-stable` is currently broken since Hydra doesn't compile with nix 2.3. For now, I marked it as broken (since upstream uses `pkgs.nixFlakes` on Hydra), however we could fix it:
+   * Pin Hydra with `nix-stable` to an older revision (and risking that it lacks appropriate maintenance).
+   * Patch Hydra to support Nix 2.3 again (I actually attempted to do this today but this requires a bit more effort).
+* A few weeks ago I was asked if this should be backported to 20.03. I think that it should since Graham provided pretty useful migration instructions and I played around with it locally and the migration feels pretty smooth. However that's up to our release managers.
+* (out of scope) We should consider marking this package as deprecated for 20.09 or 21.03 (depending on when flakes will be stabilized) as there's no point in maintaining this package (in addition to the Nix expressions in `nixos/hydra`) as soon as flakes are out.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82176
+base-commit: 75aec2aae373445d7e2020cf8e0ffc3de9250270
