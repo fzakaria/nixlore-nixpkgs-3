@@ -1,27 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
-Date: Mon, 09 Mar 2020 11:00:36 +0000
-Message-ID: <81833.rc389590506@nixpkgs.nixlore.dev>
-In-Reply-To: <81833.rc389586109@nixpkgs.nixlore.dev>
-References: <81833@nixpkgs.nixlore.dev> <81833.rc389586109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail: 6.3.26 -> 6.4.2 [security] [20.03]
+Date: Mon, 09 Mar 2020 11:00:43 +0000
+Message-ID: <82048.merged.1583751643@nixpkgs.nixlore.dev>
+In-Reply-To: <82048@nixpkgs.nixlore.dev>
+References: <82048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r389590506
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82048
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
-> @@ -0,0 +1,142 @@
-> [...]
-> +        ;;
-> +    2)
-> +        # This method avoid issues with non executable appimages,
-> +        # non-native packer, packer patching and squashfs-root destination prefix.
-> +
-> +        # multiarch offset one-liner using same method as AppImage
-> +        # see https://gist.github.com/probonopd/a490ba3401b5ef7b881d5e603fa20c93
-> +        offset=$(r2 "$src" -nn -Nqc "pfj.elf_header @ 0" |\
-
-This was already discussed and merge on previous PR.
+Merged into release-20.03 as 7010635ac2741b22f719146c1bbc318b505a3be3.
