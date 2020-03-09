@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brutespray: init at 1.6.6
-Date: Mon, 09 Mar 2020 19:47:07 +0000
-Message-ID: <81967.merged.1583783227@nixpkgs.nixlore.dev>
-In-Reply-To: <81967@nixpkgs.nixlore.dev>
-References: <81967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: do not strip modSha256 from derivation
+Date: Mon, 09 Mar 2020 19:49:06 +0000
+Message-ID: <82027.rc389922629@nixpkgs.nixlore.dev>
+In-Reply-To: <82027.patch.a4235697d6b1@nixpkgs.nixlore.dev>
+References: <82027@nixpkgs.nixlore.dev> <82027.patch.a4235697d6b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81967
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82027#discussion_r389922629
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcc8660d359d2c582b0b148739a72cec476cfef5.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -37,7 +37,7 @@
+>  with builtins;
+>  
+>  let
+> -  args = removeAttrs args' [ "overrideModAttrs" "modSha256" "disabled" ];
+> +  args = removeAttrs args' [ "overrideModAttrs" "disabled" ];
+
+By this logic, shouldn't we expose `overrideModAttrs` as well? `disabled` seems the only one that fits the "hidden implementation detail".
