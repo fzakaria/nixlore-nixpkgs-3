@@ -1,29 +1,37 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gerrit: init
-Date: Mon, 09 Mar 2020 11:35:03 +0000
-Message-ID: <82137.rc389605264@nixpkgs.nixlore.dev>
-In-Reply-To: <82137.patch.bbb1dac0dfeb@nixpkgs.nixlore.dev>
-References: <82137@nixpkgs.nixlore.dev> <82137.patch.bbb1dac0dfeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] switch-to-configuration: Add new option X-OnlyManualStart
+Date: Mon, 09 Mar 2020 11:36:47 +0000
+Message-ID: <82139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82137#discussion_r389605264
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82139
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gerrit.nix b/nixos/modules/services/misc/gerrit.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +      serviceConfig.StateDirectory = "gerrit";
-> +      serviceConfig.WorkingDirectory = "%S/gerrit";
-> +
-> +      environment.GERRIT_TMP = "%T";
-> +      serviceConfig.PrivateTmp = true;
-> +
-> +      serviceConfig.ExecStartPre = pkgs.writeScript "gerrit-pre" ''
-> +        #! ${pkgs.bash}/bin/bash -eu
+This is to facilitate units that should _only_ be manually started and not activated when a configuration is switched to.
 
-```suggestion
-      preStart = ''
-```
+More specifically this is to be used by the new Nixops deploy-* targets created in https://github.com/NixOS/nixops/pull/1245 that are triggered by Nixops before/after switch-to-configuration is called.
+
+Thank you to Yakkertech for sponsoring this work.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82139
+base-commit: e2920d957ac60f4cab3f3f21cc7281209b2fe535
