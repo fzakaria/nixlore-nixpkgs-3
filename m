@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] NixOS: Run Docker containers as declarative systemd services
-Date: Mon, 09 Mar 2020 05:15:49 +0000
-Message-ID: <55179.c596335554@nixpkgs.nixlore.dev>
-In-Reply-To: <55179@nixpkgs.nixlore.dev>
-References: <55179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycdb: init at 0.7.8
+Date: Mon, 09 Mar 2020 10:26:54 +0000
+Message-ID: <55279.r371053051@nixpkgs.nixlore.dev>
+In-Reply-To: <55279@nixpkgs.nixlore.dev>
+References: <55279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55179#issuecomment-596335554
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279#pullrequestreview-371053051
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrissound You should consider putting that in the nixos manual.
+Approved.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
