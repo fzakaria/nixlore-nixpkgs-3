@@ -1,35 +1,30 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jackett: disable macos platform
-Date: Mon, 09 Mar 2020 20:51:10 +0000
-Message-ID: <82179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jackett: disable macos platform
+Date: Mon, 09 Mar 2020 20:51:11 +0000
+Message-ID: <82179.patch.e95f1f32a0e6@nixpkgs.nixlore.dev>
+In-Reply-To: <82179@nixpkgs.nixlore.dev>
+References: <82179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82179/commits/e95f1f32a0e64ce089ca38801d1733d51bcb5cd2
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notify maintainers
-
-cc @nlewo
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82179
-base-commit: 39dc0977a43fc67ea6f363a088338e63dd107854
+ pkgs/servers/jackett/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 9f411c69a8d5..a6969fcbeff5 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
+     homepage = https://github.com/Jackett/Jackett/;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ edwtjo nyanloutre ];
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+   };
+ }
