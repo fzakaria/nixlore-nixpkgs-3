@@ -1,33 +1,40 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Marek Mahut" <marek.mahut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trezord-go: 2.0.28 -> 2.0.29
-Date: Mon, 09 Mar 2020 18:28:58 +0000
-Message-ID: <82169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trezord-go: 2.0.28 -> 2.0.29
+Date: Mon, 09 Mar 2020 18:28:59 +0000
+Message-ID: <82169.patch.6ec025149e22@nixpkgs.nixlore.dev>
+In-Reply-To: <82169@nixpkgs.nixlore.dev>
+References: <82169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82169/commits/6ec025149e22b1c6eb755aa5256efa020180feff
 X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-trezord-go: 2.0.28 -> 2.0.29
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82169
-base-commit: 15e8320ccd7a84077aa4bbf3e5ad8f357a494d3c
+ pkgs/servers/trezord/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index e6427e5970fa..7bdee09fca30 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "trezord-go";
+-  version = "2.0.28";
++  version = "2.0.29";
+ 
+   goPackagePath = "github.com/trezor/trezord-go";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner  = "trezor";
+     repo   = "trezord-go";
+     rev    = "v${version}";
+-    sha256 = "02c1mvn01gcfls37sa0c7v2lwffg14x54np8z7d4hjzxxzwg4gpw";
++    sha256 = "1ks1fa0027s3xp0z6qp0dxmayvrb4dwwscfhbx7da0khp153f2cp";
+   };
+ 
+   propagatedBuildInputs = [ trezor-udev-rules ];
