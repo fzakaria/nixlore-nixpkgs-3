@@ -1,31 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcc: 0.12.0 -> 0.13.0
-Date: Mon, 09 Mar 2020 11:48:04 +0000
-Message-ID: <82140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcc: 0.12.0 -> 0.13.0
+Date: Mon, 09 Mar 2020 11:48:05 +0000
+Message-ID: <82140.patch.0bfada7dda71@nixpkgs.nixlore.dev>
+In-Reply-To: <82140@nixpkgs.nixlore.dev>
+References: <82140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82140/commits/0bfada7dda710e1a1a99ab67639eb1deb981cbed
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82140
-base-commit: fe08f01f26e6fa5ca50ec70df17b88a49759730d
+ pkgs/os-specific/linux/bcc/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bcc/default.nix b/pkgs/os-specific/linux/bcc/default.nix
+index ffb14e9c3c12..949d953c3bd5 100644
+--- a/pkgs/os-specific/linux/bcc/default.nix
++++ b/pkgs/os-specific/linux/bcc/default.nix
+@@ -1,18 +1,15 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, cmake, llvmPackages, kernel
++{ stdenv, fetchurl, makeWrapper, cmake, llvmPackages, kernel
+ , flex, bison, elfutils, python, luajit, netperf, iperf, libelf
+ , systemtap, bash
+ }:
+ 
+ python.pkgs.buildPythonApplication rec {
+-  version = "0.12.0";
++  version = "0.13.0";
+   name = "bcc-${version}";
+ 
+-  src = fetchFromGitHub {
+-    owner  = "iovisor";
+-    repo   = "bcc";
+-    rev    = "v${version}";
+-    sha256 = "1r2yjxam23k56prsvjhqf8i8d3irhcvmy0bly6x23h1jc3zc6yym";
+-    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://github.com/iovisor/bcc/releases/download/v${version}/bcc-src-with-submodule.tar.gz";
++    sha256 = "15xpwf17x2j1c1wcb84cgfs35dp5w0rjd9mllmddmdjvn303wffx";
+   };
+   format = "other";
+ 
