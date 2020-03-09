@@ -1,33 +1,51 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "luke-clifton" <luke-clifton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Paperwork update
-Date: Mon, 09 Mar 2020 05:04:33 +0000
-Message-ID: <81969.rc389464763@nixpkgs.nixlore.dev>
-In-Reply-To: <81969.patch.75adae2e1a20@nixpkgs.nixlore.dev>
-References: <81969@nixpkgs.nixlore.dev> <81969.patch.75adae2e1a20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catt: 0.10.3 -> 0.11.0
+Date: Mon, 09 Mar 2020 05:39:19 +0000
+Message-ID: <81707.c596340597@nixpkgs.nixlore.dev>
+In-Reply-To: <81707@nixpkgs.nixlore.dev>
+References: <81707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81969#discussion_r389464763
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81707#issuecomment-596340597
+X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperwork/default.nix b/pkgs/applications/office/paperwork/default.nix
-> @@ -46,9 +54,27 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +    # paperwork-shell needs to be re-wrapped with access to paperwork
-> +    cp ${python3Packages.paperwork-backend}/bin/.paperwork-shell-wrapped $out/bin/paperwork-shell
-> +    # install desktop files and icons
-> +    # paperwork-shell install copies everything to $HOME/.local/share instead of $out/share
-> +    mkdir -p home/.local
-> +    mkdir -p $out/share
-> +    ln -s $out/share home/.local/share
-> +    HOME=$(readlink -f home) $out/bin/paperwork-shell install
+Why? Most of the nix tools use the SRI hashes now.
 
-What about the following instead?
+On Mon., 9 Mar. 2020, 10:11 am Mario Rodas, <notifications@github.com>
+wrote:
 
-```suggestion
-    XDG_DATA_HOME="$out/share" "$out/bin/payperwork-shell" install
-```
-
-Also, did you check whether payperwork-shell actually works at runtime?
+> *@marsam* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/applications/video/catt/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/81707#discussion_r389436280>:
+>
+> >
+>
+>    src = fetchPypi {
+>
+>      inherit pname version;
+>
+> -    sha256 = "08rjimcy9n7nvh4dz9693gjmkq6kaq5pq1nmjjsdrb7vb89yl53i";
+>
+> +    hash = "sha256:1vq1wg79b7855za6v6bsfgypm0v3b4wakap4rash45mhzbgjj0kq";
+>
+>
+> ⬇️ Suggested change
+>
+> -    hash = "sha256:1vq1wg79b7855za6v6bsfgypm0v3b4wakap4rash45mhzbgjj0kq";
+>
+> +    sha256 = "1vq1wg79b7855za6v6bsfgypm0v3b4wakap4rash45mhzbgjj0kq";
+>
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/81707?email_source=notifications&email_token=ABQIYCHQE5MJEO7BKQZWYTDRGRF4NA5CNFSM4LBBODPKYY3PNVWWK3TUL52HS4DFWFIHK3DMKJSXC5LFON2FEZLWNFSXPKTDN5WW2ZLOORPWSZGOCYNUOSA#pullrequestreview-370886472>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/ABQIYCBHUW2K5KPQPVBWSMTRGRF4NANCNFSM4LBBODPA>
+> .
+>
