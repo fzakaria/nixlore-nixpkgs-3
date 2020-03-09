@@ -1,15 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchmail: 6.3.26 -> 6.4.2 [security] [20.03]
-Date: Mon, 09 Mar 2020 11:00:43 +0000
-Message-ID: <82048.merged.1583751643@nixpkgs.nixlore.dev>
-In-Reply-To: <82048@nixpkgs.nixlore.dev>
-References: <82048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
+Date: Mon, 09 Mar 2020 11:03:42 +0000
+Message-ID: <81833.rc389591892@nixpkgs.nixlore.dev>
+In-Reply-To: <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev> <81833.patch.a3df64c8a7bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82048
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r389591892
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 7010635ac2741b22f719146c1bbc318b505a3be3.
+> diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
+> @@ -0,0 +1,142 @@
+> [...]
+> +        ;;
+> +  esac
+> +  echo "$(basename "$src") is now installed in $out"
+> +}
+> +
+> +apprun() {
+> +
+> +  eval "$(rahash2 "$APPIMAGE" -j | jq -r '.[] | @sh "SHA256=\(.hash)"')"
+
+What's the difference/advantage to `sha256="$(sha256sum "$APPIMAGE")"`?
