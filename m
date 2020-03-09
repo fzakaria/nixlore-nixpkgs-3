@@ -1,33 +1,33 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bpp-popgen: init at 2.4.1
-Date: Mon, 09 Mar 2020 21:02:12 +0000
-Message-ID: <82180.patch.7f656f3ef604@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bppsuite: init at 2.4.1
+Date: Mon, 09 Mar 2020 21:02:13 +0000
+Message-ID: <82180.patch.45cd7beeb22f@nixpkgs.nixlore.dev>
 In-Reply-To: <82180@nixpkgs.nixlore.dev>
 References: <82180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82180/commits/7f656f3ef604e76373f63b25404f34a98393f934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82180/commits/45cd7beeb22fd88c9f1d972d71a732a0fcc0aea4
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/bpp-popgen/default.nix    | 35 +++++++++++++++++++
+ .../science/biology/bppsuite/default.nix      | 21 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/libraries/science/biology/bpp-popgen/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/bppsuite/default.nix
 
-diff --git a/pkgs/development/libraries/science/biology/bpp-popgen/default.nix b/pkgs/development/libraries/science/biology/bpp-popgen/default.nix
+diff --git a/pkgs/applications/science/biology/bppsuite/default.nix b/pkgs/applications/science/biology/bppsuite/default.nix
 new file mode 100644
-index 000000000000..af5d1d00d4d9
+index 000000000000..564a38708bcd
 --- /dev/null
-+++ b/pkgs/development/libraries/science/biology/bpp-popgen/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchFromGitHub, cmake, bpp-core, bpp-seq }:
++++ b/pkgs/applications/science/biology/bppsuite/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchFromGitHub, cmake, bpp-core, bpp-seq, bpp-phyl, bpp-popgen }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "bpp-popgen";
++  pname = "bppsuite";
 +
 +  inherit (bpp-core) version;
 +
@@ -35,40 +35,26 @@ index 000000000000..af5d1d00d4d9
 +    owner = "BioPP";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0bz0fhrq3dri6a0hvfc3zlvrns8mrzzlnicw5pyfa812gc1qwfvh";
++    sha256 = "1wdwcgczqbc3m116vakvi0129wm3acln3cfc7ivqnalwvi6lrpds";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ bpp-core bpp-seq ];
-+
-+  preCheck = ''
-+    export LD_LIBRARY_PATH=$(pwd)/src
-+  '';
-+
-+  postFixup = ''
-+    substituteInPlace $out/lib/cmake/${pname}/${pname}-targets.cmake  \
-+      --replace 'set(_IMPORT_PREFIX' '#set(_IMPORT_PREFIX'
-+  '';
-+  # prevents cmake from exporting incorrect INTERFACE_INCLUDE_DIRECTORIES
-+  # of form /nix/store/.../nix/store/.../include,
-+  # probably due to relative vs absolute path issue
-+
-+  doCheck = !stdenv.isDarwin;
++  buildInputs = [ bpp-core bpp-seq bpp-phyl bpp-popgen ];
 +
 +  meta = bpp-core.meta // {
-+    changelog = "https://github.com/BioPP/bpp-popgen/blob/master/ChangeLog";
++    changelog = "https://github.com/BioPP/bppsuite/blob/master/ChangeLog";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 164669e55915..34bd7b3db021 100644
+index 34bd7b3db021..0c2ede537d12 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24394,6 +24394,8 @@ in
+@@ -24398,6 +24398,8 @@ in
  
-   bpp-phyl = callPackage ../development/libraries/science/biology/bpp-phyl { };
- 
-+  bpp-popgen = callPackage ../development/libraries/science/biology/bpp-popgen { };
-+
    bpp-seq = callPackage ../development/libraries/science/biology/bpp-seq { };
  
++  bppsuite = callPackage ../applications/science/biology/bppsuite { };
++
    cd-hit = callPackage ../applications/science/biology/cd-hit { };
+ 
+   cmtk = callPackage ../applications/science/biology/cmtk { };
