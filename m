@@ -1,19 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ymeister" <ymeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_{,_latest,_testing}_hardened: enable 32-bit emulation
-Date: Mon, 09 Mar 2020 10:34:45 +0000
-Message-ID: <82006.r371058055@nixpkgs.nixlore.dev>
-In-Reply-To: <82006@nixpkgs.nixlore.dev>
-References: <82006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
+Date: Mon, 09 Mar 2020 10:41:45 +0000
+Message-ID: <82003.rc389581413@nixpkgs.nixlore.dev>
+In-Reply-To: <82003.rc389552930@nixpkgs.nixlore.dev>
+References: <82003@nixpkgs.nixlore.dev> <82003.rc389552930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82006#pullrequestreview-371058055
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389581413
+X-GitHub-Login: ymeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  ];
+> +
+> +  postPatch = ''
+> +    sed -i 's#/usr/lib/ladspa/caps\.so#${caps}/lib/ladspa/caps\.so#g' ctl_equal.c pcm_equal.c
+> +  '';
+> +
+> +  preInstall = ''
+> +    mkdir -p "$out/lib/alsa-lib"
 
-Given that even the Qubes people trust it (which are very paranoid from my experience), it seems like a reasonable choice to have.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+What is this for?
