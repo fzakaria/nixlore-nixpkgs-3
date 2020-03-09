@@ -1,15 +1,15 @@
-From: "kiloreux" <kiloreux@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deno
-Date: Mon, 09 Mar 2020 12:19:52 +0000
-Message-ID: <78461.c596493271@nixpkgs.nixlore.dev>
-In-Reply-To: <78461@nixpkgs.nixlore.dev>
-References: <78461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pymetno: init at 0.5.0
+Date: Mon, 09 Mar 2020 21:28:17 +0000
+Message-ID: <78132.c596788665@nixpkgs.nixlore.dev>
+In-Reply-To: <78132@nixpkgs.nixlore.dev>
+References: <78132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78461#issuecomment-596493271
-X-GitHub-Login: kiloreux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78132#issuecomment-596788665
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kolbycrouch Do you have it anywhere in the open? I want to continue working on it from there. I couldn't get it to work initially.
+I have updated this to use `pythonImportsCheck`. Thanks for the explanation @jonringer.
