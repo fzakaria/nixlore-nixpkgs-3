@@ -1,49 +1,52 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] bpp-core: init at 2.4.1
-Date: Mon, 09 Mar 2020 21:02:09 +0000
-Message-ID: <82180.patch.adc7b4c9796c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bpp-seq: init at 2.4.1
+Date: Mon, 09 Mar 2020 21:02:10 +0000
+Message-ID: <82180.patch.8d712ccc161b@nixpkgs.nixlore.dev>
 In-Reply-To: <82180@nixpkgs.nixlore.dev>
 References: <82180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82180/commits/adc7b4c9796c7d8dd03ef2682b8f680c2e08b9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82180/commits/8d712ccc161b11323e92e87e7057e461462d50e0
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/bpp-core/default.nix      | 36 +++++++++++++++++++
+ .../science/biology/bpp-seq/default.nix       | 35 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/science/biology/bpp-core/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/biology/bpp-seq/default.nix
 
-diff --git a/pkgs/development/libraries/science/biology/bpp-core/default.nix b/pkgs/development/libraries/science/biology/bpp-core/default.nix
+diff --git a/pkgs/development/libraries/science/biology/bpp-seq/default.nix b/pkgs/development/libraries/science/biology/bpp-seq/default.nix
 new file mode 100644
-index 000000000000..cfbe19d724be
+index 000000000000..79fd0fe67716
 --- /dev/null
-+++ b/pkgs/development/libraries/science/biology/bpp-core/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, cmake }:
++++ b/pkgs/development/libraries/science/biology/bpp-seq/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchFromGitHub, cmake, bpp-core }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "bpp-core";
-+  version = "2.4.1";
++  pname = "bpp-seq";
 +
-+  src = fetchFromGitHub { owner = "BioPP";
++  inherit (bpp-core) version;
++
++  src = fetchFromGitHub {
++    owner = "BioPP";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0ma2cl677l7s0n5sffh66cy9lxp5wycm50f121g8rx85p95vkgwv";
++    sha256 = "1mc09g8jswzsa4wgrfv59jxn15ys3q8s0227p1j838wkphlwn2qk";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
++  buildInputs = [ bpp-core ];
 +
 +  preCheck = ''
 +    export LD_LIBRARY_PATH=$(pwd)/src
 +  '';
 +
 +  postFixup = ''
-+    substituteInPlace $out/lib/cmake/bpp-core/bpp-core-targets.cmake  \
++    substituteInPlace $out/lib/cmake/${pname}/${pname}-targets.cmake  \
 +      --replace 'set(_IMPORT_PREFIX' '#set(_IMPORT_PREFIX'
 +  '';
 +  # prevents cmake from exporting incorrect INTERFACE_INCLUDE_DIRECTORIES
@@ -52,23 +55,19 @@ index 000000000000..cfbe19d724be
 +
 +  doCheck = !stdenv.isDarwin;
 +
-+  meta = with stdenv.lib; {
-+    homepage = "http://biopp.univ-montp2.fr/wiki/index.php/Main_Page";
-+    changelog = "https://github.com/BioPP/bpp-core/blob/master/ChangeLog";
-+    description = "C++ bioinformatics libraries and tools";
-+    maintainers = with maintainers; [ bcdarwin ];
-+    license = licenses.cecill20;
++  meta = bpp-core.meta // { 
++    changelog = "https://github.com/BioPP/bpp-seq/blob/master/ChangeLog";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d04e68dc7336..e4b42bc9b546 100644
+index e4b42bc9b546..5abe1497f1cc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24390,6 +24390,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-   };
+@@ -24392,6 +24392,8 @@ in
  
-+  bpp-core = callPackage ../development/libraries/science/biology/bpp-core { };
+   bpp-core = callPackage ../development/libraries/science/biology/bpp-core { };
+ 
++  bpp-seq = callPackage ../development/libraries/science/biology/bpp-seq { };
 +
    cd-hit = callPackage ../applications/science/biology/cd-hit { };
  
