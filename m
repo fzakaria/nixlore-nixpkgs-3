@@ -1,31 +1,58 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Bignaux Ronan" <ronan@aimao.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pysolfc: 2.6.4 -> 2.8.0
-Date: Mon, 09 Mar 2020 21:23:50 +0000
-Message-ID: <82183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pycotap: init at 1.2.2
+Date: Mon, 09 Mar 2020 21:23:51 +0000
+Message-ID: <82183.patch.bf11b51df635@nixpkgs.nixlore.dev>
+In-Reply-To: <82183@nixpkgs.nixlore.dev>
+References: <82183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183/commits/bf11b51df63523378270de545567c4f5ee89f569
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82183
-base-commit: 7be86f3b3c2699fc437f2e4808ce38abff8cca74
+ .../python-modules/pycotap/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycotap/default.nix
+
+diff --git a/pkgs/development/python-modules/pycotap/default.nix b/pkgs/development/python-modules/pycotap/default.nix
+new file mode 100644
+index 000000000000..f9a3b8acd619
+--- /dev/null
++++ b/pkgs/development/python-modules/pycotap/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchPypi, python }:
++
++python.pkgs.buildPythonPackage rec {
++  pname   = "pycotap";
++  version = "1.2.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f938ecd4931ccd19d9598fb633d5eabb7938f08b84717315e52526aa6277c9ec";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = "https://el-tramo.be/pycotap";
++    description = "A tiny test runner that outputs TAP results to standard output";
++    license = licenses.mit;
++    maintainers = with maintainers; [ genesis ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1e3510d004b0..bf5918c27480 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4978,6 +4978,8 @@ in {
+ 
+   pycosat = callPackage ../development/python-modules/pycosat { };
+ 
++  pycotap = callPackage ../development/python-modules/pycotap { };
++
+   pycryptopp = callPackage ../development/python-modules/pycryptopp { };
+ 
+   pyct = callPackage ../development/python-modules/pyct { };
