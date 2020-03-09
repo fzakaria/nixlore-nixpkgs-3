@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 1.2.1335 -> 1.2.5033
-Date: Mon, 09 Mar 2020 11:13:32 +0000
-Message-ID: <81395.merged.1583752412@nixpkgs.nixlore.dev>
-In-Reply-To: <81395@nixpkgs.nixlore.dev>
-References: <81395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
+Date: Mon, 09 Mar 2020 12:22:17 +0000
+Message-ID: <81161.c596494228@nixpkgs.nixlore.dev>
+In-Reply-To: <81161@nixpkgs.nixlore.dev>
+References: <81161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81395
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-596494228
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92b7df1c19715b24560017085bd6292eabad2c95.
+With libvirt 5.9.0 and 6.1.0 correct work.
