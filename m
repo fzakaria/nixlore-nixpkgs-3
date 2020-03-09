@@ -1,16 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg builds in nix-shell, but not in nix-env
-Date: Mon, 09 Mar 2020 18:23:18 +0000
-Message-ID: <82145.c596699052@nixpkgs.nixlore.dev>
-In-Reply-To: <82145@nixpkgs.nixlore.dev>
-References: <82145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezord-go: 2.0.28 -> 2.0.29
+Date: Mon, 09 Mar 2020 18:28:58 +0000
+Message-ID: <82169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82145#issuecomment-596699052
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82169
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Good catch, thanks!
-Odd that it does build in nix-shell.
+###### Motivation for this change
+
+trezord-go: 2.0.28 -> 2.0.29
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82169
+base-commit: 15e8320ccd7a84077aa4bbf3e5ad8f357a494d3c
