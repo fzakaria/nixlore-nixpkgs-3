@@ -1,27 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bs-platform: 7.0.1 -> 7.2.0
-Date: Mon, 09 Mar 2020 15:27:53 +0000
-Message-ID: <82068.rc389766641@nixpkgs.nixlore.dev>
-In-Reply-To: <82068.rc389534416@nixpkgs.nixlore.dev>
-References: <82068@nixpkgs.nixlore.dev> <82068.rc389534416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: Search for matching Cargo.toml in sub directories
+Date: Mon, 09 Mar 2020 15:34:34 +0000
+Message-ID: <82155.c596603763@nixpkgs.nixlore.dev>
+In-Reply-To: <82155@nixpkgs.nixlore.dev>
+References: <82155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82068#discussion_r389766641
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82155#issuecomment-596603763
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
-> @@ -16,18 +16,24 @@
-> [...]
-> +in
-> +
-> +stdenv.mkDerivation rec {
->    inherit src version;
->    pname = "bs-platform";
-> +
->    BS_RELEASE_BUILD = "true";
-> +  BS_TRAVIS_CI = "1";
-
-Thanks for explanation! I would probably add some short comment about this as it's really non obvious from code itself. Thanks
+@GrahamcOfBorg build buildRustCrateTests
