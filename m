@@ -1,31 +1,40 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ppx_deriving_yojson: 3.5.1 -> 3.5.2
-Date: Mon, 09 Mar 2020 00:37:04 +0000
-Message-ID: <82085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ppx_deriving_yojson: 3.5.1 -> 3.5.2
+Date: Mon, 09 Mar 2020 00:37:05 +0000
+Message-ID: <82085.patch.1d7e1da9e0ba@nixpkgs.nixlore.dev>
+In-Reply-To: <82085@nixpkgs.nixlore.dev>
+References: <82085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82085/commits/1d7e1da9e0bab9066c8f9c22361b78409b1dbcc5
 X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82085
-base-commit: d13fc7a38769dbf1cf26cf384cf6c637ba97fde4
+ .../development/ocaml-modules/ppx_deriving_yojson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+index d8a8f22ae704..205db17188d4 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+@@ -4,7 +4,7 @@
+ 
+ buildDunePackage rec {
+   pname = "ppx_deriving_yojson";
+-  version = "3.5.1";
++  version = "3.5.2";
+ 
+   minimumOCamlVersion = "4.04";
+ 
+@@ -12,7 +12,7 @@ buildDunePackage rec {
+     owner = "ocaml-ppx";
+     repo = "ppx_deriving_yojson";
+     rev = "v${version}";
+-    sha256 = "13nscby635vab9jf5pl1wgmdmqw192nf2r26m3gr01hp3bpn38zh";
++    sha256 = "098rpjbykp7ffhs62mgxlk7349l665xh1w1m8ldj6rjb690cc945";
+   };
+ 
+   buildInputs = [ ppxfind ounit ];
