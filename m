@@ -1,98 +1,33 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leftwm: 0.1.10 -> 0.2.2
-Date: Mon, 09 Mar 2020 21:48:55 +0000
-Message-ID: <82188.patch.feb9b1b40683@nixpkgs.nixlore.dev>
-In-Reply-To: <82188@nixpkgs.nixlore.dev>
-References: <82188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.MojoPg: init at 4.18
+Date: Mon, 09 Mar 2020 21:50:01 +0000
+Message-ID: <82189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82188/commits/feb9b1b406833f9dafee3aa8072b533f90e22973
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82189
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General update, but also along for the ride:
+###### Motivation for this change
 
-- Upgrade cargo fetcher for https://github.com/NixOS/nixpkgs/issues/79975
-- Quoted homepage for https://github.com/NixOS/rfcs/pull/45
-- Switched to consistent 2-space indent
-- Cleaned up the meta section
+Adds the `Mojo::Pg` Perl module
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../window-managers/leftwm/default.nix        | 62 +++++++++----------
- 1 file changed, 28 insertions(+), 34 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/leftwm/default.nix b/pkgs/applications/window-managers/leftwm/default.nix
-index 25a219c2be42..ade3904b95c2 100644
---- a/pkgs/applications/window-managers/leftwm/default.nix
-+++ b/pkgs/applications/window-managers/leftwm/default.nix
-@@ -1,41 +1,35 @@
- { stdenv, fetchFromGitHub, rustPlatform, libX11, libXinerama, makeWrapper }:
- 
--let 
-+let
-     rpath = stdenv.lib.makeLibraryPath [ libXinerama libX11 ];
- in
- 
- rustPlatform.buildRustPackage rec {
--    pname = "leftwm";
--    version = "0.1.10";
--
--    src = fetchFromGitHub {
--        owner = "leftwm";
--        repo = "leftwm";
--        rev = version;
--        sha256 = "190lc48clkh9vzlsfg2a70w405k7xyyw7avnxwna1glfwmbyy2ag";
--    };
--
--    buildInputs = [ makeWrapper libX11 libXinerama ];
--
--    postInstall = ''
--        wrapProgram $out/bin/leftwm --prefix LD_LIBRARY_PATH : "${rpath}"
--        wrapProgram $out/bin/leftwm-state --prefix LD_LIBRARY_PATH : "${rpath}"
--        wrapProgram $out/bin/leftwm-worker --prefix LD_LIBRARY_PATH : "${rpath}"
--    '';
--
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--    cargoSha256 = "0mpvfix7bvc84vanha474l4gaq97ac1zy5l77z83m9jg0246yxd6";
--
--    # patch wrong version in Cargo.lock
--    cargoPatches = [ ./cargo-lock.patch ];
--
--    meta = {
--        description = "Leftwm - A tiling window manager for the adventurer";
--        homepage = https://github.com/leftwm/leftwm;
--        license = stdenv.lib.licenses.mit;
--        platforms = stdenv.lib.platforms.linux;
--        maintainers = with stdenv.lib.maintainers; [ mschneider ];
--    };
-+  pname = "leftwm";
-+  version = "0.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "leftwm";
-+    repo = "leftwm";
-+    rev = version;
-+    sha256 = "0x8cqc7zay19jxy7cshayjjwwjrcblqpmqrxipm2g5hhyjghk6q0";
-+  };
-+
-+  cargoSha256 = "1kphv3vnr8ij7raf0niwz3rwly986xi5fgwqg2ya0r46ifqkgvrc";
-+
-+  buildInputs = [ makeWrapper libX11 libXinerama ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/leftwm --prefix LD_LIBRARY_PATH : "${rpath}"
-+    wrapProgram $out/bin/leftwm-state --prefix LD_LIBRARY_PATH : "${rpath}"
-+    wrapProgram $out/bin/leftwm-worker --prefix LD_LIBRARY_PATH : "${rpath}"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Leftwm - A tiling window manager for the adventurer";
-+    homepage = "https://github.com/leftwm/leftwm";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ mschneider ];
-+  };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/82189
+base-commit: 04d6123309fa5f89b436472d7b4fd418f8c3106f
