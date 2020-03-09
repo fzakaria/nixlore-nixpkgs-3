@@ -1,45 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.2.1 -> 4.3.0
-Date: Mon, 09 Mar 2020 01:41:29 +0000
-Message-ID: <82098.patch.2c76b3d8d73f@nixpkgs.nixlore.dev>
-In-Reply-To: <82098@nixpkgs.nixlore.dev>
-References: <82098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: init at 1.3.5
+Date: Mon, 09 Mar 2020 01:41:57 +0000
+Message-ID: <82082.c596286963@nixpkgs.nixlore.dev>
+In-Reply-To: <82082@nixpkgs.nixlore.dev>
+References: <82082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82098/commits/2c76b3d8d73fee7d09a73dffd6c98a3537d8c9b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#issuecomment-596286963
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@grahamcofborg build katago katagoWithCuda
+@grahamcofborg eval "p: (p {}).katago.override { cudaSupport = true; useTcmalloc = true; }"
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index e5fc3ac5bb9a..7d6fa7d9c91b 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.2.1";
-+  version = "4.3.0";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "07w9av3v9zjnb1fhknmza168yxsq4zr2jqcla7yg10ajrhsk534d";
-+    sha256 = "13v2iah7z10wc43v9agcjrzi3wds4jna8f0b7ph35nyzhzr31h9b";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A recursive DNS server";
--    homepage = https://www.powerdns.com/;
-+    homepage = "https://www.powerdns.com/";
-     platforms = platforms.linux;
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ rnhmjoj ];
+Please and thank you.
