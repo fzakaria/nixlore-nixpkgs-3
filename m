@@ -1,17 +1,63 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ja2-stracciatella: upgrade cargo fetcher and cargoSha256
-Date: Mon, 09 Mar 2020 04:15:18 +0000
-Message-ID: <82122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ja2-stracciatella: upgrade cargo fetcher and cargoSha256
+Date: Mon, 09 Mar 2020 04:15:19 +0000
+Message-ID: <82122.patch.81cb6ccb576d@nixpkgs.nixlore.dev>
+In-Reply-To: <82122@nixpkgs.nixlore.dev>
+References: <82122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82122/commits/81cb6ccb576d44277bae074dc5349fc47f1c8b42
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Infra upgrade as part of #79975; no functional change expected.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82122
-base-commit: 3f22f3a044c4e4d86d28b00d8fb26e9138db6576
+ pkgs/games/ja2-stracciatella/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/ja2-stracciatella/default.nix b/pkgs/games/ja2-stracciatella/default.nix
+index a08ce593012c..89d75dd837fa 100644
+--- a/pkgs/games/ja2-stracciatella/default.nix
++++ b/pkgs/games/ja2-stracciatella/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv, fetchFromGitHub, cmake, SDL2, boost, fltk, rustPlatform }:
+-with rustPlatform;
+ let
+   version = "0.16.1";
+   src = fetchFromGitHub {
+@@ -18,12 +17,11 @@ let
+       cp ${lockfile} $out/Cargo.lock
+     '';
+   };
+-  libstracciatella = buildRustPackage {
+-    name = "libstracciatella-${version}";
++  libstracciatella = rustPlatform.buildRustPackage {
++    pname = "libstracciatella";
+     inherit version;
+     src = libstracciatellaSrc;
+-    legacyCargoFetcher = true;
+-    cargoSha256 = "0a1pc8wyvgmna0a5cbpv3mh0h4nzjxlm887ymcq00cy1ciq5nmj4";
++    cargoSha256 = "15djs4xaz4y1hpfyfqxdgdasxr0b5idy9i5a7c8cmh0jkxjv8bqc";
+     doCheck = false;
+   };
+ in
+@@ -37,15 +35,17 @@ stdenv.mkDerivation {
+   patches = [
+     ./remove-rust-buildstep.patch
+   ];
++
+   preConfigure = ''
+     sed -i -e 's|rust-stracciatella|${libstracciatella}/lib/libstracciatella.so|g' CMakeLists.txt
+     cmakeFlagsArray+=("-DEXTRA_DATA_DIR=$out/share/ja2")
+   '';
+ 
+   enableParallelBuilding = true;
++
+   meta = {
+     description = "Jagged Alliance 2, with community fixes";
+     license = "SFI Source Code license agreement";
+-    homepage = https://ja2-stracciatella.github.io/;
++    homepage = "https://ja2-stracciatella.github.io/";
+   };
+ }
