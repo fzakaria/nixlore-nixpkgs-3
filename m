@@ -1,12 +1,12 @@
 From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
-Date: Mon, 09 Mar 2020 11:58:00 +0000
-Message-ID: <81833.rc389615194@nixpkgs.nixlore.dev>
-In-Reply-To: <81833.rc389595136@nixpkgs.nixlore.dev>
-References: <81833@nixpkgs.nixlore.dev> <81833.rc389595136@nixpkgs.nixlore.dev>
+Date: Mon, 09 Mar 2020 11:59:04 +0000
+Message-ID: <81833.rc389615687@nixpkgs.nixlore.dev>
+In-Reply-To: <81833.rc389594829@nixpkgs.nixlore.dev>
+References: <81833@nixpkgs.nixlore.dev> <81833.rc389594829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r389615194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#discussion_r389615687
 X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
 > @@ -0,0 +1,142 @@
 > [...]
-> +  if [[ "$appimageSignature" != "AI" ]]; then
-> +    echo "Not an appimage."
-> +    exit
-> +  fi
+> +        # non-native packer, packer patching and squashfs-root destination prefix.
 > +
-> +  case "$appimageType" in
-> +    1 ) echo "Uncompress $(basename "$src") of type $appimageType."
-> +        mkdir "$out"
+> +        # multiarch offset one-liner using same method as AppImage
+> +        # see https://gist.github.com/probonopd/a490ba3401b5ef7b881d5e603fa20c93
+> +        offset=$(r2 "$src" -nn -Nqc "pfj.elf_header @ 0" |\
+> +          jq 'map({(.name): .value}) | add | .shoff + (.shnum * .shentsize)')
+> +
+> +        echo "Uncompress $(basename "$src") of type $appimageType @ offset $offset."
 
-i could not do that for unsquashfs, so i prefer not. the latest directory should not exist, that's a limitation of unsquashfs -d .
+Noticed.
