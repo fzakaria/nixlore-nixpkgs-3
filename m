@@ -1,57 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] texlive: use versioned tarballs
-Date: Mon, 09 Mar 2020 23:29:16 +0000
-Message-ID: <82199.patch.9f44a61f3915@nixpkgs.nixlore.dev>
-In-Reply-To: <82199@nixpkgs.nixlore.dev>
-References: <82199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: remove unused nativeBuildInputs on macOS
+Date: Mon, 09 Mar 2020 23:33:01 +0000
+Message-ID: <82184.c596828298@nixpkgs.nixlore.dev>
+In-Reply-To: <82184@nixpkgs.nixlore.dev>
+References: <82184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82199/commits/9f44a61f3915b70af023af3e7578c9a961a1e65f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82184#issuecomment-596828298
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announced in [1], versioned tarballs allow to make sure that a
-specific version is fetched. This does not guarantee that all previous
-versions are retained on the main mirrors.
-
-Logically, we would want to first try to download versioned tarballs
-from any mirror and only then try the unversioned ones. But right now
-we only have two mirrors and only some of the tarballs are versioned
-in texlive-2019, so the order is changed to not hammer the weak
-tug.org mirror.
-
-[1] https://tug.org/pipermail/tex-live/2019-September/044086.html
----
- pkgs/tools/typesetting/tex/texlive/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 7b208e05593a..278e33c383a4 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -89,7 +89,7 @@ let
-     };
- 
-   # create a derivation that contains an unpacked upstream TL package
--  mkPkg = { pname, tlType, version, sha512, postUnpack ? "", stripPrefix ? 1, ... }@args:
-+  mkPkg = { pname, tlType, revision, version, sha512, postUnpack ? "", stripPrefix ? 1, ... }@args:
-     let
-       # the basename used by upstream (without ".tar.xz" suffix)
-       urlName = pname + lib.optionalString (tlType != "run") ".${tlType}";
-@@ -97,8 +97,12 @@ let
-       fixedHash = fixedHashes.${tlName} or null; # be graceful about missing hashes
- 
-       urls = args.urls or (if args ? url then [ args.url ] else
--              map (up: "${up}/${urlName}.tar.xz") urlPrefixes
--            );
-+        lib.concatMap
-+          (up: [
-+            "${up}/${urlName}.r${toString revision}.tar.xz"
-+            "${up}/${urlName}.tar.xz" # TODO To be removed for telive 2020
-+          ])
-+          urlPrefixes);
- 
-       # The tarballs on CTAN mirrors for the current release are constantly
-       # receiving updates, so we can't use those directly. Stable snapshots
+@GrahamcOfBorg build kitty
