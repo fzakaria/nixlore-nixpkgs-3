@@ -1,86 +1,148 @@
 From: "Nadrieril" <nadrieril+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libinsane: init at 1.0.3
-Date: Mon, 09 Mar 2020 21:39:53 +0000
-Message-ID: <82187.patch.88d5b00345c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] paperwork: 1.2.4 -> 1.3.1
+Date: Mon, 09 Mar 2020 21:39:54 +0000
+Message-ID: <82187.patch.cb9c6a758bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <82187@nixpkgs.nixlore.dev>
 References: <82187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82187/commits/88d5b00345c68e34743f15fae2c7fb83c45c06d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82187/commits/cb9c6a758bb26fe1ead0e85b1ad71c47fa5c3767
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also install paperwork-shell and desktop file
 ---
- .../libraries/libinsane/default.nix           | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/libraries/libinsane/default.nix
+ .../applications/office/paperwork/backend.nix | 13 ++---
+ .../applications/office/paperwork/default.nix | 49 +++++++++++++------
+ 2 files changed, 42 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/libraries/libinsane/default.nix b/pkgs/development/libraries/libinsane/default.nix
-new file mode 100644
-index 000000000000..d37ae9426564
---- /dev/null
-+++ b/pkgs/development/libraries/libinsane/default.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, lib
-+, meson
-+, ninja
-+, fetchFromGitLab
-+, pkg-config
-+, glib
-+, docbook_xsl
-+, sane-backends
-+, gobject-introspection
-+, vala
-+, gtk-doc
-+, valgrind
-+, doxygen
-+, cunit
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libinsane";
-+  version = "1.0.3";
-+
-+  outputs = [ "out" "dev" "devdoc" ];
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    repo = "libinsane";
-+    group = "World";
-+    owner = "OpenPaperwork";
-+    rev = version;
-+    sha256 = "1x2pl4ahqjc6ql97v7fnyna0qrnw3bxmqg3lyi5biyajfhg9nvql";
-+  };
-+
-+  nativeBuildInputs = [ meson pkg-config ninja doxygen gtk-doc docbook_xsl gobject-introspection vala ];
-+
-+  buildInputs = [ sane-backends glib ];
-+
-+  checkInputs = [ cunit valgrind ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Crossplatform access to image scanners (paper eaters only)";
-+    homepage = "https://openpaper.work/en/projects/";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = [ lib.maintainers.symphorien ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a41d592696b6..89760e043ec2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4804,6 +4804,8 @@ in
+diff --git a/pkgs/applications/office/paperwork/backend.nix b/pkgs/applications/office/paperwork/backend.nix
+index 7f82780fbe92..c28a4bc916dc 100644
+--- a/pkgs/applications/office/paperwork/backend.nix
++++ b/pkgs/applications/office/paperwork/backend.nix
+@@ -3,14 +3,15 @@
+ , isPy3k, isPyPy
  
-   libgumath = callPackage ../development/libraries/libgumath { };
+ , pyenchant, simplebayes, pillow, pycountry, whoosh, termcolor
+-, python-Levenshtein, pyinsane2, pygobject3, pyocr, natsort
++, python-Levenshtein, pygobject3, pyocr, natsort, libinsane
++, distro
  
-+  libinsane = callPackage ../development/libraries/libinsane { };
+ , pkgs
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "paperwork-backend";
+-  version = "1.2.4";
++  version = "1.3.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -18,7 +19,7 @@ buildPythonPackage rec {
+     group = "World";
+     owner = "OpenPaperwork";
+     rev = version;
+-    sha256 = "0wjjiw99aswmppnhzq3jir0p5p78r3m8hjinhdirkgm6h7skq5p4";
++    sha256 = "1219yz8z4r1yn6miq8zc2z1m1lnhf3dmkhwfw23n05bg842nvg65";
+   };
+ 
+   sourceRoot = "source/paperwork-backend";
+@@ -34,14 +35,14 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     pyenchant simplebayes pillow pycountry whoosh termcolor
+-    python-Levenshtein pyinsane2 pygobject3 pyocr natsort
+-    pkgs.poppler_gi pkgs.gtk3
++    python-Levenshtein libinsane pygobject3 pyocr natsort
++    pkgs.poppler_gi pkgs.gtk3 distro
+   ];
+ 
+   meta = {
+     description = "Backend part of Paperwork (Python API, no UI)";
+     homepage = https://openpaper.work/;
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.aszlig ];
++    maintainers = with lib.maintainers; [ aszlig symphorien ];
+   };
+ }
+diff --git a/pkgs/applications/office/paperwork/default.nix b/pkgs/applications/office/paperwork/default.nix
+index 3506ea8b5515..c3930115365c 100644
+--- a/pkgs/applications/office/paperwork/default.nix
++++ b/pkgs/applications/office/paperwork/default.nix
+@@ -1,7 +1,15 @@
+-{ lib, python3Packages, gtk3, cairo
+-, aspellDicts, buildEnv
+-, gnome3, librsvg
+-, xvfb_run, dbus, libnotify
++{ lib
++, python3Packages
++, gtk3
++, cairo
++, aspellDicts
++, buildEnv
++, gnome3
++, librsvg
++, xvfb_run
++, dbus
++, libnotify
++, wrapGAppsHook
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -46,9 +54,23 @@ python3Packages.buildPythonApplication rec {
+     paths = lib.collect lib.isDerivation aspellDicts;
+   }}/lib/aspell";
+ 
++  postInstall = ''
++    # paperwork-shell needs to be re-wrapped with access to paperwork
++    cp ${python3Packages.paperwork-backend}/bin/.paperwork-shell-wrapped $out/bin/paperwork-shell
++    # install desktop files and icons
++    XDG_DATA_HOME=$out/share $out/bin/paperwork-shell install
++  '';
 +
-   libipfix = callPackage ../development/libraries/libipfix { };
+   checkInputs = [ xvfb_run dbus.daemon ] ++ (with python3Packages; [ paperwork-backend ]);
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++  ];
++
+   buildInputs = [
+-    gnome3.adwaita-icon-theme libnotify librsvg
++    gnome3.adwaita-icon-theme
++    libnotify
++    librsvg
+   ];
  
-   libircclient = callPackage ../development/libraries/libircclient { };
+   # A few parts of chkdeps need to have a display and a dbus session, so we not
+@@ -61,21 +83,20 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   propagatedBuildInputs = with python3Packages; [
+-    paperwork-backend pypillowfight gtk3 cairo pyxdg dateutil setuptools pandas
+-  ];
+-
+-  makeWrapperArgs = [
+-    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
+-    "--set GDK_PIXBUF_MODULE_FILE \"$GDK_PIXBUF_MODULE_FILE\""
+-    "--prefix XDG_DATA_DIRS : \"$out/share\""
+-    "--suffix XDG_DATA_DIRS : \"$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\""
++    paperwork-backend
++    pypillowfight
++    gtk3
++    cairo
++    pyxdg
++    dateutil
++    setuptools
+   ];
+ 
+   meta = {
+     description = "A personal document manager for scanned documents";
+     homepage = https://openpaper.work/;
+     license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.aszlig ];
++    maintainers = with lib.maintainers; [ aszlig symphorien ];
+     platforms = lib.platforms.linux;
+   };
+ }
