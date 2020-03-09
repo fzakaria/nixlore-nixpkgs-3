@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
-Date: Mon, 09 Mar 2020 15:06:29 +0000
-Message-ID: <82003.rc389751620@nixpkgs.nixlore.dev>
-In-Reply-To: <82003.rc389605951@nixpkgs.nixlore.dev>
-References: <82003@nixpkgs.nixlore.dev> <82003.rc389605951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] http2tcp: init at 0.5
+Date: Mon, 09 Mar 2020 15:24:06 +0000
+Message-ID: <81895.rc389763908@nixpkgs.nixlore.dev>
+In-Reply-To: <81895.rc389175985@nixpkgs.nixlore.dev>
+References: <81895@nixpkgs.nixlore.dev> <81895.rc389175985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#discussion_r389751620
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81895#discussion_r389763908
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/alsaequal/alsaequal.1 b/pkgs/tools/audio/alsaequal/alsaequal.1
-> @@ -0,0 +1,146 @@
-> +.TH ALSAEQUAL 1
+> diff --git a/pkgs/development/python-modules/wsgitools/default.nix b/pkgs/development/python-modules/wsgitools/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  rev = "44bdfe2a595ce06dfda3d00ee0cf65e565c3cbea";
+> +  version = "0.3postgit20190310";
+> +
+> +  src = fetchgit {
+> +    inherit rev;
+> +    url = "git://git.subdivi.de/~helmut/wsgitools.git";
+> +    sha256 = "17i939zlk5k1hai51qyhm234fi7f0xc83qgh14r396khg9zsjjnw";
+> +  };
 
-Well if it's not specific to NixOS then it should be provided by upstream from a brief read it's seem to be available in their website. If I'm wrong, maybe try suggest it to them... As for the NixOS specific stuff, that should definitely go to the Pacakges' notes.
+For http2tcp there is already a new release, for wsgitools I have asked for one.
