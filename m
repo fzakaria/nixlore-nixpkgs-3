@@ -1,15 +1,17 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: init at 1.3.5
-Date: Mon, 09 Mar 2020 00:18:53 +0000
-Message-ID: <82082.c596270765@nixpkgs.nixlore.dev>
-In-Reply-To: <82082@nixpkgs.nixlore.dev>
-References: <82082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-license: upgrade cargo fetcher and cargoSha256
+Date: Mon, 09 Mar 2020 00:33:08 +0000
+Message-ID: <82084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#issuecomment-596270765
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82084
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The specific versions of cudnn and cudatoolkit is because they have to match, CUDA performance is actually quite bad reportedly for 9.2 and KataGo, so I selected 10.0, which is the version that the author mentioned he was originally running when he wrote this program.  This program also is tested as working on cuda 10.2, but it requires using [a version of cudnn that has not been accepted into the nixpkgs repository yet.](https://github.com/NixOS/nixpkgs/pull/81843)
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82084
+base-commit: d13fc7a38769dbf1cf26cf384cf6c637ba97fde4
