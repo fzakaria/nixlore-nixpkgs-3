@@ -1,27 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bs-platform: 7.0.1 -> 7.2.0
-Date: Mon, 09 Mar 2020 09:09:59 +0000
-Message-ID: <82068.rc389534416@nixpkgs.nixlore.dev>
-In-Reply-To: <82068.patch.0f0cb0b85752@nixpkgs.nixlore.dev>
-References: <82068@nixpkgs.nixlore.dev> <82068.patch.0f0cb0b85752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers can depend on arbitrary systemd services
+Date: Mon, 09 Mar 2020 09:10:12 +0000
+Message-ID: <82102.c596411610@nixpkgs.nixlore.dev>
+In-Reply-To: <82102@nixpkgs.nixlore.dev>
+References: <82102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82068#discussion_r389534416
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82102#issuecomment-596411610
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
-> @@ -16,18 +16,24 @@
-> [...]
-> +in
-> +
-> +stdenv.mkDerivation rec {
->    inherit src version;
->    pname = "bs-platform";
-> +
->    BS_RELEASE_BUILD = "true";
-> +  BS_TRAVIS_CI = "1";
-
-Can you elaborate on why we need this?
+:-1: you can add more services by overriding the systemd service with `systemd.services.docker.requires = []`.
