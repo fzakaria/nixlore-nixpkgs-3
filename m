@@ -1,34 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnirehtet: upgrade cargo fetcher and cargoSha256
-Date: Mon, 09 Mar 2020 01:57:26 +0000
-Message-ID: <82100.patch.053e735b3cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <82100@nixpkgs.nixlore.dev>
-References: <82100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] persistent-mysql: fix build
+Date: Mon, 09 Mar 2020 01:58:17 +0000
+Message-ID: <82072.c596298417@nixpkgs.nixlore.dev>
+In-Reply-To: <82072@nixpkgs.nixlore.dev>
+References: <82072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82100/commits/053e735b3cfd94009efcda49fc0cf81528bb5c61
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82072#issuecomment-596298417
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gnirehtet/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/networking/gnirehtet/default.nix b/pkgs/tools/networking/gnirehtet/default.nix
-index 913d1c1a52b4..601f70e187a6 100644
---- a/pkgs/tools/networking/gnirehtet/default.nix
-+++ b/pkgs/tools/networking/gnirehtet/default.nix
-@@ -25,10 +25,7 @@ rustPlatform.buildRustPackage {
-       sha256 = "1c99d6zpjxa8xlrg0n1825am20d2pjiicfcjwv8iay9ylfdnvygl";
-   };
-   sourceRoot = "source/relay-rust";
--  # Delete this on next update; see #79975 for details
--  legacyCargoFetcher = true;
--
--  cargoSha256 = "1l1cirhmfkpa466vksynlhwggsfiahws7cpsxydrc414l415l283";
-+  cargoSha256 = "0rb5xcqg5ikgrxpmzrql5n298j50aqgkkp45znbfv2x2n40dywad";
- 
-   patchFlags = [ "-p2" ];
-   patches = [
+@jerith666 Could you rebase this on top of the `haskell-updates` branch instead of `master`?
