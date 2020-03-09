@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiProlog: openssl 1.0.2 -> openssl 1.1
-Date: Mon, 09 Mar 2020 08:56:35 +0000
-Message-ID: <82081.c596405478@nixpkgs.nixlore.dev>
-In-Reply-To: <82081@nixpkgs.nixlore.dev>
-References: <82081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bs-platform: 7.0.1 -> 7.2.0
+Date: Mon, 09 Mar 2020 09:09:59 +0000
+Message-ID: <82068.rc389534416@nixpkgs.nixlore.dev>
+In-Reply-To: <82068.patch.0f0cb0b85752@nixpkgs.nixlore.dev>
+References: <82068@nixpkgs.nixlore.dev> <82068.patch.0f0cb0b85752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82081#issuecomment-596405478
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82068#discussion_r389534416
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the aarch64 problem when building docs might be just not handling too large make-parallelism well.  We do have at least one recent successful build: https://hydra.nixos.org/build/112550303
+> diff --git a/pkgs/development/compilers/bs-platform/build-bs-platform.nix b/pkgs/development/compilers/bs-platform/build-bs-platform.nix
+> @@ -16,18 +16,24 @@
+> [...]
+> +in
+> +
+> +stdenv.mkDerivation rec {
+>    inherit src version;
+>    pname = "bs-platform";
+> +
+>    BS_RELEASE_BUILD = "true";
+> +  BS_TRAVIS_CI = "1";
+
+Can you elaborate on why we need this?
