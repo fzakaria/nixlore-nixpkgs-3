@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hopper: 4.5.19 -> 4.5.21
-Date: Mon, 09 Mar 2020 13:23:50 +0000
-Message-ID: <82045.merged.1583760230@nixpkgs.nixlore.dev>
-In-Reply-To: <82045@nixpkgs.nixlore.dev>
-References: <82045@nixpkgs.nixlore.dev>
+Subject: Re: qgnomeplatform requires gsettings-desktop-schemas
+Date: Mon, 09 Mar 2020 13:58:05 +0000
+Message-ID: <81866.c596539403@nixpkgs.nixlore.dev>
+In-Reply-To: <81866@nixpkgs.nixlore.dev>
+References: <81866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82045
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81866#issuecomment-596539403
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2920d957ac60f4cab3f3f21cc7281209b2fe535.
+What actions did you take?
+
+For me, on 242742d195926bf4fd9fee17f57bb6cfbd56ecab, it shows login page without an error (running `env XDG_DATA_DIRS= NIX_GSETTINGS_OVERRIDES_DIR= result/bin/zoom-us`).
