@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] appimage-run: unify appimageTools and appimage-run
-Date: Mon, 09 Mar 2020 11:19:05 +0000
-Message-ID: <81833.c596467749@nixpkgs.nixlore.dev>
-In-Reply-To: <81833@nixpkgs.nixlore.dev>
-References: <81833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: 1.5.1 -> 1.7.1
+Date: Mon, 09 Mar 2020 11:34:11 +0000
+Message-ID: <82017.c596474559@nixpkgs.nixlore.dev>
+In-Reply-To: <82017@nixpkgs.nixlore.dev>
+References: <82017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81833#issuecomment-596467749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82017#issuecomment-596474559
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tilpner sorry. I saw your review too late after I already tested and merged it.
+Why did you make this rather than merging my PR which you reviewed? https://github.com/NixOS/nixpkgs/pull/80539
