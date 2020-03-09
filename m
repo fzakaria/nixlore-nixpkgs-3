@@ -1,34 +1,33 @@
-From: "caadar" <caadar@users.noreply.github.com>
+From: "caadar" <v88m@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scantailor-advanced: fix startup using wrapQtAppsHook
-Date: Mon, 09 Mar 2020 19:11:31 +0000
-Message-ID: <82174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scantailor-advanced: fix startup using wrapQtAppsHook
+Date: Mon, 09 Mar 2020 19:11:32 +0000
+Message-ID: <82174.patch.91b83804f3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <82174@nixpkgs.nixlore.dev>
+References: <82174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82174/commits/91b83804f3a3f394e4a60754f1b0496ba36f73a9
 X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes startup: ```qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""```
-#65399 ref
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82174
-base-commit: 75aec2aae373445d7e2020cf8e0ffc3de9250270
+ pkgs/applications/graphics/scantailor/advanced.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/scantailor/advanced.nix b/pkgs/applications/graphics/scantailor/advanced.nix
+index 63f16f688acd..f9d6c87675f7 100644
+--- a/pkgs/applications/graphics/scantailor/advanced.nix
++++ b/pkgs/applications/graphics/scantailor/advanced.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchFromGitHub
++{ stdenv, fetchFromGitHub, mkDerivation
+ , cmake, libjpeg, libpng, libtiff, boost
+ , qtbase, qttools }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "scantailor-advanced";
+   version = "1.0.16";
+ 
