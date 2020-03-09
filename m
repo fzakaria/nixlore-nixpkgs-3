@@ -1,37 +1,46 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alot: add patch for email composition
-Date: Mon, 09 Mar 2020 01:45:39 +0000
-Message-ID: <82099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alot: add patch for email composition
+Date: Mon, 09 Mar 2020 01:45:40 +0000
+Message-ID: <82099.patch.b6d45301de5b@nixpkgs.nixlore.dev>
+In-Reply-To: <82099@nixpkgs.nixlore.dev>
+References: <82099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82099/commits/b6d45301de5bb6e275af92333a4c767edef09f0e
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This version is not usable without this patch.
 See https://github.com/pazz/alot/issues/1468.
-
-This probably needs to be back-ported to `release-20.03` too.
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82099
-base-commit: b93b8a5c8f78e5be0319ffd0982c2a5ebb4be4d1
+ pkgs/development/python-modules/alot/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/alot/default.nix b/pkgs/development/python-modules/alot/default.nix
+index b7005b4168b5..0b869e4228b0 100644
+--- a/pkgs/development/python-modules/alot/default.nix
++++ b/pkgs/development/python-modules/alot/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPythonPackage, python, fetchFromGitHub, isPy3k
++{ stdenv, lib, buildPythonPackage, python, fetchFromGitHub, fetchpatch, isPy3k
+ , notmuch, urwid, urwidtrees, twisted, python_magic, configobj, mock, file, gpgme
+ , service-identity
+ , gnupg ? null, sphinx, awk ? null, procps ? null, future ? null
+@@ -19,6 +19,15 @@ buildPythonPackage rec {
+     sha256 = "sha256-WUwOJcq8JE7YO8sFeZwYikCRhpufO0pL6MKu54ZYsHI=";
+   };
+ 
++  patches = [
++    # can't compose email if signature is set: https://github.com/pazz/alot/issues/1468
++    (fetchpatch {
++      name = "envelope-body.patch";
++      url = "https://github.com/pazz/alot/commit/28a4296c7f556c251d71d9502681980d46d9fa55.patch";
++      sha256 = "1iwvmjyz4mh1g08vr85ywhah2xarcqg8dazagygk19icgsn45w06";
++    })
++  ];
++
+   nativeBuildInputs = lib.optional withManpage sphinx;
+ 
+   propagatedBuildInputs = [
