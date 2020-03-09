@@ -1,38 +1,19 @@
-From: "Luis Hebendanz" <luis.nixos@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmount: 1.0.1 -> 1.1.0
-Date: Mon, 09 Mar 2020 10:10:37 +0000
-Message-ID: <82135.patch.b074365fd4a0@nixpkgs.nixlore.dev>
-In-Reply-To: <82135@nixpkgs.nixlore.dev>
-References: <82135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] nextcloud: 18.0.0 -> 18.0.2 [security]
+Date: Mon, 09 Mar 2020 11:01:49 +0000
+Message-ID: <82061.r371074093@nixpkgs.nixlore.dev>
+In-Reply-To: <82061@nixpkgs.nixlore.dev>
+References: <82061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82135/commits/b074365fd4a0b979f63d5e503195ddd8bfe1a048
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82061#pullrequestreview-371074093
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/rmount/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
-index 46be9e30f70f..72172ef5baa2 100644
---- a/pkgs/tools/filesystems/rmount/default.nix
-+++ b/pkgs/tools/filesystems/rmount/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
- 
-   pname   = "rmount";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "Luis-Hebendanz";
-     repo = "rmount";
--    sha256 = "1wjmfvbsq3126z51f2ivj85cjmkrzdm2acqsiyqs57qga2g6w5p9";
-+    sha256 = "0j1ayncw1nnmgna7vyx44vwinh4ah1b0l5y8agc7i4s8clbvy3h0";
-   };
- 
-   buildInputs = [ makeWrapper ];
+I have 18.0.1 running on nixos-unstable. I don't have a 20.03 instance running tough.
+
+Reviewed-by: bachp <bachp@users.noreply.github.com>
