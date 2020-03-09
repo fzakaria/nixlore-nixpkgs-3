@@ -1,20 +1,15 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ppp is at v2.4.8
-Date: Mon, 09 Mar 2020 16:54:00 +0000
-Message-ID: <81598.c596649167@nixpkgs.nixlore.dev>
-In-Reply-To: <81598@nixpkgs.nixlore.dev>
-References: <81598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.12.1301 -> 0.13.467
+Date: Mon, 09 Mar 2020 16:54:37 +0000
+Message-ID: <81841.c596649514@nixpkgs.nixlore.dev>
+In-Reply-To: <81841@nixpkgs.nixlore.dev>
+References: <81841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81598#issuecomment-596649167
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81841#issuecomment-596649514
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to skip v2.4.8 and package the latest master: Even 2.4.8 is still vulnerable for a buffer overflow, resulting in arbitrary code execution!
-
-See https://www.kb.cert.org/vuls/id/782301/
-
-So this also needs a security flag and a backport to 19.09 and 20.03
-/cc @worldofpeace
+@nlewo OK, I will do it in a few hours
