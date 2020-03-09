@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] sit: mark as broken
+Subject: [PATCH 0/1] wasm-bindgen-cli: upgrade cargo fetcher and cargoSha256
 Date: Mon, 09 Mar 2020 03:06:31 +0000
-Message-ID: <82106.merged.1583723191@nixpkgs.nixlore.dev>
-In-Reply-To: <82106@nixpkgs.nixlore.dev>
-References: <82106@nixpkgs.nixlore.dev>
+Message-ID: <82110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82106
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82110
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 45138d3c1d6154cfbe4f2153f1b750b35617e291.
+Infra upgrade as part of #79975; no functional change expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82110
+base-commit: f32e17d8025679535b4736e97c08a9112c0359a2
