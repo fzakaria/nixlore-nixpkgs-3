@@ -1,36 +1,25 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] firefox-esr-68: 68.5.0esr -> 68.6.0esr
-Date: Tue, 10 Mar 2020 20:48:42 +0000
-Message-ID: <82280.patch.b0d7aa565eea@nixpkgs.nixlore.dev>
-In-Reply-To: <82280@nixpkgs.nixlore.dev>
-References: <82280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Node2nix: switch to community-maintained fork
+Date: Tue, 10 Mar 2020 20:52:34 +0000
+Message-ID: <82228.c597308687@nixpkgs.nixlore.dev>
+In-Reply-To: <82228@nixpkgs.nixlore.dev>
+References: <82228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82280/commits/b0d7aa565eeaf44f270cb758bfd02313277d4472
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228#issuecomment-597308687
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9727da29b0e853ff154a63dc61c321c8bd0c62fa)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I just integrated most of the open pull requests into node2nix. That includes all the pull requests that got merged into the fork already.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index b7be0f409fee..5dd13b3467fc 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -99,10 +99,10 @@ rec {
- 
-   firefox-esr-68 = common rec {
-     pname = "firefox-esr";
--    ffversion = "68.5.0esr";
-+    ffversion = "68.6.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "39i05r7r4rh2jvc8v4m2s2i6d33qaa075a1lc8m9gx7s3rw8yxja2c42cv5hq1imr9zc4dldbk88paz6lv1w8rhncm0dkxw8z6lxkqa";
-+      sha512 = "2ipajk86s7hfz7qky9lh24i5fgzgpv9hl12invr1rr6jhpp0h6gbb44ffim0z9lmcj49cr01cgqis0swhb4vph8dl1jvgfq9rjmsml4";
-     };
- 
-     patches = [
+I still have some small documentation improvements that I want to make, some dependency updates and few QA tests with projects that I cannot release publicly.
+
+Unfortunately, I have not been able to work much on node2nix or any open source project in the last few months due to personal issues, as you might be able to observe by checking my Github activity or blog.
+
+Anyway, my schedule is now mostly cleared up and I can have a 1.8.0 version released by the end of this week.
+
+I can also do the update in Nixpkgs to use provide newly generated expressions with 1.8.0, if it still desired to use that.
+
+Anyway, I leave that decision open to the community. For me personally, it does not matter much what is used in Nixpkgs because I mostly use node2nix on project level and that is my main motivation to develop it.
