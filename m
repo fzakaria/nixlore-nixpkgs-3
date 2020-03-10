@@ -1,33 +1,39 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] suitesparse: Enable parallel building
-Date: Tue, 10 Mar 2020 16:20:06 +0000
-Message-ID: <82260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] suitesparse: Enable parallel building
+Date: Tue, 10 Mar 2020 16:20:07 +0000
+Message-ID: <82260.patch.1cc9b2501df2@nixpkgs.nixlore.dev>
+In-Reply-To: <82260@nixpkgs.nixlore.dev>
+References: <82260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82260/commits/1cc9b2501df23ac663fa61acce79606a12dc9540
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-Building suitesparse currently takes around 45 minutes on hydra. This should considerably speed things up.
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.suitesparse.x86_64-linux#tabs-charts
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82260
-base-commit: 7698d7330365e2cce0af02b4b70b74b141edd74d
+ .../development/libraries/science/math/suitesparse/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
+index a6c803be260a..f72574cff583 100644
+--- a/pkgs/development/libraries/science/math/suitesparse/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
+@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
+ 
+     # Build individual shared libraries
+     make library        \
++        JOBS=$NIX_BUILD_CORES \
+         BLAS=-lopenblas \
+         LAPACK=""       \
+         ${stdenv.lib.optionalString openblas.blas64 "CFLAGS=-DBLAS64"}
+@@ -64,7 +65,7 @@ stdenv.mkDerivation rec {
+     # Bundling is done by building the static libraries, extracting objects from
+     # them and combining the objects into one shared library.
+     mkdir -p static
+-    make static AR_TARGET=$(pwd)/static/'$(LIBRARY).a'
++    make static JOBS=$NIX_BUILD_CORES AR_TARGET=$(pwd)/static/'$(LIBRARY).a'
+     (
+         cd static
+         for i in lib*.a; do
