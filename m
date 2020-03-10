@@ -1,48 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arping: 2.20 -> 2.21
-Date: Tue, 10 Mar 2020 14:44:50 +0000
-Message-ID: <82250.patch.67ed423da5b8@nixpkgs.nixlore.dev>
-In-Reply-To: <82250@nixpkgs.nixlore.dev>
-References: <82250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlroots: 0.10.0 -> 0.10.1
+Date: Tue, 10 Mar 2020 14:47:46 +0000
+Message-ID: <82251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82250/commits/67ed423da5b82a30a9ba61b31db891a1912a6443
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82251
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/arping/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I also added some minor improvements and removed unnecessary code.
 
-diff --git a/pkgs/tools/networking/arping/default.nix b/pkgs/tools/networking/arping/default.nix
-index 5d1ebc748003..ad0139b184dd 100644
---- a/pkgs/tools/networking/arping/default.nix
-+++ b/pkgs/tools/networking/arping/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, autoreconfHook, libnet, libpcap }:
- 
- stdenv.mkDerivation rec {
--  version = "2.20";
-+  version = "2.21";
-   pname = "arping";
- 
-   buildInputs = [ libnet libpcap ];
-@@ -10,14 +10,14 @@ stdenv.mkDerivation rec {
-     owner = "ThomasHabets";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "0gmyip552k6mq7013cvy5yc4akn2rz28s3g4x4vdq35vnxf66cyk";
-+    sha256 = "1i7rjn863bnq51ahbvypm1bkzhyshlm5b32yzdd9iaqyz7sa7pa7";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   meta = with stdenv.lib; {
-     description = "Broadcasts a who-has ARP packet on the network and prints answers";
--    homepage = https://github.com/ThomasHabets/arping;
-+    homepage = "https://github.com/ThomasHabets/arping";
-     license = with licenses; [ gpl2 ];
-     maintainers = [ maintainers.michalrus ];
-     platforms = platforms.unix;
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82251
+base-commit: 320334aee7f64b85c7ef4a6c508f51dd182151fa
