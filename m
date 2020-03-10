@@ -1,15 +1,17 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp: 0.6.1 -> 0.6.2
-Date: Tue, 10 Mar 2020 08:00:20 +0000
-Message-ID: <81462.closed.1583827220@nixpkgs.nixlore.dev>
-In-Reply-To: <81462@nixpkgs.nixlore.dev>
-References: <81462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update Aqbanking to 6.1.1
+Date: Tue, 10 Mar 2020 08:51:49 +0000
+Message-ID: <81176.c596971166@nixpkgs.nixlore.dev>
+In-Reply-To: <81176@nixpkgs.nixlore.dev>
+References: <81176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81462
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81176#issuecomment-596971166
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/112
