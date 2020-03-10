@@ -1,33 +1,64 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Node2nix: switch to community-maintained fork
-Date: Tue, 10 Mar 2020 09:11:34 +0000
-Message-ID: <82228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodePackages: fix update.sh
+Date: Tue, 10 Mar 2020 09:11:35 +0000
+Message-ID: <82228.patch.d8e7444f3b47@nixpkgs.nixlore.dev>
+In-Reply-To: <82228@nixpkgs.nixlore.dev>
+References: <82228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228/commits/d8e7444f3b47bdd5a01c9cc33f95ef46fed145ad
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-node2nix had some outstanding pull requests that had not been merged in months, but are required for nixpkgs. Therefor we forked the repository to https://github.com/nix-community/node2nix
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previous version was total broken since paths were computed wrong.
+Since we rely on relatives paths we cannot run node2nix outside of nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82228
-base-commit: c3267ac41401aacf37fbebd641e62184add89416
+ pkgs/development/node-packages/generate.sh      | 17 +++++++----------
+ .../node-packages/shell-generate.nix            |  9 ---------
+ 2 files changed, 7 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/node-packages/shell-generate.nix
+
+diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
+index 3b1626f9afb3..15456a90b5a8 100755
+--- a/pkgs/development/node-packages/generate.sh
++++ b/pkgs/development/node-packages/generate.sh
+@@ -1,15 +1,12 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell shell-generate.nix -i bash
++#! nix-shell -p bash -p nodePackages.node2nix -i bash
+ set -eu -o pipefail
+ 
+-cd "$NODE_NIXPKGS_PATH/pkgs/development/node-packages"
+-rm -f ./node-env.nix
++rm -f node-env.nix
+ for version in 10 12 13; do
+-    tmpdir=$(mktemp -d)
+-    node2nix --nodejs-$version -i node-packages-v$version.json -o $tmpdir/node-packages-v$version.nix -c $tmpdir/composition-v$version.nix
+-    if [ $? -eq 0 ]; then
+-        mv $tmpdir/node-packages-v$version.nix .
+-        mv $tmpdir/composition-v$version.nix .
+-    fi
++  node2nix \
++    "--nodejs-$version" \
++    -i "node-packages-v${version}.json" \
++    -o "node-packages-v${version}.nix" \
++    -c "composition-v${version}.nix"
+ done
+-cd -
+diff --git a/pkgs/development/node-packages/shell-generate.nix b/pkgs/development/node-packages/shell-generate.nix
+deleted file mode 100644
+index 0ca5d494e564..000000000000
+--- a/pkgs/development/node-packages/shell-generate.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ nixpkgs ? import ../../.. {} }:
+-with nixpkgs;
+-mkShell {
+-  buildInputs = [
+-    bash nodePackages.node2nix
+-  ];
+-  NODE_NIXPKGS_PATH = toString ./.;
+-}
+-
