@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "caadar" <caadar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dune_2: 2.3.1 -> 2.4.0
-Date: Tue, 10 Mar 2020 19:20:23 +0000
-Message-ID: <82272.patch.11fe5b678f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <82272@nixpkgs.nixlore.dev>
-References: <82272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simple-viewer-gl: init at 3.1.7
+Date: Tue, 10 Mar 2020 19:21:08 +0000
+Message-ID: <82273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82272/commits/11fe5b678f6f6d873286a69d1f0344eaaa8fa11b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82273
+X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/dune/2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/ocaml/dune/2.nix b/pkgs/development/tools/ocaml/dune/2.nix
-index 45a2a3123041..47e71c41568d 100644
---- a/pkgs/development/tools/ocaml/dune/2.nix
-+++ b/pkgs/development/tools/ocaml/dune/2.nix
-@@ -6,11 +6,11 @@ else
- 
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "1jzm29z58l34kpqll9jcz5dkkhh36lncba1yb32ghknkvyfdvcxj";
-+    sha256 = "096wp6aawgh1ffhbnjfxgakwqd02kfkz2i6m6cc040w1g554iw98";
-   };
- 
-   buildInputs = [ ocaml findlib ];
+Add ```simple-viewer-gl``` - tiny image viewer for Linux and macOS, based on OpenGL. Supported formats: PNG, JPEG, PSD, XCF, SVG, GIF, TIFF, TARGA, ICO, BMP, PNM, DDS, BMP, XWD, SCR (ZX-Spectrum screen), XPM, WebP.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82273
+base-commit: 21a21a422498c89d2c87ae07e390501318a5a9ea
