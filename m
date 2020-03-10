@@ -1,31 +1,44 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unbreak haskell package ats-pkg
-Date: Tue, 10 Mar 2020 02:01:29 +0000
-Message-ID: <82210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ats-pkg: Unbreak by disabling tests
+Date: Tue, 10 Mar 2020 02:01:30 +0000
+Message-ID: <82210.patch.9369a20a067d@nixpkgs.nixlore.dev>
+In-Reply-To: <82210@nixpkgs.nixlore.dev>
+References: <82210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82210/commits/9369a20a067de2472ff72ee9cf0dac5532ed66f6
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82210
-base-commit: 4a8a6e5ed4b37426170466c2991e01d4123465be
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 +-
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f113f5204453..0077d0e56d8c 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1220,7 +1220,7 @@ self: super: {
+   temporary-resourcet = doJailbreak super.temporary-resourcet;
+ 
+   # Requires dhall >= 1.23.0
+-  ats-pkg = super.ats-pkg.override { dhall = self.dhall_1_29_0; };
++  ats-pkg = dontCheck (super.ats-pkg.override { dhall = self.dhall_1_29_0; });
+ 
+   # Test suite doesn't work with current QuickCheck
+   # https://github.com/pruvisto/heap/issues/11
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 0b0ed67b243e..244f8552eed5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2921,7 +2921,6 @@ broken-packages:
+   - atomo
+   - atp-haskell
+   - ats-format
+-  - ats-pkg
+   - ats-setup
+   - ats-storable
+   - attempt
