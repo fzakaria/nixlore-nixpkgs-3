@@ -1,19 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty does not start more
-Date: Tue, 10 Mar 2020 13:23:50 +0000
-Message-ID: <80936.c597083062@nixpkgs.nixlore.dev>
-In-Reply-To: <80936@nixpkgs.nixlore.dev>
-References: <80936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: Revive the haproxy user and group
+Date: Tue, 10 Mar 2020 16:35:41 +0000
+Message-ID: <80904.c597185868@nixpkgs.nixlore.dev>
+In-Reply-To: <80904@nixpkgs.nixlore.dev>
+References: <80904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80936#issuecomment-597083062
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80904#issuecomment-597185868
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right, I would not expect these issues to happen if you have this path matching (i.e. booted NixOS version) with the package version you are using. I suspect the culprit is glibc update done during the 20.03 cycle.
+@aanderse I've tried getting this to work with `StateDirectory` now, but no luck :/ For security reasons, when `DynamicUser=true`, the actual files are put in the `/var/lib/private/haproxy` directory and `/var/lib/haproxy` is just a symlink to it. If the `/var/lib/haproxy` directory exists before `haproxy` is run, the service exits with a failure:
+```
+haproxy.service: Failed to set up special execution directory in /var/lib: File exists
+haproxy.service: Failed at step STATE_DIRECTORY spawning /nix/store/xxxx-haproxy-2.0.10/sbin/haproxy: File exists
+```
+Therefore we end up with a chicken-or-egg problem here where the service needs the secrets to start, but refuses to start when the files are already there.
 
-In an effort to test this, I wanted to go back to a revision before this error occurred (8130f3c1c2bb0e533b5e150c39911d6e61dcecc2), reboot into that and then switch back to a more recent one to see if the problem re-appears.
+I also tried putting the files directly into `/var/lib/private/haproxy`, which also didn't work, since permissions are only adjusted on first service start - if the files are sent again after the service has been started once, it will fail to start again due to insufficient permissions. Had this worked, it still wouldn't have been a pretty solution - having to specify different paths for where to put files and where to access them from, which would require hard-coding the access path, etc.
 
-It turns out that the problem now actually occurs *after rebooting into 8130f3c1c2bb0e533b5e150c39911d6e61dcecc2*. That revision was definitely good before, and I did reboot. So that confirms that there is some impurity going on (that goes both directions), but rebooting does not fix it. Not sure what does, but apparently at some point some switch was flipped for me.
+Curiously, specifying `users.users.haproxy.extraGroups = [ "keys" ];` works, but this is because the `haproxy` user is then created (uid 1000 in my case), which is pretty bad and completely negates `DynamicUser`.
+
+With all this in mind, I don't really see any other options than going forward with this PR, unless someone else knows a better way.
