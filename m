@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Tue, 10 Mar 2020 12:18:19 +0000
-Message-ID: <79699.r371870838@nixpkgs.nixlore.dev>
-In-Reply-To: <79699@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcdeb: init at 0.2.19
+Date: Tue, 10 Mar 2020 21:59:35 +0000
+Message-ID: <79698.c597338300@nixpkgs.nixlore.dev>
+In-Reply-To: <79698@nixpkgs.nixlore.dev>
+References: <79698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#pullrequestreview-371870838
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79698#issuecomment-597338300
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I notice there are a few unresolved comments from other reviewers.
+@aanderse done
