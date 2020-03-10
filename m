@@ -1,15 +1,27 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/supybot: switch to python3, enable systemd sandboxing, add option for installing plugins
-Date: Mon, 09 Mar 2020 23:22:31 +0000
-Message-ID: <79851.c596825506@nixpkgs.nixlore.dev>
-In-Reply-To: <79851@nixpkgs.nixlore.dev>
-References: <79851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hobbes: init at latest
+Date: Tue, 10 Mar 2020 03:27:52 +0000
+Message-ID: <79699.rc390076581@nixpkgs.nixlore.dev>
+In-Reply-To: <79699.rc386414951@nixpkgs.nixlore.dev>
+References: <79699@nixpkgs.nixlore.dev> <79699.rc386414951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79851#issuecomment-596825506
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#discussion_r390076581
+X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflict & added `mutableConfig`. The user experience is not great when it's `false` though, sending configuration command to the bot appears as if the configuration was saved but it isn't. At least there's a stacktrace in the logs.
+> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "morgan-stanley";
+> +    repo = "hobbes";
+> +    rev = "8f920f320223f301a3e732e478a2facafd94687a";
+> +    sha256 = "0av6wp3gsjnil2j8xfn3rkx2r50sfcaq19d7a8bpnfhq2z8q67kg";
+> +  };
+> +
+> +  nativeBuildInputs = [
+
+Just did that. Indeed Python is only used to test the implementation of the fregion script.
