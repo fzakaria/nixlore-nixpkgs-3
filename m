@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix grammar / typo in NixPkgs GNOME manual
-Date: Tue, 10 Mar 2020 09:10:51 +0000
-Message-ID: <82191.merged.1583831451@nixpkgs.nixlore.dev>
-In-Reply-To: <82191@nixpkgs.nixlore.dev>
-References: <82191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Node2nix: switch to community-maintained fork
+Date: Tue, 10 Mar 2020 09:11:34 +0000
+Message-ID: <82228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c53f7640638e7cccce9b763f5cd2a2d14566d8.
+###### Motivation for this change
+
+node2nix had some outstanding pull requests that had not been merged in months, but are required for nixpkgs. Therefor we forked the repository to https://github.com/nix-community/node2nix
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82228
+base-commit: c3267ac41401aacf37fbebd641e62184add89416
