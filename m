@@ -1,26 +1,15 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: changing part of a declarative container restarts the whole container
-Date: Tue, 10 Mar 2020 03:49:40 +0000
-Message-ID: <82217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskell package ats-pkg
+Date: Tue, 10 Mar 2020 04:02:23 +0000
+Message-ID: <82210.c596890754@nixpkgs.nixlore.dev>
+In-Reply-To: <82210@nixpkgs.nixlore.dev>
+References: <82210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82217
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82210#issuecomment-596890754
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-changing parts of a declarative container should only restart the parts affected by the change
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. create a declarative container with a systemd service
-2. make a change to the service and `nixos-rebuild switch`
-3. the entire container is stopped and restarted as part of the activation
-
-**Expected behavior**
-i expect the container to behave like the host system, restarting only the changed systemd unit
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82217
+Done
