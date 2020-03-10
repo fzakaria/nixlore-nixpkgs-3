@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: 3.49.2 -> 3.51
-Date: Tue, 10 Mar 2020 18:29:07 +0000
-Message-ID: <82247.c597243292@nixpkgs.nixlore.dev>
-In-Reply-To: <82247@nixpkgs.nixlore.dev>
-References: <82247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feed2mail: init at 2020-03-10
+Date: Tue, 10 Mar 2020 18:30:37 +0000
+Message-ID: <82268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82247#issuecomment-597243292
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82268
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, when I see in the build log that it names the intermediate object files according to your currently running kernel version...  I just hope they're reasonable and this won't cause trouble.
+###### Motivation for this change
+
+I want to use this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Maybe the hack with the configuration module is not as we do it,... please guide me if another option is preffered.
+
+@jonashaag look what I've done :joy:  (author of the package).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82268
+base-commit: 26187c65b637c2ee2a27674a5585af8106878736
