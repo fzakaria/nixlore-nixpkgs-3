@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch : 0.4.0 -> 0.5.0
-Date: Tue, 10 Mar 2020 22:13:59 +0000
-Message-ID: <82262.merged.1583878439@nixpkgs.nixlore.dev>
-In-Reply-To: <82262@nixpkgs.nixlore.dev>
-References: <82262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_suitesparse:_5.4.0_=E2=86=92_5.7.1_+_clean_up?=
+Date: Tue, 10 Mar 2020 22:16:57 +0000
+Message-ID: <82274.r372359743@nixpkgs.nixlore.dev>
+In-Reply-To: <82274@nixpkgs.nixlore.dev>
+References: <82274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82262
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82274#pullrequestreview-372359743
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f1b6576b586100715f917f07a7bc4a40e8d86be.
+Approved.
+
+Thanks for giving this a good cleanse.
+
+Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
