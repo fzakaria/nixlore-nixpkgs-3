@@ -1,34 +1,17 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fuse doesn't work in appimage runned via appimage-run
-Date: Tue, 10 Mar 2020 15:57:47 +0000
-Message-ID: <81208.c597165596@nixpkgs.nixlore.dev>
-In-Reply-To: <81208@nixpkgs.nixlore.dev>
-References: <81208@nixpkgs.nixlore.dev>
+Subject: Re: NVIDIA freezes if xserver is not running
+Date: Tue, 10 Mar 2020 18:14:57 +0000
+Message-ID: <81359.c597236566@nixpkgs.nixlore.dev>
+In-Reply-To: <81359@nixpkgs.nixlore.dev>
+References: <81359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81208#issuecomment-597165596
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81359#issuecomment-597236566
+X-GitHub-Login: kolbycrouch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oki i found the src.url then i make a quick expression for this interesting use case. btw i've some more priority to fix in appimage right now (fixing argument passing then exec hook so we can debug that tool), if your interesting to be the manager of that later (if my PR is merge). I found the url with "simple mass downloader" firefox addon with export selected item to file.
+@GuillaumeDesforges Try it, I don't think it could hurt.
 
-btw interesting thread here https://superuser.com/questions/1315199/change-default-mount-point-of-pcloud
-
-```
-  pcloud = buildAppImage rec {
-      pname = "pcloud";
-      version = "1.7.2";
-      extraPkgs = pkgs: with pkgs; [ at-spi2-core hicolor-icon-theme gsettings-desktop-schemas fuse ]; #fuse3
-      profile = ''
-        export LC_ALL=C.UTF-8
-        export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
-      '';
-      src = fetchurl {
-        url = "https://p-par1.pcloud.com/cBZetST9hZtTO10SZZZm2yfa7Z2ZZnm5ZkZVcA5VZAkZJFZL5ZqZlJZ5XZX0Z2JZpFZ6JZ9XZG5Z5kZg5Z1EnhkZB1zEnYecd5SOvvU5sxCGhResxlKX/pcloud";
-        sha256 = "37e15e46f3c5fb6958c22c752050f4effc096745afb3c4f6a97a5c98607bfbe6";
-      };
-      meta.description = "Decentralized Social Sharing Network";
-  };
-```
+I'm not very familiar with all of this, but the docs for hardware.opengl.enable say that it's needed for 3d acceleration and is automatically turn on as a dependency of certain modules ( x11 & wayland WM's ). I'm assuming that it's set as "false" in your case since your not using x11.
