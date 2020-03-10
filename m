@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 73.0.1 -> 74.0
-Date: Tue, 10 Mar 2020 16:10:08 +0000
-Message-ID: <82257.c597172277@nixpkgs.nixlore.dev>
-In-Reply-To: <82257@nixpkgs.nixlore.dev>
-References: <82257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppx_deriving_yojson: 3.5.1 -> 3.5.2
+Date: Tue, 10 Mar 2020 16:11:49 +0000
+Message-ID: <82085.merged.1583856709@nixpkgs.nixlore.dev>
+In-Reply-To: <82085@nixpkgs.nixlore.dev>
+References: <82085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82257#issuecomment-597172277
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82085
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The compiled one needs:
- - revert d4446c563d5 (patch included in 74.0)
- - nss update: #82247
-
-(maybe something else as well?)
+Merged into master as 7698d7330365e2cce0af02b4b70b74b141edd74d.
