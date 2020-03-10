@@ -1,12 +1,12 @@
 From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] jellyfin-mpv-shim: init at 1.4.1
-Date: Tue, 10 Mar 2020 18:22:44 +0000
-Message-ID: <81817.rc390520921@nixpkgs.nixlore.dev>
-In-Reply-To: <81817.rc390472616@nixpkgs.nixlore.dev>
-References: <81817@nixpkgs.nixlore.dev> <81817.rc390472616@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2020 18:22:51 +0000
+Message-ID: <81817.rc390520999@nixpkgs.nixlore.dev>
+In-Reply-To: <81817.rc390473043@nixpkgs.nixlore.dev>
+References: <81817@nixpkgs.nixlore.dev> <81817.rc390473043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817#discussion_r390520921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817#discussion_r390520999
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +  src = fetchFromGitHub {
 > +    owner = "iwalton3";
 > +    repo = pname;
 > +    rev = "v${version}";
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  checkPhase = ''
-> +    # error: [Errno 13] Permission denied: '/homeless-shelter'
 
-moved the comment outside of the hook
+fixed
