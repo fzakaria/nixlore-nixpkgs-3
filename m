@@ -1,19 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS for Pentesting Overview
-Date: Tue, 10 Mar 2020 07:47:52 +0000
-Message-ID: <81418.c596948875@nixpkgs.nixlore.dev>
-In-Reply-To: <81418@nixpkgs.nixlore.dev>
-References: <81418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp: 0.6.1 -> 0.6.2
+Date: Tue, 10 Mar 2020 08:00:20 +0000
+Message-ID: <81462.closed.1583827220@nixpkgs.nixlore.dev>
+In-Reply-To: <81462@nixpkgs.nixlore.dev>
+References: <81462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81418#issuecomment-596948875
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81462
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged dex2jar in for my nur repo ( `nix-shell -p pkgs.nur.repos.makefu.dex2jar` ) https://github.com/makefu/nur-packages/blob/master/dex2jar/default.nix 
-
-There is also `drozer` ( https://github.com/makefu/nur-packages/blob/master/drozer/default.nix ) and `beef` ( https://github.com/makefu/nur-packages/tree/master/beef ) however i am unsure how far i went to package these tools and if all functionality is working. They seem to build at least.
-
-maybe we are lucky with other packages in NUR.
+Closed without merging.
