@@ -1,12 +1,12 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nss_3_51: 3.49.2 -> 3.51
-Date: Tue, 10 Mar 2020 20:48:36 +0000
-Message-ID: <82280.patch.109995b7282a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] sqlite_3_31_1: 3.30.1 -> 3.31.1
+Date: Tue, 10 Mar 2020 20:48:37 +0000
+Message-ID: <82280.patch.9067204b48fa@nixpkgs.nixlore.dev>
 In-Reply-To: <82280@nixpkgs.nixlore.dev>
 References: <82280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82280/commits/109995b7282a394075726d981fa54762d70368ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82280/commits/9067204b48fa4f0869354569ca176637e6337b72
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/applications/networking/browsers/firefox/common.nix | 4 ++--
- pkgs/development/libraries/nss/3_51.nix                  | 4 ++--
+ pkgs/development/libraries/sqlite/3-31-1.nix             | 6 +++---
  pkgs/top-level/all-packages.nix                          | 2 +-
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5adeb8cf9c5e..e34d0ed3add5 100644
+index e34d0ed3add5..0dd62e43b4d7 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -14,7 +14,7 @@
- , rust-cbindgen, nodejs, nasm, fetchpatch
+@@ -15,7 +15,7 @@
  
  # backports of newer libraries for stable firefox >= 70
--, nss_3_49_2
-+, nss_3_51
- , sqlite_3_30_1
+ , nss_3_51
+-, sqlite_3_30_1
++, sqlite_3_31_1
  , nspr_4_25
  , rustc_1_41
-@@ -127,7 +127,7 @@ let
-   })
-   ++ patches;
+ , cargo_1_41
+@@ -129,7 +129,7 @@ let
  
--  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_49_2 else nss;
-+  nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_51 else nss;
+   nss_pkg = if lib.versionAtLeast ffversion "71" then nss_3_51 else nss;
    nspr_pkg = if lib.versionAtLeast ffversion "71" then nspr_4_25 else nspr;
-   sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30_1 else sqlite;
+-  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_30_1 else sqlite;
++  sqlite_pkg = if lib.versionAtLeast ffversion "70" then sqlite_3_31_1 else sqlite;
    rustc_pkg = if lib.versionAtLeast ffversion "73" then rustc_1_41 else rustc;
-diff --git a/pkgs/development/libraries/nss/3_51.nix b/pkgs/development/libraries/nss/3_51.nix
-index 85797bc9cce7..c9f72f1c162f 100644
---- a/pkgs/development/libraries/nss/3_51.nix
-+++ b/pkgs/development/libraries/nss/3_51.nix
-@@ -5,7 +5,7 @@ let
-     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
-     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-   };
--  version = "3.49.2";
-+  version = "3.51";
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+   cargo_pkg = if lib.versionAtLeast ffversion "73" then cargo_1_41 else cargo;
+   cbindgen_pkg = if lib.versionAtLeast ffversion "73" then rust-cbindgen_0_1_13 else rust-cbindgen;
+diff --git a/pkgs/development/libraries/sqlite/3-31-1.nix b/pkgs/development/libraries/sqlite/3-31-1.nix
+index 5837361e01bc..f23d13fe13b7 100644
+--- a/pkgs/development/libraries/sqlite/3-31-1.nix
++++ b/pkgs/development/libraries/sqlite/3-31-1.nix
+@@ -10,12 +10,12 @@ in
  
- in stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "sqlite";
+-  version = "3.30.1";
++  version = "3.31.1";
  
+   # NB! Make sure to update analyzer.nix src (in the same directory).
    src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
--    sha256 = "1ck0c4ikr0d747pn63h62b2iqzfgi0yzd25aw95hs9797hn519zs";
-+    sha256 = "1725d0idf5zzqafdqfdn9vprc7ys2ywhv23sqn328di968xqnd3m";
+-    url = "https://sqlite.org/2019/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "0q4f57a5995wz9c7dfiqy9zwl0kn0b900nxwinqa3llv13dm0nlc";
++    url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
++    sha256 = "1bj936svd8i5g25xd1bj52hj4zca01fgl3sqkj86z9q5pkz4wa32";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   outputs = [ "bin" "dev" "out" ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f98396b40efe..17ee07f3f565 100644
+index 17ee07f3f565..226051ed7bd4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12833,7 +12833,7 @@ in
-   nss = lowPrio (callPackage ../development/libraries/nss { });
+@@ -13707,7 +13707,7 @@ in
+   stxxl = callPackage ../development/libraries/stxxl { parallel = true; };
  
-   # newer NSS version for newer firefox stable releases
--  nss_3_49_2 = callPackage ../development/libraries/nss/3_49_2.nix { };
-+  nss_3_51 = callPackage ../development/libraries/nss/3_51.nix { };
+   sqlite = lowPrio (callPackage ../development/libraries/sqlite { });
+-  sqlite_3_30_1 = callPackage ../development/libraries/sqlite/3-30-1.nix { };
++  sqlite_3_31_1 = callPackage ../development/libraries/sqlite/3-31-1.nix { };
  
-   nssTools = nss.tools;
+   sqlite-analyzer = lowPrio (callPackage ../development/libraries/sqlite/analyzer.nix { });
  
