@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop (linux): 3.12.2916 -> 3.14.2921
-Date: Tue, 10 Mar 2020 13:51:54 +0000
-Message-ID: <82236.c597096954@nixpkgs.nixlore.dev>
-In-Reply-To: <82236@nixpkgs.nixlore.dev>
-References: <82236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezord-go: 2.0.28 -> 2.0.29
+Date: Tue, 10 Mar 2020 13:52:36 +0000
+Message-ID: <82169.merged.1583848356@nixpkgs.nixlore.dev>
+In-Reply-To: <82169@nixpkgs.nixlore.dev>
+References: <82169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82236#issuecomment-597096954
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82169
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linux release isn't even up on the github repo. Let's also see what's up with that?
+Merged into master as 2e402c85db0012bb040915ca248419efa4978c7d.
