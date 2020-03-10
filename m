@@ -1,31 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ppx_deriving_yojson: 3.5.1 -> 3.5.2
-Date: Tue, 10 Mar 2020 12:10:44 +0000
-Message-ID: <82085.rc390269699@nixpkgs.nixlore.dev>
-In-Reply-To: <82085.patch.bc98f4e149e4@nixpkgs.nixlore.dev>
-References: <82085@nixpkgs.nixlore.dev> <82085.patch.bc98f4e149e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] symmetrica: 2.0 -> 3.0.1
+Date: Tue, 10 Mar 2020 12:14:44 +0000
+Message-ID: <82239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82085#discussion_r390269699
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82239
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-> @@ -4,15 +4,15 @@
-> [...]
->  
->    minimumOCamlVersion = "4.04";
->  
->    src = fetchFromGitHub {
->      owner = "ocaml-ppx";
->      repo = "ppx_deriving_yojson";
->      rev = "v${version}";
-> -    sha256 = "13nscby635vab9jf5pl1wgmdmqw192nf2r26m3gr01hp3bpn38zh";
 
-This hash seems wrong:
+###### Motivation for this change
 
-> hash mismatch in fixed-output derivation '/nix/store/rcws8q6q6k84gs0vxsvwkk2x6xpkiy5c-source':
-  wanted: sha256:098rpjbykp7ffhs62mgxlk7349l665xh1w1m8ldj6rjb690cc945
-  got:    sha256:1vbhmnhnj1aa4jrp8xqi52nggwj7vrml83z2j0r0qzvl65v02mc0
+This switches to the sagemath fork, since the original upstream is no
+longer maintained and sagemath has effectively maintained symmetrica
+through patches for a while now. The update fixes one bug in particular
+that has caused failures in the sagemath test suite:
+
+https://github.com/NixOS/nixpkgs/issues/81449
+https://trac.sagemath.org/ticket/15312
+https://trac.sagemath.org/ticket/29061
+
+Regarding the licensing change:
+
+https://gitlab.com/sagemath/symmetrica/-/commit/7cf91b380078a4def28dd6bab2b4607e2346c650
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82239
+base-commit: 970ce2863fd6366e2fba25bb80d149191074cc2f
