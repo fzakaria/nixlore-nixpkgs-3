@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Tue, 10 Mar 2020 21:07:10 +0000
-Message-ID: <80931.rc390612071@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2020 21:13:00 +0000
+Message-ID: <80931.rc390614917@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc390603821@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc390603821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r390612071
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r390614917
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    extraConfig = mkOption {
 > +      type = types.lines;
 
-Not sure how would this work with multiple bound ports (multiple `bind` directives). The config might look something like this:
+Oh, that's lucky, because I just made https://github.com/NixOS/nixpkgs/pull/82208 to support exactly that (by setting lists of values)!
 
-```
-Bind :7053 -group office
-Bind :8053 -group home
-Server 192.168.1.1 -group home -exclude-default-group
-Server 10.0.0.1 -group office -exclude-default-group
-Server 8.8.8.8
-```
+So you can just pass `listsAsDuplicateKeys = true` as an argument to `toKeyValue` to make this work, and change the type to `let atom = oneOf [ str int bool ]; in attrsOf (either atom (listOf atom))`
