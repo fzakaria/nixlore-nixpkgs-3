@@ -1,35 +1,33 @@
-From: "caadar" <v88m@posteo.net>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add caadar
-Date: Tue, 10 Mar 2020 12:37:16 +0000
-Message-ID: <82242.patch.660edd4ce08f@nixpkgs.nixlore.dev>
-In-Reply-To: <82242@nixpkgs.nixlore.dev>
-References: <82242@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.dpdgraph:_enable_for_Coq_=E2=89=A5_8.9?=
+Date: Tue, 10 Mar 2020 12:38:05 +0000
+Message-ID: <82243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242/commits/660edd4ce08ff3df94d97d00f92928536e92f38c
-X-GitHub-Login: caadar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82243
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0ec698661f24..7e96e3d6995d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1127,6 +1127,12 @@
-     githubId = 510553;
-     name = "Jos van Bakel";
-   };
-+  caadar = {
-+    email = "v88m@posteo.net";
-+    github = "caadar";
-+    githubId = 15320726;
-+    name = "Car Cdr";
-+  };
-   cab404 = {
-     email = "cab404@mailbox.org";
-     github = "cab404";
+Make `dpdgraph` available for recent versions of Coq.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82243
+base-commit: e968961d14eefd17d6b63d45dc5bbec7bb083e7e
