@@ -1,27 +1,22 @@
 From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Tue, 10 Mar 2020 03:27:52 +0000
-Message-ID: <79699.rc390076581@nixpkgs.nixlore.dev>
-In-Reply-To: <79699.rc386414951@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev> <79699.rc386414951@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2020 03:33:54 +0000
+Message-ID: <79699.c596884597@nixpkgs.nixlore.dev>
+In-Reply-To: <79699@nixpkgs.nixlore.dev>
+References: <79699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#discussion_r390076581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#issuecomment-596884597
 X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "morgan-stanley";
-> +    repo = "hobbes";
-> +    rev = "8f920f320223f301a3e732e478a2facafd94687a";
-> +    sha256 = "0av6wp3gsjnil2j8xfn3rkx2r50sfcaq19d7a8bpnfhq2z8q67kg";
-> +  };
-> +
-> +  nativeBuildInputs = [
+Pushed changes to set Python as a check phase input. Should be good to go.
 
-Just did that. Indeed Python is only used to test the implementation of the fregion script.
+Regarding the issues related to LLVM/GCC versions, they are:
+
+- https://github.com/Morgan-Stanley/hobbes/issues/315: LLVM is used as a JIT compiler and there are breaking changes in its API between releases
+- https://github.com/Morgan-Stanley/hobbes/issues/316: Warnings (that fail the build) are triggered by GCC 8
+
+Both issues are expected to be fixed.
