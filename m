@@ -1,76 +1,33 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberio: init at unstable-2019-12-11
-Date: Tue, 10 Mar 2020 16:20:04 +0000
-Message-ID: <82259.patch.75c90d3fc7a4@nixpkgs.nixlore.dev>
-In-Reply-To: <82259@nixpkgs.nixlore.dev>
-References: <82259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suitesparse: Enable parallel building
+Date: Tue, 10 Mar 2020 16:20:06 +0000
+Message-ID: <82260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82259/commits/75c90d3fc7a44103925b39473740525d31be94b4
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82260
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/liberio/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/liberio/default.nix
+##### Motivation for this change
+Building suitesparse currently takes around 45 minutes on hydra. This should considerably speed things up.
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.suitesparse.x86_64-linux#tabs-charts
 
-diff --git a/pkgs/development/libraries/liberio/default.nix b/pkgs/development/libraries/liberio/default.nix
-new file mode 100644
-index 000000000000..b4023d5f36a9
---- /dev/null
-+++ b/pkgs/development/libraries/liberio/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, systemd
-+, pkg-config
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "liberio";
-+  version = "unstable-2019-12-11";
-+
-+  src = fetchFromGitHub {
-+    owner = "EttusResearch";
-+    repo = "liberio";
-+    rev = "81777e500d1c3b88d5048d46643fb5553eb5f786";
-+    sha256 = "1n40lj5g497mmqh14vahdhy3jwvcry2pkc670p4c9f1pggp6ysgk";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    autoreconfHook
-+  ];
-+
-+  buildInputs = [
-+    systemd
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "Ettus Research DMA I/O Library";
-+    homepage = "https://github.com/EttusResearch/liberio";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.doronbehar ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 30bc0af360ec..2cb6a34e3ec4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4902,6 +4902,8 @@ in
- 
-   libevdev = callPackage ../development/libraries/libevdev { };
- 
-+  liberio = callPackage ../development/libraries/liberio { };
-+
-   libevdevplus = callPackage ../development/libraries/libevdevplus { };
- 
-   libfann = callPackage ../development/libraries/libfann { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82260
+base-commit: 7698d7330365e2cce0af02b4b70b74b141edd74d
