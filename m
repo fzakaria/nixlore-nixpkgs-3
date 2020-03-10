@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passh: init at 2020-03-18
-Date: Tue, 10 Mar 2020 22:38:15 +0000
-Message-ID: <82289.c597354683@nixpkgs.nixlore.dev>
-In-Reply-To: <82289@nixpkgs.nixlore.dev>
-References: <82289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.fastcgi-cache-purge: 2.3 -> 2.5
+Date: Tue, 10 Mar 2020 22:46:29 +0000
+Message-ID: <82290.r372372503@nixpkgs.nixlore.dev>
+In-Reply-To: <82290@nixpkgs.nixlore.dev>
+References: <82290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82289#issuecomment-597354683
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82290#pullrequestreview-372372503
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Approved.
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
