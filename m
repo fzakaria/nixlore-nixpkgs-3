@@ -1,41 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fselect: install manpage
-Date: Tue, 10 Mar 2020 20:45:47 +0000
-Message-ID: <82279.patch.6aae443d0a90@nixpkgs.nixlore.dev>
-In-Reply-To: <82279@nixpkgs.nixlore.dev>
-References: <82279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [19.09] firefox: 73.0.1 -> 74.0, firefox-esr-68: 68.5.0esr -> 68.6.0esr, -bin updates
+Date: Tue, 10 Mar 2020 20:48:34 +0000
+Message-ID: <82280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82279/commits/6aae443d0a90bbc52b3ff67ed981fa16cb6ad0c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82280
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fselect/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+##### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fselect/default.nix b/pkgs/tools/misc/fselect/default.nix
-index 6486e3ca20e1..e508eb02ad09 100644
---- a/pkgs/tools/misc/fselect/default.nix
-+++ b/pkgs/tools/misc/fselect/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform }:
-+{ stdenv, fetchFromGitHub, rustPlatform, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fselect";
-@@ -13,6 +13,12 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "0mjd9nmaggsszf0kx68yrvy3fqbn35v34c7q3584fv50ipqn6drb";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage docs/fselect.1
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Find files with SQL-like queries";
-     homepage = "https://github.com/jhspetersson/fselect";
+Backport of #82276 & #82257
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82280
+base-commit: e7ebb218f7038a7aedf20841633d6e5e01134065
