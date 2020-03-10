@@ -1,27 +1,23 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: do not strip modSha256 from derivation
-Date: Tue, 10 Mar 2020 01:31:24 +0000
-Message-ID: <82027.rc390048010@nixpkgs.nixlore.dev>
-In-Reply-To: <82027.rc389922629@nixpkgs.nixlore.dev>
-References: <82027@nixpkgs.nixlore.dev> <82027.rc389922629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: add settings and configFile option
+Date: Tue, 10 Mar 2020 01:45:43 +0000
+Message-ID: <81940.rc390051383@nixpkgs.nixlore.dev>
+In-Reply-To: <81940.rc389391419@nixpkgs.nixlore.dev>
+References: <81940@nixpkgs.nixlore.dev> <81940.rc389391419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82027#discussion_r390048010
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81940#discussion_r390051383
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -37,7 +37,7 @@
->  with builtins;
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -21,6 +21,17 @@ let
+>    installOptions =
+>      "${mysqldOptions} ${lib.optionalString isMysqlAtLeast57 "--insecure"}";
 >  
->  let
-> -  args = removeAttrs args' [ "overrideModAttrs" "modSha256" "disabled" ];
-> +  args = removeAttrs args' [ "overrideModAttrs" "disabled" ];
+> +  # slight modification of lib.generators.mkKeyValueDefault: bit of a hack until lib.generators.toINI supports lists
+> +  mkKeyValueMysql = {
 
-I don't think so, because `overrideModAttrs` is a hook that allows you to clobber upstream's package definition in your local overlay, not something that's used off-the-shelf in the standard NixPkgs.
-
-The only reason you'd want `overrideModAttrs` exposed is if you were going to compose multiple overlays with the second one extending the customizations done in the first one, but at that point you might as well just merge the overlays (as indeed you have to do in Python packages).  
-
-I'm inclined to leave it hidden for now on that rationale, but confess I don't know about the golang nix ecosystem in great depth.
+https://github.com/NixOS/nixpkgs/pull/82208 :)
