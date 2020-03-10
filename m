@@ -1,16 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/fresh-rss: init module
-Date: Tue, 10 Mar 2020 22:13:15 +0000
-Message-ID: <77354.c597344107@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2020 22:42:25 +0000
+Message-ID: <77354.c597355979@nixpkgs.nixlore.dev>
 In-Reply-To: <77354@nixpkgs.nixlore.dev>
 References: <77354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77354#issuecomment-597344107
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77354#issuecomment-597355979
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey! I'd love to see this module being included into nixpkgs. Right now we "only" have tt-rss which has a couple of shortcomings and freshrss has a lot of potential.
-Cheers!
+@makefu any interest in picking this up? I don't use `fresh-rss` so this PR is lower on my priorty list.
