@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
-Date: Tue, 10 Mar 2020 14:16:07 +0000
-Message-ID: <75584.c597109537@nixpkgs.nixlore.dev>
-In-Reply-To: <75584@nixpkgs.nixlore.dev>
-References: <75584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teensyduino: add missing dependencies for teensy-loader
+Date: Tue, 10 Mar 2020 15:59:00 +0000
+Message-ID: <75560.c597166219@nixpkgs.nixlore.dev>
+In-Reply-To: <75560@nixpkgs.nixlore.dev>
+References: <75560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#issuecomment-597109537
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75560#issuecomment-597166219
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll take a look at implementing this.
-
-It might make sense to have multiple types if the differences are too big, too avoid elisp-style kitchen sink functions. e.g. toINI can’t be made much more configurable without losing any sense of structure (it already assumes very little, that headers are `[` and `]` and that you need some way of escaping header contents and rendering key-value pairs).
+This can be closed now as this was merged in #81156
