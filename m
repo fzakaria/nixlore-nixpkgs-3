@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] afew: 2.0.0 -> 3.0.0
-Date: Tue, 10 Mar 2020 01:28:43 +0000
-Message-ID: <82206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] afew: 2.0.0 -> 3.0.0
+Date: Tue, 10 Mar 2020 01:28:44 +0000
+Message-ID: <82206.patch.906dccf5952a@nixpkgs.nixlore.dev>
+In-Reply-To: <82206@nixpkgs.nixlore.dev>
+References: <82206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82206/commits/906dccf5952ab48f743a45bf0d0595aad02dcb67
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,23 +34,37 @@ Python 3.4 and 3.5 support dropped
   afew stopped supporting the older python versions 3.4 and 3.5, and removed
   some more Python 2 compatibility code. (`from __future__ import …`, utf-8
   headers, relative imports, …)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82206
-base-commit: 169fc2eecaf48348d1d2dc81b500fb55a94518e6
+ .../networking/mailreaders/afew/default.nix            | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/afew/default.nix b/pkgs/applications/networking/mailreaders/afew/default.nix
+index 54b3e10b5e29..b99629a58fd2 100644
+--- a/pkgs/applications/networking/mailreaders/afew/default.nix
++++ b/pkgs/applications/networking/mailreaders/afew/default.nix
+@@ -2,18 +2,22 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "afew";
+-  version = "2.0.0";
++  version = "3.0.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0j60501nm242idf2ig0h7p6wrg58n5v2p6zfym56v9pbvnbmns0s";
++    sha256 = "18j3xyzchlslcrkycr2i59jg73cb6yh5s7l3qnl6sa7vgxcbhq7c";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [ sphinx setuptools_scm ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     python3Packages.setuptools python3Packages.notmuch chardet dkimpy
+-  ] ++ stdenv.lib.optional (!python3Packages.isPy3k) subprocess32;
++  ];
++
++  checkInputs = with python3Packages; [
++    freezegun notmuch
++  ];
+ 
+   makeWrapperArgs = [
+     ''--prefix PATH ':' "${notmuch}/bin"''
