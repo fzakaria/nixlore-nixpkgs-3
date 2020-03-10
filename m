@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak haskell package ats-pkg
-Date: Tue, 10 Mar 2020 02:02:37 +0000
-Message-ID: <82210.c596863045@nixpkgs.nixlore.dev>
-In-Reply-To: <82210@nixpkgs.nixlore.dev>
-References: <82210@nixpkgs.nixlore.dev>
+Subject: Re: Option for generators.toINI to allow duplicate keys (in the form of a list)
+Date: Tue, 10 Mar 2020 02:03:18 +0000
+Message-ID: <82205.c596863183@nixpkgs.nixlore.dev>
+In-Reply-To: <82205@nixpkgs.nixlore.dev>
+References: <82205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82210#issuecomment-596863045
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82205#issuecomment-596863183
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Idk why are there so many commits. Just cherry-pick mine.
+Done in https://github.com/NixOS/nixpkgs/pull/82208 :)
