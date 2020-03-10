@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchmail: 6.3.26 to 6.4.2 [19.09] [security]
-Date: Tue, 10 Mar 2020 12:49:38 +0000
-Message-ID: <82049.c597067931@nixpkgs.nixlore.dev>
-In-Reply-To: <82049@nixpkgs.nixlore.dev>
-References: <82049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-appconfiguration: 0.3.0 -> 0.4.0
+Date: Tue, 10 Mar 2020 13:04:23 +0000
+Message-ID: <81580.c597074069@nixpkgs.nixlore.dev>
+In-Reply-To: <81580@nixpkgs.nixlore.dev>
+References: <81580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82049#issuecomment-597067931
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81580#issuecomment-597074069
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this!
-
-Strictly speaking the commit wouldn't conform to your contribution standards. I guess that is a minor issue considering the upsides.
+@GrahamcOfBorg build azure-cli
