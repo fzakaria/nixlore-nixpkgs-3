@@ -1,24 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Tue, 10 Mar 2020 15:56:17 +0000
-Message-ID: <82192.c597164786@nixpkgs.nixlore.dev>
-In-Reply-To: <82192@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix inconsistent caching of VM xchg dirs
+Date: Tue, 10 Mar 2020 16:02:26 +0000
+Message-ID: <82258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-597164786
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82258
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently debugging some folding issues:
-```
-15:55:14:WU01:FS00:Starting
-15:55:14:WARNING:WU01:FS00:AS lowered CPUs from 15 to 14
-15:55:14:WU01:FS00:Running FahCore: /nix/store/arcgrgdakzhwll6ngd2k6smjjp698j6z-fahclient-7.5.1/bin/FAHCoreWrapper /var/lib/private/foldingathome/cores/cores.foldingathome.org/v7/lin/64bit/avx/Core_a7.fah/FahCore_a7 -dir 01 -suffix 01 -version 705 -lifeline 4043 -checkpoint 15 -np 14
-15:55:14:WU01:FS00:Started FahCore on PID 6029
-15:55:14:WU01:FS00:Core PID:6033
-15:55:14:WU01:FS00:FahCore 0xa7 started
-15:55:15:WARNING:WU01:FS00:FahCore returned: FAILED_3 (255 = 0xff)
-```
+xchg is advertised as a bidirectional exchange dir, but file content transfer from host to VM fails due to caching:
+If a file is read in the VM and then modified on the host, subsequent re-reads in the VM can yield old, cached data.
+This is caused by the use of 9p's `cache=loose` mode that is explicitly meant for read-only mounts.
+
+## TODO
+Would it be sensible to use `cache=mmap` [(doc)](https://www.kernel.org/doc/Documentation/filesystems/9p.txt) instead?
+
+## Reproduce
+[This script](https://gist.github.com/e3d38fcfa0201c9742092f50d2d297f9) reproduces the bug.
+
+Ping @domenkozar, @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82258
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
