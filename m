@@ -1,17 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ring was renamed to Jami
-Date: Tue, 10 Mar 2020 07:11:58 +0000
-Message-ID: <64009.c596937776@nixpkgs.nixlore.dev>
-In-Reply-To: <64009@nixpkgs.nixlore.dev>
-References: <64009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openhab: init at 2.5.9 and NixOS module [WIP]
+Date: Tue, 10 Mar 2020 12:56:50 +0000
+Message-ID: <63814.c597070900@nixpkgs.nixlore.dev>
+In-Reply-To: <63814@nixpkgs.nixlore.dev>
+References: <63814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64009#issuecomment-596937776
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/63814#issuecomment-597070900
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm evaluating a few (lower-hanging) decentralized chat clients, but if I swing back around to Jami/Ring I'll take a crack at updating the package.
-
-What clients were you looking at.
+@GrahamcOfBorg eval
