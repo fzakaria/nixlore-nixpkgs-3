@@ -1,15 +1,30 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] symmetrica: 2.0 -> 3.0.1
-Date: Tue, 10 Mar 2020 23:57:20 +0000
-Message-ID: <82239.merged.1583884640@nixpkgs.nixlore.dev>
-In-Reply-To: <82239@nixpkgs.nixlore.dev>
-References: <82239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ams: init at 2.1.2
+Date: Tue, 10 Mar 2020 23:57:42 +0000
+Message-ID: <82291.rc390677277@nixpkgs.nixlore.dev>
+In-Reply-To: <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev> <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82239
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r390677277
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6687d1e638c02db94cdb6f1d0f970703eb7d29f9.
+> diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  # From Debian package
+> +  # TODO fetch properly from source, if possible
+> +  patches = [ ./Make-vocoder-module-compatible-to-C-11.patch ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Realtime modular synthesizer for ALSA";
+> +    homepage = http://alsamodular.sourceforge.net;
+
+rfc 45
+```suggestion
+    homepage = "http://alsamodular.sourceforge.net";
+```
