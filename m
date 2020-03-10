@@ -1,44 +1,31 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] haskellPackages.semver-range: disable tests on ghc88x
-Date: Tue, 10 Mar 2020 01:58:21 +0000
-Message-ID: <82209.patch.e2cb74ae7d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] haskellPackages.dhall_1_29_0: disable tests since they access the network
+Date: Tue, 10 Mar 2020 01:58:22 +0000
+Message-ID: <82209.patch.4048c06e3bdd@nixpkgs.nixlore.dev>
 In-Reply-To: <82209@nixpkgs.nixlore.dev>
 References: <82209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82209/commits/e2cb74ae7d47093254fdf7b4ea8c398f0bb5a2dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82209/commits/4048c06e3bdd1a2961579e41c00cdefecd337953
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix  | 4 ++++
- .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index d42c2c5f6cfd..1b5f64bea6b8 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -90,4 +90,8 @@ self: super: {
-   # https://github.com/kowainik/relude/issues/241
-   relude = dontCheck super.relude;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index da63ec0c22a0..27391ed8bd4d 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -710,4 +710,8 @@ self: super: builtins.intersectAttrs super {
+   # break infinite recursion with base-orphans
+   primitive = dontCheck super.primitive;
  
-+  # The tests for semver-range need to be updated for the MonadFail change in
-+  # ghc-8.8:
-+  # https://github.com/adnelson/semver-range/issues/15
-+  semver-range = dontCheck super.semver-range;
++  # dhall-1.29.0 tests access the network.  This override can be removed when
++  # dhall_1_29_0 is no longer used, since more recent versions of dhall don't
++  # access the network in checks.
++  dhall_1_29_0 = dontCheck super.dhall_1_29_0;
  }
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index e93d02bd240f..6e610de5e84b 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9111,7 +9111,6 @@ broken-packages:
-   - semigroups-actions
-   - semiring
-   - semiring-num
--  - semver-range
-   - sendgrid-haskell
-   - sendgrid-v3
-   - sensei
