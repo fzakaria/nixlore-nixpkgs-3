@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
-Date: Tue, 10 Mar 2020 08:54:45 +0000
-Message-ID: <81107.c596972371@nixpkgs.nixlore.dev>
-In-Reply-To: <81107@nixpkgs.nixlore.dev>
-References: <81107@nixpkgs.nixlore.dev>
+Subject: Re: Fuse doesn't work in appimage runned via appimage-run
+Date: Tue, 10 Mar 2020 10:08:08 +0000
+Message-ID: <81208.c597004292@nixpkgs.nixlore.dev>
+In-Reply-To: <81208@nixpkgs.nixlore.dev>
+References: <81208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107#issuecomment-596972371
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81208#issuecomment-597004292
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/126
+@bignaux: Sorry for slow respond but I have been busy. I try to do it but it's a bit hard because there is no simple download link for this client. To be honest even if this work it's pretty hard for average user. Thank you for hint.
+Question about link is for me? I can do this but I don't see link option.
