@@ -1,35 +1,44 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport-19.09] yubioath-desktop: 4.3.6 -> 5.0.2
-Date: Tue, 10 Mar 2020 15:20:04 +0000
-Message-ID: <82254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add risson
+Date: Tue, 10 Mar 2020 15:20:05 +0000
+Message-ID: <82254.patch.cf1919785355@nixpkgs.nixlore.dev>
+In-Reply-To: <82254@nixpkgs.nixlore.dev>
+References: <82254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82254/commits/cf1919785355193843b26c6b86fb69423d1bc616
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backporting #81162
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @Mic92
-
+(cherry picked from commit d1b61a9da1d29103e42ae507452d33c12ce960f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82254
-base-commit: e7ebb218f7038a7aedf20841633d6e5e01134065
+ maintainers/maintainer-list.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f2b0894bf8a..894b9e91e6eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5393,6 +5393,20 @@
+     githubId = 807447;
+     name = "Robert Scott";
+   };
++  risson = {
++    name = "Marc Schmitt";
++    email = "marc.schmitt@risson.space";
++    github = "rissson";
++    githubId = 18313093;
++    keys = [
++      { longkeyid = "rsa4096/0xF6FD87B15C263EC9";
++        fingerprint = "8A0E 6A7C 08AB B9DE 67DE  2A13 F6FD 87B1 5C26 3EC9";
++      }
++      { longkeyid = "ed25519/0xBBB7A6801DF1E03F";
++        fingerprint = "C0A7 A9BB 115B C857 4D75  EA99 BBB7 A680 1DF1 E03F";
++      }
++    ];
++  };
+   rittelle = {
+     email = "rittelle@posteo.de";
+     github = "rittelle";
