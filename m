@@ -1,27 +1,36 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ppx_deriving_yojson: 3.5.1 -> 3.5.2
-Date: Tue, 10 Mar 2020 15:26:58 +0000
-Message-ID: <82085.rc390400229@nixpkgs.nixlore.dev>
-In-Reply-To: <82085.rc390269699@nixpkgs.nixlore.dev>
-References: <82085@nixpkgs.nixlore.dev> <82085.rc390269699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.66.0 -> 0.67.0
+Date: Tue, 10 Mar 2020 15:35:28 +0000
+Message-ID: <82255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82085#discussion_r390400229
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82255
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
-> @@ -4,15 +4,15 @@
-> [...]
->  
->    minimumOCamlVersion = "4.04";
->  
->    src = fetchFromGitHub {
->      owner = "ocaml-ppx";
->      repo = "ppx_deriving_yojson";
->      rev = "v${version}";
-> -    sha256 = "13nscby635vab9jf5pl1wgmdmqw192nf2r26m3gr01hp3bpn38zh";
+###### Motivation for this change
 
-Indeed -- not sure if my mistake or if it changed under me for some reason. Anyways, fixed now.
+https://github.com/gohugoio/hugo/releases/tag/v0.67.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/82255)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82255
+base-commit: 1be9d1e8b038bbe14bd7fe276108eb902263ca66
