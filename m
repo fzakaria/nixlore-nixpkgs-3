@@ -1,15 +1,54 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Ivan Malison" <IvanMalison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/29] Merge pull request #81373 from cdepillabout/fixup-stack-for-ghc882
-Date: Tue, 10 Mar 2020 01:58:08 +0000
-Message-ID: <82209.patch.4f36e9f9a33d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/29] haskellPackages.taffybar: Fix compilation with ghc882
+Date: Tue, 10 Mar 2020 01:58:09 +0000
+Message-ID: <82209.patch.faaf06c7dd88@nixpkgs.nixlore.dev>
 In-Reply-To: <82209@nixpkgs.nixlore.dev>
 References: <82209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82209/commits/4f36e9f9a33da034327188ddebc3aecb3633e4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82209/commits/faaf06c7dd88c87058013691e7e01ab0902f7f81
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4f36e9f9a33da034327188ddebc3aecb3633e4d7 is a merge and has no patch of its own.]
+---
+ .../haskell-modules/configuration-hackage2nix.yaml            | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 995363b5012c..ccabe8ae8180 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5284,7 +5284,6 @@ broken-packages:
+   - gtfs-realtime
+   - gtk-jsinput
+   - gtk-serialized-event
+-  - gtk-sni-tray
+   - gtk-toy
+   - gtk2hs-hello
+   - gtk2hs-rpn
+@@ -9622,7 +9621,6 @@ broken-packages:
+   - statsd
+   - statsd-client
+   - statsdi
+-  - status-notifier-item
+   - statvfs
+   - stb-image-redux
+   - stc-lang
+@@ -9810,7 +9808,6 @@ broken-packages:
+   - Tablify
+   - tabloid
+   - tabs
+-  - taffybar
+   - tag-bits
+   - tag-stream
+   - tagged-exception-core
+@@ -10697,7 +10694,6 @@ broken-packages:
+   - xchat-plugin
+   - xcp
+   - xdcc
+-  - xdg-desktop-entry
+   - xdot
+   - Xec
+   - xenstore
