@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devilutionx: 1.0.0 -> 1.0.1
-Date: Tue, 10 Mar 2020 05:54:12 +0000
-Message-ID: <82218.patch.af1d333bff00@nixpkgs.nixlore.dev>
-In-Reply-To: <82218@nixpkgs.nixlore.dev>
-References: <82218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyglet: support ffmpeg libraries
+Date: Tue, 10 Mar 2020 07:12:05 +0000
+Message-ID: <82219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82218/commits/af1d333bff00e1ea6903f134124f4d81b223369a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82219
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/devilutionx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
-index ac7d61b31c74..69d7e3ca6662 100644
---- a/pkgs/games/devilutionx/default.nix
-+++ b/pkgs/games/devilutionx/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, cmake, SDL2, SDL2_mixer, SDL2_ttf, libsodium, pkg-config }:
- stdenv.mkDerivation rec {
--  version = "1.0.0";
-+  version = "1.0.1";
-   pname = "devilutionx";
- 
-   src = fetchFromGitHub {
-     owner = "diasurgical";
-     repo = "devilutionX";
-     rev = version;
--    sha256 = "0lx903gchda4bgr71469yn63rx5ya6xv9j1azx18nrv3sskrphn4";
-+    sha256 = "1jvjlch9ql5s5jx9g5y5pkc2xn62199qylsmzpqzx1jc3k2vmw5i";
-   };
- 
-   NIX_CFLAGS_COMPILE = [
+While pyglet may load a number of ffmpeg libraries, the paths are not hardcoded in
+`load_libraries` so will fail when attempted. This fixes the issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82219
+base-commit: ef89f7180a190917ec0b0830a22be50b5b4d5942
