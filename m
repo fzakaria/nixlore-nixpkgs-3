@@ -1,42 +1,33 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ankisyncd, nixos/ankisyncd: init at 2.1.0
-Date: Tue, 10 Mar 2020 20:27:51 +0000
-Message-ID: <82185.c597298032@nixpkgs.nixlore.dev>
-In-Reply-To: <82185@nixpkgs.nixlore.dev>
-References: <82185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf-parser: init at 0.7.4
+Date: Tue, 10 Mar 2020 20:34:32 +0000
+Message-ID: <82278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185#issuecomment-597298032
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82278
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog Thanks for the review - it's great to get feedback so fast! I've taken care of most the issues. I also found a few other minor things, like for example using `cfg.package` instead of  `pkgs.ankisyncd` 
+###### Motivation for this change
 
-I realize now that I should have pushed the fixes regularly, so it's easier to review, and not squashed and force pushed until the end. Sorry about that.
+Add missing package for #81418 
 
-Regarding `DynamicUser`, this seems like a good idea. If I add `DynamicUser = true`, and leave the `systemd.tmpfiles.rules` and the unit's `User` and `Group` settings as they are, it works. Is that what you were thinking, or did you intend to also avoid specifying the `User` and `Group`?
+###### Things done
 
-Without specifying these it seems that the permissions in the `systemd.tmpfiles.rules` are not properly set. The error is `Changing to the requested working directory failed: Permission denied`. Indeed, [the documentation](https://www.freedesktop.org/software/systemd/man/tmpfiles.d.html#Mode) says Z lines are ignored for "-".
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-systemd.tmpfiles.rules = [
-  "d '${cfg.dataDir}' 0770 - - - -"
-  "Z '${cfg.dataDir}' 0770 - - - -"
-];
-
-serviceConfig = {
-  Type = "simple";
-  DynamicUser = true;
-  WorkingDirectory = cfg.dataDir;
-  ExecStart = "${cfg.package}/bin/ankisyncd";
-  Restart = "always";
-};
-```
-
-I'm wondering if `DynamicUser` is safe in this instance, because the data is persistent. It might be okay if the `systemd.tmpfiles.rules` specify the user and group. Here's what the [DynamicUser= documentation](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#DynamicUser=) has to say about it:
-
-> Care should be taken that any processes running as part of a unit for which dynamic users/groups are enabled do not leave files or directories owned by these users/groups around, as a different unit might get the same UID/GID assigned later on, and thus gain access to these files or directories. 
-
-Do you have any advice on this? I don't have that much experience with systemd units.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82278
+base-commit: d7da377773db5155c4739a3183420f58eedb3447
