@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] jellyfin-mpv-shim: init at 1.4.1
-Date: Tue, 10 Mar 2020 17:07:34 +0000
-Message-ID: <81817.rc390472616@nixpkgs.nixlore.dev>
+Date: Tue, 10 Mar 2020 17:08:12 +0000
+Message-ID: <81817.rc390473043@nixpkgs.nixlore.dev>
 In-Reply-To: <81817.patch.cd39e297eadf@nixpkgs.nixlore.dev>
 References: <81817@nixpkgs.nixlore.dev> <81817.patch.cd39e297eadf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817#discussion_r390472616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81817#discussion_r390473043
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
 > @@ -0,0 +1,36 @@
 > [...]
+> +  src = fetchFromGitHub {
 > +    owner = "iwalton3";
 > +    repo = pname;
 > +    rev = "v${version}";
@@ -22,10 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  checkPhase = ''
-> +    # error: [Errno 13] Permission denied: '/homeless-shelter'
 
-comments should try to stay outside of hooks. changing a comment inside of code will cause a rebuild.
+alos, this will overwrite the normal checkPhase, so no tests are actually being ran
 ```suggestion
-  # error: [Errno 13] Permission denied: '/homeless-shelter'
-  checkPhase = ''
+  preCheck = ''
 ```
