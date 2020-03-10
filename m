@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano-wallet: 19.0 -> 20.0
-Date: Mon, 09 Mar 2020 16:54:30 +0000
-Message-ID: <74341.c596649435@nixpkgs.nixlore.dev>
-In-Reply-To: <74341@nixpkgs.nixlore.dev>
-References: <74341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-fulltoc: init at 1.2.0
+Date: Tue, 10 Mar 2020 14:09:42 +0000
+Message-ID: <74346.c597106266@nixpkgs.nixlore.dev>
+In-Reply-To: <74346@nixpkgs.nixlore.dev>
+References: <74346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74341#issuecomment-596649435
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74346#issuecomment-597106266
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth I see you've touched this file at some point in history, so would you like to review or do you have any suggestions who I should ask to review/merge?
+@GrahamcOfBorg build python2Packages.sphinxcontrib-fulltoc python3Packages.sphinxcontrib-fulltoc
