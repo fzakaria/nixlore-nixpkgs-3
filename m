@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNU radio 3.8 update meta issue
-Date: Tue, 10 Mar 2020 17:13:48 +0000
-Message-ID: <82263.c597205904@nixpkgs.nixlore.dev>
-In-Reply-To: <82263@nixpkgs.nixlore.dev>
-References: <82263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.eth-utils: 1.7.0 -> 1.8.4
+Date: Tue, 10 Mar 2020 17:15:41 +0000
+Message-ID: <82165.r372159296@nixpkgs.nixlore.dev>
+In-Reply-To: <82165@nixpkgs.nixlore.dev>
+References: <82165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82263#issuecomment-597205904
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82165#pullrequestreview-372159296
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/gnu-radio-3-8-meta-issue/6189/1
+LGTM
+
+```
+[19 built, 77 copied (103.7 MiB), 35.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/82165
+16 package built:
+electron-cash electrum keepkey_agent python37Packages.eth-typing python37Packages.eth-utils python37Packages.keepkey python37Packages.rlp python37Packages.trezor trezor_agent python38Packages.eth-typing python38Packages.eth-utils python38Packages.keepkey python38Packages.keepkey_agent python38Packages.rlp python38Packages.trezor python38Packages.trezor_agent
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
