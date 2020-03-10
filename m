@@ -1,17 +1,15 @@
-From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NVIDIA freezes if xserver is not running
-Date: Tue, 10 Mar 2020 18:14:57 +0000
-Message-ID: <81359.c597236566@nixpkgs.nixlore.dev>
-In-Reply-To: <81359@nixpkgs.nixlore.dev>
-References: <81359@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_malcontent:_0.4.0_=E2=86=92_0.6.0?=
+Date: Tue, 10 Mar 2020 22:36:26 +0000
+Message-ID: <81431.c597354151@nixpkgs.nixlore.dev>
+In-Reply-To: <81431@nixpkgs.nixlore.dev>
+References: <81431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81359#issuecomment-597236566
-X-GitHub-Login: kolbycrouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81431#issuecomment-597354151
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GuillaumeDesforges Try it, I don't think it could hurt.
-
-I'm not very familiar with all of this, but the docs for hardware.opengl.enable say that it's needed for 3d acceleration and is automatically turn on as a dependency of certain modules ( x11 & wayland WM's ). I'm assuming that it's set as "false" in your case since your not using x11.
+Let’s just remove it from flatpak for now. Having the module is more convenient for me for testing.
