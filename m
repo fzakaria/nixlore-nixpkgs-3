@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Tue, 10 Mar 2020 12:42:11 +0000
-Message-ID: <82051.c597064975@nixpkgs.nixlore.dev>
-In-Reply-To: <82051@nixpkgs.nixlore.dev>
-References: <82051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmail: 6.3.26 to 6.4.2 [19.09] [security]
+Date: Tue, 10 Mar 2020 12:48:23 +0000
+Message-ID: <82049.merged.1583844503@nixpkgs.nixlore.dev>
+In-Reply-To: <82049@nixpkgs.nixlore.dev>
+References: <82049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82051#issuecomment-597064975
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82049
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see there's now a Hydra machine and [a jobset](https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-unstable-armv7l) for `armv7l` (!)   That verifies bootstrap in there, but apparently much was failed due to out-of-memory killer.
+Merged into release-19.09 as d7843c8add64fa73bdafb6539fe154df477d24b7.
