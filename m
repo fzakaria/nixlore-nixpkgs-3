@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tome4: 1.6.6 -> 1.6.7
-Date: Wed, 11 Mar 2020 00:38:19 +0000
-Message-ID: <82202.merged.1583887099@nixpkgs.nixlore.dev>
-In-Reply-To: <82202@nixpkgs.nixlore.dev>
-References: <82202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport-19.09] yubioath-desktop: 4.3.6 -> 5.0.2
+Date: Wed, 11 Mar 2020 00:45:02 +0000
+Message-ID: <82254.c597388217@nixpkgs.nixlore.dev>
+In-Reply-To: <82254@nixpkgs.nixlore.dev>
+References: <82254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82202
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82254#issuecomment-597388217
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40b9decdc37bbc739dcb47dad8ba511368453aaa.
+> What was the reason for this backport?
+
+Being able to use the new version while being on the 19.09 channel.
