@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Add lib.maintainer-groups
-Date: Tue, 10 Mar 2020 20:09:34 +0000
-Message-ID: <72125.merged.1583870974@nixpkgs.nixlore.dev>
-In-Reply-To: <72125@nixpkgs.nixlore.dev>
-References: <72125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: move documentation to it's own directory
+Date: Wed, 11 Mar 2020 06:09:18 +0000
+Message-ID: <72160.c597460832@nixpkgs.nixlore.dev>
+In-Reply-To: <72160@nixpkgs.nixlore.dev>
+References: <72160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72125
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72160#issuecomment-597460832
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8515b703cfa409f0c7ffb359e04e6ae2d3d4a1a1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/113
