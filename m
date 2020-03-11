@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Wed, 11 Mar 2020 10:19:20 +0000
-Message-ID: <82192.c597551305@nixpkgs.nixlore.dev>
-In-Reply-To: <82192@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev>
+Subject: Re: hnix doesn't build on nixos-unstable
+Date: Wed, 11 Mar 2020 10:29:05 +0000
+Message-ID: <82233.c597555657@nixpkgs.nixlore.dev>
+In-Reply-To: <82233@nixpkgs.nixlore.dev>
+References: <82233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-597551305
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82233#issuecomment-597555657
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://user-images.githubusercontent.com/3248/76406521-c24d5380-6381-11ea-86a2-164a5a2b5c24.png)
+At latest zurihac, I tried to take a look getting this into stackage with @sboehler - see https://github.com/haskell-nix/hnix/issues/494 and https://github.com/haskell-nix/hnix/pull/504.
+
+TLDR: we need to get a pure haskell hashing library into stackage first, as cryptonite is a no-no (due to GHCJS).
