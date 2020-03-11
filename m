@@ -1,17 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMAKE_INSTALL_DOCDIR set incorrectly without multiple outputs
-Date: Wed, 11 Mar 2020 08:27:23 +0000
-Message-ID: <82304.c597504412@nixpkgs.nixlore.dev>
-In-Reply-To: <82304@nixpkgs.nixlore.dev>
-References: <82304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-mono: 1.0.3 -> 1.0.4
+Date: Wed, 11 Mar 2020 08:33:54 +0000
+Message-ID: <82307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82304#issuecomment-597504412
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82307
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked on StackOverflow about the best way to continue:
 
-https://stackoverflow.com/q/60631865/160386
+###### Motivation for this change
+Changelog: https://github.com/JetBrains/JetBrainsMono/releases/tag/v1.0.4
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82307
+base-commit: b155a62dadb04d41cc8443d189d9168ccaba30af
