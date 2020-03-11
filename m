@@ -1,51 +1,61 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "amurrayc" <amurrayc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.vtk: Fix build
-Date: Wed, 11 Mar 2020 19:20:54 +0000
-Message-ID: <82336.patch.a4312ad737e9@nixpkgs.nixlore.dev>
-In-Reply-To: <82336@nixpkgs.nixlore.dev>
-References: <82336@nixpkgs.nixlore.dev>
+Subject: blender 2.82: python environment still not picked up by add-ons
+Date: Wed, 11 Mar 2020 19:22:33 +0000
+Message-ID: <82337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82336/commits/a4312ad737e9bd4177e5478f71e890afb38d9e1e
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82337
+X-GitHub-Login: amurrayc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vtk/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+**Describe the bug**
+As noted in #81218, since the upgrade to blender 2.82 the PYTHONPATH environment isn't checked any more:
 
-diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
-index 4acb2b38b81c..f79f79a62597 100644
---- a/pkgs/development/libraries/vtk/default.nix
-+++ b/pkgs/development/libraries/vtk/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libtiff
-+, fetchpatch
- , qtLib ? null
- , enablePython ? false, python ? null
- # Darwin support
-@@ -21,6 +22,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0nm7xwwj7rnsxjdv2ssviys8nhci4n9iiiqm2y14s520hl2dsp1d";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://gitlab.kitware.com/vtk/vtk/-/commit/706f1b397df09a27ab8981ab9464547028d0c322.diff";
-+      sha256 = "1q3pi5h40g05pzpbqp75xlgzvbfvyw8raza51svmi7d8dlslqybx";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   buildInputs = [ libtiff ]
-@@ -60,7 +68,7 @@ stdenv.mkDerivation rec {
-     description = "Open source libraries for 3D computer graphics, image processing and visualization";
-     homepage = http://www.vtk.org/;
-     license = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ ];
-+    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-     platforms = with stdenv.lib.platforms; unix;
-   };
- }
+[blender patch](https://developer.blender.org/D6598)
+
+This means that, for example, numpy is not detected and so `import numpy` at the python console (in blender) produces a "not found" error.  Also, add-ons that use numpy fail to load.
+
+In [this blender issue](https://developer.blender.org/T74304) two workarounds are suggested.
+#81313 proposes a solution using the second of these.  However, while this allows `import numpy` at the console it appears that add-on loading happens before the `--python-expr` command is executed and so it still fails if the add-on depends on numpy.
+
+I have a pull-request using the first solution proposed above which seems to work for me.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Blender normally.
+2. Download the zipfile from [BlenderGIS](https://github.com/domlysz/BlenderGIS) and install it (under Edit/Preferences/Add-ons/Install...)
+3. Enable the add-on. (This should work)
+4. Quit and restart Blender.
+5. Observe the numpy-not-found error (although Blender will start)
+6. (Optionally) Note that in the Scripting tab `import numpy` works and that toggling the add-on brings it to life.
+
+**Expected behavior**
+Blender should start happily with the add-on enabled.
+
+**Additional context**
+I had the problem with the Archipack Pro addon but BlenderGIS is free so it's better for testing.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.8, NixOS, 20.03beta482.b780aefc621 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03beta482.b780aefc621, nixos-unstable-20.09pre215333.42f0be81ae0"`
+ - channels(murray): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- blender
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82337
