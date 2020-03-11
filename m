@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport-19.09] yubioath-desktop: 4.3.6 -> 5.0.2
-Date: Wed, 11 Mar 2020 09:54:38 +0000
-Message-ID: <82254.c597540397@nixpkgs.nixlore.dev>
-In-Reply-To: <82254@nixpkgs.nixlore.dev>
-References: <82254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seabreeze: udev rules not installed
+Date: Wed, 11 Mar 2020 09:57:38 +0000
+Message-ID: <82303.c597541770@nixpkgs.nixlore.dev>
+In-Reply-To: <82303@nixpkgs.nixlore.dev>
+References: <82303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82254#issuecomment-597540397
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82303#issuecomment-597541770
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We usually only backport bugfixes and security fixes. There are ways of using unstable channels in a stable channel as well or you could add it to an overlay.
+This fixes the symptom, but I wonder about the underlying issue?
+
+Following the documentation, and with a cursory glance over the [implementation](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/udev.nix#L47), I would have expected the package to work as-is.
+
+(is there a policy for separate `udev` outputs, or udev rules in general? Or is it just "whatever works with existing code"?)
