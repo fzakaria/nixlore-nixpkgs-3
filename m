@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.1.10.546.ge08ef575-19 -> 1.1.26.501.gbe11e53b-15
-Date: Wed, 11 Mar 2020 23:49:32 +0000
-Message-ID: <82358.merged.1583970572@nixpkgs.nixlore.dev>
-In-Reply-To: <82358@nixpkgs.nixlore.dev>
-References: <82358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainicorn: remove broken package that has been abandoned upstream
+Date: Wed, 11 Mar 2020 23:51:43 +0000
+Message-ID: <82190.merged.1583970703@nixpkgs.nixlore.dev>
+In-Reply-To: <82190@nixpkgs.nixlore.dev>
+References: <82190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82358
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82190
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af048e2344e872dadb9cd59fe06563a1d9ff7edc.
+Merged into master as cd8c987fbc72beee00cfa0458f272eecfe6991ac.
