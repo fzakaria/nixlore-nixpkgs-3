@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: allow unsetting the --buildtype flag
-Date: Wed, 11 Mar 2020 12:44:01 +0000
-Message-ID: <82264.c597610832@nixpkgs.nixlore.dev>
-In-Reply-To: <82264@nixpkgs.nixlore.dev>
-References: <82264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-mono: 1.0.3 -> 1.0.4
+Date: Wed, 11 Mar 2020 12:45:11 +0000
+Message-ID: <82307.merged.1583930711@nixpkgs.nixlore.dev>
+In-Reply-To: <82307@nixpkgs.nixlore.dev>
+References: <82307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82264#issuecomment-597610832
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82307
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the motivation behind this? How would this differ from just seeing it to the build type of your choice? **Edit:** Somehow missed it the OP. Yeah, this is not really a best practice but I guess we can support it. 
-
-What is `@Q`?
-
-Also this should go to staging branch since it is a mass rebuild.
+Merged into master as 9bff729be70fef963b6e5a68775ab0a8f7be61f7.
