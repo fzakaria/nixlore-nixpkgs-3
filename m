@@ -1,37 +1,95 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashplayer: 32.0.0.330 -> 32.0.0.344
-Date: Wed, 11 Mar 2020 13:51:05 +0000
-Message-ID: <82322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashplayer: 32.0.0.330 -> 32.0.0.344
+Date: Wed, 11 Mar 2020 13:51:06 +0000
+Message-ID: <82322.patch.9ba7f7dc71a2@nixpkgs.nixlore.dev>
+In-Reply-To: <82322@nixpkgs.nixlore.dev>
+References: <82322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82322/commits/9ba7f7dc71a292e629eddb3f5e9e32f574f7a35b
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Bug fixes
-
-https://helpx.adobe.com/flash-player/release-note/fp_32_air_32_release_notes.html
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested only standalone versions and Chromium.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82322
-base-commit: 9c4f24a63e7cfe574ccc5a74b7f7b1b4b2444e67
+ .../networking/browsers/chromium/plugins.nix           |  4 ++--
+ .../browsers/mozilla-plugins/flashplayer/default.nix   | 10 +++++-----
+ .../mozilla-plugins/flashplayer/standalone.nix         |  6 +++---
+ 3 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index e600d134e9c0..434bd77b6d18 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -45,11 +45,11 @@ let
+ 
+   flash = stdenv.mkDerivation rec {
+     pname = "flashplayer-ppapi";
+-    version = "32.0.0.330";
++    version = "32.0.0.344";
+ 
+     src = fetchzip {
+       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/${version}/flash_player_ppapi_linux.x86_64.tar.gz";
+-      sha256 = "08gpx0fq0r1sz5smfdgv4fkfwq1hdijv4dw432d6jdz8lq09y1nk";
++      sha256 = "05ijlgsby9zxx0qs6f3vav1z0p6xr1cg6idl4akxvfmsl6hn6hkq";
+       stripRoot = false;
+     };
+ 
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+index 3d711f92d1c9..46a759cf27af 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+@@ -74,7 +74,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "flashplayer";
+-  version = "32.0.0.330";
++  version = "32.0.0.344";
+ 
+   src = fetchurl {
+     url =
+@@ -85,14 +85,14 @@ stdenv.mkDerivation rec {
+     sha256 =
+       if debug then
+         if arch == "x86_64" then
+-          "1k7h1p6g1vf96v31j1n8638jdxacap0729n0dnmh6l0h5q518k1b"
++          "1kkwijxlcs1rlqxr1vj51h95fwwrp5m0c9lngqpncgmmhh8v9dyr"
+         else
+-          "0gabgllx79s6rhv0zivfj6z79rcsdrzrdm94xdr19c11dsbqxd6b"
++          "0r47s19fw7gsph73rd5jb2zfsjwz7mjawm6c49rir9rsa0zxrsks"
+       else
+         if arch == "x86_64" then
+-          "1pf3k1x8c2kbkc9pf9y5n4jilp3g41v8v0q5ng77sbnl92s35zsj"
++          "1ki3i7zw0q48xf01xjfm1mpizc5flk768p9hqxpg881r4h65dh6b"
+         else
+-          "1xibm6ffm09c553g100cgb6grnk21dfq8m81yy0jskph157vg962";
++          "1v527i60sljwyvv4l1kg9ml05skjgm3naynlswd35hsz258jnxl4";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
+index b003a1b3f5c0..5274d30e68aa 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
+@@ -50,7 +50,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "flashplayer-standalone";
+-  version = "32.0.0.330";
++  version = "32.0.0.344";
+ 
+   src = fetchurl {
+     url =
+@@ -60,9 +60,9 @@ stdenv.mkDerivation {
+         "https://fpdownload.macromedia.com/pub/flashplayer/updaters/32/flash_player_sa_linux.x86_64.tar.gz";
+     sha256 =
+       if debug then
+-        "0wrkg2in4c0bnbifm06m4rdggzs8zbaxwrh6z3mpbf4p3bl6xg84"
++        "1ymsk07xmnanyv86r58ar1l4wgjarlq0fc111ajc76pp8dsxnfx8"
+       else
+-        "08qxa3zanlgmn8sn7crz242adx10jqymd4gzf1m0zlczw20ar09c";
++        "0wiwpn4a0jxslw4ahalq74rksn82y0aqa3lrjr9qs7kdcak74vky";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
