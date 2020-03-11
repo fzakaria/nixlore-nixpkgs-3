@@ -1,17 +1,37 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: apply .link even when networkd is disabled
-Date: Wed, 11 Mar 2020 13:50:35 +0000
-Message-ID: <82310.c597646452@nixpkgs.nixlore.dev>
-In-Reply-To: <82310@nixpkgs.nixlore.dev>
-References: <82310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.330 -> 32.0.0.344
+Date: Wed, 11 Mar 2020 13:51:05 +0000
+Message-ID: <82322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82310#issuecomment-597646452
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82322
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should probably be backported to 20.03, given we don't default to networkd, meaning .link file handling is broken there.
+###### Motivation for this change
 
-yes and no.   The link files that ship with systemd are still being read by udev afaik;  And I'm not sure how wide-spread link files for non networkd setups are currently as they were broken before anyway...
+- Bug fixes
+
+https://helpx.adobe.com/flash-player/release-note/fp_32_air_32_release_notes.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested only standalone versions and Chromium.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82322
+base-commit: 9c4f24a63e7cfe574ccc5a74b7f7b1b4b2444e67
