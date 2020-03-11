@@ -1,61 +1,37 @@
-From: "amurrayc" <amurrayc@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blender 2.82: python environment still not picked up by add-ons
-Date: Wed, 11 Mar 2020 19:22:33 +0000
-Message-ID: <82337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php73: 7.3.14 -> 7.3.15, php72: 7.2.27 -> 7.2.28, php: php73 -> php74
+Date: Wed, 11 Mar 2020 19:24:46 +0000
+Message-ID: <82338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82337
-X-GitHub-Login: amurrayc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82338
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-As noted in #81218, since the upgrade to blender 2.82 the PYTHONPATH environment isn't checked any more:
+###### Motivation for this change
+Changelog: https://www.php.net/ChangeLog-7.php#7.2.28
+Changelog: https://www.php.net/ChangeLog-7.php#7.3.14
 
-[blender patch](https://developer.blender.org/D6598)
+This also changes so we default to php74.
 
-This means that, for example, numpy is not detected and so `import numpy` at the python console (in blender) produces a "not found" error.  Also, add-ons that use numpy fail to load.
+The upgrade commits should be backported.
 
-In [this blender issue](https://developer.blender.org/T74304) two workarounds are suggested.
-#81313 proposes a solution using the second of these.  However, while this allows `import numpy` at the console it appears that add-on loading happens before the `--python-expr` command is executed and so it still fails if the add-on depends on numpy.
+###### Things done
 
-I have a pull-request using the first solution proposed above which seems to work for me.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install Blender normally.
-2. Download the zipfile from [BlenderGIS](https://github.com/domlysz/BlenderGIS) and install it (under Edit/Preferences/Add-ons/Install...)
-3. Enable the add-on. (This should work)
-4. Quit and restart Blender.
-5. Observe the numpy-not-found error (although Blender will start)
-6. (Optionally) Note that in the Scripting tab `import numpy` works and that toggling the add-on brings it to life.
-
-**Expected behavior**
-Blender should start happily with the add-on enabled.
-
-**Additional context**
-I had the problem with the Archipack Pro addon but BlenderGIS is free so it's better for testing.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.8, NixOS, 20.03beta482.b780aefc621 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03beta482.b780aefc621, nixos-unstable-20.09pre215333.42f0be81ae0"`
- - channels(murray): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- blender
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82337
+GitHub: https://github.com/NixOS/nixpkgs/pull/82338
+base-commit: e2d95203f8f73da0ceedb1fb7f021253c9977758
