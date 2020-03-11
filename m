@@ -1,27 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-parser: init at 0.7.4
-Date: Wed, 11 Mar 2020 20:38:19 +0000
-Message-ID: <82278.rc391254277@nixpkgs.nixlore.dev>
-In-Reply-To: <82278.rc390967401@nixpkgs.nixlore.dev>
-References: <82278@nixpkgs.nixlore.dev> <82278.rc390967401@nixpkgs.nixlore.dev>
+Subject: Re: Update riot-desktop & riot-web to v1.5.12
+Date: Wed, 11 Mar 2020 20:40:09 +0000
+Message-ID: <82277.c597867855@nixpkgs.nixlore.dev>
+In-Reply-To: <82277@nixpkgs.nixlore.dev>
+References: <82277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82278#discussion_r391254277
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82277#issuecomment-597867855
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pdf-parser/default.nix b/pkgs/tools/misc/pdf-parser/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    install -Dm555 pdf-parser.py $out/bin/pdf-parser.py
-> +  '';
-> +
-> +  preFixup = ''
-> +    substituteInPlace $out/bin/pdf-parser.py \
-> +      --replace '/usr/bin/python' '${python3Packages.python}/bin/python'
-
-IMHO `buildPythonApplication` shouldn't touch the code itself and it's perfectly fine to manually fix those paths in the sources, so LGTM.
+https://github.com/NixOS/nixpkgs/pull/81849
