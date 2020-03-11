@@ -1,35 +1,31 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexget: readd transmissionrpc
-Date: Wed, 11 Mar 2020 15:32:32 +0000
-Message-ID: <82328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexget: readd transmissionrpc
+Date: Wed, 11 Mar 2020 15:32:33 +0000
+Message-ID: <82328.patch.f88cd71e9614@nixpkgs.nixlore.dev>
+In-Reply-To: <82328@nixpkgs.nixlore.dev>
+References: <82328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82328/commits/f88cd71e96147be7401d99a67f65247225402675
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Required for using the transmission integration.
-
-Backport to the appropriate channels would be nice, as to not break other setups.
-
-###### Things done
-Readded transmissionrpc
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82328
-base-commit: 51dc1795352b460071121936de0cf97344da27bc
+ pkgs/applications/networking/flexget/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 30665b240818..20ddc6c93d49 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -52,6 +52,8 @@ python3Packages.buildPythonApplication rec {
+     sqlalchemy
+     terminaltables
+     zxcvbn
++    # plugins
++    transmissionrpc
+   ];
+ 
+   meta = with lib; {
