@@ -1,170 +1,35 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "jerengie" <jerengie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] git-annex: update sha256 hash for new version 8.20200309
-Date: Wed, 11 Mar 2020 21:42:31 +0000
-Message-ID: <82345.patch.d02ac6c485fe@nixpkgs.nixlore.dev>
-In-Reply-To: <82345@nixpkgs.nixlore.dev>
-References: <82345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
+Date: Wed, 11 Mar 2020 21:54:55 +0000
+Message-ID: <82346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82345/commits/d02ac6c485fefd5f2cb94456c0ec1b96c1e7cf92
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346
+X-GitHub-Login: jerengie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  |   4 +-
- .../git-annex-fix-build-with-ghc-8.8.x.patch  | 125 ------------------
- 2 files changed, 2 insertions(+), 127 deletions(-)
- delete mode 100644 pkgs/development/haskell-modules/patches/git-annex-fix-build-with-ghc-8.8.x.patch
+###### Motivation for this change
+`pythonPackage.slither-analyzer` can not be built at this moment.
+This is due to missing / unlisted dependencies in the package formula.
+This PR provides a fix for this and updates the formula to include the existing `pythonPackage.pysha3` package.
+Additionally, another dependency, `crytic-compile`, is packaged as `pythonPackage.crytic-compile` in this PR.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a89a704f99d5..90819d64c339 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -81,12 +81,12 @@ self: super: {
- 
-   # The Hackage tarball is purposefully broken, because it's not intended to be, like, useful.
-   # https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
--  git-annex = (overrideSrc (appendPatch super.git-annex ./patches/git-annex-fix-build-with-ghc-8.8.x.patch) {
-+  git-annex = (overrideSrc super.git-annex {
-     src = pkgs.fetchgit {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "0pl0yip7zp4i78cj9jqkmm33wqaaaxjq3ggnfmv95y79yijd6yh4";
-+      sha256 = "0y2qcjahi705c6nnypqpa5w3bzyzk4kqvbwfnpiaxzk5vna589gg";
-     };
-   }).override {
-     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
-diff --git a/pkgs/development/haskell-modules/patches/git-annex-fix-build-with-ghc-8.8.x.patch b/pkgs/development/haskell-modules/patches/git-annex-fix-build-with-ghc-8.8.x.patch
-deleted file mode 100644
-index e28a1f5949ee..000000000000
---- a/pkgs/development/haskell-modules/patches/git-annex-fix-build-with-ghc-8.8.x.patch
-+++ /dev/null
-@@ -1,125 +0,0 @@
--From f8d8959e43abd88c5e977079f0948e45cf4c0b0c Mon Sep 17 00:00:00 2001
--From: Peter Simons <simons@cryp.to>
--Date: Fri, 28 Feb 2020 11:56:48 +0100
--Subject: [PATCH] Fix build with ghc-8.8.x.
--
--The 'fail' method has been moved to the 'MonadFail' class. I made the changes
--so that the code still compiles with previous versions of 'base' that don't
--have the new MonadFail class exported by Prelude yet.
-----
-- CmdLine/GitAnnex/Options.hs | 5 +++--
-- Command/Expire.hs           | 5 +++--
-- Command/Init.hs             | 7 ++++---
-- Utility/HumanTime.hs        | 5 +++--
-- 4 files changed, 13 insertions(+), 9 deletions(-)
--
--diff --git a/CmdLine/GitAnnex/Options.hs b/CmdLine/GitAnnex/Options.hs
--index 030c83dd5..a9a36d76f 100644
----- a/CmdLine/GitAnnex/Options.hs
--+++ b/CmdLine/GitAnnex/Options.hs
--@@ -9,6 +9,7 @@
-- 
-- module CmdLine.GitAnnex.Options where
-- 
--+import Control.Monad.Fail as Fail ( MonadFail(..) )
-- import Options.Applicative
-- import qualified Data.Map as M
-- 
--@@ -215,8 +216,8 @@ parseAllOption = flag' WantAllKeys
-- 	<> help "operate on all versions of all files"
-- 	)
-- 
---parseKey :: Monad m => String -> m Key
---parseKey = maybe (fail "invalid key") return . deserializeKey
--+parseKey :: MonadFail m => String -> m Key
--+parseKey = maybe (Fail.fail "invalid key") return . deserializeKey
-- 
-- -- Options to match properties of annexed files.
-- annexedMatchingOptions :: [GlobalOption]
--diff --git a/Command/Expire.hs b/Command/Expire.hs
--index 83c38e569..37dc33883 100644
----- a/Command/Expire.hs
--+++ b/Command/Expire.hs
--@@ -17,6 +17,7 @@ import Annex.VectorClock
-- import qualified Remote
-- import Utility.HumanTime
-- 
--+import Control.Monad.Fail as Fail ( MonadFail(..) )
-- import Data.Time.Clock.POSIX
-- import qualified Data.Map as M
-- 
--@@ -105,9 +106,9 @@ parseExpire ps = do
-- 		Nothing -> giveup $ "bad expire time: " ++ s
-- 		Just d -> Just (now - durationToPOSIXTime d)
-- 
---parseActivity :: Monad m => String -> m Activity
--+parseActivity :: MonadFail m => String -> m Activity
-- parseActivity s = case readish s of
---	Nothing -> fail $ "Unknown activity. Choose from: " ++ 
--+	Nothing -> Fail.fail $ "Unknown activity. Choose from: " ++ 
-- 		unwords (map show [minBound..maxBound :: Activity])
-- 	Just v -> return v
-- 
--diff --git a/Command/Init.hs b/Command/Init.hs
--index db6cb14fb..879a1110f 100644
----- a/Command/Init.hs
--+++ b/Command/Init.hs
--@@ -13,6 +13,7 @@ import Annex.Version
-- import Types.RepoVersion
-- import qualified Annex.SpecialRemote
-- 
--+import Control.Monad.Fail as Fail ( MonadFail(..) )
-- import qualified Data.Map as M
-- 	
-- cmd :: Command
--@@ -33,14 +34,14 @@ optParser desc = InitOptions
-- 		<> help "Override default annex.version"
-- 		))
-- 
---parseRepoVersion :: Monad m => String -> m RepoVersion
--+parseRepoVersion :: MonadFail m => String -> m RepoVersion
-- parseRepoVersion s = case RepoVersion <$> readish s of
---	Nothing -> fail $ "version parse error"
--+	Nothing -> Fail.fail $ "version parse error"
-- 	Just v
-- 		| v `elem` supportedVersions -> return v
-- 		| otherwise -> case M.lookup v autoUpgradeableVersions of
-- 			Just v' -> return v'
---			Nothing -> fail $ s ++ " is not a currently supported repository version"
--+			Nothing -> Fail.fail $ s ++ " is not a currently supported repository version"
-- 
-- seek :: InitOptions -> CommandSeek
-- seek = commandAction . start
--diff --git a/Utility/HumanTime.hs b/Utility/HumanTime.hs
--index 01fbeacfb..d2e70f332 100644
----- a/Utility/HumanTime.hs
--+++ b/Utility/HumanTime.hs
--@@ -19,6 +19,7 @@ module Utility.HumanTime (
-- import Utility.PartialPrelude
-- import Utility.QuickCheck
-- 
--+import Control.Monad.Fail as Fail ( MonadFail(..) )
-- import qualified Data.Map as M
-- import Data.Time.Clock
-- import Data.Time.Clock.POSIX (POSIXTime)
--@@ -44,7 +45,7 @@ daysToDuration :: Integer -> Duration
-- daysToDuration i = Duration $ i * dsecs
-- 
-- {- Parses a human-input time duration, of the form "5h", "1m", "5h1m", etc -}
---parseDuration :: Monad m => String -> m Duration
--+parseDuration :: MonadFail m => String -> m Duration
-- parseDuration = maybe parsefail (return . Duration) . go 0
--   where
-- 	go n [] = return n
--@@ -55,7 +56,7 @@ parseDuration = maybe parsefail (return . Duration) . go 0
-- 				u <- M.lookup c unitmap
-- 				go (n + num * u) rest
-- 			_ -> return $ n + num
---	parsefail = fail "duration parse error; expected eg \"5m\" or \"1h5m\""
--+	parsefail = Fail.fail "duration parse error; expected eg \"5m\" or \"1h5m\""
-- 
-- fromDuration :: Duration -> String
-- fromDuration Duration { durationSeconds = d }
---- 
--2.25.1
--
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82346
+base-commit: b3c2908825233ffe5381f91d5f6733316c8ce1be
