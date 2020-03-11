@@ -1,15 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: do not strip modSha256 from derivation
-Date: Wed, 11 Mar 2020 06:06:03 +0000
-Message-ID: <82027.c597459986@nixpkgs.nixlore.dev>
-In-Reply-To: <82027@nixpkgs.nixlore.dev>
-References: <82027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.31.0 -> 3.31.1
+Date: Wed, 11 Mar 2020 07:01:47 +0000
+Message-ID: <81648.c597475240@nixpkgs.nixlore.dev>
+In-Reply-To: <81648@nixpkgs.nixlore.dev>
+References: <81648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82027#issuecomment-597459986
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81648#issuecomment-597475240
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops the base was set to staging. Feel free to cherry-pick it to master if you need it sooner there.
+Oh, if someone of us really looked at the diff, we would see the warning.  Maybe there should be an assertion on this side as well :-)
