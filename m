@@ -1,27 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Tue, 10 Mar 2020 23:03:49 +0000
-Message-ID: <78810.rc390660517@nixpkgs.nixlore.dev>
-In-Reply-To: <78810.rc390076389@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev> <78810.rc390076389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/duosec: replace insecure skey option with secure secretKeyFile option
+Date: Wed, 11 Mar 2020 02:37:33 +0000
+Message-ID: <78938.rc390716195@nixpkgs.nixlore.dev>
+In-Reply-To: <78938.rc373674906@nixpkgs.nixlore.dev>
+References: <78938@nixpkgs.nixlore.dev> <78938.rc373674906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#discussion_r390660517
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#discussion_r390716195
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -0,0 +1,541 @@
+> diff --git a/nixos/modules/security/duosec.nix b/nixos/modules/security/duosec.nix
+> @@ -195,21 +184,49 @@ in
 > [...]
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        WorkingDirectory = cfg.package;
-> +        EnvironmentFile = "/var/lib/mastodon/.secrets_env";
-> +        PrivateTmp = true;
-> +        LogsDirectory = "mastodon";
-> +        StateDirectory = "mastodon";
-> +      };
+> -       ''}
+> -     '');
+> +    environment.systemPackages = [ pkgs.duo-unix ];
+> +
+> +    security.wrappers.login_duo.source = "${pkgs.duo-unix.out}/bin/login_duo";
+> +
+> +    system.activationScripts = {
+> +      login_duo = mkIf cfg.ssh.enable ''
 
-This fixed thumbnails and profile pictures not downloaded by the server :+1:
+@Infinisil ping because secrets stored in `/etc` with strict permissions are better than secrets stored in `/nix/store`.
