@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librelp: 1.4.0 -> 1.5.0
-Date: Wed, 11 Mar 2020 02:03:40 +0000
-Message-ID: <82300.patch.9e0cfc509965@nixpkgs.nixlore.dev>
-In-Reply-To: <82300@nixpkgs.nixlore.dev>
-References: <82300@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/7]_suitesparse:_5.4.0_=E2=86=92_5.7.1_+_clean_up?=
+Date: Wed, 11 Mar 2020 02:52:31 +0000
+Message-ID: <82274.c597417698@nixpkgs.nixlore.dev>
+In-Reply-To: <82274@nixpkgs.nixlore.dev>
+References: <82274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82300/commits/9e0cfc5099653f8305d578343296d9765c36bc62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82274#issuecomment-597417698
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librelp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have spent a couple hours and purged it completely (see the commit message).
 
-diff --git a/pkgs/development/libraries/librelp/default.nix b/pkgs/development/libraries/librelp/default.nix
-index bcc3e16dae89..17f9537e418a 100644
---- a/pkgs/development/libraries/librelp/default.nix
-+++ b/pkgs/development/libraries/librelp/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "librelp";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "rsyslog";
-     repo = "librelp";
-     rev = "v${version}";
--    sha256 = "1q0k8zm7p6wpkri419kkpz734lp1hnxfqx1aa3xys4pj7zgx9jck";
-+    sha256 = "1il8dany6y981ficrwnxjlc13v5lj6gqia5678p5pj6bcbq7l7lb";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+It builds both with and without cuda.
+
+Now only checking the `makeFlags` if they are still needed remains but I have spent too much time on this already.
+
+In the future we might clean the expression even further:
+
+* I have opened an upstream issue to allow us to remove the Makefile editing: https://github.com/DrTimothyAldenDavis/SuiteSparse/issues/25
+* Darwin dylib names might be fixed on master: https://github.com/DrTimothyAldenDavis/SuiteSparse/commit/f6daae26ee391e475e2295e77c839aa7c1a8b784
+* Possibly split the package so that GEGL into individual packages for each dependency.
+* SuiteSparse ships some Metis patches (the only critical is the Matlab signal-handling, not sure if anyone uses this with Matlab), we could try to get them upstream now that the upstream moved to GitHub and is active again: https://github.com/KarypisLab/METIS
