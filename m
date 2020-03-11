@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: rc2 -> rc3
-Date: Wed, 11 Mar 2020 11:46:07 +0000
-Message-ID: <81819.merged.1583927167@nixpkgs.nixlore.dev>
-In-Reply-To: <81819@nixpkgs.nixlore.dev>
-References: <81819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slurm: 19.05.5.1 -> 20.02.4.1
+Date: Wed, 11 Mar 2020 11:51:45 +0000
+Message-ID: <81606.c597588640@nixpkgs.nixlore.dev>
+In-Reply-To: <81606@nixpkgs.nixlore.dev>
+References: <81606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81819
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81606#issuecomment-597588640
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 479da579628d71c2e9327ef6c849b505484ea4f8.
+@bhipple thanks for opening the issue. We can wait for feedback from pyslurm. NixOS 20.03 will run on 19.05 anyway. There is no hurry to upgrade on master.
