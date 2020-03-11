@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipympl: init at 0.3.3
-Date: Tue, 10 Mar 2020 19:56:00 +0000
-Message-ID: <74344.c597283485@nixpkgs.nixlore.dev>
-In-Reply-To: <74344@nixpkgs.nixlore.dev>
-References: <74344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sphinxcontrib-fulltoc: init at 1.2.0
+Date: Wed, 11 Mar 2020 08:10:48 +0000
+Message-ID: <74346.rc390800791@nixpkgs.nixlore.dev>
+In-Reply-To: <74346.rc390464043@nixpkgs.nixlore.dev>
+References: <74346@nixpkgs.nixlore.dev> <74346.rc390464043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74344#issuecomment-597283485
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74346#discussion_r390800791
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ohh that is one very interesting extension!
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  # There are no unit tests
+> +  doCheck = false;
+> +  # Ensure package importing works
+> +  pythonImportsCheck = [ "sphinxcontrib.fulltoc" ];
+> +
+> +  meta = with lib; {
+> +    description = "Include a full table of contents in your Sphinx HTML sidebar";
+> +    homepage = https://sphinxcontrib-fulltoc.readthedocs.org/;
+
+Fixed.
