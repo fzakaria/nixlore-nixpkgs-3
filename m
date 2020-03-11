@@ -1,15 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_{,_latest,_testing}_hardened: enable 32-bit emulation
-Date: Wed, 11 Mar 2020 17:13:53 +0000
-Message-ID: <82006.c597757991@nixpkgs.nixlore.dev>
-In-Reply-To: <82006@nixpkgs.nixlore.dev>
-References: <82006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] http2tcp: init at 0.5
+Date: Wed, 11 Mar 2020 17:20:23 +0000
+Message-ID: <81895.rc391135273@nixpkgs.nixlore.dev>
+In-Reply-To: <81895.patch.c550043dc695@nixpkgs.nixlore.dev>
+References: <81895@nixpkgs.nixlore.dev> <81895.patch.c550043dc695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82006#issuecomment-597757991
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81895#discussion_r391135273
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's worth noting that for ideal hardening you want to compile your own kernels anyway, to make maximum use of RANDSTRUCT and the like.
+> diff --git a/pkgs/tools/networking/http2tcp/default.nix b/pkgs/tools/networking/http2tcp/default.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, python3Packages
+> +, fetchurl
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +
+
+```suggestion
+```
