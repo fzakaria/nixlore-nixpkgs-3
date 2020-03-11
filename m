@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNU radio 3.8 update meta issue
-Date: Wed, 11 Mar 2020 20:45:52 +0000
-Message-ID: <82263.c597870161@nixpkgs.nixlore.dev>
-In-Reply-To: <82263@nixpkgs.nixlore.dev>
-References: <82263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf-parser: init at 0.7.4
+Date: Wed, 11 Mar 2020 20:48:46 +0000
+Message-ID: <82278.r373114515@nixpkgs.nixlore.dev>
+In-Reply-To: <82278@nixpkgs.nixlore.dev>
+References: <82278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82263#issuecomment-597870161
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82278#pullrequestreview-373114515
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source plugins?
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
