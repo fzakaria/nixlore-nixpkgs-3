@@ -1,30 +1,45 @@
-From: "Greg Hale" <imalsogreg@gmail.com>
+From: "timds" <timds_pub@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] Remove snap from broken packages list
-Date: Wed, 11 Mar 2020 21:17:07 +0000
-Message-ID: <82343.patch.e061f9de1878@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] saltine: fix build by disabling tests
+Date: Wed, 11 Mar 2020 21:17:08 +0000
+Message-ID: <82343.patch.6b2803a14fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <82343@nixpkgs.nixlore.dev>
 References: <82343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82343/commits/e061f9de187871750e26cd8e8eb7085e79e1c9d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82343/commits/6b2803a14fe1ea9abfc726f13ad6580e934cf55f
 X-GitHub-Login: Pattag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The tests fail to compile because of a missing module but would
+otherwise be fine.
 ---
+ pkgs/development/haskell-modules/configuration-common.nix       | 1 +
  pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3f28ebebd224..1fec29f20379 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -376,6 +376,7 @@ self: super: {
+   Rlang-QQ = dontCheck super.Rlang-QQ;
+   safecopy = dontCheck super.safecopy;
+   sai-shape-syb = dontCheck super.sai-shape-syb;
++  saltine = dontCheck super.saltine; # https://github.com/tel/saltine/pull/56
+   scp-streams = dontCheck super.scp-streams;
+   sdl2 = dontCheck super.sdl2; # the test suite needs an x server
+   sdl2-ttf = dontCheck super.sdl2-ttf; # as of version 0.2.1, the test suite requires user intervention
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3895e489bf59..74f4f4c21f49 100644
+index 3895e489bf59..3e65ee728f1b 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9377,7 +9377,6 @@ broken-packages:
-   - smuggler
-   - snake
-   - snake-game
--  - snap
-   - snap-accept
-   - snap-auth-cli
-   - snap-blaze-clay
+@@ -8979,7 +8979,6 @@ broken-packages:
+   - sajson
+   - salak-toml
+   - Salsa
+-  - saltine
+   - saltine-quickcheck
+   - salvia
+   - salvia-demo
