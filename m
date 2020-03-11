@@ -1,29 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Wed, 11 Mar 2020 22:54:40 +0000
-Message-ID: <82192.rc391315795@nixpkgs.nixlore.dev>
-In-Reply-To: <82192.patch.583bbf643d72@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev> <82192.patch.583bbf643d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripcord: init at 0.4.23
+Date: Wed, 11 Mar 2020 22:55:07 +0000
+Message-ID: <82352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#discussion_r391315795
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82352
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/foldingathome/control.nix b/pkgs/applications/science/misc/foldingathome/control.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    dpkg
-> +    makeWrapper
-> +  ];
-> +
-> +  buildInputs = [ python ];
-> +
-> +  buildPhase = ":";
+###### Motivation for this change
+Since the review process in https://github.com/NixOS/nixpkgs/pull/80402 took a bit too long I'm taking it over (with @bqv's permission, thanks!).
 
-```suggestion
-  doBuild = false;
-```
+The package already got a lot of feedback by @jonringer and @worldofpeace, so I'll merge this as soon after @GrahamcOfBorg is happy.
+
+###### Things done
+
+- [x] Tested it successfully myself with a slack account
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82352
+base-commit: 154f9e1bd9cb961ba1ceabfdced8352e24f296e2
