@@ -1,17 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
-Date: Wed, 11 Mar 2020 12:53:19 +0000
-Message-ID: <81785.r372728955@nixpkgs.nixlore.dev>
-In-Reply-To: <81785@nixpkgs.nixlore.dev>
-References: <81785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] curl: 7.68.0 -> 7.69.1
+Date: Wed, 11 Mar 2020 13:01:30 +0000
+Message-ID: <81698.closed.1583931690@nixpkgs.nixlore.dev>
+In-Reply-To: <81698@nixpkgs.nixlore.dev>
+References: <81698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#pullrequestreview-372728955
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81698
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Closed without merging.
