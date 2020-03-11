@@ -1,50 +1,34 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-notes: mention that dhcpcd stopped giving IPv4 addresses to bridges by default
-Date: Wed, 11 Mar 2020 00:13:39 +0000
-Message-ID: <82295.patch.eeeb2bf8035b@nixpkgs.nixlore.dev>
-In-Reply-To: <82295@nixpkgs.nixlore.dev>
-References: <82295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slimserver: 7.9.1 -> 7.9.2
+Date: Wed, 11 Mar 2020 00:15:16 +0000
+Message-ID: <82296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82295/commits/eeeb2bf8035b309a636d596de6a3b1d52ca427b1
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82296
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an backward incompatible change from upstream dhcpcd [0], as
-this could have easily locked me out of my box.
+###### Motivation for this change
+Building and running.
 
-As dhcpcd doesn't allow to use only a blacklist (denyinterfaces in
-dhcpcd.conf) of devices and use all remaining devices, while explicitly
-allowing some interfaces like bridges, I think the best option would be
-to not change anything about it and just educate the users here about
-that edge case and how to solve it.
+But I have a strange problem when using it on 20.03 (that was also happening with 7.9.1), the scan will first detect all files (the number displayed is correct) but then a lot of them are missing in the album view. I can only play all my library from the directory view.
 
-[0] https://roy.marples.name/archives/dhcpcd-discuss/0002621.html
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-2003.xml | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 3aa06c3bb2bd..9147ee49eee7 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -377,6 +377,17 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-   </para>
- 
-   <itemizedlist>
-+   <listitem>
-+    <para>
-+     The <package>dhcpcd</package> package <link xlink:href="https://roy.marples.name/archives/dhcpcd-discuss/0002621.html">
-+     does not request IPv4 addresses for tap and bridge interfaces anymore by default</link>.
-+     In order to still get an address on a bridge interface, one has to disable
-+     <literal>networking.useDHCP</literal> and explicitly enable
-+     <literal>networking.interfaces.&lt;name&gt;.useDHCP</literal> on
-+     every interface, that should get an address via DHCP. This way, dhcpcd
-+     is configured in an explicit way about which interface to run on.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-       GnuPG is now built without support for a graphical passphrase entry
+GitHub: https://github.com/NixOS/nixpkgs/pull/82296
+base-commit: 6687d1e638c02db94cdb6f1d0f970703eb7d29f9
