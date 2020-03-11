@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crispyDoom: 5.7 -> 5.7.1
-Date: Wed, 11 Mar 2020 11:21:12 +0000
-Message-ID: <81870.merged.1583925672@nixpkgs.nixlore.dev>
-In-Reply-To: <81870@nixpkgs.nixlore.dev>
-References: <81870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.paperwm: init at 36.0
+Date: Wed, 11 Mar 2020 11:37:54 +0000
+Message-ID: <81785.c597583721@nixpkgs.nixlore.dev>
+In-Reply-To: <81785@nixpkgs.nixlore.dev>
+References: <81785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81870
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81785#issuecomment-597583721
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d17060fd4b8d975010c93e3b07c637c650ec320e.
+@hedning I think @NixOS/ofborg requested a review right after you reviewed this, could you approve this again and lets get it merged? :)
