@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pony: 0.7.11 -> 0.7.12
-Date: Wed, 11 Mar 2020 23:57:02 +0000
-Message-ID: <82351.merged.1583971022@nixpkgs.nixlore.dev>
-In-Reply-To: <82351@nixpkgs.nixlore.dev>
-References: <82351@nixpkgs.nixlore.dev>
+Subject: Re: changing part of a declarative container restarts the whole container
+Date: Wed, 11 Mar 2020 23:59:09 +0000
+Message-ID: <82217.c597938333@nixpkgs.nixlore.dev>
+In-Reply-To: <82217@nixpkgs.nixlore.dev>
+References: <82217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82351
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82217#issuecomment-597938333
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baaec648c8e6a7db8baedc6b506733df5bcf4cdf.
+I think this was done on purpose in https://github.com/NixOS/nixpkgs/pull/62779 - see the explanation there.
+
+I personally would also prefer a middle ground - if we detect we didn't change any of the host-specific config "around the container", just switch to the new generation in the container - but it's more complicated.
+
+cc @grahamc
