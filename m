@@ -1,27 +1,20 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python packages.holidays 0.10.1
-Date: Wed, 11 Mar 2020 07:35:26 +0000
-Message-ID: <82162.rc390787162@nixpkgs.nixlore.dev>
-In-Reply-To: <82162.rc390479419@nixpkgs.nixlore.dev>
-References: <82162@nixpkgs.nixlore.dev> <82162.rc390479419@nixpkgs.nixlore.dev>
+Subject: Re: CMAKE_INSTALL_DOCDIR set incorrectly without multiple outputs
+Date: Wed, 11 Mar 2020 07:54:40 +0000
+Message-ID: <82304.c597492376@nixpkgs.nixlore.dev>
+In-Reply-To: <82304@nixpkgs.nixlore.dev>
+References: <82304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82162#discussion_r390787162
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82304#issuecomment-597492376
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymeeus/default.nix b/pkgs/development/python-modules/pymeeus/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  checkInputs = [ pytest ];
-> +
-> +  checkPhase = ''
-> +    pytest .
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/architest/pymeeus;
+~~The issue would actually be that, since this package sets `pname` instead of `name`, `shareDocName` is falling back to an empty string.~~ **Edit:** `mkDerivation` creates `name` as well since it is actually needed by `derivation` construct.
 
-Why the double quotes? There are many examples in the manual without the double quotes: https://nixos.org/nixpkgs/manual/#chap-reviewing-contributions
+Though here `_multioutConfig` does not even run since the CMake setup hook makes it return immediately:
+
+https://github.com/NixOS/nixpkgs/blob/6bba9428d999c29832108622ef24efccc7f28632/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L118
+https://github.com/NixOS/nixpkgs/blob/6bba9428d999c29832108622ef24efccc7f28632/pkgs/build-support/setup-hooks/multiple-outputs.sh#L50
