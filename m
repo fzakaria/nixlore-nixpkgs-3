@@ -1,36 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wxmaxima: minor updates
-Date: Wed, 11 Mar 2020 14:39:43 +0000
-Message-ID: <82323.patch.e84bbc451ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <82323@nixpkgs.nixlore.dev>
-References: <82323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Octoprint 1.4.0 with Python 3 (WIP; help needed)
+Date: Wed, 11 Mar 2020 14:53:23 +0000
+Message-ID: <82294.rc391029809@nixpkgs.nixlore.dev>
+In-Reply-To: <82294.rc390973338@nixpkgs.nixlore.dev>
+References: <82294@nixpkgs.nixlore.dev> <82294.rc390973338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82323/commits/e84bbc451ce80b6850add4591cb945c6ec312d28
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82294#discussion_r391029809
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/wxmaxima/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -33,70 +41,37 @@ let
+> [...]
+> -        ''-e 's@${e}[<>=]+.*@${e}",@g' \''
+> -      ) ignoreVersionConstraints)}
+> -      setup.py
+> -  '';
+> -
+>    checkPhase = ''
+> -    HOME=$(mktemp -d) nosetests ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
+> +    HOME=$(mktemp -d) nosetests --exclude-test=util.test_pip.test_check_setup ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
 
-diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
-index b09d235ea693..4d6e4bea34e6 100644
---- a/pkgs/applications/science/math/wxmaxima/default.nix
-+++ b/pkgs/applications/science/math/wxmaxima/default.nix
-@@ -21,12 +21,10 @@ stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(--prefix PATH ":" ${maxima}/bin)
-   '';
- 
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "Cross platform GUI for the computer algebra system Maxima";
-     license = licenses.gpl2;
--    homepage = https://wxmaxima-developers.github.io/wxmaxima/;
-+    homepage = "https://wxmaxima-developers.github.io/wxmaxima/";
-     platforms = platforms.linux;
-     maintainers = [ maintainers.peti ];
-   };
+Diff and build.log https://gist.github.com/mweinelt/5b12577a07e952157000247c536f37eb
