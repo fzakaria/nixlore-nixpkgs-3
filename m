@@ -1,27 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/systemd: apply .link even when networkd is disabled
-Date: Wed, 11 Mar 2020 11:30:26 +0000
-Message-ID: <82310.rc390907733@nixpkgs.nixlore.dev>
-In-Reply-To: <82310.patch.3d1079a20daf@nixpkgs.nixlore.dev>
-References: <82310@nixpkgs.nixlore.dev> <82310.patch.3d1079a20daf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iproute: include netem tools
+Date: Wed, 11 Mar 2020 11:33:16 +0000
+Message-ID: <82298.r372678306@nixpkgs.nixlore.dev>
+In-Reply-To: <82298@nixpkgs.nixlore.dev>
+References: <82298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82310#discussion_r390907733
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82298#pullrequestreview-372678306
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
-> @@ -69,13 +69,14 @@ in
-> [...]
-> -      OriginalName=zt*
-> -
-> -      [Link]
-> -      AutoNegotiation=false
-> -      MACAddressPolicy=none
-> -    '';
-> +    systemd.network.links."50-zerotier" = {
-> +      matchConfig = {
+Changes requested.
 
-How come the key is not "Match"? Is is not calling `lib.generators.toINI` under the hood?
+Unfortunately `HOSTCC` is still required as the compiled binaries need to be executed to generate the `*.dist` files (containing the distributions). I.e. in the current form this would unfortunately still break cross-compilation. But the `.dist`-files are indeed installed now.
+
+I see two possibilities:
+1) Only build `netem` when not cross-compiling
+2) Fix the cross-compiling by making the host compiler available via `HOSTCC` (should be fine as only the resulting `.dist`-files are installed, not the binaries - seems like the preferable solution)
