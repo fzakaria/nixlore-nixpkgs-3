@@ -1,28 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ams: init at 2.1.2
-Date: Tue, 10 Mar 2020 23:59:33 +0000
-Message-ID: <82291.rc390677846@nixpkgs.nixlore.dev>
-In-Reply-To: <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
-References: <82291@nixpkgs.nixlore.dev> <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 00:01:34 +0000
+Message-ID: <82291.r372398076@nixpkgs.nixlore.dev>
+In-Reply-To: <82291@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r390677846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#pullrequestreview-372398076
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +, pkgconfig
-> +, autoreconfHook
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "ams";
-> +  version = "2.1.2";
-> +  rev = "a47d45272a1c387c1cfc37b9e82d6245429a3117";
+Thanks for making a PR!
 
-```suggestion
+just a few comments
+
+also, your commit message should be:
+```
+ams: init at 2.1.2
 ```
