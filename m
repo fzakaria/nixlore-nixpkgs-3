@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/duosec: replace insecure skey option with secure secretKeyFile option
-Date: Wed, 11 Mar 2020 02:40:03 +0000
-Message-ID: <78938.c597414783@nixpkgs.nixlore.dev>
-In-Reply-To: <78938@nixpkgs.nixlore.dev>
-References: <78938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenpower: 0.1.5 -> 0.1.10
+Date: Wed, 11 Mar 2020 09:40:24 +0000
+Message-ID: <78753.c597534370@nixpkgs.nixlore.dev>
+In-Reply-To: <78753@nixpkgs.nixlore.dev>
+References: <78753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#issuecomment-597414783
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78753#issuecomment-597534370
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed this is against `20.03`... will target `20.09`.
+Updated to 0.1.10.
