@@ -1,13 +1,13 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] openjdk: 12.0.2 -> 13.0.2
-Date: Wed, 11 Mar 2020 00:14:13 +0000
-Message-ID: <70983.rc390681840@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 04:20:21 +0000
+Message-ID: <70983.rc390738572@nixpkgs.nixlore.dev>
 In-Reply-To: <70983.rc390477355@nixpkgs.nixlore.dev>
 References: <70983@nixpkgs.nixlore.dev> <70983.rc390477355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#discussion_r390681840
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#discussion_r390738572
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    version = "${major}${update}-${build}";
 > +    version = "${major}${update}${build}";
 
-I did it this way because when I initially started working on this, the initial release of 13 was "13+33", i.e. there was no "-" character anywhere in the version.
+ah, interesting. Disregard then
