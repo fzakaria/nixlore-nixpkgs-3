@@ -1,27 +1,15 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] http2tcp: init at 0.5
-Date: Wed, 11 Mar 2020 13:59:10 +0000
-Message-ID: <81895.rc390989436@nixpkgs.nixlore.dev>
-In-Reply-To: <81895.rc389175985@nixpkgs.nixlore.dev>
-References: <81895@nixpkgs.nixlore.dev> <81895.rc389175985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elpi: 1.7.0 -> 1.10.2; coq-elpi: 1.1 -> 1.3
+Date: Wed, 11 Mar 2020 16:23:14 +0000
+Message-ID: <81618.c597731336@nixpkgs.nixlore.dev>
+In-Reply-To: <81618@nixpkgs.nixlore.dev>
+References: <81618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81895#discussion_r390989436
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81618#issuecomment-597731336
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wsgitools/default.nix b/pkgs/development/python-modules/wsgitools/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  rev = "44bdfe2a595ce06dfda3d00ee0cf65e565c3cbea";
-> +  version = "0.3postgit20190310";
-> +
-> +  src = fetchgit {
-> +    inherit rev;
-> +    url = "git://git.subdivi.de/~helmut/wsgitools.git";
-> +    sha256 = "17i939zlk5k1hai51qyhm234fi7f0xc83qgh14r396khg9zsjjnw";
-> +  };
-
-Now wsgitools comes from pypi at 0.3.1
+Merged into 20.03 as 7c4a7a78ff0b5aa7b4db409d4ebf8a69899575ad
