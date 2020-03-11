@@ -1,27 +1,41 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.salmon-mail: 3.1.1 -> 3.2.0
-Date: Wed, 11 Mar 2020 19:56:07 +0000
-Message-ID: <82166.rc391226159@nixpkgs.nixlore.dev>
-In-Reply-To: <82166.rc390469186@nixpkgs.nixlore.dev>
-References: <82166@nixpkgs.nixlore.dev> <82166.rc390469186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/captive-browser: set chromium's data-dir to a XDG-compliant location
+Date: Wed, 11 Mar 2020 20:03:53 +0000
+Message-ID: <82339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82166#discussion_r391226159
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82339
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
-> +  checkInputs = [ jinja2 mock ];
-> +  propagatedBuildInputs = [ chardet dnspython lmtpd python-daemon six click ];
->  
->    # The tests use salmon executable installed by salmon itself so we need to add
->    # that to PATH
->    checkPhase = ''
-> -    PATH=$out/bin:$PATH nosetests .
-> +    PATH=$out/bin:$PATH python setup.py test
 
-I now rebased on `nixos-unstable`. Still building fine on my machine...
+###### Motivation for this change
+
+To quote the XDG specification:
+
+     There is a single base directory relative to which user-specific
+     data files should be written. This directory is defined by the\
+     environment variable $XDG_DATA_HOME.
+
+Rather than adding another directory to $HOME, I think that it's better
+to follow this standard to avoid a cluttered home-dir.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82339
+base-commit: e2d95203f8f73da0ceedb1fb7f021253c9977758
