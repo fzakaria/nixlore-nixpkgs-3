@@ -1,12 +1,12 @@
 From: "timds" <timds_pub@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] zxcvbn-hs: unmark as broken
-Date: Wed, 11 Mar 2020 21:17:03 +0000
-Message-ID: <82343.patch.9eb6c77e9377@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] zxcvbn-dvorak: unmark as broken
+Date: Wed, 11 Mar 2020 21:17:04 +0000
+Message-ID: <82343.patch.807a5e852f01@nixpkgs.nixlore.dev>
 In-Reply-To: <82343@nixpkgs.nixlore.dev>
 References: <82343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82343/commits/9eb6c77e9377fb10039f4e6ded9d4314ecd04480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82343/commits/807a5e852f019a7e8e13a119f09a38156b8a66e3
 X-GitHub-Login: Pattag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 5c66ad9a3909..61abd7cff6dc 100644
+index 61abd7cff6dc..3895e489bf59 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -10963,4 +10963,3 @@ broken-packages:
+@@ -10962,4 +10962,3 @@ broken-packages:
+   - ztar
    - zuramaru
    - Zwaluw
-   - zxcvbn-dvorak
--  - zxcvbn-hs
+-  - zxcvbn-dvorak
