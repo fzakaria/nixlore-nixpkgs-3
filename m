@@ -1,36 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.pyicloud: 0.9.2 -> 0.9.4
-Date: Wed, 11 Mar 2020 11:12:29 +0000
-Message-ID: <82315.patch.d315674a899d@nixpkgs.nixlore.dev>
-In-Reply-To: <82315@nixpkgs.nixlore.dev>
-References: <82315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sage, pari: fix pari 2.11.3
+Date: Wed, 11 Mar 2020 11:26:28 +0000
+Message-ID: <82316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82315/commits/d315674a899d0a7d4cc83773ee2c2f2e182205da
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82316
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyicloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyicloud/default.nix b/pkgs/development/python-modules/pyicloud/default.nix
-index 1c6fe286db5a..7bc52f74701c 100644
---- a/pkgs/development/python-modules/pyicloud/default.nix
-+++ b/pkgs/development/python-modules/pyicloud/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "pyicloud";
--  version = "0.9.2";
-+  version = "0.9.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1jjkzf7vwms6pymnmdr893830vrymxnq455xnqp21wqhjjiy2amd";
-+    sha256 = "0r171wnq2g5bw7gd59vh6flm0104ix1a6s2vhdrf8s74hipw57si";
-   };
- 
-   propagatedBuildInputs = [
+https://github.com/NixOS/nixpkgs/pull/82314
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82316
+base-commit: be80721e747b3ea3d89b3a945cb85669f4f8ddce
