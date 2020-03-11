@@ -1,33 +1,65 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tomcat7: 7.0.92 -> 7.0.100
-Date: Wed, 11 Mar 2020 11:52:50 +0000
-Message-ID: <82319.patch.78b0222cb20c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tomcat8: 8.5.42 -> 8.5.51
+Date: Wed, 11 Mar 2020 11:52:51 +0000
+Message-ID: <82319.patch.22f24f785961@nixpkgs.nixlore.dev>
 In-Reply-To: <82319@nixpkgs.nixlore.dev>
 References: <82319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82319/commits/78b0222cb20c8d641433aded1b8408106e5b42e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82319/commits/22f24f785961a9db7399ca43136e8f57dfa94700
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/http/tomcat/default.nix | 10 ++--------
+ pkgs/top-level/aliases.nix           |  1 +
+ pkgs/top-level/all-packages.nix      |  1 -
+ 3 files changed, 3 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 38b4974e1554..64843febdd6b 100644
+index 64843febdd6b..8a8e4524c39f 100644
 --- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -32,8 +32,8 @@ let
- in {
-   tomcat7 = common {
-     versionMajor = "7";
--    versionMinor = "0.92";
--    sha256 = "0j015mf15drl92kvgyi1ppzjziw0k1rwvfnih8r20h92ylk8mznk";
-+    versionMinor = "0.100";
-+    sha256 = "0wjjnvxjz0xbnsfgyp0xc7nlij4z093v54hg59vww2nmkz5mg01v";
-   };
+@@ -38,14 +38,8 @@ in {
  
    tomcat8 = common {
+     versionMajor = "8";
+-    versionMinor = "0.53";
+-    sha256 = "1ymp5n6xjqzpqjjlwql195v8r5fsmry7nfax46bafkjw8b24g80r";
+-  };
+-
+-  tomcat85 = common {
+-    versionMajor = "8";
+-    versionMinor = "5.42";
+-    sha256 = "1d90abwwvl0ghr0g0drk48j37wr2zgw74vws9z2rshyzrwgbvgp3";
++    versionMinor = "5.51";
++    sha256 = "1zmg0hi4nw4y5sknd0jgq9lb3bncjjscay5fdiiq3qh5cs0wsvl3";
+   };
+ 
+   tomcat9 = common {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3a504f20d944..8dcc12236b61 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -487,6 +487,7 @@ mapAliases ({
+   tex-gyre-schola-math = tex-gyre-math.schola; # added 2018-04-03
+   tex-gyre-termes-math = tex-gyre-math.termes; # added 2018-04-03
+   tftp_hpa = tftp-hpa; # added 2015-04-03
++  tomcat85 = tomcat8; # added 2020-03-11
+   torbrowser = tor-browser-bundle-bin; # added 2017-04-05
+   transporter = throw "transporter has been removed. It was archived upstream, so it's considered abandoned.";
+   trang = jing-trang; # added 2018-04-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 444b02e5513e..ac2fe5c4674c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16009,7 +16009,6 @@ in
+   inherit (callPackages ../servers/http/tomcat { })
+     tomcat7
+     tomcat8
+-    tomcat85
+     tomcat9;
+ 
+   tomcat_mysql_jdbc = callPackage ../servers/http/tomcat/jdbc/mysql { };
