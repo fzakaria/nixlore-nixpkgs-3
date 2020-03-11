@@ -1,41 +1,33 @@
-From: "Mrinal Purohit" <github@mrinalpurohit.in>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rescuetime: 2.14.5.3 -> 2.15.0.1
-Date: Wed, 11 Mar 2020 10:55:24 +0000
-Message-ID: <82313.patch.a900a0a24656@nixpkgs.nixlore.dev>
-In-Reply-To: <82313@nixpkgs.nixlore.dev>
-References: <82313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: patch for pari 2.11.13
+Date: Wed, 11 Mar 2020 11:05:29 +0000
+Message-ID: <82314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82313/commits/a900a0a246567186f8d4b149906b540a0a825572
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82314
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/rescuetime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/rescuetime/default.nix b/pkgs/applications/misc/rescuetime/default.nix
-index 7212563816b8..9784e24187bf 100644
---- a/pkgs/applications/misc/rescuetime/default.nix
-+++ b/pkgs/applications/misc/rescuetime/default.nix
-@@ -5,15 +5,15 @@ let
-     if stdenv.hostPlatform.system == "i686-linux" then fetchurl {
-       name = "rescuetime-installer.deb";
-       url = "https://www.rescuetime.com/installers/rescuetime_current_i386.deb";
--      sha256 = "0rc744infrvs5l1c8qpsd1x2y40bpbxlwnmyj6nyli8fnqcnzh5l";
-+      sha256 = "1yzbs2lg04bq0clkr6gfkx3j6wrahpnxqfiq4askk9k76y4ncd4m";
-     } else fetchurl {
-       name = "rescuetime-installer.deb";
-       url = "https://www.rescuetime.com/installers/rescuetime_current_amd64.deb";
--      sha256 = "1cjsgqcv76b798rpdn72fkbm79shlqnxyh1741isi8gcp1gnimji";
-+      sha256 = "1njxsh601d0p6n0hxv44gcg8gd43xwym83xwqba26vj6xw82bknv";
-     };
- in mkDerivation {
-   # https://www.rescuetime.com/updates/linux_release_notes.html
--  name = "rescuetime-2.14.5.3";
-+  name = "rescuetime-2.15.0.1";
-   inherit src;
-   nativeBuildInputs = [ dpkg ];
-   # avoid https://github.com/NixOS/patchelf/issues/99
+Alternative to https://github.com/NixOS/nixpkgs/pull/82311.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82314
+base-commit: 5f77ff63849396c2b0dd243c0bb9fdae13c0fab6
