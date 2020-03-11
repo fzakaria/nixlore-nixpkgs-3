@@ -1,31 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] homeassistant: 0.106.1 -> 0.106.6
-Date: Wed, 11 Mar 2020 11:12:26 +0000
-Message-ID: <82315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant: fix parse-requirements.py for newer home-assistant versions
+Date: Wed, 11 Mar 2020 11:12:27 +0000
+Message-ID: <82315.patch.93a0ec6b594e@nixpkgs.nixlore.dev>
+In-Reply-To: <82315@nixpkgs.nixlore.dev>
+References: <82315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82315/commits/93a0ec6b594ebcf2ce317fbfdb71efa661b4dd1b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82315
-base-commit: 5f77ff63849396c2b0dd243c0bb9fdae13c0fab6
+ pkgs/servers/home-assistant/parse-requirements.py | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/parse-requirements.py b/pkgs/servers/home-assistant/parse-requirements.py
+index 65c2bcfbfd45..a5c6e9d09614 100755
+--- a/pkgs/servers/home-assistant/parse-requirements.py
++++ b/pkgs/servers/home-assistant/parse-requirements.py
+@@ -53,7 +53,7 @@ def get_version():
+         return m.group(1)
+ 
+ 
+-def parse_components(version="master"):
++def parse_components(version: str = "master"):
+     components = {}
+     with tempfile.TemporaryDirectory() as tmp:
+         with urlopen(
+@@ -61,14 +61,13 @@ def parse_components(version="master"):
+         ) as response:
+             tarfile.open(fileobj=BytesIO(response.read())).extractall(tmp)
+         # Use part of a script from the Home Assistant codebase
+-        sys.path.append(os.path.join(tmp, f"home-assistant-{version}"))
++        core_path = os.path.join(tmp, f"core-{version}")
++        sys.path.append(core_path)
+         from script.hassfest.model import Integration
+ 
+         integrations = Integration.load_dir(
+             pathlib.Path(
+-                os.path.join(
+-                    tmp, f"home-assistant-{version}", "homeassistant/components"
+-                )
++                os.path.join(core_path, "homeassistant/components")
+             )
+         )
+         for domain in sorted(integrations):
