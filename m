@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] openjdk: 12.0.2 -> 13.0.2
-Date: Tue, 10 Mar 2020 17:14:58 +0000
-Message-ID: <70983.r372158303@nixpkgs.nixlore.dev>
-In-Reply-To: <70983@nixpkgs.nixlore.dev>
-References: <70983@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 00:14:13 +0000
+Message-ID: <70983.rc390681840@nixpkgs.nixlore.dev>
+In-Reply-To: <70983.rc390477355@nixpkgs.nixlore.dev>
+References: <70983@nixpkgs.nixlore.dev> <70983.rc390477355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#pullrequestreview-372158303
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#discussion_r390681840
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mostly LGTM, and everything builds:
-```
-7 package built:
-openjdk13-bootstrap adoptopenjdk-jre-hotspot-bin-13 adoptopenjdk-jre-openj9-bin-13 adoptopenjdk-openj9-bin-13 jdk13 jdk13_headless openjfx13
-```
+> diff --git a/pkgs/development/compilers/openjdk/default.nix b/pkgs/development/compilers/openjdk/default.nix
+> @@ -1,32 +1,32 @@
+> [...]
+>    update = ".0.2";
+> -  build = "ga";
+> +  build = "-ga";
+>  
+>    openjdk = stdenv.mkDerivation rec {
+>      pname = "openjdk" + lib.optionalString headless "-headless";
+> -    version = "${major}${update}-${build}";
+> +    version = "${major}${update}${build}";
+
+I did it this way because when I initially started working on this, the initial release of 13 was "13+33", i.e. there was no "-" character anywhere in the version.
