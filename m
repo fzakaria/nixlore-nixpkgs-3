@@ -1,27 +1,31 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ams: init at 2.1.2
-Date: Wed, 11 Mar 2020 01:14:40 +0000
-Message-ID: <82291.rc390696743@nixpkgs.nixlore.dev>
-In-Reply-To: <82291.rc390677277@nixpkgs.nixlore.dev>
-References: <82291@nixpkgs.nixlore.dev> <82291.rc390677277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.eigen: fix build on darwin
+Date: Wed, 11 Mar 2020 01:21:55 +0000
+Message-ID: <82299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r390696743
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82299
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  # From Debian package
-> +  # TODO fetch properly from source, if possible
-> +  patches = [ ./Make-vocoder-module-compatible-to-C-11.patch ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Realtime modular synthesizer for ALSA";
-> +    homepage = http://alsamodular.sourceforge.net;
+###### Motivation for this change
 
-I assume we generally only want the quotes when interpolating then.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82299
+base-commit: 6d5fddac24b0ac9bf4ddd165883e7daea10bdeb0
