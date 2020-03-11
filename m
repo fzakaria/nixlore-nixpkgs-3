@@ -1,36 +1,73 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iproute: include netem tools
-Date: Wed, 11 Mar 2020 00:59:16 +0000
-Message-ID: <82298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iproute: Simplify and improve the expression
+Date: Wed, 11 Mar 2020 00:59:17 +0000
+Message-ID: <82298.patch.aa46e1ae342f@nixpkgs.nixlore.dev>
+In-Reply-To: <82298@nixpkgs.nixlore.dev>
+References: <82298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82298/commits/aa46e1ae342feed39eaf1e63ffadfc69606dafb0
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes errors like
-> No distribution data for normal (/nix/store/djgbl8rvjs2h3jmq65182yahchws8s35-iproute2-5.2.0/lib/tc//normal.dist: No such file or directory)
-
-from `tc` when using netem. It's unclear why these were removed, but the removal seems to be dated and netem seems to work fine with this fix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82298
-base-commit: 91a20dac08ff1c2483befe90ccbd59c5b16aabde
+ pkgs/os-specific/linux/iproute/default.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 624644596d94..fd7417839a1e 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -1,4 +1,7 @@
+-{ fetchurl, stdenv, flex, bash, bison, db, iptables, pkgconfig, libelf, libmnl }:
++{ stdenv, fetchurl
++, bison, flex, pkg-config
++, db, iptables, libelf, libmnl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+@@ -10,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   preConfigure = ''
+-    patchShebangs ./configure
++    # Don't try to create /var/lib/arpd:
+     sed -e '/ARPDDIR/d' -i Makefile
+     # Don't build netem tools--they're not installed and require HOSTCC
+     substituteInPlace Makefile --replace " netem " " "
+@@ -19,11 +22,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   makeFlags = [
+-    "DESTDIR="
+-    "LIBDIR=$(out)/lib"
++    "PREFIX=$(out)"
+     "SBINDIR=$(out)/sbin"
+-    "MANDIR=$(out)/share/man"
+-    "BASH_COMPDIR=$(out)/share/bash-completion/completions"
+     "DOCDIR=$(TMPDIR)/share/doc/${pname}" # Don't install docs
+     "HDRDIR=$(dev)/include/iproute2"
+   ];
+@@ -36,17 +36,13 @@ stdenv.mkDerivation rec {
+     "CONFDIR=$(out)/etc/iproute2"
+   ];
+ 
++  nativeBuildInputs = [ bison flex pkg-config ];
+   buildInputs = [ db iptables libelf libmnl ];
+-  nativeBuildInputs = [ bison flex pkgconfig ];
+ 
+   enableParallelBuilding = true;
+ 
+-  postInstall = ''
+-    PATH=${bash}/bin:$PATH patchShebangs $out/sbin
+-  '';
+-
+   meta = with stdenv.lib; {
+-    homepage = https://wiki.linuxfoundation.org/networking/iproute2;
++    homepage = "https://wiki.linuxfoundation.org/networking/iproute2";
+     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
