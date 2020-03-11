@@ -1,27 +1,19 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
-Date: Wed, 11 Mar 2020 17:57:38 +0000
-Message-ID: <82158.rc391160136@nixpkgs.nixlore.dev>
-In-Reply-To: <82158.rc389850415@nixpkgs.nixlore.dev>
-References: <82158@nixpkgs.nixlore.dev> <82158.rc389850415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 19.3.3 -> 20.0.1
+Date: Wed, 11 Mar 2020 18:11:07 +0000
+Message-ID: <82324.c597787195@nixpkgs.nixlore.dev>
+In-Reply-To: <82324@nixpkgs.nixlore.dev>
+References: <82324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#discussion_r391160136
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82324#issuecomment-597787195
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/appimage-packages.nix b/pkgs/top-level/appimage-packages.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +# https://docs.appimage.org/packaging-guide/distribution.html#do-not-put-appimages-into-other-archives
-> +
-> +
-> +let
-> +  self = appimagePackages;
-> +  appimagePackages = with self; {
-> +
-> +  buildAppImage = {
+@vcunat do you have a preference? It didn't sound like it (at least not a strong one) but just to be sure.
 
-yes the main interest was to simplify the maintainer and package work  . Perhaps i better move this buildappimage to appimagetools, and let people creating an one file per package, but the drawback is it's harder to maintain for me as author of buildAppImage. since i've some other nixpkgs job on the fire, i put this on wip again, let's this maturate.
+I didn't consider backporting but agree that using `19.3.5` for `20.03` might be a good idea. However, if we test `19.3.5` on `nixos-unstable` first there might also be the disadvantage that it won't land in `20.03` until the final release (due to 2x staging), which might also be undesirable (during the beta phase minor bugs would IMO be less problematic than after the final release).
+
+Anyway, you have way more experience with this package so I'd like to leave the decision up to you (might also make sense to ask `@NixOS/backports`).
