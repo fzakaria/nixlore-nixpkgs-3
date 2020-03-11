@@ -1,53 +1,33 @@
-From: "Jens-Rene Giesen" <me@jerengie.de>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.slither-analyzer: fix dependencies
-Date: Wed, 11 Mar 2020 21:54:58 +0000
-Message-ID: <82346.patch.0ab2273e07e8@nixpkgs.nixlore.dev>
-In-Reply-To: <82346@nixpkgs.nixlore.dev>
-References: <82346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-manager: 2020-01-04 -> 2020-03-07
+Date: Wed, 11 Mar 2020 22:10:00 +0000
+Message-ID: <82347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346/commits/0ab2273e07e83a774262cfb29797f079e1971fcc
-X-GitHub-Login: jerengie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82347
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package can not be build in the current state.
-Adding pysha3 and the new crytic-compile package as a dependency fixes this.
----
- .../python-modules/slither-analyzer/default.nix           | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 0f12dbb8850c..3a2f74bf662d 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -2,6 +2,8 @@
- , prettytable
- , setuptools
- , solc
-+, pysha3
-+, crytic-compile
- }:
- 
- buildPythonPackage rec {
-@@ -19,7 +21,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  propagatedBuildInputs = [ prettytable setuptools ];
-+  propagatedBuildInputs = [ pysha3 crytic-compile prettytable setuptools ];
- 
-   postFixup = ''
-     wrapProgram $out/bin/slither \
-@@ -33,8 +35,8 @@ buildPythonPackage rec {
-       runs a suite of vulnerability detectors, prints visual information about
-       contract details, and provides an API to easily write custom analyses.
-     '';
--    homepage = https://github.com/trailofbits/slither;
-+    homepage = "https://github.com/trailofbits/slither";
-     license = licenses.agpl3;
--    maintainers = [ maintainers.asymmetric ];
-+    maintainers = [ maintainers.asymmetric maintainers.jerengie ];
-   };
- }
+It has been a couple of months since the last bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82347
+base-commit: c2524362ebb00f430c611433f047f283bc90309d
