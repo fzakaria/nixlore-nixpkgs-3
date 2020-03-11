@@ -1,38 +1,19 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: 2020-03-01 -> 2020-03-11
-Date: Wed, 11 Mar 2020 23:46:58 +0000
-Message-ID: <82359.patch.8a9548c51284@nixpkgs.nixlore.dev>
-In-Reply-To: <82359@nixpkgs.nixlore.dev>
-References: <82359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
+Date: Wed, 11 Mar 2020 23:47:44 +0000
+Message-ID: <82158.c597935309@nixpkgs.nixlore.dev>
+In-Reply-To: <82158@nixpkgs.nixlore.dev>
+References: <82158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82359/commits/8a9548c512840332aa81d9d9c9d9f305b310c929
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#issuecomment-597935309
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@bignaux please keep this PR focused on the actual thing it's proposing - otherwise it becomes harder to review.
 
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index 152b08a960da..05292e97772f 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha";
--  version = "2020-03-01";
-+  version = "2020-03-11";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "09nb6xsysfg477zcm9y49iaczxksxrd4zh3n8dp7rlzc2h2kicpn";
-+    sha256 = "1np2964g5f0vwdvfmi8gidsk9jj7v43nkshiqnfdbvmwa85ldpfl";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
+As explained in https://github.com/NixOS/nixpkgs/pull/82158#discussion_r391330934, I don't really see the point of adding a `appimage-packages.nix`, but some shared tooling that helps avoiding some of the repetitive boilerplate when building a package out an appimage might help -
+
+I'd propose closing this PR, and refactoring some of the existing derivations that already extract appimages to use the tooling you propose. That'd make it easier to understand what it'd be improving.
