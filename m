@@ -1,19 +1,23 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hnix doesn't build on nixos-unstable
-Date: Wed, 11 Mar 2020 00:55:19 +0000
-Message-ID: <82233.c597390435@nixpkgs.nixlore.dev>
-In-Reply-To: <82233@nixpkgs.nixlore.dev>
-References: <82233@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.shellFor with hoogle enabled fails with null dependencies
+Date: Wed, 11 Mar 2020 00:58:26 +0000
+Message-ID: <82245.c597391101@nixpkgs.nixlore.dev>
+In-Reply-To: <82245@nixpkgs.nixlore.dev>
+References: <82245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82233#issuecomment-597390435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82245#issuecomment-597391101
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pmiddend Thanks for reporting this.
+Ping @Ericson2314.
 
-We'd appreciate a PR fixing this, although it might be easiest just to get upstream to release a version that supports a newer `regex-base`.
+It is possible this was introduced in either https://github.com/NixOS/nixpkgs/pull/80845 or https://github.com/NixOS/nixpkgs/pull/76349.
 
-Also, getting `hnix` in Stackage would help prevent this problem in the future.
+Also ping @jmininger and @matthewbauer, who did reviews on these issues.
+
+-------------------------
+
+Also, @alexpeits, if you'd like to look into this, I'm hoping the fix wouldn't be too tricky.
