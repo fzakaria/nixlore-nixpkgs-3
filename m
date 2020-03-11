@@ -1,27 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Octoprint 1.4.0 with Python 3 (WIP; help needed)
-Date: Wed, 11 Mar 2020 14:53:23 +0000
-Message-ID: <82294.rc391029809@nixpkgs.nixlore.dev>
-In-Reply-To: <82294.rc390973338@nixpkgs.nixlore.dev>
-References: <82294@nixpkgs.nixlore.dev> <82294.rc390973338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 19.3.3 -> 20.0.1
+Date: Wed, 11 Mar 2020 14:56:25 +0000
+Message-ID: <82324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82294#discussion_r391029809
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82324
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-> @@ -33,70 +41,37 @@ let
-> [...]
-> -        ''-e 's@${e}[<>=]+.*@${e}",@g' \''
-> -      ) ignoreVersionConstraints)}
-> -      setup.py
-> -  '';
-> -
->    checkPhase = ''
-> -    HOME=$(mktemp -d) nosetests ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
-> +    HOME=$(mktemp -d) nosetests --exclude-test=util.test_pip.test_check_setup ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
+New APIs implemented: Vulkan 1.2
+Mesa 20 also prefers `iris` (new driver) over `i965` by default on newer Intel iGPUs (Gen8+).
 
-Diff and build.log https://gist.github.com/mweinelt/5b12577a07e952157000247c536f37eb
+###### Motivation for this change
+
+I noticed that the package is a bit outdated.
+
+**Note:** Alternatively we could switch to `19.3.5` ("This is a bug fix release, and the final 19.3.x release. Users are encouraged to migrate to 20.0.x in order to obtain future fixes.") and e.g. wait for `20.0.2` (but `20.0.1` should be stable).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82324
+base-commit: d17060fd4b8d975010c93e3b07c637c650ec320e
