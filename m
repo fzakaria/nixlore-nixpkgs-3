@@ -1,92 +1,53 @@
 From: "Jens-Rene Giesen" <me@jerengie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.crytic-compile: init at 0.1.6
-Date: Wed, 11 Mar 2020 21:54:57 +0000
-Message-ID: <82346.patch.b4ffba975cb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.slither-analyzer: fix dependencies
+Date: Wed, 11 Mar 2020 21:54:58 +0000
+Message-ID: <82346.patch.0ab2273e07e8@nixpkgs.nixlore.dev>
 In-Reply-To: <82346@nixpkgs.nixlore.dev>
 References: <82346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346/commits/b4ffba975cb62225031d8a2425248292e334eca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346/commits/0ab2273e07e83a774262cfb29797f079e1971fcc
 X-GitHub-Login: jerengie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package can not be build in the current state.
+Adding pysha3 and the new crytic-compile package as a dependency fixes this.
 ---
- .../python-modules/crytic-compile/default.nix | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/crytic-compile/default.nix
+ .../python-modules/slither-analyzer/default.nix           | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-new file mode 100644
-index 000000000000..0e05b8e8f86f
---- /dev/null
-+++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, buildPythonPackage, fetchPypi, makeWrapper, pythonOlder
-+, setuptools
+diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+index 0f12dbb8850c..3a2f74bf662d 100644
+--- a/pkgs/development/python-modules/slither-analyzer/default.nix
++++ b/pkgs/development/python-modules/slither-analyzer/default.nix
+@@ -2,6 +2,8 @@
+ , prettytable
+ , setuptools
+ , solc
 +, pysha3
-+, solc
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "crytic-compile";
-+  version = "0.1.6";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  # No Python tests
-+  doCheck = false;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "32c30a9c4e6d2122fe01b21648127bca949c43402ed5a91c10bf3aa34a53731a";
-+  };
-+  
-+  nativeBuildInputs = [ makeWrapper ];
-+  propagatedBuildInputs = [ pysha3 setuptools ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/crytic-compile \
-+      --prefix PATH : "${lib.makeBinPath [ solc ]}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Abstraction layer for smart contract build systems";
-+    longDescription = ''
-+      Crytic-compile is a library to help smart contract compilation.
-+      It is used in many Crytic tools, e.g. Slither.
-+    '';
-+    homepage = "https://github.com/crytic/crytic-compile";
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ jerengie ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 444b02e5513e..e6b15d115bb5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1552,6 +1552,8 @@ in
++, crytic-compile
+ }:
  
-   crudini = callPackage ../tools/misc/crudini { };
+ buildPythonPackage rec {
+@@ -19,7 +21,7 @@ buildPythonPackage rec {
+   };
  
-+  crytic-compile = with python3Packages; toPythonApplication crytic-compile;
-+
-   csv2odf = callPackage ../applications/office/csv2odf { };
+   nativeBuildInputs = [ makeWrapper ];
+-  propagatedBuildInputs = [ prettytable setuptools ];
++  propagatedBuildInputs = [ pysha3 crytic-compile prettytable setuptools ];
  
-   csvkit = callPackage ../tools/text/csvkit { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7197787aafc9..9aa608e3caa4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -573,6 +573,8 @@ in {
- 
-   crc32c = callPackage ../development/python-modules/crc32c { };
- 
-+  crytic-compile = callPackage ../development/python-modules/crytic-compile { };
-+
-   curio = callPackage ../development/python-modules/curio { };
- 
-   dendropy = callPackage ../development/python-modules/dendropy { };
+   postFixup = ''
+     wrapProgram $out/bin/slither \
+@@ -33,8 +35,8 @@ buildPythonPackage rec {
+       runs a suite of vulnerability detectors, prints visual information about
+       contract details, and provides an API to easily write custom analyses.
+     '';
+-    homepage = https://github.com/trailofbits/slither;
++    homepage = "https://github.com/trailofbits/slither";
+     license = licenses.agpl3;
+-    maintainers = [ maintainers.asymmetric ];
++    maintainers = [ maintainers.asymmetric maintainers.jerengie ];
+   };
+ }
