@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Wed, 11 Mar 2020 23:22:40 +0000
-Message-ID: <80402.c597928391@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 23:28:35 +0000
+Message-ID: <80402.c597930148@nixpkgs.nixlore.dev>
 In-Reply-To: <80402@nixpkgs.nixlore.dev>
 References: <80402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-597928391
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-597930148
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because the state and management of pull requests for nixpkgs is going to be the death of me
+Specifically the fact that I've been posting this PR in #nixos on freenode almost every day, hoping someone would pay attention to it and maybe even merge it. I have nothing against the back and forth and PR critique, but the fact that it's so common for PRs to just be ignored for *years*, and the fact that this one was repeatedly ignored for days despite working on most levels at every stage is what bothers me.
 
-Which part of the process? I looks to me like there was a lot of review going on and people were happy with the final solution, so what prompted you to close this PR?
+Only when I threw a loud fit in #nixos did anyone pay any attention and now this package is merged, but I want nothing to do with it because the original problem remains: nixpkgs PRs are just an exercise in extremely slow torture.
