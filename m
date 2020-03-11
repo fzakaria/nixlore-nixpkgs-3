@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.15.7 -> 0.16.2
-Date: Wed, 11 Mar 2020 14:59:55 +0000
-Message-ID: <82293.c597684359@nixpkgs.nixlore.dev>
-In-Reply-To: <82293@nixpkgs.nixlore.dev>
-References: <82293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: init at 0.9.0
+Date: Wed, 11 Mar 2020 14:59:56 +0000
+Message-ID: <82325.c597684372@nixpkgs.nixlore.dev>
+In-Reply-To: <82325@nixpkgs.nixlore.dev>
+References: <82325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82293#issuecomment-597684359
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#issuecomment-597684372
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-passed nixpkgs-review & lqunched the binary
+I am adding a new coq package @vbgl @Zimmi48
