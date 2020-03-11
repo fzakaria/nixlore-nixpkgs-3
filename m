@@ -1,17 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Wed, 11 Mar 2020 10:57:17 +0000
-Message-ID: <79699.r372652571@nixpkgs.nixlore.dev>
-In-Reply-To: <79699@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 10:57:19 +0000
+Message-ID: <79699.rc390891020@nixpkgs.nixlore.dev>
+In-Reply-To: <79699.rc385381362@nixpkgs.nixlore.dev>
+References: <79699@nixpkgs.nixlore.dev> <79699.rc385381362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#pullrequestreview-372652571
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699#discussion_r390891020
+X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub, cmake, gcc6, llvm_6, ncurses, python27, readline, zlib }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "hobbes";
+> +  version = "latest-432d6a2";
 
-This is looking really good! Very close, a few more changes, a quick test, and I'm more than happy to merge. Thanks for your patience up to this point.
+My bad, fixing it right away.
