@@ -1,30 +1,19 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installation way of Nix package manager is broken without backward compatibility
-Date: Wed, 11 Mar 2020 11:41:43 +0000
-Message-ID: <82318@nixpkgs.nixlore.dev>
+Subject: Re: hnix doesn't build on nixos-unstable
+Date: Wed, 11 Mar 2020 11:44:46 +0000
+Message-ID: <82233.c597586173@nixpkgs.nixlore.dev>
+In-Reply-To: <82233@nixpkgs.nixlore.dev>
+References: <82233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82318
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82233#issuecomment-597586173
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+@flokli if you're interested in getting `hnix` into Stackage, you can probably just send a PR to Stackage adding libraries like `hashing`, `monadlist`, and `ref-tf`.
 
-https://nixos.org/nix/install is now redirecting and require to use `-L` for curl.
+As long as those libraries already build in stackage nightly, this is normally a pretty easy process.
 
-Even if a command is already updated on nixos.org, **it breaks a lot of scripts** and all third-party manuals (yet also official manual).
-
-**To Reproduce**
-
-```
-user@local ~ $ curl https://nixos.org/nix/install | sh
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100    61  100    61    0     0     71      0 --:--:-- --:--:-- --:--:--    71
-sh: line 1: Redirecting: command not found
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82318
+If those libraries don't already build in Stackage nightly, you'll have to send PRs updating them, and then get the maintainer to make a release to Hackage.
