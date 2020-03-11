@@ -1,20 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update elmPackages
-Date: Wed, 11 Mar 2020 12:36:27 +0000
-Message-ID: <82320.r372717574@nixpkgs.nixlore.dev>
-In-Reply-To: <82320@nixpkgs.nixlore.dev>
-References: <82320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: allow unsetting the --buildtype flag
+Date: Wed, 11 Mar 2020 12:44:01 +0000
+Message-ID: <82264.c597610832@nixpkgs.nixlore.dev>
+In-Reply-To: <82264@nixpkgs.nixlore.dev>
+References: <82264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82320#pullrequestreview-372717574
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82264#issuecomment-597610832
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+What is the motivation behind this? How would this differ from just seeing it to the build type of your choice? **Edit:** Somehow missed it the OP. Yeah, this is not really a best practice but I guess we can support it. 
 
-- [x] diff clear
-- [x] All `elmPackages` build on NixOS
+What is `@Q`?
 
-Reviewed-by: turboMaCk <turboMaCk@users.noreply.github.com>
+Also this should go to staging branch since it is a mass rebuild.
