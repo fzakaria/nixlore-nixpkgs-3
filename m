@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Octoprint 1.4.0 with Python 3 (WIP; help needed)
-Date: Wed, 11 Mar 2020 13:35:27 +0000
-Message-ID: <82294.rc390973338@nixpkgs.nixlore.dev>
-In-Reply-To: <82294.patch.c6014c11ac05@nixpkgs.nixlore.dev>
-References: <82294@nixpkgs.nixlore.dev> <82294.patch.c6014c11ac05@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 13:37:29 +0000
+Message-ID: <82294.rc390974589@nixpkgs.nixlore.dev>
+In-Reply-To: <82294.rc390973338@nixpkgs.nixlore.dev>
+References: <82294@nixpkgs.nixlore.dev> <82294.rc390973338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82294#discussion_r390973338
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82294#discussion_r390974589
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    HOME=$(mktemp -d) nosetests ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
 > +    HOME=$(mktemp -d) nosetests --exclude-test=util.test_pip.test_check_setup ${lib.optionalString stdenv.isDarwin "--exclude=test_set_external_modification"}
 
-`--exclude-test` does not exist.
+I believe it does: https://pypi.org/project/nose-exclude/
