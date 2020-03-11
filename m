@@ -1,21 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iproute: include netem tools
-Date: Wed, 11 Mar 2020 11:33:16 +0000
-Message-ID: <82298.r372678306@nixpkgs.nixlore.dev>
-In-Reply-To: <82298@nixpkgs.nixlore.dev>
-References: <82298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi 18.5 -> 18.6
+Date: Wed, 11 Mar 2020 11:36:09 +0000
+Message-ID: <82317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82298#pullrequestreview-372678306
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82317
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+Upgrade of the kodi release
 
-Unfortunately `HOSTCC` is still required as the compiled binaries need to be executed to generate the `*.dist` files (containing the distributions). I.e. in the current form this would unfortunately still break cross-compilation. But the `.dist`-files are indeed installed now.
+###### Things done
 
-I see two possibilities:
-1) Only build `netem` when not cross-compiling
-2) Fix the cross-compiling by making the host compiler available via `HOSTCC` (should be fine as only the resulting `.dist`-files are installed, not the binaries - seems like the preferable solution)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82317
+base-commit: 1e593070cdd8953f2c4f661535684d7aa8783441
