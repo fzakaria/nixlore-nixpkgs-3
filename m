@@ -1,29 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: init at 0.9.0
-Date: Wed, 11 Mar 2020 15:44:07 +0000
-Message-ID: <82325.rc391068159@nixpkgs.nixlore.dev>
-In-Reply-To: <82325.rc391042945@nixpkgs.nixlore.dev>
-References: <82325@nixpkgs.nixlore.dev> <82325.rc391042945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxmaxima: 18.02.0 -> 20.02.4
+Date: Wed, 11 Mar 2020 15:53:57 +0000
+Message-ID: <82323.c597714739@nixpkgs.nixlore.dev>
+In-Reply-To: <82323@nixpkgs.nixlore.dev>
+References: <82323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#discussion_r391068159
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82323#issuecomment-597714739
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "math-comp";
-> +    repo = "hierarchy-builder";
-> +    inherit (param) rev sha256;
-> +  };
-> +
-> +  nativeBuildInputs = [ which ];
-> +  buildInputs = [ coq coq.ocaml coq.ocamlPackages.elpi coq-elpi ];
+> Should it be mentioned in the commit message?
 
-To test: `nix-shell -p coqPackages_8_10.hierarchy-builder coqPackages_8_10.coq` and then run `coqc` on a test case (e.g., https://raw.githubusercontent.com/math-comp/hierarchy-builder/master/demo1/hierarchy_0.v).
-
-Should `coq` be propagated? No. It is likely to use a different version of Coq to build the package and to use it. In the first case, for instance, we don’t need CoqIDE, the manual etc.
+If you do that, that won't hurt.
