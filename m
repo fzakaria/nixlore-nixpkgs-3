@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crispyDoom: 5.7 -> 5.7.1
-Date: Wed, 11 Mar 2020 00:42:22 +0000
-Message-ID: <81870.c597387662@nixpkgs.nixlore.dev>
-In-Reply-To: <81870@nixpkgs.nixlore.dev>
-References: <81870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-trim: init at 0.2.3
+Date: Wed, 11 Mar 2020 01:15:13 +0000
+Message-ID: <81992.merged.1583889313@nixpkgs.nixlore.dev>
+In-Reply-To: <81992@nixpkgs.nixlore.dev>
+References: <81992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81870#issuecomment-597387662
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81992
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build crispyDoom
+Merged into master as 6d5fddac24b0ac9bf4ddd165883e7daea10bdeb0.
