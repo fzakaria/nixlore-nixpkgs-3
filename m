@@ -1,15 +1,33 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoxide: init at 0.2.0
-Date: Wed, 11 Mar 2020 18:56:49 +0000
-Message-ID: <82332.c597809969@nixpkgs.nixlore.dev>
-In-Reply-To: <82332@nixpkgs.nixlore.dev>
-References: <82332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.vim-automkdir: init at 2016-01-17
+Date: Wed, 11 Mar 2020 18:58:29 +0000
+Message-ID: <82335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82332#issuecomment-597809969
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82335
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A PR has been already created https://github.com/NixOS/nixpkgs/pull/82282/
+###### Motivation for this change
+
+Add vim-automkdir plugin
+https://github.com/benizi/vim-automkdir
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82335
+base-commit: 9f3ae18145f9c15141542461df51f7715826ad62
