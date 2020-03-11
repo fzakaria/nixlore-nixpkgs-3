@@ -1,40 +1,27 @@
-From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lcov: Fix patch checksums
-Date: Wed, 11 Mar 2020 17:46:24 +0000
-Message-ID: <82333.patch.bc0586b7be88@nixpkgs.nixlore.dev>
-In-Reply-To: <82333@nixpkgs.nixlore.dev>
-References: <82333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
+Date: Wed, 11 Mar 2020 17:57:38 +0000
+Message-ID: <82158.rc391160136@nixpkgs.nixlore.dev>
+In-Reply-To: <82158.rc389850415@nixpkgs.nixlore.dev>
+References: <82158@nixpkgs.nixlore.dev> <82158.rc389850415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82333/commits/bc0586b7be887a329c950d3440e8050dca5681b1
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#discussion_r391160136
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previously committed checksums seem to have been mistakenly taken
-directly from fetchurl without fetchpatch normalization.
+> diff --git a/pkgs/top-level/appimage-packages.nix b/pkgs/top-level/appimage-packages.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +# https://docs.appimage.org/packaging-guide/distribution.html#do-not-put-appimages-into-other-archives
+> +
+> +
+> +let
+> +  self = appimagePackages;
+> +  appimagePackages = with self; {
+> +
+> +  buildAppImage = {
 
-(cherry picked from commit adfb8a039b583a0a3dee94024cef7085032ee4ef)
----
- pkgs/development/tools/analysis/lcov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/lcov/default.nix b/pkgs/development/tools/analysis/lcov/default.nix
-index a5e8c81e313a..50bb85eae0d4 100644
---- a/pkgs/development/tools/analysis/lcov/default.nix
-+++ b/pkgs/development/tools/analysis/lcov/default.nix
-@@ -11,11 +11,11 @@ stdenv.mkDerivation rec {
-   patches =
-     [ (fetchpatch {
-         url = https://github.com/linux-test-project/lcov/commit/ebfeb3e179e450c69c3532f98cd5ea1fbf6ccba7.patch;
--        sha256 = "1z9jfqpj34jnzdvmqr5fs8hl56bvbwd8xhlbg3chcswbjj97vk7l";
-+        sha256 = "0dalkqbjb6a4vp1lcsxd39dpn5fzdf7ihsjbiviq285s15nxdj1j";
-       })
-       (fetchpatch {
-         url = https://github.com/linux-test-project/lcov/commit/75fbae1cfc5027f818a0bb865bf6f96fab3202da.patch;
--        sha256 = "1wgd4y7vhvfnxyhdd0z2pi9ys6l0z88f14i69a7prb296m1zwg5j";
-+        sha256 = "0v1hn0511dxqbf50ppwasc6vmg0m6rns7ydbdy2rdbn0j7gxw30x";
-       })
-     ];
- 
+yes the main interest was to simplify the maintainer and package work  . Perhaps i better move this buildappimage to appimagetools, and let people creating an one file per package, but the drawback is it's harder to maintain for me as author of buildAppImage. since i've some other nixpkgs job on the fire, i put this on wip again, let's this maturate.
