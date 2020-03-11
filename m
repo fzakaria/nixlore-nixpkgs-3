@@ -1,37 +1,46 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssb-patchwork: 3.17.5 -> 3.17.6
-Date: Wed, 11 Mar 2020 09:24:42 +0000
-Message-ID: <82309.patch.f20904da8e49@nixpkgs.nixlore.dev>
-In-Reply-To: <82309@nixpkgs.nixlore.dev>
-References: <82309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/systemd: apply .link even when networkd is disabled
+Date: Wed, 11 Mar 2020 09:28:56 +0000
+Message-ID: <82310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82309/commits/f20904da8e493dc50facd53062eec56883fd12fc
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82310
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ssb/patchwork/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The `systemd.network.links` option is now respected even when systemd-networkd is disabled.
+This mirrors the behaviour of systemd - It's udev that parses `.link` files,
+not systemd-networkd.
 
-diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-index 2b4618b05b35..c7766889f502 100644
---- a/pkgs/applications/networking/ssb/patchwork/default.nix
-+++ b/pkgs/applications/networking/ssb/patchwork/default.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "ssb-patchwork";
--  version = "3.17.5";
-+  version = "3.17.6";
-   name = "Patchwork-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/ssbc/patchwork/releases/download/v${version}/${name}.AppImage";
--    sha256 = "0zmi6d9v92icbkln69n50648xbaz6jih5sal1fm5a8kw5is8qg4s";
-+    sha256 = "0bq4pi0rmfsyiiapnhkkhikg2a2jzqlna4gvk6gw7wl0r8a111cs";
-   };
- 
-   binary = appimageTools.wrapType2 {
+I added a test that creates a dummy interface and checks for the MTU to be set according to the `.link` file.
+
+Follow-up of https://github.com/NixOS/nixpkgs/pull/77405#issuecomment-597357774
+
+Thanks to @NinjaTrappeur for helping me unclutter some of the module code and being ~~a rubberduck~~ infinite recursion slayer / father of the dragon and liberator of slaves.
+
+cc @obadz @danielfullmer
+
+Should probably be backported to 20.03, given we don't default to networkd, meaning `.link` file handling is broken there.
+
+@GrahamcOfBorg build nixosTests.networking.networkd.link nixosTests.networking.scripted.link
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82310
+base-commit: b155a62dadb04d41cc8443d189d9168ccaba30af
