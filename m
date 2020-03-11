@@ -1,27 +1,15 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Wed, 11 Mar 2020 00:12:05 +0000
-Message-ID: <80931.rc390681233@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc390603821@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc390603821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LightDM Tiny Greeter
+Date: Wed, 11 Mar 2020 08:12:36 +0000
+Message-ID: <80889.merged.1583914356@nixpkgs.nixlore.dev>
+In-Reply-To: <80889@nixpkgs.nixlore.dev>
+References: <80889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r390681233
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80889
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    bindPort = mkOption {
-> +      type = types.int;
-> +      default = 53;
-> +      description = "DNS listening port number.";
-> +    };
-> +
-> +    extraConfig = mkOption {
-> +      type = types.lines;
-
-Thanks for comment, I will change soon!
+Merged into master as b155a62dadb04d41cc8443d189d9168ccaba30af.
