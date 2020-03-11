@@ -1,12 +1,12 @@
 From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.hierarchy-builder: init at 0.9.0
-Date: Wed, 11 Mar 2020 15:36:41 +0000
-Message-ID: <82325.rc391062534@nixpkgs.nixlore.dev>
+Date: Wed, 11 Mar 2020 15:37:17 +0000
+Message-ID: <82325.rc391062995@nixpkgs.nixlore.dev>
 In-Reply-To: <82325.rc391042945@nixpkgs.nixlore.dev>
 References: <82325@nixpkgs.nixlore.dev> <82325.rc391042945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#discussion_r391062534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82325#discussion_r391062995
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ which ];
 > +  buildInputs = [ coq coq.ocaml coq.ocamlPackages.elpi coq-elpi ];
 
-How do you test this quickly?
+I never understand what should be propagated, e.g. shouldn't coq be propagated?
