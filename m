@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leftwm: 0.1.10 -> 0.2.2
-Date: Wed, 11 Mar 2020 23:52:53 +0000
-Message-ID: <82188.merged.1583970773@nixpkgs.nixlore.dev>
-In-Reply-To: <82188@nixpkgs.nixlore.dev>
-References: <82188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexyl: 0.6.0 -> 0.7.0
+Date: Wed, 11 Mar 2020 23:54:33 +0000
+Message-ID: <82181.merged.1583970873@nixpkgs.nixlore.dev>
+In-Reply-To: <82181@nixpkgs.nixlore.dev>
+References: <82181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82181
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d058d15f5ff6e2645c62e20e34208ad7b301b65d.
+Merged into master as e95548311e3721090d863945fe91ec3f27ce391f.
