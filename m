@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim install fails with missing libluv.so.1
-Date: Wed, 11 Mar 2020 01:18:40 +0000
-Message-ID: <81206.c597395700@nixpkgs.nixlore.dev>
-In-Reply-To: <81206@nixpkgs.nixlore.dev>
-References: <81206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_malcontent:_0.4.0_=E2=86=92_0.6.0?=
+Date: Wed, 11 Mar 2020 03:09:00 +0000
+Message-ID: <81431.merged.1583896140@nixpkgs.nixlore.dev>
+In-Reply-To: <81431@nixpkgs.nixlore.dev>
+References: <81431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81206#issuecomment-597395700
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81431
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/best-practice-for-pinning-version-of-individual-packages/6194/1
+Merged into master as 6bba9428d999c29832108622ef24efccc7f28632.
