@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openjpeg: patch CVE-2020-6851 and CVE-2020-8112
-Date: Thu, 12 Mar 2020 20:11:36 +0000
-Message-ID: <82426.c598392540@nixpkgs.nixlore.dev>
-In-Reply-To: <82426@nixpkgs.nixlore.dev>
-References: <82426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bs-platform: 7.0.1 -> 7.2.0
+Date: Thu, 12 Mar 2020 20:13:23 +0000
+Message-ID: <82068.c598394992@nixpkgs.nixlore.dev>
+In-Reply-To: <82068@nixpkgs.nixlore.dev>
+References: <82068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82426#issuecomment-598392540
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82068#issuecomment-598394992
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build openjpeg
+@jonringer could I request a merge from you?
