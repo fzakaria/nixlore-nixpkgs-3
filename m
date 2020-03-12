@@ -1,36 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden: 1.16.6 -> 1.17.0
-Date: Thu, 12 Mar 2020 14:09:55 +0000
-Message-ID: <82409.patch.bea7401be604@nixpkgs.nixlore.dev>
-In-Reply-To: <82409@nixpkgs.nixlore.dev>
-References: <82409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Thu, 12 Mar 2020 14:11:37 +0000
+Message-ID: <82410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82409/commits/bea7401be604ff1c099f8b1f053d2d014cb67f68
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add scikit-survival to nixpkgs
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index fbef98df82d7..71f39eaf2ee9 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -16,11 +16,11 @@ let
-   pname = "bitwarden";
- 
-   version = {
--    x86_64-linux = "1.16.6";
-+    x86_64-linux = "1.17.0";
-   }.${system} or "";
- 
-   sha256 = {
--    x86_64-linux = "074hqm4gjljc82nhn7h6wsd74567390018fi3v38g7jh7aph10jj";
-+    x86_64-linux = "01azgz1wka32z2jjdnbdyzm8fbrb34ifwirmjbvfw37yia28sd72";
-   }.${system} or "";
- 
-   meta = with stdenv.lib; {
+https://github.com/sebp/scikit-survival
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+## Motivation
+
+scikit-survival was missing from nixpkgs
+
+## Notes
+
+Had to PR the package because of requirements issues.
+Will put back src on actual source when PR is merged.
+See https://github.com/sebp/scikit-survival/pull/98
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82410
+base-commit: 7c679678d6fd5e9b6a37155fa7b66228341dc4fa
