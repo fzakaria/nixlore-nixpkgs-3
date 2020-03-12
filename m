@@ -1,49 +1,27 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LibreOffice Fresh crashes on start up on nixos-unstable
-Date: Thu, 12 Mar 2020 01:42:12 +0000
-Message-ID: <82372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gummi: 0.6.6 -> 0.8.1
+Date: Thu, 12 Mar 2020 01:45:50 +0000
+Message-ID: <82331.rc391360895@nixpkgs.nixlore.dev>
+In-Reply-To: <82331.rc391354978@nixpkgs.nixlore.dev>
+References: <82331@nixpkgs.nixlore.dev> <82331.rc391354978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82372
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82331#discussion_r391360895
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-LibreOffice 6.4 crashes on start up on NixOS unstable (20.09pre215947.82b54d49066). 
+> diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
+> @@ -1,37 +1,33 @@
+> [...]
+> -    pkgconfig intltool autoreconfHook makeWrapper wrapGAppsHook
+> +    pkgconfig intltool autoreconfHook wrapGAppsHook
+>    ];
+>    buildInputs = [
+> -    glib gnome2.gtksourceview pango gtk2-x11 gtkspell2 poppler
+> -    gnome3.adwaita-icon-theme
+> +    glib gtksourceview3 gtk3 gtkspell3 poppler
+> +    texlive.bin.core
 
-**To Reproduce**
-Steps to reproduce the behaviour:
-1. Add `libreoffice-fresh` to your system configuration file under systemPackages
-2. Make sure your system is using nixos-unstable as its Nix channel.
-3. Run `nixos-rebuild switch --upgrade`
-4. Run `libreoffice` in your terminal, or from a file manager and lo and behold it should crash on you.
-
-**Expected behaviour**
-For LibreOffice to start without crashing. 
-
-**Metadata**
-```bash
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.23, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(fusion809): `"nixos-20.09pre215947.82b54d49066, nixos-unstable-20.09pre215947.82b54d49066"`
- - channels(root): `"nixos-20.09pre215947.82b54d49066, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos-unstable`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: raskin
-# a list of nixos modules affected by the problem
-module:
-```
-unsure what module is affected, unless this is just the package affected, in which case libreoffice-fresh.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82372
+synctex. fails without it.
