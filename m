@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
-Date: Thu, 12 Mar 2020 00:00:14 +0000
-Message-ID: <82158.c597938608@nixpkgs.nixlore.dev>
-In-Reply-To: <82158@nixpkgs.nixlore.dev>
-References: <82158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: readd transmissionrpc
+Date: Thu, 12 Mar 2020 00:01:04 +0000
+Message-ID: <82328.merged.1583971264@nixpkgs.nixlore.dev>
+In-Reply-To: <82328@nixpkgs.nixlore.dev>
+References: <82328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#issuecomment-597938608
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82328
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'd propose you to not close it since it is done by main author of appimagetools and 3rd of https://github.com/AppImage/AppImageKit/graphs/contributors ...
+Merged into master as 2f41d464a6a306b8bb2c67bbb3e0ad46edb3b5c7.
