@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha: 2020-03-01 -> 2020-03-11
-Date: Thu, 12 Mar 2020 00:32:49 +0000
-Message-ID: <82359.merged.1583973169@nixpkgs.nixlore.dev>
-In-Reply-To: <82359@nixpkgs.nixlore.dev>
-References: <82359@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-workbench:_8.0.15_=E2=86=92_8.0.19?=
+Date: Thu, 12 Mar 2020 00:33:55 +0000
+Message-ID: <82362.rc391344581@nixpkgs.nixlore.dev>
+In-Reply-To: <82362.patch.070b49ed00b0@nixpkgs.nixlore.dev>
+References: <82362@nixpkgs.nixlore.dev> <82362.patch.070b49ed00b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82359
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82362#discussion_r391344581
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f35c5c5aa8a3c70bd237ba53a721897837d6c3e.
+> diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
+> @@ -44,31 +77,68 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    proj
+> +
+>      # python dependencies:
+> -    paramiko pycairo pyodbc # sqlanydb
+> +    paramiko
+> +    pycairo
+> +    pyodbc
+> +    # sqlanydb
+
+Should this commented-out dependency be kept in the code at all?
