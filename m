@@ -1,48 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3lock-color: 2.12.c -> 2.12.c.1
-Date: Thu, 12 Mar 2020 16:38:54 +0000
-Message-ID: <82421.patch.3432202c03f3@nixpkgs.nixlore.dev>
-In-Reply-To: <82421@nixpkgs.nixlore.dev>
-References: <82421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ams: init at 2.1.2
+Date: Thu, 12 Mar 2020 16:40:42 +0000
+Message-ID: <82291.rc391749023@nixpkgs.nixlore.dev>
+In-Reply-To: <82291.rc391592240@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev> <82291.rc391592240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82421/commits/3432202c03f325ef53b287c5d8e2e1454b41ee4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r391749023
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/lock-color.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config autoreconfHook ];
+> +
+> +  buildInputs = [ alsaLib ladspaH libjack2 fftw zita-alsa-pcmi qt4 ];
+> +
+> +  # From Debian package
+> +  # TODO fetch properly from source, if possible
+> +  patches = [ ./Make-vocoder-module-compatible-to-C-11.patch ];
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index 7895d8c124ab..062a8c4b8d87 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.12.c";
-+  version = "2.12.c.1";
-   pname = "i3lock-color";
- 
-   src = fetchFromGitHub {
-     owner = "PandorasFox";
-     repo = "i3lock-color";
-     rev = version;
--    sha256 = "08fhnchf187b73h52xgzb86g6byzxz085zs9galsvl687g5zxk34";
-+    sha256 = "1q09cfgkikqbrkk1kljg8dsgbs5nacixhdqaww18h94hmlnbbssc";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-         - clock: time/date with configurable format
-         - keyboard-layout
-     '';
--    homepage = https://github.com/PandorasFox/i3lock-color;
-+    homepage = "https://github.com/PandorasFox/i3lock-color";
-     maintainers = with maintainers; [ malyn ];
-     license = licenses.bsd3;
- 
+e.g. `ams-unstable-2019-04-27` ?
