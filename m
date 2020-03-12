@@ -1,15 +1,21 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] openjpeg: patch CVE-2020-6851 and CVE-2020-8112
-Date: Thu, 12 Mar 2020 23:08:23 +0000
-Message-ID: <82445.c598471264@nixpkgs.nixlore.dev>
-In-Reply-To: <82445@nixpkgs.nixlore.dev>
-References: <82445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Node2nix: switch to community-maintained fork
+Date: Thu, 12 Mar 2020 23:09:34 +0000
+Message-ID: <82228.c598471566@nixpkgs.nixlore.dev>
+In-Reply-To: <82228@nixpkgs.nixlore.dev>
+References: <82228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82445#issuecomment-598471264
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228#issuecomment-598471566
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more of a note to whoever merges this. Optimistically, I want to say this is a 2 hours rebuild, which is fine (and possible RCE is JPEG library sounds pretty bad at that), but somebody may disagree.
+Aside from the discussions, and all the recent news about the CORVID-19 virus (that now forces me to work from home), I have been updating the testcases and processed the issues list. This resulted in a number of additional fixes and a couple of small documentation improvements.
+
+The 1.8.0 release is now nearly finished. Actually: I don't expect to make any more changes for this release, but I want to have my usual validation process finished first. The testcases should all turn green very soon: https://hydra.nixos.org/jobset/node2nix/master#tabs-jobs
+
+Tomorrow, I will do some tests with my own projects and a few non-public projects. This also gives some of the people who have reported issues time to respond to my fixes. (I typically ask people who reported problems to test their problematic case again with the development version)
+
+If this finishes, I will publish version 1.8.0 and then we're ready to update Nixpkgs again (if it's still desired by the community to use the vanilla version). If that's desired, I can take care of doing the integration this upcoming weekend, and then this pull request can be closed.
