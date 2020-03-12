@@ -1,36 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgroonga: 2.2.2 -> 2.2.5
-Date: Thu, 12 Mar 2020 11:54:19 +0000
-Message-ID: <82396.patch.f6914a589efd@nixpkgs.nixlore.dev>
-In-Reply-To: <82396@nixpkgs.nixlore.dev>
-References: <82396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx: respect NIX_BUILD_CORES in nested cmake
+Date: Thu, 12 Mar 2020 11:56:07 +0000
+Message-ID: <82397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82396/commits/f6914a589efd3869148ccc3e0013161da2c0ae81
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82397
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index 866dd8021d0a..f57a6e8fa508 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgroonga";
--  version = "2.2.2";
-+  version = "2.2.5";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0pdz2lpi7g1n9b5rg6kwhh6fr0bwf06zr642brmh53n6mp41186m";
-+    sha256 = "0lwj99kdx9kfp4vfd7lfapj183mz235kj1vjfscfnkg5ypj656gz";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Building `openjfx11` or `openjfx12` on a machine with many cores can consume huge amounts of RAM. With 24 cores, the memory usage exceeded `25GB` per build for me.
+
+Using `NIX_BUILD_CORES` to reduce the number of parallel tasks doesn't help, because a script invoking `cmake` does not respect `NIX_BUILD_CORES` and passes `-j <number of cores>`.
+
+Setting `NUMBER_OF_PROCESSORS` overrides the automatic core count detection in the script.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82397
+base-commit: 78775bacf0744d111fcff3db016f10c7771c9c05
