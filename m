@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] leftwm: 0.1.10 -> 0.2.2
-Date: Thu, 12 Mar 2020 00:30:24 +0000
-Message-ID: <82365.c597946826@nixpkgs.nixlore.dev>
-In-Reply-To: <82365@nixpkgs.nixlore.dev>
-References: <82365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leftwm: remove unused patch file
+Date: Thu, 12 Mar 2020 00:31:31 +0000
+Message-ID: <82366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82365#issuecomment-597946826
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82366
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit messages don’t need the [20.03] on them. I think it’s implied, since they’re on the branch.
+As of the upgrade in https://github.com/NixOS/nixpkgs/pull/82188, we no longer
+need the patch file; I meant to delete it in the previous PR but forgot.
+
+No hash change or rebuilds, since it's dead code.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82366
+base-commit: 10f625b3d2e4b06ef4b7bbbc52b34f8ab7131f81
