@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fenics: Fix and update
-Date: Thu, 12 Mar 2020 01:07:04 +0000
-Message-ID: <82356.rc391352396@nixpkgs.nixlore.dev>
-In-Reply-To: <82356.patch.969cad37795b@nixpkgs.nixlore.dev>
-References: <82356@nixpkgs.nixlore.dev> <82356.patch.969cad37795b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Top-Level: allow searching emacsPackages
+Date: Thu, 12 Mar 2020 01:07:25 +0000
+Message-ID: <82370.c597955817@nixpkgs.nixlore.dev>
+In-Reply-To: <82370@nixpkgs.nixlore.dev>
+References: <82370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82356#discussion_r391352396
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82370#issuecomment-597955817
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/fenics/default.nix b/pkgs/development/libraries/science/math/fenics/default.nix
-> @@ -111,66 +141,117 @@ let
-> [...]
-> +      "-DDOLFIN_ENABLE_PETSC=OFF"
-> +      "-DDOLFIN_ENABLE_SLEPC=OFF"
-> +      "-DDOLFIN_ENABLE_TRILINOS=OFF"
-> +    ];
-> +    installCheckPhase = ''
-> +      make runtests
-> +    '';
-> +    postInstall = "source $out/share/dolfin/dolfin.conf";
-
-what does this do? I feel like this is setting up something for tests, if it is, do you mind adding it to the checkphase?
-```suggestion
-    postInstall = "source $out/share/dolfin/dolfin.conf";
-```
+Discussed with @adisbladis. Merging this takes eval time "from ~7.4-7.5 seconds > ~8.0-8.4 seconds (I know this interval is quite large)". Not worth the benefits (closing)
