@@ -1,31 +1,36 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pgroonga: 2.2.2 -> 2.2.5
-Date: Thu, 12 Mar 2020 11:54:18 +0000
-Message-ID: <82396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pgroonga: 2.2.2 -> 2.2.5
+Date: Thu, 12 Mar 2020 11:54:19 +0000
+Message-ID: <82396.patch.f6914a589efd@nixpkgs.nixlore.dev>
+In-Reply-To: <82396@nixpkgs.nixlore.dev>
+References: <82396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82396/commits/f6914a589efd3869148ccc3e0013161da2c0ae81
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82396
-base-commit: 76b292dd1a5019bb52d991e8594ea683164ee6b6
+ pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
+index 866dd8021d0a..f57a6e8fa508 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pgroonga";
+-  version = "2.2.2";
++  version = "2.2.5";
+ 
+   src = fetchurl {
+     url = "https://packages.groonga.org/source/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0pdz2lpi7g1n9b5rg6kwhh6fr0bwf06zr642brmh53n6mp41186m";
++    sha256 = "0lwj99kdx9kfp4vfd7lfapj183mz235kj1vjfscfnkg5ypj656gz";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
