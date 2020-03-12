@@ -1,19 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitlab: 12.8.5 -> 12.8.6
-Date: Thu, 12 Mar 2020 11:51:43 +0000
-Message-ID: <82374.c598145403@nixpkgs.nixlore.dev>
-In-Reply-To: <82374@nixpkgs.nixlore.dev>
-References: <82374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.pgroonga: 2.2.2 -> 2.2.5
+Date: Thu, 12 Mar 2020 11:54:18 +0000
+Message-ID: <82396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82374#issuecomment-598145403
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82396
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@talyz Hah, I noticed the oscillating dependency now as well :-)
+###### Motivation for this change
 
-I regenerated again and pushed to this PR - will update the backport PRs in the next minute.
+###### Things done
 
-Should be good to merge then IMHO.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82396
+base-commit: 76b292dd1a5019bb52d991e8594ea683164ee6b6
