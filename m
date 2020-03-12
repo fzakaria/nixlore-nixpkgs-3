@@ -1,13 +1,13 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Thu, 12 Mar 2020 17:45:05 +0000
-Message-ID: <80931.rc391788929@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 18:12:29 +0000
+Message-ID: <80931.rc391804296@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc391787000@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc391787000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391788929
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391804296
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    environment.etc."default/smartdns" = {
 > +      mode = "0644";
 
-Well, we are not copying here. We just linked that
+Symlinks just have the permissions of target on Linux. If you change the mode, it will have to be copied.
