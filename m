@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.15.0 -> 1.16.0
-Date: Thu, 12 Mar 2020 19:53:14 +0000
-Message-ID: <82424.merged.1584042794@nixpkgs.nixlore.dev>
-In-Reply-To: <82424@nixpkgs.nixlore.dev>
-References: <82424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init gerbera package and reuse mediatomb service
+Date: Thu, 12 Mar 2020 19:53:37 +0000
+Message-ID: <82429.rc391855717@nixpkgs.nixlore.dev>
+In-Reply-To: <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
+References: <82429@nixpkgs.nixlore.dev> <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82424
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429#discussion_r391855717
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dbe01af5b32c19b5e5a6e2313f5062f05770d69.
+> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+> @@ -257,12 +270,12 @@ in {
+> [...]
+> -      description = "MediaTomb media Server";
+> +    systemd.services."${name}"= {
+> +      description = "${cfg.serverName} media Server";
+>        after = [ "network.target" ];
+>        wantedBy = [ "multi-user.target" ];
+> -      path = [ pkgs.mediatomb ];
+> -      serviceConfig.ExecStart = "${pkgs.mediatomb}/bin/mediatomb -p ${toString cfg.port} ${if cfg.interface!="" then "-e ${cfg.interface}" else ""} ${if cfg.customCfg then "" else "-c ${mtConf}"} -m ${cfg.dataDir}";
+> +      path = [ pkg ];
+
+Is this line actually required?
