@@ -1,49 +1,15 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: fix wrong capitalization of githubId
-Date: Thu, 12 Mar 2020 23:00:07 +0000
-Message-ID: <82446.patch.13a5de9df67a@nixpkgs.nixlore.dev>
-In-Reply-To: <82446@nixpkgs.nixlore.dev>
-References: <82446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 19.03.7 -> 19.03.8
+Date: Thu, 12 Mar 2020 23:00:10 +0000
+Message-ID: <82382.c598469095@nixpkgs.nixlore.dev>
+In-Reply-To: <82382@nixpkgs.nixlore.dev>
+References: <82382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82446/commits/13a5de9df67a0de75d660b9d6370c07f65c5e005
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82382#issuecomment-598469095
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f427fcab32f7..1d2881b28017 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1958,7 +1958,7 @@
-   drewrisinger = {
-     email = "drisinger+nixpkgs@gmail.com";
-     github = "drewrisinger";
--    gitHubId = 10198051;
-+    githubId = 10198051;
-     name = "Drew Risinger";
-   };
-   dsferruzza = {
-@@ -3099,7 +3099,7 @@
-   illiusdope = {
-     email = "mat@marini.ca";
-     github = "illiusdope";
--    gitHubId = 61913481;
-+    githubId = 61913481;
-     name = "Mat Marini";
-   };
-   ilya-fedin = {
-@@ -4890,7 +4890,7 @@
-   mmilata = {
-     email = "martin@martinmilata.cz";
-     github = "mmilata";
--    gitHubId = 85857;
-+    githubId = 85857;
-     name = "Martin Milata";
-   };
-   mmlb = {
+Thanks! Since we have docker at 19.03.x at release-20.03 as well and this is a bugfix release, I backported this update (and the previous one) in the following commit: 872beff40b98def41f9a607807ed8943c93b8376
