@@ -1,31 +1,33 @@
-From: "troydm" <troydm@users.noreply.github.com>
+From: "troydm" <d.geurkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] rtl8192eu: update at 4.4.1.20200122
-Date: Thu, 12 Mar 2020 23:48:59 +0000
-Message-ID: <82451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rtl8192eu: update at 4.4.1
+Date: Thu, 12 Mar 2020 23:49:00 +0000
+Message-ID: <82451.patch.9a49a8ba91be@nixpkgs.nixlore.dev>
+In-Reply-To: <82451@nixpkgs.nixlore.dev>
+References: <82451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82451/commits/9a49a8ba91bea8fe0b030408a96ab7e50663847b
 X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82451
-base-commit: ec4fa2f123ab68f7e98d0c73fb4212edfba28004
+ pkgs/os-specific/linux/rtl8192eu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8192eu/default.nix b/pkgs/os-specific/linux/rtl8192eu/default.nix
+index 52542aabfded..b923eca989a5 100644
+--- a/pkgs/os-specific/linux/rtl8192eu/default.nix
++++ b/pkgs/os-specific/linux/rtl8192eu/default.nix
+@@ -11,8 +11,8 @@ in stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Mange";
+     repo = "rtl8192eu-linux-driver";
+-    rev = "4094004";
+-    sha256 = "0rgcsp8bd5i5ik9b35qipdhq0xd8pva8kdijixxfaxm4vw6kbrvr";
++    rev = "0a7199b";
++    sha256 = "0xxb8z7fd997ny53bgmf95hyqsmwjplbj6fry0rf65k9x9nggx71";
+   };
+ 
+   hardeningDisable = [ "pic" ];
