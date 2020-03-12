@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_=F0=9F=90=89=F0=9F=94=A5=F0=9F=92=80_(draft)_(W?= =?utf-8?q?IP)_wireguard:_allow_whole-internet_VPN_configuration_(do_not_m?= =?utf-8?q?erge)_=F0=9F=92=80=F0=9F=94=A5=F0=9F=90=89?=
-Date: Tue, 10 Mar 2020 18:13:36 +0000
-Message-ID: <66300.c597235938@nixpkgs.nixlore.dev>
-In-Reply-To: <66300@nixpkgs.nixlore.dev>
-References: <66300@nixpkgs.nixlore.dev>
+Subject: Re: Python virtualenv not working because of sys.prefix mismatch
+Date: Thu, 12 Mar 2020 17:01:00 +0000
+Message-ID: <66366.c598300532@nixpkgs.nixlore.dev>
+In-Reply-To: <66366@nixpkgs.nixlore.dev>
+References: <66366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/66300#issuecomment-597235938
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/66366#issuecomment-598300532
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so - we'd need some more serious networking configuration system refactor first. There was some initial work on that during the NixOS network meetup end of last year, but it stalled due to the lack of time.
+```
+ERROR: The executable /tmp/venv/bin/python3.7 is not functioning
+ERROR: It thinks sys.prefix is '/nix/store/zjzq4qp81z8qnnnchnkycmsq0impw173-python3-3.7.4' (should be '/tmp/venv')
+ERROR: virtualenv is not compatible with this system or executable
+```
+See https://github.com/NixOS/nixpkgs/issues/79702#issuecomment-598296978 for the explanation.
+
+If we cannot wrap `python`, then we maybe can have a file like `pyvenv.cfg` but with out wrapper arguments. Unfortunately that won't work either because of shebangs and wrappers created already in the builds of the packages that were added to the `withPackages` env.
