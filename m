@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mpoquet" <mpoquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python: XStatic-Bootstrap: 3.3.7.1 -> 4.1.3.1"
-Date: Thu, 12 Mar 2020 10:25:11 +0000
-Message-ID: <82287.closed.1584008711@nixpkgs.nixlore.dev>
-In-Reply-To: <82287@nixpkgs.nixlore.dev>
-References: <82287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytest-html: init at 2.1.0
+Date: Thu, 12 Mar 2020 10:34:40 +0000
+Message-ID: <82363.c598116567@nixpkgs.nixlore.dev>
+In-Reply-To: <82363@nixpkgs.nixlore.dev>
+References: <82363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82287
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82363#issuecomment-598116567
+X-GitHub-Login: mpoquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+All requested changes should have been done @jonringer.
