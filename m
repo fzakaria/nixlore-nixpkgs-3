@@ -1,32 +1,45 @@
-From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: readd transmissionrpc
-Date: Thu, 12 Mar 2020 12:23:33 +0000
-Message-ID: <82403.patch.71a0ae43f09c@nixpkgs.nixlore.dev>
-In-Reply-To: <82403@nixpkgs.nixlore.dev>
-References: <82403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustCrate: only link build deps into build script
+Date: Thu, 12 Mar 2020 12:30:26 +0000
+Message-ID: <82404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82403/commits/71a0ae43f09cfaded69dd3f60dec6f0b1ac3a9af
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82404
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f88cd71e96147be7401d99a67f65247225402675)
----
- pkgs/applications/networking/flexget/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index a509d9be3294..460ac0cf293c 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -52,6 +52,8 @@ python3Packages.buildPythonApplication rec {
-     sqlalchemy
-     terminaltables
-     zxcvbn
-+    # plugins
-+    transmissionrpc
-   ];
- 
-   meta = with lib; {
+According to the Cargo documentation:
+
+> The build script does not have access to the dependencies listed in
+> the dependencies or dev-dependencies section (they’re not built
+> yet!). Also, build dependencies are not available to the package
+> itself unless also explicitly added in the [dependencies] table.
+
+https://doc.rust-lang.org/cargo/reference/build-scripts.html
+
+This change separates linkage of regular dependencies and build
+dependencies.
+
+Tested with `buildRustCrateTests` and some personal crates.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82404
+base-commit: 7b15d6cee4839c5ef2e3a9fea355b6007f008820
