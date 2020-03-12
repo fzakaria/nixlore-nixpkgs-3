@@ -1,37 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.httplib2: 0.15 -> 0.17
-Date: Thu, 12 Mar 2020 13:27:56 +0000
-Message-ID: <82355.c598185468@nixpkgs.nixlore.dev>
-In-Reply-To: <82355@nixpkgs.nixlore.dev>
-References: <82355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: only link build deps into build script
+Date: Thu, 12 Mar 2020 13:36:11 +0000
+Message-ID: <82404.r373559600@nixpkgs.nixlore.dev>
+In-Reply-To: <82404@nixpkgs.nixlore.dev>
+References: <82404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82355#issuecomment-598185468
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82404#pullrequestreview-373559600
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer are you sure that is due to the `httplib2` update? The build [already failed on Hydra](https://hydra.nixos.org/build/114198877) and my `nix-review` output looks pretty identical:
-```
-builder for '/nix/store/hi36j9xv7q0zwyj66lyiqlx8vs4g5935-python3.8-celery-4.4.0.drv' failed with exit code 1; last 10 log lines:
+Changes requested.
 
-    Traceback (most recent call last):
-      File "/nix/store/846fz80fiz97cjyyqzq6zgmsamaahrvx-python3.8-celery-4.4.0/lib/python3.8/site-packages/celery/app/trace.py", line 362, in trace_task
-        raise InvalidTaskError(
-    celery.exceptions.InvalidTaskError: Task keyword arguments is not a mapping
+This looks good and makes sense (if the cargo docs are correct).
 
-      warn(RuntimeWarning(
+Could you add a test the `buildRustCrates` that tests this?
 
-  -- Docs: https://docs.pytest.org/en/latest/warnings.html
-  = 2403 passed, 145 skipped, 2 deselected, 40 warnings, 1 error in 99.12s (0:01:39) =
-```
+Example setup:
 
-My `nix-review` process is still running:
-```
-[2/367/383 built (48 failed), 2836 copied (16488.0/16499.3 MiB), 4414.5 MiB DL] building python3.7-pytorch-1.2.0 (buildPhase): [1424/2994] Building NVCC (Device) object caffe2/CMakeFiles/torch.dir/__/aten/src/AT 
-```
+Have a dependency A that is used in both the build script and in the actual build (e.g. a simple binary). Then have a version A1 and A2 that differ in some constant they export. Assert for the constant of A1 in build `build.rs` file (during build time) and assert for the constant of A2 in the `main.rs` (during run-time).
 
-But once it's finished I can also post the output. Currently the build failures seem to be unrelated (though there are way more than expected :o). I'm not sure about the behaviour at run-time but I did quickly test this update on my system via GooBook, Ansible, and NixOps.
+I also have some recollection of an issue where those dependencies were not exactly separated as described in the docs. In any case we should follow the upstream docs and fix downstream users if those fail after this change - if this is in fact correct behavior.
 
-Also: Should I switch the target branch to `staging`?
+I will try to run this through some tests on a personal collection of crates to see where my recollection of issues comes from. Other then that (and the missing test ;)) this looks really good. Thank you! :+1:
