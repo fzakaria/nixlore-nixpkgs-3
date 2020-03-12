@@ -1,30 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fenics: Fix and update
-Date: Thu, 12 Mar 2020 01:13:05 +0000
-Message-ID: <82356.rc391353748@nixpkgs.nixlore.dev>
-In-Reply-To: <82356.patch.969cad37795b@nixpkgs.nixlore.dev>
-References: <82356@nixpkgs.nixlore.dev> <82356.patch.969cad37795b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gummi: 0.6.6 -> 0.8.1
+Date: Thu, 12 Mar 2020 01:18:39 +0000
+Message-ID: <82331.rc391354978@nixpkgs.nixlore.dev>
+In-Reply-To: <82331.patch.a2a0c9349d9a@nixpkgs.nixlore.dev>
+References: <82331@nixpkgs.nixlore.dev> <82331.patch.a2a0c9349d9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82356#discussion_r391353748
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82331#discussion_r391354978
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24272,12 +24272,7 @@ in
+> diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
+> @@ -1,37 +1,33 @@
 > [...]
->  
-> -  fenics = callPackage ../development/libraries/science/math/fenics {
-> -    inherit (python3Packages) numpy ply pytest python six sympy;
-> -    pythonPackages = python3Packages;
-> -    pythonBindings = true;
-> -    docs = true;
-> -  };
-> +  fenics = python3Packages.fenics;
+> -    pkgconfig intltool autoreconfHook makeWrapper wrapGAppsHook
+> +    pkgconfig intltool autoreconfHook wrapGAppsHook
+>    ];
+>    buildInputs = [
+> -    glib gnome2.gtksourceview pango gtk2-x11 gtkspell2 poppler
+> -    gnome3.adwaita-icon-theme
+> +    glib gtksourceview3 gtk3 gtkspell3 poppler
+> +    texlive.bin.core
 
-prevent python packages from polluting user env's
-```suggestion
-  fenics = with python3Packages; toPythonApplication fenics;
-```
+what does it now need texlive during build for?
