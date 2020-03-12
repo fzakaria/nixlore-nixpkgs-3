@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [backport 20.03] flexget: readd transmissionrpc
-Date: Thu, 12 Mar 2020 12:52:18 +0000
-Message-ID: <82403.c598168418@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 12:58:35 +0000
+Message-ID: <82403.c598171071@nixpkgs.nixlore.dev>
 In-Reply-To: <82403@nixpkgs.nixlore.dev>
 References: <82403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82403#issuecomment-598168418
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82403#issuecomment-598171071
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please use cherry-pick -x when backporting
+@FRidh done, sorry! :)
