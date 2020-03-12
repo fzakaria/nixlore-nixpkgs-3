@@ -1,31 +1,64 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Thu, 12 Mar 2020 21:34:28 +0000
-Message-ID: <82442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] redkite: init at 1.0.1
+Date: Thu, 12 Mar 2020 21:34:29 +0000
+Message-ID: <82442.patch.6239e44edf83@nixpkgs.nixlore.dev>
+In-Reply-To: <82442@nixpkgs.nixlore.dev>
+References: <82442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442/commits/6239e44edf83baad7956b878152dae3d23f16d58
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82442
-base-commit: 4814236168bcc4fc9924465c53a96d1252ec7b6f
+ .../development/libraries/redkite/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/redkite/default.nix
+
+diff --git a/pkgs/development/libraries/redkite/default.nix b/pkgs/development/libraries/redkite/default.nix
+new file mode 100644
+index 000000000000..63e5eea25a45
+--- /dev/null
++++ b/pkgs/development/libraries/redkite/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitLab, cmake, cairo }:
++
++stdenv.mkDerivation rec {
++  pname = "redkite";
++  version = "1.0.1";
++
++  src = fetchFromGitLab {
++    owner = "iurie-sw";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1qd4r7ps0fg2m1vx3j48chfdh2c5909j4f9wip4af59inrid4w6a";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ cairo ];
++
++  meta = {
++    homepage = "https://gitlab.com/iurie-sw/redkite";
++    description = "A small GUI toolkit";
++    license = stdenv.lib.licenses.gpl3Plus;
++    platforms = stdenv.lib.platforms.linux;
++    maintainers = [ stdenv.lib.maintainers.magnetophon ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0a82466ce65..00e69476c4d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14367,6 +14367,8 @@ in
+ 
+   randomx = callPackage ../development/libraries/randomx { };
+ 
++  redkite = callPackage ../development/libraries/redkite { };
++
+   resolv_wrapper = callPackage ../development/libraries/resolv_wrapper { };
+ 
+   rhino = callPackage ../development/libraries/java/rhino {
