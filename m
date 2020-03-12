@@ -1,43 +1,33 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjfx: respect NIX_BUILD_CORES in nested cmake
-Date: Thu, 12 Mar 2020 11:56:08 +0000
-Message-ID: <82397.patch.2a932fbd48ae@nixpkgs.nixlore.dev>
-In-Reply-To: <82397@nixpkgs.nixlore.dev>
-References: <82397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.10.0 -> 0.11.0
+Date: Thu, 12 Mar 2020 11:56:48 +0000
+Message-ID: <82398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82397/commits/2a932fbd48ae7e4ea27b6d520e8c0042bb7325d8
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82398
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/openjfx/11.nix | 1 +
- pkgs/development/compilers/openjdk/openjfx/14.nix | 1 +
- 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
-index 7ba04ed50cc0..d5b9aa5fe994 100644
---- a/pkgs/development/compilers/openjdk/openjfx/11.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
-@@ -35,6 +35,7 @@ let
-     buildPhase = ''
-       runHook preBuild
- 
-+      export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
-       export GRADLE_USER_HOME=$(mktemp -d)
-       ln -s $config gradle.properties
-       export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
-diff --git a/pkgs/development/compilers/openjdk/openjfx/14.nix b/pkgs/development/compilers/openjdk/openjfx/14.nix
-index 12d9448595e3..8a4f95d408b6 100644
---- a/pkgs/development/compilers/openjdk/openjfx/14.nix
-+++ b/pkgs/development/compilers/openjdk/openjfx/14.nix
-@@ -37,6 +37,7 @@ let
-     buildPhase = ''
-       runHook preBuild
- 
-+      export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
-       export GRADLE_USER_HOME=$(mktemp -d)
-       ln -s $config gradle.properties
-       export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
+###### Motivation for this change
+Release notes: https://www.nushell.sh/blog/2020/03/10/nushell_0_11_0.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82398
+base-commit: 76b292dd1a5019bb52d991e8594ea683164ee6b6
