@@ -1,18 +1,22 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p11-kit: 0.23.19 -> 0.23.20
-Date: Thu, 12 Mar 2020 06:19:24 +0000
-Message-ID: <80698.c598025688@nixpkgs.nixlore.dev>
-In-Reply-To: <80698@nixpkgs.nixlore.dev>
-References: <80698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/haproxy: Revive the haproxy user and group
+Date: Thu, 12 Mar 2020 07:26:23 +0000
+Message-ID: <80904.c598044278@nixpkgs.nixlore.dev>
+In-Reply-To: <80904@nixpkgs.nixlore.dev>
+References: <80904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80698#issuecomment-598025688
-X-GitHub-Login: pio2398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80904#issuecomment-598044278
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am have this channel: nixos https://nixos.org/channels/nixos-20.03 and still problem with Flatpak Steam. Should I open issue?
-Error from Steam:
+Being a little late to the party obviously doesn't give me much right to complain but there is one regression from this change - the additional restrictions implied by `DynamicUser` should be added back:
 
-> [0312/061900.469555:ERROR:ssl_client_socket_impl.cc(935)] handshake failed; returned -1, SSL error code 1, net_error -202
+> If DynamicUser= is enabled, RemoveIPC= and PrivateTmp= are implied (and cannot be turned off). This ensures that the lifetime
+           of IPC objects and temporary files created by the executed processes is bound to the runtime of the service, and hence the lifetime of the dynamic
+           user/group. Since /tmp/ and /var/tmp/ are usually the only world-writable directories on a system this ensures that a unit making use of dynamic
+           user/group allocation cannot leave files around after unit termination. Furthermore NoNewPrivileges= and RestrictSUIDSGID= are implicitly enabled (and
+           cannot be disabled), to ensure that processes invoked cannot take benefit or create SUID/SGID files or directories. Moreover ProtectSystem=strict and
+           ProtectHome=read-only are implied,
