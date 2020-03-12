@@ -1,23 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-workbench:_8.0.15_=E2=86=92_8.0.19?=
-Date: Thu, 12 Mar 2020 00:37:18 +0000
-Message-ID: <82362.c597948461@nixpkgs.nixlore.dev>
-In-Reply-To: <82362@nixpkgs.nixlore.dev>
-References: <82362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoinarmory: remove.
+Date: Thu, 12 Mar 2020 00:37:43 +0000
+Message-ID: <82368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82362#issuecomment-597948461
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82368
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to fail to build at the moment:
+###### Motivation for this change
 
-```
-FAILED: library/forms/swig/CMakeFiles/_cairo.dir/cairoPYTHON_wrap.cxx library/forms/swig/cairo.py
-cd /build/mysql-workbench-community-8.0.19-src/build/library/forms/swig && /nix/store/axr6w82a3l3rvn415jvaly4h1n01d0m6-cmake-3.16.4/bin/cmake -E make_directory /build/mysql-workbench-community-8.0.19-src/build/library/forms/swig /build/mysql-workbench-community-8.0.19-src/build/library/forms/swig/CMakeFiles/_cairo.dir && /nix/store/axr6w82a3l3rvn415jvaly4h1n01d0m6-cmake-3.16.4/bin/cmake -E env SWIG_LIB=/nix/store/p0qmm7rsajp7yasxlvkql9qdg2crk4f5-swig-3.0.12/share/swig/3.0.12 /nix/store/p0qmm7rsajp7yasxlvkql9qdg2crk4f5-swig-3.0.12/bin/swig -python -w312 -DCAIRO_HAS_PNG_FUNCTIONS=1 -fcompact -DSWIG_PYTHON_LEGACY_BOOL -I/var/empty/include -outdir /build/mysql-workbench-community-8.0.19-src/build/library/forms/swig -c++ -interface _cairo -o /build/mysql-workbench-community-8.0.19-src/build/library/forms/swig/CMakeFiles/_cairo.dir/cairoPYTHON_wrap.cxx /build/mysql-workbench-community-8.0.19-src/library/forms/swig/cairo.i
-/build/mysql-workbench-community-8.0.19-src/library/forms/swig/cairo.i:180: Error: Unable to find 'cairo/cairo.h'
-[558/788] Building CXX object library/forms/CMakeFiles/mforms.dir/home_screen_connections.cpp.o
+The project has been abandoned upstream for 2 years. For its entire
+lifetime in nixpkgs, the installed binaries segfault due to static
+library linking that couldn't be undone due to proprietary changes
+to said libraries. In addition, there are unpatched CVEs according
+to #29956.
 
-```
+Fixes #29956.
+
+Signed-off-by: David Anderson <dave@natulte.net>
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82368
+base-commit: 9f35c5c5aa8a3c70bd237ba53a721897837d6c3e
