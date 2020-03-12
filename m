@@ -1,140 +1,156 @@
 From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gerbera: init at 1.4.0
-Date: Thu, 12 Mar 2020 18:02:39 +0000
-Message-ID: <82429.patch.c15636597154@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mediatomb: make compatible with gerbera
+Date: Thu, 12 Mar 2020 18:02:40 +0000
+Message-ID: <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
 In-Reply-To: <82429@nixpkgs.nixlore.dev>
 References: <82429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429/commits/c15636597154533f63d6e8431c16a86b6a82352a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429/commits/4cf30b1a05a952275cb0e784dc42fe03d2580c50
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The duplication of the interface xml tag is needed for
+the daemon to respect the setting.
 ---
- pkgs/servers/gerbera/default.nix | 101 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |   2 +
- 2 files changed, 103 insertions(+)
- create mode 100644 pkgs/servers/gerbera/default.nix
+ nixos/modules/services/misc/mediatomb.nix | 49 ++++++++++++++---------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
-new file mode 100644
-index 000000000000..422522ae25b8
---- /dev/null
-+++ b/pkgs/servers/gerbera/default.nix
-@@ -0,0 +1,101 @@
-+{ stdenv, lib, fetchFromGitHub
-+, sqlite, expat
-+, libuuid, libupnp, pugixml
-+, cmake, pkgconfig
-+, avcodecSupport ? false, libav ? null
-+, curlSupport ? true, curl ? null
-+, exifSupport ? true, libexif ? null
-+, exiv2Support ? false, exiv2 ? null
-+, ffmpegthumbnailerSupport ? true, ffmpegthumbnailer ? null
-+, inotifySupport ? true, inotify-tools ? null
-+, jsSupport ? true, duktape ? null
-+, lastfmSupport ? false, liblastfm ? null
-+, magicSupport ? true, file ? null
-+, matroskaSupport ? true, libmatroska ? null, libebml ? null
-+, mysqlSupport ? false, mysql ? null
-+, systemdSupport ? false, systemd ? null
-+, taglibSupport ? true, taglib ? null
-+, testSupport ? false, gmock ? null
-+}:
-+
-+assert avcodecSupport -> libav != null;
-+assert curlSupport -> curl != null;
-+assert exifSupport -> libexif != null;
-+assert exiv2Support -> exiv2 != null;
-+assert ffmpegthumbnailerSupport -> ffmpegthumbnailer != null;
-+assert inotifySupport -> inotify-tools != null;
-+assert jsSupport -> duktape != null;
-+assert lastfmSupport -> liblastfm != null;
-+assert magicSupport -> file != null;
-+assert matroskaSupport -> libmatroska != null && libebml != null;
-+assert mysqlSupport -> mysql != null;
-+assert taglibSupport -> taglib != null;
-+
-+stdenv.mkDerivation rec {
-+  pname = "gerbera";
-+  version = "1.4.0";
-+
-+  doCheck = testSupport;
-+
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v" + version;
-+    sha256 = "Ad9K3ZDLI7I1B0Ht7HJpw9/8wVvLXYEhmi60zK5cufQ=";
-+  };
-+
-+  buildInputs =
-+  let
-+    libupnpReuse = libupnp.overrideAttrs (attrs: {
-+      configureFlags = "--enable-reuseaddr";
-+    });
-+  in
-+  with lib; [
-+    cmake pkgconfig
-+    libuuid libupnpReuse
-+    sqlite expat
-+  ]
-+  ++ optional avcodecSupport libav
-+  ++ optional curlSupport curl
-+  ++ optional exifSupport libexif
-+  ++ optional exiv2Support exiv2
-+  ++ optional ffmpegthumbnailerSupport ffmpegthumbnailer
-+  ++ optional inotifySupport inotify-tools
-+  ++ optional jsSupport duktape
-+  ++ optional lastfmSupport liblastfm
-+  ++ optional magicSupport file
-+  ++ optionals matroskaSupport [ libmatroska libebml ]
-+  ++ optional mysqlSupport mysql
-+  ++ optional systemdSupport systemd
-+  ++ optional taglibSupport taglib
-+  ++ optional testSupport gmock
-+  ;
-+
-+  cmakeFlags =
-+    let
-+      onOff = b: if b then "ON" else "OFF";
-+      flag = n: b: "-D"+n+"="+onOff b;
-+    in
-+    with lib; [
-+      (flag "WITH_AVCODEC" avcodecSupport)
-+      (flag "WITH_CURL" curlSupport)
-+      (flag "WITH_EXIF" exifSupport)
-+      (flag "WITH_EXIV2" exiv2Support)
-+      (flag "WITH_FFMPEGTHUMBNAILER" ffmpegthumbnailerSupport)
-+      (flag "WITH_JS" jsSupport)
-+      (flag "WITH_LASTFM" lastfmSupport)
-+      (flag "WITH_MAGIC" magicSupport)
-+      (flag "WITH_MATROSKA" matroskaSupport)
-+      (flag "WITH_MYSQL" mysqlSupport)
-+      (flag "WITH_SYSTEMD" systemdSupport)
-+      (flag "WITH_TESTS" testSupport)
-+    ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://gerbera.io";
-+    description = "UPnP Media Server for 2020";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ edwtjo ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 444b02e5513e..694a52839aab 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15387,6 +15387,8 @@ in
+diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+index 529f584a201e..cb887e715dc5 100644
+--- a/nixos/modules/services/misc/mediatomb.nix
++++ b/nixos/modules/services/misc/mediatomb.nix
+@@ -6,23 +6,27 @@ let
  
-   gatling = callPackage ../servers/http/gatling { };
+   gid = config.ids.gids.mediatomb;
+   cfg = config.services.mediatomb;
++  name = cfg.package.pname;
++  pkg = cfg.package;
  
-+  gerbera = callPackage ../servers/gerbera { };
+   mtConf = pkgs.writeText "config.xml" ''
+   <?xml version="1.0" encoding="UTF-8"?>
+   <config version="2" xmlns="http://mediatomb.cc/config/2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://mediatomb.cc/config/2 http://mediatomb.cc/config/2.xsd">
++    <interface>${cfg.interface}</interface>
+     <server>
+       <ui enabled="yes" show-tooltips="yes">
+         <accounts enabled="no" session-timeout="30">
+-          <account user="mediatomb" password="mediatomb"/>
++          <account user="${name}" password="${name}"/>
+         </accounts>
+       </ui>
+       <name>${cfg.serverName}</name>
+       <udn>uuid:${cfg.uuid}</udn>
+       <home>${cfg.dataDir}</home>
+-      <webroot>${pkgs.mediatomb}/share/mediatomb/web</webroot>
++      <interface>${cfg.interface}</interface>
++      <webroot>${pkg}/share/${name}/web</webroot>
+       <storage>
+         <sqlite3 enabled="yes">
+-          <database-file>mediatomb.db</database-file>
++          <database-file>${name}.db</database-file>
+         </sqlite3>
+       </storage>
+       <protocolInfo extend="${if cfg.ps3Support then "yes" else "no"}"/>
+@@ -48,10 +52,10 @@ let
+     </server>
+     <import hidden-files="no">
+       <scripting script-charset="UTF-8">
+-        <common-script>${pkgs.mediatomb}/share/mediatomb/js/common.js</common-script>
+-        <playlist-script>${pkgs.mediatomb}/share/mediatomb/js/playlists.js</playlist-script>
++        <common-script>${pkg}/share/${name}/js/common.js</common-script>
++        <playlist-script>${pkg}/share/${name}/js/playlists.js</playlist-script>
+         <virtual-layout type="builtin">
+-          <import-script>${pkgs.mediatomb}/share/mediatomb/js/import.js</import-script>
++          <import-script>${pkg}/share/${name}/js/import.js</import-script>
+         </virtual-layout>
+       </scripting>
+       <mappings>
+@@ -164,15 +168,24 @@ in {
+ 
+       serverName = mkOption {
+         type = types.str;
+-        default = "mediatomb";
++        default = "Gerbera (Mediatomb)";
+         description = ''
+           How to identify the server on the network.
+         '';
+       };
+ 
++      package = mkOption {
++        type = types.package;
++        example = literalExample "pkgs.mediatomb";
++        default = pkgs.gerbera;
++        description = ''
++          Underlying package to be used with the module (default: pkgs.gerbera).
++        '';
++      };
 +
-   glabels = callPackage ../applications/graphics/glabels { };
+       ps3Support = mkOption {
+         type = types.bool;
+-        default = false;
++        default = true;
+         description = ''
+           Whether to enable ps3 specific tweaks.
+           WARNING: incompatible with DSM 320 support.
+@@ -206,20 +219,20 @@ in {
  
-   nats-server = callPackage ../servers/nats-server { };
+       dataDir = mkOption {
+         type = types.path;
+-        default = "/var/lib/mediatomb";
++        default = "/var/lib/" + name;
+         description = ''
+-          The directory where mediatomb stores its state, data, etc.
++          The directory where ${name} stores its state, data, etc.
+         '';
+       };
+ 
+       user = mkOption {
+         default = "mediatomb";
+-        description = "User account under which mediatomb runs.";
++        description = "User account under which ${name} runs.";
+       };
+ 
+       group = mkOption {
+         default = "mediatomb";
+-        description = "Group account under which mediatomb runs.";
++        description = "Group account under which ${name} runs.";
+       };
+ 
+       port = mkOption {
+@@ -247,7 +260,7 @@ in {
+         type = types.bool;
+         default = false;
+         description = ''
+-          Allow mediatomb to create and use its own config file inside ${cfg.dataDir}.
++          Allow ${name} to create and use its own config file inside ${cfg.dataDir}.
+         '';
+       };
+     };
+@@ -257,12 +270,12 @@ in {
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-    systemd.services.mediatomb = {
+-      description = "MediaTomb media Server";
++    systemd.services."${name}"= {
++      description = "${cfg.serverName} media Server";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.mediatomb ];
+-      serviceConfig.ExecStart = "${pkgs.mediatomb}/bin/mediatomb -p ${toString cfg.port} ${if cfg.interface!="" then "-e ${cfg.interface}" else ""} ${if cfg.customCfg then "" else "-c ${mtConf}"} -m ${cfg.dataDir}";
++      path = [ pkg ];
++      serviceConfig.ExecStart = "${pkg}/bin/${name} -p ${toString cfg.port} ${if cfg.interface!="" then "-e ${cfg.interface}" else ""} ${if cfg.customCfg then "" else "-c ${mtConf}"} -m ${cfg.dataDir}";
+       serviceConfig.User = "${cfg.user}";
+     };
+ 
+@@ -280,7 +293,7 @@ in {
+       };
+     };
+ 
+-    networking.firewall = {
++    networking.firewall.interfaces."${cfg.interface}" = {
+       allowedUDPPorts = [ 1900 cfg.port ];
+       allowedTCPPorts = [ cfg.port ];
+     };
