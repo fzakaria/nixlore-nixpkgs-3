@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add J-Link binary package for embedded debugging
-Date: Thu, 12 Mar 2020 16:58:14 +0000
-Message-ID: <80990.c598298927@nixpkgs.nixlore.dev>
-In-Reply-To: <80990@nixpkgs.nixlore.dev>
-References: <80990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smartdns: init at 30
+Date: Thu, 12 Mar 2020 17:17:04 +0000
+Message-ID: <80931.rc391771908@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80990#issuecomment-598298927
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391771908
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased your commit on top of the master and fixed issues I've found.
+> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.packages = [ pkgs.smartdns ];
+> +    systemd.services.smartdns.wantedBy = [ "multi-user.target" ];
+> +    services.smartdns.settings.bind = mkDefault ":${toString cfg.bindPort}";
 
-You might want to pull this into your master branch overwriting the current PR: https://github.com/prusnak/nixpkgs/commit/67c5c1b273a626a654da2242c7c844d32265f1d3
+This should probably be first in the attrset and a blank line should be between the current module options and options from other modules. (Just a convention.)
