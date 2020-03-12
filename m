@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hobbes: init at latest
-Date: Thu, 12 Mar 2020 11:49:58 +0000
-Message-ID: <79699.merged.1584013798@nixpkgs.nixlore.dev>
-In-Reply-To: <79699@nixpkgs.nixlore.dev>
-References: <79699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oauth2_proxy: 3.2.0 -> 5.1.0
+Date: Thu, 12 Mar 2020 15:55:28 +0000
+Message-ID: <79840.c598266053@nixpkgs.nixlore.dev>
+In-Reply-To: <79840@nixpkgs.nixlore.dev>
+References: <79840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79699
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79840#issuecomment-598266053
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76b292dd1a5019bb52d991e8594ea683164ee6b6.
+@GrahamcOfBorg build oauth2_proxy
