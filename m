@@ -1,37 +1,43 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjfx: respect NIX_BUILD_CORES in nested cmake
-Date: Thu, 12 Mar 2020 11:56:07 +0000
-Message-ID: <82397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjfx: respect NIX_BUILD_CORES in nested cmake
+Date: Thu, 12 Mar 2020 11:56:08 +0000
+Message-ID: <82397.patch.2a932fbd48ae@nixpkgs.nixlore.dev>
+In-Reply-To: <82397@nixpkgs.nixlore.dev>
+References: <82397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82397/commits/2a932fbd48ae7e4ea27b6d520e8c0042bb7325d8
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building `openjfx11` or `openjfx12` on a machine with many cores can consume huge amounts of RAM. With 24 cores, the memory usage exceeded `25GB` per build for me.
-
-Using `NIX_BUILD_CORES` to reduce the number of parallel tasks doesn't help, because a script invoking `cmake` does not respect `NIX_BUILD_CORES` and passes `-j <number of cores>`.
-
-Setting `NUMBER_OF_PROCESSORS` overrides the automatic core count detection in the script.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82397
-base-commit: 78775bacf0744d111fcff3db016f10c7771c9c05
+ pkgs/development/compilers/openjdk/openjfx/11.nix | 1 +
+ pkgs/development/compilers/openjdk/openjfx/14.nix | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+index 7ba04ed50cc0..d5b9aa5fe994 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/11.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/11.nix
+@@ -35,6 +35,7 @@ let
+     buildPhase = ''
+       runHook preBuild
+ 
++      export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
+       export GRADLE_USER_HOME=$(mktemp -d)
+       ln -s $config gradle.properties
+       export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
+diff --git a/pkgs/development/compilers/openjdk/openjfx/14.nix b/pkgs/development/compilers/openjdk/openjfx/14.nix
+index 12d9448595e3..8a4f95d408b6 100644
+--- a/pkgs/development/compilers/openjdk/openjfx/14.nix
++++ b/pkgs/development/compilers/openjdk/openjfx/14.nix
+@@ -37,6 +37,7 @@ let
+     buildPhase = ''
+       runHook preBuild
+ 
++      export NUMBER_OF_PROCESSORS=$NIX_BUILD_CORES
+       export GRADLE_USER_HOME=$(mktemp -d)
+       ln -s $config gradle.properties
+       export NIX_CFLAGS_COMPILE="$(pkg-config --cflags glib-2.0) $NIX_CFLAGS_COMPILE"
