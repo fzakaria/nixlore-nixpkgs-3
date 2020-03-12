@@ -1,33 +1,41 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.hub: 2.14.1 -> 2.14.2
-Date: Thu, 12 Mar 2020 12:12:29 +0000
-Message-ID: <82399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.hub: 2.14.1 -> 2.14.2
+Date: Thu, 12 Mar 2020 12:12:30 +0000
+Message-ID: <82399.patch.8c3524e8f85a@nixpkgs.nixlore.dev>
+In-Reply-To: <82399@nixpkgs.nixlore.dev>
+References: <82399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82399/commits/8c3524e8f85a50535989f7a1ef182c19fea92344
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/github/hub/releases/tag/v2.14.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82399
-base-commit: 0c3a22a837eed2387d97c45da57b042dfa345ae1
+ .../version-management/git-and-tools/hub/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+index 1b67b933cb1c..f868c6b3c8fa 100644
+--- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "hub";
+-  version = "2.14.1";
++  version = "2.14.2";
+ 
+   goPackagePath = "github.com/github/hub";
+ 
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner = "github";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0b179sp8z2blzh4a0c2pjbbiya68x2i4cnmcci58r8k0mwrx6mw1";
++    sha256 = "1qjab3dpia1jdlszz3xxix76lqrm4zbmqzd9ymld7h06awzsg2vh";
+   };
+ 
+   nativeBuildInputs = [ groff utillinux ];
