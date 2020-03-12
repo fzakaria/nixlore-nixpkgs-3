@@ -1,19 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-workbench:_8.0.15_=E2=86=92_8.0.19?=
-Date: Thu, 12 Mar 2020 00:35:40 +0000
-Message-ID: <82362.r373212300@nixpkgs.nixlore.dev>
-In-Reply-To: <82362@nixpkgs.nixlore.dev>
-References: <82362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] rainicorn: remove broken package that has been abandoned upstream
+Date: Thu, 12 Mar 2020 00:36:55 +0000
+Message-ID: <82367.merged.1583973415@nixpkgs.nixlore.dev>
+In-Reply-To: <82367@nixpkgs.nixlore.dev>
+References: <82367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82362#pullrequestreview-373212300
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82367
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This PR's changes to `mysql-workbench` are nicely split into pure formatting / code style changes on one hand (934bb11) and semantic changes on the other (5b7f60a).
-
-Can you similarly split up the changes to `libmysqlconnectorcpp` which are currently all in a67a72d?
+Merged into release-20.03 as fb783f05013341da824604802255cd0106be0af0.
