@@ -1,23 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: add authorizedKeysCommand and authorizedKeysCommandUser options
-Date: Thu, 12 Mar 2020 15:50:04 +0000
-Message-ID: <82413.rc391715612@nixpkgs.nixlore.dev>
-In-Reply-To: <82413.rc391710242@nixpkgs.nixlore.dev>
-References: <82413@nixpkgs.nixlore.dev> <82413.rc391710242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: prefer local wakatime
+Date: Thu, 12 Mar 2020 15:51:21 +0000
+Message-ID: <82417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82413#discussion_r391715612
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82417
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -485,6 +505,8 @@ in
->          PrintMotd no # handled by pam_motd
->  
->          AuthorizedKeysFile ${toString cfg.authorizedKeysFiles}
-> +        AuthorizedKeysCommand ${cfg.authorizedKeysCommand}
-> +        AuthorizedKeysCommandUser ${cfg.authorizedKeysCommandUser}
+###### Motivation for this change
+Use the wakatime in the extension directory. Or if you put `standalone = false` in the wakatime config but that's unnecessary work.
 
-@Ma27 I'm not familiar on how to add text to the beginning of `sshd.conf` with NixOS. The only option I'm aware of is `extraConfig`, which goes at the end of the file.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82417
+base-commit: a1bcb3a83ffdd3b50063a24e6d490c69455268ee
