@@ -1,23 +1,24 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil: 0.3.12 -> 0.3.13
-Date: Thu, 12 Mar 2020 19:44:36 +0000
-Message-ID: <82420.rc391851482@nixpkgs.nixlore.dev>
-In-Reply-To: <82420.patch.be5330ed2799@nixpkgs.nixlore.dev>
-References: <82420@nixpkgs.nixlore.dev> <82420.patch.be5330ed2799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Init gerbera package and reuse mediatomb service
+Date: Thu, 12 Mar 2020 19:47:08 +0000
+Message-ID: <82429.rc391852702@nixpkgs.nixlore.dev>
+In-Reply-To: <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
+References: <82429@nixpkgs.nixlore.dev> <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82420#discussion_r391851482
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429#discussion_r391852702
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/yggdrasil/default.nix b/pkgs/tools/networking/yggdrasil/default.nix
-> @@ -28,10 +28,11 @@ buildGoModule rec {
->    '';
+> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+> @@ -257,12 +270,12 @@ in {
+>    ###### implementation
 >  
->    meta = with lib; {
-> -    description = "An experiment in scalable routing as an encrypted IPv6 overlay network";
-> +    description =
+>    config = mkIf cfg.enable {
+> -    systemd.services.mediatomb = {
+> -      description = "MediaTomb media Server";
+> +    systemd.services."${name}"= {
 
-not sure why this was changed
+Given the module is called `mediatomb` this might cause some confusion. It might make more sense to continue to call the `systemd` service `mediatomb` and then add a `gerbera` alias.
