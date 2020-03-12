@@ -1,10 +1,12 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl-sdr: fix cross compilation
-Date: Thu, 12 Mar 2020 14:27:19 +0000
-Message-ID: <82412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl-sdr: fix cross compilation
+Date: Thu, 12 Mar 2020 14:27:20 +0000
+Message-ID: <82412.patch.379e3d5fc47f@nixpkgs.nixlore.dev>
+In-Reply-To: <82412@nixpkgs.nixlore.dev>
+References: <82412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82412/commits/379e3d5fc47f8664b91a760ca37dbd1b2cffc342
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +18,23 @@ Use nix build -f <nixpkgs-path> -A pkgsCross.raspberryPi.rtl-sdr to build rtl-sd
 
 The error that occured when trying to do this before was as follows:
 
-`/nix/store/ldb2v2z0198abkp2minr9a9vz5np4mn4-cmake-3.16.4-armv6l-unknown-linux-gnueabihf/nix-support/setup-hook: line 107: cmake: command not found`
-
-###### Motivation for this change
-
-I want to be able to cross-compile rtl_433 using NixOS. This is a first step towards that goal.
-
-###### Things done
-
-- [ ] **Is on by default?** Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] **Seems N/A** Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] **Not sure how this works** Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - note: this fails because it's cross-compiled, but the cross-compiled binary is of the correct type (`ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /nix/store/b996ssrajnrjkni0fz3k7ihrp0m77ahr-glibc-2.30-armv6l-unknown-linux-gnueabihf/lib/ld-linux-armhf.so.3, for GNU/Linux 2.6.32, not stripped
-`)
-- [ ] **Expect low impact** Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] **N/A** Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Should this be merged to master or to another branch? I can't tell what's expected here.
-
+/nix/store/ldb2v2z0198abkp2minr9a9vz5np4mn4-cmake-3.16.4-armv6l-unknown-linux-gnueabihf/nix-support/setup-hook: line 107: cmake: command not found
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82412
-base-commit: fd614a72e97dd5dc43f19709d086251e7aa9e1e4
+ pkgs/applications/radio/rtl-sdr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/rtl-sdr/default.nix b/pkgs/applications/radio/rtl-sdr/default.nix
+index 4e9badaa6c51..69c568c3a1bb 100644
+--- a/pkgs/applications/radio/rtl-sdr/default.nix
++++ b/pkgs/applications/radio/rtl-sdr/default.nix
+@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0lmvsnb4xw4hmz6zs0z5ilsah5hjz29g1s0050n59fllskqr3b8k";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ cmake libusb1 ];
++  nativeBuildInputs = [ pkgconfig cmake ];
++  buildInputs = [ libusb1 ];
+ 
+   # TODO: get these fixes upstream:
+   # * Building with -DINSTALL_UDEV_RULES=ON tries to install udev rules to
