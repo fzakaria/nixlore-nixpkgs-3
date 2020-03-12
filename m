@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cbeams: init at 1.0.3
-Date: Thu, 12 Mar 2020 10:59:03 +0000
-Message-ID: <82007.rc391543862@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 11:07:10 +0000
+Message-ID: <82007.rc391548142@nixpkgs.nixlore.dev>
 In-Reply-To: <82007.rc389349097@nixpkgs.nixlore.dev>
 References: <82007@nixpkgs.nixlore.dev> <82007.rc389349097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82007#discussion_r391543862
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82007#discussion_r391548142
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed -i "s/docopt==0.6.1/docopt/; s/blessings==1.6/blessings/" setup.py
 
-Even with a `>=`, I just want to see that upstream is aware of this. Could you please open an issue on this at https://github.com/tartley/cbeams/issues/new ?
+@doronbehar: There is currently even a PR to address exactly this issue. https://github.com/tartley/cbeams/pull/1
