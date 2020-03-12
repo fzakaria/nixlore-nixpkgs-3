@@ -1,20 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-httpd: formating the config file
-Date: Wed, 11 Mar 2020 04:46:31 +0000
-Message-ID: <56286.c597442059@nixpkgs.nixlore.dev>
-In-Reply-To: <56286@nixpkgs.nixlore.dev>
-References: <56286@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 62: net-snmp-5.8: 1 advisory
+Date: Thu, 12 Mar 2020 05:37:14 +0000
+Message-ID: <56363.c598015571@nixpkgs.nixlore.dev>
+In-Reply-To: <56363@nixpkgs.nixlore.dev>
+References: <56363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56286#issuecomment-597442059
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56363#issuecomment-598015571
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Me add this script variant - https://github.com/nixcloud/nixcloud-webservices/blob/master/modules/web/webserver/lib/apache_check_config.nix#L8
-Changed:
-```
-/\{/{ctx++;idx=1} -> /<[^\/]/{ctx++;idx=1}
-/\}/{ctx--} -> /<\//{ctx--}
-```
+Does not affect Nix. The vulnerability is incorrect permissions on the sample configuration file installed in /etc. The Nix derivation does not include that file.
+
+This can be closed/ignored.
