@@ -1,15 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] appimageTools: add a new buildAppImage wrapper
-Date: Thu, 12 Mar 2020 08:39:23 +0000
-Message-ID: <82158.c598068824@nixpkgs.nixlore.dev>
-In-Reply-To: <82158@nixpkgs.nixlore.dev>
-References: <82158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/graphite: delete.
+Date: Thu, 12 Mar 2020 08:43:05 +0000
+Message-ID: <82371.c598070147@nixpkgs.nixlore.dev>
+In-Reply-To: <82371@nixpkgs.nixlore.dev>
+References: <82371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82158#issuecomment-598068824
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82371#issuecomment-598070147
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds like something that should be in a separate repository (or eventually, flake). The monolithic nixpkgs repo is already too big and too much of a bottleneck to contributors.
+Hi,
+
+Apparently graphite-web-1.1.6 now supports django 2.x (released last October). The upstream project was dependent on unsupported django version for quite a long time.
+
+I should probably try bring everything up to date. If I do not succeed shortly, then removal is the way to go. I’ll try to give it some time later today.
+
+Anyway, it cannot stay as it is, so unless it is successfully updated, it should be removed.
