@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripcord: init at 0.4.23
-Date: Thu, 12 Mar 2020 00:44:32 +0000
-Message-ID: <80402.c597950187@nixpkgs.nixlore.dev>
-In-Reply-To: <80402@nixpkgs.nixlore.dev>
-References: <80402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.12 -> 0.47.02
+Date: Thu, 12 Mar 2020 10:06:29 +0000
+Message-ID: <80072.c598104878@nixpkgs.nixlore.dev>
+In-Reply-To: <80072@nixpkgs.nixlore.dev>
+References: <80072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80402#issuecomment-597950187
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80072#issuecomment-598104878
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm really sorry i try the best i can to make nixpkgs change poliitics of being an insider trip but it's not that easy. you know, when people are community-based, they don't see how they are hurting the full process.
+There've been 2 new minor releases, I tried updating them manually but the process is a bit convoluted for me. Any plans on updating the packages?
