@@ -1,27 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gummi: 0.6.6 -> 0.8.1
-Date: Thu, 12 Mar 2020 01:45:50 +0000
-Message-ID: <82331.rc391360895@nixpkgs.nixlore.dev>
-In-Reply-To: <82331.rc391354978@nixpkgs.nixlore.dev>
-References: <82331@nixpkgs.nixlore.dev> <82331.rc391354978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitstatus: Fix build of the internally used libgit2 fork
+Date: Thu, 12 Mar 2020 01:52:46 +0000
+Message-ID: <82373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82331#discussion_r391360895
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82373
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
-> @@ -1,37 +1,33 @@
-> [...]
-> -    pkgconfig intltool autoreconfHook makeWrapper wrapGAppsHook
-> +    pkgconfig intltool autoreconfHook wrapGAppsHook
->    ];
->    buildInputs = [
-> -    glib gnome2.gtksourceview pango gtk2-x11 gtkspell2 poppler
-> -    gnome3.adwaita-icon-theme
-> +    glib gtksourceview3 gtk3 gtkspell3 poppler
-> +    texlive.bin.core
+###### Motivation for this change
 
-synctex. fails without it.
+In 6733ece `-DUSE_HTTP_PARSER=system` was introduced, which does not seem
+to work with this fork. So instead fallback to the `builtin`.
+
+Also sync with upstream cmake flags.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@mmlb @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82373
+base-commit: ed588cb31c97a09c7e27fb0e3404ea6a2c5f913a
