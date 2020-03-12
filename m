@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.callPackages(With): guard against a repeated mistake
-Date: Thu, 12 Mar 2020 08:43:19 +0000
-Message-ID: <81713.rc391470786@nixpkgs.nixlore.dev>
-In-Reply-To: <81713.rc388844430@nixpkgs.nixlore.dev>
-References: <81713@nixpkgs.nixlore.dev> <81713.rc388844430@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 08:44:19 +0000
+Message-ID: <81713.rc391471310@nixpkgs.nixlore.dev>
+In-Reply-To: <81713.rc388191467@nixpkgs.nixlore.dev>
+References: <81713@nixpkgs.nixlore.dev> <81713.rc388191467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81713#discussion_r391470786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81713#discussion_r391471310
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    in
 > +      if lib.isDerivation pkgs then throw
 > +        "function callPackages called on a *single* derivation `${pkgs.name or "<unknown-name>"}`."
+> +      else lib.mapAttrs mkAttrOverridable pkgs;
 
-Applied.
+I'll assume it's not bad enough to invest more time (of mine).
