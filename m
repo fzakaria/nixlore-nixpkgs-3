@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonMinimal: don't include site-customise
-Date: Thu, 12 Mar 2020 13:17:51 +0000
-Message-ID: <82405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonMinimal: don't include site-customise
+Date: Thu, 12 Mar 2020 13:17:52 +0000
+Message-ID: <82405.patch.80eef4c88e3e@nixpkgs.nixlore.dev>
+In-Reply-To: <82405@nixpkgs.nixlore.dev>
+References: <82405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82405/commits/80eef4c88e3e83bac99fd821fec4406a0520f471
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Experimenting with patching the site-customize file causes mass
 rebuilds for no reason.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82405
-base-commit: 21f47e641bf40950af1c39cadf52f225994e1010
+ pkgs/development/interpreters/python/cpython/default.nix | 3 ++-
+ pkgs/development/interpreters/python/default.nix         | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index b778b62f908d..d9d004090953 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -28,6 +28,7 @@
+ , stripTkinter ? false
+ , rebuildBytecode ? true
+ , stripBytecode ? false
++, includeSiteCustomize ? true
+ }:
+ 
+ assert x11Support -> tcl != null
+@@ -237,7 +238,7 @@ in with passthru; stdenv.mkDerivation {
+     '' + optionalString stripTests ''
+     # Strip tests
+     rm -R $out/lib/python*/test $out/lib/python*/**/test{,s}
+-    '' + ''
++    '' + optionalString includeSiteCustomize ''
+     # Include a sitecustomize.py file
+     cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
+     '' + optionalString rebuildBytecode ''
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 5fa37a9da2ac..1d729286f795 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -143,6 +143,7 @@ in {
+     stripTkinter = true;
+     rebuildBytecode = false;
+     stripBytecode = true;
++    includeSiteCustomize = false;
+   }).overrideAttrs(old: {
+     pname = "python3-minimal";
+     meta = old.meta // {
