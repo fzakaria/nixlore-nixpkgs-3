@@ -1,34 +1,30 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: add patch for CVE-2019-20388
-Date: Thu, 12 Mar 2020 15:59:47 +0000
-Message-ID: <82418.patch.f2decdce7b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <82418@nixpkgs.nixlore.dev>
-References: <82418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: add authorizedKeysCommand and authorizedKeysCommandUser options
+Date: Thu, 12 Mar 2020 16:00:24 +0000
+Message-ID: <82413.rc391722668@nixpkgs.nixlore.dev>
+In-Reply-To: <82413.rc391710242@nixpkgs.nixlore.dev>
+References: <82413@nixpkgs.nixlore.dev> <82413.rc391710242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82418/commits/f2decdce7b6fd019854a1fd4ba0fdef7b5eeb325
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82413#discussion_r391722668
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxml2/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+> @@ -485,6 +505,8 @@ in
+>          PrintMotd no # handled by pam_motd
+>  
+>          AuthorizedKeysFile ${toString cfg.authorizedKeysFiles}
+> +        AuthorizedKeysCommand ${cfg.authorizedKeysCommand}
+> +        AuthorizedKeysCommandUser ${cfg.authorizedKeysCommandUser}
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index c07a5699f923..9883503414b9 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -32,6 +32,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
-       sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
-     })
-+    (fetchpatch {
-+      name = "CVE-2019-20388.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
-+      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
-+    })
-   ];
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ]
+You understand me correctly. The issue was me! I entirely missed this line:
+https://github.com/NixOS/nixpkgs/blob/5529ffdf2fb5ecfab0ad9a5c2085f13790303c40/nixos/modules/services/networking/ssh/sshd.nix#L473
+
+I didn't realize the entire file was pushed into `extraConfig`.
+
+But... `mkBefore` is defined as `mkOrder 500`, so this isn't an issue - the config is merged properly.
+
+On top of that the complexity of actually making the `AuthorizedKeysCommand` work on NixOS makes me think an entry in the release notes might be sufficient (because I assume not many people actually use this feature of `openssh` on NixOS)... but I'm happy to listen to whatever the majority agree to.
