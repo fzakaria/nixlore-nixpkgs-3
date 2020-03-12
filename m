@@ -1,32 +1,33 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-loader: use vulkan-headers include path in pkgconfig file
-Date: Thu, 12 Mar 2020 17:33:04 +0000
-Message-ID: <82425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-loader: use vulkan-headers include path in pkgconfig file
+Date: Thu, 12 Mar 2020 17:33:05 +0000
+Message-ID: <82425.patch.b5533631cebe@nixpkgs.nixlore.dev>
+In-Reply-To: <82425@nixpkgs.nixlore.dev>
+References: <82425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82425/commits/b5533631cebeee8173ba113acbe641866ca1adab
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #81290.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82425
-base-commit: 1e8ddbb8b9d02510ff3134d3b715efd1e47d01c0
+ pkgs/development/libraries/vulkan-loader/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index c12c3ca640ba..b1f2663e7f8f 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ cmake python3 xlibsWrapper libxcb libXrandr libXext wayland ];
+   enableParallelBuilding = true;
+ 
++  preConfigure = ''
++    substituteInPlace loader/vulkan.pc.in --replace 'includedir=''${prefix}/include' 'includedir=${vulkan-headers}/include'
++  '';
++
+   cmakeFlags = [
+     "-DSYSCONFDIR=${addOpenGLRunpath.driverLink}/share"
+     "-DVULKAN_HEADERS_INSTALL_DIR=${vulkan-headers}"
