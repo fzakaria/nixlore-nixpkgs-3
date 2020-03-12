@@ -1,17 +1,21 @@
-From: "rkrzr" <rkrzr@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] icepeak: init at 0.7.2
-Date: Wed, 11 Mar 2020 21:40:18 +0000
-Message-ID: <79155.c597891794@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 02:08:26 +0000
+Message-ID: <79155.c597970330@nixpkgs.nixlore.dev>
 In-Reply-To: <79155@nixpkgs.nixlore.dev>
 References: <79155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79155#issuecomment-597891794
-X-GitHub-Login: rkrzr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79155#issuecomment-597970330
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I now rebased this one more time on `haskell-updates` and also released a new version of Icepeak on Hackage which builds with GHC 8.8.
+@rkrzr This is looking good, but you'll need to do one more thing.
 
-(Apologies to all the people who were automatically added as reviewers to this PR, I accidentally rebased on the wrong upstream first, which added everyone automatically. It seems that I cannot unselect reviewers again, so best to just ignore this PR, I guess)
+Please mark `icepeak` (and its dependency `sqlite-simple`) as non-broken.
+
+Here's a video showing how to do this:
+
+https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
