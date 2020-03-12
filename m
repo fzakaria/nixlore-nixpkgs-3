@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Update the VA-API patch (fix #81909)
-Date: Thu, 12 Mar 2020 21:47:42 +0000
-Message-ID: <81975.c598432567@nixpkgs.nixlore.dev>
-In-Reply-To: <81975@nixpkgs.nixlore.dev>
-References: <81975@nixpkgs.nixlore.dev>
+Subject: Re: Bulidkite agent does not work anymore
+Date: Thu, 12 Mar 2020 22:41:55 +0000
+Message-ID: <82042.c598464034@nixpkgs.nixlore.dev>
+In-Reply-To: <82042@nixpkgs.nixlore.dev>
+References: <82042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81975#issuecomment-598432567
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82042#issuecomment-598464034
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@poscat0x04 I also though about this but didn't got around to create an issue.
-
-However, I did quickly draft https://github.com/NixOS/nixpkgs/issues/82443 just now - thanks for the request :) Let's see how it goes.
+This should be solved in the next go 1.14.1 minor release: https://github.com/golang/go/issues/37807
