@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "troydm" <troydm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: 2.82 -> 2.82a
-Date: Thu, 12 Mar 2020 23:47:06 +0000
-Message-ID: <82450.patch.218a61a2c8a9@nixpkgs.nixlore.dev>
-In-Reply-To: <82450@nixpkgs.nixlore.dev>
-References: <82450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] rtl8192eu: update at 4.4.1.20200122
+Date: Thu, 12 Mar 2020 23:48:59 +0000
+Message-ID: <82451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82450/commits/218a61a2c8a970a38cec47e29bdac8203e9eea37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82451
+X-GitHub-Login: troydm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 75f5b8302e6f..6d041e90c2f6 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -17,11 +17,11 @@ let python = python3Packages.python; in
- 
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "2.82";
-+  version = "2.82a";
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
--    sha256 = "0rgw8nilvn6k6r7p28y2l1rwpami1cc8xz473jaahn7wa4ndyah0";
-+    sha256 = "18zbdgas6qf2kmvvlimxgnq7y9kj7hdxcgixrs6fj50x40q01q2d";
-   };
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
-@@ -136,7 +136,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "3D Creation/Animation/Publishing System";
--    homepage = https://www.blender.org;
-+    homepage = "https://www.blender.org";
-     # They comment two licenses: GPLv2 and Blender License, but they
-     # say: "We've decided to cancel the BL offering for an indefinite period."
-     license = licenses.gpl2Plus;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82451
+base-commit: ec4fa2f123ab68f7e98d0c73fb4212edfba28004
