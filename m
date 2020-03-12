@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinycdb: init at 0.7.8
-Date: Tue, 10 Mar 2020 23:28:47 +0000
-Message-ID: <55279.merged.1583882927@nixpkgs.nixlore.dev>
-In-Reply-To: <55279@nixpkgs.nixlore.dev>
-References: <55279@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 61: openjpeg-2.3.0: 1 advisory
+Date: Thu, 12 Mar 2020 04:16:55 +0000
+Message-ID: <55389.c597997943@nixpkgs.nixlore.dev>
+In-Reply-To: <55389@nixpkgs.nixlore.dev>
+References: <55389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55279
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55389#issuecomment-597997943
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d6cdc6f3fdf5cba84154a73b24304c3fb5487f2.
+Linked issue https://github.com/uclouvain/openjpeg/issues/1178 was reopened, the original fix was insufficient. Unless they allocate a new CVE, I think this means this issue should stay open :/
