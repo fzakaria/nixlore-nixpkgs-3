@@ -1,82 +1,33 @@
-From: "ajs124" <git@ajs124.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apparmor: 2.13.3 -> 2.13.4
-Date: Thu, 12 Mar 2020 16:37:54 +0000
-Message-ID: <82419.patch.1cbae1a59093@nixpkgs.nixlore.dev>
-In-Reply-To: <82419@nixpkgs.nixlore.dev>
-References: <82419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yggdrasil: 0.3.12 -> 0.3.13
+Date: Thu, 12 Mar 2020 16:37:57 +0000
+Message-ID: <82420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82419/commits/1cbae1a59093d6aa1fac3085ef16614ac69c8a18
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82420
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-drop patches that were merged upstream
----
- pkgs/os-specific/linux/apparmor/cross.patch | 19 -------------------
- pkgs/os-specific/linux/apparmor/default.nix | 11 ++---------
- 2 files changed, 2 insertions(+), 28 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/apparmor/cross.patch
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/apparmor/cross.patch b/pkgs/os-specific/linux/apparmor/cross.patch
-deleted file mode 100644
-index f7e95ecfb404..000000000000
---- a/pkgs/os-specific/linux/apparmor/cross.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
----- a/parser/libapparmor_re/Makefile	2018-10-14 07:38:06.000000000 +0800
--+++ b/parser/libapparmor_re/Makefile	2019-06-28 16:16:33.741916660 +0800
--@@ -10,6 +10,7 @@
-- 
-- TARGET=libapparmor_re.a
-- 
--+AR ?= ar
-- CFLAGS ?= -g -Wall -O2 ${EXTRA_CFLAGS} -std=gnu++0x
-- CXXFLAGS := ${CFLAGS} ${INCLUDE_APPARMOR}
-- 
--@@ -22,7 +23,7 @@
-- UNITTESTS = tst_parse
-- 
-- libapparmor_re.a: parse.o expr-tree.o hfa.o chfa.o aare_rules.o
---	ar ${ARFLAGS} $@ $^
--+	${AR} ${ARFLAGS} $@ $^
-- 
-- expr-tree.o: expr-tree.cc expr-tree.h
-- 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index de9601dc85e8..9bdd1ae029f8 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -14,7 +14,7 @@
- 
- let
-   apparmor-series = "2.13";
--  apparmor-patchver = "3";
-+  apparmor-patchver = "4";
-   apparmor-version = apparmor-series + "." + apparmor-patchver;
- 
-   apparmor-meta = component: with stdenv.lib; {
-@@ -27,7 +27,7 @@ let
- 
-   apparmor-sources = fetchurl {
-     url = "https://launchpad.net/apparmor/${apparmor-series}/${apparmor-version}/+download/apparmor-${apparmor-version}.tar.gz";
--    sha256 = "0fbnk9fzjsffwcijsv2wwykmybvfdckpqk99qlib3kb89him6w16";
-+    sha256 = "03nislxccnbxld89giak2s8xa4mdbwscfxbdwhmw5qpvgz08dgwh";
-   };
- 
-   prePatchCommon = ''
-@@ -49,13 +49,6 @@ let
-       sha256 = "1m4dx901biqgnr4w4wz8a2z9r9dxyw7wv6m6mqglqwf2lxinqmp4";
-     })
-     # (alpine patches {1,4,5,6,8} are needed for apparmor 2.11, but not 2.12)
--    ] ++ [
--      ./cross.patch
--      # Support Python 3.8
--      (fetchpatch {
--        url = https://gitlab.com/apparmor/apparmor/commit/ccbf1e0bf1bf5c3bbab47029fbbc5415ef73bac1.patch;
--        sha256 = "0kfzc0wyjybj38n10yvwakaaqvglalzigd3kk7gcrbp1xdn70pq2";
--      })
-     ];
- 
-   # Set to `true` after the next FIXME gets fixed or this gets some
+https://yggdrasil-network.github.io/changelog.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82420
+base-commit: f3adcbd15044283acf36d9c673312c89ec2f19da
