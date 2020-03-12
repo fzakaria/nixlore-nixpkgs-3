@@ -1,36 +1,23 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `command not found: rsync` when using rsync with external host
-Date: Thu, 12 Mar 2020 21:16:19 +0000
-Message-ID: <82439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] upgrade vscode extension versions for Scala
+Date: Thu, 12 Mar 2020 21:21:45 +0000
+Message-ID: <82440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82439
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82440
+X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+to update the vscode extensions for Scala to their latest version. merging this to master is fine because vscode 1.43 is already in the master branch. The minimal vscode version to use these new versions is 1.42.
 
-If I try rsync an external host I can get `command not found` error.
+###### Things done
 
-    rsync -arv --exclude=.git chris@192.168.0.49:Project/Test ~/aoequ
-    zsh:1: command not found: rsync
-    rsync: connection unexpectedly closed (0 bytes received so far) [Receiver]
-    rsync error: error in rsync protocol data stream (code 12) at io.c(226) [Receiver=3.1.3]
-
-**Metadata**
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.102, NixOS, 19.09.2070.b9cb3b2fb2f (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2070.b9cb3b2fb2f, unstable-20.03pre212770.cc1ae9f21b9"`
- - channels(chris): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+   - [x] NixOS (commit 82b54d490663b6d87b7b34b9cfc0985df8b49c7d)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82439
+GitHub: https://github.com/NixOS/nixpkgs/pull/82440
+base-commit: 4304df2942e484f71aa4baac774b558e068df461
