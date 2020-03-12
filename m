@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init gerbera package and reuse mediatomb service
-Date: Thu, 12 Mar 2020 19:57:30 +0000
-Message-ID: <82429.rc391857929@nixpkgs.nixlore.dev>
-In-Reply-To: <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
-References: <82429@nixpkgs.nixlore.dev> <82429.patch.4cf30b1a05a9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor: 2.13.3 -> 2.13.4
+Date: Thu, 12 Mar 2020 19:57:52 +0000
+Message-ID: <82419.c598385650@nixpkgs.nixlore.dev>
+In-Reply-To: <82419@nixpkgs.nixlore.dev>
+References: <82419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429#discussion_r391857929
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82419#issuecomment-598385650
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-> @@ -164,15 +168,24 @@ in {
-> [...]
->          description = ''
->            How to identify the server on the network.
->          '';
->        };
->  
-> +      package = mkOption {
-> +        type = types.package;
-> +        example = literalExample "pkgs.mediatomb";
-
-Given the wide range of options available it might be more valuable to show an example with an `override`.
+One patch we carried in tree (which I forgot to delete, oops) and another one we fetched from upstream.
