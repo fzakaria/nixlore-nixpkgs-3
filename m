@@ -1,32 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dwarf-fortress: 0.47.02 -> 0.47.04
-Date: Thu, 12 Mar 2020 18:47:14 +0000
-Message-ID: <82431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dwarf-therapist: 41.1.3 -> 41.1.5
+Date: Thu, 12 Mar 2020 18:47:15 +0000
+Message-ID: <82431.patch.daaecd280e01@nixpkgs.nixlore.dev>
+In-Reply-To: <82431@nixpkgs.nixlore.dev>
+References: <82431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82431/commits/daaecd280e0154e534fee9452137f2c1f739cbe8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-lots of bug fixes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82431
-base-commit: fd614a72e97dd5dc43f19709d086251e7aa9e1e4
+ pkgs/games/dwarf-fortress/dwarf-therapist/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+index be0d57f45d9c..4485b3ae784a 100644
+--- a/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
++++ b/pkgs/games/dwarf-fortress/dwarf-therapist/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dwarf-therapist";
+-  version = "41.1.3";
++  version = "41.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Dwarf-Therapist";
+     repo = "Dwarf-Therapist";
+     rev = "v${version}";
+-    sha256 = "15f6npbfgsxsr6pm2vxpali8f6nyyk80bcyhy9s77n064q0qg2nj";
++    sha256 = "0w1mwwf49vdmvmdfvlkn4m0hzvlj111rpl8hv4rw6v8nv6yfb2y4";
+   };
+ 
+   nativeBuildInputs = [ texlive cmake ninja ];
