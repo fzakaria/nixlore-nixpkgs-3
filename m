@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alsaequal: init at 0.6
-Date: Thu, 12 Mar 2020 11:35:23 +0000
-Message-ID: <82003.c598139658@nixpkgs.nixlore.dev>
-In-Reply-To: <82003@nixpkgs.nixlore.dev>
-References: <82003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Introduce `networking.hostFiles` option
+Date: Thu, 12 Mar 2020 14:56:31 +0000
+Message-ID: <81945.merged.1584024991@nixpkgs.nixlore.dev>
+In-Reply-To: <81945@nixpkgs.nixlore.dev>
+References: <81945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82003#issuecomment-598139658
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81945
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh please squash that last commit @ymeister . so it'll be 2 commits in total, as requested earlier.
+Merged into master as 8f2109cda4182d29dc4b604ca7b4a792355fe6f4.
