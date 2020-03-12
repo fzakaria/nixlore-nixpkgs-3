@@ -1,32 +1,50 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.WakaTime.vscode-wakatime: prefer local wakatime
-Date: Thu, 12 Mar 2020 15:51:21 +0000
-Message-ID: <82417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.WakaTime.vscode-wakatime: prefer local wakatime
+Date: Thu, 12 Mar 2020 15:51:22 +0000
+Message-ID: <82417.patch.aeecaa285bd5@nixpkgs.nixlore.dev>
+In-Reply-To: <82417@nixpkgs.nixlore.dev>
+References: <82417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82417/commits/aeecaa285bd576dfd0964fb7c23dc94f5d6fc53f
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Use the wakatime in the extension directory. Or if you put `standalone = false` in the wakatime config but that's unnecessary work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82417
-base-commit: a1bcb3a83ffdd3b50063a24e6d490c69455268ee
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 30b2f94f1a58..5bfb1da4735b 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv
++{ lib
+ , wakatime, vscode-utils }:
+ 
+ let
+@@ -12,12 +12,18 @@ in
+       sha256 = "0bwxz8dg00k8frnvkvcngll5yaf9k7z13dg309vmw8xbdgkiyid4";
+     };
+ 
++    postUnpack = ''
++      mkdir -p $sourceRoot/wakatime-master
++      cp -rt $sourceRoot/wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
++    '';
++
++    # Should check on every version bump
++    # https://github.com/wakatime/vscode-wakatime/blob/8c5065e6c6309fb0dc0dc94d4829d738058002ea/src/dependencies.ts#L30
+     postPatch = ''
+-      mkdir -p wakatime-master
+-      cp -rt wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
++      sed -i "s@\(this.standalone\)\(?this.checkAndInstallStandaloneCli(e)\)@(!this.isCliInstalled()\&\&\1)\2@" dist/extension.js
+     '';
+ 
+-    meta = with stdenv.lib; {
++    meta = with lib; {
+       description = ''
+         Visual Studio Code plugin for automatic time tracking and metrics generated
+         from your programming activity
