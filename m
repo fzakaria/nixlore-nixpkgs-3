@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jerengie" <jerengie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.21.11 -> 0.23.2
-Date: Thu, 12 Mar 2020 07:59:09 +0000
-Message-ID: <82383.merged.1583999949@nixpkgs.nixlore.dev>
-In-Reply-To: <82383@nixpkgs.nixlore.dev>
-References: <82383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
+Date: Thu, 12 Mar 2020 08:04:53 +0000
+Message-ID: <82346.rc391453699@nixpkgs.nixlore.dev>
+In-Reply-To: <82346.rc391427576@nixpkgs.nixlore.dev>
+References: <82346@nixpkgs.nixlore.dev> <82346.rc391427576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82383
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r391453699
+X-GitHub-Login: jerengie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7b4faeffee7b313f95677e75e2cd3a32aed111.
+> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  propagatedBuildInputs = [ pysha3 setuptools ];
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/crytic-compile \
+> +      --prefix PATH : "${lib.makeBinPath [ solc ]}"
+> +  '';
+
+If used as a standalone tool, yes. 
+I am not aware of any nix package that depends on this besides `slither-analyzer`, which also includes this `postFixup`.
