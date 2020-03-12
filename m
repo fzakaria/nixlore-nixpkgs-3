@@ -1,21 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ausweisapp2: init at 1.20.0
-Date: Thu, 12 Mar 2020 16:36:07 +0000
-Message-ID: <81210.c598287525@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 16:37:04 +0000
+Message-ID: <81210.r373719034@nixpkgs.nixlore.dev>
 In-Reply-To: <81210@nixpkgs.nixlore.dev>
 References: <81210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210#issuecomment-598287525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210#pullrequestreview-373719034
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Requested in #80415
+Approved.
 
-@B4dM4n Could you please edit it so it'll say:
+Perfect :).
 
-> Fixes #80415
-
-This way, github'll automatically close that one :).
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
