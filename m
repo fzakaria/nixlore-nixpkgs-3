@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] PHP extensions as packages
-Date: Thu, 12 Mar 2020 00:04:47 +0000
-Message-ID: <82348.c597939954@nixpkgs.nixlore.dev>
-In-Reply-To: <82348@nixpkgs.nixlore.dev>
-References: <82348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
+Date: Thu, 12 Mar 2020 00:07:40 +0000
+Message-ID: <82353.rc391337859@nixpkgs.nixlore.dev>
+In-Reply-To: <82353.rc391327980@nixpkgs.nixlore.dev>
+References: <82353@nixpkgs.nixlore.dev> <82353.rc391327980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82348#issuecomment-597939954
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#discussion_r391337859
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu interesting stuff! When you get around to it I'm curious to see some stats on this for a fully loaded `php` vs a minimal.
+> diff --git a/pkgs/servers/nextcloud/intermediate.nix b/pkgs/servers/nextcloud/intermediate.nix
+> @@ -0,0 +1,25 @@
+> +{ nextcloud, fetchurl }:
+> +
+> +let
+> +  override = nextcloud.overrideAttrs (old: rec {
+> +    version = "17.0.2";
+
+Sure, I can blacklist the top-level nextcloud attrpath from being updated. Would that cover it for you?
