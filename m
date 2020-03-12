@@ -1,45 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.20.0 -> 0.21.0
-Date: Thu, 12 Mar 2020 05:05:03 +0000
-Message-ID: <82381.patch.c3e17bac3b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <82381@nixpkgs.nixlore.dev>
-References: <82381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 19.03.7 -> 19.03.8
+Date: Thu, 12 Mar 2020 05:07:29 +0000
+Message-ID: <82382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82381/commits/c3e17bac3b0a8fe624e84f498866a6132ace2a27
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82382
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/blob/master/CHANGELOG.md#0210
----
- pkgs/tools/misc/fzf/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 0694d5931eff..740b600cdb3e 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -1,17 +1,17 @@
--{ lib, buildGoModule, fetchFromGitHub, writeText, runtimeShell, ncurses, }:
-+{ lib, buildGoModule, fetchFromGitHub, writeText, runtimeShell, ncurses }:
- 
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.20.0";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    sha256 = "02zy3c4k84rzqdkaf04idbj10v286hi0ix1xl2qsz1wrblh168w8";
-+    sha256 = "0s52mq64r44dh7wwc4h96xhhbxf000dr96nim0g0dcmkmnm2p8gv";
-   };
- 
--  modSha256 = "12lnv8b96adpcg9qfizcyd9nxz590nxd82xch6ij719zlqyps143";
-+  modSha256 = "16bb0a9z49jqhh9lmq8rvl7x9vh79mi4ygkb9sm04g41g5z6ag1s";
- 
-   outputs = [ "out" "man" ];
- 
+https://github.com/docker/docker-ce/releases/tag/v19.03.8
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/82382)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82382
+base-commit: a94a5333a4ba15f421caa124d9f7b371b02b6d08
