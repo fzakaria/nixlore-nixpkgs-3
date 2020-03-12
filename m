@@ -1,15 +1,20 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: re2c failing to compile citing "suspicious ownership or permission"
-Date: Thu, 12 Mar 2020 20:48:35 +0000
-Message-ID: <82357.c598411589@nixpkgs.nixlore.dev>
-In-Reply-To: <82357@nixpkgs.nixlore.dev>
-References: <82357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-combined: disable i686 iso_minimal
+Date: Thu, 12 Mar 2020 20:51:53 +0000
+Message-ID: <82436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82357#issuecomment-598411589
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82436
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc @edolstra I really think this should be fixed.
+###### Motivation for this change
+It is blocking the channel.
+
+https://github.com/NixOS/nixpkgs/issues/82435
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82436
+base-commit: 18281a28bdc05f6311a012f7551f2d430edd7d36
