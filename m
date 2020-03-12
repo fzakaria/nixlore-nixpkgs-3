@@ -1,34 +1,23 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openjpeg: add patch for CVE-2020-8112
-Date: Thu, 12 Mar 2020 21:51:50 +0000
-Message-ID: <82444.patch.fcdb5a60a289@nixpkgs.nixlore.dev>
-In-Reply-To: <82444@nixpkgs.nixlore.dev>
-References: <82444@nixpkgs.nixlore.dev>
+Subject: Re: `command not found: rsync` when using rsync with external host
+Date: Thu, 12 Mar 2020 21:52:59 +0000
+Message-ID: <82439.c598434341@nixpkgs.nixlore.dev>
+In-Reply-To: <82439@nixpkgs.nixlore.dev>
+References: <82439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82444/commits/fcdb5a60a28974c10182211e2776a0fe6bfa226a
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82439#issuecomment-598434341
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41d8bb133efeade8d25a634ca68c32f0f62f6a41)
----
- pkgs/development/libraries/openjpeg/2.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Okay actually it's an unrelated error... Or maybe it is I have no idea but this solves it:
 
-diff --git a/pkgs/development/libraries/openjpeg/2.x.nix b/pkgs/development/libraries/openjpeg/2.x.nix
-index c9b22f50af18..fe0e5aeb6914 100644
---- a/pkgs/development/libraries/openjpeg/2.x.nix
-+++ b/pkgs/development/libraries/openjpeg/2.x.nix
-@@ -28,5 +28,10 @@ callPackage ./generic.nix (args // rec {
-       name = "CVE-2020-6851.patch";
-       sha256 = "1lfwlzqxb69cwzjp8v9lijz4c2qhf3b8m6sq1khipqlgrb3l58xw";
-     })
-+    (fetchpatch {
-+      url = "https://github.com/uclouvain/openjpeg/commit/05f9b91e60debda0e83977e5e63b2e66486f7074.patch";
-+      name = "CVE-2020-8112.patch";
-+      sha256 = "16kykc8wbq9kx9w9kkf3i7snak82m184qrl9bpxvkjl7h0n9aw49";
-+    })
-   ];
- })
+```
+programs.zsh.enable = true;
+```
+
+I originally ran into a similar issue here: https://unix.stackexchange.com/questions/545314/nixos-ssh-with-zsh-command-not-found
+
+There is also another github issue about this - I can't seem to find it though.
