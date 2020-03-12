@@ -1,29 +1,19 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] StevenBlack-hosts: init at 2.5.52
-Date: Thu, 12 Mar 2020 13:31:19 +0000
-Message-ID: <80113.rc391621397@nixpkgs.nixlore.dev>
-In-Reply-To: <80113.rc389212368@nixpkgs.nixlore.dev>
-References: <80113@nixpkgs.nixlore.dev> <80113.rc389212368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwarf-fortress: 0.44.12 -> 0.47.02
+Date: Thu, 12 Mar 2020 14:27:12 +0000
+Message-ID: <80072.c598217259@nixpkgs.nixlore.dev>
+In-Reply-To: <80072@nixpkgs.nixlore.dev>
+References: <80072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80113#discussion_r391621397
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80072#issuecomment-598217259
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/StevenBlack-hosts/default.nix b/pkgs/applications/networking/StevenBlack-hosts/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  installPhase = ''
-> +    cp hosts $out
-> +  '';
-> +  
-> +  meta = with lib;{
-> +    homepage = "https://github.com/StevenBlack/hosts";
-> +    description = "Extending and consolidating hosts files from several well-curated sources";
-> +    license = licenses.unfreeRedistributable;
+It's not as hard as it looks. :) If you want to open a PR and ping us for help, I'm happy to help.
 
-Yeah,but the sources from which the repo get the files are not
+https://github.com/NixOS/nixpkgs/pull/79630 is maybe a better reference. Also https://nixos.wiki/wiki/Nixpkgs/Update_a_package
 
-https://github.com/StevenBlack/hosts#sources-of-hosts-data-unified-in-this-variant
+Otherwise I'm sure one of us will get to it next time we play it. :D
