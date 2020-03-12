@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: 0.12 -> 0.13
-Date: Thu, 12 Mar 2020 10:46:34 +0000
-Message-ID: <82212.merged.1584009994@nixpkgs.nixlore.dev>
-In-Reply-To: <82212@nixpkgs.nixlore.dev>
-References: <82212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ankisyncd, nixos/ankisyncd: init at 2.1.0
+Date: Thu, 12 Mar 2020 10:47:35 +0000
+Message-ID: <82185.c598121812@nixpkgs.nixlore.dev>
+In-Reply-To: <82185@nixpkgs.nixlore.dev>
+References: <82185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82212
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82185#issuecomment-598121812
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 397288d14e64748e5d2e6a1b391fcbc40b1d9d8d.
+It looks great, thank you!
