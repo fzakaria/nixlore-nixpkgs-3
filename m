@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Update Haskell package set to LTS 15.2 (plus other fixes)
-Date: Wed, 11 Mar 2020 21:42:35 +0000
-Message-ID: <81543.c597892617@nixpkgs.nixlore.dev>
-In-Reply-To: <81543@nixpkgs.nixlore.dev>
-References: <81543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firejail: add example for wrappedBinaries
+Date: Thu, 12 Mar 2020 00:28:36 +0000
+Message-ID: <81402.merged.1583972916@nixpkgs.nixlore.dev>
+In-Reply-To: <81402@nixpkgs.nixlore.dev>
+References: <81402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81543#issuecomment-597892617
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81402
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next week, we'll merge https://github.com/NixOS/nixpkgs/pull/82345.
+Merged into master as 10f625b3d2e4b06ef4b7bbbc52b34f8ab7131f81.
