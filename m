@@ -1,28 +1,15 @@
-From: "jerengie" <jerengie@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
-Date: Thu, 12 Mar 2020 08:04:53 +0000
-Message-ID: <82346.rc391453699@nixpkgs.nixlore.dev>
-In-Reply-To: <82346.rc391427576@nixpkgs.nixlore.dev>
-References: <82346@nixpkgs.nixlore.dev> <82346.rc391427576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gummi: 0.6.6 -> 0.8.1
+Date: Thu, 12 Mar 2020 08:16:41 +0000
+Message-ID: <82331.merged.1584001001@nixpkgs.nixlore.dev>
+In-Reply-To: <82331@nixpkgs.nixlore.dev>
+References: <82331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r391453699
-X-GitHub-Login: jerengie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82331
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  propagatedBuildInputs = [ pysha3 setuptools ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/crytic-compile \
-> +      --prefix PATH : "${lib.makeBinPath [ solc ]}"
-> +  '';
-
-If used as a standalone tool, yes. 
-I am not aware of any nix package that depends on this besides `slither-analyzer`, which also includes this `postFixup`.
+Merged into master as 8f45fe62caecd5b1a8712fd8cf41fd5b68b3a60a.
