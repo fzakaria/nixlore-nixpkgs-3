@@ -1,19 +1,34 @@
-From: "lazka" <lazka@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
-Date: Thu, 12 Mar 2020 08:23:57 +0000
-Message-ID: <82377.c598063330@nixpkgs.nixlore.dev>
-In-Reply-To: <82377@nixpkgs.nixlore.dev>
-References: <82377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-13_x: 13.10.1 -> 13.11.0
+Date: Thu, 12 Mar 2020 08:27:21 +0000
+Message-ID: <82386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82377#issuecomment-598063330
-X-GitHub-Login: lazka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82386
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I guess there’s a trade off to be made here. Fix the CVEs and break packages, or don’t? Cc @FRidh @hedning @lazka.
 
-We have worked around all the issues in gtk upstream and the latest gtk release should work fine with latest libsass/sassc. I can't speak for other projects, but I'd guess external gtk themes which haven't had an update since then and which usually started as a fork of the upstream theme are probably still broken.
+###### Motivation for this change
 
-edit:[ 3.6.3 is also in Debian testing](https://tracker.debian.org/pkg/libsass) since today, so we should expect other projects to hit those problems and maybe release fixed versions in the near future.
+Changelog: https://github.com/nodejs/node/releases/tag/v13.11.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82386
+base-commit: 8f45fe62caecd5b1a8712fd8cf41fd5b68b3a60a
