@@ -1,40 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitaly: 12.8.5 -> 12.8.6
-Date: Thu, 12 Mar 2020 02:08:40 +0000
-Message-ID: <82375.patch.94767b4432ba@nixpkgs.nixlore.dev>
-In-Reply-To: <82375@nixpkgs.nixlore.dev>
-References: <82375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [19.09] gitlab 12.8.5 -> 12.8.6
+Date: Thu, 12 Mar 2020 02:10:07 +0000
+Message-ID: <82376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82375/commits/94767b4432ba46cce11a9753216e71ac5a318143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82376
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 281bd03242d5a07a68904a2e1a9498e513e5bd09)
----
- .../applications/version-management/gitlab/gitaly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+backport of #82374
 
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 1f29f6479daa..810be4e8062c 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -19,14 +19,14 @@ let
-       };
-   };
- in buildGoPackage rec {
--  version = "12.8.5";
-+  version = "12.8.6";
-   pname = "gitaly";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "19pwffncihhywfac7ybry38vyj3pmdz66g5nqrvwn4xxw7ypvd24";
-+    sha256 = "1rf9qmyjllkwkyi7la1dzyjh0z9sw21zdzihd7v9ngwqssfk5zfk";
-   };
- 
-   # Fix a check which assumes that hook files are writeable by their
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82376
+base-commit: d4acdf5a1fd4a3bf3373ca6b7459b24e4650c412
