@@ -1,32 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gummi: 0.6.6 -> 0.8.1
-Date: Thu, 12 Mar 2020 02:34:01 +0000
-Message-ID: <82331.rc391371524@nixpkgs.nixlore.dev>
-In-Reply-To: <82331.rc391354978@nixpkgs.nixlore.dev>
-References: <82331@nixpkgs.nixlore.dev> <82331.rc391354978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
+Date: Thu, 12 Mar 2020 02:49:40 +0000
+Message-ID: <82377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82331#discussion_r391371524
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82377
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
-> @@ -1,37 +1,33 @@
-> [...]
-> -    pkgconfig intltool autoreconfHook makeWrapper wrapGAppsHook
-> +    pkgconfig intltool autoreconfHook wrapGAppsHook
->    ];
->    buildInputs = [
-> -    glib gnome2.gtksourceview pango gtk2-x11 gtkspell2 poppler
-> -    gnome3.adwaita-icon-theme
-> +    glib gtksourceview3 gtk3 gtkspell3 poppler
-> +    texlive.bin.core
+###### Motivation for this change
 
-alright - can you add a comment like this?
-```suggestion
-    texlive.bin.core # needed for synctext
-```
+Contains fix for CVE-2019-18798 and CVE-2019-18799.
 
-(I'd do myself and then merge, but seems edits have been disabled)
+Fixes #54804, #53571, #57155, #58266, #73660.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82377
+base-commit: 3be1ae971da4b799b33cab7d73e8c7524f4ec1f2
