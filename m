@@ -1,47 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thonny: 3.2.6 -> 3.2.7
-Date: Thu, 12 Mar 2020 09:43:45 +0000
-Message-ID: <82390.patch.d3f05c201602@nixpkgs.nixlore.dev>
-In-Reply-To: <82390@nixpkgs.nixlore.dev>
-References: <82390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opendkim: Deprecate configFile in favor of settings option
+Date: Thu, 12 Mar 2020 09:45:15 +0000
+Message-ID: <82379.rc391503149@nixpkgs.nixlore.dev>
+In-Reply-To: <82379.patch.385030b9ab56@nixpkgs.nixlore.dev>
+References: <82379@nixpkgs.nixlore.dev> <82379.patch.385030b9ab56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82390/commits/d3f05c2016021b4fcc1aa06c42fd7c9b3db40f2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#discussion_r391503149
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/thonny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
+> @@ -91,6 +101,22 @@ in {
+> [...]
+> +      # Set this to null so we don't have to check for this key existing below
+> +      KeyTable = mkOptionDefault null;
+> +
+> +      # TODO: Maybe use mkIfNotDefault from https://github.com/NixOS/nixpkgs/pull/75584
+> +      Socket = mkDefault cfg.socket;
+> +      # These settings wouldn't have any effect when KeyTable is set
+> +      Domain = mkIf (cfg.settings.KeyTable == null) (mkDefault cfg.domains);
+> +      Selector = mkIf (cfg.settings.KeyTable == null) (mkDefault cfg.selector);
 
-diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
-index 16f1ba4346e9..706d3fd71763 100644
---- a/pkgs/applications/editors/thonny/default.nix
-+++ b/pkgs/applications/editors/thonny/default.nix
-@@ -4,13 +4,13 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "thonny";
--  version = "3.2.6";
-+  version = "3.2.7";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19krnxpp3i1n65zafazvdm9mvnjry5rml0y9imj4365q4bkj20g2";
-+    sha256 = "0gzvdgg5l4j0wgkh7lp4wjabrpxvvs5m7mnpszqixxijdffjd4cj";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -45,7 +45,7 @@ buildPythonApplication rec {
-       evaluation, detailed visualization of the call stack and a mode
-       for explaining the concepts of references and heap.
-     '';
--    homepage = https://www.thonny.org/;
-+    homepage = "https://www.thonny.org/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ leenaars ];
-     platforms = platforms.linux;
+As someone unfamiliar with running this service would it make sense to document these options are only applied if `KeyTable` is set, or does the man file (which I have not read) make it clear enough?
