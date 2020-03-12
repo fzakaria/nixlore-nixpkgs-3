@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Thu, 12 Mar 2020 13:58:48 +0000
-Message-ID: <80931.rc391638902@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 14:02:23 +0000
+Message-ID: <80931.rc391641405@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.rc391638902@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.rc391638902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391638902
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391641405
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    bindPort = mkOption {
 > +      type = types.int;
 
-```suggestion
-      type = types.port;
-```
+Will change in next commit
