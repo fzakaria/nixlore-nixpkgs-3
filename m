@@ -1,67 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/mysql: Error first init mysql databases
-Date: Thu, 12 Mar 2020 18:01:34 +0000
-Message-ID: <82428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Init gerbera package and reuse mediatomb service
+Date: Thu, 12 Mar 2020 18:02:38 +0000
+Message-ID: <82429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82428
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82429
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Erorr  first init mysql databases if use package mariadb.server builded `withoutClient = true`
+#### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Apply this patch
-```
-diff --git a/nixos/tests/mysql.nix b/nixos/tests/mysql.nix
-index 924bac84e26..a4a245f4741 100644
---- a/nixos/tests/mysql.nix
-+++ b/nixos/tests/mysql.nix
-@@ -26,6 +26,13 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       { pkgs, ... }:
+Mediatomb replacement package which is actively maintained. For now just uses the old mediatomb service since the packages are, from a process level viewpoint, interchangeable.
 
-       {
-+        nixpkgs.overlays = [
-+          (self: super: {
-+            mariadb = super.mariadb.override {
-+              withoutClient = true;
-+            };
-+          })
-+        ];
-         users.users.testuser = { };
-         users.users.testuser2 = { };
-         services.mysql.enable = true;
+###### Things done
 
-```
-2. run command `nix-build nixos/tests/mysql.nix`
-
-**Expected behavior**
-Error running this command
-```
-cat /nix/store/36wz42cljwgx94kba5pgfavrkjw57g61-mysql_init.sql | /nix/store/9zjrpl0blyi7rzlzsd2nx4pjjacgpybx-mariadb-server-10.3.22/bin/mysql -u root -N
-    rm /tmp/mysql_init
-fi
-```
-```
-l /nix/store/9zjrpl0blyi7rzlzsd2nx4pjjacgpybx-mariadb-server-10.3.22/bin/mysql
-ls: невозможно получить доступ к '/nix/store/9zjrpl0blyi7rzlzsd2nx4pjjacgpybx-mariadb-server-10.3.22/bin/mysql': No such file or directory
-
-```
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.9-hardened, NixOS, 20.09.git.ee6a3c3bd0a (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre216451.ce961fad160"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-cc @aanderse
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82428
+GitHub: https://github.com/NixOS/nixpkgs/pull/82429
+base-commit: 96b48af4ab54f63372c34f14717a852720ce96b1
