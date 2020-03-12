@@ -1,21 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/graphite: delete.
-Date: Thu, 12 Mar 2020 08:43:05 +0000
-Message-ID: <82371.c598070147@nixpkgs.nixlore.dev>
-In-Reply-To: <82371@nixpkgs.nixlore.dev>
-References: <82371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 12.8.5 -> 12.8.6
+Date: Thu, 12 Mar 2020 09:13:09 +0000
+Message-ID: <82374.c598082474@nixpkgs.nixlore.dev>
+In-Reply-To: <82374@nixpkgs.nixlore.dev>
+References: <82374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82371#issuecomment-598070147
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82374#issuecomment-598082474
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Apparently graphite-web-1.1.6 now supports django 2.x (released last October). The upstream project was dependent on unsupported django version for quite a long time.
-
-I should probably try bring everything up to date. If I do not succeed shortly, then removal is the way to go. I’ll try to give it some time later today.
-
-Anyway, it cannot stay as it is, so unless it is successfully updated, it should be removed.
+I haven't tried it yet, but it looks good. One thing I've noticed, however, is how the `ugorji/go` dep keeps flipping between `v1.1.4` and `d75b2dcb6bc8` every time we update, so I tried running the update script multiple times and it does indeed just flip back and forth between them even on the same version of gitaly. No idea why this happens, but maybe we should settle for the `v1.1.4` version, since it's more recent and actually tagged? :)
