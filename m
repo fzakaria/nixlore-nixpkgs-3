@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
-Date: Thu, 12 Mar 2020 00:16:09 +0000
-Message-ID: <82353.rc391339972@nixpkgs.nixlore.dev>
-In-Reply-To: <82353.rc391327980@nixpkgs.nixlore.dev>
-References: <82353@nixpkgs.nixlore.dev> <82353.rc391327980@nixpkgs.nixlore.dev>
+Date: Thu, 12 Mar 2020 00:16:57 +0000
+Message-ID: <82353.c597943252@nixpkgs.nixlore.dev>
+In-Reply-To: <82353@nixpkgs.nixlore.dev>
+References: <82353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#discussion_r391339972
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#issuecomment-597943252
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/intermediate.nix b/pkgs/servers/nextcloud/intermediate.nix
-> @@ -0,0 +1,25 @@
-> +{ nextcloud, fetchurl }:
-> +
-> +let
-> +  override = nextcloud.overrideAttrs (old: rec {
-> +    version = "17.0.2";
-
-The only thing to blacklist would be `nextcloud-intermediate`, but that should be sufficient - thanks!. Please wait with that change until this PR is merged though, this is basically a suggestion how to fix the overall issue and things in here are subject to change.
+@Ma27 does it make sense to just call the packages by their version number? We could default anything with an old `stateVersion` to `nextcloud17` like you suggested, and maybe add a `warnings` to encourage users to change `.package` to `nextcloud18` **after** upgrading to `nextcloud17`? If we entirely remove the `nextcloud` package and only provide `nextcloudXX`, keeping `warnings` (based on `.package`) up to date I think that might be less confusing. :thinking:
