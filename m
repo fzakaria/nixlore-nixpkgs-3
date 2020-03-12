@@ -1,29 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sshd: add authorizedKeysCommand and authorizedKeysCommandUser options
-Date: Thu, 12 Mar 2020 15:51:59 +0000
-Message-ID: <82413.rc391716899@nixpkgs.nixlore.dev>
-In-Reply-To: <82413.rc391710242@nixpkgs.nixlore.dev>
-References: <82413@nixpkgs.nixlore.dev> <82413.rc391710242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: add patch for CVE-2019-20388
+Date: Thu, 12 Mar 2020 15:59:46 +0000
+Message-ID: <82418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82413#discussion_r391716899
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82418
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -485,6 +505,8 @@ in
->          PrintMotd no # handled by pam_motd
->  
->          AuthorizedKeysFile ${toString cfg.authorizedKeysFiles}
-> +        AuthorizedKeysCommand ${cfg.authorizedKeysCommand}
-> +        AuthorizedKeysCommandUser ${cfg.authorizedKeysCommandUser}
+###### Motivation for this change
 
-``` nix
-{ services.openssh.extraConfig = mkBefore ''
-  '';
-}
-```
+* #79725
+* https://gitlab.gnome.org/GNOME/libxml2/-/merge_requests/68
+* http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-20388
 
-Or am I misunderstanding you?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+  - there's about 12000 of them:(
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82418
+base-commit: 21f47e641bf40950af1c39cadf52f225994e1010
