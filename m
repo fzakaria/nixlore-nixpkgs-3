@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwarf-fortress: 0.47.02 -> 0.47.04
-Date: Thu, 12 Mar 2020 18:47:55 +0000
-Message-ID: <82431.c598358688@nixpkgs.nixlore.dev>
-In-Reply-To: <82431@nixpkgs.nixlore.dev>
-References: <82431@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak SSL Certificate problem
+Date: Thu, 12 Mar 2020 18:53:08 +0000
+Message-ID: <82422.c598360822@nixpkgs.nixlore.dev>
+In-Reply-To: <82422@nixpkgs.nixlore.dev>
+References: <82422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82431#issuecomment-598358688
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422#issuecomment-598360822
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @shazow
+@xvello: Also on KDE? Maybe it is correlated.
