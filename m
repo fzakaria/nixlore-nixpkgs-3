@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib.nix: initialize pkgs for the currentSystem
-Date: Thu, 12 Mar 2020 04:14:41 +0000
-Message-ID: <71791.c597997473@nixpkgs.nixlore.dev>
-In-Reply-To: <71791@nixpkgs.nixlore.dev>
-References: <71791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tpm2: init
+Date: Fri, 13 Mar 2020 13:25:37 +0000
+Message-ID: <72029.rc392225172@nixpkgs.nixlore.dev>
+In-Reply-To: <72029.rc374942174@nixpkgs.nixlore.dev>
+References: <72029@nixpkgs.nixlore.dev> <72029.rc374942174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71791#issuecomment-597997473
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r392225172
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status of this?
+> diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +      '';
+> +      type = lib.types.submodule ({
+> +        options = {
+> +          enable = lib.mkEnableOption "common TPM2 TCTI environment variables";
+> +
+> +          name = lib.mkOption {
+> +            description = "The name of the TCTI, e.g. tabrmd or device";
+> +            type = with lib.types; nullOr (enum [ "tabrmd" "device" ] );
+
+Yes, `null` is not a valid option here. The option tells the application what kind of interface to use when talking to the TPM, like using a D-Bus connection to some daemon or opening a device file. AFAIK this indicates a part of the name of a shared library which is then `dlopen()`ed. I tried improving the documentation.
