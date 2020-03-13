@@ -1,54 +1,31 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-plugins.coc-fzf: init at 2020-03-06
-Date: Fri, 13 Mar 2020 09:10:58 +0000
-Message-ID: <82473.patch.0d2a7f81d4bc@nixpkgs.nixlore.dev>
-In-Reply-To: <82473@nixpkgs.nixlore.dev>
-References: <82473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.20.0 -> 0.21.0-1
+Date: Fri, 13 Mar 2020 09:22:13 +0000
+Message-ID: <82474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82473/commits/0d2a7f81d4bce86b5fe9e87fe8989329a819727f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82474
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested working with the current version of coc.nvim and fzf
----
- pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3c5e76e2a4af..0ef427987e62 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -367,6 +367,17 @@ let
-     };
-   };
- 
-+  coc-fzf = buildVimPluginFrom2Nix {
-+    pname = "coc-fzf";
-+    version = "2020-03-06";
-+    src = fetchFromGitHub {
-+      owner = "antoinemadec";
-+      repo = "coc-fzf";
-+      rev = "ca394b48ac9c78ce95d6cdf3807927a7b6bcfcbe";
-+      sha256 = "1nsqdp2zma7rlzynm58z43vk5hyrcz8kn7ak32979p4a3fvdyj5c";
-+    };
-+  };
-+
-   coc-highlight = buildVimPluginFrom2Nix {
-     pname = "coc-highlight";
-     version = "2019-10-18";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index af06e12ab6bc..5731cc0c79be 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -14,6 +14,7 @@ andreshazard/vim-logreview
- andsild/peskcolor.vim
- andviro/flake8-vim
- andys8/vim-elm-syntax
-+antoinemadec/coc-fzf
- ap/vim-css-color
- arcticicestudio/nord-vim
- artur-shaik/vim-javacomplete2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82474
+base-commit: 7b15d6cee4839c5ef2e3a9fea355b6007f008820
