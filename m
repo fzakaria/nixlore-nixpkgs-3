@@ -1,38 +1,26 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: obs-ndi not working
-Date: Fri, 13 Mar 2020 18:19:25 +0000
-Message-ID: <82506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.10.1 -> 0.11.1
+Date: Fri, 13 Mar 2020 18:28:16 +0000
+Message-ID: <82493.r374524085@nixpkgs.nixlore.dev>
+In-Reply-To: <82493@nixpkgs.nixlore.dev>
+References: <82493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82506
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82493#pullrequestreview-374524085
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The obs-ndi plugin seems to be broken.
+Approved.
 
-### Steps to reproduce
-Install obs-studio and obs-ndi from unstable.
-"Install" the plugin as described in https://github.com/NixOS/nixpkgs/blob/c95664665d15ccbf4a490c3db7c07b00925788a1/pkgs/applications/video/obs-studio/obs-ndi.nix
-```
-nix-env -f "<nixpkgs>" -iA obs-ndi
-mkdir -p ~/.config/obs-studio/plugins/bin
-ln -s ~/.nix-profile/lib/obs-plugins/obs-ndi.so ~/.config/obs-studio/plugins/bin/
-```
-When starting OBS the NDI settings don't show up under "Tools" and also not under Filters.
+Change on our side is minor (version bump).
 
-## Technical details
+Should be good to go, I'll test building and whether binaries start ok locally.
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.103, NixOS, 19.09.git.177bc66 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-19.09.2229.d7843c8add6, unstable-20.09pre215947.82b54d49066"`
- - channels(sohalt): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+edit:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82506
+- ran locally nix-build -A atlantis https://github.com/r-ryantm/nixpkgs/archive/d5c2e72f8b3d27a5f782fb957be11edb5fd4a72e.tar.gz
+- tested if binaries run (they do)
+
+Reviewed-by: jpotier <jpotier@users.noreply.github.com>
