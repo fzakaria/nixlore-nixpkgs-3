@@ -1,48 +1,32 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libssh: 0.8.7 -> 0.8.8
-Date: Fri, 13 Mar 2020 01:20:16 +0000
-Message-ID: <82456.patch.bd2425f11905@nixpkgs.nixlore.dev>
-In-Reply-To: <82456@nixpkgs.nixlore.dev>
-References: <82456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zola: 0.10.0 -> 0.10.1
+Date: Fri, 13 Mar 2020 01:22:41 +0000
+Message-ID: <82457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82456/commits/bd2425f119059af76bd61167c0caf7d7975ba0d7
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82457
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2019-14889.
-Release notes: https://www.libssh.org/2019/12/10/libssh-0-9-3-and-libssh-0-8-8-security-release/
----
- pkgs/development/libraries/libssh/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/getzola/zola/releases/tag/v0.10.1
 
-diff --git a/pkgs/development/libraries/libssh/default.nix b/pkgs/development/libraries/libssh/default.nix
-index 65de6db3b47b..bf6e0a491f2f 100644
---- a/pkgs/development/libraries/libssh/default.nix
-+++ b/pkgs/development/libraries/libssh/default.nix
-@@ -1,11 +1,12 @@
- { stdenv, fetchurl, pkgconfig, cmake, zlib, openssl, libsodium }:
- 
- stdenv.mkDerivation rec {
--  name = "libssh-0.8.7";
-+  pname = "libssh";
-+  version = "0.8.8";
- 
-   src = fetchurl {
--    url = "https://www.libssh.org/files/0.8/${name}.tar.xz";
--    sha256 = "14nmwfnnrhkwcfk5hn7azl905ivbh4wllmsbw5abd80b5yi4qc23";
-+    url = "https://www.libssh.org/files/0.8/${pname}-${version}.tar.xz";
-+    sha256 = "1qk5bm9r6199jbfk54f8w24vkl52051g8s3kmq4z2kdc6vbpy4jb";
-   };
- 
-   postPatch = ''
-@@ -22,6 +23,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "SSH client library";
-+    homepage = "https://libssh.org";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ sander ];
-     platforms = platforms.all;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82457
+base-commit: 7e978ca3243ec32c9d130c6c232981ae3ff65240
