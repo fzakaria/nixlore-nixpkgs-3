@@ -1,59 +1,31 @@
-From: "maksbotan" <maksbotan@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GHC-8.6.5 can't build time-compat due to dependency conflict
-Date: Fri, 13 Mar 2020 16:55:27 +0000
-Message-ID: <82501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hickle: 3.4.5 -> 3.4.6
+Date: Fri, 13 Mar 2020 16:56:30 +0000
+Message-ID: <82502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82501
-X-GitHub-Login: maksbotan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82502
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I tried a simple thing -- open `nix-shell` with GHC 8.6.5 and `cabal-install`. However, it fails to build `time-compat` package due to dependency conflict:
-```
-Configuring time-compat-1.9.2.2...
-CallStack (from HasCallStack):
-[CUT]
-Setup: Encountered missing dependencies:
-base-compat >=0.10.5 && <0.11
-```
-This happens both on macOS and Linux (Gentoo, not NixOS). But GHC 8.8.2 is okay.
+###### Things done
 
-Forcing older `base-compat` in `shell.nix` helps:
-```nix
-with import <nixpkgs> {};
-let h = haskell.packages.ghc865.extend (self: super: {
-  base-compat = self.callHackage "base-compat" "0.10.5" {};
-  base-compat-batteries = self.callHackage "base-compat-batteries" "0.10.5" {};
-}); in
-let ghcWithCabal = h.ghcWithPackages (p: [p.cabal-install]); in
-mkShell {
-  buildInputs = [ghcWithCabal];
-}
-```
-### Steps to reproduce
-
-This fails:
-```console
-$ nix-shell '<nixpkgs>' -p 'haskell.packages.ghc865.ghcWithPackages (p: [p.cabal-install])'
-```
-This succeeds:
-```console
-$ nix-shell '<nixpkgs>' -p 'haskell.packages.ghc865.ghcWithPackages (p: [p.cabal-install])'
-```
-## Technical details
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.7.0, macOS 10.14.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.2`
- - channels(maksbotan): `"nixpkgs-20.09pre216412.04d6123309f"`
- - nixpkgs: `/Users/maksbotan/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [NA] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82501
+GitHub: https://github.com/NixOS/nixpkgs/pull/82502
+base-commit: 16a3d75f5e47bdef6741f630bc41d0280dba00f3
