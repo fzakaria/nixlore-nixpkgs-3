@@ -1,15 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_suitesparse:_5.4.0_=E2=86=92_5.7.1_+_clean_up?=
-Date: Fri, 13 Mar 2020 19:53:28 +0000
-Message-ID: <82274.c598887192@nixpkgs.nixlore.dev>
-In-Reply-To: <82274@nixpkgs.nixlore.dev>
-References: <82274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
+Date: Fri, 13 Mar 2020 19:56:11 +0000
+Message-ID: <82192.rc392438961@nixpkgs.nixlore.dev>
+In-Reply-To: <82192.patch.583bbf643d72@nixpkgs.nixlore.dev>
+References: <82192@nixpkgs.nixlore.dev> <82192.patch.583bbf643d72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82274#issuecomment-598887192
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#discussion_r392438961
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to hear from @ttuegel who introduced the combined `libsuitesparse.so` if they still have some need for it. If there is no response, we should merge it after a week.
+> diff --git a/pkgs/applications/science/misc/foldingathome/viewer.nix b/pkgs/applications/science/misc/foldingathome/viewer.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, gcc-unwrapped
+> +, libGL
+> +, libGLU
+> +, makeWrapper
+> +, zlib
+> +}:
+> +let
+> +  majMin = "7.5";
+
+for consistency
+```suggestion
+  majMin = stdenv.lib.versions.majorMinor version;
+```
