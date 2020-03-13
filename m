@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
-Date: Fri, 13 Mar 2020 20:31:37 +0000
-Message-ID: <80447.rc392455764@nixpkgs.nixlore.dev>
-In-Reply-To: <80447.patch.849e16888f43@nixpkgs.nixlore.dev>
-References: <80447@nixpkgs.nixlore.dev> <80447.patch.849e16888f43@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 20:46:10 +0000
+Message-ID: <80447.rc392465119@nixpkgs.nixlore.dev>
+In-Reply-To: <80447.rc392455764@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev> <80447.rc392455764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#discussion_r392455764
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#discussion_r392465119
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  <link linkend="opt-services.postgresql.enable">services.postgresql.enable</link> = true;
 > +  <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link> = ''
 
-This SQL will only execute if `postgresql` has never ran before. It seems possible this documentation wouldn't work for a at least a number of users.
+This is actually the reason why I linkified the `initialScript` option here :)
