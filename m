@@ -1,23 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03][Security] bluez: 5.52 -> 5.53 for CVE-2020-0556
-Date: Fri, 13 Mar 2020 20:37:08 +0000
-Message-ID: <82448.c598901339@nixpkgs.nixlore.dev>
-In-Reply-To: <82448@nixpkgs.nixlore.dev>
-References: <82448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afl: Fix afl-qemu build by applying patches for glibc-2.30
+Date: Fri, 13 Mar 2020 20:39:05 +0000
+Message-ID: <82470.r374606503@nixpkgs.nixlore.dev>
+In-Reply-To: <82470@nixpkgs.nixlore.dev>
+References: <82470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82448#issuecomment-598901339
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82470#pullrequestreview-374606503
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the OfBorg CI tests passing, I have also rebuilt my NixOS 20.03 laptop with bluez 5.53 and verified that my bluetooth headset is still working as expected.
+Approved.
 
-```
-% bluetoothctl --version
-bluetoothctl: 5.53
-
-% bluetoothctl devices
-Device 38:18:4C:7D:CA:CB LE_WH-1000XM3
-```
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
