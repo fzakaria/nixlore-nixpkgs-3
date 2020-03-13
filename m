@@ -1,19 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] octoprint: 1.3.12 -> 1.4.0, use python3
-Date: Fri, 13 Mar 2020 20:32:08 +0000
-Message-ID: <82392.r374603059@nixpkgs.nixlore.dev>
-In-Reply-To: <82392@nixpkgs.nixlore.dev>
-References: <82392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Checked maintainers
+Date: Fri, 13 Mar 2020 20:33:04 +0000
+Message-ID: <82461.rc392456720@nixpkgs.nixlore.dev>
+In-Reply-To: <82461.rc392437439@nixpkgs.nixlore.dev>
+References: <82461@nixpkgs.nixlore.dev> <82461.rc392437439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82392#pullrequestreview-374603059
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82461#discussion_r392456720
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -39,7 +40,81 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  checkMaintainer =
+> +    let
+> +      fetchId = github:
+> +        let response = builtins.fetchurl "https://api.github.com/users/${github}";
 
-This works for me.
-
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+@FRidh nixpkgs master should never have this code be evaluating, since it will be checked before that. But yeah I guess I'll remove that, also doesn't play nicely with ofborg. (It is very nice UX though)
