@@ -1,73 +1,75 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] samba: add needed packages
-Date: Fri, 13 Mar 2020 20:45:11 +0000
-Message-ID: <82509.patch.4a01c9433b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] samba: add option enableKerberos
+Date: Fri, 13 Mar 2020 20:45:12 +0000
+Message-ID: <82509.patch.911179ef656d@nixpkgs.nixlore.dev>
 In-Reply-To: <82509@nixpkgs.nixlore.dev>
 References: <82509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82509/commits/4a01c9433b1490cf7804ad1837f91e555953f6d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82509/commits/911179ef656d6f2a71ffaf38dbed8998153e2afb
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/samba/4.x.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/servers/samba/4.x.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index f0902a235e6e..2bb614e652d0 100644
+index 2bb614e652d0..e9f505d70577 100644
 --- a/pkgs/servers/samba/4.x.nix
 +++ b/pkgs/servers/samba/4.x.nix
-@@ -2,12 +2,14 @@
- , fetchurl
- , python
- , pkgconfig
-+, bison
-+, flex
- , perl
- , libxslt
- , docbook_xsl
- , rpcgen
- , fixDarwinDylibNames
--, docbook_xml_dtd_42
-+, docbook_xml_dtd_45
- , readline
+@@ -14,7 +14,6 @@
  , popt
  , libbsd
-@@ -20,6 +22,9 @@
- , libunwind
- , systemd
- , jansson
-+, libtasn1
-+, tdb
-+, cmocka
- 
- , enableLDAP ? false, openldap
+ , libarchive
+-, krb5Full
+ , zlib
+ , liburing
+ , fam
+@@ -30,6 +29,7 @@
  , enablePrinting ? false, cups
-@@ -54,11 +59,14 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     pkgconfig
-+    bison
-+    flex
-     perl
-     perl.pkgs.ParseYapp
-     libxslt
-     docbook_xsl
--    docbook_xml_dtd_42
-+    docbook_xml_dtd_45
-+    cmocka
-   ] ++ optionals stdenv.isDarwin [
-     rpcgen
-     fixDarwinDylibNames
-@@ -76,6 +84,8 @@ stdenv.mkDerivation rec {
+ , enableMDNS ? false, avahi
+ , enableDomainController ? false, gpgme, lmdb
++, enableKerberos ? true, krb5Full
+ , enableRegedit ? true, ncurses
+ , enableCephFS ? false, libceph
+ , enableGlusterFS ? false, glusterfs, libuuid
+@@ -82,7 +82,6 @@ stdenv.mkDerivation rec {
+     zlib
+     fam
      libunwind
-     krb5Full
+-    krb5Full
      gnutls
-+    libtasn1
-+    tdb
-   ] ++ optionals stdenv.isLinux [ liburing systemd ]
-     ++ optional enableLDAP openldap
+     libtasn1
+     tdb
+@@ -91,6 +90,7 @@ stdenv.mkDerivation rec {
      ++ optional (enablePrinting && stdenv.isLinux) cups
+     ++ optional enableMDNS avahi
+     ++ optionals enableDomainController [ gpgme lmdb ]
++    ++ optional enableKerberos krb5Full
+     ++ optional enableRegedit ncurses
+     ++ optional (enableCephFS && stdenv.isLinux) libceph
+     ++ optionals (enableGlusterFS && stdenv.isLinux) [ glusterfs libuuid ]
+@@ -110,8 +110,6 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--with-static-modules=NONE"
+     "--with-shared-modules=ALL"
+-    "--with-system-mitkrb5"
+-    "--with-system-mitkdc=${krb5Full}"
+     "--enable-fhs"
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+@@ -119,7 +117,10 @@ stdenv.mkDerivation rec {
+   ] ++ singleton (if enableDomainController
+          then "--with-experimental-mit-ad-dc"
+          else "--without-ad-dc")
+-    ++ optionals (!enableLDAP) [
++    ++ optionals enableKerberos [
++    "--with-system-mitkrb5"
++    "--with-system-mitkdc=${krb5Full}"
++  ] ++ optionals (!enableLDAP) [
+     "--without-ldap"
+     "--without-ads"
+   ] ++ optional (!enableAcl) "--without-acl-support"
