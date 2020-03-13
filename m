@@ -1,35 +1,44 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] ocamlPackages_latest.phylogenetics: dune2/fix meta
-Date: Fri, 13 Mar 2020 22:26:43 +0000
-Message-ID: <82513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages_latest.phylogenetics: dune2/fix meta
+Date: Fri, 13 Mar 2020 22:26:44 +0000
+Message-ID: <82513.patch.842f685e0a28@nixpkgs.nixlore.dev>
+In-Reply-To: <82513@nixpkgs.nixlore.dev>
+References: <82513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82513/commits/842f685e0a28cf1994adbe7f57a4fa862275d3ae
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+(cherry picked from commit fd9b40d07650e428fd8dc74505cd7ec5c0163cd4)
 
-Fix eval for 20.03
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/nixos-release-managers @vbgl @bcdarwin
-
+cc #81160
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82513
-base-commit: 6626072bc5d34e8643db7ac1543551ef9ca032dd
+ pkgs/development/ocaml-modules/phylogenetics/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+index e665a3235788..049a9a97c8e2 100644
+--- a/pkgs/development/ocaml-modules/phylogenetics/default.nix
++++ b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, buildDunePackage, fetchFromGitHub, ppx_deriving
++{ stdenv, buildDune2Package, fetchFromGitHub, ppx_deriving
+ , alcotest, biocaml, gnuplot, lacaml, menhir, owl }:
+ 
+-buildDunePackage rec {
++buildDune2Package rec {
+   pname = "phylogenetics";
+   version = "unstable-2019-11-15";
+ 
+@@ -20,7 +20,7 @@ buildDunePackage rec {
+   doCheck = false;  # many tests require bppsuite
+ 
+   meta = with stdenv.lib; {
+-    inherit (std.meta) homepage;
++    inherit (src.meta) homepage;
+     description = "Bioinformatics library for Ocaml";
+     maintainers = [ maintainers.bcdarwin ];
+     license = licenses.cecill-b;
