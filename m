@@ -1,18 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] symmetrica: 2.0 -> 3.0.1
-Date: Fri, 13 Mar 2020 10:54:46 +0000
-Message-ID: <82415.c598665005@nixpkgs.nixlore.dev>
-In-Reply-To: <82415@nixpkgs.nixlore.dev>
-References: <82415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
+Date: Fri, 13 Mar 2020 11:08:07 +0000
+Message-ID: <82192.c598669829@nixpkgs.nixlore.dev>
+In-Reply-To: <82192@nixpkgs.nixlore.dev>
+References: <82192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82415#issuecomment-598665005
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-598669829
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@disassembler just noticed @worldofpeace has a travel notice up. Is this backport okay? Keep in mind that
-- the release changes no functionality as far as I'm aware
-- sage is symmetrica's only consumer and is broken without this update. I doubt anybody was using symmetrica directly.
-- it would be possible to cherry-pick only the one bugfix that unbreaks sage, but that would probably leave other bugs and just be additional effort.
+@zimbatm yes indeed I was looking at the old one. It would be nice to also have an option for the config.xml file
