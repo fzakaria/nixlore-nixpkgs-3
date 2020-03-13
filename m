@@ -1,105 +1,36 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.spacy: 2.2.3 -> 2.2.4
-Date: Fri, 13 Mar 2020 14:45:19 +0000
-Message-ID: <82490.patch.db78162d8edf@nixpkgs.nixlore.dev>
-In-Reply-To: <82490@nixpkgs.nixlore.dev>
-References: <82490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: 3.8 -> 3.9
+Date: Fri, 13 Mar 2020 14:49:38 +0000
+Message-ID: <82491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82490/commits/db78162d8edf09150725a8eed33c4ae8a7040405
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82491
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+This is a bugfix release.
 
-https://github.com/explosion/spaCy/releases/tag/v2.2.4
+See https://lists.gnu.org/archive/html/info-gnu/2020-03/msg00007.html
+for details.
 
-Also remove some unused propagatedBuildInputs.
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../python-modules/spacy/default.nix          | 52 +++++++------------
- 1 file changed, 20 insertions(+), 32 deletions(-)
-
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index e35ea517bf13..beee4a186c9e 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -3,57 +3,45 @@
- , fetchPypi
- , pythonOlder
- , pytest
--, preshed
--, ftfy
--, numpy
-+, blis
-+, catalogue
-+, cymem
-+, jsonschema
- , murmurhash
-+, numpy
-+, pathlib
- , plac
--, ujson
--, dill
-+, preshed
- , requests
-+, setuptools
-+, srsly
- , thinc
--, regex
--, cymem
--, pathlib
--, msgpack
--, msgpack-numpy
--, jsonschema
--, blis
- , wasabi
--, srsly
--, catalogue
--, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "2.2.3";
-+  version = "2.2.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0shfjk6nhm6gzp5p88pz5k7bkg5dr3x9yvandkayqb2vsvkwj50x";
-+    sha256 = "1fgm1zlw8mjhmk64skxs79ymhcningml13y9c9fy7rj1b1yadwzh";
-   };
- 
-   propagatedBuildInputs = [
--   numpy
--   murmurhash
-+   blis
-+   catalogue
-    cymem
--   preshed
--   thinc
-+   jsonschema
-+   murmurhash
-+   numpy
-    plac
--   ujson
--   dill
-+   preshed
-    requests
--   regex
--   ftfy
--   msgpack
--   msgpack-numpy
--   jsonschema
--   blis
--   wasabi
--   srsly
--   catalogue
-    setuptools
-+   srsly
-+   thinc
-+   wasabi
-   ] ++ lib.optional (pythonOlder "3.4") pathlib;
- 
-   checkInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/82491
+base-commit: b0d9764c721c3f998f685e87eaec2fc70e2778fb
