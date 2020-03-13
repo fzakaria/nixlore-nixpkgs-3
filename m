@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Fri, 13 Mar 2020 19:19:35 +0000
-Message-ID: <80931.rc392424133@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.patch.629d3bab18f1@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 19:40:19 +0000
+Message-ID: <80931.rc392432532@nixpkgs.nixlore.dev>
+In-Reply-To: <80931.rc392424133@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev> <80931.rc392424133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r392424133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r392432532
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      example = literalExample ''
 > +        settings = {
 
-Should this still have `settings = ` here though?
+Ah no it shouldn't
