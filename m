@@ -1,15 +1,15 @@
 From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 63: gnome-keyring-3.28.2: 1 advisory
-Date: Fri, 13 Mar 2020 09:07:34 +0000
-Message-ID: <57144.c598621073@nixpkgs.nixlore.dev>
-In-Reply-To: <57144@nixpkgs.nixlore.dev>
-References: <57144@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 63: cairo-1.16.0: 2 advisories
+Date: Fri, 13 Mar 2020 09:08:36 +0000
+Message-ID: <57140.c598621515@nixpkgs.nixlore.dev>
+In-Reply-To: <57140@nixpkgs.nixlore.dev>
+References: <57140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57144#issuecomment-598621073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57140#issuecomment-598621515
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same comment as in #55387: upstream is not going to fix this, disagrees that this is a problem. I think we should close this.
+Obsolete, 19.03 is EOL. Other bug is tracking for unstable.
