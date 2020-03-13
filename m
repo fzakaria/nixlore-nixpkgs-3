@@ -1,34 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: fix build on darwin
-Date: Fri, 13 Mar 2020 01:33:11 +0000
-Message-ID: <82458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: fix build on darwin
+Date: Fri, 13 Mar 2020 01:33:12 +0000
+Message-ID: <82458.patch.0521dc3f1933@nixpkgs.nixlore.dev>
+In-Reply-To: <82458@nixpkgs.nixlore.dev>
+References: <82458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82458/commits/0521dc3f1933f8820b2a62f6e51a0aa6d6673e64
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/82423
-cc: @pmahoney
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82458
-base-commit: 0ba1c4f184d6951fe4d6e07a510a47b1921cdd1e
+ pkgs/top-level/all-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afd3b2f5df89..1fce62cd0586 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25655,7 +25655,10 @@ in
+     buildGoModule = buildGo112Module;
+   };
+ 
+-  inherit (callPackage ../applications/networking/cluster/terraform {})
++  inherit (callPackage ../applications/networking/cluster/terraform {
++    # terraform 0.12 crashes with go1.14 on darwin https://github.com/hashicorp/terraform/issues/24287
++    buildGoPackage = if stdenv.isDarwin then buildGo113Package else buildGoPackage;
++  })
+     terraform_0_11
+     terraform_0_11-full
+     terraform_0_12
