@@ -1,45 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot_pigeonhole: 0.5.9 -> 0.5.10
-Date: Fri, 13 Mar 2020 03:37:46 +0000
-Message-ID: <82463.patch.da5e9d4ab92d@nixpkgs.nixlore.dev>
-In-Reply-To: <82463@nixpkgs.nixlore.dev>
-References: <82463@nixpkgs.nixlore.dev>
+Subject: Could Google Chrome's regular requests to reinstall outdated versions of Chrome be disabled?
+Date: Fri, 13 Mar 2020 03:38:02 +0000
+Message-ID: <82464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82463/commits/da5e9d4ab92d00207133d2281bc83bb2a53d2557
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82464
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+This isn't really a bug, but I can't see any option to make a feature request. Google Chrome in the unstable repositories is currently outdated, which I'm not here to complain about &mdash; the reality is that this will inevitably happen from time to time &mdash; but it is somewhat irritating having Chrome semi-frequently saying through popups that it can't seem to update itself and that I should reinstall Chrome to fix this. Is it possible to fix this through say patching Chrome? Guessing that since Google Chrome is proprietary and provided as binaries this would be tricky at least. 
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 71a5c20dea3d..6b51aea6512e 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.9";
-+  version = "0.5.10";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "01dxidrnmrr2gqggfsgkfxa6ynvyjyw13xw32gi86yqmwnm6inin";
-+    sha256 = "0pk0579ifl3ymfzn505396bsjlg29ykwr7ag8prcbafayg4rrj28";
-   };
- 
-   buildInputs = [ dovecot openssl ];
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = http://pigeonhole.dovecot.org/;
-+    homepage = "http://pigeonhole.dovecot.org/";
-     description = "A sieve plugin for the Dovecot IMAP server";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ rickynils globin ];
+**To Reproduce**
+Steps to reproduce the behaviour:
+1. Install Google Chrome from nixos-unstable (I don't recall this happening with older releases of Chrome) when Chrome happens to be out of date.
+2. Use it for a few hours and note how it sometimes reports such an issue and asks you to reinstall it. This is the pop-up box, it appears in the top right-hand corner of the browser, just below the menu icon:
+![Screenshot_20200313_225718](https://user-images.githubusercontent.com/4717341/76623022-5c79eb00-657e-11ea-803b-8617fd90c8fb.png)
+
+
+**Metadata**
+```bash
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.98, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(fusion809): `"nixos-20.09pre215947.82b54d49066, nixos-unstable"`
+ - channels(root): `"nixos-20.09pre215947.82b54d49066, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos-unstable`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: msteen
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82464
