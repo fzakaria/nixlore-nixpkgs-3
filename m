@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo: allow caller to override CARGO_HTTP_CAINFO
-Date: Fri, 13 Mar 2020 19:31:32 +0000
-Message-ID: <82496.r374560025@nixpkgs.nixlore.dev>
-In-Reply-To: <82496@nixpkgs.nixlore.dev>
-References: <82496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.10.1 -> 0.11.1
+Date: Fri, 13 Mar 2020 19:35:08 +0000
+Message-ID: <82493.merged.1584128108@nixpkgs.nixlore.dev>
+In-Reply-To: <82493@nixpkgs.nixlore.dev>
+References: <82493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82496#pullrequestreview-374560025
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82493
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should be wrapping with cacert at all.
-
-The fixed-output build of `buildRustPackage` that fetches cargo dependencies should probably depend on it directly instead.
+Merged into master as afa1dc69ca3fd2eead2ea0f1e6c37b906837cd58.
