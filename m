@@ -1,17 +1,27 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ams: init at 2.1.2
-Date: Fri, 13 Mar 2020 20:08:09 +0000
-Message-ID: <82291.c598891979@nixpkgs.nixlore.dev>
-In-Reply-To: <82291@nixpkgs.nixlore.dev>
-References: <82291@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 20:14:17 +0000
+Message-ID: <82291.rc392445640@nixpkgs.nixlore.dev>
+In-Reply-To: <82291.rc390677277@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev> <82291.rc390677277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#issuecomment-598891979
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r392445640
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Jon’s suggestions still apply.
+> diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  # From Debian package
+> +  # TODO fetch properly from source, if possible
+> +  patches = [ ./Make-vocoder-module-compatible-to-C-11.patch ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Realtime modular synthesizer for ALSA";
+> +    homepage = http://alsamodular.sourceforge.net;
 
-As far as I know, I addressed them all. Is there anything in particular that I may have missed?
+This one.
