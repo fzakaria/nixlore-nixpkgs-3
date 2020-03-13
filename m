@@ -1,36 +1,38 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helm: 3.1.1 -> 3.1.2
-Date: Fri, 13 Mar 2020 04:57:18 +0000
-Message-ID: <82467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helm: 3.1.1 -> 3.1.2
+Date: Fri, 13 Mar 2020 04:57:19 +0000
+Message-ID: <82467.patch.5a18d2ad5a3e@nixpkgs.nixlore.dev>
+In-Reply-To: <82467@nixpkgs.nixlore.dev>
+References: <82467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82467/commits/5a18d2ad5a3ef5e7c6acd8235541052622fb8528
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/helm/helm/releases/tag/v3.1.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/82467)
+ pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/82467
-base-commit: b7cdf99f36b5663dac88d3f29c489a3dc579de69
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 12e20e9c13b4..88ca9b3da947 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "helm";
+-  version = "3.1.1";
++  version = "3.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "16hbwmgq14g28r9s0ipnpiqlppyh57yrcqcspmj05vrf9jsg5vwj";
++    sha256 = "0pg5cwgyfb4isy2fn233kj3bdn0i8qqp90yzix0khs5maalpnrk1";
+   };
+   modSha256 = "0618zzi4x37ahsrazsr82anghhfva8yaryzb3p5d737p3ixbiyv8";
+ 
