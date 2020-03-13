@@ -1,95 +1,44 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES
-Date: Fri, 13 Mar 2020 00:25:52 +0000
-Message-ID: <82453.patch.d88a7735d29c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Python Add test for NIX_PYTHONPREFIX
+Date: Fri, 13 Mar 2020 00:25:53 +0000
+Message-ID: <82453.patch.05571d3059de@nixpkgs.nixlore.dev>
 In-Reply-To: <82453@nixpkgs.nixlore.dev>
 References: <82453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453/commits/d88a7735d29cf7aeab1753ba4c2efb4654201620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453/commits/05571d3059deeecf5a10d2b85ec6a8f929d3e413
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed in case of `python.buildEnv` to make sure site.PREFIXES
-does not only point to the unwrapped executable prefix.
-
---------------------------------------------------------------------------------
-
-This PR is a story where your valiant hero sets out on a very simple adventure but ends up having to slay dragons, starts questioning his own sanity and finally manages to gain enough knowledge to slay the evil dragon and finally win the proverbial price.
-
-It all started out on sunny spring day with trying to tackle the Nixops plugin infrastructure and make that nice enough to work with.
-
-Our story begins in the shanty town of [NixOps-AWS](https://github.com/nixos/nixops-aws) where [mypy](http://mypy-lang.org/) type checking has not yet been seen.
-
-As our deuteragonist (@grahamc) has made great strides in the capital city of [NixOps](https://github.com/nixos/nixops) our hero wanted to bring this out into the land and let the people rejoice in reliability and a wonderful development experience.
-
-The plugin work itself was straight forward and our hero quickly slayed the first small dragon, at this point things felt good and our hero thought he was going to reach the town of NixOps-AWS very quickly.
-
-But alas! Mypy did not want to go, it said:
-`Cannot find implementation or library stub for module named 'nixops'`
-
-Our hero felt a small sliver of life escape from his body. Things were not going to be so easy.
-
-After some frustration our hero discovered there was a [rule of the land of Python](https://www.python.org/dev/peps/pep-0561/) that governed the import of types into the kingdom, more specificaly a very special document (file) called `py.typed`.
-Things were looking good.
-
-But no, what the law said did not seem to match reality. How could things be so?
-
-After some frustrating debugging our valiant hero thought to himself "Hmm, I wonder if this is simply a Nix idiosyncrasy", and it turns out indeed it was.
-Things that were working in the blessed way of the land of Python (inside a `virtualenv`) were not working the way they were from his home town of Nix (`nix-shell` + `python.withPackages`).
-
-After even more frustrating attempts at reading the mypy documentation and trying to understand how things were supposed to work our hero started questioning his sanity.
-This is where things started to get truly interesting.
-
-Our hero started to use a number of powerful weapons, both forged in the land of Python (pdb) & by the mages of UNIX (printf-style-debugging & strace).
-
-After first trying to slay the dragon simply by `strace` and a keen eye our hero did not spot any weak points.
-Time to break out a more powerful sword (`pdb`) which also did not divulge any secrets about what was wrong.
-
-Our hero went back to the `strace` output and after a fair bit of thought and analysis a pattern started to emerge. Mypy was looking in the wrong place (i.e. not in in the environment created by `python.withPackages` but in the interpreter store path) and our princess was in another castle!
-
-Our hero went to the pub full of old grumpy men giving out the inner workings of the open source universe (Github) and acquired a copy of Mypy.
-He littered the code with print statements & break points.
-After a fierce battle full of blood, sweat & tears he ended up in https://github.com/python/mypy/blob/20f7f2dd71c21bde4d3d99f9ab69bf6670c7fa03/mypy/sitepkgs.py and realised that everything came down to the Python `site` module and more specifically https://docs.python.org/3.7/library/site.html#site.getsitepackages which in turn relies on https://docs.python.org/3.7/library/site.html#site.PREFIXES .
-
-Our hero created a copy of the environment created by `python.withPackages` and manually modified it to confirm his findings, and it turned out it was indeed the case.
-Our hero had damaged the dragon and it was time for a celebration.
-
-He went out and acquired some mead which he ingested while he typed up his story and waited for the dragon to finally die (the commit caused a mass-rebuild, I had to wait for my repro).
-
-In the end all was good in [NixOps-AWS](https://github.com/nixos/nixops-aws)-town and type checks could run. (PR for that incoming tomorrow).
 ---
- pkgs/development/interpreters/python/sitecustomize.py | 4 ++++
- pkgs/development/interpreters/python/wrapper.nix      | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/python/tests.nix            | 1 +
+ pkgs/development/interpreters/python/tests/test_python.py | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-index e03b244dbc04..e59d6070cb6f 100644
---- a/pkgs/development/interpreters/python/sitecustomize.py
-+++ b/pkgs/development/interpreters/python/sitecustomize.py
-@@ -21,6 +21,10 @@ paths = os.environ.pop('NIX_PYTHONPATH', None)
- if paths:
-     functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
- 
-+prefixes = os.environ.pop('NIX_PYTHONPREFIX', None)
-+if prefixes:
-+    site.PREFIXES.extend(prefixes.split(':'))
+diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+index 37fbe6701148..a0f41610723b 100644
+--- a/pkgs/development/interpreters/python/tests.nix
++++ b/pkgs/development/interpreters/python/tests.nix
+@@ -36,6 +36,7 @@ let
+       is_venv = "True";
+       is_nixenv = "False";
+     };
 +
- executable = os.environ.pop('NIX_PYTHONEXECUTABLE', None)
- if 'PYTHONEXECUTABLE' not in os.environ and executable:
-     sys.executable = executable
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index b437584024fe..dffad6b98f5e 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -37,7 +37,7 @@ let
-             if [ -f "$prg" ]; then
-               rm -f "$out/bin/$prg"
-               if [ -x "$prg" ]; then
--                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-+                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-               fi
-             fi
-           done
+     # Venv built using Python Nix environment (python.buildEnv)
+     # TODO: Cannot create venv from a  nix env
+     # Error: Command '['/nix/store/ddc8nqx73pda86ibvhzdmvdsqmwnbjf7-python3-3.7.6-venv/bin/python3.7', '-Im', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+diff --git a/pkgs/development/interpreters/python/tests/test_python.py b/pkgs/development/interpreters/python/tests/test_python.py
+index f631a172ccc6..93aa2bb2b9ef 100644
+--- a/pkgs/development/interpreters/python/tests/test_python.py
++++ b/pkgs/development/interpreters/python/tests/test_python.py
+@@ -35,7 +35,7 @@ class TestCasePython(unittest.TestCase):
+     def test_site_prefix(self):
+         self.assertTrue(sys.prefix in site.PREFIXES)
+ 
+-    @unittest.skipIf(sys.version_info.major==2, "Python 2 does not have base_prefix")
++    @unittest.skipIf(IS_PYPY or sys.version_info.major==2, "Python 2 does not have base_prefix")
+     def test_base_prefix(self):
+         if IS_VENV:
+             self.assertNotEqual(sys.prefix, sys.base_prefix)
