@@ -1,33 +1,72 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "Ingolf Wagner" <contact@ingolf-wagner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navi: init 2.1.1
-Date: Fri, 13 Mar 2020 09:46:35 +0000
-Message-ID: <82476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navi: init 2.1.1
+Date: Fri, 13 Mar 2020 09:46:36 +0000
+Message-ID: <82476.patch.7d6b0f4cfe18@nixpkgs.nixlore.dev>
+In-Reply-To: <82476@nixpkgs.nixlore.dev>
+References: <82476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476/commits/7d6b0f4cfe187af4e99c7f15e35dbb0940e511a9
 X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A nice cheat sheet tool.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82476
-base-commit: 7819588348cf4f9e4a29022632a7c94415279c41
+ pkgs/applications/misc/navi/default.nix | 33 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/applications/misc/navi/default.nix
+
+diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
+new file mode 100644
+index 000000000000..21d506e8f4f2
+--- /dev/null
++++ b/pkgs/applications/misc/navi/default.nix
+@@ -0,0 +1,33 @@
++{ rustPlatform, fetchFromGitHub, stdenv, fzf, makeWrapper, openssl, pkgconfig }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "navi";
++  version = "2.1.1";
++
++  src = fetchFromGitHub {
++    owner = "denisidoro";
++    repo = "navi";
++    rev = "v${version}";
++    sha256 = "1195f7c3ij2mkv0k1h9fwn6jkyjb01w0p6mj2xc39w5f6i0c0hwp";
++  };
++
++  cargoSha256 = "0ks25w0dncaiw3ma05r8jrng3cczancrynnpgdksbvgz49lg3wjw";
++
++  postInstall = ''
++    mkdir -p $out/share/navi/
++    mv shell $out/share/navi/
++
++    wrapProgram "$out/bin/navi" \
++      --suffix "PATH" : "${fzf}/bin"
++  '';
++  buildInputs = [ openssl ];
++  nativeBuildInputs = [ makeWrapper pkgconfig ];
++
++  meta = with stdenv.lib; {
++    description = "An interactive cheatsheet tool for the command-line";
++    homepage = "https://github.com/denisidoro/navi";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ mrVanDalo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20016724d171..296a0abfb4d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5240,6 +5240,8 @@ in
+ 
+   nat-traverse = callPackage ../tools/networking/nat-traverse { };
+ 
++  navi = callPackage ../applications/misc/navi { };
++
+   navilu-font = callPackage ../data/fonts/navilu { stdenv = stdenvNoCC; };
+ 
+   nawk = callPackage ../tools/text/nawk { };
