@@ -1,26 +1,35 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.10.1 -> 0.11.1
-Date: Fri, 13 Mar 2020 18:28:16 +0000
-Message-ID: <82493.r374524085@nixpkgs.nixlore.dev>
-In-Reply-To: <82493@nixpkgs.nixlore.dev>
-References: <82493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra: wrap executables with hydra env vars
+Date: Fri, 13 Mar 2020 19:00:17 +0000
+Message-ID: <82507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82493#pullrequestreview-374524085
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82507
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We already set the relevant env vars in the systemd services. That does
+not help one when executing any of the executables outside a service,
+e.g. when creating a new user.
 
-Change on our side is minor (version bump).
+###### Motivation for this change
 
-Should be good to go, I'll test building and whether binaries start ok locally.
+###### Things done
 
-edit:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- ran locally nix-build -A atlantis https://github.com/r-ryantm/nixpkgs/archive/d5c2e72f8b3d27a5f782fb957be11edb5fd4a72e.tar.gz
-- tested if binaries run (they do)
-
-Reviewed-by: jpotier <jpotier@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82507
+base-commit: c9504b0b682f00e182457b2e467fcfb682e380de
