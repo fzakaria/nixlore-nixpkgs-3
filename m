@@ -1,15 +1,15 @@
 From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 63: glibc-2.27: 2 advisories
-Date: Fri, 13 Mar 2020 09:06:05 +0000
-Message-ID: <57143.c598620450@nixpkgs.nixlore.dev>
-In-Reply-To: <57143@nixpkgs.nixlore.dev>
-References: <57143@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 63: gnome-keyring-3.28.2: 1 advisory
+Date: Fri, 13 Mar 2020 09:07:34 +0000
+Message-ID: <57144.c598621073@nixpkgs.nixlore.dev>
+In-Reply-To: <57144@nixpkgs.nixlore.dev>
+References: <57144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57143#issuecomment-598620450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/57144#issuecomment-598621073
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsolete. 19.03 is EOL. Can be closed.
+Same comment as in #55387: upstream is not going to fix this, disagrees that this is a problem. I think we should close this.
