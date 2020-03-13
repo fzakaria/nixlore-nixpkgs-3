@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Now builds on darwin
-Date: Sat, 30 Nov 2019 19:09:16 +0000
-Message-ID: <16078.c560012811@nixpkgs.nixlore.dev>
-In-Reply-To: <16078@nixpkgs.nixlore.dev>
-References: <16078@nixpkgs.nixlore.dev>
+Subject: Re: referencing /dev/disk/by-partuuid/... in postBootCommands hangs after systemd updated from 220 to 225
+Date: Fri, 13 Mar 2020 23:52:56 +0000
+Message-ID: <16460.c598976028@nixpkgs.nixlore.dev>
+In-Reply-To: <16460@nixpkgs.nixlore.dev>
+References: <16460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16078#issuecomment-560012811
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16460#issuecomment-598976028
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/apachehttpd-php-missing-php-modules-directory-might-be-a-darwin-issue/4972/7
+As we're way after 225 and I'm not sure if someone will be able to build a recent NixOS with systemd v220 for testing purposes, so do you have a simple configuration for a VM (or a physical machine) to reproduce?
