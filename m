@@ -1,25 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Checked maintainers
-Date: Fri, 13 Mar 2020 13:00:22 +0000
-Message-ID: <82461.rc392212046@nixpkgs.nixlore.dev>
-In-Reply-To: <82461.rc392178468@nixpkgs.nixlore.dev>
-References: <82461@nixpkgs.nixlore.dev> <82461.rc392178468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: Remove kevincox as maintainer.
+Date: Fri, 13 Mar 2020 13:00:58 +0000
+Message-ID: <82160.c598708003@nixpkgs.nixlore.dev>
+In-Reply-To: <82160@nixpkgs.nixlore.dev>
+References: <82160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82461#discussion_r392212046
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82160#issuecomment-598708003
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -93,7 +93,10 @@ rec {
->              res set._definedNames
->          else
->            res;
-> -      result = { inherit options config; };
-> +      result = {
-> +        inherit options;
-> +        config = removeAttrs config [ "_module" ];
-
-E.g. we could add `_moduleArgs = mkOption { default = config._module.args; internal = true; }` in a NixOS module
+I've squashed the two commits so the description is reasonable.
