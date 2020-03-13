@@ -1,17 +1,20 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 78: libarchive-3.4.0: 1 advisory
-Date: Thu, 12 Mar 2020 20:02:28 +0000
-Message-ID: <75501.c598387592@nixpkgs.nixlore.dev>
-In-Reply-To: <75501@nixpkgs.nixlore.dev>
-References: <75501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mmh: init at 0.4
+Date: Fri, 13 Mar 2020 02:16:25 +0000
+Message-ID: <75312.c598515236@nixpkgs.nixlore.dev>
+In-Reply-To: <75312@nixpkgs.nixlore.dev>
+References: <75312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75501#issuecomment-598387592
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75312#issuecomment-598515236
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* nixos-unstable: libarchive-3.4.2 - unaffected
-* nixos-20.03: libarchive-3.4.1 - unaffected but has [CVE-2020-9308](https://nvd.nist.gov/vuln/detail/CVE-2020-9308) CVSSv3=8.8 -> #82433
-* nixos-19.09: libarchive-3.4.0 - affected, is it worth it to backport 3.4.2?
+@veprbl Update:
+
+ 1. packaged git snapshot (mmh-0.4 -> mmh-unstable-2019-09-08)
+ 2. dropped all patches
+ 3. marked as broken on darwin (I take your word, but where do I see it myself?)
+4. updated key in maintainers list
