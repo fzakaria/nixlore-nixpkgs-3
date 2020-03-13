@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afl: Fix afl-qemu build by applying patches for glibc-2.30
-Date: Fri, 13 Mar 2020 20:39:05 +0000
-Message-ID: <82470.r374606503@nixpkgs.nixlore.dev>
-In-Reply-To: <82470@nixpkgs.nixlore.dev>
-References: <82470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ams: init at 2.1.2
+Date: Fri, 13 Mar 2020 20:44:32 +0000
+Message-ID: <82291.c598903789@nixpkgs.nixlore.dev>
+In-Reply-To: <82291@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82470#pullrequestreview-374606503
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#issuecomment-598903789
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+I hope this nails it. Sorry for all the bother!
