@@ -1,15 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Fri, 13 Mar 2020 11:08:07 +0000
-Message-ID: <82192.c598669829@nixpkgs.nixlore.dev>
-In-Reply-To: <82192@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwarf-fortress: 0.47.02 -> 0.47.04
+Date: Fri, 13 Mar 2020 11:21:01 +0000
+Message-ID: <82431.c598674304@nixpkgs.nixlore.dev>
+In-Reply-To: <82431@nixpkgs.nixlore.dev>
+References: <82431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-598669829
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82431#issuecomment-598674304
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm yes indeed I was looking at the old one. It would be nice to also have an option for the config.xml file
+LGTM :+1:
