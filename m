@@ -1,14 +1,21 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES
-Date: Fri, 13 Mar 2020 00:25:51 +0000
-Message-ID: <82453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES
+Date: Fri, 13 Mar 2020 00:25:52 +0000
+Message-ID: <82453.patch.d88a7735d29c@nixpkgs.nixlore.dev>
+In-Reply-To: <82453@nixpkgs.nixlore.dev>
+References: <82453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453/commits/d88a7735d29cf7aeab1753ba4c2efb4654201620
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+This is needed in case of `python.buildEnv` to make sure site.PREFIXES
+does not only point to the unwrapped executable prefix.
+
+--------------------------------------------------------------------------------
 
 This PR is a story where your valiant hero sets out on a very simple adventure but ends up having to slay dragons, starts questioning his own sanity and finally manages to gain enough knowledge to slay the evil dragon and finally win the proverbial price.
 
@@ -52,29 +59,37 @@ Our hero had damaged the dragon and it was time for a celebration.
 
 He went out and acquired some mead which he ingested while he typed up his story and waited for the dragon to finally die (the commit caused a mass-rebuild, I had to wait for my repro).
 
-Finally the dragon had been slayed.
 In the end all was good in [NixOps-AWS](https://github.com/nixos/nixops-aws)-town and type checks could run. (PR for that incoming tomorrow).
-
-###### Motivation for this change
-This is needed in case of `python.buildEnv` to make sure site.PREFIXES
-does not only point to the unwrapped executable prefix.
-
-A minimal test case is published at https://github.com/adisbladis/nixpkgs/commit/174bd428da98753e8f8369a0bbe15a58d3873151.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82453
-base-commit: 3be1ae971da4b799b33cab7d73e8c7524f4ec1f2
+ pkgs/development/interpreters/python/sitecustomize.py | 4 ++++
+ pkgs/development/interpreters/python/wrapper.nix      | 2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
+index e03b244dbc04..e59d6070cb6f 100644
+--- a/pkgs/development/interpreters/python/sitecustomize.py
++++ b/pkgs/development/interpreters/python/sitecustomize.py
+@@ -21,6 +21,10 @@ paths = os.environ.pop('NIX_PYTHONPATH', None)
+ if paths:
+     functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
+ 
++prefixes = os.environ.pop('NIX_PYTHONPREFIX', None)
++if prefixes:
++    site.PREFIXES.extend(prefixes.split(':'))
++
+ executable = os.environ.pop('NIX_PYTHONEXECUTABLE', None)
+ if 'PYTHONEXECUTABLE' not in os.environ and executable:
+     sys.executable = executable
+diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+index b437584024fe..dffad6b98f5e 100644
+--- a/pkgs/development/interpreters/python/wrapper.nix
++++ b/pkgs/development/interpreters/python/wrapper.nix
+@@ -37,7 +37,7 @@ let
+             if [ -f "$prg" ]; then
+               rm -f "$out/bin/$prg"
+               if [ -x "$prg" ]; then
+-                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
++                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
+               fi
+             fi
+           done
