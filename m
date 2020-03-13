@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing LibLUV dependency for most recent neovim versions
-Date: Thu, 05 Mar 2020 08:22:47 +0000
-Message-ID: <64400.c595092000@nixpkgs.nixlore.dev>
-In-Reply-To: <64400@nixpkgs.nixlore.dev>
-References: <64400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubico-piv-tool: support Apple PCSC, enable by default
+Date: Fri, 13 Mar 2020 13:34:06 +0000
+Message-ID: <64114.merged.1584106446@nixpkgs.nixlore.dev>
+In-Reply-To: <64114@nixpkgs.nixlore.dev>
+References: <64114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64400#issuecomment-595092000
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64114
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Except for darwin there's now a different (yet similar) error after solving that one; see https://hydra.nixos.org/job/nixpkgs/trunk/neovim-unwrapped.x86_64-darwin
+Merged into master as 43d1c44e49cc6261c06abd418056fcbdf31ea6cd.
