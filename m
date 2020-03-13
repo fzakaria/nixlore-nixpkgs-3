@@ -1,15 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundtracker: init at 1.0.0.1
-Date: Fri, 13 Mar 2020 12:56:43 +0000
-Message-ID: <82057.c598706465@nixpkgs.nixlore.dev>
-In-Reply-To: <82057@nixpkgs.nixlore.dev>
-References: <82057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Checked maintainers
+Date: Fri, 13 Mar 2020 13:00:22 +0000
+Message-ID: <82461.rc392212046@nixpkgs.nixlore.dev>
+In-Reply-To: <82461.rc392178468@nixpkgs.nixlore.dev>
+References: <82461@nixpkgs.nixlore.dev> <82461.rc392178468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82057#issuecomment-598706465
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82461#discussion_r392212046
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @veprbl. I have no idea why that would happen (the `-I` is there), so I marked it as broken for darwin.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -93,7 +93,10 @@ rec {
+>              res set._definedNames
+>          else
+>            res;
+> -      result = { inherit options config; };
+> +      result = {
+> +        inherit options;
+> +        config = removeAttrs config [ "_module" ];
+
+E.g. we could add `_moduleArgs = mkOption { default = config._module.args; internal = true; }` in a NixOS module
