@@ -1,19 +1,15 @@
-From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.2 -> 2020.3
-Date: Fri, 13 Mar 2020 14:37:48 +0000
-Message-ID: <80721.r374351646@nixpkgs.nixlore.dev>
-In-Reply-To: <80721@nixpkgs.nixlore.dev>
-References: <80721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: add a debug-output to a few packages
+Date: Fri, 13 Mar 2020 18:42:23 +0000
+Message-ID: <80751.c598862452@nixpkgs.nixlore.dev>
+In-Reply-To: <80751@nixpkgs.nixlore.dev>
+References: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80721#pullrequestreview-374351646
-X-GitHub-Login: jD91mZM2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751#issuecomment-598862452
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nothing seems broken so far, good to merge!
-
-Reviewed-by: jD91mZM2 <jD91mZM2@users.noreply.github.com>
+I don't think this is a good idea. It's one thing to provide debug symbols for some widely used libraries (e.g. Qt), but who really needs debug symbols for `htop`?
