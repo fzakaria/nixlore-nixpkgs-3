@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate: only link build deps into build script
-Date: Fri, 13 Mar 2020 09:54:58 +0000
-Message-ID: <82404.c598641290@nixpkgs.nixlore.dev>
-In-Reply-To: <82404@nixpkgs.nixlore.dev>
-References: <82404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
+Date: Fri, 13 Mar 2020 10:00:52 +0000
+Message-ID: <82192.c598643686@nixpkgs.nixlore.dev>
+In-Reply-To: <82192@nixpkgs.nixlore.dev>
+References: <82192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82404#issuecomment-598641290
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-598643686
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Comments look fine. I had two more minor remarks.
+@rissson what do you mean, I rewrote it from scratch? :D
