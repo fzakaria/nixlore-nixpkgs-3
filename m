@@ -1,17 +1,33 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
-Date: Fri, 13 Mar 2020 13:06:21 +0000
-Message-ID: <82377.c598710169@nixpkgs.nixlore.dev>
-In-Reply-To: <82377@nixpkgs.nixlore.dev>
-References: <82377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundtracker: init at 1.0.0.1
+Date: Fri, 13 Mar 2020 13:21:04 +0000
+Message-ID: <82057.rc392222590@nixpkgs.nixlore.dev>
+In-Reply-To: <82057.rc391757638@nixpkgs.nixlore.dev>
+References: <82057@nixpkgs.nixlore.dev> <82057.rc391757638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82377#issuecomment-598710169
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82057#discussion_r392222590
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, given that this is fixed in gtk, and it's hard to backport the needed fixes, it probably makes sense to merge this as is, and deal with any fallout. Breaking a few themes isn't that big of a deal.
+> diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +, gtk2
+> +, alsaLib
+> +, SDL
+> +, jack2
+> +, goocanvas # graphical envelope editing
+> +}:
+> +
+> +with stdenv.lib; stdenv.mkDerivation rec {
 
-I guess the main issue could be broken builds on hydra which consumes too much resources. So we should watch out for that and mark offending derivations as broken.
+Tested without this change. This should work (untested):
+
+```suggestion
+let inherit (stdenv.lib) optionals; in
+
+stdenv.mkDerivation rec {
+```
