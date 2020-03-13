@@ -1,33 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.21.0 -> 0.21.0-1
-Date: Fri, 13 Mar 2020 00:38:35 +0000
-Message-ID: <82454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: 0.21.0 -> 0.21.0-1
+Date: Fri, 13 Mar 2020 00:38:36 +0000
+Message-ID: <82454.patch.179aa6ec04be@nixpkgs.nixlore.dev>
+In-Reply-To: <82454@nixpkgs.nixlore.dev>
+References: <82454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82454/commits/179aa6ec04bedcf922088be4b07d9c526e90aa90
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/compare/0.21.0...0.21.0-1
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82454
-base-commit: 6d14bac04845951be7d7231cd33edd8d47545635
+ pkgs/tools/misc/fzf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 740b600cdb3e..d337731888fd 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "fzf";
+-  version = "0.21.0";
++  version = "0.21.0-1";
+ 
+   src = fetchFromGitHub {
+     owner = "junegunn";
+     repo = pname;
+     rev = version;
+-    sha256 = "0s52mq64r44dh7wwc4h96xhhbxf000dr96nim0g0dcmkmnm2p8gv";
++    sha256 = "1d4bwcmjirwkkv0m01sx9rxp01iik57iy54zxhdkkz842pxlr2xv";
+   };
+ 
+   modSha256 = "16bb0a9z49jqhh9lmq8rvl7x9vh79mi4ygkb9sm04g41g5z6ag1s";
