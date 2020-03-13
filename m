@@ -1,95 +1,105 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.thinc: 7.3.1 -> 7.4.0
-Date: Fri, 13 Mar 2020 14:45:18 +0000
-Message-ID: <82490.patch.648e47db638d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.spacy: 2.2.3 -> 2.2.4
+Date: Fri, 13 Mar 2020 14:45:19 +0000
+Message-ID: <82490.patch.db78162d8edf@nixpkgs.nixlore.dev>
 In-Reply-To: <82490@nixpkgs.nixlore.dev>
 References: <82490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82490/commits/648e47db638d37f7366d5d92f31bcc506fd00122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82490/commits/db78162d8edf09150725a8eed33c4ae8a7040405
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove old stale propagatedBuildInputs.
----
- .../python-modules/thinc/default.nix          | 40 +++++++------------
- 1 file changed, 15 insertions(+), 25 deletions(-)
+Changelog:
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index c8a6b5efe844..c12a00c011ff 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -4,35 +4,30 @@
+https://github.com/explosion/spaCy/releases/tag/v2.2.4
+
+Also remove some unused propagatedBuildInputs.
+---
+ .../python-modules/spacy/default.nix          | 52 +++++++------------
+ 1 file changed, 20 insertions(+), 32 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index e35ea517bf13..beee4a186c9e 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -3,57 +3,45 @@
  , fetchPypi
  , pythonOlder
  , pytest
--, cython
+-, preshed
+-, ftfy
+-, numpy
 +, blis
 +, catalogue
- , cymem
-+, cython
- , darwin
--, msgpack-numpy
--, msgpack
--, preshed
--, numpy
-+, hypothesis
-+, mock
++, cymem
++, jsonschema
  , murmurhash
 +, numpy
- , pathlib
--, hypothesis
--, tqdm
--, cytoolz
++, pathlib
  , plac
--, six
--, mock
--, wrapt
+-, ujson
 -, dill
--, blis
 +, preshed
- , srsly
-+, tqdm
+ , requests
++, setuptools
++, srsly
+ , thinc
+-, regex
+-, cymem
+-, pathlib
+-, msgpack
+-, msgpack-numpy
+-, jsonschema
+-, blis
  , wasabi
+-, srsly
+-, catalogue
+-, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "thinc";
--  version = "7.3.1";
-+  version = "7.4.0";
+   pname = "spacy";
+-  version = "2.2.3";
++  version = "2.2.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1f9bg7iyhwnk8jfras8d4wzq0ypn5na0bdbwkl7y2mr06yrdd0ff";
-+    sha256 = "1f2qpjb8nfdklqp3vf6m36bklydlnr8y8v207p8d2gmapzhrngjj";
+-    sha256 = "0shfjk6nhm6gzp5p88pz5k7bkg5dr3x9yvandkayqb2vsvkwj50x";
++    sha256 = "1fgm1zlw8mjhmk64skxs79ymhcningml13y9c9fy7rj1b1yadwzh";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-@@ -41,20 +36,15 @@ buildPythonPackage rec {
- 
    propagatedBuildInputs = [
-    blis
--   cython
+-   numpy
+-   murmurhash
++   blis
 +   catalogue
     cymem
--   msgpack-numpy
--   msgpack
 -   preshed
--   numpy
-+   cython
-    murmurhash
--   tqdm
--   cytoolz
+-   thinc
++   jsonschema
++   murmurhash
 +   numpy
     plac
--   six
-+   preshed
-    srsly
--   wrapt
+-   ujson
 -   dill
-+   tqdm
-    wasabi
++   preshed
+    requests
+-   regex
+-   ftfy
+-   msgpack
+-   msgpack-numpy
+-   jsonschema
+-   blis
+-   wasabi
+-   srsly
+-   catalogue
+    setuptools
++   srsly
++   thinc
++   wasabi
    ] ++ lib.optional (pythonOlder "3.4") pathlib;
  
+   checkInputs = [
