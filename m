@@ -1,24 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Fri, 13 Mar 2020 15:03:24 +0000
-Message-ID: <82462.c598763687@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: fix wrong capitalization of githubId
+Date: Fri, 13 Mar 2020 16:08:02 +0000
+Message-ID: <82446.c598798286@nixpkgs.nixlore.dev>
+In-Reply-To: <82446@nixpkgs.nixlore.dev>
+References: <82446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-598763687
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82446#issuecomment-598798286
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to add this to my config for wifi to work:
-
-```
-  boot.extraModprobeConfig = ''
-    options cfg80211 ieee80211_regdom="${regDom}"
-  '';
-  hardware.firmware = [ pkgs.wireless-regdb ];
-```
-
-where regDom is your 2 letter country code (US for the United States).
+:+1: my bad
