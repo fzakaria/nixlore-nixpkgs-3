@@ -1,27 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Fri, 13 Mar 2020 19:40:19 +0000
-Message-ID: <80931.rc392432532@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc392424133@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc392424133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: add a debug-output to a few packages
+Date: Fri, 13 Mar 2020 23:16:03 +0000
+Message-ID: <80751.c598969049@nixpkgs.nixlore.dev>
+In-Reply-To: <80751@nixpkgs.nixlore.dev>
+References: <80751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r392432532
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751#issuecomment-598969049
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    };
-> +
-> +    settings = mkOption {
-> +      type =
-> +      let atom = oneOf [ str int bool ];
-> +      in attrsOf (coercedTo atom toList (listOf atom));
-> +      example = literalExample ''
-> +        settings = {
+@edolstra so your main issue with this is that `htop` (and similar pkgs in here) aren't something you usually need to debug?
 
-Ah no it shouldn't
+The main purpose here is that I wanted to add debug symbols to a few packages I frequently use to be able to easily debug e.g. core-dumps. But I agree that this list is fairly arbitrary and we may want to select a few more (or different) packages.
+
+But may I ask if there's any reason not to enable a `debug`-output on (more or less) every derivation in `nixpkgs`? Being able to load debug-symbols for a (possibly broken) package (if needed) from the binary cache is IMHO an incredible useful feature :)
