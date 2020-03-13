@@ -1,39 +1,33 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "kevinastock" <kevinastock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elastix: enable tests
-Date: Fri, 13 Mar 2020 15:20:06 +0000
-Message-ID: <82495.patch.f60ce6aaa234@nixpkgs.nixlore.dev>
-In-Reply-To: <82495@nixpkgs.nixlore.dev>
-References: <82495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo: allow caller to override CARGO_HTTP_CAINFO
+Date: Fri, 13 Mar 2020 15:30:14 +0000
+Message-ID: <82496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82495/commits/f60ce6aaa23454d8cd243432a522cecf916637c1
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82496
+X-GitHub-Login: kevinastock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/biology/elastix/default.nix          | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
-index ab5f047c1b06..c5c0585ddb75 100644
---- a/pkgs/development/libraries/science/biology/elastix/default.nix
-+++ b/pkgs/development/libraries/science/biology/elastix/default.nix
-@@ -10,9 +10,16 @@ stdenv.mkDerivation rec {
-     rev    = version;
-     sha256 = "1zrl7rz4lwsx88b2shnl985f3a97lmp4ksbd437h9y0hfjq8l0lj";
-   };
-+
-   nativeBuildInputs = [ cmake python3 ];
-   buildInputs = [ itk ];
- 
-+  doCheck = true;
-+
-+  preCheck = "
-+    export LD_LIBRARY_PATH=$(pwd)/bin
-+  ";
-+
-   meta = with stdenv.lib; {
-     homepage = http://elastix.isi.uu.nl/;
-     description = "Image registration toolkit based on ITK";
+Currently there seems to be no way to supply cargo with self signed certificates, this allows the user to set the environment variable that cargo uses to find cainfo.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82496
+base-commit: f6e3f896c35e80dd8e0b087f38a2cb02d5357c38
