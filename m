@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] bluez: apply patches for CVE-2020-0556
-Date: Fri, 13 Mar 2020 00:00:02 +0000
-Message-ID: <82449.r373972738@nixpkgs.nixlore.dev>
-In-Reply-To: <82449@nixpkgs.nixlore.dev>
-References: <82449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/graphite: delete.
+Date: Fri, 13 Mar 2020 00:00:54 +0000
+Message-ID: <82371.c598483741@nixpkgs.nixlore.dev>
+In-Reply-To: <82371@nixpkgs.nixlore.dev>
+References: <82371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82449#pullrequestreview-373972738
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82371#issuecomment-598483741
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this might not be as easy to backport see ofborg, has issue with `enableWiimote` option
+If possible, I think continuity is better than delete+add. I can wait a couple of days for you to upgrade Graphite, and then I can rework this PR to just delete the EOL Nix packages and not Graphite. Sounds good?
