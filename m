@@ -1,90 +1,95 @@
 From: "Matt Snider" <matt.snider@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/home-assistant: add tests to ensure config is properly generated
-Date: Fri, 13 Mar 2020 11:08:39 +0000
-Message-ID: <82480.patch.aa25cf7517fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/home-assistant: fix bug #82076, change default config behaviour
+Date: Fri, 13 Mar 2020 11:08:40 +0000
+Message-ID: <82480.patch.e3a1dfb79054@nixpkgs.nixlore.dev>
 In-Reply-To: <82480@nixpkgs.nixlore.dev>
 References: <82480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82480/commits/aa25cf7517fb7fe6ffcf59d4598fd09845ce6bb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82480/commits/e3a1dfb79054ece99a083512e01a24e0d8549903
 X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/home-assistant-config.nix | 65 +++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 nixos/tests/home-assistant-config.nix
+If the `config` option is not set, the `port` option has no effect. This
+is caused by the condition `cfg.config != null` not passing, resulting
+in the default `configuration.yaml` file not being overwritten.
 
-diff --git a/nixos/tests/home-assistant-config.nix b/nixos/tests/home-assistant-config.nix
-new file mode 100644
-index 000000000000..752066c3f9ff
---- /dev/null
-+++ b/nixos/tests/home-assistant-config.nix
-@@ -0,0 +1,65 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+let
-+  configDir = "/var/lib/hass";
-+  configFile = "${configDir}/configuration.yaml";
-+  port = 4000;
-+
-+  mkHass = { machineAttrs ? {}, hassAttrs ? {} }:
-+      { pkgs, ... }:
-+      {
-+        services.home-assistant = {
-+          inherit configDir port;
-+          enable = true;
-+        } // hassAttrs;
-+      } // machineAttrs;
-+in {
-+  name = "home-assistant-config";
-+
-+  nodes = {
-+    hassMinimal = mkHass {};
-+
-+    hassTimeZone = mkHass {
-+      machineAttrs = { time.timeZone = "UTC"; };
-+    };
-+
-+    hassNoDefault = mkHass {
-+      hassAttrs = { applyDefaultConfig = false; };
-+    };
-+  };
-+
-+  testScript = let
-+    portStr = toString port;
-+  in ''
-+    start_all()
-+
-+
-+    def check_availability(hass):
-+        hass.wait_for_unit("home-assistant.service")
-+        with subtest("Check that Home Assistant can be reached via port ${portStr}"):
-+            hass.wait_for_open_port(${portStr})
-+            hass.succeed("curl --fail http://localhost:${portStr}")
-+
-+
-+    check_availability(hassMinimal)
-+    with subtest("Check that port is set"):
-+        config = hassMinimal.succeed("cat ${configFile}")
-+        assert "server_port: ${portStr}" in config
-+
-+    check_availability(hassTimeZone)
-+    with subtest("Check that default_config, port and time_zone are set"):
-+        config = hassTimeZone.succeed("cat ${configFile}")
-+        assert "server_port: ${portStr}" in config
-+        assert "time_zone: UTC" in config
-+
-+    hassNoDefault.wait_for_unit("home-assistant.service")
-+
-+    with subtest("Check that server port is not set"):
-+        config = hassNoDefault.succeed("cat ${configFile}")
-+        assert "server_port: ${portStr}" not in config
-+
-+    # It cannot be reached because defaults (i.e. http.server_port, frontend) are not set
-+    with subtest("Check that Home Assistant cannot be reached via port ${portStr}"):
-+        hassNoDefault.wait_for_closed_port(${portStr})
-+  '';
-+})
+If `time.timeZone` isn't set, it also appears to cause home-assistant to
+error out.
+
+Another issue is that the `defaultConfig` doesn't currently set `frontend`
+which means in the minimal setup with just `port` set, we still won't be able
+to reach the frontend.
+---
+ .../modules/services/misc/home-assistant.nix  | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
+index 86033d02bf3f..27a3a680b257 100644
+--- a/nixos/modules/services/misc/home-assistant.nix
++++ b/nixos/modules/services/misc/home-assistant.nix
+@@ -5,10 +5,12 @@ with lib;
+ let
+   cfg = config.services.home-assistant;
+ 
+-  # cfg.config != null can be assumed here
++  # Combined config
++  hassConfig = recursiveUpdate
++    (optionalAttrs cfg.applyDefaultConfig defaultConfig)
++    (optionalAttrs (cfg.config != null) cfg.config);
+   configJSON = pkgs.writeText "configuration.json"
+-    (builtins.toJSON (if cfg.applyDefaultConfig then
+-    (recursiveUpdate defaultConfig cfg.config) else cfg.config));
++    (builtins.toJSON hassConfig);
+   configFile = pkgs.runCommand "configuration.yaml" { preferLocalBuild = true; } ''
+     ${pkgs.remarshal}/bin/json2yaml -i ${configJSON} -o $out
+     # Hack to support secrets, that are encoded as custom yaml objects,
+@@ -40,11 +42,11 @@ let
+   #   platform = "mqtt";
+   #   ...
+   # } ];
+-  useComponentPlatform = component: elem component (usedPlatforms cfg.config);
++  useComponentPlatform = component: elem component (usedPlatforms hassConfig);
+ 
+   # Returns whether component is used in config
+   useComponent = component:
+-    hasAttrByPath (splitString "." component) cfg.config
++    hasAttrByPath (splitString "." component) hassConfig
+     || useComponentPlatform component;
+ 
+   # List of components used in config
+@@ -56,8 +58,10 @@ let
+ 
+   # If you are changing this, please update the description in applyDefaultConfig
+   defaultConfig = {
+-    homeassistant.time_zone = config.time.timeZone;
++    frontend = {};
+     http.server_port = cfg.port;
++  } // optionalAttrs (config.time.timeZone != null) {
++    homeassistant.time_zone = config.time.timeZone;
+   } // optionalAttrs (cfg.lovelaceConfig != null) {
+     lovelace.mode = "yaml";
+   };
+@@ -87,10 +91,9 @@ in {
+         Setting this option enables a few configuration options for HA based on NixOS configuration (such as time zone) to avoid having to manually specify configuration we already have.
+         </para>
+         <para>
+-        Currently one side effect of enabling this is that the <literal>http</literal> component will be enabled.
++        Currently one side effect of enabling this is that the <literal>http</literal> and <literal>frontend</literal> components will be enabled.
+         </para>
+         <para>
+-        This only takes effect if <literal>config != null</literal> in order to ensure that a manually managed <filename>configuration.yaml</filename> is not overwritten.
+       '';
+     };
+ 
+@@ -225,7 +228,7 @@ in {
+     systemd.services.home-assistant = {
+       description = "Home Assistant";
+       after = [ "network.target" ];
+-      preStart = optionalString (cfg.config != null) (if cfg.configWritable then ''
++      preStart = (if cfg.configWritable then ''
+         cp --no-preserve=mode ${configFile} "${cfg.configDir}/configuration.yaml"
+       '' else ''
+         rm -f "${cfg.configDir}/configuration.yaml"
