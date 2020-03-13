@@ -1,34 +1,40 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] lib/tests/modules.sh: Don't depend on $PWD
-Date: Fri, 13 Mar 2020 02:14:41 +0000
-Message-ID: <82461.patch.0bc7f3440a35@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] lib/tests/release.nix: Avoid importing nixpkgs into the store
+Date: Fri, 13 Mar 2020 02:14:42 +0000
+Message-ID: <82461.patch.a90d8de242c5@nixpkgs.nixlore.dev>
 In-Reply-To: <82461@nixpkgs.nixlore.dev>
 References: <82461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82461/commits/0bc7f3440a35c318a2309f10627daa4f41029ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82461/commits/a90d8de242c5124a82302df7628ec9c4fb55bb75
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Improves build time by about a factor of two on my system
 ---
- lib/tests/modules.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ lib/tests/release.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index e81cf016ee9a..6258244457aa 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -3,7 +3,10 @@
- # This script is used to test that the module system is working as expected.
- # By default it test the version of nixpkgs which is defined in the NIX_PATH.
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 069c015d783a..6b3a1e794b72 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -1,4 +1,4 @@
+-{ pkgs ? import ((import ../.).cleanSource ../..) {} }:
++{ pkgs ? import ../.. {} }:
  
--cd ./modules
-+# https://stackoverflow.com/a/246128/6605742
-+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-+
-+cd "$DIR"/modules
+ pkgs.runCommandNoCC "nixpkgs-lib-tests" {
+   buildInputs = [ pkgs.nix (import ./check-eval.nix) ];
+@@ -17,8 +17,8 @@ pkgs.runCommandNoCC "nixpkgs-lib-tests" {
+     cacheDir=$TEST_ROOT/binary-cache
+     nix-store --init
  
- pass=0
- fail=0
+-    cd ${pkgs.path}/lib/tests
+-    bash ./modules.sh
++    cp -r ${../.} lib
++    bash lib/tests/modules.sh
+ 
+     touch $out
+ ''
