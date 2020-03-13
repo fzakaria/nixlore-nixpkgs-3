@@ -1,19 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navi: init 2.1.1
-Date: Fri, 13 Mar 2020 23:03:54 +0000
-Message-ID: <82476.rc392521783@nixpkgs.nixlore.dev>
-In-Reply-To: <82476.patch.7d6b0f4cfe18@nixpkgs.nixlore.dev>
-References: <82476@nixpkgs.nixlore.dev> <82476.patch.7d6b0f4cfe18@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 23:04:04 +0000
+Message-ID: <82476.r374660848@nixpkgs.nixlore.dev>
+In-Reply-To: <82476@nixpkgs.nixlore.dev>
+References: <82476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476#discussion_r392521783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476#pullrequestreview-374660848
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
-> @@ -0,0 +1,36 @@
-> +{ rustPlatform, fetchFromGitHub, stdenv, fzf, makeWrapper, ... }:
-
-Might as well take `lib` as an argument directly instead of `stdenv`, since that’s all it’s used for.
+Changes requested.
