@@ -1,29 +1,37 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tpm2: init
-Date: Fri, 13 Mar 2020 13:51:29 +0000
-Message-ID: <72029.rc392239654@nixpkgs.nixlore.dev>
-In-Reply-To: <72029.rc374942174@nixpkgs.nixlore.dev>
-References: <72029@nixpkgs.nixlore.dev> <72029.rc374942174@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 15:13:18 +0000
+Message-ID: <72029.rc392289933@nixpkgs.nixlore.dev>
+In-Reply-To: <72029.patch.156b879c2e58@nixpkgs.nixlore.dev>
+References: <72029@nixpkgs.nixlore.dev> <72029.patch.156b879c2e58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r392239654
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72029#discussion_r392289933
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/security/tpm2.nix b/nixos/modules/security/tpm2.nix
-> @@ -0,0 +1,162 @@
+> @@ -0,0 +1,175 @@
 > [...]
-> +      '';
-> +      type = lib.types.submodule ({
-> +        options = {
-> +          enable = lib.mkEnableOption "common TPM2 TCTI environment variables";
 > +
-> +          name = lib.mkOption {
-> +            description = "The name of the TCTI, e.g. tabrmd or device";
-> +            type = with lib.types; nullOr (enum [ "tabrmd" "device" ] );
+> +in {
+> +  options.security.tpm2 = {
+> +    enable = lib.mkEnableOption "Trusted Platform Module 2 support";
+> +
+> +    tssUser = lib.mkOption {
+> +      description = "Name of the tpm device-owner and service user, set if " +
+> +                    "applyUdevRules is set";
 
-> Like do you need to set `abrmd.enable` if this is set to `tabrmd`?
+This formatting is very unconventional, you can just use
+```nix
+{
+  description = ''
+    Name of the ...
+    applyUdevRules
+  '';
+}
+```
 
-Ultimately that would make sense in most scenarios, but I'd deliberately not couple the environment variables to the running daemon. Setting the environment variables is a method of overriding the automatic TCTI detection of many programs and I'm actively running the userspace resource manager for development while using the device (kernel resource manager) TCTI for everything else.
+Same for all the other places
