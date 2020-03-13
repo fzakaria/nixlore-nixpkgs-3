@@ -1,30 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pysolfc: 2.6.4 -> 2.8.0
-Date: Fri, 13 Mar 2020 04:37:15 +0000
-Message-ID: <82183.rc392026817@nixpkgs.nixlore.dev>
-In-Reply-To: <82183.patch.98358f42bdc1@nixpkgs.nixlore.dev>
-References: <82183@nixpkgs.nixlore.dev> <82183.patch.98358f42bdc1@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 04:37:34 +0000
+Message-ID: <82183.rc392026861@nixpkgs.nixlore.dev>
+In-Reply-To: <82183.patch.bf11b51df635@nixpkgs.nixlore.dev>
+References: <82183@nixpkgs.nixlore.dev> <82183.patch.bf11b51df635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183#discussion_r392026817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82183#discussion_r392026861
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysol_cards/default.nix b/pkgs/development/python-modules/pysol_cards/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/python-modules/pycotap/default.nix b/pkgs/development/python-modules/pycotap/default.nix
+> @@ -0,0 +1,19 @@
 > [...]
-> +  propagatedBuildInputs = with python.pkgs; [ pbr random2 six ];
 > +
-> +  ## Need to fix test deps, relies on stestr and a few other packages that aren't available on nixpkgs
-> +  #checkInputs = with python.pkgs; [ pbr testtools stestr ];
-> +  doCheck = false;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "f938ecd4931ccd19d9598fb633d5eabb7938f08b84717315e52526aa6277c9ec";
+> +  };
 > +
 > +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/shlomif/pysol_cards;
+> +    homepage = https://el-tramo.be/pycotap;
 
 rfc 45
 ```suggestion
-    homepage = "https://github.com/shlomif/pysol_cards";
+    homepage = "https://el-tramo.be/pycotap";
 ```
