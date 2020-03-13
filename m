@@ -1,15 +1,25 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: fix building cross-compiler on 32-bit host platforms
-Date: Fri, 13 Mar 2020 21:25:26 +0000
-Message-ID: <82510.c598918267@nixpkgs.nixlore.dev>
-In-Reply-To: <82510@nixpkgs.nixlore.dev>
-References: <82510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust_1_38, rust_1_42: drop patch version from attr
+Date: Fri, 13 Mar 2020 21:26:17 +0000
+Message-ID: <82511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82510#issuecomment-598918267
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82511
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another fix already in master: https://github.com/NixOS/nixpkgs/commit/b6ae8193edd5fb5188565d6163c86e76a096a500
+(targeting staging to avoid conflicts with the rust upgrade)
+
+I find it extremely unlikely we'll ever package two different patch
+versions of the same minor Rust version.  New patch versions should
+generally be compatible, so we shouldn't give people the expectation
+they'll be able to pin to one.  And by including the patch version in
+the attribute name, we'd have to change the attribute every time a
+patch version was released, which would unnecessarily create diff
+noise and maintenance headaches for what should be a seamless upgrade.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82511
+base-commit: dc3c338e2945f068ea5115e4446621cd6c50e5ce
