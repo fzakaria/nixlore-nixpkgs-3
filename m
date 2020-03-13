@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Fri, 13 Mar 2020 02:42:39 +0000
-Message-ID: <80931.c598520880@nixpkgs.nixlore.dev>
-In-Reply-To: <80931@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev>
+Subject: Re: nesting.clone is broken on non-x86_64
+Date: Fri, 13 Mar 2020 08:58:11 +0000
+Message-ID: <80806.closed.1584089891@nixpkgs.nixlore.dev>
+In-Reply-To: <80806@nixpkgs.nixlore.dev>
+References: <80806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#issuecomment-598520880
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80806
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait a bit for @jtojnar's approval
+Closed.
