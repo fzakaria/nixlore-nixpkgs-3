@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ams: init at 2.1.2
-Date: Fri, 13 Mar 2020 20:14:17 +0000
-Message-ID: <82291.rc392445640@nixpkgs.nixlore.dev>
-In-Reply-To: <82291.rc390677277@nixpkgs.nixlore.dev>
-References: <82291@nixpkgs.nixlore.dev> <82291.rc390677277@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 20:15:13 +0000
+Message-ID: <82291.rc392446031@nixpkgs.nixlore.dev>
+In-Reply-To: <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
+References: <82291@nixpkgs.nixlore.dev> <82291.patch.3b5ed571ee08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r392445640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82291#discussion_r392446031
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
-> @@ -0,0 +1,40 @@
+> @@ -0,0 +1,34 @@
 > [...]
 > +
-> +  # From Debian package
-> +  # TODO fetch properly from source, if possible
-> +  patches = [ ./Make-vocoder-module-compatible-to-C-11.patch ];
+> +stdenv.mkDerivation rec {
+> +  name = "ams";
+> +  version = "unstable-2019-04-27";
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Realtime modular synthesizer for ALSA";
-> +    homepage = http://alsamodular.sourceforge.net;
+> +  src = fetchgit {
+> +    url = https://git.code.sf.net/p/alsamodular/ams.git;
+> +    sha256 = "0qdyz5llpa94f3qx1xi1mz97vl5jyrj1mqff28p5g9i5rxbbk8z9";
 
-This one.
+Without `rev` this would always fetch `HEAD` which can change.
