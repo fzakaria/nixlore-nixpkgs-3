@@ -1,15 +1,24 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03][Security] bluez: 5.52 -> 5.53 for CVE-2020-0556
-Date: Fri, 13 Mar 2020 14:57:34 +0000
-Message-ID: <82448.c598761009@nixpkgs.nixlore.dev>
-In-Reply-To: <82448@nixpkgs.nixlore.dev>
-References: <82448@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
+Date: Fri, 13 Mar 2020 15:03:24 +0000
+Message-ID: <82462.c598763687@nixpkgs.nixlore.dev>
+In-Reply-To: <82462@nixpkgs.nixlore.dev>
+References: <82462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82448#issuecomment-598761009
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-598763687
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bluez bluez-alsa bluezFull bluez-tools
+I had to add this to my config for wifi to work:
+
+```
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom="${regDom}"
+  '';
+  hardware.firmware = [ pkgs.wireless-regdb ];
+```
+
+where regDom is your 2 letter country code (US for the United States).
