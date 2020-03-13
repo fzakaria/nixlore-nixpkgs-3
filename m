@@ -1,27 +1,19 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Fri, 13 Mar 2020 00:24:46 +0000
-Message-ID: <80931.rc391971268@nixpkgs.nixlore.dev>
-In-Reply-To: <80931.rc391771908@nixpkgs.nixlore.dev>
-References: <80931@nixpkgs.nixlore.dev> <80931.rc391771908@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 02:25:12 +0000
+Message-ID: <80931.r374009436@nixpkgs.nixlore.dev>
+In-Reply-To: <80931@nixpkgs.nixlore.dev>
+References: <80931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r391971268
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#pullrequestreview-374009436
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/smartdns.nix b/nixos/modules/services/networking/smartdns.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.packages = [ pkgs.smartdns ];
-> +    systemd.services.smartdns.wantedBy = [ "multi-user.target" ];
-> +    services.smartdns.settings.bind = mkDefault ":${toString cfg.bindPort}";
+Approved.
 
-Changed to comply the convention.
+Looking good to me!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
