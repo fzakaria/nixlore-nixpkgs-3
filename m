@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python35Packages.openyx: fix build
-Date: Fri, 13 Mar 2020 22:30:46 +0000
-Message-ID: <82512.rc392513986@nixpkgs.nixlore.dev>
-In-Reply-To: <82512.patch.307e09f4a6ba@nixpkgs.nixlore.dev>
-References: <82512@nixpkgs.nixlore.dev> <82512.patch.307e09f4a6ba@nixpkgs.nixlore.dev>
+Date: Fri, 13 Mar 2020 22:35:10 +0000
+Message-ID: <82512.rc392515003@nixpkgs.nixlore.dev>
+In-Reply-To: <82512.rc392513986@nixpkgs.nixlore.dev>
+References: <82512@nixpkgs.nixlore.dev> <82512.rc392513986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82512#discussion_r392513986
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82512#discussion_r392515003
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  openpyxl = if isPy3k then
 > +  openpyxl = if (pythonAtLeast "3.6") then
 
-```suggestion
-  openpyxl = if pythonAtLeast "3.6" then
-```
+used to doing this with `lib.optionals`, which needs the parenthesis.
+
+thanks
