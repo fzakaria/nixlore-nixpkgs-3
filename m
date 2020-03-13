@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplenote: 1.14.0 -> 1.15.0
-Date: Fri, 13 Mar 2020 05:00:59 +0000
-Message-ID: <82438.merged.1584075659@nixpkgs.nixlore.dev>
-In-Reply-To: <82438@nixpkgs.nixlore.dev>
-References: <82438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl-sdr: fix cross compilation
+Date: Fri, 13 Mar 2020 05:16:50 +0000
+Message-ID: <82412.r374054995@nixpkgs.nixlore.dev>
+In-Reply-To: <82412@nixpkgs.nixlore.dev>
+References: <82412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82438
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82412#pullrequestreview-374054995
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2fe5aff195614a989915c7ba7a37b03b2764d8b.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
