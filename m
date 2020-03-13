@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.vtk: Fix build
-Date: Fri, 13 Mar 2020 13:36:54 +0000
-Message-ID: <82336.c598723580@nixpkgs.nixlore.dev>
-In-Reply-To: <82336@nixpkgs.nixlore.dev>
-References: <82336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.25.1 -> 3.26.1
+Date: Fri, 13 Mar 2020 13:42:41 +0000
+Message-ID: <82198.merged.1584106961@nixpkgs.nixlore.dev>
+In-Reply-To: <82198@nixpkgs.nixlore.dev>
+References: <82198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82336#issuecomment-598723580
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82198
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on Ubuntu with Python 3.7 and 3.8 (and nixpkgs-review succeeds).  VTK seems to be broken separately on Darwin.
-
-Needs backport to 20.03.
+Merged into master as 1743ebfb5eb9173024484a39529c470fb6026f81.
