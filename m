@@ -1,45 +1,47 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Could Google Chrome's regular requests to reinstall outdated versions of Chrome be disabled?
-Date: Fri, 13 Mar 2020 03:38:02 +0000
-Message-ID: <82464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geckodriver: upgrade cargo fetcher and cargoSha256
+Date: Fri, 13 Mar 2020 03:56:50 +0000
+Message-ID: <82094.r374037171@nixpkgs.nixlore.dev>
+In-Reply-To: <82094@nixpkgs.nixlore.dev>
+References: <82094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82464
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82094#pullrequestreview-374037171
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-This isn't really a bug, but I can't see any option to make a feature request. Google Chrome in the unstable repositories is currently outdated, which I'm not here to complain about &mdash; the reality is that this will inevitably happen from time to time &mdash; but it is somewhat irritating having Chrome semi-frequently saying through popups that it can't seem to update itself and that I should reinstall Chrome to fix this. Is it possible to fix this through say patching Chrome? Guessing that since Google Chrome is proprietary and provided as binaries this would be tricky at least. 
+Approved.
 
-**To Reproduce**
-Steps to reproduce the behaviour:
-1. Install Google Chrome from nixos-unstable (I don't recall this happening with older releases of Chrome) when Chrome happens to be out of date.
-2. Use it for a few hours and note how it sometimes reports such an issue and asks you to reinstall it. This is the pop-up box, it appears in the top right-hand corner of the browser, just below the menu icon:
-![Screenshot_20200313_225718](https://user-images.githubusercontent.com/4717341/76623022-5c79eb00-657e-11ea-803b-8617fd90c8fb.png)
-
-
-**Metadata**
+LGTM:
 ```bash
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.98, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(fusion809): `"nixos-20.09pre215947.82b54d49066, nixos-unstable"`
- - channels(root): `"nixos-20.09pre215947.82b54d49066, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos-unstable`
+$ nix-shell -I nixpkgs=. -p geckodriver
+# ..
+$ geckodriver 
+^C
+
+$ geckodriver --help
+geckodriver 0.26.0 
+WebDriver implementation for Firefox
+
+USAGE:
+    geckodriver [FLAGS] [OPTIONS]
+
+FLAGS:
+        --connect-existing    Connect to an existing Firefox instance
+    -h, --help                Prints this message
+        --jsdebugger          Attach browser toolbox debugger for Firefox
+    -v                        Log level verbosity (-v for debug and -vv for trace level)
+    -V, --version             Prints version and copying information
+
+OPTIONS:
+    -b, --binary <BINARY>           Path to the Firefox binary
+        --log <LEVEL>               Set Gecko log level [possible values: fatal, error, warn, info, config, debug, trace]
+        --marionette-host <HOST>    Host to use to connect to Gecko [default: 127.0.0.1]
+        --marionette-port <PORT>    Port to use to connect to Gecko [default: system-allocated port]
+        --host <HOST>               Host IP to use for WebDriver server [default: 127.0.0.1]
+    -p, --port <PORT>               Port to use for WebDriver server [default: 4444]
 ```
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: msteen
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82464
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
