@@ -1,37 +1,37 @@
-From: "EEva (JPotier)" <jpo.contributes.to.nixos@marvid.fr>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitlbee-mastodon: 1.4.2 -> 1.4.3
-Date: Sat, 14 Mar 2020 10:31:29 +0000
-Message-ID: <82568.patch.4782d62c815a@nixpkgs.nixlore.dev>
-In-Reply-To: <82568@nixpkgs.nixlore.dev>
-References: <82568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.51.0.92 -> 8.56.0.103
+Date: Sat, 14 Mar 2020 10:38:00 +0000
+Message-ID: <82569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82568/commits/4782d62c815a8d9ce3eb0a652aac057b3d513663
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82569
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/bitlbee-mastodon/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
-index ecd76977eb2b..155ea5edc4d7 100644
---- a/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/bitlbee-mastodon/default.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "bitlbee-mastodon";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchgit {
-     url = "https://alexschroeder.ch/cgit/bitlbee-mastodon";
-     rev = "v${version}";
--    sha256 = "04rakgr1pfsg1vhfwlfbggbzw249j7dmk88xrsnf3n84c5ccdyas";
-+    sha256 = "1k9j4403w6x93f4ls3xj8nrabz8ynjby6sigqdmhb7cqv26l987p";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+The motivation for this change is to update `skypeforlinux` to a recent version on 19.09 so that the upstream package is available. I simply cherry-picked what we already have on master.
+
+cherry-picked 4665c94d0c3337c410ce588b10412056baa2b6b6
+
+Closes #81868
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82569
+base-commit: 64565f9d8ffe5bc3737ebd5f6b97756fac16d23b
