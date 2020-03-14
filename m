@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-parser: init at 0.7.4
-Date: Sat, 14 Mar 2020 21:56:13 +0000
-Message-ID: <82278.c599139949@nixpkgs.nixlore.dev>
-In-Reply-To: <82278@nixpkgs.nixlore.dev>
-References: <82278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Node2nix: switch to community-maintained fork
+Date: Sat, 14 Mar 2020 22:27:54 +0000
+Message-ID: <82228.c599142674@nixpkgs.nixlore.dev>
+In-Reply-To: <82228@nixpkgs.nixlore.dev>
+References: <82228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82278#issuecomment-599139949
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82228#issuecomment-599142674
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please rebase
+@svanderburg thanks for taking the time merging outstanding PRs, documenting and testing things, much appreciated :-)
+
+I'm not sure if there has been any communication with @Mic92 outside this PR, but do you still plan to move the repo to the `nix-community` organization?
