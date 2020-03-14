@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python310Packages.crytic-compile: 0.2.2 -> 0.2.3
-Date: Sat, 14 Mar 2020 19:45:32 +0000
-Message-ID: <82609.patch.a52a331d84ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.tensorflow*: unpin cuda
+Date: Sat, 14 Mar 2020 19:45:33 +0000
+Message-ID: <82609.patch.71f15f5e808f@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/a52a331d84ea7d7e0a33d58ee296c5fad4137388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/71f15f5e808ff23b43317f48eb371902e9af053c
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/crytic-compile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-index 7260310ea03e..393dcd5e9d83 100644
---- a/pkgs/development/python-modules/crytic-compile/default.nix
-+++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 455c32c89180..04afc93babbb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9964,15 +9964,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "crytic-compile";
--  version = "0.2.2";
-+  version = "0.2.3";
+   tensorboardx = callPackage ../development/python-modules/tensorboardx { };
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "crytic";
-     repo = "crytic-compile";
--    rev = version;
--    sha256 = "sha256-4Lz+jJdKURp+K5XJJb7ksiFbnQwzS71gZWOufBvqz/k=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-l8a9QXERpkVrx7zHluMlb3zBvJSODsviNtJPzvL3hDo=";
+-  tensorflow-bin = let
+-    # CUDA-related packages that are compatible with the currently packaged version
+-    # of TensorFlow, used to keep these versions in sync in related packages like `jaxlib`.
+-    cudaPackages = pkgs.cudaPackages_11_2.overrideScope' (final: prev: {
+-      cudnn = prev.cudnn_8_1_1;
+-    });
+-  in callPackage ../development/python-modules/tensorflow/bin.nix {
++  tensorflow-bin = callPackage ../development/python-modules/tensorflow/bin.nix {
+     cudaSupport = pkgs.config.cudaSupport or false;
+-    inherit cudaPackages;
    };
  
-   propagatedBuildInputs = [ pysha3 setuptools ];
+   tensorflow-build = callPackage ../development/python-modules/tensorflow {
