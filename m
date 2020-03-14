@@ -1,15 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.1.1 -> 2.2.0
-Date: Sat, 14 Mar 2020 07:44:18 +0000
-Message-ID: <82551.c599023760@nixpkgs.nixlore.dev>
-In-Reply-To: <82551@nixpkgs.nixlore.dev>
-References: <82551@nixpkgs.nixlore.dev>
+Subject: Re: Channels are not progressing
+Date: Sat, 14 Mar 2020 07:46:11 +0000
+Message-ID: <82547.c599023877@nixpkgs.nixlore.dev>
+In-Reply-To: <82547@nixpkgs.nixlore.dev>
+References: <82547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82551#issuecomment-599023760
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82547#issuecomment-599023877
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build prusa-slicer
+I thought that should've been [fixed about half a day ago](https://hydra.nixos.org/eval/1575603), but apparently it's still broken somehow.   EDIT: I tried to ping people over IRC again.
+
+BTW, https://status.nixos.org is nice, for me it's winning over howoldis e.g. thanks to channel-blocker links.
