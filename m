@@ -1,17 +1,19 @@
-From: "jtobin" <jtobin@users.noreply.github.com>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1-haskell: unbreak via override
-Date: Sat, 14 Mar 2020 16:34:40 +0000
-Message-ID: <82562.c599093114@nixpkgs.nixlore.dev>
-In-Reply-To: <82562@nixpkgs.nixlore.dev>
-References: <82562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: 9.2.0 -> 9.3.0
+Date: Sat, 14 Mar 2020 16:36:05 +0000
+Message-ID: <82566.r374738278@nixpkgs.nixlore.dev>
+In-Reply-To: <82566@nixpkgs.nixlore.dev>
+References: <82566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82562#issuecomment-599093114
-X-GitHub-Login: jtobin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82566#pullrequestreview-374738278
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rebase away the changes in configuration-nix.nix?
+Approved.
 
-(And ditto for #82563.)
+I tested building gcc9 and a few random packages on CentOS 7 with sandbox enabled, and it all looks good.
+
+Reviewed-by: xbreak <xbreak@users.noreply.github.com>
