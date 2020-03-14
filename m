@@ -1,48 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namecoind: nc0.15.99-name-tab-beta2 -> nc0.19.1
-Date: Sat, 14 Mar 2020 10:18:38 +0000
-Message-ID: <82567.patch.cc5d54b0744e@nixpkgs.nixlore.dev>
-In-Reply-To: <82567@nixpkgs.nixlore.dev>
-References: <82567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitlbee-mastodon: 1.4.2 -> 1.4.3
+Date: Sat, 14 Mar 2020 10:31:28 +0000
+Message-ID: <82568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82567/commits/cc5d54b0744e98eac2caab9e1b5b416ba201d7d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82568
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/namecoin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/namecoin.nix b/pkgs/applications/blockchains/namecoin.nix
-index 4b8dc5525dc4..02f2249862d0 100644
---- a/pkgs/applications/blockchains/namecoin.nix
-+++ b/pkgs/applications/blockchains/namecoin.nix
-@@ -3,14 +3,14 @@
- 
- with stdenv.lib;
- stdenv.mkDerivation rec {
--  version = "nc0.15.99-name-tab-beta2";
-+  version = "nc0.19.1";
-   name = "namecoin" + toString (optional (!withGui) "d") + "-" + version;
- 
-   src = fetchFromGitHub {
-     owner = "namecoin";
-     repo = "namecoin-core";
-     rev = version;
--    sha256 = "1r0v0yvlazmidxp6xhapbdawqb8fhzrdp11d4an5vgxa208s6wdf";
-+    sha256 = "13rdvngrl2w0gk7km3sd9fy8yxzgxlkcwn50ajsbrhgzl8kx4q7m";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Decentralized open source information registration and transfer system based on the Bitcoin cryptocurrency";
--    homepage = https://namecoin.org;
-+    homepage = "https://namecoin.org";
-     license = licenses.mit;
-     maintainers = with maintainers; [ doublec AndersonTorres infinisil ];
-     platforms = platforms.linux;
+Package update (version bump)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82568
+base-commit: f5a072bdf4e4efd362149721dcbd84ef28735069
