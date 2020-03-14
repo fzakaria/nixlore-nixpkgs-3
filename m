@@ -1,35 +1,42 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "Niklas" <44636701+MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] saleae-logic-2: 2.3.47 -> 2.3.50
-Date: Sat, 14 Mar 2020 19:46:21 +0000
-Message-ID: <82609.patch.1c679425f07c@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] plex: 1.25.9.5721-965587f64 -> 1.26.0.5715-8cf78dab3
+Date: Sat, 14 Mar 2020 19:46:22 +0000
+Message-ID: <82609.patch.ca85ef5468b0@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/1c679425f07c40818c1e2c2159b6b9580239b382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/ca85ef5468b0d2fcb7e701bee7aba09d8ca33460
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/saleae-logic-2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/plex/raw.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-index 3b9ae267d70a..f90f6b067b7e 100644
---- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
-+++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, makeDesktopItem, appimageTools, gtk3 }:
- let
-   name = "saleae-logic-2";
--  version = "2.3.47";
-+  version = "2.3.50";
-   src = fetchurl {
-     url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
--    sha256 = "sha256-6/FtdupveKnbAK6LizmJ6BokE0kXgUaMz0sOWi+Fq8k=";
-+    sha256 = "sha256-jkdFdgiSP2ssrUajl85FA4E21Qi6BUgrjKFdlBYyG7c=";
+diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+index 520a7317c4a4..dc65911a0665 100644
+--- a/pkgs/servers/plex/raw.nix
++++ b/pkgs/servers/plex/raw.nix
+@@ -12,16 +12,16 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.25.9.5721-965587f64";
++  version = "1.26.0.5715-8cf78dab3";
+   pname = "plexmediaserver";
+ 
+   # Fetch the source
+   src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
+-    hash = "sha256-qD4VZ0ksR+VyBVVjeSCC2EG+uUHh5RE2fihHrIJUItY=";
++    hash = "sha256-Ou5DlQPk+zAt/wE5Nry4nzLaR1Id6tQdwl73qawig4M=";
+   } else fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
+-    hash = "sha256-NPfpQ8JwXDaq8xpvSabyqdDqMWjoqbeoJdu41nhdsI0=";
++    hash = "sha256-DQbRobiJwT7Xr4NzKS2iQOszOsd/bS/+kJ4p+QUVXfg=";
    };
-   desktopItem = makeDesktopItem {
-     inherit name;
+ 
+   outputs = [ "out" "basedb" ];
