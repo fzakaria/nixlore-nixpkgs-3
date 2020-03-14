@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio,minio-client: 2019-10-12 -> 2020-03-06
-Date: Sat, 14 Mar 2020 16:50:30 +0000
-Message-ID: <82138.merged.1584204630@nixpkgs.nixlore.dev>
-In-Reply-To: <82138@nixpkgs.nixlore.dev>
-References: <82138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd: apply .link even when networkd is disabled
+Date: Sat, 14 Mar 2020 16:51:47 +0000
+Message-ID: <82310.c599096837@nixpkgs.nixlore.dev>
+In-Reply-To: <82310@nixpkgs.nixlore.dev>
+References: <82310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82138
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82310#issuecomment-599096837
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 337b35707de719748307face5a382e4e7611f401.
+I can't reproduce any evaluation error on the networking test on 20.03. Be it with the `scripted` or `networkd` test.
+
+I'm afraid I'm unable to help here.
