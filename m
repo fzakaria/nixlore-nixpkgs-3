@@ -1,17 +1,33 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypeforlinux: 8.51.0.92 -> 8.56.0.103
-Date: Sat, 14 Mar 2020 13:45:47 +0000
-Message-ID: <82569.c599063126@nixpkgs.nixlore.dev>
-In-Reply-To: <82569@nixpkgs.nixlore.dev>
-References: <82569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: patch interpreter to handle NIX_PYTHONHOME
+Date: Sat, 14 Mar 2020 13:45:50 +0000
+Message-ID: <82582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82569#issuecomment-599063126
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82582
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, damn.
+###### Motivation for this change
 
-I rebased the commit, but I don't think that's going to do the trick. I may have to abort and do a new PR.
+Still need to test...
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82582
+base-commit: 2410dbb3c742a396e7eb2bfb8c83dd8a0fa5da06
