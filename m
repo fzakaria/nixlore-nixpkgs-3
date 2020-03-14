@@ -1,47 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "martinbaillie" <martinbaillie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnss-sdr: 0.0.11 -> 0.0.12
-Date: Sat, 14 Mar 2020 05:57:05 +0000
-Message-ID: <82542.patch.348bcc967882@nixpkgs.nixlore.dev>
-In-Reply-To: <82542@nixpkgs.nixlore.dev>
-References: <82542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: init at 0.96-33
+Date: Sat, 14 Mar 2020 05:58:44 +0000
+Message-ID: <82537.rc392560296@nixpkgs.nixlore.dev>
+In-Reply-To: <82537.rc392558916@nixpkgs.nixlore.dev>
+References: <82537@nixpkgs.nixlore.dev> <82537.rc392558916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82542/commits/348bcc967882ee87bbed2837e4e78d04474fec0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537#discussion_r392560296
+X-GitHub-Login: martinbaillie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gnss-sdr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tailscale";
+> +    repo = "tailscale";
+> +    rev = "19cc4f8b8ecfdc16136d8489a1c2b899f556fda7";
+> +    sha256 = "0kcf3mz7fs15dm1dnkvrmdkm3agrl1zlg9ngb7cwfmvkkw1rkl6i";
+> +  };
+> +
 
-diff --git a/pkgs/applications/radio/gnss-sdr/default.nix b/pkgs/applications/radio/gnss-sdr/default.nix
-index ba37b7ecad22..005f83e0f54e 100644
---- a/pkgs/applications/radio/gnss-sdr/default.nix
-+++ b/pkgs/applications/radio/gnss-sdr/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnss-sdr";
--  version = "0.0.11";
-+  version = "0.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "gnss-sdr";
-     repo = "gnss-sdr";
-     rev = "v${version}";
--    sha256 = "0ajj0wx68yyzigppxxa1wag3hzkrjj8dqq8k28rj0jhp8a6bw2q7";
-+    sha256 = "0i9cz85jc2m758pzy3bq4dk4vj9wv7k2z118lasb09xldx01dwsq";
-   };
- 
-   buildInputs = [
-@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "An open source Global Navigation Satellite Systems software-defined receiver";
--    homepage = https://gnss-sdr.org/;
-+    homepage = "https://gnss-sdr.org/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-   };
+Makes sense :+1: 
+
+Updated the PR.
+
+Before:
+```
+λ NIX_PATH=nixpkgs=/home/martin/Code/personal/nixpkgs nix-shell -p tailscale --run 'ldd `which tailscale`'
+        linux-vdso.so.1 (0x00007ffe00ffd000)
+        libpthread.so.0 => /nix/store/4552zjr164h964cxq8iw5zgnlcx1vwbl-glibc-2.30/lib/libpthread.so.0 (0x00007f332e8ae000)
+        libc.so.6 => /nix/store/4552zjr164h964cxq8iw5zgnlcx1vwbl-glibc-2.30/lib/libc.so.6 (0x00007f332e6ef000)
+        /nix/store/4552zjr164h964cxq8iw5zgnlcx1vwbl-glibc-2.30/lib/ld-linux-x86-64.so.2 => /nix/store/4552zjr164h964cxq8iw5zgnlcx1vwbl-glibc-2.30/lib64/ld-linux-x86-64.so.2 (0x00007f332e8d1000)
+```
+
+After:
+```
+λ NIX_PATH=nixpkgs=/home/martin/Code/personal/nixpkgs nix-shell -p tailscale --run 'ldd `which tailscale`'
+        not a dynamic executable
+```
