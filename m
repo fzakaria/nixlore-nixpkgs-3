@@ -1,17 +1,15 @@
-From: "tkerber" <tkerber@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcash: 2.1.0-1 -> 2.1.1-1; libzrustzcash: 2018-10-27 -> 0.1.0
-Date: Fri, 13 Mar 2020 23:19:42 +0000
-Message-ID: <81994.r374665604@nixpkgs.nixlore.dev>
-In-Reply-To: <81994@nixpkgs.nixlore.dev>
-References: <81994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.36
+Date: Sat, 14 Mar 2020 01:21:06 +0000
+Message-ID: <81626.c598992190@nixpkgs.nixlore.dev>
+In-Reply-To: <81626@nixpkgs.nixlore.dev>
+References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81994#pullrequestreview-374665604
-X-GitHub-Login: tkerber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-598992190
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tkerber <tkerber@users.noreply.github.com>
+Since we currently do not have Zstandard support in libarchive (https://github.com/NixOS/nixpkgs/pull/78910), you need to install zstd to be able to open Arch tarballs with file-roller 3.36. Unfortunately, no error is displayed when the dependency is missing: https://gitlab.gnome.org/GNOME/file-roller/issues/77.
