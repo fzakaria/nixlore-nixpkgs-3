@@ -1,46 +1,37 @@
-From: "Jared Tobin" <jared@jtobin.io>
+From: "jtobin" <jtobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] secp256k1-haskell: unbreak via override
-Date: Sat, 14 Mar 2020 08:57:27 +0000
-Message-ID: <82562.patch.e1408eb661a3@nixpkgs.nixlore.dev>
-In-Reply-To: <82562@nixpkgs.nixlore.dev>
-References: <82562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskoin-core: remove from broken packages list
+Date: Sat, 14 Mar 2020 09:10:04 +0000
+Message-ID: <82563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82562/commits/e1408eb661a33df1599208bd7190b1b2f4afbfd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82563
 X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This library simply needs libsecp256k1 in its pkgconfig-depends.
----
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- pkgs/development/haskell-modules/configuration-nix.nix         | 3 +++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+Note that this PR includes e1408eb, which is also in #82562.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 3c6845705336..e0350c7a2e40 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9072,7 +9072,6 @@ broken-packages:
-   - seclib
-   - second-transfer
-   - secp256k1
--  - secp256k1-haskell
-   - secp256k1-legacy
-   - secret-santa
-   - secret-sharing
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 5824ce2f5e6d..ff1c01aa8e87 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -498,6 +498,9 @@ self: super: builtins.intersectAttrs super {
-   # requires autotools to build
-   secp256k1 = addBuildTools super.secp256k1 [ pkgs.buildPackages.autoconf pkgs.buildPackages.automake pkgs.buildPackages.libtool ];
- 
-+  # requires libsecp256k1 in pkgconfig-depends
-+  secp256k1-haskell = addPkgconfigDepend super.secp256k1-haskell pkgs.secp256k1;
-+
-   # tests require git and zsh
-   hapistrano = addBuildTools super.hapistrano [ pkgs.buildPackages.git pkgs.buildPackages.zsh ];
- 
+That commit unbreaks `secp256k1-haskell`, which in turn allows us to unbreak `haskoin-core`.
+
+###### Motivation for this change
+
+Unbreaks this package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82563
+base-commit: d02ac6c485fefd5f2cb94456c0ec1b96c1e7cf92
