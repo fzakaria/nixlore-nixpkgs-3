@@ -1,33 +1,38 @@
-From: "Eric Bailey" <yurrriq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] kops: 1.23.0 -> 1.23.1 (#169805)
-Date: Sat, 14 Mar 2020 19:46:09 +0000
-Message-ID: <82609.patch.2138683d8f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] mob: 2.6.0 -> 3.0.0
+Date: Sat, 14 Mar 2020 19:46:10 +0000
+Message-ID: <82609.patch.24b24984eee4@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/2138683d8f7c11fb4f08a5f925b317447d882a90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/24b24984eee46a17eaf1c5ce448b922ab1cf53ad
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
+ pkgs/applications/misc/mob/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index da8e14d1f307..69eafdddf93f 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -65,8 +65,8 @@ rec {
+diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
+index 2b9c847bac8f..e83ed045b0dc 100644
+--- a/pkgs/applications/misc/mob/default.nix
++++ b/pkgs/applications/misc/mob/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoPackage rec {
+   pname = "mob";
+-  version = "2.6.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "remotemobprogramming";
+     repo = pname;
+-    sha256 = "sha256-GJ4V4GQRUoXelk0ksHPoFL4iB1W7pe2UydK2AhYjysg=";
++    sha256 = "sha256-silAgScvhl388Uf6HkWqEkNmr/K6aUt/lj/rxzkk/f0=";
    };
  
-   kops_1_23 = mkKops rec {
--    version = "1.23.0";
--    sha256 = "sha256-tiVNUaW0an6C8M9bxEX5pvB/W5IjZ/S24RdPikzm3bc=";
-+    version = "1.23.1";
-+    sha256 = "sha256-SiseHs5cMj8DR1f6z9PTbtF/h3Bn9riiLWW5KMYwVUg=";
-     rev = "v${version}";
-   };
- }
+   nativeBuildInputs = [
