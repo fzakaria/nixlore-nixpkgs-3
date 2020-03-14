@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Eric Bailey" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python310Packages.flask-httpauth: 4.5.0 -> 4.6.0
-Date: Sat, 14 Mar 2020 19:46:08 +0000
-Message-ID: <82609.patch.c36e39166d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] kops: 1.23.0 -> 1.23.1 (#169805)
+Date: Sat, 14 Mar 2020 19:46:09 +0000
+Message-ID: <82609.patch.2138683d8f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/c36e39166d9cbc8e5e3f42c0738eacf23dc47303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/2138683d8f7c11fb4f08a5f925b317447d882a90
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flask-httpauth/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-httpauth/default.nix b/pkgs/development/python-modules/flask-httpauth/default.nix
-index e667e08b144a..fb313faff239 100644
---- a/pkgs/development/python-modules/flask-httpauth/default.nix
-+++ b/pkgs/development/python-modules/flask-httpauth/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonPackage rec {
-   pname = "flask-httpauth";
--  version = "4.5.0";
-+  version = "4.6.0";
- 
-   disabled = python.pythonOlder "3";
- 
-   src = fetchPypi {
-     pname = "Flask-HTTPAuth";
-     version = version;
--    sha256 = "0ada63rkcvwkakjyx4ay98fjzwx5h55br12ys40ghkc5lbyl0l1r";
-+    sha256 = "sha256-IHbPhuhMaqRC7gM0S/91Hq4TPTWhpIkx5vmfFHFhtVs=";
+diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+index da8e14d1f307..69eafdddf93f 100644
+--- a/pkgs/applications/networking/cluster/kops/default.nix
++++ b/pkgs/applications/networking/cluster/kops/default.nix
+@@ -65,8 +65,8 @@ rec {
    };
  
-   checkInputs = [ pytestCheckHook ];
+   kops_1_23 = mkKops rec {
+-    version = "1.23.0";
+-    sha256 = "sha256-tiVNUaW0an6C8M9bxEX5pvB/W5IjZ/S24RdPikzm3bc=";
++    version = "1.23.1";
++    sha256 = "sha256-SiseHs5cMj8DR1f6z9PTbtF/h3Bn9riiLWW5KMYwVUg=";
+     rev = "v${version}";
+   };
+ }
