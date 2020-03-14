@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Channels are not progressing
-Date: Sat, 14 Mar 2020 07:46:11 +0000
-Message-ID: <82547.c599023877@nixpkgs.nixlore.dev>
-In-Reply-To: <82547@nixpkgs.nixlore.dev>
-References: <82547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.lefthook: 0.6.3 -> 0.7.1
+Date: Sat, 14 Mar 2020 07:58:12 +0000
+Message-ID: <82549.merged.1584172692@nixpkgs.nixlore.dev>
+In-Reply-To: <82549@nixpkgs.nixlore.dev>
+References: <82549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82547#issuecomment-599023877
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82549
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought that should've been [fixed about half a day ago](https://hydra.nixos.org/eval/1575603), but apparently it's still broken somehow.   EDIT: I tried to ping people over IRC again.
-
-BTW, https://status.nixos.org is nice, for me it's winning over howoldis e.g. thanks to channel-blocker links.
+Merged into master as f8676f847f57b31155ce438a129481738881ba76.
