@@ -1,15 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.{gitdb,GitPython}: update
-Date: Sat, 14 Mar 2020 22:44:33 +0000
-Message-ID: <82589.c599144043@nixpkgs.nixlore.dev>
-In-Reply-To: <82589@nixpkgs.nixlore.dev>
-References: <82589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-udeps: 0.1.9 -> 0.1.10
+Date: Sat, 14 Mar 2020 22:48:35 +0000
+Message-ID: <82611.r374758978@nixpkgs.nixlore.dev>
+In-Reply-To: <82611@nixpkgs.nixlore.dev>
+References: <82611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82589#issuecomment-599144043
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82611#pullrequestreview-374758978
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that might be helpful. How about this?
+Approved.
+
+LGTM
+
+```
+[4 built, 5 copied (769.3 MiB), 232.3 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/82611
+1 package built:
+cargo-udeps
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
