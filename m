@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonMinimal: don't include site-customise
-Date: Sat, 14 Mar 2020 14:02:52 +0000
-Message-ID: <82405.merged.1584194572@nixpkgs.nixlore.dev>
-In-Reply-To: <82405@nixpkgs.nixlore.dev>
-References: <82405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES
+Date: Sat, 14 Mar 2020 14:08:18 +0000
+Message-ID: <82453.c599066214@nixpkgs.nixlore.dev>
+In-Reply-To: <82453@nixpkgs.nixlore.dev>
+References: <82453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453#issuecomment-599066214
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 39aac70d745ecf322a70a5cb77799f26ad98b64a.
+For now, let's go ahead with this. The Python tests (https://github.com/NixOS/nixpkgs/pull/82560) are also in staging, it would be good if we update those to consider the effects of this PR.
