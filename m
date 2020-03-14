@@ -1,36 +1,31 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.blspy: unbreak
-Date: Sat, 14 Mar 2020 19:46:02 +0000
-Message-ID: <82609.patch.382cb992c164@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nixos/tests/nar-serve: Fix after nix version bump
+Date: Sat, 14 Mar 2020 19:46:03 +0000
+Message-ID: <82609.patch.89b60ffa81e9@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/382cb992c1647befb9e053344869f98fa5893b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/89b60ffa81e9c59d6c94999b5db2bd747b9fc9f4
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/blspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/nar-serve.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
-index aac2c2b97391..9f07fa764f9d 100644
---- a/pkgs/development/python-modules/blspy/default.nix
-+++ b/pkgs/development/python-modules/blspy/default.nix
-@@ -27,10 +27,10 @@ buildPythonPackage rec {
-       src = ./dont_fetch_dependencies.patch;
-       pybind11_src = pybind11.src;
-       relic_src = fetchFromGitHub {
--        owner = "relic-toolkit";
-+        owner = "Chia-Network";
-         repo = "relic";
--        rev = "1885ae3b681c423c72b65ce1fe70910142cf941c"; # pinned by blspy
--        hash = "sha256-tsSZTcssl8t7Nqdex4BesgQ+ACPgTdtHnJFvS9josN0=";
-+        rev = "1d98e5abf3ca5b14fd729bd5bcced88ea70ecfd7"; # pinned by blspy
-+        hash = "sha256-IfTD8DvTEXeLUoKe4Ejafb+PEJW5DV/VXRYuutwGQHU=";
-       };
-       sodium_src = fetchFromGitHub {
-         owner = "AmineKhaldi";
+diff --git a/nixos/tests/nar-serve.nix b/nixos/tests/nar-serve.nix
+index 9ee738ffb170..bb95ccb36911 100644
+--- a/nixos/tests/nar-serve.nix
++++ b/nixos/tests/nar-serve.nix
+@@ -31,7 +31,7 @@ import ./make-test-python.nix (
+ 
+       # Create a fake cache with Nginx service the static files
+       server.succeed(
+-          "nix copy --to file:///var/www ${pkgs.hello}"
++          "nix --experimental-features nix-command copy --to file:///var/www ${pkgs.hello}"
+       )
+       server.wait_for_unit("nginx.service")
+       server.wait_for_open_port(80)
