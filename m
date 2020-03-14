@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sybrand Aarnoutse" <sybrand@neuralcoding.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] findomain: 8.0.0 -> 8.1.1
-Date: Sat, 14 Mar 2020 19:46:28 +0000
-Message-ID: <82609.patch.eb3de9cfcc8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gitoxide: 0.10.0 -> 0.12.0
+Date: Sat, 14 Mar 2020 19:46:29 +0000
+Message-ID: <82609.patch.a4a86c8dfefc@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/eb3de9cfcc8e5c131cec02e8504138bfe219bef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/a4a86c8dfefc68d1d5f142e4693b960f86770fd6
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/findomain/default.nix | 6 +++---
+ pkgs/applications/version-management/gitoxide/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
-index 6295c4562b0b..a1020a319a7d 100644
---- a/pkgs/tools/networking/findomain/default.nix
-+++ b/pkgs/tools/networking/findomain/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/applications/version-management/gitoxide/default.nix b/pkgs/applications/version-management/gitoxide/default.nix
+index 570a4c06abf9..5b1bdeb22b45 100644
+--- a/pkgs/applications/version-management/gitoxide/default.nix
++++ b/pkgs/applications/version-management/gitoxide/default.nix
+@@ -12,16 +12,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "findomain";
--  version = "8.0.0";
-+  version = "8.1.1";
+   pname = "gitoxide";
+-  version = "0.10.0";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "Edu4rdSHL";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Bk3p8+FkjrF/nLsPRx8daqieV8iewAbcoO2DglFSERg=";
-+    sha256 = "sha256-ngT9ZtPsCzcmZbwpmzbEcSUTHPezzdyAB12qrm5Z6n0=";
+     owner = "Byron";
+     repo = "gitoxide";
+     rev = "v${version}";
+-    sha256 = "sha256-c29gmmkIOyS+HNq2kv53yq+sdEDmQbSmcvVGcd55/hk=";
++    sha256 = "sha256-hDNlnNGm9of6Yu9WRVTRH5g4fAXlUxAexdufbZ0vMOo=";
    };
  
--  cargoSha256 = "sha256-chHr/3yN2PLUQLYqkln12q3+n7tX2IclVGpXBCkPxCQ=";
-+  cargoSha256 = "sha256-nHNS1Uskggm5e1paWRSiL4HHcooDbYe0toMwR05OkDQ=";
+-  cargoSha256 = "sha256-oc7XpiOZj4bfqdwrEHj/CzNtWzYWFkgMJOySJNgxAGQ=";
++  cargoSha256 = "sha256-026DFEWu7PTvhJZP7YW3KOBOkzFRoxrc+THilit87jU=";
  
-   nativeBuildInputs = [ installShellFiles perl ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = if stdenv.isDarwin
