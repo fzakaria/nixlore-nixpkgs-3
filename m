@@ -1,19 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Python: introduce NIX_PYTHONPREFIX in order to set site.PREFIXES
-Date: Sat, 14 Mar 2020 16:38:55 +0000
-Message-ID: <82453.rc392601428@nixpkgs.nixlore.dev>
-In-Reply-To: <82453.patch.753122388d00@nixpkgs.nixlore.dev>
-References: <82453@nixpkgs.nixlore.dev> <82453.patch.753122388d00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 0.8.10 -> 0.8.11.1596
+Date: Sat, 14 Mar 2020 16:39:20 +0000
+Message-ID: <82400.r374738517@nixpkgs.nixlore.dev>
+In-Reply-To: <82400@nixpkgs.nixlore.dev>
+References: <82400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82453#discussion_r392601428
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82400#pullrequestreview-374738517
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests/test_nix_pythonprefix/default.nix b/pkgs/development/interpreters/python/tests/test_nix_pythonprefix/default.nix
-> @@ -0,0 +1,25 @@
-> +{ interpreter, pkgs }:
+Approved.
 
-more specific parameters than `pkgs`?
+Reviewed-by: bachp <bachp@users.noreply.github.com>
