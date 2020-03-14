@@ -1,110 +1,204 @@
 From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python310Packages.certomancer: init at 0.8.2
-Date: Sat, 14 Mar 2020 19:45:59 +0000
-Message-ID: <82609.patch.59f56919ee85@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python310Packages.pyhanko: init at 0.12.1
+Date: Sat, 14 Mar 2020 19:46:00 +0000
+Message-ID: <82609.patch.55b57f827c23@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/59f56919ee85be63fbb36ec0859727c6ebe34c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/55b57f827c23221d558d1e1a23fbcb36a13403ed
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/certomancer/default.nix    | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/certomancer/default.nix
+ ...0001-Updating-pytest-aiohttp-version.patch |  25 ++++
+ .../python-modules/pyhanko/default.nix        | 132 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 159 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyhanko/0001-Updating-pytest-aiohttp-version.patch
+ create mode 100644 pkgs/development/python-modules/pyhanko/default.nix
 
-diff --git a/pkgs/development/python-modules/certomancer/default.nix b/pkgs/development/python-modules/certomancer/default.nix
+diff --git a/pkgs/development/python-modules/pyhanko/0001-Updating-pytest-aiohttp-version.patch b/pkgs/development/python-modules/pyhanko/0001-Updating-pytest-aiohttp-version.patch
 new file mode 100644
-index 000000000000..3d863165f296
+index 000000000000..562dc6461ef9
 --- /dev/null
-+++ b/pkgs/development/python-modules/certomancer/default.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/python-modules/pyhanko/0001-Updating-pytest-aiohttp-version.patch
+@@ -0,0 +1,25 @@
++From 942d4fd37786941bae91b769ef6499a4b4da6843 Mon Sep 17 00:00:00 2001
++From: "P. R. d. O" <d.ol.rod@tutanota.com>
++Date: Sat, 9 Apr 2022 12:40:59 -0600
++Subject: [PATCH] Updating pytest-aiohttp version
++
++---
++ setup.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/setup.py b/setup.py
++index fe33d9a..694fab4 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -85,7 +85,7 @@ setup(
++     tests_require=[
++         'pytest>=6.1.1', 'requests-mock>=1.8.0',
++         'freezegun>=1.1.0', 'certomancer~=0.8.1',
++-        'aiohttp~=3.8.0', 'pytest-aiohttp~=0.3.0',
+++        'aiohttp~=3.8.0', 'pytest-aiohttp~=1.0.3',
++         'python-pae==0.1.0'
++     ],
++     keywords="signature pdf pades digital-signature pkcs11"
++-- 
++2.35.1
++
+diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
+new file mode 100644
+index 000000000000..2cd71ae0f33a
+--- /dev/null
++++ b/pkgs/development/python-modules/pyhanko/default.nix
+@@ -0,0 +1,132 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, asn1crypto
 +, click
-+, oscrypto
-+, pyyaml
-+, python-dateutil
-+, tzlocal
-+, pytest-aiohttp
-+, pytz
-+, freezegun
-+, jinja2
++, cryptography
 +, pyhanko-certvalidator
++, pytz
++, pyyaml
++, qrcode
 +, requests
++, tzlocal
++, certomancer
++, freezegun
++, python-pae
++, pytest-aiohttp
 +, requests-mock
-+, werkzeug
 +, pytestCheckHook
++# Flags to add to the library
++, extraPubkeyAlgsSupport ? false
++, oscrypto
++, opentypeSupport ? false
++, fonttools
++, uharfbuzz
++, imageSupport ? false
++, pillow
++, python-barcode
++, pkcs11Support ? false
++, python-pkcs11
++, asyncHttpSupport ? false
++, aiohttp
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "certomancer";
-+  version = "0.8.2";
++  pname = "pyhanko";
++  version = "0.12.1";
 +  format = "setuptools";
++
 +  disabled = pythonOlder "3.7";
 +
 +  # Tests are only available on GitHub
 +  src = fetchFromGitHub {
 +    owner = "MatthiasValvekens";
-+    repo = "certomancer";
++    repo = "pyHanko";
 +    rev = version;
-+    sha256 = "sha256-H43NlFNTwZtedHsB7c62MocwQVOi5JjVJxRcZY+Wn7Y=";
++    sha256 = "sha256-W60NTKEtCqJ/QdtNiieKUsrl2jIjIH86Wych68R3mBc=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    asn1crypto
 +    click
-+    oscrypto
++    pyhanko-certvalidator
++    pytz
 +    pyyaml
-+    python-dateutil
++    qrcode
 +    tzlocal
++  ] ++ lib.optionals (extraPubkeyAlgsSupport) [
++    oscrypto
++  ] ++ lib.optionals (opentypeSupport) [
++    fonttools
++    uharfbuzz
++  ] ++ lib.optionals (imageSupport) [
++    pillow
++    python-barcode
++  ] ++ lib.optionals (pkcs11Support) [
++    python-pkcs11
++  ] ++ lib.optionals (asyncHttpSupport) [
++    aiohttp
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.py \
 +      --replace ", 'pytest-runner'" "" \
-+      --replace "pyhanko-certvalidator==0.19.2" "pyhanko-certvalidator==0.19.5"
++      --replace "pytest-aiohttp~=0.3.0" "pytest-aiohttp~=1.0.3"
 +  '';
 +
 +  checkInputs = [
++    aiohttp
++    certomancer
 +    freezegun
-+    jinja2
-+    pyhanko-certvalidator
++    python-pae
 +    pytest-aiohttp
-+    pytz
-+    requests
 +    requests-mock
-+    werkzeug
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "certomancer" ];
++  disabledTestPaths = lib.optionals (!opentypeSupport) [
++    "pyhanko_tests/test_stamp.py"
++    "pyhanko_tests/test_text.py"
++  ] ++ lib.optionals (!imageSupport) [
++    "pyhanko_tests/test_barcode.py"
++  ] ++ lib.optionals (!pkcs11Support) [
++    "pyhanko_tests/test_pkcs11.py"
++  ];
++
++  disabledTests = [
++    # Most of the test require working with local certificates,
++    # contacting OSCP or performing requests
++    "test_generic_data_sign_legacy"
++    "test_generic_data_sign"
++    "test_cms_v3_sign"
++    "test_detached_cms_with_self_reported_timestamp"
++    "test_detached_cms_with_tst"
++    "test_detached_cms_with_content_tst"
++    "test_detached_cms_with_wrong_content_tst"
++    "test_detached_with_malformed_content_tst"
++    "test_noop_attribute_prov"
++    "test_detached_cades_cms_with_tst"
++    "test_read_qr_config"
++    "test_no_changes_policy"
++    "test_bogus_metadata_manipulation"
++    "test_tamper_sig_obj"
++    "test_signed_file_diff_proxied_objs"
++    "test_pades_revinfo_live"
++    "test_diff_fallback_ok"
++    "test_no_diff_summary"
++    "test_ocsp_embed"
++    "test_ts_fetch_aiohttp"
++    "test_ts_fetch_requests"
++  ];
++
++  pythonImportsCheck = [
++    "pyhanko"
++  ];
 +
 +  meta = with lib; {
-+    description = "Quickly construct, mock & deploy PKI test configurations using simple declarative configuration";
-+    homepage = "https://github.com/MatthiasValvekens/certomancer";
++    description = "Sign and stamp PDF files";
++    homepage = "https://github.com/MatthiasValvekens/pyHanko";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ wolfangaukang ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a6524cd8e64c..8e4ce686c94d 100644
+index 8e4ce686c94d..b38c5873e380 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1555,6 +1555,8 @@ in {
+@@ -7161,6 +7161,8 @@ in {
  
-   certipy = callPackage ../development/python-modules/certipy { };
+   pyhamcrest = callPackage ../development/python-modules/pyhamcrest { };
  
-+  certomancer = callPackage ../development/python-modules/certomancer { };
++  pyhanko = callPackage ../development/python-modules/pyhanko { };
 +
-   certvalidator = callPackage ../development/python-modules/certvalidator { };
+   pyhanko-certvalidator = callPackage ../development/python-modules/pyhanko-certvalidator { };
  
-   cffi = callPackage ../development/python-modules/cffi { };
+   pyhaversion = callPackage ../development/python-modules/pyhaversion { };
