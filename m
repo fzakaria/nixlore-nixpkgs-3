@@ -1,23 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
-Date: Sat, 14 Mar 2020 22:14:42 +0000
-Message-ID: <81161.c599141486@nixpkgs.nixlore.dev>
-In-Reply-To: <81161@nixpkgs.nixlore.dev>
-References: <81161@nixpkgs.nixlore.dev>
+Subject: Re: neovim install fails with missing libluv.so.1
+Date: Sat, 14 Mar 2020 22:30:03 +0000
+Message-ID: <81206.c599142838@nixpkgs.nixlore.dev>
+In-Reply-To: <81206@nixpkgs.nixlore.dev>
+References: <81206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-599141486
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81206#issuecomment-599142838
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, i would like to see the merge commits be removed, should be able to clean up with `git rebase -i`.
-
-otherwise LGTM
+Are we sure this is fixed on Darwin? https://hydra.nixos.org/job/nixpkgs/trunk/neovim-unwrapped.x86_64-darwin still shows failing with logs of:
 ```
-[20 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/81161
-38 package built:
-collectd collectd-data docker-machine-kvm docker-machine-kvm2 gnome3.gnome-boxes haskellPackages.libvirt-hs libguestfs libguestfs-with-appliance libvirt libvirt-glib libvirt_5_4_0 libvmi minikube minishift nixops nixopsUnstable nixops_1_6_1 perl528Packages.SysVirt perl530Packages.SysVirt python27Packages.guestfs python27Packages.libvirt python37Packages.guestfs python37Packages.libvirt python38Packages.guestfs python38Packages.libvirt rubyPackages.ruby-libvirt rubyPackages_2_5.ruby-libvirt rubyPackages_2_7.ruby-libvirt terraform-full terraform-providers.libvirt terraform_0_11-full terragrunt vagrant virt-manager virt-manager-qt virt-top virt-viewer virtlyst
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/window.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xdiffi.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xemit.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xhistogram.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xpatience.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xprepare.c.o
+[100%] Building C object src/nvim/CMakeFiles/nvim.dir/xdiff/xutils.c.o
+make[2]: *** No rule to make target '/nix/store/nyf0qhx47vad558rcv8bskfkdvs9wwav-luajit-2.1.0-beta3-luv-1.34.1-1/lib/lua/5.1/libluv.dylib', needed by 'bin/nvim'.  Stop.
+make[1]: *** [CMakeFiles/Makefile2:5012: src/nvim/CMakeFiles/nvim.dir/all] Error 2
+make: *** [Makefile:152: all] Error 2
+builder for '/nix/store/bpxyw4r1h2wklcwc6kiisq2n9cps67k9-neovim-unwrapped-0.4.3.drv' failed with exit code 2
 ```
+Or is this a different issue?
