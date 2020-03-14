@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] checkSSLCert: 2.24.0 -> 2.25.0
-Date: Sat, 14 Mar 2020 19:45:29 +0000
-Message-ID: <82609.patch.8f1a3ed4372a@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] checkov: 2.0.1075 -> 2.0.1076
+Date: Sat, 14 Mar 2020 19:45:30 +0000
+Message-ID: <82609.patch.1202f3028ecd@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/8f1a3ed4372afb7f708b626b9f3e230fb5b0013f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/1202f3028ecd3b33464fc9faa9b55eea74a28331
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index dc0aa891bdf7..c4fb36d5a3b9 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 36fff6af567b..a6d0f5d22612 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -32,13 +32,13 @@ with py.pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.24.0";
-+  version = "2.25.0";
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.0.1075";
++  version = "2.0.1076";
  
    src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "v${version}";
--    sha256 = "sha256-TZT37W4A09t7okPFfcOJOQEAKAchH1FJ+LRftdHZQsM=";
-+    sha256 = "sha256-WjiUsf8PMlTsldMaxnQbgnC1XLVW6wz50JyX/3MbZ+k=";
+     owner = "bridgecrewio";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-5KAmIJngrs4nvjLJsaUrbgZsMFe0eTTDiwquyguvKLI=";
++    hash = "sha256-LDO4f8SHyTtJp9zOF+exCrNAMhNoIERqHRk11BJgrFs=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = with py.pkgs; [
