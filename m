@@ -1,15 +1,15 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nawk: 20121220 -> 20180827
-Date: Fri, 13 Mar 2020 15:33:58 +0000
-Message-ID: <79179.c598782287@nixpkgs.nixlore.dev>
-In-Reply-To: <79179@nixpkgs.nixlore.dev>
-References: <79179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.32.19 -> 1.34.11
+Date: Sat, 14 Mar 2020 13:23:29 +0000
+Message-ID: <79462.merged.1584192209@nixpkgs.nixlore.dev>
+In-Reply-To: <79462@nixpkgs.nixlore.dev>
+References: <79462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79179#issuecomment-598782287
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79462
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to a recent git commit.  The reason for updating is that the src url no longer exists.
+Merged into master as 6e8d817333e7154e74d2e6fa9d1fec4fb078a0c4.
