@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Sat, 14 Mar 2020 18:03:20 +0000
-Message-ID: <82192.c599111595@nixpkgs.nixlore.dev>
-In-Reply-To: <82192@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive: 2019 -> 2019-final
+Date: Sat, 14 Mar 2020 18:23:49 +0000
+Message-ID: <82199.c599115695@nixpkgs.nixlore.dev>
+In-Reply-To: <82199@nixpkgs.nixlore.dev>
+References: <82199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-599111595
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82199#issuecomment-599115695
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather get this merged. The passkey support doesn't seem strictly necessary to me and can be added using FAHControl.
+If there are no comments, I propose to merge. I would like to push this for 20.03.
