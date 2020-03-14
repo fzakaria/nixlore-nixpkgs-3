@@ -1,27 +1,23 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: init at 0.96-33
-Date: Sat, 14 Mar 2020 16:39:25 +0000
-Message-ID: <82537.rc392601471@nixpkgs.nixlore.dev>
-In-Reply-To: <82537.patch.415b3acf323d@nixpkgs.nixlore.dev>
-References: <82537@nixpkgs.nixlore.dev> <82537.patch.415b3acf323d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navi: init 2.1.1
+Date: Sat, 14 Mar 2020 16:54:20 +0000
+Message-ID: <82476.rc392602470@nixpkgs.nixlore.dev>
+In-Reply-To: <82476.patch.7d6b0f4cfe18@nixpkgs.nixlore.dev>
+References: <82476@nixpkgs.nixlore.dev> <82476.patch.7d6b0f4cfe18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537#discussion_r392601471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476#discussion_r392602470
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      unitConfig = {
-> +        StartLimitIntervalSec = 0;
-> +        StartLimitBurst = 0;
-> +      };
+> diff --git a/pkgs/applications/misc/navi/default.nix b/pkgs/applications/misc/navi/default.nix
+> @@ -0,0 +1,36 @@
+> +{ rustPlatform, fetchFromGitHub, stdenv, fzf, makeWrapper }:
 > +
-> +      serviceConfig = {
-> +        ExecStart =
-> +          "${getBin cfg.package}/bin/tailscaled --port ${toString cfg.port}";
+> +rustPlatform.buildRustPackage rec {
+> +
 
-Wouldn’t `${cfg.package}` give you the right output by default?
+```suggestion
+```
