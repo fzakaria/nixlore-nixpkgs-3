@@ -1,34 +1,36 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "ydlr" <ydlr@ydlr.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-generate-from-cpan: remove "unkown" license and improve core module detection
-Date: Sat, 14 Mar 2020 05:43:47 +0000
-Message-ID: <82541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-generate-from-cpan: remove unkown license
+Date: Sat, 14 Mar 2020 05:43:48 +0000
+Message-ID: <82541.patch.5e2beafd022f@nixpkgs.nixlore.dev>
+In-Reply-To: <82541@nixpkgs.nixlore.dev>
+References: <82541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82541/commits/5e2beafd022f886107ac3be5911c5bda4dc9676f
 X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed a couple small annoyances with nix-generate-from-cpan script. Removed the "unknown" license from package meta and improved core module detection.
+Leave license empty when it is not provided. This prevents packages from
+failing to build because the license is set to
+`stdenv.lib.licenses.unkown`.
 
-###### Things done
-* Remove license meta if license is not provided. Leave the warning in place. This is consistent with cpan2nix (https://github.com/volth/cpan2nix) used for generating top-level Perl packages.
-* Use Module::CoreList to detect and filter core modules. Prevents false negatives that were happening with previous method.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+There will still be a warning about the unkown license.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82541
-base-commit: 1e769bdd2ad136c7be98652960b34e0d81967084
+ maintainers/scripts/nix-generate-from-cpan.pl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/nix-generate-from-cpan.pl b/maintainers/scripts/nix-generate-from-cpan.pl
+index e04d3713e9a1..d258f4df8d8e 100755
+--- a/maintainers/scripts/nix-generate-from-cpan.pl
++++ b/maintainers/scripts/nix-generate-from-cpan.pl
+@@ -164,7 +164,7 @@ Readonly::Hash my %LICENSE_MAP => (
+ 
+     # License not provided in metadata.
+     unknown => {
+-        licenses => [qw( unknown )],
++        licenses => [],
+         amb      => 1
+     }
+ );
