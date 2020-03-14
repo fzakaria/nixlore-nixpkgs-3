@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 4.0.0.10 -> 4.0.0.11
-Date: Sat, 14 Mar 2020 23:26:54 +0000
-Message-ID: <82593.r374760496@nixpkgs.nixlore.dev>
-In-Reply-To: <82593@nixpkgs.nixlore.dev>
-References: <82593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ffmpeg-normalize: init at 1.15.7
+Date: Sat, 14 Mar 2020 23:30:13 +0000
+Message-ID: <82595.c599147509@nixpkgs.nixlore.dev>
+In-Reply-To: <82595@nixpkgs.nixlore.dev>
+References: <82595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82593#pullrequestreview-374760496
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82595#issuecomment-599147509
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-app opens fine
-
-```
-[12 built, 8 copied (4.9 MiB), 1.3 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82593
-1 package built:
-androidStudioPackages.beta
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+You are right, this should be packaged as an application. Addressed in 324f9b2cacbbe45274824ef7cb757d093088e5c4
