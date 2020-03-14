@@ -1,59 +1,74 @@
-From: "Daniel Thwaites" <danthwaites30@btinternet.com>
+From: "Blake Smith" <blakesmith0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] lib/strings: optimise hasInfix function (#168175)
-Date: Sat, 14 Mar 2020 19:45:41 +0000
-Message-ID: <82609.patch.5f29d43ccea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] firectl: 0.1.0 -> 0.1.0-unstable-2022-03-01
+Date: Sat, 14 Mar 2020 19:45:42 +0000
+Message-ID: <82609.patch.f2a586eb0e15@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/5f29d43ccea16fdfe4485b35afb3894599ce62b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/f2a586eb0e15c76d4449d25fc5408f777d088185
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* lib/strings: optimise hasInfix function
-
-* lib/strings: optimise hasInfix further using regex
-
-* rstudio: call hasInfix with a string
-
-* lib/strings: remove let from hasInfix
-
-Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
-
-Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
+The latest version of nixpkgs.firecracker (1.0.0) is incompatible
+with version 0.1.0 of firectl. Must use latest HEAD in upstream
+to pick up breaking changes in the API. See:
+https://github.com/firecracker-microvm/firectl/issues/82
 ---
- lib/strings.nix                               | 5 +----
- pkgs/applications/editors/rstudio/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 5 deletions(-)
+ .../virtualization/firectl/default.nix            | 12 ++++++------
+ .../virtualization/firectl/gomod.patch            | 15 ---------------
+ 2 files changed, 6 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/firectl/gomod.patch
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index 820d1901f945..11066890ec3d 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -253,10 +253,7 @@ rec {
-       => false
-   */
-   hasInfix = infix: content:
--    let
--      drop = x: substring 1 (stringLength x) x;
--    in hasPrefix infix content
--      || content != "" && hasInfix infix (drop content);
-+    builtins.match ".*${escapeRegex infix}.*" content != null;
+diff --git a/pkgs/applications/virtualization/firectl/default.nix b/pkgs/applications/virtualization/firectl/default.nix
+index ac531b36dd21..458e2ffc7e5e 100644
+--- a/pkgs/applications/virtualization/firectl/default.nix
++++ b/pkgs/applications/virtualization/firectl/default.nix
+@@ -2,18 +2,18 @@
  
-   /* Convert a string to a list of characters (i.e. singleton strings).
-      This allows you to, e.g., map a function over each character.  However,
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index eada77eea843..8d4aa112cdb6 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -154,7 +154,7 @@ in
-     hunspellDictionaries = with lib; filter isDerivation (unique (attrValues hunspellDicts));
-     # These dicts contain identically-named dict files, so we only keep the
-     # -large versions in case of clashes
--    largeDicts = with lib; filter (d: hasInfix "-large-wordlist" d) hunspellDictionaries;
-+    largeDicts = with lib; filter (d: hasInfix "-large-wordlist" d.name) hunspellDictionaries;
-     otherDicts = with lib; filter
-       (d: !(hasAttr "dictFileName" d &&
-         elem d.dictFileName (map (d: d.dictFileName) largeDicts)))
+ buildGoModule rec {
+   pname = "firectl";
+-  version = "0.1.0";
+-
+-  patches = [ ./gomod.patch ];
++  # The latest upstream 0.1.0 is incompatible with firecracker
++  # v0.1.0. See issue: https://github.com/firecracker-microvm/firectl/issues/82
++  version = "unstable-2022-03-01";
+ 
+   src = fetchFromGitHub {
+     owner = "firecracker-microvm";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1ni3yx4rjhrkqk2038c6hkb2jwsdj2llx233wd5wgpvb6c57652p";
++    rev = "9f1b639a446e8d75f31787a00b9f273c1e68f12c";
++    sha256 = "TjzzHY9VYPpWoPt6nHYUerKX94O03sm524wGM9lGzno=";
+   };
+ 
+-  vendorSha256 = "1xbpck1gvzl75xgrajf5yzl199l4f2f6j3mac5586i7b00b9jxqj";
++  vendorSha256 = "3SVEvvGNx6ienyJZg0EOofHNHCPSpJUGXwHxokdRG1c=";
+ 
+   doCheck = false;
+ 
+diff --git a/pkgs/applications/virtualization/firectl/gomod.patch b/pkgs/applications/virtualization/firectl/gomod.patch
+deleted file mode 100644
+index 96c65e728221..000000000000
+--- a/pkgs/applications/virtualization/firectl/gomod.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/go.mod b/go.mod
+-index 1044001..7bafeda 100644
+---- a/go.mod
+-+++ b/go.mod
+-@@ -1,7 +1,10 @@
+- module github.com/firecracker-microvm/firectl
+- 
+-+go 1.14
+-+
+- require (
+- 	github.com/firecracker-microvm/firecracker-go-sdk v0.15.1
+-+	github.com/go-openapi/strfmt v0.17.1
+- 	github.com/jessevdk/go-flags v1.4.0
+- 	github.com/pkg/errors v0.8.0
+- 	github.com/sirupsen/logrus v1.1.1
