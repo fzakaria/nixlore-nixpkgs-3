@@ -1,34 +1,42 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-udeps: 0.1.9 -> 0.1.10
-Date: Sat, 14 Mar 2020 20:50:29 +0000
-Message-ID: <82611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-udeps: 0.1.9 -> 0.1.10
+Date: Sat, 14 Mar 2020 20:50:30 +0000
+Message-ID: <82611.patch.6fd36a9d3454@nixpkgs.nixlore.dev>
+In-Reply-To: <82611@nixpkgs.nixlore.dev>
+References: <82611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82611/commits/6fd36a9d34547887aa0aae76e2e6a5d5ce299131
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog
-- Fix regression of 0.1.9 that broke compilation with proc macros
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82611
-base-commit: 20ef86ed52f30ae3c6a6c51599c344bb3df3fedc
+ pkgs/development/tools/rust/cargo-udeps/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
+index d78274543d10..ca347ca22dee 100644
+--- a/pkgs/development/tools/rust/cargo-udeps/default.nix
++++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-udeps";
+-  version = "0.1.9";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "est31";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0rs8qsnv7j6car3h2dq9hc6bd13bcs31gm3haikyd16ciywldrps";
++    sha256 = "1xmlpn4j5lhbzd9icb3nga5irfknmxfml9sn677d9z6fwfjfpa0l";
+   };
+ 
+-  cargoSha256 = "181vvng5lm8rch2zs6lbxbrqr814dzaqb58k80znmz2bn8bnvq1l";
++  cargoSha256 = "1si95pdhbi6pa94gh9vip95n37im6kcfsgslpnibck2157pg4la6";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
