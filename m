@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] octoprint: 1.3.12 -> 1.4.0, use python3
-Date: Sat, 14 Mar 2020 11:15:52 +0000
-Message-ID: <82392.c599042565@nixpkgs.nixlore.dev>
-In-Reply-To: <82392@nixpkgs.nixlore.dev>
-References: <82392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
+Date: Sat, 14 Mar 2020 11:21:47 +0000
+Message-ID: <82192.c599043044@nixpkgs.nixlore.dev>
+In-Reply-To: <82192@nixpkgs.nixlore.dev>
+References: <82192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82392#issuecomment-599042565
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#issuecomment-599043044
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, please go ahead.
+Ok I think this is ready. Rebased and squashed. I also added the NixOS module renamed options for back-compat.
