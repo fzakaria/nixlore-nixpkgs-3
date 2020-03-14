@@ -1,46 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterbridge: 1.16.3 -> 1.16.5
-Date: Sat, 14 Mar 2020 08:39:16 +0000
-Message-ID: <82557.patch.6bb795f8a98c@nixpkgs.nixlore.dev>
-In-Reply-To: <82557@nixpkgs.nixlore.dev>
-References: <82557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: enable MPRIS by default
+Date: Sat, 14 Mar 2020 08:45:30 +0000
+Message-ID: <82558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82557/commits/6bb795f8a98c6503f72fb5ff1884100fd1f8f171
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82558
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matterbridge/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/matterbridge/default.nix b/pkgs/servers/matterbridge/default.nix
-index 2226d960581f..556625016f25 100644
---- a/pkgs/servers/matterbridge/default.nix
-+++ b/pkgs/servers/matterbridge/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "matterbridge";
--  version = "1.16.3";
-+  version = "1.16.5";
- 
-   goPackagePath = "github.com/42wim/matterbridge";
--  modSha256 = "sha256-Q6R6AhAELirFijw5ntyjly46HCzFMpLGSJYfv864gt0=";
-+  modSha256 = "0nnp9jxdsr2bs1pg00vd7wpv452iyxws8g3ljzypkb7hzlphcxqh";
- 
-   src = fetchurl {
-     url = "https://github.com/42wim/matterbridge/archive/v${version}.tar.gz";
--    sha256 = "sha256-VAbZSXilmmd2z2bK4/UZzOrjohDVcJHah9t3DE1mtOE=";
-+    sha256 = "15wgjzy9l3xlgih2zb56l4jmval4nhcs42wn9axvz2h7kqfbmw3d";
-   };
- 
-   meta = with stdenv.lib; {
-     description = "Simple bridge between Mattermost, IRC, XMPP, Gitter, Slack, Discord, Telegram, Rocket.Chat, Hipchat(via xmpp), Matrix and Steam";
--    homepage = https://github.com/42wim/matterbridge;
-+    homepage = "https://github.com/42wim/matterbridge";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ ryantm ];
-     platforms = platforms.unix;
+MPRIS is what allows controlling media players with global keybinds, start-stop, next, previous, etc.
+It's enabled by default upstream, and should be here too. If someone wants to avoid dbus for some reason, they can disable it.
+
+I chose `withMPRIS` instead of `withDbus`, because it's not immediately clear what someone would want dbus for, and upstream called the feature `mpris`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82558
+base-commit: 318f05f7761ded5dc0f5eab1d1787006c11b00be
