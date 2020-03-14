@@ -1,95 +1,59 @@
-From: "Corbin" <cds@corbinsimpson.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] chickenPackages.chickenEggs.srfi-189: init at 0.1
-Date: Sat, 14 Mar 2020 19:44:58 +0000
-Message-ID: <82609.patch.5f7653236241@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] esphome: 2022.3.2 -> 2022.4.0
+Date: Sat, 14 Mar 2020 19:44:59 +0000
+Message-ID: <82609.patch.fec2a6aa5c32@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/5f7653236241e3e1b0e703563ac8f04263f9c648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/fec2a6aa5c32e95b7d7b50ad135b44b24af6aff8
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatically done by egg2nix.
+https://github.com/esphome/esphome/releases/tag/2022.4.0
 ---
- pkgs/development/compilers/chicken/5/eggs.nix | 46 +++++++++++++++++++
- pkgs/development/compilers/chicken/5/eggs.scm |  3 ++
- 2 files changed, 49 insertions(+)
+ pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
+ pkgs/tools/misc/esphome/default.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/chicken/5/eggs.nix b/pkgs/development/compilers/chicken/5/eggs.nix
-index ceddea7a71b5..c74afe187371 100644
---- a/pkgs/development/compilers/chicken/5/eggs.nix
-+++ b/pkgs/development/compilers/chicken/5/eggs.nix
-@@ -32,6 +32,22 @@ rec {
-     ];
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index dfb61ca29ad9..1f101735e981 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20220209.0";
++  version = "20220309.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-FkFu3SvsowcsOFXvqWmpY3KEypXSb6KcpC/nJbQpDBA=";
++    sha256 = "sha256-J/T3Av0jwT0CJSwc0j+YjaiKFqs9soLf7ctpiz5rmm4=";
    };
  
-+  r7rs = eggDerivation {
-+    name = "r7rs-1.0.5";
-+
-+    src = fetchegg {
-+      name = "r7rs";
-+      version = "1.0.5";
-+      sha256 = "0zyi1z4m1995hm2wfc5wpi8jjgxcwk03qknq5v2ygff3akxazsf6";
-+    };
-+
-+    buildInputs = [
-+      matchable
-+      srfi-1
-+      srfi-13
-+    ];
-+  };
-+
-   srfi-1 = eggDerivation {
-     name = "srfi-1-0.5.1";
+   # no tests
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index de39a6e7f380..3ce65eb20380 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -15,14 +15,14 @@ let
+ in
+ with python.pkgs; buildPythonApplication rec {
+   pname = "esphome";
+-  version = "2022.3.2";
++  version = "2022.4.0";
+   format = "setuptools";
  
-@@ -74,6 +90,36 @@ rec {
-     ];
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-s5NisPUoppROM/p7qm1da4lStpAWZvk18zkUEsOn0Pg=";
++    sha256 = "sha256-/IMiUMtWFouAjOlyq+BXvqQ1IddBXvua7y0i4J1cktM=";
    };
  
-+  srfi-145 = eggDerivation {
-+    name = "srfi-145-0.1";
-+
-+    src = fetchegg {
-+      name = "srfi-145";
-+      version = "0.1";
-+      sha256 = "1r4278xhpmm8gww64j6akpyv3qjnn14b6nsisyb9qm7yx3pkpim9";
-+    };
-+
-+    buildInputs = [
-+      
-+    ];
-+  };
-+
-+  srfi-189 = eggDerivation {
-+    name = "srfi-189-0.1";
-+
-+    src = fetchegg {
-+      name = "srfi-189";
-+      version = "0.1";
-+      sha256 = "1nmrywpi9adi5mm1vcbxxsgw0j3v6m7s4j1mii7icj83xn81cgvx";
-+    };
-+
-+    buildInputs = [
-+      r7rs
-+      srfi-1
-+      srfi-145
-+    ];
-+  };
-+
-   srfi-37 = eggDerivation {
-     name = "srfi-37-1.4";
- 
-diff --git a/pkgs/development/compilers/chicken/5/eggs.scm b/pkgs/development/compilers/chicken/5/eggs.scm
-index b743d6e3229d..499109470849 100644
---- a/pkgs/development/compilers/chicken/5/eggs.scm
-+++ b/pkgs/development/compilers/chicken/5/eggs.scm
-@@ -1,3 +1,6 @@
- ;; Eggs used by egg2nix
- args
- matchable
-+
-+;; other eggs to include in nixpkgs
-+srfi-189
+   postPatch = ''
