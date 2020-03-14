@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] flow: 0.175.1 -> 0.176.2
-Date: Sat, 14 Mar 2020 19:46:24 +0000
-Message-ID: <82609.patch.57948a36967f@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] ejson2env: 2.0.4 -> 2.0.5
+Date: Sat, 14 Mar 2020 19:46:25 +0000
+Message-ID: <82609.patch.47eadcaa6b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/57948a36967f642e46875366ea16d5dee1803333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/47eadcaa6b0a6af5a133e162c020935a4f9370f6
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/ejson2env/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 8fcd53cf48f7..7d3cdaab0d33 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/admin/ejson2env/default.nix b/pkgs/tools/admin/ejson2env/default.nix
+index 9cc65b4944ee..e7ac6d7426da 100644
+--- a/pkgs/tools/admin/ejson2env/default.nix
++++ b/pkgs/tools/admin/ejson2env/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.175.1";
-+  version = "0.176.2";
+ buildGoModule rec {
+   pname = "ejson2env";
+-  version = "2.0.4";
++  version = "2.0.5";
  
    src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
+     owner = "Shopify";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-40Kc/Qg0ppTQLU2ySbKXZyhap3hH4BiIMhJeNDU6mKA=";
-+    sha256 = "sha256-/4wEafdmrXj4ALUVYx8DM9XyRP/wvbwAl0St1S/+9Ws=";
+-    sha256 = "sha256-Oc0fWihOUafYN5t9SxHxaYJEv5e46CCDNe4xo+Dcjrs=";
++    sha256 = "sha256-HcUmFajbOUZ0T5Th6OA9WBtfTz646qLbXx8NVeJsVng=";
    };
  
-   makeFlags = [ "FLOW_RELEASE=1" ];
+-  vendorSha256 = "sha256-BY45WirK9AVhvFGB5uqI4dLxzO2WuNNhhJbQ6nsRXao=";
++  vendorSha256 = "sha256-agWcD8vFNde1SCdkRovMNPf+1KODxV8wW1mXvE0w/CI=";
+ 
+   ldflags = [
+     "-X main.version=${version}"
