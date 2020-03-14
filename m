@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddrescue: 1.24 -> 1.25
-Date: Sat, 14 Mar 2020 03:28:20 +0000
-Message-ID: <81747.merged.1584156500@nixpkgs.nixlore.dev>
-In-Reply-To: <81747@nixpkgs.nixlore.dev>
-References: <81747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.13 -> 0.9.14
+Date: Sat, 14 Mar 2020 04:57:58 +0000
+Message-ID: <81951.closed.1584161878@nixpkgs.nixlore.dev>
+In-Reply-To: <81951@nixpkgs.nixlore.dev>
+References: <81951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81747
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81951
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10132c6602b648aa73a1cbe9849d34a9acaec3e9.
+Closed without merging.
