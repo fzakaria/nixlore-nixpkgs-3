@@ -1,33 +1,31 @@
-From: "Xe" <Xe@users.noreply.github.com>
+From: "Christine Dodrill" <me@christine.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] development/libraries/bwidget: bump sha256 hash
-Date: Sat, 14 Mar 2020 00:38:40 +0000
-Message-ID: <82518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] development/libraries/bwidget: bump sha256 hash
+Date: Sat, 14 Mar 2020 00:38:41 +0000
+Message-ID: <82518.patch.1d17928b802c@nixpkgs.nixlore.dev>
+In-Reply-To: <82518@nixpkgs.nixlore.dev>
+References: <82518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82518/commits/1d17928b802c294a3620ca51a767b1fadc9c61a1
 X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes build by updating sha256 hash for https://github.com/NixOS/nixpkgs/issues/80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82518
-base-commit: bc3a69760d69915a9abbcb6ab37f25cb7cae145a
+ pkgs/development/libraries/bwidget/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+index 0279dc8f5efa..37138936411a 100644
+--- a/pkgs/development/libraries/bwidget/default.nix
++++ b/pkgs/development/libraries/bwidget/default.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
+-    sha256 = "0knlnpmwam74v0qa1h9gg4f32vzzz7ays2wbslflf51ilg7nw6jk";
++    sha256 = "0wm6hk3rnqhnn2cyw24drqwbfnysp6jyfi8lc1vih5k704a955lf";
+   };
+ 
+   dontBuild = true;
