@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: 3.0.1 -> 3.13.0
-Date: Sat, 14 Mar 2020 18:46:12 +0000
-Message-ID: <82602.c599120148@nixpkgs.nixlore.dev>
-In-Reply-To: <82602@nixpkgs.nixlore.dev>
-References: <82602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rar2fs: 1.28.0 -> 1.29.0
+Date: Sat, 14 Mar 2020 18:46:45 +0000
+Message-ID: <82574.merged.1584211605@nixpkgs.nixlore.dev>
+In-Reply-To: <82574@nixpkgs.nixlore.dev>
+References: <82574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82602#issuecomment-599120148
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82574
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message is missing the p
+Merged into master as 920187c24758fb643c8f7b2585652cefaed8f4e6.
