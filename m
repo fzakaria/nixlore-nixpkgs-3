@@ -1,35 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] chromiumBeta: 101.0.4951.34 -> 101.0.4951.41
-Date: Sat, 14 Mar 2020 19:46:15 +0000
-Message-ID: <82609.patch.84ea79c30750@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] ani-cli: 2.0 -> 2.1
+Date: Sat, 14 Mar 2020 19:46:16 +0000
+Message-ID: <82609.patch.39e01644fb04@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/84ea79c307501cc82e6aa86904b117fbc5626eb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/39e01644fb0441d99c9d51ec9a9b6603f2e2c432
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/ani-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 3d27f5b2f4cc..ee0c02d11961 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -19,9 +19,9 @@
-     }
-   },
-   "beta": {
--    "version": "101.0.4951.34",
--    "sha256": "1pqglzc8k31a4x06jn9pd6y8m4nmmb7rv5b3zancmh0d3z0nz3v5",
--    "sha256bin64": "1zhif47j8nqglaj1z3ism3dl6z8n5ilyyr835an32mf6igkfj217",
-+    "version": "101.0.4951.41",
-+    "sha256": "0dzsbr309n70jg7fpq2qfnrgcm4553akvdmnzhss1fc85s467609",
-+    "sha256bin64": "1jbj5cykxamf32c1s4gsid1wxcsdf4hng2d19q9h7b2ashkvvrbi",
-     "deps": {
-       "gn": {
-         "version": "2022-03-14",
+diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+index 1cd44bd34883..720df51a34ef 100644
+--- a/pkgs/applications/video/ani-cli/default.nix
++++ b/pkgs/applications/video/ani-cli/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "ani-cli";
+-  version = "2.0";
++  version = "2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "pystardust";
+     repo = "ani-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-cDxb/IcpzR5akWnA8RN+fKQn0+QnpBV8tAbUjjPICsA=";
++    sha256 = "sha256-A1c7YdBh2VOhw/xTvhNV50j9n+SELyRTHI5w+AeiWDs=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
