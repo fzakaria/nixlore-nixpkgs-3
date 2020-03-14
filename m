@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maven seems to fork with the jre instead of the jdk
-Date: Thu, 27 Feb 2020 16:08:49 +0000
-Message-ID: <21275.closed.1582819729@nixpkgs.nixlore.dev>
-In-Reply-To: <21275@nixpkgs.nixlore.dev>
-References: <21275@nixpkgs.nixlore.dev>
+Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
+Date: Sat, 14 Mar 2020 12:59:30 +0000
+Message-ID: <21166.c599056572@nixpkgs.nixlore.dev>
+In-Reply-To: <21166@nixpkgs.nixlore.dev>
+References: <21166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21275
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-599056572
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Would be fine to have  checkPhase in pkgs/build-support/substitute/substitute-all.nix ? for the moment i need to use postInstall() ( see #82266 ).
