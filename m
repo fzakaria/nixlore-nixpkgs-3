@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: add `system.copySystemConfiguration = true;`
-Date: Mon, 09 Mar 2020 01:58:11 +0000
-Message-ID: <24707.closed.1583719091@nixpkgs.nixlore.dev>
-In-Reply-To: <24707@nixpkgs.nixlore.dev>
-References: <24707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add services for Bitcoin, Dash, Parity and Monero
+Date: Sat, 14 Mar 2020 11:39:12 +0000
+Message-ID: <24576.c599045103@nixpkgs.nixlore.dev>
+In-Reply-To: <24576@nixpkgs.nixlore.dev>
+References: <24576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24707
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24576#issuecomment-599045103
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/115
