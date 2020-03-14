@@ -1,43 +1,32 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tor Browser: can't play audio/video streams
-Date: Sat, 14 Mar 2020 17:14:55 +0000
-Message-ID: <82597@nixpkgs.nixlore.dev>
+Subject: cryptpad is outdated
+Date: Sat, 14 Mar 2020 17:22:23 +0000
+Message-ID: <82598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82597
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82598
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Tor Browser does not correctly display audio/video streams, and instead tries to download it.
+## Issue description
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open Tor Browser.
-2. Open an audio or video stream such as https://libre.fm/listen.php?tag= or https://ipfs.io/ipfs/QmcniBv7UQ4gGPQQW2BwbD4ZZHzN3o3tPuNLZCbBchd1zh.
+cryptpad is outdated. Current packaged version is 3.0.1 but upstream is 3.13.0.
 
-**Expected behavior**
-The stream should play correctly as it does on Tails.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.23, NixOS, 20.03beta448.1f99fd2fdbe (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03beta570.730453919bd, u-20.09pre216928.991bbef6835"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+## Technical details
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpkgs.tor-browser-bundle-bin
-# a list of nixos modules affected by the problem
-module:
+I tried to update it myself by running generate.sh, but the generated expression does not build:
+
+```
+bower ENOCACHE      No cached version for https://github.com/jquery/jquery-dist.git#2.2.4
+builder for '/nix/store/9jm4sccsaan5n0ld7kjcyf5dq9a4266k-bower_components-node_cryptpad-3.13.0-bower-packages.drv' failed with exit code 1
+cannot build derivation '/nix/store/2krw3rmfvkwr1dhvfm17ql1j3xv707vl-node_cryptpad-3.13.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/2krw3rmfvkwr1dhvfm17ql1j3xv707vl-node_cryptpad-3.13.0.drv' failed
 ```
 
+cc @zimbatm as maintainer.
+
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82597
+GitHub: https://github.com/NixOS/nixpkgs/issues/82598
