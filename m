@@ -1,13 +1,13 @@
-From: "martinbaillie" <martinbaillie@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tailscale: init at 0.96-33
-Date: Sat, 14 Mar 2020 06:52:40 +0000
-Message-ID: <82537.rc392563071@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2020 06:57:11 +0000
+Message-ID: <82537.rc392563307@nixpkgs.nixlore.dev>
 In-Reply-To: <82537.rc392561322@nixpkgs.nixlore.dev>
 References: <82537@nixpkgs.nixlore.dev> <82537.rc392561322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537#discussion_r392563071
-X-GitHub-Login: martinbaillie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537#discussion_r392563307
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        User = "root";
 > +        Group = "root";
 
-It's true that systemd will run services as user/group `root` by default, but I believe these config values are nuanced when set to root in that they also set an environment containing $USER/HOME/SHELL and a few others.
+Yeah, I think we can remove these. I set them explicitly in the upstream systemd unit because I wanted to be explicit, and also as a reminder to lock it down more and run as !root someday :).
 
-This was copied from Tailscale's systemd unit. However, perhaps surplus to requirements @danderson?
+But this was before we had an OSS bug tracker. Now Tailscale has a bug for systemd improvements (https://github.com/tailscale/tailscale/issues/77), so we can remove these. I'll remove them from upstream as well, so that these units stay in sync.
