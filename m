@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: 0.9.13 -> 0.9.14
-Date: Sat, 14 Mar 2020 04:57:58 +0000
-Message-ID: <81951.closed.1584161878@nixpkgs.nixlore.dev>
-In-Reply-To: <81951@nixpkgs.nixlore.dev>
-References: <81951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: 4.2.8p13 -> 4.2.8p14
+Date: Sat, 14 Mar 2020 06:04:11 +0000
+Message-ID: <81827.c599016425@nixpkgs.nixlore.dev>
+In-Reply-To: <81827@nixpkgs.nixlore.dev>
+References: <81827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81951
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81827#issuecomment-599016425
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test installer
