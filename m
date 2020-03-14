@@ -1,55 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.azure-mgmt-reservations: disable on older Python releases
-Date: Sat, 14 Mar 2020 19:45:44 +0000
-Message-ID: <82609.patch.a20399cbe341@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python310Packages.pytest-mpl: 0.14.0 -> 0.15.0
+Date: Sat, 14 Mar 2020 19:45:45 +0000
+Message-ID: <82609.patch.06e28994aa5c@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/a20399cbe341db7b7a3e7ec5a3a5794eb81075d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/06e28994aa5cd36b9714f17d4703200632f5a91f
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-reservations/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pytest-mpl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-reservations/default.nix b/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-index 48a8d937294a..0be05eb390f1 100644
---- a/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
-@@ -5,18 +5,20 @@
- , msrestazure
- , azure-common
- , azure-mgmt-core
--, azure-mgmt-nspkg
--, isPy3k
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
+index 040299ad5448..f0215ed7d7b2 100644
+--- a/pkgs/development/python-modules/pytest-mpl/default.nix
++++ b/pkgs/development/python-modules/pytest-mpl/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-reservations";
-   version = "2.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
+   pname = "pytest-mpl";
+-  version = "0.14.0";
++  version = "0.15.0";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "sha256-5vXdXiRubnzPk4uTFeNHR6rwiHSGbeUREX9eW1pqC3E=";
-+    hash = "sha256-5vXdXiRubnzPk4uTFeNHR6rwiHSGbeUREX9eW1pqC3E=";
+-    sha256 = "sha256-iE4HjS1TgK9WQzhOIzw1jpZZgl+y2X/9r48YXENMjYk=";
++    sha256 = "sha256-p5/UKLVoDYclp2o/MBb2oX1pHzxsQpHjmfwU1kFSKbw=";
    };
  
-   propagatedBuildInputs = [
-@@ -24,8 +26,6 @@ buildPythonPackage rec {
-     msrestazure
-     azure-common
-     azure-mgmt-core
--  ] ++ lib.optionals (!isPy3k) [
--    azure-mgmt-nspkg
-   ];
- 
-   # has no tests
+   nativeBuildInputs = [
