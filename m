@@ -1,32 +1,77 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] aucatctl: init at 0.1
-Date: Sat, 14 Mar 2020 08:36:25 +0000
-Message-ID: <82556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] aucatctl: init at 0.1
+Date: Sat, 14 Mar 2020 08:36:26 +0000
+Message-ID: <82556.patch.792e534f88c7@nixpkgs.nixlore.dev>
+In-Reply-To: <82556@nixpkgs.nixlore.dev>
+References: <82556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82556/commits/792e534f88c7bf80be9f878a6f19a09cda45f485
 X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Allows those who use sndiod to adjust the volume of audio programs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82556
-base-commit: 1a3ca53dee96b860aabaa93b53e0ce6f55c2357e
+ pkgs/applications/audio/aucatctl/default.nix | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/audio/aucatctl/default.nix
+
+diff --git a/pkgs/applications/audio/aucatctl/default.nix b/pkgs/applications/audio/aucatctl/default.nix
+new file mode 100644
+index 000000000000..1a4cab7c746b
+--- /dev/null
++++ b/pkgs/applications/audio/aucatctl/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl, sndio, libbsd }:
++
++stdenv.mkDerivation rec {
++  pname = "aucatctl";
++  version = "0.1";
++  src = fetchurl {
++    url = "http://www.sndio.org/${pname}-${version}.tar.gz";
++    sha256 = "524f2fae47db785234f166551520d9605b9a27551ca438bd807e3509ce246cf0";
++  };
++
++  buildInputs = [ sndio ] ++ stdenv.lib.optionals stdenv.isLinux [ libbsd ];
++
++  outputs = [ "out" "man" ];
++
++  prePatch = stdenv.lib.optionalString stdenv.isLinux ''
++    # Required patching to build on Linux.
++    substituteInPlace Makefile \
++      --replace '-lsndio' '-lsndio -lbsd' \
++      --replace '/usr/local' '${placeholder "out"}'
++
++    # Fix warning about implicit declaration of function 'strlcpy'
++    substituteInPlace aucatctl.c \
++      --replace '#include <string.h>' '#include <bsd/string.h>'
++  '';
++
++  postInstall = ''
++    moveToOutput share/man $man
++  '';
++
++  meta = with stdenv.lib; {
++    description = "The aucatctl utility sends MIDI messages to control sndiod and/or aucat volumes";
++    homepage = http://www.sndio.org;
++    license = licenses.isc;
++    maintainers = with maintainers; [ sna ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a22bf3e92017..6f02d2c35c6c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18343,6 +18343,8 @@ in
+ 
+   astroid = callPackage ../applications/networking/mailreaders/astroid { };
+ 
++  aucatctl = callPackage ../applications/audio/aucatctl { };
++
+   audacious = callPackage ../applications/audio/audacious { };
+   audaciousQt5 = libsForQt5.callPackage ../applications/audio/audacious/qt-5.nix { };
+ 
