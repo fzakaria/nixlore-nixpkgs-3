@@ -1,19 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.1.44 -> 2.2.0
-Date: Sat, 14 Mar 2020 20:48:26 +0000
-Message-ID: <82389.r374753084@nixpkgs.nixlore.dev>
-In-Reply-To: <82389@nixpkgs.nixlore.dev>
-References: <82389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] PHP extensions as packages
+Date: Sat, 14 Mar 2020 21:03:40 +0000
+Message-ID: <82348.c599134625@nixpkgs.nixlore.dev>
+In-Reply-To: <82348@nixpkgs.nixlore.dev>
+References: <82348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82389#pullrequestreview-374753084
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82348#issuecomment-599134625
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and working
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+@aanderse @Ma27 I think we're getting closer to something that can be useful here and can be a good second step towards a more modular php setup in nixpkgs :slightly_smiling_face:
