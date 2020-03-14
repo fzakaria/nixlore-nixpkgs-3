@@ -1,70 +1,59 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Daniel Thwaites" <danthwaites30@btinternet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] barrage: init at 1.0.5
-Date: Sat, 14 Mar 2020 19:45:40 +0000
-Message-ID: <82609.patch.1cfe9e48f720@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] lib/strings: optimise hasInfix function (#168175)
+Date: Sat, 14 Mar 2020 19:45:41 +0000
+Message-ID: <82609.patch.5f29d43ccea1@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/1cfe9e48f720f742d5243bf0f94d6b71f677a8af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/5f29d43ccea16fdfe4485b35afb3894599ce62b4
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lgames/barrage/default.nix | 31 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/games/lgames/barrage/default.nix
+* lib/strings: optimise hasInfix function
 
-diff --git a/pkgs/games/lgames/barrage/default.nix b/pkgs/games/lgames/barrage/default.nix
-new file mode 100644
-index 000000000000..70f97b591001
---- /dev/null
-+++ b/pkgs/games/lgames/barrage/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, SDL
-+, SDL_mixer
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "barrage";
-+  version = "1.0.5";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/lgames/${pname}-${version}.tar.gz";
-+    hash = "sha256-p4iXq2qM9tU9QJO7irriBN36OiLFyrnnYiDkmH3naQQ=";
-+  };
-+
-+  buildInputs = [
-+    SDL
-+    SDL_mixer
-+  ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  meta = with lib; {
-+    homepage = "https://lgames.sourceforge.io/Barrage/";
-+    description = "A destructive action game";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    inherit (SDL.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e3eb5fc1c58c..517c02e27c31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31158,6 +31158,8 @@ with pkgs;
+* lib/strings: optimise hasInfix further using regex
+
+* rstudio: call hasInfix with a string
+
+* lib/strings: remove let from hasInfix
+
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
+
+Co-authored-by: pennae <82953136+pennae@users.noreply.github.com>
+---
+ lib/strings.nix                               | 5 +----
+ pkgs/applications/editors/rstudio/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 820d1901f945..11066890ec3d 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -253,10 +253,7 @@ rec {
+       => false
+   */
+   hasInfix = infix: content:
+-    let
+-      drop = x: substring 1 (stringLength x) x;
+-    in hasPrefix infix content
+-      || content != "" && hasInfix infix (drop content);
++    builtins.match ".*${escapeRegex infix}.*" content != null;
  
-   ### GAMES/LGAMES
- 
-+  barrage = callPackage ../games/lgames/barrage { };
-+
-   lbreakout2 = callPackage ../games/lgames/lbreakout2 { };
- 
-   lbreakouthd = callPackage ../games/lgames/lbreakouthd { };
+   /* Convert a string to a list of characters (i.e. singleton strings).
+      This allows you to, e.g., map a function over each character.  However,
+diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
+index eada77eea843..8d4aa112cdb6 100644
+--- a/pkgs/applications/editors/rstudio/default.nix
++++ b/pkgs/applications/editors/rstudio/default.nix
+@@ -154,7 +154,7 @@ in
+     hunspellDictionaries = with lib; filter isDerivation (unique (attrValues hunspellDicts));
+     # These dicts contain identically-named dict files, so we only keep the
+     # -large versions in case of clashes
+-    largeDicts = with lib; filter (d: hasInfix "-large-wordlist" d) hunspellDictionaries;
++    largeDicts = with lib; filter (d: hasInfix "-large-wordlist" d.name) hunspellDictionaries;
+     otherDicts = with lib; filter
+       (d: !(hasAttr "dictFileName" d &&
+         elem d.dictFileName (map (d: d.dictFileName) largeDicts)))
