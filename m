@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python310Packages.authheaders: 0.14.1 -> 0.15.1
-Date: Sat, 14 Mar 2020 19:45:23 +0000
-Message-ID: <82609.patch.62544cf1b9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] difftastic: 0.26.3 -> 0.27.0
+Date: Sat, 14 Mar 2020 19:45:24 +0000
+Message-ID: <82609.patch.e14a3348f94d@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/62544cf1b9e9d0c7bbdafe9f6ede0bbb3c24f0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/e14a3348f94d9cab6260027daa4fd65e6cd8713a
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/authheaders/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/difftastic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/authheaders/default.nix b/pkgs/development/python-modules/authheaders/default.nix
-index 8593f7f4d742..0d9c1a4093da 100644
---- a/pkgs/development/python-modules/authheaders/default.nix
-+++ b/pkgs/development/python-modules/authheaders/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/tools/text/difftastic/default.nix b/pkgs/tools/text/difftastic/default.nix
+index 12ad1a764fb2..3109687fd189 100644
+--- a/pkgs/tools/text/difftastic/default.nix
++++ b/pkgs/tools/text/difftastic/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "authheaders";
--  version = "0.14.1";
-+  version = "0.15.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "difftastic";
+-  version = "0.26.3";
++  version = "0.27.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4e601b5b54080019a2f548fadf80ddf9c5538615607c7fb602936404aafe67e2";
-+    sha256 = "sha256-90rOvu+CbHtammrMDZpPx7rIboIT2X/jL1GtfjpmuOk=";
+   src = fetchFromGitHub {
+     owner = "wilfred";
+     repo = pname;
+     rev = version;
+-    sha256 = "11qvl78dskhawmzjbff2cd4icwvlfhg8hzf1law5w5cr768zv7yn";
++    sha256 = "sha256-jdkyDsuOOG1dJmgRmMp2KhY9ermccjrxK2JAIzpO6nw=";
    };
  
-   propagatedBuildInputs = [ authres dnspython dkimpy publicsuffix2 ]
+-  cargoSha256 = "1kmwd9m94kl3j6ajfndr7rjx66fsqvnn2jh0m54ac5qd5r9hhdc8";
++  cargoSha256 = "sha256-qHG3ve8HoMWBS/x6mRbXMsrpcqNqfVcbAkfYOk7Su/0=";
+ 
+   passthru.tests.version = testVersion { package = difftastic; };
+ 
