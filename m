@@ -1,46 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: 3.6.1 -> 3.7.0
-Date: Sat, 14 Mar 2020 00:51:34 +0000
-Message-ID: <82522.patch.32314ba9da37@nixpkgs.nixlore.dev>
-In-Reply-To: <82522@nixpkgs.nixlore.dev>
-References: <82522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cadvisor: 0.35.0 -> 0.36.0
+Date: Sat, 14 Mar 2020 00:55:49 +0000
+Message-ID: <82523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82522/commits/32314ba9da3793b0334074997587ff9998fa5c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82523
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index ae8b0ada8062..ac65a72c94b9 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lean";
--  version = "3.6.1";
-+  version = "3.7.0";
- 
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-     repo   = "lean";
-     rev    = "v${version}";
--    sha256 = "0crcpzbz75mdyi1vi4mygw3mj4lx73vff58fkic1gfxlpwrwgi20";
-+    sha256 = "1khy41zv4bjbpy3949j7y7d4qal53w4679iqlhm2l8jxd7y46nvi";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Automatic and interactive theorem prover";
-     homepage    = "https://leanprover.github.io/";
-+    changelog   = "https://github.com/leanprover-community/lean/blob/v${version}/doc/changes.md";
-     license     = licenses.asl20;
-     platforms   = platforms.unix;
-     maintainers = with maintainers; [ thoughtpolice gebner ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82523
+base-commit: 1bb17b50d249665781fe21ebc641028ed818d209
