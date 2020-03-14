@@ -1,51 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fly: 5.7.2 -> 5.8.0
-Date: Sat, 14 Mar 2020 17:34:13 +0000
-Message-ID: <82599.patch.bbd11f93c5f8@nixpkgs.nixlore.dev>
-In-Reply-To: <82599@nixpkgs.nixlore.dev>
-References: <82599@nixpkgs.nixlore.dev>
+Subject: Tor Browser: poorly readable fonts
+Date: Sat, 14 Mar 2020 17:42:49 +0000
+Message-ID: <82600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82599/commits/bbd11f93c5f897aa5c4a6df5d1ea8b2873bc458a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82600
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/fly/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Describe the bug**
+The fonts in the Tor Browser are harder to read and don't look as good as in Firefox.
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index 1a56be02a284..e5454796b7e4 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fly";
--  version = "5.7.2";
-+  version = "5.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "concourse";
-     repo = "concourse";
-     rev = "v${version}";
--    sha256 = "1jhc2h00rh6lpgdq3n2d1sk7gdzmhkigyra04gf70s6kjb903igw";
-+    sha256 = "0ji3jya4b2b4l6dlvydh3k2jfh6kkhii23d6rmi49ypydhn1qmgj";
-   };
- 
--  modSha256 = "00qagz28iz1z5kjshs1m74bf12qlhjbkf4pbchy7lzf09bd291pg";
-+  modSha256 = "14wwspp8x6i4ry23bz8b08mfyzrwc9m7clrylxzr8j67yhg5kw6v";
- 
-   subPackages = [ "fly" ];
- 
-@@ -30,7 +30,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "A command line interface to Concourse CI";
--    homepage = https://concourse-ci.org;
-+    homepage = "https://concourse-ci.org";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ivanbrennan ];
-   };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Open duckduckgo.com on both Firefox and Tor Browser.
+2. Compare which one looks better.
+
+**Expected behavior**
+Tor Browser should have good readable fonts by default, like on Firefox.
+
+**Screenshots**
+Firefox on NixOS:
+![nixos at DuckDuckGo - Mozilla Firefox](https://user-images.githubusercontent.com/13736092/76687299-ea0f1680-6622-11ea-9d05-1db726bf04a5.png)
+Tor Browser on NixOS:
+![nixos at DuckDuckGo - Tor Browser](https://user-images.githubusercontent.com/13736092/76687304-f004f780-6622-11ea-82cc-2c80082b3c96.png)
+
+
+**Additional context**
+The default font on Firefox appears to be DejaVu Serif 16, whereas Tor Browser has Arimo 16.
+The fonts for Tor Browser look good on Windows and on [Tails](https://tails.boum.org/). I didn't check which fonts they use by default.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.23, NixOS, 20.03beta448.1f99fd2fdbe (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03beta570.730453919bd, u-20.09pre216928.991bbef6835"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82600
