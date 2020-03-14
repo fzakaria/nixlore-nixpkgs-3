@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
-Date: Sat, 14 Mar 2020 20:51:17 +0000
-Message-ID: <82603.c599133403@nixpkgs.nixlore.dev>
-In-Reply-To: <82603@nixpkgs.nixlore.dev>
-References: <82603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.parmap:_1.1_=E2=86=92_1.1.1?=
+Date: Sat, 14 Mar 2020 20:52:15 +0000
+Message-ID: <82585.c599133502@nixpkgs.nixlore.dev>
+In-Reply-To: <82585@nixpkgs.nixlore.dev>
+References: <82585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#issuecomment-599133403
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82585#issuecomment-599133502
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a good idea to not have two SSH servers to maintain.
+@GrahamcOfBorg build ocamlPackages.parmap
