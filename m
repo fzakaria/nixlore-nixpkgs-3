@@ -1,13 +1,13 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] smartdns: init at 30
-Date: Sat, 14 Mar 2020 12:44:45 +0000
-Message-ID: <80931.rc392585007@nixpkgs.nixlore.dev>
+Date: Sat, 14 Mar 2020 17:40:15 +0000
+Message-ID: <80931.rc392605618@nixpkgs.nixlore.dev>
 In-Reply-To: <80931.rc392424133@nixpkgs.nixlore.dev>
 References: <80931@nixpkgs.nixlore.dev> <80931.rc392424133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r392585007
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80931#discussion_r392605618
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      example = literalExample ''
 > +        settings = {
 
-Any updates here?
+```suggestion
+        {
+```
