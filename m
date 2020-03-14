@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntp: 4.2.8p13 -> 4.2.8p14
-Date: Sat, 14 Mar 2020 06:04:11 +0000
-Message-ID: <81827.c599016425@nixpkgs.nixlore.dev>
-In-Reply-To: <81827@nixpkgs.nixlore.dev>
-References: <81827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phodav: 2.3 -> 2.4
+Date: Sat, 14 Mar 2020 06:41:26 +0000
+Message-ID: <82040.rc392562505@nixpkgs.nixlore.dev>
+In-Reply-To: <82040.rc389370967@nixpkgs.nixlore.dev>
+References: <82040@nixpkgs.nixlore.dev> <82040.rc389370967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81827#issuecomment-599016425
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82040#discussion_r392562505
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+> diff --git a/pkgs/tools/networking/phodav/default.nix b/pkgs/tools/networking/phodav/default.nix
+> @@ -2,20 +2,21 @@
+> [...]
+>    mesonFlags = [
+>      "-Davahi=disabled"
+>      "-Dsystemd=disabled"
+>      "-Dgtk_doc=disabled"
+> +    "-Dudev=disabled"
+>    ];
+>  
+>    nativeBuildInputs = [ libsoup pkgconfig meson ninja ];
+
+@Valodim applied, thanks!
