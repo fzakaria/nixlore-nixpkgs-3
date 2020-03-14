@@ -1,38 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] gau: 2.0.9 -> 2.1.1
-Date: Sat, 14 Mar 2020 19:45:05 +0000
-Message-ID: <82609.patch.e3c2aec39f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python310Packages.databricks-connect: 9.1.13 -> 9.1.14
+Date: Sat, 14 Mar 2020 19:45:06 +0000
+Message-ID: <82609.patch.5b51a9c15190@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/e3c2aec39f0680d5e10e31fe30d0ea23903d3861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/5b51a9c1519095c6b128e5fb713635349f35b9ba
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gau/default.nix | 4 ++--
+ .../development/python-modules/databricks-connect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gau/default.nix b/pkgs/tools/security/gau/default.nix
-index 8113289a9c4f..29a0aadd1561 100644
---- a/pkgs/tools/security/gau/default.nix
-+++ b/pkgs/tools/security/gau/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/databricks-connect/default.nix b/pkgs/development/python-modules/databricks-connect/default.nix
+index b86dbb798109..3475001a58b7 100644
+--- a/pkgs/development/python-modules/databricks-connect/default.nix
++++ b/pkgs/development/python-modules/databricks-connect/default.nix
+@@ -9,14 +9,14 @@
  
- buildGoModule rec {
-   pname = "gau";
--  version = "2.0.9";
-+  version = "2.1.1";
+ buildPythonPackage rec {
+   pname = "databricks-connect";
+-  version = "9.1.13";
++  version = "9.1.14";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "lc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8op515+0wDxxU1e08gJ6lg/8NhQScFb4b3mCzBV/VNw=";
-+    sha256 = "sha256-jIMBvRnY1Z/cLwBnWGp1fsx6oLri1qiknLj+r9B4GHc=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-TpE15UOwbuAvp+ffC9JUnR8yQb0DWvBMkSieMhQGjao=";
++    sha256 = "sha256-l+mTqiQPuPJfGbEVSILpCTlxAka0GeCgIXjMG4Vs82o=";
    };
  
-   vendorSha256 = "sha256-HQATUCzYvhhlqe4HhNu9H4CqmY2IGLNJ9ydt3/igSmQ=";
+   sourceRoot = ".";
