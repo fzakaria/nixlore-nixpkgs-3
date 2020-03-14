@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] cilium-cli: 0.10.4 -> 0.11.1
-Date: Sat, 14 Mar 2020 19:45:35 +0000
-Message-ID: <82609.patch.051a07dec693@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Create a GAMES/LGAMES tag
+Date: Sat, 14 Mar 2020 19:45:36 +0000
+Message-ID: <82609.patch.1032da532875@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/051a07dec6939ca544d14a8f0219afa8cd9bf296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/1032da532875ee6b5b5f447c127c8784379db179
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/cilium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
-index cf1ada47189f..bde7a21b33ef 100644
---- a/pkgs/applications/networking/cluster/cilium/default.nix
-+++ b/pkgs/applications/networking/cluster/cilium/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5117ec4d3092..5f5fceb3c02a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31156,6 +31156,8 @@ with pkgs;
  
- buildGoModule rec {
-   pname = "cilium-cli";
--  version = "0.10.4";
-+  version = "0.11.1";
+   keeperrl = callPackage ../games/keeperrl { };
  
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1/WXpXZ6f4p4IZ/yropCjH3hHt+t5HGw0aq0HFk04mo=";
-+    sha256 = "sha256-8twqA8aUuk5+LzjxMRbRA3m6qiEbk60A0q3nw9uzCvU=";
-   };
++  ### GAMES/LGAMES
++
+   lbreakout2 = callPackage ../games/lgames/lbreakout2 { };
  
-   vendorSha256 = null;
+   ltris = callPackage ../games/lgames/ltris { };
