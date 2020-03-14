@@ -1,15 +1,30 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Sat, 14 Mar 2020 19:19:43 +0000
-Message-ID: <80379.c599123915@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargo: handle custom Cargo.lock patchfiles with validation
+Date: Sat, 14 Mar 2020 21:27:08 +0000
+Message-ID: <80262.c599136807@nixpkgs.nixlore.dev>
+In-Reply-To: <80262@nixpkgs.nixlore.dev>
+References: <80262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-599123915
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80262#issuecomment-599136807
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Tagging ZHF in that last PR of mine was a mistake: the broken version of openblas (0.3.8) is currently only in nixpkgs master)
+This probably broke `rdedup`: https://hydra.nixos.org/build/113938557
+I tried updating `cargoSha256` but it fails with this weird error:
+```
+error: failed to run custom build command for `rust-lzma v0.2.1`
+
+Caused by:
+  process didn't exit successfully: `/build/source/target/release/build/rust-lzma-b6077171679ca2f8/build-script-build` (exit code: 101)
+--- stderr
+thread 'main' panicked at 'Could not find liblzma using pkg-config', /build/rdedup-3.1.1-vendor/rust-lzma/build.rs:10:3
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace.
+
+warning: build failed, waiting for other jobs to finish...
+error: build failed
+builder for '/nix/store/30ryms2dk7yy9j66b67n74l89n15afg0-rdedup-3.1.1.drv' failed with exit code 101
+error: build of '/nix/store/30ryms2dk7yy9j66b67n74l89n15afg0-rdedup-3.1.1.drv' failed
+```
