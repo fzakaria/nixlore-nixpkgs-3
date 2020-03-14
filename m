@@ -1,33 +1,68 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.ffmpeg-normalize: init at 1.15.7
-Date: Sat, 14 Mar 2020 17:00:02 +0000
-Message-ID: <82595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-normalize: init at 1.15.7
+Date: Sat, 14 Mar 2020 17:00:03 +0000
+Message-ID: <82595.patch.324f9b2cacbb@nixpkgs.nixlore.dev>
+In-Reply-To: <82595@nixpkgs.nixlore.dev>
+References: <82595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82595/commits/324f9b2cacbbe45274824ef7cb757d093088e5c4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New Python module for normalizing audio via ffmpeg
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82595
-base-commit: 626d6b5d082d3feb4defd94af43deed7be53197e
+ .../video/ffmpeg-normalize/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/video/ffmpeg-normalize/default.nix
+
+diff --git a/pkgs/applications/video/ffmpeg-normalize/default.nix b/pkgs/applications/video/ffmpeg-normalize/default.nix
+new file mode 100644
+index 000000000000..d992e42ebffd
+--- /dev/null
++++ b/pkgs/applications/video/ffmpeg-normalize/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonApplication
++, fetchPypi
++, ffmpeg
++, tqdm
++}:
++
++buildPythonApplication rec {
++  pname = "ffmpeg-normalize";
++  version = "1.15.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0161939f864e973b11d50170c657baf3e1433147f46c74a74ed5025a822e9a2d";
++  };
++
++  propagatedBuildInputs = [ ffmpeg tqdm ];
++
++  checkPhase = ''
++    $out/bin/ffmpeg-normalize --help > /dev/null
++  '';
++
++  meta = with lib; {
++    description = "Normalize audio via ffmpeg";
++    homepage = "https://github.com/slhck/ffmpeg-normalize";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ prusnak ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c30bc270ad47..8fe486148365 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11449,6 +11449,8 @@ in
+ 
+   ffmpeg-sixel = callPackage ../development/libraries/ffmpeg-sixel { };
+ 
++  ffmpeg-normalize = python3Packages.callPackage ../applications/video/ffmpeg-normalize { };
++
+   ffms = callPackage ../development/libraries/ffms { };
+ 
+   fftw = callPackage ../development/libraries/fftw { };
