@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.36
-Date: Sat, 14 Mar 2020 15:52:27 +0000
-Message-ID: <81626.c599084665@nixpkgs.nixlore.dev>
-In-Reply-To: <81626@nixpkgs.nixlore.dev>
-References: <81626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: 4.2.8p13 -> 4.2.8p14
+Date: Sat, 14 Mar 2020 16:26:41 +0000
+Message-ID: <81827.merged.1584203201@nixpkgs.nixlore.dev>
+In-Reply-To: <81827@nixpkgs.nixlore.dev>
+References: <81827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-599084665
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81827
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another small note: the commit messages `fixup! pipewire: 0.2.7 -> 0.3.0` (by you, @hedning) and `squash! pipewire: 0.2.7 -> 0.3.0` (by @jtojnar) should actually be `-> 0.3.1`.
+Merged into master as 281dd8bd4496a0ad26ecaa297dcd455ca57b70e7.
