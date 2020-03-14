@@ -1,51 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtobin" <jtobin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2019-10-12T01-39-57Z -> 2020-03-06T22-23-56Z
-Date: Sat, 14 Mar 2020 08:57:05 +0000
-Message-ID: <82561.patch.8ff14dd4f846@nixpkgs.nixlore.dev>
-In-Reply-To: <82561@nixpkgs.nixlore.dev>
-References: <82561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secp256k1-haskell: unbreak via override
+Date: Sat, 14 Mar 2020 08:57:26 +0000
+Message-ID: <82562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82561/commits/8ff14dd4f846c8bdb7d4a68ae414ff384db0d9d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82562
+X-GitHub-Login: jtobin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This library simply needs libsecp256k1 in its pkgconfig-depends.
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index e1f4d16b0b80..bb2093a66af1 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "minio";
--  version = "2019-10-12T01-39-57Z";
-+  version = "2020-03-06T22-23-56Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "14rqwdhk2awdpcavkaqndf85c6aww5saarbfa2skc9z76ccq6114";
-+    sha256 = "0h5zsdxm2b2by6lzqaa7jj0z773kjr89cl13gq9ddabml34f0kxh";
-   };
- 
--  modSha256 = "1cnccmmqb63l78rnjwh9bivyfr79ixjg106fbgcrn3pwghfag7ma";
-+  modSha256 = "0ikid628v673f7lvp3psk05s3liqlyc3arppg33lfi2cmbaf8hmr";
- 
-   subPackages = [ "." ];
- 
-@@ -20,7 +20,7 @@ buildGoModule rec {
-   ''];
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.minio.io/;
-+    homepage = "https://www.minio.io/";
-     description = "An S3-compatible object storage server";
-     maintainers = with maintainers; [ eelco bachp ];
-     platforms = platforms.unix;
+###### Motivation for this change
+
+Unbreaks the package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82562
+base-commit: d02ac6c485fefd5f2cb94456c0ec1b96c1e7cf92
