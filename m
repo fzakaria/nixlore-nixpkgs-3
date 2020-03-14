@@ -1,51 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mod: 0.2.0 -> 0.2.2
-Date: Sat, 14 Mar 2020 09:52:41 +0000
-Message-ID: <82565.patch.b8225d33c30c@nixpkgs.nixlore.dev>
-In-Reply-To: <82565@nixpkgs.nixlore.dev>
-References: <82565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc9: 9.2.0 -> 9.3.0
+Date: Sat, 14 Mar 2020 10:02:41 +0000
+Message-ID: <82566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82565/commits/b8225d33c30c65214d48fa3faeb8b19412ec4399
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82566
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mod/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
-index 60e948d593fa..67b829877b04 100644
---- a/pkgs/development/tools/mod/default.nix
-+++ b/pkgs/development/tools/mod/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mod";
--  version = "0.2.0";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "marwan-at-work";
-     repo = "mod";
-     rev = "v${version}";
--    sha256 = "1v7qy0q6fb9amcggwzdygl290zhr3w3zgmig2rm5zx91kw973sqc";
-+    sha256 = "0aw6r90xf29wdhgnq580f837ga8yypzfhlzx1f2zj0kdhc58wbr5";
-   };
- 
--  modSha256 = "1s33i4kp1vzfp97909pyzdlvi69siw1i2lbi2kbp9yrn163w6928";
-+  modSha256 = "0x7bdhvam9l23cbdqpna8kwg0v6yhgmw0hlbm48bbhjl27lg7svc";
- 
-   subPackages = [ "cmd/mod" ];
- 
-@@ -21,7 +21,7 @@ buildGoModule rec {
-       Command line tool to upgrade/downgrade Semantic Import Versioning in Go
-       Modules.
-       '';
--    homepage = https://github.com/marwan-at-work/mod;
-+    homepage = "https://github.com/marwan-at-work/mod";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kalbasit ];
-     platforms = platforms.linux ++ platforms.darwin;
+https://gcc.gnu.org/gcc-9/changes.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82566
+base-commit: 619a350e4ac127e5c439057193c235f09bce1822
