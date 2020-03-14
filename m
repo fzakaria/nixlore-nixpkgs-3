@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fio: 3.18 -> 3.19
-Date: Sat, 14 Mar 2020 21:49:54 +0000
-Message-ID: <82615.patch.d36b2666eec0@nixpkgs.nixlore.dev>
-In-Reply-To: <82615@nixpkgs.nixlore.dev>
-References: <82615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdedup: fix broken build
+Date: Sat, 14 Mar 2020 21:50:25 +0000
+Message-ID: <82616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82615/commits/d36b2666eec0adea1b5c66219b1f83b27ae26454
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82616
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In the Rust platform builder, the attribute `cargoPatches` must be used if we
+want to consistently apply a patch to the `Cargo.lock` in the vendored
+`cargoDeps` and to the `Cargo.lock` in the `src` attribute.
 
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index 5ebe8fab889c..3cf9e9763983 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fio";
--  version = "3.18";
-+  version = "3.19";
- 
-   src = fetchFromGitHub {
-     owner  = "axboe";
-     repo   = "fio";
-     rev    = "fio-${version}";
--    sha256 = "0p2w1pyjh7vjxqxibjawi7waqb7n0lwnx21qj0z75g8zhb629l0w";
-+    sha256 = "1gr62mzv5rk6mbhll2c0fxgb46anx375cm2ym10mj2rvabcrhnqq";
-   };
- 
-   buildInputs = [ python zlib ]
+This fixes the build by applying that patch consistently, so the coherency
+checker in the newer Rust cargo builder passes.
+
+CC @misuzu
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82616
+base-commit: 2643e4163bf70635b585c22fba1ae17632ccbd34
