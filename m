@@ -1,39 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.parmap:_1.1_=E2=86=92_1.1.1?=
-Date: Sat, 14 Mar 2020 14:58:46 +0000
-Message-ID: <82585.patch.dd394715a191@nixpkgs.nixlore.dev>
-In-Reply-To: <82585@nixpkgs.nixlore.dev>
-References: <82585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] caprice32: 4.5.0 -> 4.6.0
+Date: Sat, 14 Mar 2020 15:36:00 +0000
+Message-ID: <82586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82585/commits/dd394715a191900299af9c6ed3617be7af662680
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82586
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/parmap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/parmap/default.nix b/pkgs/development/ocaml-modules/parmap/default.nix
-index a37120b2496b..5127dc3b1e6d 100644
---- a/pkgs/development/ocaml-modules/parmap/default.nix
-+++ b/pkgs/development/ocaml-modules/parmap/default.nix
-@@ -1,12 +1,12 @@
--{ lib, buildDunePackage, fetchzip }:
-+{ lib, buildDunePackage, fetchurl }:
- 
- buildDunePackage rec {
-   pname = "parmap";
--  version = "1.1";
-+  version = "1.1.1";
- 
--  src = fetchzip {
-+  src = fetchurl {
-     url = "https://github.com/rdicosmo/${pname}/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "13ahqaga1palf0s0dll512cl7k43sllmwvw6r03y70kfmky1j114";
-+    sha256 = "1pci7b1jqxkgmrbhr0p5j98i4van5nfmmb3sak8cyvxhwgna93j4";
-   };
- 
-   doCheck = true;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82586
+base-commit: 8a0c1b8cf1706ca3ceae37fe09ec99c09c250dcd
