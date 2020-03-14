@@ -1,68 +1,38 @@
-From: "Ethin Probst" <harlydavidsen@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3.pkgs.pyttsx3: init at 2.90
-Date: Sat, 14 Mar 2020 19:45:03 +0000
-Message-ID: <82609.patch.900916dc4fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gitleaks: 8.7.2 -> 8.8.1
+Date: Sat, 14 Mar 2020 19:45:04 +0000
+Message-ID: <82609.patch.3cddc5252024@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/900916dc4fbf81e2492a4bd8fee443e50fcec609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/3cddc52520243297a7293ad185e141da963ea0ed
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethin Probst <harlydavidsen@gmail.com>
-
-Explain why doCheck is false in pyttsx3.
-
-Signed-off-by: Ethin Probst <harlydavidsen@gmail.com>
 ---
- .../python-modules/pyttsx3/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyttsx3/default.nix
+ pkgs/tools/security/gitleaks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyttsx3/default.nix b/pkgs/development/python-modules/pyttsx3/default.nix
-new file mode 100644
-index 000000000000..fc4762340602
---- /dev/null
-+++ b/pkgs/development/python-modules/pyttsx3/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchPypi, espeak-ng }:
-+
-+buildPythonPackage rec {
-+  pname = "pyttsx3";
-+  version = "2.90";
-+  format = "wheel";
-+
-+  src = fetchPypi {
-+    inherit pname version format;
-+    sha256 = "a585b6d8cffc19bd92db1e0ccbd8aa9c6528dd2baa5a47045d6fed542a44aa19";
-+    dist = "py3";
-+    python = "py3";
-+  };
-+
-+  # This package has no tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Offline text-to-speech synthesis library";
-+    homepage = "https://github.com/nateshmbhat/pyttsx3";
-+    license = licenses.mpl20;
-+    maintainers = [ maintainers.ethindp ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ed2d95217e4..455c32c89180 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8471,6 +8471,8 @@ in {
+diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
+index a26e0569c5c5..4f9d8dd26b0a 100644
+--- a/pkgs/tools/security/gitleaks/default.nix
++++ b/pkgs/tools/security/gitleaks/default.nix
+@@ -5,13 +5,13 @@
  
-   pytricia = callPackage ../development/python-modules/pytricia { };
+ buildGoModule rec {
+   pname = "gitleaks";
+-  version = "8.7.2";
++  version = "8.8.1";
  
-+  pyttsx3 = callPackage ../development/python-modules/pyttsx3 { };
-+
-   pytube = callPackage ../development/python-modules/pytube { };
+   src = fetchFromGitHub {
+     owner = "zricethezav";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-V2wBzoU3oL/wT/pIvMxEPTuNaRLTI72OTDRgWXyzZoY=";
++    sha256 = "sha256-yXyebPZN5WbSP4x2cbdlWqbwhVW24x6VmmodK6GCMH8=";
+   };
  
-   pytun = callPackage ../development/python-modules/pytun { };
+   vendorSha256 = "sha256-X8z9iKRR3PptNHwy1clZG8QsClsjbW45nZb2fHGfSYk=";
