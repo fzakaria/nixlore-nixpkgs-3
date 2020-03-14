@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-sql: 0.16.0 -> 0.17.0
-Date: Fri, 13 Mar 2020 23:57:55 +0000
-Message-ID: <82123.c598976855@nixpkgs.nixlore.dev>
-In-Reply-To: <82123@nixpkgs.nixlore.dev>
-References: <82123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 2.82 -> 2.82a
+Date: Sat, 14 Mar 2020 00:12:29 +0000
+Message-ID: <82450.merged.1584144749@nixpkgs.nixlore.dev>
+In-Reply-To: <82450@nixpkgs.nixlore.dev>
+References: <82450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82123#issuecomment-598976855
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82450
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build azure-cli fluidasserts
+Merged into master as 4d8cac34f79ed890b586a91a0c049cf0cfa307a6.
