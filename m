@@ -1,44 +1,38 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] fluxcd: 0.29.1 -> 0.29.3
-Date: Sat, 14 Mar 2020 19:46:30 +0000
-Message-ID: <82609.patch.7437e6e88238@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] esbuild: 0.14.34 -> 0.14.38
+Date: Sat, 14 Mar 2020 19:46:31 +0000
+Message-ID: <82609.patch.99f28c9fb6d2@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/7437e6e88238f6261ef4a30a2b37dd9efb69c1ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/99f28c9fb6d2c315c72b0fc1ce46cf0c0e366372
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/esbuild/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index 5dc342247421..586272b18461 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,9 +1,9 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
+diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
+index 3a8fcd67dd0c..1af15e82110e 100644
+--- a/pkgs/development/tools/esbuild/default.nix
++++ b/pkgs/development/tools/esbuild/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  version = "0.29.1";
--  sha256 = "0sqavlylkbcgk9yfblh85rfi3lxv23rlcrq8cw1ikn832gncg7dk";
--  manifestsSha256 = "1ph0qbjc1l3h5n0myza3dw71x30iva34nx6f7vfiy8fpapcf1qbi";
-+  version = "0.29.3";
-+  sha256 = "02qdczd8x6dl6gsyjyrmga9i67shm54xixckxvva1lhl33zz5wwm";
-+  manifestsSha256 = "0ar73dwz5j19qwcp85cd87gx0kwm7ys4xcyk91gj88s5i3djd9sl";
+ buildGoModule rec {
+   pname = "esbuild";
+-  version = "0.14.34";
++  version = "0.14.38";
  
-   manifests = fetchzip {
-     url =
-@@ -23,7 +23,7 @@ in buildGoModule rec {
-     inherit sha256;
+   src = fetchFromGitHub {
+     owner = "evanw";
+     repo = "esbuild";
+     rev = "v${version}";
+-    sha256 = "sha256-TnX/vd12GStzFsCaRYOY7VyDYRw5qP4EeAa0GmWlFWc=";
++    sha256 = "sha256-rvMi1oC7qGidvi4zrm9KCMMntu6LJGVOGN6VmU2ivQE=";
    };
  
--  vendorSha256 = "sha256-v208yuWWPzLxrbkgXikE2PiFv9NXNEG4K1zrLHyaleI=";
-+  vendorSha256 = "sha256-VWTtHquq/8/nKBGLuIdg2xkpGz1ofhPlQf3NTaQaHBI=";
- 
-   postUnpack = ''
-     cp -r ${manifests} source/cmd/flux/manifests
+   vendorSha256 = "sha256-QPkBR+FscUc3jOvH7olcGUhM6OW4vxawmNJuRQxPuGs=";
