@@ -1,30 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folding@home: 6.02 -> 7.5.1
-Date: Sat, 14 Mar 2020 20:01:14 +0000
-Message-ID: <82192.r374750411@nixpkgs.nixlore.dev>
-In-Reply-To: <82192@nixpkgs.nixlore.dev>
-References: <82192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsass: 3.6.1 -> 3.6.3
+Date: Sat, 14 Mar 2020 20:24:34 +0000
+Message-ID: <82377.c599130848@nixpkgs.nixlore.dev>
+In-Reply-To: <82377@nixpkgs.nixlore.dev>
+References: <82377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82192#pullrequestreview-374750411
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82377#issuecomment-599130848
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-programs seem to work
-
-```
-[13 built, 198 copied (1226.2 MiB), 235.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82192
-1 package blacklisted:
-tests.nixos-functions.nixos-test
-
-3 package built:
-fahclient fahcontrol fahviewer
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Oops, how did that get pushed. Sorry! Fixed.
