@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cargo-diet: 1.2.3 -> 1.2.4
-Date: Sat, 14 Mar 2020 19:44:53 +0000
-Message-ID: <82609.patch.2ba4131e13e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] ocamlPackages.alcotest: 1.4.0 -> 1.5.0
+Date: Sat, 14 Mar 2020 19:44:54 +0000
+Message-ID: <82609.patch.229868d47a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <82609@nixpkgs.nixlore.dev>
 References: <82609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/2ba4131e13e5d7c56ad78d2705b91cb2ce61b590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82609/commits/229868d47a5fb624bb8a3737c60a05f3270482d8
 X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-diet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/alcotest/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-diet/default.nix b/pkgs/development/tools/rust/cargo-diet/default.nix
-index 471b7454684a..a809e02fe313 100644
---- a/pkgs/development/tools/rust/cargo-diet/default.nix
-+++ b/pkgs/development/tools/rust/cargo-diet/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/ocaml-modules/alcotest/default.nix b/pkgs/development/ocaml-modules/alcotest/default.nix
+index bb1b18e3ec19..c54deed737a7 100644
+--- a/pkgs/development/ocaml-modules/alcotest/default.nix
++++ b/pkgs/development/ocaml-modules/alcotest/default.nix
+@@ -1,18 +1,20 @@
+ { lib, buildDunePackage, fetchurl
+-, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf
++, astring, cmdliner, fmt, uuidm, re, stdlib-shims, uutf, ocaml-syntax-shims
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-diet";
--  version = "1.2.3";
-+  version = "1.2.4";
+ buildDunePackage rec {
+   pname = "alcotest";
+-  version = "1.4.0";
++  version = "1.5.0";
  
-   src = fetchFromGitHub {
-     owner = "the-lean-crate";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-R40cggAdNbd8/+fG87PYHIbmgIsrhEwQ9ocB4p22bL4=";
-+    sha256 = "sha256-olF+F2y7F3ZpyluyslRDlfRKkWmE+zJ01bXyzy9x5EQ=";
+   useDune2 = true;
+ 
+   src = fetchurl {
+-    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-mirage-${version}.tbz";
+-    sha256 = "sha256:1h9yp44snb6sgm5g1x3wg4gwjscic7i56jf0j8jr07355pxwrami";
++    url = "https://github.com/mirage/alcotest/releases/download/${version}/alcotest-js-${version}.tbz";
++    sha256 = "sha256-VCgZB+AteJld8kbcLhDtGCgoKUrSBZNHoeOhM1SEj2w=";
    };
  
--  cargoSha256 = "sha256-lgCP5P7X9B4sTND+p8repZB63c64o1QuozJoz6KQXiE=";
-+  cargoSha256 = "sha256-ayi7Px1A8XzswlGnm31YWF7+8+lBChBaVJFwozSAimw=";
++  nativeBuildInputs = [ ocaml-syntax-shims ];
++
+   propagatedBuildInputs = [ astring cmdliner fmt uuidm re stdlib-shims uutf ];
  
-   meta = with lib; {
-     description = "Help computing optimal include directives for your Cargo.toml manifest";
+   doCheck = true;
