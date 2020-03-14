@@ -1,44 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "martinbaillie" <martinbaillie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 0.12.0 -> 0.15.0
-Date: Sat, 14 Mar 2020 05:01:10 +0000
-Message-ID: <82536.patch.1946fabf6a94@nixpkgs.nixlore.dev>
-In-Reply-To: <82536@nixpkgs.nixlore.dev>
-References: <82536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: init at 0.96-33
+Date: Sat, 14 Mar 2020 05:06:35 +0000
+Message-ID: <82537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82536/commits/1946fabf6a944b5a1928218646669fa6afa254bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537
+X-GitHub-Login: martinbaillie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/dolt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/dolt/default.nix b/pkgs/servers/sql/dolt/default.nix
-index b9876fbc5eaa..dbface601f54 100644
---- a/pkgs/servers/sql/dolt/default.nix
-+++ b/pkgs/servers/sql/dolt/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-     pname = "dolt";
--    version = "0.12.0";
-+    version = "0.15.0";
- 
-     src = fetchFromGitHub {
-         owner = "liquidata-inc";
-         repo = "dolt";
-         rev = "v${version}";
--        sha256 = "1sy8ia9j5aymjpf3k86fc8yw6384iy9ryd8cl72fr9cp70l7sx1q";
-+        sha256 = "1zn5ws6x42niwq9rscn63ddpp0558k0lgncmf01p243jlkdnfsg3";
-     };
- 
-     modRoot = "./go";
-     subPackages = [ "cmd/dolt" "cmd/git-dolt" "cmd/git-dolt-smudge" ];
--    modSha256 = "0fagi529m1gf5jrqdlg9vxxq4yz9k9q8h92ch0gahp43kxfbgr4q";
-+    modSha256 = "04bsj8mfamnbq3y2aqbx1605azi8v15nbdh1zk5grni0ihlal75a";
- 
-     meta = with lib; {
-         description = "Relational database with version control and CLI a-la Git.";
+This PR introduces a module for enabling Tailscale—the easiest, most secure way to use WireGuard and 2FA.
+
+CCing @danderson of Tailscale and also a regular contributor to Nixpkgs to help field any questions.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82537
+base-commit: a7faed30ff5cabd93682f1b16c1cbac3ee9bdfde
