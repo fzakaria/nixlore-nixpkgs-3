@@ -1,49 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli: 7.27.0 -> 7.28.0
-Date: Mon, 14 Dec 2026 05:04:49 +0000
-Message-ID: <602185.patch.33f9ea6ba81d@nixpkgs.nixlore.dev>
-In-Reply-To: <602185@nixpkgs.nixlore.dev>
-References: <602185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aucatctl: init at 0.1
+Date: Sat, 14 Mar 2020 08:36:25 +0000
+Message-ID: <82556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/602185/commits/33f9ea6ba81defd854748ef1055da2c26c605571
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82556
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openapi-generator-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Allows those who use sndiod to adjust the volume of audio programs.
 
-diff --git a/pkgs/by-name/op/openapi-generator-cli/package.nix b/pkgs/by-name/op/openapi-generator-cli/package.nix
-index a41b42ab7c86..a7e1d3535a3e 100644
---- a/pkgs/by-name/op/openapi-generator-cli/package.nix
-+++ b/pkgs/by-name/op/openapi-generator-cli/package.nix
-@@ -30,7 +30,7 @@ let
-       "jdk.unsupported"
-     ];
-   };
--  version = "7.27.0";
-+  version = "7.28.0";
-   mainProgram = "openapi-generator-cli";
-   this = maven.buildMavenPackage {
-     inherit version;
-@@ -41,7 +41,7 @@ let
-       owner = "OpenAPITools";
-       repo = "openapi-generator";
-       tag = "v${version}";
--      hash = "sha256-NGTwKOdFt4dOCng2TO8G2Gc+4cgxPRxVWyHriL92VxU=";
-+      hash = "sha256-eCJOfU1d5jmHrZnYMPZPLvqnUPOIeU0f5h5VAWPa8Pk=";
-     };
- 
-     patches = [
-@@ -52,7 +52,7 @@ let
-       })
-     ];
- 
--    mvnHash = "sha256-Ww7ir2YSARXAWiHzW+UZttjeMylCILkhLFFAwuhjB00=";
-+    mvnHash = "sha256-FKdBKClDhaaoyQrHvVWmNE8FwnVk1LC4csee+RszO80=";
-     mvnParameters = "-Duser.home=$TMPDIR";
-     doCheck = false;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82556
+base-commit: 1a3ca53dee96b860aabaa93b53e0ce6f55c2357e
