@@ -1,42 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxctl: 1.17.1 -> 1.18.0
-Date: Sat, 14 Mar 2020 05:31:19 +0000
-Message-ID: <82538.patch.7773f3b80ccf@nixpkgs.nixlore.dev>
-In-Reply-To: <82538@nixpkgs.nixlore.dev>
-References: <82538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: init at 0.96-33
+Date: Sat, 14 Mar 2020 05:31:32 +0000
+Message-ID: <82537.rc392558916@nixpkgs.nixlore.dev>
+In-Reply-To: <82537.patch.415b3acf323d@nixpkgs.nixlore.dev>
+References: <82537@nixpkgs.nixlore.dev> <82537.patch.415b3acf323d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82538/commits/7773f3b80ccfbc4576abe0613ea0a8e94e2b063a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82537#discussion_r392558916
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tailscale";
+> +    repo = "tailscale";
+> +    rev = "19cc4f8b8ecfdc16136d8489a1c2b899f556fda7";
+> +    sha256 = "0kcf3mz7fs15dm1dnkvrmdkm3agrl1zlg9ngb7cwfmvkkw1rkl6i";
+> +  };
+> +
 
-diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
-index 16472b98fddc..982add3d517f 100644
---- a/pkgs/applications/networking/cluster/fluxctl/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "fluxctl";
--  version = "1.17.1";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = "flux";
-     rev = version;
--    sha256 = "0kp4xk1b8vxajl3cl6any9gmf3412gsahm5fvkyaclnj20yvq807";
-+    sha256 = "1sk82cnrj5ngcaml54rhh7ak8dg80r25623c4s8p7ybrj1m7krqj";
-   };
- 
--  modSha256 = "0fnlnavw4l3425c9nwjkd98xihrgxi9n5yc9yv15j5xzg47qnqav";
-+  modSha256 = "0ij5q31a0818nmqsdql1ii6rhq6nb0liplnw509qih8py7dk5xkg";
- 
-   subPackages = [ "cmd/fluxctl" ];
- 
+I forgot to ask for this earlier, but could you set CGO_ENABLED=0 here? (between the src= and goPackagePath blocks)
+
+We disable cgo in all Tailscale binaries, to reduce external dependencies and because, as a VPN system, we need fine-grained control over DNS resolution that the libc resolver cannot give us. I don't _think_ enabling cgo would break anything right now, but it's likely to break stuff in the future, and I'd like the Nix derivation to be on-par with the rest of Tailscale's package builds.
