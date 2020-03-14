@@ -1,33 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tflint: 0.15.1 -> 0.15.2
-Date: Sat, 14 Mar 2020 16:12:04 +0000
-Message-ID: <82590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tflint: 0.15.1 -> 0.15.2
+Date: Sat, 14 Mar 2020 16:12:05 +0000
+Message-ID: <82590.patch.dd139652960b@nixpkgs.nixlore.dev>
+In-Reply-To: <82590@nixpkgs.nixlore.dev>
+References: <82590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82590/commits/dd139652960b5a402e5e36e3ff5c0cf10e8f6422
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.15.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82590
-base-commit: 8a0c1b8cf1706ca3ceae37fe09ec99c09c250dcd
+ pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
+index 1b22cb2dc036..8f370d2e0aa1 100644
+--- a/pkgs/development/tools/analysis/tflint/default.nix
++++ b/pkgs/development/tools/analysis/tflint/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "tflint";
+-  version = "0.15.1";
++  version = "0.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "terraform-linters";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "12a1jg4vcp6w72j8nsxf162i616g303cs783wlsa9iwm4w0cpb2h";
++    sha256 = "1wwdnqb34l0ad6hlvs74acfh0744ir3ssm8wjwpxbsy0sxkrpxcf";
+   };
+ 
+-  modSha256 = "1k26i01sdgx9yik5fnd8kv300d8llqpvj9qpvga7hsbk58s2g8mv";
++  modSha256 = "1jbnsqa0ga372lhbgfnqvx8pdzrm0b2phzzwll4sgd0k1hzv2aqv";
+ 
+   subPackages = [ "." ];
+ 
