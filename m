@@ -1,26 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi 18.5 -> 18.6
-Date: Sun, 15 Mar 2020 11:49:35 +0000
-Message-ID: <82317.rc392666087@nixpkgs.nixlore.dev>
-In-Reply-To: <82317.rc392543423@nixpkgs.nixlore.dev>
-References: <82317@nixpkgs.nixlore.dev> <82317.rc392543423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicity: 0.8.10 -> 0.8.11.1596
+Date: Sun, 15 Mar 2020 12:32:11 +0000
+Message-ID: <82400.merged.1584275531@nixpkgs.nixlore.dev>
+In-Reply-To: <82400@nixpkgs.nixlore.dev>
+References: <82400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82317#discussion_r392666087
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82400
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-> @@ -223,11 +223,6 @@ in stdenv.mkDerivation {
->      # I'm guessing there is a thing waiting to time out
->      doCheck = false;
->  
-> -    postPatch = ''
-> -      substituteInPlace xbmc/platform/linux/LinuxTimezone.cpp \
-> -        --replace 'usr/share/zoneinfo' 'etc/zoneinfo'
-> -    '';
-> -
-
-Upstream does not have that file anymore
+Merged into master as fb9b0e7d46b2cb74d8ea693065ab5d8a5a5c2fa1.
