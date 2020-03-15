@@ -1,15 +1,24 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] SWT reproducibility
-Date: Tue, 25 Feb 2020 09:36:16 +0000
-Message-ID: <59999.c590772654@nixpkgs.nixlore.dev>
-In-Reply-To: <59999@nixpkgs.nixlore.dev>
-References: <59999@nixpkgs.nixlore.dev>
+Subject: Re: cura: weird non-deterministic corruption of larger meshes
+Date: Sun, 15 Mar 2020 16:42:20 +0000
+Message-ID: <59901.c599234731@nixpkgs.nixlore.dev>
+In-Reply-To: <59901@nixpkgs.nixlore.dev>
+References: <59901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59999#issuecomment-590772654
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/59901#issuecomment-599234731
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+@gebner Could you try whether the merged openblas update fixes this even when
+
+```nix
+  makeWrapperArgs = [
+    # hacky workaround for https://github.com/NixOS/nixpkgs/issues/59901
+    "--set OMP_NUM_THREADS 1"
+  ];
+```
+
+is removed?
