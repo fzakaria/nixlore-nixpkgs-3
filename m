@@ -1,33 +1,35 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] faustPhysicalModeling: init at 2.20.2
-Date: Sun, 15 Mar 2020 09:46:04 +0000
-Message-ID: <82642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] licenses: add stk
+Date: Sun, 15 Mar 2020 09:46:05 +0000
+Message-ID: <82642.patch.f3301f67894b@nixpkgs.nixlore.dev>
+In-Reply-To: <82642@nixpkgs.nixlore.dev>
+References: <82642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642/commits/f3301f67894ba8d3614f4eb839f28a85ebd767d9
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This would have been one package if it wasn't for the different licences.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82642
-base-commit: 7935dbda8a83f798c131b737f7778fb773a3bac2
+ lib/licenses.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 850de29e7d13..d47deccfec30 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -703,6 +703,12 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     free = false;
+   };
+ 
++  stk = {
++    shortName = "stk";
++    fullName = "Synthesis Tool Kit 4.3";
++    url = https://github.com/thestk/stk/blob/master/LICENSE;
++  };
++
+   tcltk = spdx {
+     spdxId = "TCL";
+     fullName = "TCL/TK License";
