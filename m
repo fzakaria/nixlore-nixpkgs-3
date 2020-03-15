@@ -1,15 +1,33 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] next: override cl-ppcre for next-browser to version bump
-Date: Sun, 15 Mar 2020 06:08:35 +0000
-Message-ID: <82632.c599172378@nixpkgs.nixlore.dev>
-In-Reply-To: <82632@nixpkgs.nixlore.dev>
-References: <82632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio3: 3.1.2 -> 3.1.3
+Date: Sun, 15 Mar 2020 06:20:52 +0000
+Message-ID: <82635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82632#issuecomment-599172378
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82635
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo @ysengrimm Hey, how do I update quicklisp, I've amended the overrides file in my branch (pushed)
+###### Motivation for this change
+
+version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82635
+base-commit: 5fbf8635e3e53720f5883227bbd6d4e1c4f43240
