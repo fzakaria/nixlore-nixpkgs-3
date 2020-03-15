@@ -1,35 +1,39 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hovercraft: 2.6 -> 2.7
-Date: Sun, 15 Mar 2020 09:35:31 +0000
-Message-ID: <82641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hovercraft: 2.6 -> 2.7
+Date: Sun, 15 Mar 2020 09:35:32 +0000
+Message-ID: <82641.patch.46d3cf2c1b45@nixpkgs.nixlore.dev>
+In-Reply-To: <82641@nixpkgs.nixlore.dev>
+References: <82641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82641/commits/46d3cf2c1b45951753c059fc8a1d8c4e6c736785
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #80379
-
-I could simply apply https://github.com/regebro/hovercraft/commit/e7d0098f4c53bfe47542712c5f56a6732acb2d5e as a patch, but may as well upgrade the package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82641
-base-commit: 47f61c9d7f116701ad9ca0d4b894ebb5f36ef5cf
+ pkgs/applications/misc/hovercraft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
+index ba23078bba93..34bbfe9391de 100644
+--- a/pkgs/applications/misc/hovercraft/default.nix
++++ b/pkgs/applications/misc/hovercraft/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonApplication rec {
+   pname = "hovercraft";
+-  version = "2.6";
++  version = "2.7";
+   disabled = ! isPy3k;
+ 
+   src = fetchFromGitHub {
+     owner = "regebro";
+     repo = "hovercraft";
+     rev = version;
+-    sha256 = "150sn6kvqi2s89di1akl5i0g81fasji2ipr12zq5s4dcnhw4r5wp";
++    sha256 = "0k0gjlqjz424rymcfdjpj6a71ppblfls5f8y2hd800d1as4im8az";
+   };
+ 
+   checkInputs = [ manuel ];
