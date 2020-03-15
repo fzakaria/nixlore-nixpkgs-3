@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "chrbauer" <chrbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaengine: 4.4.0 -> 4.5.0
-Date: Sun, 15 Mar 2020 18:34:28 +0000
-Message-ID: <81746.closed.1584297268@nixpkgs.nixlore.dev>
-In-Reply-To: <81746@nixpkgs.nixlore.dev>
-References: <81746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwsafe: 1.08.2 -> 1.09.0
+Date: Sun, 15 Mar 2020 20:57:27 +0000
+Message-ID: <81823.c599263654@nixpkgs.nixlore.dev>
+In-Reply-To: <81823@nixpkgs.nixlore.dev>
+References: <81823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81746
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81823#issuecomment-599263654
+X-GitHub-Login: chrbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+DnD problem doesn't occur with KDE
