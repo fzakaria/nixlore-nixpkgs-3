@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-rdbms: 1.9.0 -> 2.0.0
-Date: Sun, 15 Mar 2020 17:21:45 +0000
-Message-ID: <82669.patch.6016eec541a9@nixpkgs.nixlore.dev>
-In-Reply-To: <82669@nixpkgs.nixlore.dev>
-References: <82669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cheesecutter: init at unstable-2019-12-06
+Date: Sun, 15 Mar 2020 17:24:18 +0000
+Message-ID: <82666.rc392694225@nixpkgs.nixlore.dev>
+In-Reply-To: <82666.patch.baf747b2340d@nixpkgs.nixlore.dev>
+References: <82666@nixpkgs.nixlore.dev> <82666.patch.baf747b2340d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82669/commits/6016eec541a9cfe5faf55f7044e36bd21ccd320f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82666#discussion_r392694225
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-mgmt-rdbms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/cheesecutter/default.nix b/pkgs/applications/audio/cheesecutter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    done
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A tracker program for composing music for the SID chip.";
+> +    homepage = "https://github.com/theyamo/CheeseCutter/";
+> +    license = licenses.gpl2;
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix b/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
-index ae4a5fee2c94..6a7b6df24185 100644
---- a/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-rdbms/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-rdbms";
--  version = "1.9.0";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "0v91hl936wp9sl3bc31svf6kdxwa57qh6ih9rrv43dnb2000km6r";
-+    sha256 = "19z0lpq6bpidlflwa263y51549xgcg4m040k872m7fmy7jm2xcbb";
-   };
- 
-   propagatedBuildInputs = [
+Always unsure what to pick here. Since it doesn't evaluate on AArch64 because of LDC, I'll adjust it to LDC's platforms later.
