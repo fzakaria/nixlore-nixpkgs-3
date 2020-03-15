@@ -1,80 +1,23 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sacd: init at 19.7.16.37
-Date: Sun, 15 Mar 2020 22:20:37 +0000
-Message-ID: <82692.patch.5930c2f02ceb@nixpkgs.nixlore.dev>
-In-Reply-To: <82692@nixpkgs.nixlore.dev>
-References: <82692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
+Date: Sun, 15 Mar 2020 22:29:23 +0000
+Message-ID: <82634.rc392719665@nixpkgs.nixlore.dev>
+In-Reply-To: <82634.rc392706793@nixpkgs.nixlore.dev>
+References: <82634@nixpkgs.nixlore.dev> <82634.rc392706793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82692/commits/5930c2f02ceb92944d4911e2e12d619b73fb7b78
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r392719665
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/sacd/default.nix | 41 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/tools/cd-dvd/sacd/default.nix
+> diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
+> @@ -35,7 +35,7 @@ in
+>    templates = mkLib "templates" { };
+>    footprints = mkLib "footprints" { };
+>    packages3d = mkLib "packages3d" {
+> -    hydraPlatforms = []; # this is a ~1 GiB download, occupies ~5 GiB in store
+> +    meta.hydraPlatforms = []; # this is a ~1 GiB download, occupies ~5 GiB in store
 
-diff --git a/pkgs/tools/cd-dvd/sacd/default.nix b/pkgs/tools/cd-dvd/sacd/default.nix
-new file mode 100644
-index 000000000000..a3ce3d361824
---- /dev/null
-+++ b/pkgs/tools/cd-dvd/sacd/default.nix
-@@ -0,0 +1,41 @@
-+{ stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sacd";
-+  version = "19.7.16.37";
-+
-+  src = fetchFromGitHub {
-+    owner = "Sound-Linux-More";
-+    repo = "sacd";
-+    rev = version;
-+    sha256 = "03s7jr75pzqj1xd41rkgbszlgf9zx6vzhd0nizc05wyf0fxq5xif";
-+  };
-+
-+  patches = [
-+    # Makefile prefix, otherwise `/usr` prefix is enforced
-+    (fetchpatch {
-+      url = "https://github.com/Sound-Linux-More/sacd/pull/1.patch";
-+      name = "makefile-prefix.patch";
-+      sha256 = "0a7r4x0yqpg6l4vr84dq4wbrypabqm4vvcjv91am068gqjiw6w64";
-+    })
-+  ];
-+
-+  makeFlagsArray = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Converts SACD image files, Philips DSDIFF and Sony DSF files to 24-bit high resolution wave files. Handles both DST and DSD streams. ";
-+    longDescription = ''
-+      Super Audio CD decoder. Converts SACD image files, Philips DSDIFF and Sony DSF files to 24-bit high resolution wave files.
-+      Handles both DST and DSD streams.
-+    '';
-+    homepage = "https://github.com/Sound-Linux-More/sacd";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.doronbehar ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79401516993f..453efde098af 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6337,6 +6337,8 @@ in
- 
-   safecopy = callPackage ../tools/system/safecopy { };
- 
-+  sacd = callPackage ../tools/cd-dvd/sacd { };
-+
-   safe = callPackage ../tools/security/safe { };
- 
-   safe-rm = callPackage ../tools/system/safe-rm { };
+The goal is also to have the default `kicad` being built on Hydra without a failure. If we think that setting `meta.hydraPlatforms` will prevent Hydra from downloading packages3d, then it will also prevent `kicad` from being built there, which is not the best. This is formally okay to merge for ZHF, of course.
