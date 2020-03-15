@@ -1,12 +1,12 @@
 From: "petrodavi" <petrodavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gertty: init at 1.6.0
-Date: Sun, 15 Mar 2020 17:16:55 +0000
-Message-ID: <74998.rc392693654@nixpkgs.nixlore.dev>
-In-Reply-To: <74998.rc354150919@nixpkgs.nixlore.dev>
-References: <74998@nixpkgs.nixlore.dev> <74998.rc354150919@nixpkgs.nixlore.dev>
+Date: Sun, 15 Mar 2020 17:17:34 +0000
+Message-ID: <74998.rc392693705@nixpkgs.nixlore.dev>
+In-Reply-To: <74998.rc354140767@nixpkgs.nixlore.dev>
+References: <74998@nixpkgs.nixlore.dev> <74998.rc354140767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74998#discussion_r392693654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74998#discussion_r392693705
 X-GitHub-Login: petrodavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,8 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/gertty/default.nix b/pkgs/development/tools/gertty/default.nix
 > @@ -0,0 +1,48 @@
-> [...]
-> +    ply
-> +    ordereddict
-> +    alembic
-> +    GitPython
-> +    pyyaml
-> +  ];
+> +{ python3, python3Packages, stdenv }:
 > +
-> +  # XXX Looks like all the buildInputs needs to be propagated...
+> +python3.pkgs.buildPythonPackage rec {
 
-Thanks, I had quite a read :)
+I choose the application, since it looks more what I'm trying to have here.
