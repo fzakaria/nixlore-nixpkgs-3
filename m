@@ -1,17 +1,15 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: 2.20.2 -> unstable-2020-03-20
-Date: Sun, 15 Mar 2020 21:53:58 +0000
-Message-ID: <82650.r374837325@nixpkgs.nixlore.dev>
-In-Reply-To: <82650@nixpkgs.nixlore.dev>
-References: <82650@nixpkgs.nixlore.dev>
+Subject: Re: Next-Browser fails to start with a valid D-BUS address set
+Date: Sun, 15 Mar 2020 22:00:37 +0000
+Message-ID: <82631.c599270534@nixpkgs.nixlore.dev>
+In-Reply-To: <82631@nixpkgs.nixlore.dev>
+References: <82631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82650#pullrequestreview-374837325
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82631#issuecomment-599270534
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sjfloat <sjfloat@users.noreply.github.com>
+I opened #82687 with updates to quicklisp and the distinfo. This should include the newer version of `cl-str`.
