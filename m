@@ -1,30 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "winterdeaf" <winterdeaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.asgiref: 3.2.3 -> 3.2.5
-Date: Sun, 15 Mar 2020 22:31:19 +0000
-Message-ID: <82661.r374840402@nixpkgs.nixlore.dev>
-In-Reply-To: <82661@nixpkgs.nixlore.dev>
-References: <82661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] virtualbox: 6.0.14 -> 6.1.4
+Date: Sun, 15 Mar 2020 22:31:36 +0000
+Message-ID: <82693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82661#pullrequestreview-374840402
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82693
+X-GitHub-Login: winterdeaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Update Virtualbox to its latest version. This allows compilation against
+kernel >= 5.4 to succeed without further patches (see #74260, build
+would fail for linux-5.5.5 to 5.5.9).
 
-LGTM
+(cherry picked from commit 3132c237b181244f3c5d128e5195f538ddffb38e)
 
-```
-[9 built (1 failed), 49 copied (128.6 MiB), 19.1 MiB DL]
-error: build of '/nix/store/b57qg9drqz048l8cz1qfb2hxsczgirww-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/82661
-1 package failed to build:
-datasette
+###### Motivation for this change
+This would allow 20.03 users to use kernels >= 5.4 and still be able to run Virtualbox (maybe very likely, given Linux 5.4 gpu hang issues). Backports #82479 and #82774.
 
-8 package built:
-python37Packages.asgiref python37Packages.channels python37Packages.channels-redis python37Packages.daphne python38Packages.asgiref python38Packages.channels python38Packages.channels-redis python38Packages.daphne
-```
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82693
+base-commit: e79d1e83f91b6c7a92f899b0a356ea6d770fb426
