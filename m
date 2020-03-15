@@ -1,18 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Sat, 14 Mar 2020 08:18:51 +0000
-Message-ID: <77752.c599027066@nixpkgs.nixlore.dev>
-In-Reply-To: <77752@nixpkgs.nixlore.dev>
-References: <77752@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 81: openjpeg-2.3.1: 1 advisory
+Date: Sun, 15 Mar 2020 07:59:57 +0000
+Message-ID: <77939.c599179690@nixpkgs.nixlore.dev>
+In-Reply-To: <77939@nixpkgs.nixlore.dev>
+References: <77939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-599027066
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77939#issuecomment-599179690
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple 
-Thanks for explanation. Keeping lock files is also fine and that's what I do in this PR.
-
-r? @emilazy @arcnmx
+PRs merged, except for our 19.03 branch which isn't maintained anymore (for months).
