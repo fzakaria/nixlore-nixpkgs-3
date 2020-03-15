@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
-Date: Sun, 15 Mar 2020 23:22:19 +0000
-Message-ID: <82696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
+Date: Sun, 15 Mar 2020 23:22:20 +0000
+Message-ID: <82696.patch.129176452c32@nixpkgs.nixlore.dev>
+In-Reply-To: <82696@nixpkgs.nixlore.dev>
+References: <82696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696/commits/129176452c3286ad5806fff194969cc8dba4ba4c
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,30 @@ Content-Transfer-Encoding: 8bit
 NixOS 20.03 is built on kernel 5.4 and 19.09 is on 4.19, so we should update
 this option to the highest value possible, per linked upstream instructions from
 Amazon.
-
-CC @grahamc
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82696
-base-commit: 81d84153c790ab80490139a01b60481cab7497a9
+ nixos/maintainers/scripts/ec2/amazon-image.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
+index 31e15537179a..36f3e7af873d 100644
+--- a/nixos/maintainers/scripts/ec2/amazon-image.nix
++++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
+@@ -8,10 +8,15 @@ in {
+ 
+   imports = [ ../../../modules/virtualisation/amazon-image.nix ];
+ 
+-  # Required to provide good EBS experience,
++  # Amazon recomments setting this to the highest possible value for a good EBS
++  # experience, which prior to 4.15 was 255.
+   # https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nvme-ebs-volumes.html#timeout-nvme-ebs-volumes
+-  # TODO change value to 4294967295 when kernel is updated to 4.15 or later
+-  config.boot.kernelParams = [ "nvme_core.io_timeout=255" ];
++  config.boot.kernelParams =
++    let timeout =
++      if pkgs.lib.versionAtLeast config.boot.kernelPackages.kernel.version "4.15"
++      then "4294967295"
++      else  "255";
++    in [ "nvme_core.io_timeout=${timeout}" ];
+ 
+   options.amazonImage = {
+     name = mkOption {
