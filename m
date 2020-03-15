@@ -1,32 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] retroarch/cores.nix: use correct license for gw
-Date: Sun, 15 Mar 2020 05:57:15 +0000
-Message-ID: <82633.patch.ed46adb48bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <82633@nixpkgs.nixlore.dev>
-References: <82633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
+Date: Sun, 15 Mar 2020 06:07:09 +0000
+Message-ID: <82634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82633/commits/ed46adb48bbfadb4641ba26b787dc873986a7c86
-X-GitHub-Login: kolbycrouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be zlib the license, not zlib the package.
----
- pkgs/misc/emulators/retroarch/cores.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+`kicad-unstable` does not get built by hydra
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 63e1db108e73..e055e5a15fae 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -507,7 +507,7 @@ in with stdenv.lib.licenses;
-       sha256 = "1jhgfys8hiipvbwq3gc48d7v6wq645d10rbr4w5m6px0fk6csshk";
-     };
-     description = "Port of Game and Watch to libretro";
--    license = zlib;
-+    license = stdenv.lib.licenses.zlib;
-     makefile = "Makefile";
-   };
- 
+###### Things done
+
+* add `kicad-unstable-small` so the components of `kicad-unstable` that hydra can build, get build
+* make the CLI utilities available by linking to them them in the wrapper
+* move `libraries` and `base` out of the `let` block so they can be addressed directly
+* bump kicad-unstable to latest versions
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82634
+base-commit: efd676ad34606071cb07ae2463b920e83bb52328
