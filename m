@@ -1,27 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: remove withoutClient
-Date: Sun, 15 Mar 2020 13:08:04 +0000
-Message-ID: <82649.rc392672190@nixpkgs.nixlore.dev>
-In-Reply-To: <82649.rc392671731@nixpkgs.nixlore.dev>
-References: <82649@nixpkgs.nixlore.dev> <82649.rc392671731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] xmage: init at 1.4.42V6
+Date: Sun, 15 Mar 2020 13:12:04 +0000
+Message-ID: <82655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82649#discussion_r392672190
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82655
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -185,14 +180,6 @@ server = stdenv.mkDerivation (common // {
-> [...]
->      rm "$out"/bin/{mysql_client_test,mysqltest}
->      rm -r "$out"/data # Don't need testing data
-> -  '' + optionalString withoutClient ''
-> -    ${ # We don't build with GSSAPI on Darwin
-> -      optionalString (!stdenv.hostPlatform.isDarwin) ''
-> -        rm "$out"/lib/mysql/plugin/auth_gssapi_client.so
-> -      ''
-> -    }
+###### Motivation for this change
 
-Yes it does - the whole thing is wrapped inside a `optionalString withoutClient` - so everything inside needs to go.
+Corona
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82655
+base-commit: fb9b0e7d46b2cb74d8ea693065ab5d8a5a5c2fa1
