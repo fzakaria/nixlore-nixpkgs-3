@@ -1,18 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opengl: enable S3TC by default
-Date: Sun, 15 Mar 2020 07:30:46 +0000
-Message-ID: <82630.c599177700@nixpkgs.nixlore.dev>
-In-Reply-To: <82630@nixpkgs.nixlore.dev>
-References: <82630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripcord: 0.4.23 -> 0.4.24
+Date: Sun, 15 Mar 2020 07:36:50 +0000
+Message-ID: <82637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82630#issuecomment-599177700
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82637
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes for 17.3.0](https://www.mesa3d.org/relnotes/17.3.0.html) said:
-> libtxc_dxtn is now integrated into Mesa. GL_EXT_texture_compression_s3tc and GL_ANGLE_texture_compression_dxt are now always enabled on drivers that support them
+###### Motivation for this change
 
-I believe this NixOS option should be deprecated, and we could probably even remove expressions for the two libraries.  _I don't feel strongly about backporting to 20.03._
+Update `ripcord`.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82637
+base-commit: 5fbf8635e3e53720f5883227bbd6d4e1c4f43240
