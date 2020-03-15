@@ -1,27 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dirkx" <dirkx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
-Date: Sun, 15 Mar 2020 15:02:33 +0000
-Message-ID: <82584.rc392682124@nixpkgs.nixlore.dev>
-In-Reply-To: <82584.rc392658144@nixpkgs.nixlore.dev>
-References: <82584@nixpkgs.nixlore.dev> <82584.rc392658144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] new: 4 extra test/examples for the apache redwax modules
+Date: Sun, 15 Mar 2020 15:02:36 +0000
+Message-ID: <82657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r392682124
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82657
+X-GitHub-Login: dirkx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-> @@ -35,7 +44,25 @@ in
-> [...]
-> +          let
-> +            # Settings extracted from the upstream example
-> +            exampleSettings = builtins.fromJSON (
-> +              builtins.readFile (
-> +                pkgs.runCommand "example-dnscrypt-proxy.json" {} ''
-> +                  ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > $out
-> +                ''
-> +              )
+4 extra test/examples for the apache redwax modules (ocsp, crl, document/timestamp signing and certificate assigning/signing) for 0.2.3.
 
-I'm not entirely sure what exactly that means but I think if I moved the configFile generation to `config =` instead, that wouldn't be an issue right?
+Replaces #80187 that (against 0.2.1)
+
+- [X ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X ] NixOS
+   - [X ] macOS
+   - [ ] other Linux distributions
+- [X ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82657
+base-commit: 5eb01e1a7fd83899dda592a4b4d01344ede9d6b2
