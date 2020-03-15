@@ -1,22 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go-agent: 5.14.1 -> 5.18.1
-Date: Sun, 15 Mar 2020 22:46:51 +0000
-Message-ID: <82579.r374841843@nixpkgs.nixlore.dev>
-In-Reply-To: <82579@nixpkgs.nixlore.dev>
-References: <82579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saml2aws: 2.19.0 -> 2.24.0
+Date: Sun, 15 Mar 2020 22:47:20 +0000
+Message-ID: <82576.r374841882@nixpkgs.nixlore.dev>
+In-Reply-To: <82576@nixpkgs.nixlore.dev>
+References: <82576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82579#pullrequestreview-374841843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82576#pullrequestreview-374841882
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's two other applications, which probably need to be updated as well.
+Approved.
+
+LGTM
 
 ```
-[8 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82579
-3 package built:
-sensu-go-agent sensu-go-backend sensu-go-cli
+[4 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/82576
+1 package built:
+saml2aws
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
