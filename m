@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caprice32: 4.5.0 -> 4.6.0
-Date: Sun, 15 Mar 2020 04:14:26 +0000
-Message-ID: <82586.c599165670@nixpkgs.nixlore.dev>
-In-Reply-To: <82586@nixpkgs.nixlore.dev>
-References: <82586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opengl: enable S3TC by default
+Date: Sun, 15 Mar 2020 04:15:04 +0000
+Message-ID: <82630.c599165706@nixpkgs.nixlore.dev>
+In-Reply-To: <82630@nixpkgs.nixlore.dev>
+References: <82630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82586#issuecomment-599165670
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82630#issuecomment-599165706
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did it myself and pushed as 5fbf8635e3e53720f5883227bbd6d4e1c4f43240.
+I'm actually curious whether libtxc_dxtn is still needed for anything these days. I can't figure out what or how it would get loaded by anything (it's not a build time dependency, so presumably there is some kind of plugin system that would load it?) and it doesn't seem like the package is carried by the likes of Debian and others anymore.
 
-I also recorded myself doing it, if you're interested in learning!
-
-https://asciinema.org/a/uxClmwAGqr8v80aCJKFx3yalf
+In any case, I'm in strong favor of removing the option and either 1. getting rid of libtxc_dxtn; 2. just using the s3tc version by default. The current option is technical debt that ~nobody will use and can easily be implemented with local overrides if people really strongly care.
