@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.36
-Date: Sun, 15 Mar 2020 00:15:26 +0000
-Message-ID: <81626.c599150903@nixpkgs.nixlore.dev>
-In-Reply-To: <81626@nixpkgs.nixlore.dev>
-References: <81626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_ssh_agent_auth: Honour services.openssh.authorizedKeysFiles
+Date: Sun, 15 Mar 2020 00:43:54 +0000
+Message-ID: <81661.c599152774@nixpkgs.nixlore.dev>
+In-Reply-To: <81661@nixpkgs.nixlore.dev>
+References: <81661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-599150903
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81661#issuecomment-599152774
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That does not work since the typelib points to the wrong location. Perhaps the same issue as with eog. Let me try a better solution.
+I gave up on writing a test after battling segmentation faults in sudo that I could not reproduce outside of the VM...
