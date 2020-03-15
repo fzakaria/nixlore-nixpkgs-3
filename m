@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce some node packages technical debt
-Date: Sun, 15 Mar 2020 16:40:25 +0000
-Message-ID: <82662.c599234503@nixpkgs.nixlore.dev>
-In-Reply-To: <82662@nixpkgs.nixlore.dev>
-References: <82662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.coc-*: add npm dependencies
+Date: Sun, 15 Mar 2020 16:48:35 +0000
+Message-ID: <82578.c599235515@nixpkgs.nixlore.dev>
+In-Reply-To: <82578@nixpkgs.nixlore.dev>
+References: <82578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82662#issuecomment-599234503
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82578#issuecomment-599235515
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generate.sh would consistenly fail on unreliable network and I getting the original from git is more involving (as in you need to understand more) than just rerunning the script
-The error comes from a review-induced change but the fix consists in changing
-`cd "$NODE_NIXPKGS_PATH/pkgs/development/node-packages"` to `cd "$NODE_NIXPKGS_PATH"`
+@FelschR I'm in communications with @eyJhb on IRC and we're synchronising merges of related PRs. :)
