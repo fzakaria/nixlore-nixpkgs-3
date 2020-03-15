@@ -1,22 +1,18 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvorbis: document that patch for CVE-2017-14160 also fixes CVE-2018-10393.
-Date: Sun, 15 Mar 2020 03:10:47 +0000
-Message-ID: <82552.rc392637189@nixpkgs.nixlore.dev>
-In-Reply-To: <82552.rc392637147@nixpkgs.nixlore.dev>
-References: <82552@nixpkgs.nixlore.dev> <82552.rc392637147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navi: init 2.1.1
+Date: Sun, 15 Mar 2020 03:41:25 +0000
+Message-ID: <82476.c599163772@nixpkgs.nixlore.dev>
+In-Reply-To: <82476@nixpkgs.nixlore.dev>
+References: <82476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82552#discussion_r392637189
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82476#issuecomment-599163772
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
-> @@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
->  
->    patches = [
->      (fetchpatch {
-> +      # Also fixes CVE-2018-10393.
+> You also need to add an attribute in all-packages.nix — this derivation isn’t reachable
 
-At the very least Vulnix only check the instantiated derivation, not the expression.
+ähhm, ... lol, ... how could I forget that :D
+Thanks for the help.
