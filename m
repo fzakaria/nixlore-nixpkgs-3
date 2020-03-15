@@ -1,23 +1,15 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iio: explain why you might want IIO sensor support.
-Date: Sun, 15 Mar 2020 05:08:06 +0000
-Message-ID: <82629.rc392642128@nixpkgs.nixlore.dev>
-In-Reply-To: <82629.rc392641217@nixpkgs.nixlore.dev>
-References: <82629@nixpkgs.nixlore.dev> <82629.rc392641217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] next: override cl-ppcre for next-browser to version bump
+Date: Sun, 15 Mar 2020 05:21:37 +0000
+Message-ID: <82632.c599169632@nixpkgs.nixlore.dev>
+In-Reply-To: <82632@nixpkgs.nixlore.dev>
+References: <82632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82629#discussion_r392642128
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82632#issuecomment-599169632
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/sensor/iio.nix b/nixos/modules/hardware/sensor/iio.nix
-> @@ -8,7 +8,7 @@ with lib;
->    options = {
->      hardware.sensor.iio = {
->        enable = mkOption {
-> -        description = "Enable this option to support IIO sensors.";
-> +        description = "Enable this option to support IIO sensors. IIO sensors are used for orientation and light sensors on some mobile devices.";
-
-Done.
+Hang on, this doesn't work, seems this fix only overrides the immediate dependency but transitive ones remain old. Will rework
