@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cocreature" <cocreature@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
-Date: Sat, 14 Mar 2020 22:47:55 +0000
-Message-ID: <75827.r374758939@nixpkgs.nixlore.dev>
-In-Reply-To: <75827@nixpkgs.nixlore.dev>
-References: <75827@nixpkgs.nixlore.dev>
+Subject: Re: lollypop broken with `Namespace Gtk not available`
+Date: Sun, 15 Mar 2020 07:15:07 +0000
+Message-ID: <75844.c599176630@nixpkgs.nixlore.dev>
+In-Reply-To: <75844@nixpkgs.nixlore.dev>
+References: <75844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#pullrequestreview-374758939
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75844#issuecomment-599176630
+X-GitHub-Login: cocreature
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+At least for me this is fixed now, thanks a lot @worldofpeace!
