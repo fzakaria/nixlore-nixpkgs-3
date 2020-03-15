@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtftw: remove broken package
+Subject: Re: [PATCH 0/1] staccato: remove broken and unmaintained package
 Date: Sun, 15 Mar 2020 16:46:00 +0000
-Message-ID: <82109.c599235174@nixpkgs.nixlore.dev>
-In-Reply-To: <82109@nixpkgs.nixlore.dev>
-References: <82109@nixpkgs.nixlore.dev>
+Message-ID: <82114.c599235169@nixpkgs.nixlore.dev>
+In-Reply-To: <82114@nixpkgs.nixlore.dev>
+References: <82114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82109#issuecomment-599235174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82114#issuecomment-599235169
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
