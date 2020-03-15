@@ -1,33 +1,32 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] faust-stk: init at 2.20.2
-Date: Sun, 15 Mar 2020 09:46:06 +0000
-Message-ID: <82642.patch.754ec218c396@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] faustPhysicalModeling: init at 2.20.2
+Date: Sun, 15 Mar 2020 09:46:07 +0000
+Message-ID: <82642.patch.d31157561948@nixpkgs.nixlore.dev>
 In-Reply-To: <82642@nixpkgs.nixlore.dev>
 References: <82642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642/commits/754ec218c396d2de5cc493316536c91be2458e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82642/commits/d3115756194861f48944b6e59d297ef5ef6c413b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faustStk/default.nix | 39 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
+ .../audio/faustPhysicalModeling/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/audio/faustStk/default.nix
+ create mode 100644 pkgs/applications/audio/faustPhysicalModeling/default.nix
 
-diff --git a/pkgs/applications/audio/faustStk/default.nix b/pkgs/applications/audio/faustStk/default.nix
+diff --git a/pkgs/applications/audio/faustPhysicalModeling/default.nix b/pkgs/applications/audio/faustPhysicalModeling/default.nix
 new file mode 100644
-index 000000000000..85ebb1d9a021
+index 000000000000..f55cee957c77
 --- /dev/null
-+++ b/pkgs/applications/audio/faustStk/default.nix
++++ b/pkgs/applications/audio/faustPhysicalModeling/default.nix
 @@ -0,0 +1,39 @@
 +{ stdenv, lib, fetchFromGitHub, faust2jaqt, faust2lv2 }:
-+
 +stdenv.mkDerivation rec {
-+  pname = "faustPhhysicalModeling";
++  pname = "faustPhysicalModeling";
 +  version = "2.20.2";
 +
 +  src = fetchFromGitHub {
@@ -40,11 +39,11 @@ index 000000000000..85ebb1d9a021
 +  buildInputs = [ faust2jaqt faust2lv2 ];
 +
 +  buildPhase = ''
-+    cd examples/physicalModeling/faust-stk
++    cd examples/physicalModeling
 +
-+    for f in *.dsp; do
-+      faust2jaqt -time -vec  -midi -nvoices 8 -t 99999 $f
-+      faust2lv2  -time -vec -double -gui -nvoices 32 -t 99999 $f
++    for f in *MIDI.dsp; do
++      faust2jaqt -time -vec -double -midi -nvoices 16 -t 99999 $f
++      faust2lv2  -time -vec -double -gui -nvoices 16 -t 99999 $f
 +    done
 +  '';
 +
@@ -55,24 +54,25 @@ index 000000000000..85ebb1d9a021
 +      cp $f $out/bin/
 +    done
 +  '';
++
 +  meta = with lib; {
-+    description = "The physical modeling instruments included with faust, compiled as jack standalone and lv2 instruments";
-+    homepage = "https://ccrma.stanford.edu/~rmichon/faustSTK/";
-+    license = licenses.stk;
++    description = "The physical models included with faust compiled as jack standalone and lv2 instruments";
++    homepage = "https://github.com/grame-cncm/faust/tree/master-dev/examples/physicalModeling";
++    license = licenses.mit;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ magnetophon ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8666e20deafb..0a144574faab 100644
+index 0a144574faab..c7f46590db63 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -27449,6 +27449,8 @@ in
  
    faustlive = callPackage ../applications/audio/faust/faustlive.nix { };
  
-+  faustStk = callPackage ../applications/audio/faustStk  { };
++  faustPhysicalModeling = callPackage ../applications/audio/faustPhysicalModeling  { };
 +
-   fceux = callPackage ../misc/emulators/fceux { };
+   faustStk = callPackage ../applications/audio/faustStk  { };
  
-   flockit = callPackage ../tools/backup/flockit { };
+   fceux = callPackage ../misc/emulators/fceux { };
