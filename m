@@ -1,32 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
-Date: Sun, 15 Mar 2020 21:38:06 +0000
-Message-ID: <82584.rc392715218@nixpkgs.nixlore.dev>
-In-Reply-To: <82584.rc392658144@nixpkgs.nixlore.dev>
-References: <82584@nixpkgs.nixlore.dev> <82584.rc392658144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.kazoo: 2.6.1 -> 2.7.0
+Date: Sun, 15 Mar 2020 21:38:37 +0000
+Message-ID: <82678.r374836173@nixpkgs.nixlore.dev>
+In-Reply-To: <82678@nixpkgs.nixlore.dev>
+References: <82678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r392715218
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82678#pullrequestreview-374836173
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-> @@ -35,7 +44,25 @@ in
-> [...]
-> +          let
-> +            # Settings extracted from the upstream example
-> +            exampleSettings = builtins.fromJSON (
-> +              builtins.readFile (
-> +                pkgs.runCommand "example-dnscrypt-proxy.json" {} ''
-> +                  ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > $out
-> +                ''
-> +              )
+Approved.
 
-It means that to evaluate (compute the default value of the option)
-nix needs to build a derivation (here pkgs.dnscrypt-proxy2 and
-pkgs.remarshal). This is forbidden on Hydra.
+LGTM
 
-I don't really understand what you mean by "moving configFile genration
-to `config =`".
+```
+[7 built, 25 copied (73.6 MiB), 8.4 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/82678
+3 package marked as broken and skipped:
+python27Packages.zake python37Packages.zake python38Packages.zake
+
+5 package built:
+patroni python27Packages.kazoo python37Packages.kazoo python38Packages.kazoo zk-shell
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
