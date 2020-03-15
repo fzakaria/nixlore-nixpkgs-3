@@ -1,17 +1,15 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libvirt: 5.4.0 -> 6.1.0
-Date: Sun, 15 Mar 2020 04:33:30 +0000
-Message-ID: <81161.c599166777@nixpkgs.nixlore.dev>
-In-Reply-To: <81161@nixpkgs.nixlore.dev>
-References: <81161@nixpkgs.nixlore.dev>
+Subject: Re: next-browser : UI is blank
+Date: Sun, 15 Mar 2020 05:11:38 +0000
+Message-ID: <81367.c599169006@nixpkgs.nixlore.dev>
+In-Reply-To: <81367@nixpkgs.nixlore.dev>
+References: <81367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81161#issuecomment-599166777
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81367#issuecomment-599169006
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It makes virsh unreliable, sometimes it get stuck :(
-
-@volth Is it some known issue with libvirt itself?
+Tracked upstream: https://github.com/atlas-engineer/next/issues/422
