@@ -1,37 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-cosmosdb: 0.11.0 -> 0.12.0
-Date: Sun, 15 Mar 2020 18:51:11 +0000
-Message-ID: <82673.patch.0e270454332f@nixpkgs.nixlore.dev>
-In-Reply-To: <82673@nixpkgs.nixlore.dev>
-References: <82673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsidplayfp: 1.8.7 -> 2.0.4, sidplayfp: 1.4.4 -> 2.0.2, fix API options
+Date: Sun, 15 Mar 2020 18:56:09 +0000
+Message-ID: <82674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82673/commits/0e270454332ffff37e8a467c5b5135f4e05d3fa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82674
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-cosmosdb/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+New versions available.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-index 45542c8e9d57..d3605e3929e7 100644
---- a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-cosmosdb";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "3f6c1369903856864c7e4a05c2c261563153597172b182382d6332f3acd04016";
-+    sha256 = "07c0hr7nha9789x1wz0ndca0sr0zscq63m9vd8pm1c6y0ss4iyn5";
-   };
- 
-   propagatedBuildInputs = [
+`sidplayfp` would only try to use OSS for playback, fixed that.
+
+cc @RamKromberg @dezgeg
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+I haven't tested `stilview` in the sidplayfp package, don't know how to use that
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+sidplayfp: 34679176 -> 74860048
+libsidplayfp: 34491888 -> 39865888
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82674
+base-commit: 6a7f761d7329ba155e2925decbf6a255441d83ee
