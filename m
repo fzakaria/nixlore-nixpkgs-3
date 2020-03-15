@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] taskell: 1.7.3 -> 1.9.3
-Date: Sat, 14 Mar 2020 04:24:57 +0000
-Message-ID: <77315.c599009552@nixpkgs.nixlore.dev>
-In-Reply-To: <77315@nixpkgs.nixlore.dev>
-References: <77315@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 80: libssh-0.8.7: 1 advisory
+Date: Sun, 15 Mar 2020 08:39:36 +0000
+Message-ID: <77264.c599182666@nixpkgs.nixlore.dev>
+In-Reply-To: <77264@nixpkgs.nixlore.dev>
+References: <77264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77315#issuecomment-599009552
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77264#issuecomment-599182666
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should either be fixed or marked as broken on or incompatible with Darwin and aarch64.
+Staged in all three supported branches.
