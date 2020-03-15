@@ -1,32 +1,37 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] next: override cl-ppcre for next-browser to version bump
-Date: Sun, 15 Mar 2020 05:00:58 +0000
-Message-ID: <82632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Override cl-ppcre for next-browser to version bump
+Date: Sun, 15 Mar 2020 05:00:59 +0000
+Message-ID: <82632.patch.f5cbaa1fe4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <82632@nixpkgs.nixlore.dev>
+References: <82632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82632/commits/f5cbaa1fe4faa71a4a51e1eb6566805dcd3768ee
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See #82631
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82632
-base-commit: 5fbf8635e3e53720f5883227bbd6d4e1c4f43240
+ pkgs/applications/networking/browsers/next/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/next/default.nix b/pkgs/applications/networking/browsers/next/default.nix
+index d4726fab6511..839f96646b5f 100644
+--- a/pkgs/applications/networking/browsers/next/default.nix
++++ b/pkgs/applications/networking/browsers/next/default.nix
+@@ -39,7 +39,13 @@ stdenv.mkDerivation rec {
+     cl-css
+     cl-json
+     cl-markup
+-    cl-ppcre
++    (cl-ppcre.override rec {
++      version = "v2.1.1";
++      src = pkgs.fetchurl {
++        url = "https://github.com/edicl/cl-ppcre/archive/${version}.tar.gz";
++        sha256 = "1vsxv12hpzh5nz0vk0r0m915g7bai7v2iab5qpkdjj0nnxwi2qw9";
++      };
++    })
+     cl-ppcre-unicode
+     cl-prevalence
+     closer-mop
