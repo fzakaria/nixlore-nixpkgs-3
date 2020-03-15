@@ -1,78 +1,65 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsidplayfp: 1.8.7 -> 2.0.4
-Date: Sun, 15 Mar 2020 18:56:10 +0000
-Message-ID: <82674.patch.bdfbf633e78f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sidplayfp: 1.4.4 -> 2.0.2, fix API options
+Date: Sun, 15 Mar 2020 18:56:11 +0000
+Message-ID: <82674.patch.ef8ecea33d89@nixpkgs.nixlore.dev>
 In-Reply-To: <82674@nixpkgs.nixlore.dev>
 References: <82674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82674/commits/bdfbf633e78f98025c8f047be9234de5698b2fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82674/commits/ef8ecea33d8909e218cd055252eb5f5e159e86e4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libsidplayfp/default.nix        | 35 +++++++++++--------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ pkgs/applications/audio/sidplayfp/default.nix | 30 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsidplayfp/default.nix b/pkgs/development/libraries/libsidplayfp/default.nix
-index 7acda3c0a8f6..95f7beff88ad 100644
---- a/pkgs/development/libraries/libsidplayfp/default.nix
-+++ b/pkgs/development/libraries/libsidplayfp/default.nix
-@@ -1,34 +1,41 @@
--{ stdenv, fetchurl, pkgconfig
--, docSupport ? true, doxygen ? null, graphviz ? null }:
+diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
+index b0a50bbf128e..2ebf56fee521 100644
+--- a/pkgs/applications/audio/sidplayfp/default.nix
++++ b/pkgs/applications/audio/sidplayfp/default.nix
+@@ -1,18 +1,36 @@
+-{ stdenv, fetchurl, pkgconfig, libsidplayfp }:
 +{ stdenv
 +, lib
 +, fetchurl
 +, pkgconfig
-+, docSupport ? true
-+, doxygen ? null
-+, graphviz ? null
++, libsidplayfp
++, alsaSupport ? stdenv.hostPlatform.isLinux
++, alsaLib
++, pulseSupport ? stdenv.hostPlatform.isLinux
++, libpulseaudio
 +}:
  
- assert docSupport -> doxygen != null && graphviz != null;
--
++assert alsaSupport -> alsaLib != null;
++assert pulseSupport -> libpulseaudio != null;
 +let
-+  inherit (lib) optionals optionalString;
++  inherit (lib) optional;
 +  inherit (lib.versions) majorMinor;
 +in
  stdenv.mkDerivation rec {
-   pname = "libsidplayfp";
--  major = "1";
--  minor = "8";
--  level = "7";
--  version = "${major}.${minor}.${level}";
-+  version = "2.0.4";
+-  version = "1.4.4";
+   pname = "sidplayfp";
++  version = "2.0.2";
  
    src = fetchurl {
--    url = "mirror://sourceforge/sidplay-residfp/${pname}/${major}.${minor}/${pname}-${version}.tar.gz";
--    sha256 = "14k1sbdcbhykwfcadq5lbpnm9xp2r7vs7fyi84h72g89y8pjg0da";
-+    url = "mirror://sourceforge/sidplay-residfp/${pname}/${majorMinor version}/${pname}-${version}.tar.gz";
-+    sha256 = "0d866czmnmhnhb2j37rlrdphjdi2b75kak9barm9xqwg2z0nmmhz";
+-    url = "mirror://sourceforge/sidplay-residfp/sidplayfp/1.4/${pname}-${version}.tar.gz";
+-    sha256 = "0arsrg3f0fsinal22qjmj3r6500bcbgqnx26fsz049ldl716kz1m";
++    url = "mirror://sourceforge/sidplay-residfp/sidplayfp/${majorMinor version}/${pname}-${version}.tar.gz";
++    sha256 = "1s2dfs9z1hwarpfzawg11wax9nh0zcqx4cafwq7iysckyg4scz4k";
    };
  
-   nativeBuildInputs = [ pkgconfig ]
--    ++ stdenv.lib.optionals docSupport [ doxygen graphviz ];
-+    ++ optionals docSupport [ doxygen graphviz ];
- 
-   installTargets = [ "install" ]
--    ++ stdenv.lib.optionals docSupport [ "doc" ];
-+    ++ optionals docSupport [ "doc" ];
- 
--  outputs = [ "out" ] ++ stdenv.lib.optionals docSupport [ "doc" ];
-+  outputs = [ "out" ]
-+    ++ optionals docSupport [ "doc" ];
- 
--  postInstall = stdenv.lib.optionalString docSupport ''
-+  postInstall = optionalString docSupport ''
-     mkdir -p $doc/share/doc/libsidplayfp
-     mv docs/html $doc/share/doc/libsidplayfp/
-   '';
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ]
++    ++ optional alsaSupport alsaLib
++    ++ optional pulseSupport libpulseaudio;
++
+   buildInputs = [ libsidplayfp ];
  
 -  meta = with stdenv.lib; {
 +  meta = with lib; {
-     description = "A library to play Commodore 64 music derived from libsidplay2";
+     description = "A SID player using libsidplayfp";
      homepage = "https://sourceforge.net/projects/sidplay-residfp/";
      license = with licenses; [ gpl2Plus ];
