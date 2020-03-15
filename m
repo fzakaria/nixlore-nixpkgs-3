@@ -1,27 +1,37 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed apparmor module issue #26463
-Date: Sun, 15 Mar 2020 23:18:07 +0000
-Message-ID: <82659.rc392724212@nixpkgs.nixlore.dev>
-In-Reply-To: <82659.rc392698727@nixpkgs.nixlore.dev>
-References: <82659@nixpkgs.nixlore.dev> <82659.rc392698727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
+Date: Sun, 15 Mar 2020 23:22:19 +0000
+Message-ID: <82696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82659#discussion_r392724212
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
-> @@ -29,6 +39,577 @@ in
-> [...]
-> +        distro         = ubuntu-intrepid
-> +        url            = http://apparmor.test.opensuse.org/backend/api
-> +        preferred_user = ubuntu
-> +
-> +      ${cfg.extraLogConfig}
-> +     '';
-> +
-> +     environment.etc."/apparmor/severity.db".text =
+NixOS 20.03 is built on kernel 5.4 and 19.09 is on 4.19, so we should update
+this option to the highest value possible, per linked upstream instructions from
+Amazon.
 
-Yes but no but yes, see above ^^
+CC @grahamc
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82696
+base-commit: 81d84153c790ab80490139a01b60481cab7497a9
