@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start FreeCAD on Debian
-Date: Thu, 12 Mar 2020 10:17:38 +0000
-Message-ID: <73725.c598109476@nixpkgs.nixlore.dev>
-In-Reply-To: <73725@nixpkgs.nixlore.dev>
-References: <73725@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 77: lz4-1.9.1: 1 advisory
+Date: Sun, 15 Mar 2020 08:59:10 +0000
+Message-ID: <73666.c599184180@nixpkgs.nixlore.dev>
+In-Reply-To: <73666@nixpkgs.nixlore.dev>
+References: <73666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73725#issuecomment-598109476
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73666#issuecomment-599184180
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR with newer fontconfig https://github.com/NixOS/nixpkgs/pull/73795.
+See PR #82437.
