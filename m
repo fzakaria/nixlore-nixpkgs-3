@@ -1,25 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update 20.03 release notes regarding upower
-Date: Sun, 15 Mar 2020 16:32:45 +0000
-Message-ID: <82665.rc392690265@nixpkgs.nixlore.dev>
-In-Reply-To: <82665.patch.90c3fa478b0f@nixpkgs.nixlore.dev>
-References: <82665@nixpkgs.nixlore.dev> <82665.patch.90c3fa478b0f@nixpkgs.nixlore.dev>
+Subject: Re: Reduce some node packages technical debt
+Date: Sun, 15 Mar 2020 16:40:25 +0000
+Message-ID: <82662.c599234503@nixpkgs.nixlore.dev>
+In-Reply-To: <82662@nixpkgs.nixlore.dev>
+References: <82662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82665#discussion_r392690265
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82662#issuecomment-599234503
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -100,7 +100,9 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
->     <listitem>
->      <para>
->      UPower's configuration is now managed by NixOS and can be customized
-> -    via <option>services.upower</option>.
-> +    via <option>services.upower</option>. Stand-alone usage of
-> +    <literal>UPower</literal> requires the enabled module instead
-> +    of just <xref linkend="opt-environment.systemPackages"/>.
-
-CC @NixOS/nixos-release-managers let me know if you'd prefer this second sentence go in "Backwards Incompatibilies" rather than inlined with the new service description, and feel free to suggest rewording of course.
+generate.sh would consistenly fail on unreliable network and I getting the original from git is more involving (as in you need to understand more) than just rerunning the script
+The error comes from a review-induced change but the fix consists in changing
+`cd "$NODE_NIXPKGS_PATH/pkgs/development/node-packages"` to `cd "$NODE_NIXPKGS_PATH"`
