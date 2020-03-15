@@ -1,34 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yesbox" <yesbox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.draw-on-your-screen: init at 6
-Date: Sun, 15 Mar 2020 19:32:41 +0000
-Message-ID: <81073.rc392704771@nixpkgs.nixlore.dev>
-In-Reply-To: <81073.patch.3064aa7525a7@nixpkgs.nixlore.dev>
-References: <81073@nixpkgs.nixlore.dev> <81073.patch.3064aa7525a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resilio: fix loaOf deprecation warning
+Date: Sun, 15 Mar 2020 20:11:41 +0000
+Message-ID: <81534.c599258387@nixpkgs.nixlore.dev>
+In-Reply-To: <81534@nixpkgs.nixlore.dev>
+References: <81534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81073#discussion_r392704771
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81534#issuecomment-599258387
+X-GitHub-Login: yesbox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix b/pkgs/desktops/gnome-3/extensions/draw-on-your-screen/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    gettext
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/share/gnome-shell/extensions/${uuid}
-> +    cp -r . $out/share/gnome-shell/extensions/${uuid}
-> +  '';
-
-```suggestion
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/share/gnome-shell/extensions/${uuid}
-    cp -r . $out/share/gnome-shell/extensions/${uuid}
-    runHook postInstall
-  '';
-```
+Ping @domenkozar @thoughtpolice @cwoac
