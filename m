@@ -1,29 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: remove withoutClient
-Date: Sun, 15 Mar 2020 14:00:53 +0000
-Message-ID: <82649.rc392676597@nixpkgs.nixlore.dev>
-In-Reply-To: <82649.rc392671731@nixpkgs.nixlore.dev>
-References: <82649@nixpkgs.nixlore.dev> <82649.rc392671731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfxr-qt: 1.2.0 -> 1.3.0
+Date: Sun, 15 Mar 2020 14:03:00 +0000
+Message-ID: <82656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82649#discussion_r392676597
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82656
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-> @@ -185,14 +180,6 @@ server = stdenv.mkDerivation (common // {
-> [...]
->      rm "$out"/bin/{mysql_client_test,mysqltest}
->      rm -r "$out"/data # Don't need testing data
-> -  '' + optionalString withoutClient ''
-> -    ${ # We don't build with GSSAPI on Darwin
-> -      optionalString (!stdenv.hostPlatform.isDarwin) ''
-> -        rm "$out"/lib/mysql/plugin/auth_gssapi_client.so
-> -      ''
-> -    }
+###### Motivation for this change
 
-`withoutClient` defaults to false, meaning, everything from https://github.com/NixOS/nixpkgs/pull/82649/files#diff-6967ff0d62d213fc6cd7c7d8207e3f11L188 till https://github.com/NixOS/nixpkgs/pull/82649/files#diff-6967ff0d62d213fc6cd7c7d8207e3f11L195 is always false and can be removed.
+New release. I also cleaned up some stuff.
 
-Your proposed patch would now still remove `$out"/lib/mysql/plugin/auth_gssapi_client.so` on non-darwin, even though we didn't do that before (as it was guarded inside  the `optionalString withoutClient`)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82656
+base-commit: 2e68526cecacd2f9667835b128d2c1f37798381b
