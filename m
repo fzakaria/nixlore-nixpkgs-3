@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openorienteering-mapper: 0.9.1 -> 0.9.2
-Date: Sun, 15 Mar 2020 08:03:52 +0000
-Message-ID: <82639.merged.1584259432@nixpkgs.nixlore.dev>
-In-Reply-To: <82639@nixpkgs.nixlore.dev>
-References: <82639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: patch interpreter to handle NIX_PYTHONHOME
+Date: Sun, 15 Mar 2020 08:22:06 +0000
+Message-ID: <82582.c599181296@nixpkgs.nixlore.dev>
+In-Reply-To: <82582@nixpkgs.nixlore.dev>
+References: <82582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82639
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82582#issuecomment-599181296
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb57680ee4c568571fb879f57721e627ba3b4cb.
+So, `PYTHONHOME` sets prefixes correctly, however, it does not set `sys.executable`. While this is fine for most cases, there's always cases where people do check for `sys.executable`.
