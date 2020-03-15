@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.coc-prettier: Add override
-Date: Sun, 15 Mar 2020 13:37:26 +0000
-Message-ID: <72506.merged.1584279446@nixpkgs.nixlore.dev>
-In-Reply-To: <72506@nixpkgs.nixlore.dev>
-References: <72506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
+Date: Sun, 15 Mar 2020 16:29:22 +0000
+Message-ID: <72074.c599232823@nixpkgs.nixlore.dev>
+In-Reply-To: <72074@nixpkgs.nixlore.dev>
+References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72506
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-599232823
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 864be2ed1c90572cdbbf515ec5c0aad423152122.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/structured-cmakeflags-attrs/6261/1
