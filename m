@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 5.7.2 -> 5.8.0
-Date: Sun, 15 Mar 2020 22:47:58 +0000
-Message-ID: <82599.r374841930@nixpkgs.nixlore.dev>
-In-Reply-To: <82599@nixpkgs.nixlore.dev>
-References: <82599@nixpkgs.nixlore.dev>
+Subject: Re: Next-Browser fails to start with a valid D-BUS address set
+Date: Sun, 15 Mar 2020 22:48:55 +0000
+Message-ID: <82631.c599275645@nixpkgs.nixlore.dev>
+In-Reply-To: <82631@nixpkgs.nixlore.dev>
+References: <82631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82599#pullrequestreview-374841930
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82631#issuecomment-599275645
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82599
-1 package built:
-fly
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+PR has been merged. Closing
