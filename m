@@ -1,35 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ostree: 2020.2 -> 2020.3
-Date: Sun, 15 Mar 2020 23:36:39 +0000
-Message-ID: <82698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ostree: 2020.2 -> 2020.3
+Date: Sun, 15 Mar 2020 23:36:40 +0000
+Message-ID: <82698.patch.3c10b1c2a7a2@nixpkgs.nixlore.dev>
+In-Reply-To: <82698@nixpkgs.nixlore.dev>
+References: <82698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82698/commits/3c10b1c2a7a28c773d00e435dc3b4d634e4e1343
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ostreedev/ostree/releases/tag/v2020.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @jtojnar
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82698
-base-commit: 12eef00f70e559ce12c48d4dc432acb76784b628
+ pkgs/tools/misc/ostree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 9a41f5e857ad..24a104dc9743 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -37,13 +37,13 @@ let
+   ]));
+ in stdenv.mkDerivation rec {
+   pname = "ostree";
+-  version = "2020.2";
++  version = "2020.3";
+ 
+   outputs = [ "out" "dev" "man" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/ostreedev/ostree/releases/download/v${version}/libostree-${version}.tar.xz";
+-    sha256 = "0bbk0sg4m38g7j00hy358p2azxas87minpgz3avwma6jsylj1qjg";
++    sha256 = "01cch4as23xspq6pck59al7x5jj60wl21g8p3iqbdxcjl1p3jxsq";
+   };
+ 
+   patches = [
