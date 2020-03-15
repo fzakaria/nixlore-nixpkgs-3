@@ -1,15 +1,30 @@
-From: "yesbox" <yesbox@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resilio: fix loaOf deprecation warning
-Date: Sun, 15 Mar 2020 20:11:41 +0000
-Message-ID: <81534.c599258387@nixpkgs.nixlore.dev>
-In-Reply-To: <81534@nixpkgs.nixlore.dev>
-References: <81534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
+Date: Sun, 15 Mar 2020 20:25:48 +0000
+Message-ID: <81079.rc392709279@nixpkgs.nixlore.dev>
+In-Reply-To: <81079.rc392694146@nixpkgs.nixlore.dev>
+References: <81079@nixpkgs.nixlore.dev> <81079.rc392694146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81534#issuecomment-599258387
-X-GitHub-Login: yesbox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r392709279
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @domenkozar @thoughtpolice @cwoac
+> diff --git a/pkgs/desktops/gnome-3/extensions/text-translator/default.nix b/pkgs/desktops/gnome-3/extensions/text-translator/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./fix-trans.patch;
+> +      trans = "${translate-shell}/bin/trans";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = with pkgs; [
+
+It seems to work: 
+![image](https://user-images.githubusercontent.com/7820865/76709958-f908ce00-66e1-11ea-9c95-844142ebdb28.png)
+
+How can I test it from terminal?
