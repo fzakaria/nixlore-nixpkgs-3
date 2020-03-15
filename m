@@ -1,21 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1-haskell: unbreak via override
-Date: Sun, 15 Mar 2020 02:20:09 +0000
-Message-ID: <82562.c599158706@nixpkgs.nixlore.dev>
-In-Reply-To: <82562@nixpkgs.nixlore.dev>
-References: <82562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dysnomia: explain what dysnomia is.
+Date: Sun, 15 Mar 2020 02:34:12 +0000
+Message-ID: <82623.c599159646@nixpkgs.nixlore.dev>
+In-Reply-To: <82623@nixpkgs.nixlore.dev>
+References: <82623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82562#issuecomment-599158706
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82623#issuecomment-599159646
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the best thing to now do here? Rebase away the changes in configuration-nix.nix?
+It might just make sense to remove this module instead. It references at least 2 NixOS options which don't exist anymore, so I'm guessing the module doesn't even work. I have made mention of this to @svanderburg on at least one occasion, but never got a reply back :man_shrugging:
 
-How about waiting for a week or so for peti to merge in the change in NixOS/cabal2nix#444 and release a new version of hackage2nix.
-
-When that happens, please rebase this PR and just leave the part that marks the package unbroken.  (You could also just combine your two open PRs into one to make it easier to keep track of.)
-
-If the above PR doesn't get merged within a week or so, please feel free to ping me one more time on this PR and I will go ahead and merge it in as-is.
+I suggest not merging this PR as is, but instead modify it to remove (or fix!) the module. I didn't suggest fix as a first resort because if no one has reported it as broken yet I guess no uses it...
