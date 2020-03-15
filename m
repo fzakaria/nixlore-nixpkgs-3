@@ -1,24 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-cosmosdb: 0.11.0 -> 0.12.0
-Date: Sun, 15 Mar 2020 21:39:01 +0000
-Message-ID: <82673.r374836204@nixpkgs.nixlore.dev>
-In-Reply-To: <82673@nixpkgs.nixlore.dev>
-References: <82673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmt: init at 1.17
+Date: Sun, 15 Mar 2020 21:44:41 +0000
+Message-ID: <82683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82673#pullrequestreview-374836204
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82683
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-```
-[6 built, 92 copied (228.7 MiB), 7.5 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82673
-3 package built:
-azure-cli python27Packages.azure-mgmt-cosmosdb python37Packages.azure-mgmt-cosmosdb
-```
+Introduction of new package.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` (New pkg -- no dependents)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82683
+base-commit: 656e96b4bcd0b3970398e968c6d74441c0d478b0
