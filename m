@@ -1,49 +1,44 @@
-From: "ivantomac" <ivantomac@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-store --import runs out of memory
-Date: Sun, 15 Mar 2020 10:39:12 +0000
-Message-ID: <82645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rx: 0.3.2 -> 0.4.0
+Date: Sun, 15 Mar 2020 10:51:31 +0000
+Message-ID: <82646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82645
-X-GitHub-Login: ivantomac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82646
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have a number of computers in the network, most have between 8 and 16GB RAM. I have the same NixOS setup on all of them, or try to, and usually download/install packages on one, then copy them across to the other ones.
-
-I was finding `nix-copy-closure` to be slow and as of late would occasionally run out of memory on some paths. So I switched to `nix-store --export`.
-
-Well the export goes ok, specifically `nix-store --export $(nix-store -qR /run/current-system)`. The resulting closure is about 73GB in size.
-When I try to import it on a 8 core/16 thread Ryzen with 16GB RAM, it runs out of memory. Current workaround is to run `nix-copy-closure` to copy the remaining missing paths.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. On the source machine I run:
-`nix-store --export $(nix-store -qR /run/current-system) > system.closure`
-2. And then on the target machine:
-`nix-store --import < system.closure`
-
-**Expected behavior**
-I expect the closure to be imported without any errors.
-
-**Actual behavior**
+###### Motivation for this change
 ```
-$ nix-store --import < system.closure 
-error: out of memory
+0.4.0
+
+  New features
+
+    * Command history with <up>/<down> arrows
+    * Command-line <tab> completion on files and directories
+    * New command `:wq` to write and quit
+
+  Changes
+
+    * Much lower CPU usage when no user input
+    * `input/delay` setting removed
 ```
-**Metadata**
-Result of running `nix-shell -p nix-info --run "nix-info -m"`:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.6, NixOS, 20.09pre214876.57f2ea5ca13 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre214876.57f2ea5ca13"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82645
+GitHub: https://github.com/NixOS/nixpkgs/pull/82646
+base-commit: 47f61c9d7f116701ad9ca0d4b894ebb5f36ef5cf
