@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.azure-mgmt-compute: 10.0.0 -> 11.1.0
-Date: Sun, 15 Mar 2020 17:10:33 +0000
-Message-ID: <82668.patch.97e0434ec486@nixpkgs.nixlore.dev>
-In-Reply-To: <82668@nixpkgs.nixlore.dev>
-References: <82668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cheesecutter: init at unstable-2019-12-06
+Date: Sun, 15 Mar 2020 17:16:33 +0000
+Message-ID: <82666.rc392693618@nixpkgs.nixlore.dev>
+In-Reply-To: <82666.patch.baf747b2340d@nixpkgs.nixlore.dev>
+References: <82666@nixpkgs.nixlore.dev> <82666.patch.baf747b2340d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82668/commits/97e0434ec486470c5fb0eae1db451d1d2718b3ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82666#discussion_r392693618
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/cheesecutter/default.nix b/pkgs/applications/audio/cheesecutter/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  installFlags = [ "DESTDIR=$(out)" ];
+> +
+> +  postInstall = ''
+> +    cd $out
+> +    mkdir -p {bin,share/cheesecutter}
+> +    mv -t bin ccutter ct2util
+> +    mv -t share/cheesecutter example_tunes
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index afe57ee6204d..99545d2a9818 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -7,13 +7,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "10.0.0";
-+  version = "11.1.0";
-   pname = "azure-mgmt-compute";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "1s3bx6knxw5dxycp43yimvgrh0i19drzd09asglcwz2x5mr3bpyg";
-+    sha256 = "00ygppmlx21dxvb0swfdyhqf5xhi0zxy26abcgql02w0lklw91nj";
-   };
- 
-   postInstall = if isPy3k then "" else ''
+This works around the weird install target of the Makefile, which just dumps binaries & example files into $DESTDIR. I'll make that abit prettier in abit by just replacing the installPhase.
