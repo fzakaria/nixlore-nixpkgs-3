@@ -1,15 +1,20 @@
-From: "claudiiii" <claudiiii@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Next-Browser fails to start with a valid D-BUS address set
-Date: Sun, 15 Mar 2020 22:00:37 +0000
-Message-ID: <82631.c599270534@nixpkgs.nixlore.dev>
-In-Reply-To: <82631@nixpkgs.nixlore.dev>
-References: <82631@nixpkgs.nixlore.dev>
+Subject: ucommon (openssl): use newer openssl
+Date: Sun, 15 Mar 2020 22:01:12 +0000
+Message-ID: <82688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82631#issuecomment-599270534
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82688
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened #82687 with updates to quicklisp and the distinfo. This should include the newer version of `cl-str`.
+ucommon is currently using a vulnerable version for the openssl variant
+It's needed for the twinkle package
+
+Building it with the latest openssl version causes a build error.
+It would propably need to be patched.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82688
