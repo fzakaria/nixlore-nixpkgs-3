@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.hibernate-status: init at 1.5
-Date: Sun, 15 Mar 2020 17:10:10 +0000
-Message-ID: <81062.c599237908@nixpkgs.nixlore.dev>
-In-Reply-To: <81062@nixpkgs.nixlore.dev>
-References: <81062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
+Date: Sun, 15 Mar 2020 17:23:21 +0000
+Message-ID: <81079.rc392694146@nixpkgs.nixlore.dev>
+In-Reply-To: <81079.patch.87c5830367c6@nixpkgs.nixlore.dev>
+References: <81079@nixpkgs.nixlore.dev> <81079.patch.87c5830367c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81062#issuecomment-599237908
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r392694146
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/desktops/gnome-3/extensions/text-translator/default.nix b/pkgs/desktops/gnome-3/extensions/text-translator/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./fix-trans.patch;
+> +      trans = "${translate-shell}/bin/trans";
+> +    })
+> +  ];
+> +
+> +  nativeBuildInputs = with pkgs; [
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/129
+Why are these in `nativeBuildInputs`?
