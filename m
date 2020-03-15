@@ -1,15 +1,15 @@
-From: "chrbauer" <chrbauer@users.noreply.github.com>
+From: "thorstenweber83" <thorstenweber83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwsafe: 1.08.2 -> 1.09.0
-Date: Sun, 15 Mar 2020 20:57:27 +0000
-Message-ID: <81823.c599263654@nixpkgs.nixlore.dev>
-In-Reply-To: <81823@nixpkgs.nixlore.dev>
-References: <81823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foldingathome: 6.02 -> 7.5.1
+Date: Sun, 15 Mar 2020 21:44:36 +0000
+Message-ID: <81768.closed.1584308676@nixpkgs.nixlore.dev>
+In-Reply-To: <81768@nixpkgs.nixlore.dev>
+References: <81768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81823#issuecomment-599263654
-X-GitHub-Login: chrbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81768
+X-GitHub-Login: thorstenweber83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DnD problem doesn't occur with KDE
+Closed without merging.
