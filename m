@@ -1,26 +1,28 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.flask_testing: 0.7.1 -> 0.8.0
-Date: Sun, 15 Mar 2020 21:45:15 +0000
-Message-ID: <82677.r374836664@nixpkgs.nixlore.dev>
-In-Reply-To: <82677@nixpkgs.nixlore.dev>
-References: <82677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-rdbms: 1.9.0 -> 2.0.0
+Date: Sun, 15 Mar 2020 21:45:55 +0000
+Message-ID: <82669.r374836715@nixpkgs.nixlore.dev>
+In-Reply-To: <82669@nixpkgs.nixlore.dev>
+References: <82669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82677#pullrequestreview-374836664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82669#pullrequestreview-374836715
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
+I need to freeze this in azure-cli
 
 ```
-[9 built, 40 copied (68.7 MiB), 14.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82677
-7 package built:
-python27Packages.flask_ldap_login python27Packages.flask_testing python27Packages.ihatemoney python37Packages.flask_testing python37Packages.ihatemoney python38Packages.flask_testing python38Packages.ihatemoney
-```
+[3 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/nprg5pr5x930ca3x3a5six0ck4x8a3qk-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/82669
+1 package failed to build:
+azure-cli
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+2 package built:
+python27Packages.azure-mgmt-rdbms python37Packages.azure-mgmt-rdbms
+```
