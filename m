@@ -1,37 +1,35 @@
-From: "toonn" <toonn@toonn.io>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wire-desktop: linux 3.15.2922 -> 3.16.2923
-Date: Sun, 15 Mar 2020 16:23:22 +0000
-Message-ID: <82664.patch.55ce589f1892@nixpkgs.nixlore.dev>
-In-Reply-To: <82664@nixpkgs.nixlore.dev>
-References: <82664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: update 20.03 release notes regarding upower
+Date: Sun, 15 Mar 2020 16:30:59 +0000
+Message-ID: <82665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664/commits/55ce589f189245479f6b3aed45d9158eef4e667b
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82665
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+UPower works just fine in 20.03, but only if the service is enabled.
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index c8372e2ea09e..e4bb42ed5265 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -21,12 +21,12 @@ let
- 
-   version = {
-     x86_64-darwin = "3.15.3621";
--    x86_64-linux = "3.15.2922";
-+    x86_64-linux = "3.16.2923";
-   }.${system} or throwSystem;
- 
-   sha256 = {
-     x86_64-darwin = "13sgakb3zjlvqv6d6b264fc9x99swpl7s1dmnrgc5v3pgyaklr01";
--    x86_64-linux = "03116fi8bmfpgalr36nxvmr8z4rw65qr3l4a89n0d40gawrk793q";
-+    x86_64-linux = "0c8jmlsg2gnxsvly04xj1al80nj52rg4czfdha58sg14x14lyspz";
-   }.${system} or throwSystem;
- 
-   meta = with stdenv.lib; {
+Resolves #82529; see issue for details.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82665
+base-commit: d5dda83d915888cca1fba02bc078fc50f5b11309
