@@ -1,121 +1,34 @@
-From: "Christoph Neidahl" <christoph.neidahl@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cheesecutter: init at unstable-2019-12-06
-Date: Sun, 15 Mar 2020 16:48:57 +0000
-Message-ID: <82666.patch.baf747b2340d@nixpkgs.nixlore.dev>
-In-Reply-To: <82666@nixpkgs.nixlore.dev>
-References: <82666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: Clean up php derivation
+Date: Sun, 15 Mar 2020 16:55:11 +0000
+Message-ID: <82667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82666/commits/baf747b2340d6be0ed486b851b53f15cf7324896
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82667
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-fix-impure-build-date-display.patch  | 26 ++++++++++
- .../audio/cheesecutter/default.nix            | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 76 insertions(+)
- create mode 100644 pkgs/applications/audio/cheesecutter/0001-fix-impure-build-date-display.patch
- create mode 100644 pkgs/applications/audio/cheesecutter/default.nix
+###### Motivation for this change
+I'm on this mission to clean up the PHP package, so I have done #82348 as a starting point to get a more modular setup.
 
-diff --git a/pkgs/applications/audio/cheesecutter/0001-fix-impure-build-date-display.patch b/pkgs/applications/audio/cheesecutter/0001-fix-impure-build-date-display.patch
-new file mode 100644
-index 000000000000..2e2746f43417
---- /dev/null
-+++ b/pkgs/applications/audio/cheesecutter/0001-fix-impure-build-date-display.patch
-@@ -0,0 +1,26 @@
-+diff --git a/src/ct2util.d b/src/ct2util.d
-+index 523cadc..e462b09 100644
-+--- a/src/ct2util.d
-++++ b/src/ct2util.d
-+@@ -105,7 +105,7 @@ int main(string[] args) {
-+ 	speeds.length = 32;
-+ 	masks.length = 32;
-+ 	void printheader() {
-+-		enum hdr = "CheeseCutter 2 utilities" ~ com.util.versionInfo;
-++		enum hdr = "CheeseCutter 2 utilities";
-+ 		writefln(hdr);
-+ 		writefln("\nUsage: \t%s <command> <options> <infile> <-o outfile>",args[0]);
-+ 		writefln("\t%s import <infile> <infile2> <-o outfile>",args[0]);
-+diff --git a/src/ui/ui.d b/src/ui/ui.d
-+index e418dda..21af408 100644
-+--- a/src/ui/ui.d
-++++ b/src/ui/ui.d
-+@@ -231,7 +231,7 @@ class Infobar : Window {
-+ 	  
-+ 		screen.clrtoeol(0, headerColor);
-+ 
-+-		enum hdr = "CheeseCutter 2.9" ~ com.util.versionInfo;
-++		enum hdr = "CheeseCutter 2.9";
-+ 		screen.cprint(4, 0, 1, headerColor, hdr);
-+ 		screen.cprint(screen.width - 14, 0, 1, headerColor, "F12 = Help");
-+ 		int c1 = audio.player.isPlaying ? 13 : 12;
-diff --git a/pkgs/applications/audio/cheesecutter/default.nix b/pkgs/applications/audio/cheesecutter/default.nix
-new file mode 100644
-index 000000000000..732c2968fde4
---- /dev/null
-+++ b/pkgs/applications/audio/cheesecutter/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, lib, fetchFromGitHub, fetchpatch
-+, acme, ldc, patchelf
-+, SDL
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cheesecutter";
-+  version = "unstable-2019-12-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "theyamo";
-+    repo = "CheeseCutter";
-+    rev = "6b433c5512d693262742a93c8bfdfb353d4be853";
-+    sha256 = "1szlcg456b208w1237581sg21x69mqlh8cr6v8yvbhxdz9swxnwy";
-+  };
-+
-+  nativeBuildInputs = [ acme ldc patchelf ];
-+
-+  buildInputs = [ SDL ];
-+
-+  patches = [
-+    ./0001-fix-impure-build-date-display.patch
-+  ];
-+
-+  makefile = "Makefile.ldc";
-+
-+  installPhase = ''
-+    for exe in {ccutter,ct2util}; do
-+      install -D $exe $out/bin/$exe
-+    done
-+
-+    mkdir -p $out/share/cheesecutter/example_tunes
-+    cp -r tunes/* $out/share/cheesecutter/example_tunes
-+  '';
-+
-+  postFixup = ''
-+    rpath=$(patchelf --print-rpath $out/bin/ccutter)
-+    patchelf --set-rpath "$rpath:${lib.makeLibraryPath buildInputs}" $out/bin/ccutter
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tracker program for composing music for the SID chip.";
-+    homepage = "https://github.com/theyamo/CheeseCutter/";
-+    license = licenses.gpl2;
-+    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
-+    maintainers = with maintainers; [ OPNA2608 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bec615112614..656c080493e9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18362,6 +18362,8 @@ in
- 
-   cadence =  qt5.callPackage ../applications/audio/cadence { };
- 
-+  cheesecutter = callPackage ../applications/audio/cheesecutter { };
-+
-   milkytracker = callPackage ../applications/audio/milkytracker { };
- 
-   schismtracker = callPackage ../applications/audio/schismtracker { };
+This PR doesn't actually change the result of any version of PHP that we support. It's just a clean up to make the file easier to work with.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82667
+base-commit: 80a3dbcdd28033a5f7581b8180add7598372b687
