@@ -1,17 +1,15 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: use relative cmake LIBDIR
-Date: Sun, 15 Mar 2020 15:31:56 +0000
-Message-ID: <82654.c599225446@nixpkgs.nixlore.dev>
-In-Reply-To: <82654@nixpkgs.nixlore.dev>
-References: <82654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phpPackages.exts.pdo_odbc: init for all versions of php
+Date: Sun, 15 Mar 2020 15:41:17 +0000
+Message-ID: <82643.c599226541@nixpkgs.nixlore.dev>
+In-Reply-To: <82643@nixpkgs.nixlore.dev>
+References: <82643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82654#issuecomment-599225446
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82643#issuecomment-599226541
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an upstream issue and embedded the link.
-
-https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16444
+@aanderse It builds and loads as an extension, so should be fine. But I haven't had a real database to connect it to.
