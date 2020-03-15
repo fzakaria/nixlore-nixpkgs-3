@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage: move extraPkgs default'ing to wrapAppImage
-Date: Tue, 10 Mar 2020 23:41:28 +0000
-Message-ID: <60381.c597372789@nixpkgs.nixlore.dev>
-In-Reply-To: <60381@nixpkgs.nixlore.dev>
-References: <60381@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 66: samba-4.7.12: 1 advisory
+Date: Sun, 15 Mar 2020 09:12:08 +0000
+Message-ID: <60111.c599185325@nixpkgs.nixlore.dev>
+In-Reply-To: <60111@nixpkgs.nixlore.dev>
+References: <60111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/60381#issuecomment-597372789
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/60111#issuecomment-599185325
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this (! :+1:), and sorry for not getting back to you sooner.
-
-It appears #82266 contains everything this was changing, agreed? If so let's close in favor of that instead.
-
-Thanks again!
+Very stale.
