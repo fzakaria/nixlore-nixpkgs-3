@@ -1,10 +1,12 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mixx: Build with libshout 2.4.1
-Date: Sun, 15 Mar 2020 01:55:14 +0000
-Message-ID: <82624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mixx: Build with libshout 2.4.1
+Date: Sun, 15 Mar 2020 01:55:15 +0000
+Message-ID: <82624.patch.3a3860fe4810@nixpkgs.nixlore.dev>
+In-Reply-To: <82624@nixpkgs.nixlore.dev>
+References: <82624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82624/commits/3a3860fe481067ef108289defb81117279281f0a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +17,45 @@ it with 2.4.1 instead.
 
 This actually fixes the problem.
 
-###### Motivation for this change
-
-DJing without streaming is just half the fun, especially in times of Corona.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Should probably be backported to the stable channel 19.09
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82624
-base-commit: 74deced24da9a2b3fbf21b4c39531bd7ee3bc031
+ pkgs/applications/audio/mixxx/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
+index 1247534b1e83..a7fc3aef078d 100644
+--- a/pkgs/applications/audio/mixxx/default.nix
++++ b/pkgs/applications/audio/mixxx/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, fetchFromGitHub, chromaprint
++{ stdenv, mkDerivation, fetchurl, fetchFromGitHub, chromaprint
+ , fftw, flac, faad2, glibcLocales, mp4v2
+ , libid3tag, libmad, libopus, libshout, libsndfile, libusb1, libvorbis
+ , libGLU, libxcb, lilv, lv2, opusfile
+@@ -6,6 +6,17 @@
+ , qtx11extras, rubberband, scons, sqlite, taglib, upower, vamp-plugin-sdk
+ }:
+ 
++let
++  # Because libshout 2.4.2 and newer seem to break streaming in mixxx, build it
++  # with 2.4.1 instead.
++  libshout241 = libshout.overrideAttrs (o: rec {
++    name = "libshout-2.4.1";
++    src = fetchurl {
++      url = "http://downloads.xiph.org/releases/libshout/${name}.tar.gz";
++      sha256 = "0kgjpf8jkgyclw11nilxi8vyjk4s8878x23qyxnvybbgqbgbib7k";
++    };
++  });
++in
+ mkDerivation rec {
+   pname = "mixxx";
+   version = "2.2.3";
+@@ -18,7 +29,7 @@ mkDerivation rec {
+   };
+ 
+   buildInputs = [
+-    chromaprint fftw flac faad2 glibcLocales mp4v2 libid3tag libmad libopus libshout libsndfile
++    chromaprint fftw flac faad2 glibcLocales mp4v2 libid3tag libmad libopus libshout241 libsndfile
+     libusb1 libvorbis libxcb libGLU lilv lv2 opusfile pkgconfig portaudio portmidi protobuf qtbase qtscript qtsvg
+     qtx11extras rubberband scons sqlite taglib upower vamp-plugin-sdk
+   ];
