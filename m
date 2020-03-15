@@ -1,35 +1,46 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wire-desktop: linux 3.12.2916 -> 3.15.2922, mac 3.12.3490 -> 3.15.3621
-Date: Sun, 15 Mar 2020 16:23:19 +0000
-Message-ID: <82664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wire-desktop: mac 3.12.3490 -> 3.15.3621
+Date: Sun, 15 Mar 2020 16:23:20 +0000
+Message-ID: <82664.patch.43f245d6d93e@nixpkgs.nixlore.dev>
+In-Reply-To: <82664@nixpkgs.nixlore.dev>
+References: <82664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664/commits/43f245d6d93ec64704f0b84e47cf39192cad6e9f
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump both mac and linux version of "wire-desktop".
-This PR would supersede #82236, which lacked the mac version bump and used an unofficial version number.
-
-Should we switch to SRI hashes?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82664
-base-commit: e7f2ad0db9d9fc281539e8104f1799fd7eb7a511
+ .../networking/instant-messengers/wire-desktop/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index c04851d586b4..07542a017bd3 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -20,12 +20,12 @@ let
+   pname = "wire-desktop";
+ 
+   version = {
+-    x86_64-darwin = "3.12.3490";
++    x86_64-darwin = "3.15.3621";
+     x86_64-linux = "3.12.2916";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+-    x86_64-darwin = "0xvhx3r99fl1v1cdqj6sk46kzxv9qi7j754amkhv7knrpmgyp55z";
++    x86_64-darwin = "13sgakb3zjlvqv6d6b264fc9x99swpl7s1dmnrgc5v3pgyaklr01";
+     x86_64-linux = "0xx03cpy6kapbjpygwranxjg1a0p8s1xq3cpapvi55rnkbk0qvjw";
+   }.${system} or throwSystem;
+ 
+@@ -121,7 +121,7 @@ let
+ 
+     src = fetchurl {
+       url = "https://github.com/wireapp/wire-desktop/releases/download/"
+-      + "macos%2F${version}/Wire.pkg";
++      + "wrapper_macos_production%2F${version}/Wire.pkg";
+       inherit sha256;
+     };
+ 
