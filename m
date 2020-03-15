@@ -1,17 +1,15 @@
-From: "vdot0x23" <vdot0x23@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.0.14 -> 6.1.4
-Date: Sun, 15 Mar 2020 11:47:13 +0000
-Message-ID: <82479.c599199702@nixpkgs.nixlore.dev>
-In-Reply-To: <82479@nixpkgs.nixlore.dev>
-References: <82479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-generate-from-cpan: remove "unkown" license and improve core module detection
+Date: Sun, 15 Mar 2020 11:54:12 +0000
+Message-ID: <82541.merged.1584273252@nixpkgs.nixlore.dev>
+In-Reply-To: <82541@nixpkgs.nixlore.dev>
+References: <82541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82479#issuecomment-599199702
-X-GitHub-Login: vdot0x23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82541
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great work :)
-
-Will this get backported to 20.03?
+Merged into master as 2fc67aca651a7b2b5e77bb41d61747db7801d951.
