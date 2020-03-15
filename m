@@ -1,15 +1,28 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: linux 3.12.2916 -> 3.15.2922, mac 3.12.3490 -> 3.15.3621
-Date: Sun, 15 Mar 2020 17:57:46 +0000
-Message-ID: <82664.c599243335@nixpkgs.nixlore.dev>
-In-Reply-To: <82664@nixpkgs.nixlore.dev>
-References: <82664@nixpkgs.nixlore.dev>
+Subject: Tribler: missing desktop icons
+Date: Sun, 15 Mar 2020 17:59:08 +0000
+Message-ID: <82671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664#issuecomment-599243335
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82671
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. We can close the previous PR.
+**Describe the bug**
+Tribler does not have any desktop icons, and does not show up in any menus.
+
+There is a desktop file in `/nix/store/*tribler-4.4.4/Tribler/Main/Build/Ubuntu/tribler.desktop` 
+But it's not being included by the desktop environment.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixpkgs.tribler
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82671
