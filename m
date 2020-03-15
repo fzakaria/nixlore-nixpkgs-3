@@ -1,44 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
-Date: Sun, 15 Mar 2020 23:22:20 +0000
-Message-ID: <82696.patch.129176452c32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
+Date: Sun, 15 Mar 2020 23:24:31 +0000
+Message-ID: <82696.c599279600@nixpkgs.nixlore.dev>
 In-Reply-To: <82696@nixpkgs.nixlore.dev>
 References: <82696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696/commits/129176452c3286ad5806fff194969cc8dba4ba4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696#issuecomment-599279600
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 20.03 is built on kernel 5.4 and 19.09 is on 4.19, so we should update
-this option to the highest value possible, per linked upstream instructions from
-Amazon.
----
- nixos/maintainers/scripts/ec2/amazon-image.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index 31e15537179a..36f3e7af873d 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -8,10 +8,15 @@ in {
- 
-   imports = [ ../../../modules/virtualisation/amazon-image.nix ];
- 
--  # Required to provide good EBS experience,
-+  # Amazon recomments setting this to the highest possible value for a good EBS
-+  # experience, which prior to 4.15 was 255.
-   # https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nvme-ebs-volumes.html#timeout-nvme-ebs-volumes
--  # TODO change value to 4294967295 when kernel is updated to 4.15 or later
--  config.boot.kernelParams = [ "nvme_core.io_timeout=255" ];
-+  config.boot.kernelParams =
-+    let timeout =
-+      if pkgs.lib.versionAtLeast config.boot.kernelPackages.kernel.version "4.15"
-+      then "4294967295"
-+      else  "255";
-+    in [ "nvme_core.io_timeout=${timeout}" ];
- 
-   options.amazonImage = {
-     name = mkOption {
+CC @NixOS/nixos-release-managers we should probably backport this to 20.03 before cutting the official NixOS 20.03 AMI base images, I'd assume.
