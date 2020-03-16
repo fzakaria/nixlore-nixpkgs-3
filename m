@@ -1,30 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Minor module improvements
-Date: Mon, 16 Mar 2020 20:47:00 +0000
-Message-ID: <82751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/modules: Remove internal _module attribute from config
+Date: Mon, 16 Mar 2020 20:47:01 +0000
+Message-ID: <82751.patch.dcdd23293923@nixpkgs.nixlore.dev>
+In-Reply-To: <82751@nixpkgs.nixlore.dev>
+References: <82751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751/commits/dcdd232939232d04c1132b4cc242dd3dac44be8c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some tiny improvements to the module system:
-- Removing `_module` from the evaluation result, this will be very useful for https://github.com/NixOS/nixpkgs/pull/82743, as it means that people won't have to filter out that key manually from every submodule that's used.
-- Improving one error message
-- Fixing another error message
+The _module option is added as an internal option set, and it messes up
+the results of module evaluations, requiring people to manually filter
+_modules out.
 
-Ping @roberth
-
-Previous discussion regarding the removal of `_module` is in https://github.com/NixOS/nixpkgs/pull/82461#discussion_r392178468, where @roberth mentioned that he uses it for debugging sometimes. This could still be exposed via an explicit and non-module-internal option specifically for NixOS modules though.
-
-###### Things done
-
-- [x] Implemented tests for the error message bits
-- [x] Successfully evaluated my system configs with the `_module` change
-
+If people depend on this, they can still use config._module from inside
+the modules, exposing _module as an explicitly declared user option. Or
+alternatively with the _module attribute now returned by evalModules.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82751
-base-commit: 8d985cb9ba7dcb9563c007adfe2529c62a18ee8a
+ lib/modules.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 6cbef5632bd7..48f4c04ed1bf 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -93,7 +93,11 @@ rec {
+             res set._definedNames
+         else
+           res;
+-      result = { inherit options config; };
++      result = {
++        inherit options;
++        config = removeAttrs config [ "_module" ];
++        inherit (config) _module;
++      };
+     in result;
+ 
+   # collectModules :: (modulesPath: String) -> (modules: [ Module ]) -> (args: Attrs) -> [ Module ]
