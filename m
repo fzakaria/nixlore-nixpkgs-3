@@ -1,33 +1,24 @@
-From: "Hamish Mackenzie" <Hamish.Mackenzie@iohk.io>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: Fix openssl build for musl
-Date: Mon, 16 Mar 2020 03:22:39 +0000
-Message-ID: <82708.patch.6040c11041fa@nixpkgs.nixlore.dev>
-In-Reply-To: <82708@nixpkgs.nixlore.dev>
-References: <82708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos-20.03] haskellPackages.hakyll-contrib-hyphenation: jailbreak
+Date: Mon, 16 Mar 2020 03:48:51 +0000
+Message-ID: <82703.rc392770620@nixpkgs.nixlore.dev>
+In-Reply-To: <82703.patch.4a36d2d8623a@nixpkgs.nixlore.dev>
+References: <82703@nixpkgs.nixlore.dev> <82703.patch.4a36d2d8623a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82708/commits/6040c11041fa0b9e3fa177c5fbaeb29c4787f3ae
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82703#discussion_r392770620
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openssl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -108352,7 +108352,6 @@ self: {
+>         description = "automatic hyphenation for Hakyll";
+>         license = stdenv.lib.licenses.mit;
+>         hydraPlatforms = stdenv.lib.platforms.none;
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 3c952d601654..a2a0c68c316e 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -59,7 +59,9 @@ let
-                                      (stdenv.hostPlatform.parsed.cpu.bits != 32)
-                                      (toString stdenv.hostPlatform.parsed.cpu.bits)}"
-         else if stdenv.hostPlatform.isLinux
--          then "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+          then (if stdenv.hostPlatform.isx86_64
-+            then "./Configure linux-x86_64"
-+            else "./Configure linux-generic${toString stdenv.hostPlatform.parsed.cpu.bits}")
-         else if stdenv.hostPlatform.isiOS
-           then "./Configure ios${toString stdenv.hostPlatform.parsed.cpu.bits}-cross"
-         else
+You'll have to remove this line as well, otherwise hydra won't build this.
+
+```suggestion
+```
