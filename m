@@ -1,37 +1,32 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: BigBlueButton
-Date: Mon, 16 Mar 2020 17:30:40 +0000
-Message-ID: <82737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zerotierone: enable package test
+Date: Mon, 16 Mar 2020 17:31:50 +0000
+Message-ID: <82738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82737
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82738
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
+Would be nice to run the provided test to find any regressions in the future.
 
-From their GitHub page:
+###### Things done
 
-> BigBlueButton is an open source web conferencing system.
->
-> BigBlueButton supports real-time sharing of audio, video, slides (with whiteboard controls), chat, and the screen. Instructors can engage remote students with polling, emojis, multi-user whiteboard, and breakout rooms.
->
-> Presenters can record and playback content for later sharing with others.
->
-> We designed BigBlueButton for online learning (though it can be used for many other applications).
-
-Would be nice to have it packaged and then NixOS service definition, so one could easily set up a server running BBB.
-
-Motivation: This is currently very useful because of schools and other facilities being closed and online conferencing/learning tools are needed.
-
-**Metadata**
-
-* homepage URL: https://demo.bigbluebutton.org
-* source URL: https://github.com/bigbluebutton/bigbluebutton
-* license: couldn't find yet.. should be open source though
-* platforms: linux at least
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82737
+GitHub: https://github.com/NixOS/nixpkgs/pull/82738
+base-commit: 04a0ff8cc5ce2991787960bac539799192d1b043
