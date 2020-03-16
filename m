@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Sat, 14 Mar 2020 22:28:20 +0000
-Message-ID: <61253.c599142701@nixpkgs.nixlore.dev>
-In-Reply-To: <61253@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev>
+Subject: Re: unison: currently tied to OCaml 4.05, should switch to OCaml 4.06
+Date: Mon, 16 Mar 2020 14:26:24 +0000
+Message-ID: <61505.c599565583@nixpkgs.nixlore.dev>
+In-Reply-To: <61505@nixpkgs.nixlore.dev>
+References: <61505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-599142701
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61505#issuecomment-599565583
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please resolve conflicts
+Closed by #82619.
