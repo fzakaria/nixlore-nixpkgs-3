@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 79: samba-4.10.11: 2 advisories
-Date: Sun, 15 Mar 2020 10:12:42 +0000
-Message-ID: <76029.closed.1584267162@nixpkgs.nixlore.dev>
-In-Reply-To: <76029@nixpkgs.nixlore.dev>
-References: <76029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Configuration file formats for JSON, INI, YAML and TOML
+Date: Mon, 16 Mar 2020 17:57:57 +0000
+Message-ID: <75584.r375457321@nixpkgs.nixlore.dev>
+In-Reply-To: <75584@nixpkgs.nixlore.dev>
+References: <75584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76029
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75584#pullrequestreview-375457321
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+ready for merge?
+
+Reviewed-by: danbst <danbst@users.noreply.github.com>
