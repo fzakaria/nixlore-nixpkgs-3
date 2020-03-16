@@ -1,24 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nixos-20.03] haskellPackages.hakyll-contrib-hyphenation: jailbreak
-Date: Mon, 16 Mar 2020 03:48:51 +0000
-Message-ID: <82703.rc392770620@nixpkgs.nixlore.dev>
-In-Reply-To: <82703.patch.4a36d2d8623a@nixpkgs.nixlore.dev>
-References: <82703@nixpkgs.nixlore.dev> <82703.patch.4a36d2d8623a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cocoapods: 1.9.0 -> 1.9.1
+Date: Mon, 16 Mar 2020 03:49:19 +0000
+Message-ID: <82701.merged.1584330559@nixpkgs.nixlore.dev>
+In-Reply-To: <82701@nixpkgs.nixlore.dev>
+References: <82701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82703#discussion_r392770620
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82701
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -108352,7 +108352,6 @@ self: {
->         description = "automatic hyphenation for Hakyll";
->         license = stdenv.lib.licenses.mit;
->         hydraPlatforms = stdenv.lib.platforms.none;
-
-You'll have to remove this line as well, otherwise hydra won't build this.
-
-```suggestion
-```
+Merged into master as 18e2ceb8d5be8236bcabcf1e68d2d391d9ca97b6.
