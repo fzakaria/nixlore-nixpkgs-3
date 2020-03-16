@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tintin: 2.02.01 -> 2.02.02
-Date: Mon, 16 Mar 2020 12:30:28 +0000
-Message-ID: <82726.patch.57e309376a71@nixpkgs.nixlore.dev>
-In-Reply-To: <82726@nixpkgs.nixlore.dev>
-References: <82726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
+Date: Mon, 16 Mar 2020 12:34:42 +0000
+Message-ID: <82699.rc392987782@nixpkgs.nixlore.dev>
+In-Reply-To: <82699.rc392756343@nixpkgs.nixlore.dev>
+References: <82699@nixpkgs.nixlore.dev> <82699.rc392756343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82726/commits/57e309376a716a195e151da955bc8489f8b74d62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r392987782
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tintin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/network-manager/libnma/hardcode-gsettings.patch b/pkgs/tools/networking/network-manager/libnma/hardcode-gsettings.patch
+> @@ -0,0 +1,31 @@
+> [...]
+> ++	g_autofree char *path = NULL;
+> + 	const char *uuid;
+> +
+> + 	g_return_val_if_fail (connection, NULL);
+> +
+> ++	schema_source = g_settings_schema_source_new_from_directory ("@NM_APPLET_GSETTINGS@", g_settings_schema_source_get_default (), TRUE, NULL);
+> ++	schema = g_settings_schema_source_lookup (schema_source, "org.gnome.nm-applet.eap", FALSE);
+> ++	g_settings_schema_source_unref (schema_source);
 
-diff --git a/pkgs/games/tintin/default.nix b/pkgs/games/tintin/default.nix
-index 62fda890e84c..fbf4b1beecfd 100644
---- a/pkgs/games/tintin/default.nix
-+++ b/pkgs/games/tintin/default.nix
-@@ -6,11 +6,11 @@
- assert tlsSupport -> gnutls != null;
- 
- stdenv.mkDerivation rec {
--  name = "tintin-2.02.01";
-+  name = "tintin-2.02.02";
- 
-   src = fetchurl {
-     url    = "mirror://sourceforge/tintin/${name}.tar.gz";
--    sha256 = "15ajs6d0rb3xchd46gyziciz9vv0ks75schk1s4hs7pr30yr7k6y";
-+    sha256 = "11ylbp8ip7dwmh4gzb53z147pcfxkl3lwhyy8ngyn2zc634vdn65";
-   };
- 
-   nativeBuildInputs = lib.optional tlsSupport gnutls.dev;
+Right, I made `schema_source` a `g_autoptr` and removed the unref, assumed that was the point.
