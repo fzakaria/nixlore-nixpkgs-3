@@ -1,19 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/teams: add gnome team
-Date: Mon, 16 Mar 2020 12:06:53 +0000
-Message-ID: <82705.r375146702@nixpkgs.nixlore.dev>
-In-Reply-To: <82705@nixpkgs.nixlore.dev>
-References: <82705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unison: fix build with ocamlPackages_4_09
+Date: Mon, 16 Mar 2020 12:07:18 +0000
+Message-ID: <82619.r375146948@nixpkgs.nixlore.dev>
+In-Reply-To: <82619@nixpkgs.nixlore.dev>
+References: <82619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82705#pullrequestreview-375146702
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82619#pullrequestreview-375146948
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
