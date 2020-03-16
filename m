@@ -1,25 +1,32 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update 20.03 release notes regarding upower
-Date: Mon, 16 Mar 2020 00:41:17 +0000
-Message-ID: <82665.rc392733245@nixpkgs.nixlore.dev>
-In-Reply-To: <82665.rc392690265@nixpkgs.nixlore.dev>
-References: <82665@nixpkgs.nixlore.dev> <82665.rc392690265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cocoapods: 1.9.0 -> 1.9.1
+Date: Mon, 16 Mar 2020 01:02:53 +0000
+Message-ID: <82701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82665#discussion_r392733245
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82701
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -100,7 +100,9 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
->     <listitem>
->      <para>
->      UPower's configuration is now managed by NixOS and can be customized
-> -    via <option>services.upower</option>.
-> +    via <option>services.upower</option>. Stand-alone usage of
-> +    <literal>UPower</literal> requires the enabled module instead
-> +    of just <xref linkend="opt-environment.systemPackages"/>.
+#### Motivation for this change
+https://github.com/CocoaPods/CocoaPods/releases/tag/1.9.1
 
-I'd put it in both given that it fixes a segfault; better safe than sorry for people to notice it.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82701
+base-commit: aa87f39bc9101a062c5ee52a1ca227a13782934c
