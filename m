@@ -1,23 +1,39 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
-Date: Mon, 16 Mar 2020 12:13:47 +0000
-Message-ID: <82699.rc392973193@nixpkgs.nixlore.dev>
-In-Reply-To: <82699.rc392754513@nixpkgs.nixlore.dev>
-References: <82699@nixpkgs.nixlore.dev> <82699.rc392754513@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_zsh-powerlevel10k:_v1.3.0_=E2=86=92_v1.4.0?=
+Date: Mon, 16 Mar 2020 12:14:24 +0000
+Message-ID: <82724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r392973193
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82724
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/applet/default.nix b/pkgs/tools/networking/network-manager/applet/default.nix
-> @@ -40,7 +71,7 @@ in stdenv.mkDerivation rec {
->      chmod +x meson_post_install.py # patchShebangs requires executable file
->      patchShebangs meson_post_install.py
->  
-> -    substituteInPlace src/wireless-security/eap-method.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" name}
-> +    substituteInPlace src/wireless-security/eap-method.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" "${pname}-${version}"}
+##### Motivation for this change
 
-Yeah, not sure what's up here, as the code is for some reason still there in network-manager-applet, which is why I left it in. Though I'm guessing it's most likely dead code, and on the off chance it's not, it looks like all derivations that needed the patch now use libnma.
+New upstream release.
+
+https://github.com/romkatv/powerlevel10k/releases/tag/v1.4.0
+
+Also updates gitstatus which is used in powerlevel10k.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@maralorn @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82724
+base-commit: 937f1ad633780bdd64ac1ac125a736ec8407b4fd
