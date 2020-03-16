@@ -1,64 +1,52 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "csernazs" <csernazs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: teams: Not working outside desktop environments
-Date: Mon, 16 Mar 2020 20:14:43 +0000
-Message-ID: <82748@nixpkgs.nixlore.dev>
+Subject: imagemagick: unable to access configure file `configure.xml'
+Date: Mon, 16 Mar 2020 20:43:06 +0000
+Message-ID: <82749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82748
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82749
+X-GitHub-Login: csernazs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-teams application is not working due to lack of keyring on window manager users (or users which does not have an application to satisfy `org.freedesktop.secrets` dbus endpoint as internet claims).
-
-Tried with enabling gnome-keyring but kept getting different errors, the original error is the first one:
-
-- `Error: Unknown or unsupported transport “disabled” for address “disabled:”`
-- `Failed to execute program org.freedesktop.secrets: No such file or directory`
-- `No such interface “org.freedesktop.Secret.Collection”`
+I would like to use a shell script which would use the output `convert -list configure`, however on my nixos, along with some useful text, it prints the error:
+`convert: unable to access configure file 'configure.xml' @ warning/configure.c/GetConfigureOptions/677.`
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Run: `nix run --ignore-environment -k DISPLAY -k XDG_RUNTIME_DIR -k XAUTHORITY -k LD_LIBRARY_PATH -f channel:nixpkgs-unstable -p teams`
-2. Try to log in
+1. Run `convert -list configure`
+2. Look at the output
 
 **Expected behavior**
-To be able to log in
-
-**Screenshots**
-When this screen is prompted to log in to organization, filling and clicking submit button spawns the error mentioned below
-![image](https://user-images.githubusercontent.com/307899/76787492-718e8e00-67b9-11ea-92d1-8bbf121eb251.png)
-
+No error, and some additional values are printed from the xml (as I cannot produce the correct output, I have no idea how it would look like).
 
 **Additional context**
-```
-(node:10042) UnhandledPromiseRejectionWarning: Error: Unknown or unsupported transport “disabled” for address “disabled:”
-(node:10042) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). (rejection id: 1)
-(node:10042) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
-```
+I'm trying to run one of the Fred's ImageMagick scripts which can be located at http://www.fmwconcepts.com/imagemagick/textcleaner/index.php.
+
 
 **Metadata**
-Not sure related, since running it with nix-run:
-```
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+  /nix/store/5h35s50503spks8gkxdv3kk4szz8vx9g-bash-interactive-4.4-p23-dev
+copying path '/nix/store/5h35s50503spks8gkxdv3kk4szz8vx9g-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
  - system: `"x86_64-linux"`
- - host os: `Linux 5.4.24, NixOS, 19.09.2260.3b9b10e49be (Loris)`
+ - host os: `Linux 4.19.109, NixOS, 19.09.2260.3b9b10e49be (Loris)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-19.09.2260.3b9b10e49be"`
- - channels(gurkan): `"home-manager-19.09"`
+ - channels(root): `"nixos-19.09.2260.3b9b10e49be, nixos-unstable-20.09pre216896.0729b8c55e0"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 
 Maintainer information:
 ```yaml
 # a list of nixpkgs attributes affected by the problem
-attribute:
+attribute: imagemagick
 # a list of nixos modules affected by the problem
 module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82748
+GitHub: https://github.com/NixOS/nixpkgs/issues/82749
