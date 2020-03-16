@@ -1,28 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
-Date: Mon, 16 Mar 2020 02:23:56 +0000
-Message-ID: <82699.rc392755811@nixpkgs.nixlore.dev>
-In-Reply-To: <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
-References: <82699@nixpkgs.nixlore.dev> <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentx: 2.2.1 -> 2.3.5, fix build
+Date: Mon, 16 Mar 2020 02:24:26 +0000
+Message-ID: <82622.c599308777@nixpkgs.nixlore.dev>
+In-Reply-To: <82622@nixpkgs.nixlore.dev>
+References: <82622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r392755811
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82622#issuecomment-599308777
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/libnma/default.nix b/pkgs/tools/networking/network-manager/libnma/default.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace src/nma-ws/nma-eap.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" "${pname}-${version}"}
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = gnome3.updateScript {
-> +      packageName = pname;
-> +      attrPath = "networkmanagerapplet";
-
-```suggestion
-```
+Built and ran for me. Seems good.
