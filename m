@@ -1,17 +1,24 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nextcloud: 16.0.8 -> 16.0.9
-Date: Mon, 16 Mar 2020 06:35:15 +0000
-Message-ID: <82697.r374938358@nixpkgs.nixlore.dev>
-In-Reply-To: <82697@nixpkgs.nixlore.dev>
-References: <82697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
+Date: Mon, 16 Mar 2020 06:55:25 +0000
+Message-ID: <82634.rc392813013@nixpkgs.nixlore.dev>
+In-Reply-To: <82634.rc392706793@nixpkgs.nixlore.dev>
+References: <82634@nixpkgs.nixlore.dev> <82634.rc392706793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82697#pullrequestreview-374938358
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r392813013
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/kicad/libraries.nix b/pkgs/applications/science/electronics/kicad/libraries.nix
+> @@ -35,7 +35,7 @@ in
+>    templates = mkLib "templates" { };
+>    footprints = mkLib "footprints" { };
+>    packages3d = mkLib "packages3d" {
+> -    hydraPlatforms = []; # this is a ~1 GiB download, occupies ~5 GiB in store
+> +    meta.hydraPlatforms = []; # this is a ~1 GiB download, occupies ~5 GiB in store
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+i'm not sure what that is a response to, i assume making the sub-packages build.  
+i would kinda expect `nix repl` to then have `kicad.libraries.packages3d`, which it doesn't
