@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unison: fix build with ocamlPackages_4_09
-Date: Mon, 16 Mar 2020 12:18:29 +0000
-Message-ID: <82619.c599505032@nixpkgs.nixlore.dev>
-In-Reply-To: <82619@nixpkgs.nixlore.dev>
-References: <82619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wire-desktop: linux 3.12.2916 -> 3.15.2922, mac 3.12.3490 -> 3.15.3621
+Date: Mon, 16 Mar 2020 12:24:31 +0000
+Message-ID: <82664.c599507496@nixpkgs.nixlore.dev>
+In-Reply-To: <82664@nixpkgs.nixlore.dev>
+References: <82664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82619#issuecomment-599505032
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664#issuecomment-599507496
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into 20.03 as 27eca645524330dd46f10387538ada32206c8b02
-
-Thanks!
+Looks good! closing old PR.
