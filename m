@@ -1,38 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] networkmanager-iodine: use libnma
-Date: Mon, 16 Mar 2020 00:03:41 +0000
-Message-ID: <82699.patch.5e19d8a4bbd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] networkmanager_strongswan: use libnma
+Date: Mon, 16 Mar 2020 00:03:42 +0000
+Message-ID: <82699.patch.e2affc51a0e3@nixpkgs.nixlore.dev>
 In-Reply-To: <82699@nixpkgs.nixlore.dev>
 References: <82699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699/commits/5e19d8a4bbd324541ba9c3eee46a6980bebab661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699/commits/e2affc51a0e31a2d53ead9acc966db3c97dbf4b8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/network-manager/iodine/default.nix | 4 ++--
+ pkgs/tools/networking/network-manager/strongswan/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/iodine/default.nix b/pkgs/tools/networking/network-manager/iodine/default.nix
-index 9042605caf17..47e5a2f41813 100644
---- a/pkgs/tools/networking/network-manager/iodine/default.nix
-+++ b/pkgs/tools/networking/network-manager/iodine/default.nix
+diff --git a/pkgs/tools/networking/network-manager/strongswan/default.nix b/pkgs/tools/networking/network-manager/strongswan/default.nix
+index 843985bfa3e4..4f0a516b4201 100644
+--- a/pkgs/tools/networking/network-manager/strongswan/default.nix
++++ b/pkgs/tools/networking/network-manager/strongswan/default.nix
 @@ -1,5 +1,5 @@
- { stdenv, fetchFromGitLab, substituteAll, autoreconfHook, iodine, intltool, pkgconfig, networkmanager, libsecret, gtk3
--, withGnome ? true, gnome3, fetchpatch, networkmanagerapplet }:
-+, withGnome ? true, gnome3, fetchpatch, libnma }:
+ { stdenv, fetchurl, intltool, pkgconfig, networkmanager, strongswanNM
+-, gtk3, gnome3, libsecret, networkmanagerapplet }:
++, gtk3, gnome3, libsecret, libnma }:
  
- let
-   pname = "NetworkManager-iodine";
-@@ -28,7 +28,7 @@ in stdenv.mkDerivation {
-   ];
+ stdenv.mkDerivation rec {
+   pname = "NetworkManager-strongswan";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "015xcj42pd84apa0j0n9r3fhldp42mj72dqvl2xf4r9gwg5nhfrl";
+   };
  
-   buildInputs = [ iodine networkmanager ]
--    ++ stdenv.lib.optionals withGnome [ gtk3 libsecret networkmanagerapplet ];
-+    ++ stdenv.lib.optionals withGnome [ gtk3 libsecret libnma ];
+-  buildInputs = [ networkmanager strongswanNM libsecret gtk3 networkmanagerapplet ];
++  buildInputs = [ networkmanager strongswanNM libsecret gtk3 libnma ];
  
-   nativeBuildInputs = [ intltool autoreconfHook pkgconfig ];
+   nativeBuildInputs = [ intltool pkgconfig ];
  
