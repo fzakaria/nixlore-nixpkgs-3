@@ -1,27 +1,19 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mask-rcnn: init at 2.1
-Date: Mon, 16 Mar 2020 05:09:18 +0000
-Message-ID: <80520.rc392785084@nixpkgs.nixlore.dev>
-In-Reply-To: <80520.rc392445971@nixpkgs.nixlore.dev>
-References: <80520@nixpkgs.nixlore.dev> <80520.rc392445971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-synapse: 1.9.1 -> 1.11.1
+Date: Mon, 16 Mar 2020 09:45:34 +0000
+Message-ID: <80447.c599439306@nixpkgs.nixlore.dev>
+In-Reply-To: <80447@nixpkgs.nixlore.dev>
+References: <80447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80520#discussion_r392785084
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80447#issuecomment-599439306
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mask-rcnn/default.nix b/pkgs/development/python-modules/mask-rcnn/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    scikitimage
-> +    scipy
-> +    tensorflow
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Mask R-CNN for object detection and instance segmentation on Keras and TensorFlow";
-> +    homepage = https://github.com/matterport/Mask_RCNN;
+Just pushed a change which fixes a minor typo in the docs. As soon as the eval is finished, I'll merge this now. The latest changes from Sunday were documentation-related (and reviewed by @mguentner), the actual update has been discussed pretty much now and should be mergable.
 
-ok
+Also, I'm running matrix-synapse 1.11.1 on NixOS 19.09 for a while now without any issues, the change should be fairly safe to use (and to backport).
+
+Thanks a lot for everyone involved here!
