@@ -1,89 +1,224 @@
 From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] engelsystem: init at version 3.1.0
-Date: Mon, 16 Mar 2020 21:44:12 +0000
-Message-ID: <82753.patch.829ebc53901c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/engelsystem: init
+Date: Mon, 16 Mar 2020 21:44:13 +0000
+Message-ID: <82753.patch.fc4d6f4215b5@nixpkgs.nixlore.dev>
 In-Reply-To: <82753@nixpkgs.nixlore.dev>
 References: <82753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753/commits/829ebc53901c1c1e06eb4612888b34abd5479084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753/commits/fc4d6f4215b53ef1681ea5b0ffbcd126cb6a660c
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/engelsystem/default.nix | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/servers/web-apps/engelsystem/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/engelsystem.nix | 186 ++++++++++++++++++
+ 2 files changed, 187 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/engelsystem.nix
 
-diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 771009221fa3..52b9219da4a3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -828,6 +828,7 @@
+   ./services/web-apps/cryptpad.nix
+   ./services/web-apps/documize.nix
+   ./services/web-apps/dokuwiki.nix
++  ./services/web-apps/engelsystem.nix
+   ./services/web-apps/frab.nix
+   ./services/web-apps/gerrit.nix
+   ./services/web-apps/gotify-server.nix
+diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
 new file mode 100644
-index 000000000000..b7dca2cdd7bb
+index 000000000000..899582a20304
 --- /dev/null
-+++ b/pkgs/servers/web-apps/engelsystem/default.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, fetchzip, php, writeText }:
++++ b/nixos/modules/services/web-apps/engelsystem.nix
+@@ -0,0 +1,186 @@
++{ config, lib, pkgs, utils, ... }:
 +
 +let
-+  phpExt = php.withExtensions
-+    ({ enabled, all }: with all; [ json filter mysqlnd mysqli pdo pdo_mysql ]);
-+in stdenv.mkDerivation rec {
-+  pname = "engelsystem";
-+  version = "3.1.0";
++  inherit (lib) mkDefault mkEnableOption mkIf mkOption types literalExample;
++  cfg = config.services.engelsystem;
++in {
++  options = {
++    services.engelsystem = {
++      enable = mkOption {
++        default = false;
++        example = true;
++        description = ''
++          Whether to enable engelsystem, an online tool for coordinating helpers
++          and shifts on large events.
++        '';
++        type = lib.types.bool;
++      };
 +
-+  src = fetchzip {
-+    url =
-+      "https://github.com/engelsystem/engelsystem/releases/download/v3.1.0/engelsystem-v3.1.0.zip";
-+    sha256 = "01wra7li7n5kn1l6xkrmw4vlvvyqh089zs43qzn98hj0mw8gw7ai";
-+    # This is needed, because the zip contains a directory with world write access, which is not allowed in nix
-+    extraPostFetch = "chmod -R a-w $out";
++      domain = mkOption {
++        type = types.str;
++        example = "engelsystem.example.com";
++        description = "Domain to serve on.";
++      };
++
++      package = mkOption {
++        type = types.package;
++        example = literalExample "pkgs.engelsystem";
++        description = "Engelsystem package used for the service.";
++        default = pkgs.engelsystem;
++      };
++
++      createDatabase = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to create a local database automatically.
++          This will override every database setting in <option>services.engelsystem.config</option>.
++        '';
++      };
++    };
++
++    services.engelsystem.config = mkOption {
++      type = types.attrs;
++      default = {
++        database = {
++          host = "localhost";
++          database = "engelsystem";
++          username = "engelsystem";
++        };
++      };
++      example = {
++        maintenance = false;
++        database = {
++          host = "database.example.com";
++          database = "engelsystem";
++          username = "engelsystem";
++          password._secret = "/var/keys/engelsystem/database";
++        };
++        email = {
++          driver = "smtp";
++          host = "smtp.example.com";
++          port = 587;
++          from.address = "engelsystem@example.com";
++          from.name = "example engelsystem";
++          encryption = "tls";
++          username = "engelsystem@example.com";
++          password._secret = "/var/keys/engelsystem/mail";
++        };
++        autoarrive = true;
++        min_password_length = 6;
++        default_locale = "de_DE";
++      };
++      description = ''
++        Options to be added to config.php, as a nix attribute set. Options containing secret data
++        should be set to an attribute set containing the attribute _secret - a string pointing to a
++        file containing the value the option should be set to. See the example to get a better
++        picture of this: in the resulting config.php file, the email.password key will be set to
++        the contents of the /var/keys/engelsystem/mail file.
++
++        See https://engelsystem.de/doc/admin/configuration/ for available options.
++
++        Note that the admin user login credentials cannot be set here - they always default to
++        admin:asdfasdf. Log in and change them immediately.
++      '';
++    };
 +  };
 +
-+  buildInputs = [ phpExt ];
++  config = mkIf cfg.enable {
++    # create database
++    services.mysql = mkIf cfg.createDatabase {
++      enable = true;
++      package = mkDefault pkgs.mysql;
++      ensureUsers = [{
++        name = "engelsystem";
++        ensurePermissions = { "engelsystem.*" = "ALL PRIVILEGES"; };
++      }];
++      ensureDatabases = [ "engelsystem" ];
++    };
 +
-+  installPhase = ''
-+    runHook preInstall
++    environment.etc."engelsystem/config.php".source =
++      pkgs.writeText "config.php" ''
++        <?php
++        return json_decode(file_get_contents("/var/lib/engelsystem/config.json"), true);
++      '';
 +
-+    # prepare
-+    rm -r ./storage/
-+    rm -r ./docker/
++    services.phpfpm.pools.engelsystem = {
++      user = "engelsystem";
++      settings = {
++        "listen.owner" = config.services.nginx.user;
++        "pm" = "dynamic";
++        "pm.max_children" = 32;
++        "pm.max_requests" = 500;
++        "pm.start_servers" = 2;
++        "pm.min_spare_servers" = 2;
++        "pm.max_spare_servers" = 5;
++        "php_admin_value[error_log]" = "stderr";
++        "php_admin_flag[log_errors]" = true;
++        "catch_workers_output" = true;
++      };
++    };
 +
-+    ln -sf /etc/engelsystem/config.php ./config/config.php
-+    ln -sf /var/lib/engelsystem/storage/ ./storage
++    services.nginx = {
++      enable = true;
++      virtualHosts."${cfg.domain}".locations = {
++        "/" = {
++          root = "${cfg.package}/share/engelsystem/public";
++          extraConfig = ''
++            index index.php;
++            try_files $uri $uri/ /index.php?$args;
++            autoindex off;
++          '';
++        };
++        "~ \\.php$" = {
++          root = "${cfg.package}/share/engelsystem/public";
++          extraConfig = ''
++            fastcgi_pass unix:${config.services.phpfpm.pools.engelsystem.socket};
++            fastcgi_index index.php;
++            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
++            include ${config.services.nginx.package}/conf/fastcgi_params;
++            include ${config.services.nginx.package}/conf/fastcgi.conf;
++          '';
++        };
++      };
++    };
 +
-+    mkdir -p $out/share/engelsystem
-+    mkdir -p $out/bin
-+    cp -r . $out/share/engelsystem
++    systemd.services."engelsystem-init" = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = { Type = "oneshot"; };
++      script =
++        let
++          genConfigScript = pkgs.writeScript "engelsystem-gen-config.sh"
++            (utils.genJqSecretsReplacementSnippet cfg.config "config.json");
++        in ''
++          umask 077
++          mkdir -p /var/lib/engelsystem/storage/app
++          mkdir -p /var/lib/engelsystem/storage/cache/views
++          cd /var/lib/engelsystem
++          ${genConfigScript}
++          chmod 400 config.json
++          chown -R engelsystem .
++      '';
++    };
++    systemd.services."engelsystem-migrate" = {
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        User = "engelsystem";
++        Group = "engelsystem";
++      };
++      script = ''
++        ${cfg.package}/bin/migrate
++      '';
++      after = [ "engelsystem-init.service" "mysql.service" ];
++    };
++    systemd.services."phpfpm-engelsystem".after =
++      [ "engelsystem-migrate.service" ];
 +
-+    echo $(command -v php)
-+    # The patchShebangAuto function always used the php without extensions, so path the shebang manually
-+    sed -i -e "1 s|.*|#\!${phpExt}/bin/php|" "$out/share/engelsystem/bin/migrate"
-+    ln -s "$out/share/engelsystem/bin/migrate" "$out/bin/migrate"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description =
-+      "Coordinate your helpers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
-+    license = licenses.gpl2;
-+    homepage = "https://engelsystem.de";
-+    maintainers = with maintainers; [ kloenk ];
-+    platforms = platforms.all;
++    users.users.engelsystem = {
++      isSystemUser = true;
++      createHome = true;
++      home = "/var/lib/engelsystem/storage";
++      group = "engelsystem";
++    };
++    users.groups.engelsystem = { };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07f051050c1c..f0642286c463 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15548,6 +15548,8 @@ in
- 
-   dspam = callPackage ../servers/mail/dspam { };
- 
-+  engelsystem = callPackage ../servers/web-apps/engelsystem { };
-+
-   etcd = callPackage ../servers/etcd { };
-   etcd_3_4 = callPackage ../servers/etcd/3.4.nix { };
- 
