@@ -1,75 +1,66 @@
-From: "Lily Ballard" <lilyball@twitch.tv>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cocoapods-beta: 1.9.0 -> 1.9.1
-Date: Mon, 16 Mar 2020 01:02:55 +0000
-Message-ID: <82701.patch.3635332a4254@nixpkgs.nixlore.dev>
-In-Reply-To: <82701@nixpkgs.nixlore.dev>
-References: <82701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
+Date: Mon, 16 Mar 2020 01:43:56 +0000
+Message-ID: <82699.c599300891@nixpkgs.nixlore.dev>
+In-Reply-To: <82699@nixpkgs.nixlore.dev>
+References: <82699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82701/commits/3635332a425487324ff9fb1f514ec35aad9eb185
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#issuecomment-599300891
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/cocoapods/Gemfile-beta.lock | 6 +++---
- pkgs/development/mobile/cocoapods/gemset-beta.nix   | 8 ++++----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Weirdly, lot of these does not seem to have nm-applet in runtime closure on unstable:
 
-diff --git a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
-index 4b632458c6a6..355608ca02e5 100644
---- a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
-+++ b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
-@@ -12,10 +12,10 @@ GEM
-       json (>= 1.5.1)
-     atomos (0.1.3)
-     claide (1.0.3)
--    cocoapods (1.9.0)
-+    cocoapods (1.9.1)
-       activesupport (>= 4.0.2, < 5)
-       claide (>= 1.0.2, < 2.0)
--      cocoapods-core (= 1.9.0)
-+      cocoapods-core (= 1.9.1)
-       cocoapods-deintegrate (>= 1.0.3, < 2.0)
-       cocoapods-downloader (>= 1.2.2, < 2.0)
-       cocoapods-plugins (>= 1.0.0, < 2.0)
-@@ -31,7 +31,7 @@ GEM
-       nap (~> 1.0)
-       ruby-macho (~> 1.4)
-       xcodeproj (>= 1.14.0, < 2.0)
--    cocoapods-core (1.9.0)
-+    cocoapods-core (1.9.1)
-       activesupport (>= 4.0.2, < 6)
-       algoliasearch (~> 1.0)
-       concurrent-ruby (~> 1.1)
-diff --git a/pkgs/development/mobile/cocoapods/gemset-beta.nix b/pkgs/development/mobile/cocoapods/gemset-beta.nix
-index fb70f8aa6c9d..1a5912b89e8e 100644
---- a/pkgs/development/mobile/cocoapods/gemset-beta.nix
-+++ b/pkgs/development/mobile/cocoapods/gemset-beta.nix
-@@ -57,10 +57,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1qywwpwdzspybi0772yscyiffq6bgqvzcppi2gjl6w4chxbmnphx";
-+      sha256 = "0wxr81qy4jsbxl066nlfp8zlqk31i6fsmd7f01xmi9bv04990hrs";
-       type = "gem";
-     };
--    version = "1.9.0";
-+    version = "1.9.1";
-   };
-   cocoapods-core = {
-     dependencies = ["activesupport" "algoliasearch" "concurrent-ruby" "fuzzy_match" "nap" "netrc" "typhoeus"];
-@@ -68,10 +68,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0wpjkps6q7lmd3cxhrcl9v3p5bk7y7bcjgnjw4ylbwirsl60bq95";
-+      sha256 = "0c1679fkyp06dwsh93r0ldzly9vc74g0br4jdngwvdl4g0j4fyzc";
-       type = "gem";
-     };
--    version = "1.9.0";
-+    version = "1.9.1";
-   };
-   cocoapods-deintegrate = {
-     groups = ["default"];
+<pre>$ <font color="#FF9400">for</font> <font color="#FFC000">p</font> <font color="#FF9400">in</font> <font color="#FFC000">gnome3.gnome-control-center</font> <font color="#FFC000">gnome3.gnome-shell</font> <font color="#FFC000">pantheon.switchboard-plug-network</font> <font color="#FFC000">networkmanager-openvpn</font> <font color="#FFC000">networkmanager-iodine</font> <font color="#FFC000">networkmanager_strongswan</font> <font color="#FFC000">networkmanager-vpnc</font> <font color="#FFC000">networkmanager-fortisslvpn</font> <font color="#FFC000">networkmanager-l2tp</font> <font color="#FFC000">pantheon.wingpanel-indicator-network</font> <font color="#FFC000">cinnamon.cinnamon-control-center</font> <font color="#FFC000">gnome3.gnome-initial-setup</font>
+                                    <font color="#FF9400">nix</font> <font color="#FFC000">why-depends</font> <font color="#FFC000">-f</font> <font color="#FFC000"><u style="text-decoration-style:single">.</u></font> <font color="#06989A">$p</font> <font color="#FFC000">networkmanagerapplet</font> <font color="#FFC000">--all</font>
+                                <font color="#FF9400">end</font>
+/nix/store/1cvqg6gi2yj3mf7ix739arcrk8gpz292-gnome-control-center-3.34.4
+╠═══bin/.gnome-control-center-wrapped: …etwork/net-device.c../nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/b…
+║   bin/gnome-control-center: …manager-1.12.6/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+║   libexec/cc-remote-login-helper: …manager-1.12.6/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+║   libexec/gnome-control-center-search-provider: …manager-1.12.6/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+║   =&gt; /nix/store/wasgfkrqg1v36cl8isbhzfckb067s6rd-network-manager-applet-1.8.24
+╚═══bin/.gnome-control-center-wrapped: …enter-3.34.4/bin...../nix/store/<font color="#3465A4">**26whcw77hm04mxg4x9xa8xk6wa8gllcg**</font>-gnome-session-3.34.2/libexec/gn…
+    =&gt; /nix/store/26whcw77hm04mxg4x9xa8xk6wa8gllcg-gnome-session-3.34.2
+    ╚═══libexec/gnome-session-binary: …{XDG_DATA_DIRS:+&apos;:&apos;}&apos;/nix/store/<font color="#3465A4">**h9x44184flvi8ywxmny79lms4qsyx39s**</font>-gnome-shell-3.34.4/share&apos;.expor…
+        =&gt; /nix/store/h9x44184flvi8ywxmny79lms4qsyx39s-gnome-shell-3.34.4
+        ╚═══bin/gnome-extensions: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            bin/gnome-shell: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            bin/gnome-shell-extension-prefs: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            bin/gnome-shell-extension-tool: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            bin/gnome-shell-perf-tool: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            libexec/gnome-shell-calendar-server: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            libexec/gnome-shell-hotplug-sniffer: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            libexec/gnome-shell-overrides-migration.sh: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            libexec/gnome-shell-perf-helper: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            libexec/gnome-shell-portal-helper: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+            <font color="#808080">=&gt; /nix/store/wasgfkrqg1v36cl8isbhzfckb067s6rd-network-manager-applet-1.8.24</font>
+/nix/store/h9x44184flvi8ywxmny79lms4qsyx39s-gnome-shell-3.34.4
+╚═══bin/gnome-extensions: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    bin/gnome-shell: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    bin/gnome-shell-extension-prefs: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    bin/gnome-shell-extension-tool: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    bin/gnome-shell-perf-tool: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    libexec/gnome-shell-calendar-server: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    libexec/gnome-shell-hotplug-sniffer: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    libexec/gnome-shell-overrides-migration.sh: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    libexec/gnome-shell-perf-helper: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    libexec/gnome-shell-portal-helper: …xk-ibus-1.5.22/share:/nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/s…
+    =&gt; /nix/store/wasgfkrqg1v36cl8isbhzfckb067s6rd-network-manager-applet-1.8.24
+/nix/store/pj6f1757r9n882ipswrcxg1wvcfvn0zh-switchboard-plug-network-2.2.0
+╚═══lib/switchboard/network/libnetworking.so: …:active-connections../nix/store/<font color="#4E9A06">**wasgfkrqg1v36cl8isbhzfckb067s6rd**</font>-network-manager-applet-1.8.24/b…
+    =&gt; /nix/store/wasgfkrqg1v36cl8isbhzfckb067s6rd-network-manager-applet-1.8.24
+&apos;networkmanager-openvpn&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;networkmanager-iodine&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;networkmanager_strongswan&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;networkmanager-vpnc&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;networkmanager-fortisslvpn&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;networkmanager-l2tp&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;pantheon.wingpanel-indicator-network&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;cinnamon.cinnamon-control-center&apos; does not depend on &apos;networkmanagerapplet&apos;
+&apos;gnome3.gnome-initial-setup&apos; does not depend on &apos;networkmanagerapplet&apos;</pre>
+
+**Edit:** Never mind, they use the `lib` output.
