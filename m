@@ -1,27 +1,29 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: smartd module notification emails report "lack of SMART capability"
-Date: Mon, 16 Mar 2020 19:52:32 +0000
-Message-ID: <82744.c599730159@nixpkgs.nixlore.dev>
-In-Reply-To: <82744@nixpkgs.nixlore.dev>
-References: <82744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.zc_buildout: 2.13.2 -> 2.13.3
+Date: Mon, 16 Mar 2020 19:55:33 +0000
+Message-ID: <82710.r375540081@nixpkgs.nixlore.dev>
+In-Reply-To: <82710@nixpkgs.nixlore.dev>
+References: <82710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82744#issuecomment-599730159
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82710#pullrequestreview-375540081
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have had the same issue. Here is a excerpt from my logs of a mail from an actual disk misbehaviour (happened on 2019-10-13):
+Approved.
 
+failure unrelated to bump
 ```
-[...]
-The following warning/error was logged by the smartd daemon:
+[6 built (1 failed), 10 copied (5.4 MiB), 0.7 MiB DL]
+error: build of '/nix/store/lrjr6can4l6xj6v37bzk6f2hxkliqskp-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/82710
+1 package failed to build:
+python27Packages.z3c-checkversions
 
-Device: /dev/sde [SAT], ATA error count increased from 0 to 2
-[...]
-SMART support is:     Unavailable - device lacks SMART capability.
-[...]
+5 package built:
+python27Packages.zc_buildout python37Packages.z3c-checkversions python37Packages.zc_buildout python38Packages.z3c-checkversions python38Packages.zc_buildout
 ```
 
-From this I'm guessing that the notification system from SMART data does work, but at the moment of "getting more information" before sending the mail, something goes wrong.
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
