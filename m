@@ -1,42 +1,60 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/modules: Remove internal _module attribute from config
-Date: Mon, 16 Mar 2020 20:47:01 +0000
-Message-ID: <82751.patch.dcdd23293923@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib/modules: Throw better error when definitions assign to an option set
+Date: Mon, 16 Mar 2020 20:47:02 +0000
+Message-ID: <82751.patch.15c873b48634@nixpkgs.nixlore.dev>
 In-Reply-To: <82751@nixpkgs.nixlore.dev>
 References: <82751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751/commits/dcdd232939232d04c1132b4cc242dd3dac44be8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751/commits/15c873b486347e7861c64fb0b5a7852be9fc82e4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The _module option is added as an internal option set, and it messes up
-the results of module evaluations, requiring people to manually filter
-_modules out.
-
-If people depend on this, they can still use config._module from inside
-the modules, exposing _module as an explicitly declared user option. Or
-alternatively with the _module attribute now returned by evalModules.
 ---
- lib/modules.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ lib/modules.nix                          | 4 +++-
+ lib/tests/modules.sh                     | 4 ++++
+ lib/tests/modules/declare-option-set.nix | 3 +++
+ 3 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/declare-option-set.nix
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 6cbef5632bd7..48f4c04ed1bf 100644
+index 48f4c04ed1bf..22df89f360ac 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -93,7 +93,11 @@ rec {
-             res set._definedNames
-         else
-           res;
--      result = { inherit options config; };
-+      result = {
-+        inherit options;
-+        config = removeAttrs config [ "_module" ];
-+        inherit (config) _module;
-+      };
-     in result;
+@@ -299,7 +299,9 @@ rec {
+             in
+               throw "The option `${showOption loc}' in `${firstOption._file}' is a prefix of options in `${firstNonOption._file}'."
+           else
+-            mergeModules' loc decls defns
++            if all (def: isAttrs def.value) defns' then mergeModules' loc decls defns
++            else let firstInvalid = findFirst (def: ! isAttrs def.value) null defns';
++            in throw "The option path `${showOption loc}' is an attribute set of options, but it is defined to not be an attribute set in `${firstInvalid.file}'. Did you define its value at the correct and complete path?"
+       ))
+     // { _definedNames = map (m: { inherit (m) file; names = attrNames m.config; }) configs; };
  
-   # collectModules :: (modulesPath: String) -> (modules: [ Module ]) -> (args: Attrs) -> [ Module ]
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 8cd632a439cd..0e2fd0bf65d2 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -194,6 +194,10 @@ checkConfigOutput "true" config.conditionalWorks ./declare-attrsOf.nix ./attrsOf
+ checkConfigOutput "false" config.conditionalWorks ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
+ checkConfigOutput "empty" config.value.foo ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
+ 
++# Check error for when an option set is defined to be a non-attribute set value
++checkConfigError 'The option path .* is an attribute set of options, but it is defined to not be an attribute set in' \
++  config.value ./declare-option-set.nix ./define-value-int-zero.nix
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/declare-option-set.nix b/lib/tests/modules/declare-option-set.nix
+new file mode 100644
+index 000000000000..fddc650ffa90
+--- /dev/null
++++ b/lib/tests/modules/declare-option-set.nix
+@@ -0,0 +1,3 @@
++{
++  options.value = {};
++}
