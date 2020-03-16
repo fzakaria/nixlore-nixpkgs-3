@@ -1,27 +1,35 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
-Date: Mon, 16 Mar 2020 14:34:28 +0000
-Message-ID: <82699.rc393071133@nixpkgs.nixlore.dev>
-In-Reply-To: <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
-References: <82699@nixpkgs.nixlore.dev> <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mesa: restore OpenCL support.
+Date: Mon, 16 Mar 2020 14:49:23 +0000
+Message-ID: <82729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r393071133
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/libnma/hardcode-gsettings.patch b/pkgs/tools/networking/network-manager/libnma/hardcode-gsettings.patch
-> @@ -1,32 +1,28 @@
-> [...]
-> -+	g_settings_schema_source_unref (schema_source);
->  +
-> + 	uuid = nm_connection_get_uuid (connection);
-> + 	g_return_val_if_fail (uuid && *uuid, NULL);
-> +
->   	path = g_strdup_printf ("/org/gnome/nm-applet/eap/%s/", uuid);
->  -	settings = g_settings_new_with_path ("org.gnome.nm-applet.eap", path);
->  -	g_free (path);
+###### Motivation for this change
 
-I think it makes more sense to keep the original manual free here and drop the autofree macro as to minimize the code change.
+This is a first shot at addressing #62933.  In practice, OpenCL support should probably be hidden behind an option, because it takes up a significant chunk of space (requires a full LLVM at run-time).
+
+Currently I put all the OpenCL stuff in the `drivers` output, because at least `mesa.icd` needs to be available via `/run/opengl-driver`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82729
+base-commit: 9b3e35f2673300d32adcac4ebd69430eb66a142a
