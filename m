@@ -1,32 +1,65 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "Piotr Szegda" <piotrszegda@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase,kbfs,keybase-gui: 5.2.1 -> 5.3.0
-Date: Mon, 16 Mar 2020 17:55:09 +0000
-Message-ID: <82740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase,kbfs,keybase-gui: 5.2.1 -> 5.3.0
+Date: Mon, 16 Mar 2020 17:55:10 +0000
+Message-ID: <82740.patch.10e5a43b0386@nixpkgs.nixlore.dev>
+In-Reply-To: <82740@nixpkgs.nixlore.dev>
+References: <82740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82740/commits/10e5a43b03868df48571a93b2716a195bfa67b43
 X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Keybase to 5.3.0. Just small fix's. Change log: https://github.com/keybase/client/commit/4f2689009bad4a65755064bd95c1555cdfecc573
-The keybase-gui script will fail to run one of its checks and abort if keybase isn't in $PATH.
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82740
-base-commit: 04a0ff8cc5ce2991787960bac539799192d1b043
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ pkgs/tools/security/keybase/gui.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 9a8a283d799d..da4b9c99e20b 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoPackage rec {
+   pname = "keybase";
+-  version = "5.2.1";
++  version = "5.3.0";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/kbnm" "go/keybase" ];
+@@ -17,7 +17,7 @@ buildGoPackage rec {
+     owner = "keybase";
+     repo = "client";
+     rev = "v${version}";
+-    sha256 = "1gq5s202zlf6z6fd4qwbgzmddrzj50js3kzyln63xh0svc3sgfvl";
++    sha256 = "0xqqzjlvq9sgjx1jzv0w2ls0365xzfh4iapzqkrqka635xfggwcn";
+   };
+ 
+   patches = [
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index e46da9ca9b6a..0573391139b8 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
+ 
+ let
+-  versionSuffix = "20200225210944.9845113a89";
++  versionSuffix = "20200310205642.4f2689009b";
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "5.2.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "5.3.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "183vkwm12frdy50z6gyb1mffn3w8jvxxj472868af813r0n1akl5";
++    sha256 = "0zasw2dk33k6c6xqsjnyz3b3s1j27vza9alkp0hpvds88mnnmjv1";
+   };
+ 
+   nativeBuildInputs = [
