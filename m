@@ -1,39 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conmon: 2.0.11 -> 2.0.12
-Date: Mon, 16 Mar 2020 22:56:40 +0000
-Message-ID: <82759.patch.48e1ed7c710e@nixpkgs.nixlore.dev>
-In-Reply-To: <82759@nixpkgs.nixlore.dev>
-References: <82759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Minor module improvements
+Date: Mon, 16 Mar 2020 23:11:16 +0000
+Message-ID: <82751.rc393361515@nixpkgs.nixlore.dev>
+In-Reply-To: <82751.patch.e931de58a2f7@nixpkgs.nixlore.dev>
+References: <82751@nixpkgs.nixlore.dev> <82751.patch.e931de58a2f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82759/commits/48e1ed7c710e1a5da45a4b2a46fe69726af5f1c5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#discussion_r393361515
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/conmon/releases/tag/v2.0.12
----
- pkgs/applications/virtualization/conmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -295,7 +298,9 @@ rec {
+>              in
+>                throw "The option `${showOption loc}' in `${firstOption._file}' is a prefix of options in `${firstNonOption._file}'."
+>            else
+> -            mergeModules' loc decls defns
+> +            let invalidDefs = filter (def: ! isAttrs def.value) defns';
+> +            in if invalidDefs == [] then mergeModules' loc decls defns
+> +            else throw "The option path `${showOption loc}' is an attribute set of options, but it is defined to not be an attribute set in `${(head invalidDefs).file}'."
 
-diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
-index 53a31c656346..293cb91bb0d2 100644
---- a/pkgs/applications/virtualization/conmon/default.nix
-+++ b/pkgs/applications/virtualization/conmon/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "conmon";
--  version = "2.0.11";
-+  version = "2.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1mdnfkbbv41g590a1ja4rfw69z6kp03znyhikdmg6zqp4qsv32ib";
-+    sha256 = "0vf88j582hv6dabmk3pnmbn60pp5w7hja2wmrhqq8wm2y07djhhi";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+```suggestion
+            else throw "The option path `${showOption loc}' is an attribute set of options, but it is defined to not be an attribute set in `${(head invalidDefs).file}'. Did you define its value at the correct and complete path?"
+```
