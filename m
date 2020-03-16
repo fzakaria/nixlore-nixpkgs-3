@@ -1,19 +1,17 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: '-fno-strict-overflow'-warnings litter certain builds on darwin
-Date: Fri, 13 Mar 2020 08:28:40 +0000
-Message-ID: <39687.c598607106@nixpkgs.nixlore.dev>
-In-Reply-To: <39687@nixpkgs.nixlore.dev>
-References: <39687@nixpkgs.nixlore.dev>
+Subject: Re: Create NixOS module for spice-gtk usb redirection
+Date: Mon, 16 Mar 2020 01:16:34 +0000
+Message-ID: <39618.c599295842@nixpkgs.nixlore.dev>
+In-Reply-To: <39618@nixpkgs.nixlore.dev>
+References: <39618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39687#issuecomment-598607106
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39618#issuecomment-599295842
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To future readers, this is the solution:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-hardeningDisable = ["strictoverflow"]; 
-```
+https://discourse.nixos.org/t/having-an-issue-with-virt-manager-not-allowing-usb-passthrough/6272/2
