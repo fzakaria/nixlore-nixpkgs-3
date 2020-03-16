@@ -1,26 +1,26 @@
 From: "Lily Ballard" <lilyball@twitch.tv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cocoapods: 1.9.0 -> 1.9.1
-Date: Mon, 16 Mar 2020 01:02:54 +0000
-Message-ID: <82701.patch.7e678381ce68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cocoapods-beta: 1.9.0 -> 1.9.1
+Date: Mon, 16 Mar 2020 01:02:55 +0000
+Message-ID: <82701.patch.3635332a4254@nixpkgs.nixlore.dev>
 In-Reply-To: <82701@nixpkgs.nixlore.dev>
 References: <82701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82701/commits/7e678381ce681b36f1afbccc7ab423cb19ac2d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82701/commits/3635332a425487324ff9fb1f514ec35aad9eb185
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/cocoapods/Gemfile.lock | 6 +++---
- pkgs/development/mobile/cocoapods/gemset.nix   | 8 ++++----
+ pkgs/development/mobile/cocoapods/Gemfile-beta.lock | 6 +++---
+ pkgs/development/mobile/cocoapods/gemset-beta.nix   | 8 ++++----
  2 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/mobile/cocoapods/Gemfile.lock b/pkgs/development/mobile/cocoapods/Gemfile.lock
-index 93478fa1fdac..9aa7dfbf2301 100644
---- a/pkgs/development/mobile/cocoapods/Gemfile.lock
-+++ b/pkgs/development/mobile/cocoapods/Gemfile.lock
+diff --git a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
+index 4b632458c6a6..355608ca02e5 100644
+--- a/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
++++ b/pkgs/development/mobile/cocoapods/Gemfile-beta.lock
 @@ -12,10 +12,10 @@ GEM
        json (>= 1.5.1)
      atomos (0.1.3)
@@ -43,11 +43,11 @@ index 93478fa1fdac..9aa7dfbf2301 100644
        activesupport (>= 4.0.2, < 6)
        algoliasearch (~> 1.0)
        concurrent-ruby (~> 1.1)
-diff --git a/pkgs/development/mobile/cocoapods/gemset.nix b/pkgs/development/mobile/cocoapods/gemset.nix
-index 26c198300207..4d4979d56206 100644
---- a/pkgs/development/mobile/cocoapods/gemset.nix
-+++ b/pkgs/development/mobile/cocoapods/gemset.nix
-@@ -55,10 +55,10 @@
+diff --git a/pkgs/development/mobile/cocoapods/gemset-beta.nix b/pkgs/development/mobile/cocoapods/gemset-beta.nix
+index fb70f8aa6c9d..1a5912b89e8e 100644
+--- a/pkgs/development/mobile/cocoapods/gemset-beta.nix
++++ b/pkgs/development/mobile/cocoapods/gemset-beta.nix
+@@ -57,10 +57,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
@@ -60,7 +60,7 @@ index 26c198300207..4d4979d56206 100644
    };
    cocoapods-core = {
      dependencies = ["activesupport" "algoliasearch" "concurrent-ruby" "fuzzy_match" "nap" "netrc" "typhoeus"];
-@@ -66,10 +66,10 @@
+@@ -68,10 +68,10 @@
      platforms = [];
      source = {
        remotes = ["https://rubygems.org"];
