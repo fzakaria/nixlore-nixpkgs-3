@@ -1,60 +1,53 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib/modules: Throw better error when definitions assign to an option set
-Date: Mon, 16 Mar 2020 20:47:02 +0000
-Message-ID: <82751.patch.15c873b48634@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib/modules: Fix type checks not being done before merging
+Date: Mon, 16 Mar 2020 20:47:03 +0000
+Message-ID: <82751.patch.e931de58a2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <82751@nixpkgs.nixlore.dev>
 References: <82751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751/commits/15c873b486347e7861c64fb0b5a7852be9fc82e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751/commits/e931de58a2f724c3632b7c8a656fb47489ecc963
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Robert Hensing <robert@roberthensing.nl>
 ---
- lib/modules.nix                          | 4 +++-
- lib/tests/modules.sh                     | 4 ++++
- lib/tests/modules/declare-option-set.nix | 3 +++
- 3 files changed, 10 insertions(+), 1 deletion(-)
- create mode 100644 lib/tests/modules/declare-option-set.nix
+ lib/modules.nix      | 7 +++----
+ lib/tests/modules.sh | 4 ++++
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 48f4c04ed1bf..22df89f360ac 100644
+index 22df89f360ac..518f4047cc60 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -299,7 +299,9 @@ rec {
-             in
-               throw "The option `${showOption loc}' in `${firstOption._file}' is a prefix of options in `${firstNonOption._file}'."
-           else
--            mergeModules' loc decls defns
-+            if all (def: isAttrs def.value) defns' then mergeModules' loc decls defns
-+            else let firstInvalid = findFirst (def: ! isAttrs def.value) null defns';
-+            in throw "The option path `${showOption loc}' is an attribute set of options, but it is defined to not be an attribute set in `${firstInvalid.file}'. Did you define its value at the correct and complete path?"
-       ))
-     // { _definedNames = map (m: { inherit (m) file; names = attrNames m.config; }) configs; };
- 
+@@ -416,10 +416,9 @@ rec {
+     # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+     mergedValue =
+       if isDefined then
+-        foldl' (res: def:
+-          if type.check def.value then res
+-          else throw "The option value `${showOption loc}' in `${def.file}' is not of type `${type.description}'."
+-        ) (type.merge loc defsFinal) defsFinal
++        if all (def: type.check def.value) defsFinal then type.merge loc defsFinal
++        else let firstInvalid = findFirst (def: ! type.check def.value) null defsFinal;
++        in throw "The option value `${showOption loc}' in `${firstInvalid.file}' is not of type `${type.description}'."
+       else
+         # (nixos-option detects this specific error message and gives it special
+         # handling.  If changed here, please change it there too.)
 diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 8cd632a439cd..0e2fd0bf65d2 100755
+index 0e2fd0bf65d2..7713207dadda 100755
 --- a/lib/tests/modules.sh
 +++ b/lib/tests/modules.sh
-@@ -194,6 +194,10 @@ checkConfigOutput "true" config.conditionalWorks ./declare-attrsOf.nix ./attrsOf
- checkConfigOutput "false" config.conditionalWorks ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
- checkConfigOutput "empty" config.value.foo ./declare-lazyAttrsOf.nix ./attrsOf-conditional-check.nix
+@@ -198,6 +198,10 @@ checkConfigOutput "empty" config.value.foo ./declare-lazyAttrsOf.nix ./attrsOf-c
+ checkConfigError 'The option path .* is an attribute set of options, but it is defined to not be an attribute set in' \
+   config.value ./declare-option-set.nix ./define-value-int-zero.nix
  
-+# Check error for when an option set is defined to be a non-attribute set value
-+checkConfigError 'The option path .* is an attribute set of options, but it is defined to not be an attribute set in' \
-+  config.value ./declare-option-set.nix ./define-value-int-zero.nix
++# Even with multiple assignments, a type error should be thrown if any of them aren't valid
++checkConfigError 'The option value .* in .* is not of type .*' \
++  config.value ./declare-int-unsigned-value.nix ./define-value-list.nix ./define-value-int-positive.nix
 +
  cat <<EOF
  ====== module tests ======
  $pass Pass
-diff --git a/lib/tests/modules/declare-option-set.nix b/lib/tests/modules/declare-option-set.nix
-new file mode 100644
-index 000000000000..fddc650ffa90
---- /dev/null
-+++ b/lib/tests/modules/declare-option-set.nix
-@@ -0,0 +1,3 @@
-+{
-+  options.value = {};
-+}
