@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aucatctl: init at 0.1
-Date: Mon, 16 Mar 2020 21:47:31 +0000
-Message-ID: <82556.merged.1584395251@nixpkgs.nixlore.dev>
-In-Reply-To: <82556@nixpkgs.nixlore.dev>
-References: <82556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
+Date: Mon, 16 Mar 2020 21:49:32 +0000
+Message-ID: <82753.rc393329076@nixpkgs.nixlore.dev>
+In-Reply-To: <82753.patch.829ebc53901c@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev> <82753.patch.829ebc53901c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82556
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r393329076
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f5b8d65224090fd9f25d550fdf55db54399362a.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15534,6 +15534,8 @@ in
+>  
+>    moodle = callPackage ../servers/web-apps/moodle { };
+>  
+> +  engelsystem = callPackage ../servers/web-apps/engelsystem { };
+
+Please keep the list sorted alphabetically
