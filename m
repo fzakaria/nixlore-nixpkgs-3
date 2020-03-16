@@ -1,62 +1,74 @@
 From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37Packages.starlette: 0.13.0 -> 0.12.9
-Date: Mon, 16 Mar 2020 22:22:29 +0000
-Message-ID: <82758.patch.9d99c49138fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python37Packages.fastapi: 0.45.0 -> 0.49.0
+Date: Mon, 16 Mar 2020 22:22:30 +0000
+Message-ID: <82758.patch.55fee4d66fe3@nixpkgs.nixlore.dev>
 In-Reply-To: <82758@nixpkgs.nixlore.dev>
 References: <82758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82758/commits/9d99c49138fb27deb0cabdd97cc0e39604614a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82758/commits/55fee4d66fe3f6ba4f35a73595c6724d2ef9f40f
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Reverting the version of Starlette as FastAPI can not use anything
-   greater than 0.12.12. FastAPI is Starlette's only dependent.
+ - Add peewee to test environment as now required.
 
- - Use fetchurl instead of fetchPypi as this is now the preferred
-   method. This also makes the tests pass and, thus, the build, which
-   was failing.
+ - Remove pyproject.toml patching as no longer required.
 ---
- .../python-modules/starlette/default.nix       | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../python-modules/fastapi/default.nix            | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index a2170db1bd48..a6d93465ffc2 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 75edf5dc424c..daec9218a1de 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -1,6 +1,7 @@
  { lib
- , stdenv
  , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , aiofiles
- , graphene
- , itsdangerous
-@@ -20,12 +20,20 @@
+ , fetchFromGitHub
++, fetchurl
+ , uvicorn
+ , starlette
+ , pydantic
+@@ -10,11 +11,12 @@
+ , pyjwt
+ , passlib
+ , aiosqlite
++, peewee
+ }:
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.13.0";
-+
-+  # This is not the latest version of Starlette, however, later
-+  # versions of Starlette break FastAPI due to
-+  # https://github.com/tiangolo/fastapi/issues/683. Please update when
-+  # possible. FastAPI is currently Starlette's only dependent.
-+
-+  version = "0.12.9";
-   disabled = isPy27;
+   pname = "fastapi";
+-  version = "0.45.0";
++  version = "0.49.0";
+   format = "flit";
+   disabled = !isPy3k;
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "6bd414152d40d000ccbf6aa40ed89718b40868366a0f69fb83034f416303acef";
-+  src = fetchFromGitHub {
-+    owner = "encode";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0w44s8ynzy8w8dgm755c8jina9i4dd87vqkcv7jc1kwkg384w9i5";
+@@ -22,7 +24,7 @@ buildPythonPackage rec {
+     owner = "tiangolo";
+     repo = "fastapi";
+     rev = version;
+-    sha256 = "1qwh382ny6qa3zi64micdq4j7dc64zv4rfd8g91j0digd4rhs6i1";
++    sha256 = "1dw5f2xvn0fqqsy29ypba8v3444cy7dvc7gkpmnhshky0rmfni3n";
    };
  
    propagatedBuildInputs = [
+@@ -37,16 +39,9 @@ buildPythonPackage rec {
+     pyjwt
+     passlib
+     aiosqlite
++    peewee
+   ];
+ 
+-  # starlette pinning kept in place due to 0.12.9 being a hard
+-  # dependency luckily fastapi is currently the only dependent on
+-  # starlette. Please remove pinning when possible
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "pydantic >=0.32.2,<=0.32.2" "pydantic"
+-  '';
+-
+   checkPhase = ''
+     pytest --ignore=tests/test_default_response_class.py
+   '';
