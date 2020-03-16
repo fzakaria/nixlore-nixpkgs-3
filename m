@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "baracoder" <baracoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: 1.19.7 -> 1.20.0
-Date: Mon, 16 Mar 2020 04:10:15 +0000
-Message-ID: <82271.merged.1584331815@nixpkgs.nixlore.dev>
-In-Reply-To: <82271@nixpkgs.nixlore.dev>
-References: <82271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cura: 4.4.0 -> 4.5.0
+Date: Mon, 16 Mar 2020 08:17:28 +0000
+Message-ID: <82196.c599401539@nixpkgs.nixlore.dev>
+In-Reply-To: <82196@nixpkgs.nixlore.dev>
+References: <82196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82271
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82196#issuecomment-599401539
+X-GitHub-Login: baracoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b0398c36e69b3de9d9a8d75bec4c9a098515de1.
+Thank you @jonringer and @nh2 
+Sorry I did not find the time to update this PR like promised.
