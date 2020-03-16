@@ -1,41 +1,92 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/make-ext4-fs: use mkfs.ext4 instead of cptofs
-Date: Mon, 16 Mar 2020 10:07:30 +0000
-Message-ID: <82718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/make-ext4-fs: use mkfs.ext4 instead of cptofs
+Date: Mon, 16 Mar 2020 10:07:31 +0000
+Message-ID: <82718.patch.9ac1ab10c963@nixpkgs.nixlore.dev>
+In-Reply-To: <82718@nixpkgs.nixlore.dev>
+References: <82718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82718/commits/9ac1ab10c963a86457c2c9b1edf31542ff3737cd
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When building big `sd-image` on `armv7l` cptofs is failing with this error:
-```
-can't open fsimg /nix/store/aal5c4ia7x587kmy0x9swna8bhqd8g92-ext4-fs.img: Value too large for defined data type
-21119 Segmentation fault      cptofs -t ext4 -i $out nix-path-registration /
-```
-Fix this issue by dropping `cptofs` from script and using `-d` argument of `mkfs.ext4` instead as `lkl` is [not maintained](https://github.com/lkl/linux/issues/477) and takes a very long time to build.
-
-Also make image creation more reproducible.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @samueldr @grahamc
-
+This fixes image creation on armv7l when image is bigger than 2G.
+Also fix some reproducibility issues and other cptofs issues.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82718
-base-commit: dc66befad462fc46805b8425426158d3dec02dd7
+ nixos/lib/make-ext4-fs.nix | 39 +++++++++++++++++++-------------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+index 516fe3fc673c..74a6c134e64c 100644
+--- a/nixos/lib/make-ext4-fs.nix
++++ b/nixos/lib/make-ext4-fs.nix
+@@ -17,7 +17,7 @@
+ , e2fsprogs
+ , libfaketime
+ , perl
+-, lkl
++, fakeroot
+ }:
+ 
+ let
+@@ -26,7 +26,7 @@ in
+ pkgs.stdenv.mkDerivation {
+   name = "ext4-fs.img${lib.optionalString compressImage ".zst"}";
+ 
+-  nativeBuildInputs = [ e2fsprogs.bin libfaketime perl lkl ]
++  nativeBuildInputs = [ e2fsprogs.bin libfaketime perl fakeroot ]
+   ++ lib.optional compressImage zstd;
+ 
+   buildCommand =
+@@ -37,32 +37,31 @@ pkgs.stdenv.mkDerivation {
+       ${populateImageCommands}
+       )
+ 
+-      # Add the closures of the top-level store objects.
+-      storePaths=$(cat ${sdClosureInfo}/store-paths)
++      echo "Preparing store paths for image..."
++
++      # Create nix/store before copying path
++      mkdir -p ./rootImage/nix/store
++
++      xargs -I % cp -a --reflink=auto % -t ./rootImage/nix/store/ < ${sdClosureInfo}/store-paths
++      (
++        GLOBIGNORE=".:.."
++        shopt -u dotglob
++        cp -a --reflink=auto ./files/* -t ./rootImage/
++      )
++
++      # Also include a manifest of the closures in a format suitable for nix-store --load-db
++      cp ${sdClosureInfo}/registration ./rootImage/nix-path-registration
+ 
+       # Make a crude approximation of the size of the target image.
+       # If the script starts failing, increase the fudge factors here.
+-      numInodes=$(find $storePaths ./files | wc -l)
+-      numDataBlocks=$(du -s -c -B 4096 --apparent-size $storePaths ./files | tail -1 | awk '{ print int($1 * 1.10) }')
++      numInodes=$(find ./rootImage | wc -l)
++      numDataBlocks=$(du -s -c -B 4096 --apparent-size ./rootImage | tail -1 | awk '{ print int($1 * 1.10) }')
+       bytes=$((2 * 4096 * $numInodes + 4096 * $numDataBlocks))
+       echo "Creating an EXT4 image of $bytes bytes (numInodes=$numInodes, numDataBlocks=$numDataBlocks)"
+ 
+       truncate -s $bytes $img
+-      faketime -f "1970-01-01 00:00:01" mkfs.ext4 -L ${volumeLabel} -U ${uuid} $img
+-
+-      # Also include a manifest of the closures in a format suitable for nix-store --load-db.
+-      cp ${sdClosureInfo}/registration nix-path-registration
+-      cptofs -t ext4 -i $img nix-path-registration /
+-
+-      # Create nix/store before copying paths
+-      faketime -f "1970-01-01 00:00:01" mkdir -p nix/store
+-      cptofs -t ext4 -i $img nix /
+-
+-      echo "copying store paths to image..."
+-      cptofs -t ext4 -i $img $storePaths /nix/store/
+ 
+-      echo "copying files to image..."
+-      cptofs -t ext4 -i $img ./files/* /
++      faketime -f "1970-01-01 00:00:01" fakeroot mkfs.ext4 -L ${volumeLabel} -U ${uuid} -d ./rootImage $img
+ 
+       export EXT2FS_NO_MTAB_OK=yes
+       # I have ended up with corrupted images sometimes, I suspect that happens when the build machine's disk gets full during the build.
