@@ -1,36 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: fix hash
-Date: Mon, 16 Mar 2020 22:16:15 +0000
-Message-ID: <82757.patch.15ba212eec8e@nixpkgs.nixlore.dev>
-In-Reply-To: <82757@nixpkgs.nixlore.dev>
-References: <82757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] python37Packages.fastapi: 0.45.0 -> 0.49.0
+Date: Mon, 16 Mar 2020 22:22:28 +0000
+Message-ID: <82758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82757/commits/15ba212eec8e006becb26428cade92452cdf853a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82758
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/unityhub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
-index f52d790c1063..2939df0ba20d 100644
---- a/pkgs/development/tools/unityhub/default.nix
-+++ b/pkgs/development/tools/unityhub/default.nix
-@@ -17,11 +17,11 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "https://public-cdn.cloud.unity3d.com/hub/prod/UnityHub.AppImage";
--    sha256 = "1rx7ih94ig3pd1yx1d3fpx7zpixq3j5birkpnzkh778qqsdrg0nf";
-+    sha256 = "05p5kqbwgqyk2aw2lix5dk1ql16aj6iczxrc63a1l0vj8wrha7z4";
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://unity3d.com/;
-+    homepage = "https://unity3d.com/";
-     description = "Game development tool";
-     longDescription = ''
-       Popular development platform for creating 2D and 3D multiplatform games
+(cherry picked from commit ffebc623e90 and 5634ef5d471)
+
+Backport of #81305
+
+ZHF: #80379
+
+Fixing [Hydra failure](https://hydra.nixos.org/job/nixos/release-20.03/nixpkgs.python37Packages.fastapi.x86_64-linux)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82758
+base-commit: db52e1a7f26a2a1671e3cb72602d8bffb1494d29
