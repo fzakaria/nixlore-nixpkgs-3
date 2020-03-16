@@ -1,64 +1,23 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hakyll-contrib-hyphenation: jailbreak
-Date: Mon, 16 Mar 2020 02:10:23 +0000
-Message-ID: <82703.patch.4a36d2d8623a@nixpkgs.nixlore.dev>
-In-Reply-To: <82703@nixpkgs.nixlore.dev>
-References: <82703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
+Date: Mon, 16 Mar 2020 02:16:52 +0000
+Message-ID: <82699.rc392754513@nixpkgs.nixlore.dev>
+In-Reply-To: <82699.patch.50438bd5b158@nixpkgs.nixlore.dev>
+References: <82699@nixpkgs.nixlore.dev> <82699.patch.50438bd5b158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82703/commits/4a36d2d8623a27a8b890d96621df8c221419a015
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r392754513
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest upstream commit is from 2015 [0], so I guess it's the easiest to
-jailbreak it (as it builds that way).
+> diff --git a/pkgs/tools/networking/network-manager/applet/default.nix b/pkgs/tools/networking/network-manager/applet/default.nix
+> @@ -40,7 +71,7 @@ in stdenv.mkDerivation rec {
+>      chmod +x meson_post_install.py # patchShebangs requires executable file
+>      patchShebangs meson_post_install.py
+>  
+> -    substituteInPlace src/wireless-security/eap-method.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" name}
+> +    substituteInPlace src/wireless-security/eap-method.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" "${pname}-${version}"}
 
-[0] https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
----
- pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
- .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 2 --
- 3 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8619d4b91ace..985b99c9516a 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1409,4 +1409,10 @@ self: super: {
-     streamly = self.streamly_0_7_0;
-   };
- 
-+  # This breaks because of version bounds, but compiles and runs fine.
-+  # Last commit is 5 years ago, so we likely won't get upstream fixed soon.
-+  # https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
-+  # Therefore we jailbreak it.
-+  hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index bb95aa47f35a..f95b6efe1988 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5353,7 +5353,6 @@ broken-packages:
-   - hakyll-contrib
-   - hakyll-contrib-csv
-   - hakyll-contrib-elm
--  - hakyll-contrib-hyphenation
-   - hakyll-contrib-links
-   - hakyll-convert
-   - hakyll-dhall
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 1fcf5cbc7a7a..93f2790000cd 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -108351,8 +108351,6 @@ self: {
-        libraryHaskellDepends = [ base hakyll hyphenation split tagsoup ];
-        description = "automatic hyphenation for Hakyll";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "hakyll-contrib-links" = callPackage
+This was moved to libnma. If we lowercase the variable, we can use `substituteAll`.
