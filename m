@@ -1,224 +1,99 @@
-From: "Finn Behrens" <me@kloenk.de>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/engelsystem: init
-Date: Mon, 16 Mar 2020 21:44:13 +0000
-Message-ID: <82753.patch.fc4d6f4215b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/engelsystem: Add test
+Date: Mon, 16 Mar 2020 21:44:14 +0000
+Message-ID: <82753.patch.1e343d1638aa@nixpkgs.nixlore.dev>
 In-Reply-To: <82753@nixpkgs.nixlore.dev>
 References: <82753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753/commits/fc4d6f4215b53ef1681ea5b0ffbcd126cb6a660c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753/commits/1e343d1638aae170cedf4fbe2ad1cf81f1ba4d79
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-apps/engelsystem.nix | 186 ++++++++++++++++++
- 2 files changed, 187 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/engelsystem.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/engelsystem.nix                   | 41 +++++++++++++++++++
+ pkgs/servers/web-apps/engelsystem/default.nix |  4 +-
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/engelsystem.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 771009221fa3..52b9219da4a3 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -828,6 +828,7 @@
-   ./services/web-apps/cryptpad.nix
-   ./services/web-apps/documize.nix
-   ./services/web-apps/dokuwiki.nix
-+  ./services/web-apps/engelsystem.nix
-   ./services/web-apps/frab.nix
-   ./services/web-apps/gerrit.nix
-   ./services/web-apps/gotify-server.nix
-diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0acded892c7a..2a5a81377d6b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -86,6 +86,7 @@ in
+   ecryptfs = handleTest ./ecryptfs.nix {};
+   ejabberd = handleTest ./xmpp/ejabberd.nix {};
+   elk = handleTestOn ["x86_64-linux"] ./elk.nix {};
++  engelsystem = handleTest ./engelsystem.nix {};
+   enlightenment = handleTest ./enlightenment.nix {};
+   env = handleTest ./env.nix {};
+   etcd = handleTestOn ["x86_64-linux"] ./etcd.nix {};
+diff --git a/nixos/tests/engelsystem.nix b/nixos/tests/engelsystem.nix
 new file mode 100644
-index 000000000000..899582a20304
+index 000000000000..39c10718093f
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/engelsystem.nix
-@@ -0,0 +1,186 @@
-+{ config, lib, pkgs, utils, ... }:
-+
-+let
-+  inherit (lib) mkDefault mkEnableOption mkIf mkOption types literalExample;
-+  cfg = config.services.engelsystem;
-+in {
-+  options = {
-+    services.engelsystem = {
-+      enable = mkOption {
-+        default = false;
-+        example = true;
-+        description = ''
-+          Whether to enable engelsystem, an online tool for coordinating helpers
-+          and shifts on large events.
-+        '';
-+        type = lib.types.bool;
-+      };
-+
-+      domain = mkOption {
-+        type = types.str;
-+        example = "engelsystem.example.com";
-+        description = "Domain to serve on.";
-+      };
-+
-+      package = mkOption {
-+        type = types.package;
-+        example = literalExample "pkgs.engelsystem";
-+        description = "Engelsystem package used for the service.";
-+        default = pkgs.engelsystem;
-+      };
-+
-+      createDatabase = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to create a local database automatically.
-+          This will override every database setting in <option>services.engelsystem.config</option>.
-+        '';
-+      };
++++ b/nixos/tests/engelsystem.nix
+@@ -0,0 +1,41 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++  {
++    name = "engelsystem";
++    meta = with pkgs.stdenv.lib.maintainers; {
++      maintainers = [ talyz ];
 +    };
 +
-+    services.engelsystem.config = mkOption {
-+      type = types.attrs;
-+      default = {
-+        database = {
-+          host = "localhost";
-+          database = "engelsystem";
-+          username = "engelsystem";
++    nodes.engelsystem =
++      { ... }:
++      {
++        services.engelsystem = {
++          enable = true;
++          domain = "engelsystem";
++          createDatabase = true;
 +        };
++        networking.firewall.allowedTCPPorts = [ 80 443 ];
++        environment.systemPackages = with pkgs; [
++          xmlstarlet
++          libxml2
++        ];
 +      };
-+      example = {
-+        maintenance = false;
-+        database = {
-+          host = "database.example.com";
-+          database = "engelsystem";
-+          username = "engelsystem";
-+          password._secret = "/var/keys/engelsystem/database";
-+        };
-+        email = {
-+          driver = "smtp";
-+          host = "smtp.example.com";
-+          port = 587;
-+          from.address = "engelsystem@example.com";
-+          from.name = "example engelsystem";
-+          encryption = "tls";
-+          username = "engelsystem@example.com";
-+          password._secret = "/var/keys/engelsystem/mail";
-+        };
-+        autoarrive = true;
-+        min_password_length = 6;
-+        default_locale = "de_DE";
-+      };
-+      description = ''
-+        Options to be added to config.php, as a nix attribute set. Options containing secret data
-+        should be set to an attribute set containing the attribute _secret - a string pointing to a
-+        file containing the value the option should be set to. See the example to get a better
-+        picture of this: in the resulting config.php file, the email.password key will be set to
-+        the contents of the /var/keys/engelsystem/mail file.
 +
-+        See https://engelsystem.de/doc/admin/configuration/ for available options.
++    testScript = ''
++      engelsystem.start()
++      engelsystem.wait_for_unit("phpfpm-engelsystem.service")
++      engelsystem.wait_until_succeeds("curl engelsystem/login -sS -f")
++      engelsystem.succeed(
++          "curl engelsystem/login -sS -f -c cookie | xmllint -html -xmlout - >login"
++      )
++      engelsystem.succeed(
++          "xml sel -T -t -m \"html/head/meta[@name='csrf-token']\" -v @content login >token"
++      )
++      engelsystem.succeed(
++          "curl engelsystem/login -sS -f -b cookie -F 'login=admin' -F 'password=asdfasdf' -F '_token=<token' -L | xmllint -html -xmlout - >news"
++      )
++      engelsystem.succeed(
++          "test 'News - Engelsystem' = \"$(xml sel -T -t -c html/head/title news)\""
++      )
++    '';
++  })
+diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
+index b7dca2cdd7bb..8ef6a9afa0e8 100644
+--- a/pkgs/servers/web-apps/engelsystem/default.nix
++++ b/pkgs/servers/web-apps/engelsystem/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, php, writeText }:
++{ stdenv, fetchzip, php, writeText, nixosTests }:
+ 
+ let
+   phpExt = php.withExtensions
+@@ -39,6 +39,8 @@ in stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests = nixosTests.engelsystem;
 +
-+        Note that the admin user login credentials cannot be set here - they always default to
-+        admin:asdfasdf. Log in and change them immediately.
-+      '';
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    # create database
-+    services.mysql = mkIf cfg.createDatabase {
-+      enable = true;
-+      package = mkDefault pkgs.mysql;
-+      ensureUsers = [{
-+        name = "engelsystem";
-+        ensurePermissions = { "engelsystem.*" = "ALL PRIVILEGES"; };
-+      }];
-+      ensureDatabases = [ "engelsystem" ];
-+    };
-+
-+    environment.etc."engelsystem/config.php".source =
-+      pkgs.writeText "config.php" ''
-+        <?php
-+        return json_decode(file_get_contents("/var/lib/engelsystem/config.json"), true);
-+      '';
-+
-+    services.phpfpm.pools.engelsystem = {
-+      user = "engelsystem";
-+      settings = {
-+        "listen.owner" = config.services.nginx.user;
-+        "pm" = "dynamic";
-+        "pm.max_children" = 32;
-+        "pm.max_requests" = 500;
-+        "pm.start_servers" = 2;
-+        "pm.min_spare_servers" = 2;
-+        "pm.max_spare_servers" = 5;
-+        "php_admin_value[error_log]" = "stderr";
-+        "php_admin_flag[log_errors]" = true;
-+        "catch_workers_output" = true;
-+      };
-+    };
-+
-+    services.nginx = {
-+      enable = true;
-+      virtualHosts."${cfg.domain}".locations = {
-+        "/" = {
-+          root = "${cfg.package}/share/engelsystem/public";
-+          extraConfig = ''
-+            index index.php;
-+            try_files $uri $uri/ /index.php?$args;
-+            autoindex off;
-+          '';
-+        };
-+        "~ \\.php$" = {
-+          root = "${cfg.package}/share/engelsystem/public";
-+          extraConfig = ''
-+            fastcgi_pass unix:${config.services.phpfpm.pools.engelsystem.socket};
-+            fastcgi_index index.php;
-+            fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-+            include ${config.services.nginx.package}/conf/fastcgi_params;
-+            include ${config.services.nginx.package}/conf/fastcgi.conf;
-+          '';
-+        };
-+      };
-+    };
-+
-+    systemd.services."engelsystem-init" = {
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = { Type = "oneshot"; };
-+      script =
-+        let
-+          genConfigScript = pkgs.writeScript "engelsystem-gen-config.sh"
-+            (utils.genJqSecretsReplacementSnippet cfg.config "config.json");
-+        in ''
-+          umask 077
-+          mkdir -p /var/lib/engelsystem/storage/app
-+          mkdir -p /var/lib/engelsystem/storage/cache/views
-+          cd /var/lib/engelsystem
-+          ${genConfigScript}
-+          chmod 400 config.json
-+          chown -R engelsystem .
-+      '';
-+    };
-+    systemd.services."engelsystem-migrate" = {
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+        User = "engelsystem";
-+        Group = "engelsystem";
-+      };
-+      script = ''
-+        ${cfg.package}/bin/migrate
-+      '';
-+      after = [ "engelsystem-init.service" "mysql.service" ];
-+    };
-+    systemd.services."phpfpm-engelsystem".after =
-+      [ "engelsystem-migrate.service" ];
-+
-+    users.users.engelsystem = {
-+      isSystemUser = true;
-+      createHome = true;
-+      home = "/var/lib/engelsystem/storage";
-+      group = "engelsystem";
-+    };
-+    users.groups.engelsystem = { };
-+  };
-+}
+   meta = with stdenv.lib; {
+     description =
+       "Coordinate your helpers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
