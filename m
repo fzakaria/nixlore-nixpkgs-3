@@ -1,24 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Cross compilation fixes (march 2020)
-Date: Mon, 16 Mar 2020 18:26:58 +0000
-Message-ID: <81858.rc393229705@nixpkgs.nixlore.dev>
-In-Reply-To: <81858.rc389360080@nixpkgs.nixlore.dev>
-References: <81858@nixpkgs.nixlore.dev> <81858.rc389360080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkml: init at 1.3.0
+Date: Mon, 16 Mar 2020 20:25:54 +0000
+Message-ID: <81733.merged.1584390354@nixpkgs.nixlore.dev>
+In-Reply-To: <81733@nixpkgs.nixlore.dev>
+References: <81733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81858#discussion_r393229705
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81733
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-> @@ -89,6 +98,8 @@ stdenv.mkDerivation rec {
->      pkgconfig
->      python3
->      ruby
-> +    glib
-
-```suggestion
-    glib # for gdbus-codegen
-```
+Merged into master as 8be2040cf73f14931a9513674d5a6a561a021595.
