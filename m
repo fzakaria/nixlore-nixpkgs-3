@@ -1,40 +1,39 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] pantheon.wingpanel-indicator-network: use libnma
-Date: Mon, 16 Mar 2020 00:03:46 +0000
-Message-ID: <82699.patch.31ffa73dd897@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] cinnamon.cjs: remove networkmanagerapplet
+Date: Mon, 16 Mar 2020 00:03:47 +0000
+Message-ID: <82699.patch.142916e4f828@nixpkgs.nixlore.dev>
 In-Reply-To: <82699@nixpkgs.nixlore.dev>
 References: <82699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699/commits/31ffa73dd897fab9d4124076fbd9125c466ebc45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699/commits/142916e4f8285420e6ac6fcff6698398d2606a30
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This doesn't seem to be in use.
 ---
- .../pantheon/desktop/wingpanel-indicators/network/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/cjs/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-index fd22de25d63c..cd04e6287b72 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+index 9dbab8fd767e..d67a5d8386a8 100644
+--- a/pkgs/desktops/cinnamon/cjs/default.nix
++++ b/pkgs/desktops/cinnamon/cjs/default.nix
+@@ -17,7 +17,6 @@
+ , libffi
  , gtk3
- , granite
- , networkmanager
+ , readline
 -, networkmanagerapplet
-+, libnma
- , wingpanel
- , libgee
  }:
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     libgee
-     networkmanager
+ 
+ let
+@@ -46,7 +45,6 @@ stdenv.mkDerivation rec {
+     keybinder3
+     upower
+     xapps
 -    networkmanagerapplet
-+    libnma
-     wingpanel
    ];
  
+   nativeBuildInputs = [
