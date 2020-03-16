@@ -1,24 +1,22 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep: 11.0.2 -> 12.0.0
-Date: Mon, 16 Mar 2020 02:34:18 +0000
-Message-ID: <82704.r374882487@nixpkgs.nixlore.dev>
-In-Reply-To: <82704@nixpkgs.nixlore.dev>
-References: <82704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/teams: add gnome team
+Date: Mon, 16 Mar 2020 02:36:44 +0000
+Message-ID: <82705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82704#pullrequestreview-374882487
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82705
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+`gnome3.maintainers` attribute always felt like a hack and [now](https://github.com/NixOS/nixpkgs/pull/72125) we finally have a place to put a groups of maintainers.
 
-Not building, issue with sha256sum:
+Also remove @lethalman, as they are no longer available.
 
-```
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/jflabonte/.cache/nixpkgs-review/pr-82704/build.nix
-hash mismatch in fixed-output derivation '/nix/store/9cqma387r5qxzgb0yp449bkw6ffaiy0n-UnityHub.AppImage':
-  wanted: sha256:1rx7ih94ig3pd1yx1d3fpx7zpixq3j5birkpnzkh778qqsdrg0nf
-  got:    sha256:05p5kqbwgqyk2aw2lix5dk1ql16aj6iczxrc63a1l0vj8wrha7z4
-```
+For now, let’s just create the team, we will handle the tree-wide switch later, after we complete #81626
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82705
+base-commit: dce0f4f695618e347d8ad45065d27f2b4a9cb547
