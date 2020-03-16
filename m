@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
-Date: Mon, 16 Mar 2020 17:54:32 +0000
-Message-ID: <82353.c599678082@nixpkgs.nixlore.dev>
-In-Reply-To: <82353@nixpkgs.nixlore.dev>
-References: <82353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opendkim: Deprecate configFile in favor of settings option
+Date: Mon, 16 Mar 2020 19:39:39 +0000
+Message-ID: <82379.rc393268141@nixpkgs.nixlore.dev>
+In-Reply-To: <82379.rc392892865@nixpkgs.nixlore.dev>
+References: <82379@nixpkgs.nixlore.dev> <82379.rc392892865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#issuecomment-599678082
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#discussion_r393268141
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nextcloud
+> diff --git a/nixos/modules/services/mail/opendkim.nix b/nixos/modules/services/mail/opendkim.nix
+> @@ -91,6 +104,22 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>  
+> +    services.opendkim.settings = {
+
+Sounds good, did that
