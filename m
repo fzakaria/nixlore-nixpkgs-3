@@ -1,39 +1,62 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "Daniel Wheeler" <daniel.wheeler2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] python37Packages.fastapi: 0.45.0 -> 0.49.0
-Date: Mon, 16 Mar 2020 22:22:28 +0000
-Message-ID: <82758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python37Packages.starlette: 0.13.0 -> 0.12.9
+Date: Mon, 16 Mar 2020 22:22:29 +0000
+Message-ID: <82758.patch.9d99c49138fb@nixpkgs.nixlore.dev>
+In-Reply-To: <82758@nixpkgs.nixlore.dev>
+References: <82758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82758/commits/9d99c49138fb27deb0cabdd97cc0e39604614a81
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+ - Reverting the version of Starlette as FastAPI can not use anything
+   greater than 0.12.12. FastAPI is Starlette's only dependent.
 
-(cherry picked from commit ffebc623e90 and 5634ef5d471)
-
-Backport of #81305
-
-ZHF: #80379
-
-Fixing [Hydra failure](https://hydra.nixos.org/job/nixos/release-20.03/nixpkgs.python37Packages.fastapi.x86_64-linux)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ - Use fetchurl instead of fetchPypi as this is now the preferred
+   method. This also makes the tests pass and, thus, the build, which
+   was failing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82758
-base-commit: db52e1a7f26a2a1671e3cb72602d8bffb1494d29
+ .../python-modules/starlette/default.nix       | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index a2170db1bd48..a6d93465ffc2 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , aiofiles
+ , graphene
+ , itsdangerous
+@@ -20,12 +20,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.13.0";
++
++  # This is not the latest version of Starlette, however, later
++  # versions of Starlette break FastAPI due to
++  # https://github.com/tiangolo/fastapi/issues/683. Please update when
++  # possible. FastAPI is currently Starlette's only dependent.
++
++  version = "0.12.9";
+   disabled = isPy27;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6bd414152d40d000ccbf6aa40ed89718b40868366a0f69fb83034f416303acef";
++  src = fetchFromGitHub {
++    owner = "encode";
++    repo = pname;
++    rev = version;
++    sha256 = "0w44s8ynzy8w8dgm755c8jina9i4dd87vqkcv7jc1kwkg384w9i5";
+   };
+ 
+   propagatedBuildInputs = [
