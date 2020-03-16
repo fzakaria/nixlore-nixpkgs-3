@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
-Date: Mon, 16 Mar 2020 20:32:27 +0000
-Message-ID: <82353.r375561330@nixpkgs.nixlore.dev>
-In-Reply-To: <82353@nixpkgs.nixlore.dev>
-References: <82353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] androidenv: enhance script for the generated expressions
+Date: Mon, 16 Mar 2020 21:48:18 +0000
+Message-ID: <82067.merged.1584395298@nixpkgs.nixlore.dev>
+In-Reply-To: <82067@nixpkgs.nixlore.dev>
+References: <82067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#pullrequestreview-375561330
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82067
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+Merged into master as 52c89d0572e9497f1cbbf38dcbcebf0a214ee5eb.
