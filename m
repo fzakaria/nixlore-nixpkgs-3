@@ -1,34 +1,39 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Mon, 16 Mar 2020 21:44:10 +0000
-Message-ID: <82753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add kloenk
+Date: Mon, 16 Mar 2020 21:44:11 +0000
+Message-ID: <82753.patch.a31de7bf862f@nixpkgs.nixlore.dev>
+In-Reply-To: <82753@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753/commits/a31de7bf862fe2858e17b587cac5821c460253d6
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-provide engelsystem as a module, so it can be easily hosted via nixos, without the use of docker
-
-###### Things done
-init engelsystem.
-I'm still unsure of the way of handling the storage directory and the config file
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82753
-base-commit: 985d726b80a0f3298fa43d2a714cb4521b0ab392
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f84b8bc2ec19..fe187aab9c30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4047,6 +4047,16 @@
+     github = "klntsky";
+     githubId = 18447310;
+   };
++  kloenk = {
++    email = "me@kloenk.de";
++    name = "Finn Behrens";
++    github = "kloenk";
++    githubId = 12898828;
++    keys = [{
++      longkeyid = "ed25519/0xB92445CFC9546F9D";
++      fingerprint = "6881 5A95 D715 D429 659B  48A4 B924 45CF C954 6F9D";
++    }];
++  };
+   kmcopper = {
+     email = "kmcopper@danwin1210.me";
+     name = "Kyle Copperfield";
