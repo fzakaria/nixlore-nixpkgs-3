@@ -1,40 +1,37 @@
-From: "LeshaInc" <includeurl@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blender: build with OpenImageDenoise support
-Date: Mon, 16 Mar 2020 17:24:17 +0000
-Message-ID: <82736.patch.3c54b996ca16@nixpkgs.nixlore.dev>
-In-Reply-To: <82736@nixpkgs.nixlore.dev>
-References: <82736@nixpkgs.nixlore.dev>
+Subject: Packaging request: BigBlueButton
+Date: Mon, 16 Mar 2020 17:30:40 +0000
+Message-ID: <82737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82736/commits/3c54b996ca1663f3bcff7d8e49349c4510e85563
-X-GitHub-Login: LeshaInc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82737
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blender/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 338a5249aebb..e27aca4fc3d1 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -1,7 +1,7 @@
- { config, stdenv, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
- , ilmbase, libXi, libX11, libXext, libXrender
- , libjpeg, libpng, libsamplerate, libsndfile
--, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimageio2, openjpeg, python3Packages
-+, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python3Packages
- , openvdb, libXxf86vm, tbb, alembic
- , zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
- , jackaudioSupport ? false, libjack2
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   buildInputs =
-     [ boost ffmpeg gettext glew ilmbase
-       freetype libjpeg libpng libsamplerate libsndfile libtiff
--      opencolorio openexr openimageio2 openjpeg python zlib fftw jemalloc
-+      opencolorio openexr openimagedenoise openimageio2 openjpeg python zlib fftw jemalloc
-       alembic
-       (opensubdiv.override { inherit cudaSupport; })
-       tbb
+From their GitHub page:
+
+> BigBlueButton is an open source web conferencing system.
+>
+> BigBlueButton supports real-time sharing of audio, video, slides (with whiteboard controls), chat, and the screen. Instructors can engage remote students with polling, emojis, multi-user whiteboard, and breakout rooms.
+>
+> Presenters can record and playback content for later sharing with others.
+>
+> We designed BigBlueButton for online learning (though it can be used for many other applications).
+
+Would be nice to have it packaged and then NixOS service definition, so one could easily set up a server running BBB.
+
+Motivation: This is currently very useful because of schools and other facilities being closed and online conferencing/learning tools are needed.
+
+**Metadata**
+
+* homepage URL: https://demo.bigbluebutton.org
+* source URL: https://github.com/bigbluebutton/bigbluebutton
+* license: couldn't find yet.. should be open source though
+* platforms: linux at least
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82737
