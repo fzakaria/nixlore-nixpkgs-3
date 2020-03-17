@@ -1,33 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] buildGoModule: enable strictDeps
-Date: Tue, 17 Mar 2020 16:41:18 +0000
-Message-ID: <82787.patch.060a9227c246@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] magnetico: move go-bindata to nativeBuildInputs
+Date: Tue, 17 Mar 2020 16:41:19 +0000
+Message-ID: <82787.patch.72f3f99907aa@nixpkgs.nixlore.dev>
 In-Reply-To: <82787@nixpkgs.nixlore.dev>
 References: <82787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82787/commits/060a9227c24639ca5a339fbb57b8e05a5eabb92e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82787/commits/72f3f99907aae9d2b42551b0090673ddbabaab33
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will improve cross compiling in the long run.
-See also https://github.com/NixOS/nixpkgs/pull/82786
+fixes strictDeps
 ---
- pkgs/development/go-modules/generic/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/networking/p2p/magnetico/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 1bf13c18821e..42b446b9fa86 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -208,6 +208,8 @@ let
-       find $out/bin -type f -exec ${removeExpr removeReferences} '{}' + || true
-     '';
+diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
+index 94720f35504b..efab9aa992a0 100644
+--- a/pkgs/applications/networking/p2p/magnetico/default.nix
++++ b/pkgs/applications/networking/p2p/magnetico/default.nix
+@@ -13,7 +13,7 @@ buildGoModule rec {
  
-+    strictDeps = true;
-+
-     disallowedReferences = lib.optional (!allowGoReference) go;
+   modSha256 = "1h9fij8mxlxfw7kxix00n10fkhkvmf8529fxbk1n30cxc1bs2szf";
  
-     passthru = passthru // { inherit go go-modules modSha256; };
+-  buildInputs = [ go-bindata ];
++  nativeBuildInputs = [ go-bindata ];
+   buildPhase = ''
+     make magneticow magneticod
+   '';
