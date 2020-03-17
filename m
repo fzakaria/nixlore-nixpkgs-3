@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/fetchgitlab: enable to pass private_token as an option
-Date: Tue, 17 Mar 2020 20:17:52 +0000
-Message-ID: <82804.c600276809@nixpkgs.nixlore.dev>
-In-Reply-To: <82804@nixpkgs.nixlore.dev>
-References: <82804@nixpkgs.nixlore.dev>
+Subject: Re: Current setup of IPFS_PATH is inconvenient.
+Date: Tue, 17 Mar 2020 20:19:32 +0000
+Message-ID: <82580.c600277567@nixpkgs.nixlore.dev>
+In-Reply-To: <82580@nixpkgs.nixlore.dev>
+References: <82580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82804#issuecomment-600276809
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82580#issuecomment-600277567
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This may put the token world readable in the corresponding .drv file.
+Yeah. that's what I would do. I'm wondering if there is a reason it wasn't done before.
