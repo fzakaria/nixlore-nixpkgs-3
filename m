@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorbis-tools: bump debian patchseries from -6 to -11.
-Date: Tue, 17 Mar 2020 09:35:34 +0000
-Message-ID: <82471.merged.1584437734@nixpkgs.nixlore.dev>
-In-Reply-To: <82471@nixpkgs.nixlore.dev>
-References: <82471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frp: 0.31.2 -> 0.32.0
+Date: Tue, 17 Mar 2020 13:12:19 +0000
+Message-ID: <82539.merged.1584450739@nixpkgs.nixlore.dev>
+In-Reply-To: <82539@nixpkgs.nixlore.dev>
+References: <82539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82471
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82539
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b489708077262bdd2cd2bb786ac53169a2f64e32.
+Merged into master as 8b488f2c580b23310e6b851e1fb94f521268fe56.
