@@ -1,25 +1,23 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidiarp: init at 0.6.5
-Date: Tue, 17 Mar 2020 18:20:07 +0000
-Message-ID: <82795.rc393880998@nixpkgs.nixlore.dev>
-In-Reply-To: <82795.rc393874101@nixpkgs.nixlore.dev>
-References: <82795@nixpkgs.nixlore.dev> <82795.rc393874101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Minor module improvements
+Date: Tue, 17 Mar 2020 18:21:26 +0000
+Message-ID: <82751.rc393881702@nixpkgs.nixlore.dev>
+In-Reply-To: <82751.rc393805214@nixpkgs.nixlore.dev>
+References: <82751@nixpkgs.nixlore.dev> <82751.rc393805214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82795#discussion_r393880998
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#discussion_r393881702
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/qmidiarp/default.nix b/pkgs/applications/audio/qmidiarp/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv
-> +, fetchgit
-> +, automake
-> +, autoreconfHook
-> +, lv2
-> +, pkg-config
-> +, qt5
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -410,7 +415,7 @@ rec {
+>      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+>      mergedValue =
+>        if isDefined then
+> -        foldl' (res: def:
+> +        foldl (res: def:
 
-I'm a little afraid of this becoming circular as I'm following advise from comments from an earlier PR.
+`res` didn't need to go through the fold. I've contributed a fix for the potential stack overflow resulting from `foldl`.
