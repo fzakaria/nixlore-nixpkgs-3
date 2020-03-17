@@ -1,15 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
-Date: Tue, 17 Mar 2020 14:57:09 +0000
-Message-ID: <82729.c600116964@nixpkgs.nixlore.dev>
-In-Reply-To: <82729@nixpkgs.nixlore.dev>
-References: <82729@nixpkgs.nixlore.dev>
+Subject: Re: smartd module notification emails report "lack of SMART capability"
+Date: Tue, 17 Mar 2020 15:05:00 +0000
+Message-ID: <82744.c600121165@nixpkgs.nixlore.dev>
+In-Reply-To: <82744@nixpkgs.nixlore.dev>
+References: <82744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-600116964
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82744#issuecomment-600121165
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, apparently Mesa OpenCL doesn't support Navi cards at all...
+CC: @oxij (from git blame, https://github.com/NixOS/nixpkgs/commit/2a9dbf36b3404ffc4d3ec3147e177c924b7b112a)
