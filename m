@@ -1,40 +1,51 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/26] php: Make mkExtension pass on additional args to mkDerivation
-Date: Tue, 17 Mar 2020 17:20:51 +0000
-Message-ID: <82794.patch.e50e9c9a9e68@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/26] phpPackages.exts.opcache: Fix build for PHP <7.4
+Date: Tue, 17 Mar 2020 17:20:52 +0000
+Message-ID: <82794.patch.1798dfba33b3@nixpkgs.nixlore.dev>
 In-Reply-To: <82794@nixpkgs.nixlore.dev>
 References: <82794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/e50e9c9a9e68a1e6f65efb7d85480ef2a0ebf2af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/1798dfba33b350d9f611b9fecba35901f93c126f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Older versions of PHP have a bug where header files are included in
+the wrong order. This is only an issue when compiling the opcache
+extension as a separate module, like we do.
 ---
- pkgs/top-level/php-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/php-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index bf83059747b8..a988c3b64880 100644
+index a988c3b64880..95a60a4f5281 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -716,7 +716,7 @@ let
-       , zendExtension ? false
-       , doCheck ? true
-       , ...
--    }: stdenv.mkDerivation {
-+    }@args: stdenv.mkDerivation (args // {
-       pname = "php-${name}";
- 
-       inherit (php) version src;
-@@ -748,7 +748,7 @@ let
-         mkdir -p $out/lib/php/extensions
-         cp modules/${name}.so $out/lib/php/extensions/${name}.so
-       '';
--    };
-+    });
- 
-     # This list contains build instructions for different modules that one may
-     # want to build.
+@@ -856,6 +856,25 @@ let
+       # odbc (7.4, 7.3, 7.2)
+       { name = "opcache";
+         buildInputs = [ pcre' ];
++        # HAVE_OPCACHE_FILE_CACHE is defined in config.h, which is
++        # included from ZendAccelerator.h, but ZendAccelerator.h is
++        # included after the ifdef...
++        patches = lib.optional (lib.versionOlder php.version "7.4") [
++          (pkgs.writeText "zend_file_cache_config.patch" ''
++            --- a/zend_file_cache.c
++            +++ b/zend_file_cache.c
++            @@ -27,9 +27,9 @@
++             #include "ext/standard/md5.h"
++             #endif
++
++            +#include "ZendAccelerator.h"
++             #ifdef HAVE_OPCACHE_FILE_CACHE
++
++            -#include "ZendAccelerator.h"
++             #include "zend_file_cache.h"
++             #include "zend_shared_alloc.h"
++             #include "zend_accelerator_util_funcs.h"
++          '') ];
+         zendExtension = true;
+         doCheck = !(lib.versionOlder php.version "7.4"); }
+       { name = "openssl";
