@@ -1,32 +1,81 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jbrout: remove broken package
-Date: Tue, 17 Mar 2020 08:11:06 +0000
-Message-ID: <82770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jbrout: remove broken package
+Date: Tue, 17 Mar 2020 08:11:07 +0000
+Message-ID: <82770.patch.97fb0072db07@nixpkgs.nixlore.dev>
+In-Reply-To: <82770@nixpkgs.nixlore.dev>
+References: <82770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82770/commits/97fb0072db07cc63459614e78028eaa97fd60c22
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This package is in disrepair: it links to a Google Code SVN, which is obviously no longer available. There does seem to be some work going on in upstream and forks, but it depends on an old broken version of pyexiv2. There are newer versions of pyexiv2, so that package can be fixed, but the newer versions of pyexiv2 only work with Python 3, and jbrout only works with Python 2.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82770
-base-commit: b8e76c49f4572d8d8c478fa4eb1dfd823ea1ed74
+ pkgs/applications/graphics/jbrout/default.nix | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 44 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/jbrout/default.nix
+
+diff --git a/pkgs/applications/graphics/jbrout/default.nix b/pkgs/applications/graphics/jbrout/default.nix
+deleted file mode 100644
+index 4eb7518cc102..000000000000
+--- a/pkgs/applications/graphics/jbrout/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ stdenv, fetchsvn, pythonPackages, makeWrapper, fbida, which }:
+-
+-let
+-  inherit (pythonPackages) python;
+-in pythonPackages.buildPythonApplication rec {
+-  pname = "jbrout";
+-  version = "338";
+-
+-  src = fetchsvn {
+-    url = "http://jbrout.googlecode.com/svn/trunk";
+-    rev = version;
+-    sha256 = "0257ni4vkxgd0qhs73fw5ppw1qpf11j8fgwsqc03b1k1yv3hk4hf";
+-  };
+-
+-  doCheck = false;
+-
+-  # XXX: patchPhase to avoid this
+-  #  File "/nix/store/vnyjxn6h3rbrn49m25yyw7i1chlxglhw-python-2.7.1/lib/python2.7/zipfile.py", line 348, in FileHeader
+-  #    len(filename), len(extra))
+-  #struct.error: ushort format requires 0 <= number <= USHRT_MAX
+-  patchPhase = ''
+-    find | xargs touch
+-
+-    substituteInPlace setup.py --replace "version=__version__" "version=baseVersion"
+-  '';
+-
+-  postInstall = ''
+-    mkdir $out/bin
+-    echo "python $out/${python.sitePackages}/jbrout/jbrout.py" > $out/bin/jbrout
+-    chmod +x $out/bin/jbrout
+-  '';
+-
+-  buildInputs = [ python makeWrapper which ];
+-  propagatedBuildInputs = with pythonPackages; [ pillow lxml pyGtkGlade pyexiv2 fbida ];
+-
+-  meta = {
+-    homepage = https://manatlan.com/jbrout/;
+-    description = "Photo manager";
+-    platforms = stdenv.lib.platforms.linux;
+-    license = stdenv.lib.licenses.gpl2Plus;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04597ad02aed..8cfea0835276 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20002,8 +20002,6 @@ in
+ 
+   josm = callPackage ../applications/misc/josm { };
+ 
+-  jbrout = callPackage ../applications/graphics/jbrout { };
+-
+   jwm = callPackage ../applications/window-managers/jwm { };
+ 
+   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
