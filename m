@@ -1,33 +1,25 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tomcat9: 9.0.21 -> 9.0.31
-Date: Tue, 17 Mar 2020 00:07:25 +0000
-Message-ID: <82761.patch.a27e86399c50@nixpkgs.nixlore.dev>
-In-Reply-To: <82761@nixpkgs.nixlore.dev>
-References: <82761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update 20.03 release notes regarding upower
+Date: Tue, 17 Mar 2020 00:09:16 +0000
+Message-ID: <82665.rc393377602@nixpkgs.nixlore.dev>
+In-Reply-To: <82665.rc392690265@nixpkgs.nixlore.dev>
+References: <82665@nixpkgs.nixlore.dev> <82665.rc392690265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82761/commits/a27e86399c505f3ae2faca5ec152e2bc6a38e109
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82665#discussion_r393377602
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46e7580f247341130432bf710b43e938b01db0c8)
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -100,7 +100,9 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+>     <listitem>
+>      <para>
+>      UPower's configuration is now managed by NixOS and can be customized
+> -    via <option>services.upower</option>.
+> +    via <option>services.upower</option>. Stand-alone usage of
+> +    <literal>UPower</literal> requires the enabled module instead
+> +    of just <xref linkend="opt-environment.systemPackages"/>.
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 8a8e4524c39f..3908db5ea71c 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -44,7 +44,7 @@ in {
- 
-   tomcat9 = common {
-     versionMajor = "9";
--    versionMinor = "0.21";
--    sha256 = "0nsylbqvky4pf3wpsx3a29b85lvwk91ay37mljk9636qffjj1vjh";
-+    versionMinor = "0.31";
-+    sha256 = "0hybcy280qhhp9if58xw0rmyyqz1m1bzby7qnwz3y2wc1y4is48v";
-   };
- }
+Updated accordingly.
