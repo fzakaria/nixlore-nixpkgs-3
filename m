@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "clkamp" <clkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: update ARM bootstrap tarballs
-Date: Tue, 17 Mar 2020 06:59:18 +0000
-Message-ID: <82051.c599908879@nixpkgs.nixlore.dev>
-In-Reply-To: <82051@nixpkgs.nixlore.dev>
-References: <82051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] http2tcp: init at 0.5
+Date: Tue, 17 Mar 2020 10:19:56 +0000
+Message-ID: <81895.rc393574282@nixpkgs.nixlore.dev>
+In-Reply-To: <81895.rc391142966@nixpkgs.nixlore.dev>
+References: <81895@nixpkgs.nixlore.dev> <81895.rc391142966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82051#issuecomment-599908879
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81895#discussion_r393574282
+X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this MR should be picked to `release-20.03`.  Any opinions?  @NixOS/nixos-release-managers  _New glibc is in there as well, so the bootstrap is surely broken in there._
+> diff --git a/pkgs/tools/networking/http2tcp/default.nix b/pkgs/tools/networking/http2tcp/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{bin,share/${pname}}
+> +    cp http2tcp* $out/bin
+> +    cp Protocol $out/share/${pname}/
+> +  '';
+
+I have changed it that way
