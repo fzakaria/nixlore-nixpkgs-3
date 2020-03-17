@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nixos-20.03] haskellPackages.hakyll-contrib-hyphenation: jailbreak
-Date: Tue, 17 Mar 2020 00:54:10 +0000
-Message-ID: <82703.merged.1584406450@nixpkgs.nixlore.dev>
-In-Reply-To: <82703@nixpkgs.nixlore.dev>
-References: <82703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [19.09] opensmtpd: mark as insecure due to CVE-2020-8794 / #80978
+Date: Tue, 17 Mar 2020 01:11:17 +0000
+Message-ID: <82765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82703
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82765
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as a8ec4936ae74eb67cc4ca8e264fc04253bf17e84.
+Security critical fix #80978 was never backported to 19.09. This marks the package as vulnerable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82765
+base-commit: 8d7fd7e3f40baf625d1d82bbb1d9818f576f3ce7
