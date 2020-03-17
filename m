@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document postgresql upgrade
-Date: Tue, 17 Mar 2020 19:14:25 +0000
-Message-ID: <82739.rc393911429@nixpkgs.nixlore.dev>
-In-Reply-To: <82739.patch.a723672c20f9@nixpkgs.nixlore.dev>
-References: <82739@nixpkgs.nixlore.dev> <82739.patch.a723672c20f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] PHP: Make the default package more sane
+Date: Tue, 17 Mar 2020 19:14:51 +0000
+Message-ID: <82794.rc393911650@nixpkgs.nixlore.dev>
+In-Reply-To: <82794.rc393903233@nixpkgs.nixlore.dev>
+References: <82794@nixpkgs.nixlore.dev> <82794.rc393903233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82739#discussion_r393911429
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794#discussion_r393911650
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-> @@ -63,25 +53,83 @@ Type "help" for help.
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -1,196 +1,111 @@
 > [...]
-> +      (pkgs.writeScriptBin "upgrade-pg-cluster" ''
-> +        set -x
-> +        export OLDDATA="${config.services.postgresql.dataDir}"
-> +        export NEWDATA="${newpg.dataDir}"
-> +        export OLDBIN="${config.services.postgresql.package}/bin"
-> +        export NEWBIN="${newpg.package}/bin"
+> -  , sodiumSupport ? (config.php.sodium or true) && (lib.versionAtLeast version "7.2")
+> -  , tidySupport ? (config.php.tidy or false)
+> -  , argon2Support ? (config.php.argon2 or true) && (lib.versionAtLeast version "7.2")
+> -  , libzipSupport ? (config.php.libzip or true) && (lib.versionAtLeast version "7.2")
+> -  , phpdbgSupport ? config.php.phpdbg or true
 > +
-> +        install -d -m 0700 -o postgres -g postgres "$NEWDATA"
+> +  # Build a minimal php
+> +  , minimalBuild ? config.php.minimal or false
 
-You may want to use `${config.service.postgresql.superUser}` here.
+We don't seem to have any doc at all for PHP... I looked into the language-frameworks directory and found python there for instance... And yeah. Nobody has even started a php document...
