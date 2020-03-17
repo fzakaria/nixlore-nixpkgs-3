@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] itstool: fix double-shebang issue on macOS
-Date: Tue, 17 Mar 2020 15:28:19 +0000
-Message-ID: <74942.c600133728@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2020 15:57:48 +0000
+Message-ID: <74942.r376172804@nixpkgs.nixlore.dev>
 In-Reply-To: <74942@nixpkgs.nixlore.dev>
 References: <74942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74942#issuecomment-600133728
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74942#pullrequestreview-376172804
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would just patching `newInterpreterLine` on Darwin to `@coreutils-or-wherever-env-is-on-mac@/bin/env -S $newPath $args` work? `-S` should split the arguments according to man page in [this answer](https://apple.stackexchange.com/questions/297533/does-macos-have-usr-bin-env) so it should work even with multiple arguments. cc @NixOS/darwin-maintainers
+Changes requested.
+
+There is a better fix for this using `wrapPython`:
+
+Please cherry-pick this commit instead: fa247de4d70015608f8f70a8192757da6595488f
