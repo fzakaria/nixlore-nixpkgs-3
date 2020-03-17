@@ -1,38 +1,23 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3.pkgs.rpy2: 3.2.5 -> 3.2.6
-Date: Tue, 17 Mar 2020 11:00:18 +0000
-Message-ID: <82773.patch.b8ed075c8757@nixpkgs.nixlore.dev>
-In-Reply-To: <82773@nixpkgs.nixlore.dev>
-References: <82773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
+Date: Tue, 17 Mar 2020 11:06:51 +0000
+Message-ID: <82729.rc393600024@nixpkgs.nixlore.dev>
+In-Reply-To: <82729.patch.a6fb16903b7c@nixpkgs.nixlore.dev>
+References: <82729@nixpkgs.nixlore.dev> <82729.patch.a6fb16903b7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82773/commits/b8ed075c87574e1510580b48d4888329c59d3a68
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#discussion_r393600024
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -52,7 +53,7 @@ stdenv.mkDerivation {
+>    #  ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
+>    patches = [
+>      ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
+> -    ./opencl-install-dir.patch
+> +    ./opencl.patch
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index af6f3c33b916..613e7af7d3a1 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -25,13 +25,13 @@
- }:
- 
- buildPythonPackage rec {
--    version = "3.2.5";
-+    version = "3.2.6";
-     pname = "rpy2";
- 
-     disabled = isPyPy;
-     src = fetchPypi {
-       inherit version pname;
--      sha256 = "0pnk363klic4smb3jnkm4lnh984c2cpqzawrg2j52hgy8k1bgyrk";
-+      sha256 = "1p990cqx3p2pd1rc9wn66m56wahaq8dlr88frz49vb7nv4zw4a8q";
-     };
- 
-     buildInputs = [
+this is missing :)
