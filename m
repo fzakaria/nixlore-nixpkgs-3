@@ -1,29 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
-Date: Tue, 17 Mar 2020 01:52:48 +0000
-Message-ID: <76180.rc393402324@nixpkgs.nixlore.dev>
-In-Reply-To: <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
-References: <76180@nixpkgs.nixlore.dev> <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2020 01:53:02 +0000
+Message-ID: <76180.r375689247@nixpkgs.nixlore.dev>
+In-Reply-To: <76180@nixpkgs.nixlore.dev>
+References: <76180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r393402324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#pullrequestreview-375689247
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    qtbase
-> +    libglvnd
-> +    stdenv.cc.cc.lib
-> +  ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp Linux_Pentablet_V1.3.0.0/Pentablet_Driver Linux_Pentablet_V1.3.0.0/config.xml $out/bin
-
-```suggestion
-    cp {Pentablet_Driver,config.xml} "$out"/bin
-```
+Please test your PR
