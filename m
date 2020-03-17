@@ -1,19 +1,35 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: add warning if work fail2ban without firewall
-Date: Tue, 17 Mar 2020 23:21:58 +0000
-Message-ID: <82801.c600347038@nixpkgs.nixlore.dev>
-In-Reply-To: <82801@nixpkgs.nixlore.dev>
-References: <82801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuplot_qt: fix on darwin
+Date: Tue, 17 Mar 2020 23:34:55 +0000
+Message-ID: <82815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82801#issuecomment-600347038
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82815
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In my opinion, #41422 is already fixed by PR #67931, and this assertion is not required anymore. 
+###### Motivation for this change
 
-It is probably a rare use-case to use fail2ban without `iptables` (and thus in turn without  `networking.firewall`), e.g. for plain logging purposes or with other actions like `nftables-allports`, `shorewall` or `cloudflare` (which are all alternative firewalls/approaches), but merging this PR would prohibit these usecases.
+Fix build [1] and use `wrapQtApp` to help with #65399 (Qt's `mkDerivation` doesn't seem to be enough in this case)
 
-In my opinion, it would make more sense as a warning or info, e.g. with [`lib.warn`](https://github.com/NixOS/nixpkgs/blob/master/lib/trivial.nix#L299). That way, uses who do not know about this interaction are warned, while the warning/info can be ignored when everything is fine.
+[1] https://hydra.nixos.org/job/nixpkgs/trunk/gnuplot_qt.x86_64-darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82815
+base-commit: 4a672de9e65e79f6b3bc7e1ffc09f55046b24633
