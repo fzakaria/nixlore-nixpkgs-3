@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gertty: init at 1.6.0
-Date: Sun, 15 Mar 2020 22:38:24 +0000
-Message-ID: <74998.r374840706@nixpkgs.nixlore.dev>
-In-Reply-To: <74998@nixpkgs.nixlore.dev>
-References: <74998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itstool: fix double-shebang issue on macOS
+Date: Tue, 17 Mar 2020 15:28:19 +0000
+Message-ID: <74942.c600133728@nixpkgs.nixlore.dev>
+In-Reply-To: <74942@nixpkgs.nixlore.dev>
+References: <74942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74998#pullrequestreview-374840706
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74942#issuecomment-600133728
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-the python package needs to follow python packaging guidelines: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#building-packages-and-applications
+Would just patching `newInterpreterLine` on Darwin to `@coreutils-or-wherever-env-is-on-mac@/bin/env -S $newPath $args` work? `-S` should split the arguments according to man page in [this answer](https://apple.stackexchange.com/questions/297533/does-macos-have-usr-bin-env) so it should work even with multiple arguments. cc @NixOS/darwin-maintainers
