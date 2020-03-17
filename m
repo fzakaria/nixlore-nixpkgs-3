@@ -1,31 +1,46 @@
-From: "talkara" <talkara@users.noreply.github.com>
+From: "Taito Horiuchi" <taito.horiuchi@relexsolutions.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/fetchgitlab: enable to pass private_token as an option
-Date: Tue, 17 Mar 2020 20:13:05 +0000
-Message-ID: <82804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/fetchgitlab: enable to pass private_token as an option
+Date: Tue, 17 Mar 2020 20:13:06 +0000
+Message-ID: <82804.patch.8d521654316a@nixpkgs.nixlore.dev>
+In-Reply-To: <82804@nixpkgs.nixlore.dev>
+References: <82804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82804/commits/8d521654316a077a96e16d33f6d19b94a26d3832
 X-GitHub-Login: talkara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82804
-base-commit: 5241e5a193f009bc8b1235904a8bc15cbe0e2c00
+ pkgs/build-support/fetchgitlab/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+index 6c4d52a05337..08c1b496d845 100644
+--- a/pkgs/build-support/fetchgitlab/default.nix
++++ b/pkgs/build-support/fetchgitlab/default.nix
+@@ -1,7 +1,7 @@
+ { fetchzip, lib }:
+ 
+ # gitlab example
+-{ owner, repo, rev, domain ? "gitlab.com", name ? "source", group ? null
++{ owner, repo, rev, domain ? "gitlab.com", name ? "source", group ? null, token ? null
+ , ... # For hash agility
+ } @ args:
+ 
+@@ -12,10 +12,11 @@ let
+     ((optional (group != null) group) ++ [ owner repo ]);
+ 
+   escapedSlug = replaceStrings ["." "/"] ["%2E" "%2F"] slug;
++  baseURL = "https://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${rev}";
++  url = if token == null then "${baseURL}" else "${baseURL}&private_token=${token}";
+ in
+ 
+ fetchzip ({
+-  inherit name;
+-  url = "https://${domain}/api/v4/projects/${escapedSlug}/repository/archive.tar.gz?sha=${rev}";
++  inherit name url;
+   meta.homepage = "https://${domain}/${slug}/";
+-} // removeAttrs args [ "domain" "owner" "group" "repo" "rev" ]) // { inherit rev; }
++} // removeAttrs args [ "domain" "owner" "group" "repo" "rev" "token" ]) // { inherit rev; }
