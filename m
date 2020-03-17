@@ -1,33 +1,15 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fail2ban: disable work fail2ban without firewall
-Date: Tue, 17 Mar 2020 19:26:09 +0000
-Message-ID: <82801.patch.c75398b10a23@nixpkgs.nixlore.dev>
-In-Reply-To: <82801@nixpkgs.nixlore.dev>
-References: <82801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_10: rc3 -> rc4 -> rc5, polly enabled by default
+Date: Tue, 17 Mar 2020 19:26:16 +0000
+Message-ID: <82781.c600255135@nixpkgs.nixlore.dev>
+In-Reply-To: <82781@nixpkgs.nixlore.dev>
+References: <82781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82801/commits/c75398b10a23fe19408026b455b20a1961af3917
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82781#issuecomment-600255135
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/fail2ban.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index cb748c93d24e..976b01fd10ee 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -216,6 +216,10 @@ in
- 
-   config = mkIf cfg.enable {
- 
-+    warnings = mkIf (config.networking.firewall.enable == false || config.networking.nftables.enable == false) [
-+      "fail2ban can not be used without a firewall"
-+    ];
-+
-     environment.systemPackages = [ cfg.package ];
- 
-     environment.etc = {
+I prepared #82785, but I guess your version is better. Please close mine, if so. My Darwin build is ongoing. I'll test your patch soon.
