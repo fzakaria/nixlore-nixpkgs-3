@@ -1,25 +1,27 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidiarp: init at 0.6.5
-Date: Tue, 17 Mar 2020 20:02:08 +0000
-Message-ID: <82795.rc393936274@nixpkgs.nixlore.dev>
-In-Reply-To: <82795.rc393874101@nixpkgs.nixlore.dev>
-References: <82795@nixpkgs.nixlore.dev> <82795.rc393874101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] PHP: Make the default package more sane
+Date: Tue, 17 Mar 2020 20:02:19 +0000
+Message-ID: <82794.rc393936369@nixpkgs.nixlore.dev>
+In-Reply-To: <82794.rc393902511@nixpkgs.nixlore.dev>
+References: <82794@nixpkgs.nixlore.dev> <82794.rc393902511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82795#discussion_r393936274
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794#discussion_r393936369
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/qmidiarp/default.nix b/pkgs/applications/audio/qmidiarp/default.nix
-> @@ -0,0 +1,43 @@
-> +{ stdenv
-> +, fetchgit
-> +, automake
-> +, autoreconfHook
-> +, lv2
-> +, pkg-config
-> +, qt5
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -86,6 +86,53 @@
+> [...]
+> +             gd
+> +             pdo_mysql
+> +             pdo_pgsql
+> +           ]; })
+> +         ];
+> +       </programlisting>
+> +
+> +       All native PHP extensions are available under <literal><![CDATA[phpPackages.exts.<name?>]]></literal>.
 
-Sure. Thanks very much for looking at this!
+There is not documentation for packages except for the package list and that is not linkable. Docbook has `<package>` element though.
