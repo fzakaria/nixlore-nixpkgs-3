@@ -1,31 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
-Date: Tue, 17 Mar 2020 18:39:24 +0000
-Message-ID: <82729.c600234320@nixpkgs.nixlore.dev>
-In-Reply-To: <82729@nixpkgs.nixlore.dev>
-References: <82729@nixpkgs.nixlore.dev>
+Subject: Re: Add python hook to enforce PEP420 namespace
+Date: Tue, 17 Mar 2020 18:40:37 +0000
+Message-ID: <82756.c600234913@nixpkgs.nixlore.dev>
+In-Reply-To: <82756@nixpkgs.nixlore.dev>
+References: <82756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-600234320
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82756#issuecomment-600234913
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that means that all the infrastructure works.  The OpenCL ICD loader can find the Mesa ICD and talk to the hardware.  It just can't compile any kernels, because some GPU-specific library files are missing.
-
-[Here](https://gist.github.com/athas/8a169f818eb768d8d5a588d4a4f1eaf4) is a small OpenCL test program that compiles and launches a kernel.  Compile with
-
-```
-$ nix-shell -p ocl-icd -p opencl-headers --run 'gcc rot13.c -o rot13 -lOpenCL'
-```
-
-and then run with
-
-```
-$ ./rot13
-```
-
-I don't expect it'll work on your machine.  It also doesn't work on my Vega 64, as the kernel launch hangs forever.  That's an improvement, though: Mesa OpenCL used to reboot my computer, even on non-NixOS distributions.
-
-The general buggyness of Mesa OpenCL is going to be an obstacle to testing this...
+it's to help clean up some namespace packages. For example, the google python packages don't build (past the first few root packages) because they are not able to import many google packages (it will import the `__init__.py` from protobuf or google.*, and fail to traverse to other packages), as a result there will be some `ImportError/ModuleError: google.auth could not be imported` and fail a lot of the packages. To have many directories traversed, they need to be PEP420 compliant, or else python will assume that it will be able to import the module from a given `__init__.py`
