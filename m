@@ -1,31 +1,37 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] documize-community: fix strict deps build
-Date: Tue, 17 Mar 2020 16:41:21 +0000
-Message-ID: <82787.patch.f288afefc107@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] imgproxy: fix strict deps build
+Date: Tue, 17 Mar 2020 16:41:22 +0000
+Message-ID: <82787.patch.f545f92f726f@nixpkgs.nixlore.dev>
 In-Reply-To: <82787@nixpkgs.nixlore.dev>
 References: <82787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82787/commits/f288afefc10773011ec188145f9c35bf77c3dde2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82787/commits/f545f92f726fe9aa674682f86edf40ab88cade50
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/documize-community/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/imgproxy/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
-index 0607902295a8..7780d900badf 100644
---- a/pkgs/servers/documize-community/default.nix
-+++ b/pkgs/servers/documize-community/default.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
+diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
+index be78e1aa8316..4cdfddcff6f4 100644
+--- a/pkgs/servers/imgproxy/default.nix
++++ b/pkgs/servers/imgproxy/default.nix
+@@ -13,11 +13,9 @@ buildGoModule rec {
  
-   modSha256 = "1z0v7n8klaxcqv7mvzf3jzgrp78zb4yiibx899ppk6i5qnj4xiv0";
+   modSha256 = "0kgd8lwcdns3skvd4bj4z85mq6hkk79mb0zzwky0wqxni8f73s6w";
  
--  buildInputs = [ go-bindata-assetfs go-bindata ];
-+  nativeBuildInputs = [ go-bindata go-bindata-assetfs ];
+-  buildInputs = [
+-    gobject-introspection
+-    pkg-config
+-    vips
+-  ];
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ gobject-introspection vips ];
  
-   subPackages = [ "edition/community.go" ];
- 
+   preBuild = ''
+     export CGO_LDFLAGS_ALLOW='-(s|w)'
