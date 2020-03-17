@@ -1,34 +1,70 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat-notify-send: init at 0.9
-Date: Tue, 17 Mar 2020 22:48:03 +0000
-Message-ID: <82814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-notify-send: init at 0.9
+Date: Tue, 17 Mar 2020 22:48:04 +0000
+Message-ID: <82814.patch.db2a2cb01aff@nixpkgs.nixlore.dev>
+In-Reply-To: <82814@nixpkgs.nixlore.dev>
+References: <82814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82814/commits/db2a2cb01aff0c0cc06cd78f7e25eb732b630d66
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Send desktop notifications from weechat via libnotify.
-
-https://github.com/s3rvac/weechat-notify-send
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82814
-base-commit: 11af562a96f22dde27d20dc23604bde43964dd2b
+ .../irc/weechat/scripts/default.nix           |  2 ++
+ .../scripts/weechat-notify-send/default.nix   | 31 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/networking/irc/weechat/scripts/weechat-notify-send/default.nix
+
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/default.nix b/pkgs/applications/networking/irc/weechat/scripts/default.nix
+index 0880a32af92f..6d228688607a 100644
+--- a/pkgs/applications/networking/irc/weechat/scripts/default.nix
++++ b/pkgs/applications/networking/irc/weechat/scripts/default.nix
+@@ -7,6 +7,8 @@
+ 
+   weechat-matrix = python3Packages.callPackage ./weechat-matrix { };
+ 
++  weechat-notify-send = python3Packages.callPackage ./weechat-notify-send { };
++
+   wee-slack = callPackage ./wee-slack { };
+ 
+   weechat-autosort = callPackage ./weechat-autosort { };
+diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-notify-send/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-notify-send/default.nix
+new file mode 100644
+index 000000000000..d219aa481cdb
+--- /dev/null
++++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-notify-send/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, libnotify }:
++
++stdenv.mkDerivation rec {
++  pname = "weechat-notify-send";
++  version = "0.9";
++
++  src = fetchFromGitHub {
++    owner = "s3rvac";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1693b7axm9ls5p7hm6kq6avddsisi491khr5irvswr5lpizvys6a";
++  };
++
++  passthru.scripts = [ "notify_send.py" ];
++
++  dontBuild = true;
++  doCheck = false;
++
++  installPhase = ''
++    install -D notify_send.py $out/share/notify_send.py
++    substituteInPlace $out/share/notify_send.py \
++      --replace "'notify-send'" "'${libnotify}/bin/notify-send'"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A WeeChat script that sends highlight and message notifications through notify-send";
++    homepage = "https://github.com/s3rvac/weechat-notify-srnd";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tobim ];
++  };
++}
