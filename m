@@ -1,27 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firewall: fix types in reverse path assertion
-Date: Tue, 17 Mar 2020 04:59:13 +0000
-Message-ID: <82767.rc393445600@nixpkgs.nixlore.dev>
-In-Reply-To: <82767.patch.e110f5ecc103@nixpkgs.nixlore.dev>
-References: <82767@nixpkgs.nixlore.dev> <82767.patch.e110f5ecc103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.5 -> 9.0.6
+Date: Tue, 17 Mar 2020 05:00:03 +0000
+Message-ID: <82754.c599878494@nixpkgs.nixlore.dev>
+In-Reply-To: <82754@nixpkgs.nixlore.dev>
+References: <82754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82767#discussion_r393445600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82754#issuecomment-599878494
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -546,7 +546,7 @@ in
->        options nf_conntrack nf_conntrack_helper=1
->      '';
->  
-> -    assertions = [ { assertion = cfg.checkReversePath -> kernelHasRPFilter;
-> +    assertions = [ { assertion = (cfg.checkReversePath != false) -> kernelHasRPFilter;
-
-Do you think it would be more readable to say?
-
-```suggestion
-    assertions = [ { assertion = cfg.checkReversePath == false || kernelHasRPFilter;
-```
+Are you happy with the email address you used for this commit? It does not appear to be linked to your GitHub account.
