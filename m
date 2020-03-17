@@ -1,61 +1,114 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] php: Re-introduce phpbase for builds of packages to reduce complexity
-Date: Tue, 17 Mar 2020 17:20:46 +0000
-Message-ID: <82794.patch.b05c0af37519@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] phpPackages.exts: Enable more extensions to build with PHP less than 7.4
+Date: Tue, 17 Mar 2020 17:20:47 +0000
+Message-ID: <82794.patch.5ddbd59259d3@nixpkgs.nixlore.dev>
 In-Reply-To: <82794@nixpkgs.nixlore.dev>
 References: <82794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/b05c0af375196a43f7ea20abc3a3291e4b9d33ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/5ddbd59259d35441a9998a9aac66358f934aa6b4
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 2 ++
- pkgs/top-level/all-packages.nix               | 8 ++++----
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/top-level/php-packages.nix | 35 +++++++++++++++++++--------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index fdcfe8668265..49dbc1d8b676 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -224,6 +224,8 @@ let
-     ] ++ lib.optionals (!stdenv.isDarwin) [ imap ]);
-   };
- in {
-+  inherit php74base php73base php72base;
-+
-   php74 = php74base.buildEnv defaultPhpExtensions;
-   php73 = php73base.buildEnv defaultPhpExtensions;
-   php72 = php72base.buildEnv defaultPhpExtensions;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e66a4280cca7..e5e87bedd0d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9464,20 +9464,20 @@ in
-   phpPackages = php74Packages;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index d7ca007407a9..a6287770b3b2 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -2,8 +2,7 @@
+ , bzip2, curl, libxml2, openssl, gmp, icu, oniguruma, libsodium, html-tidy
+ , libzip, zlib, pcre, pcre2, libxslt, aspell, openldap, cyrus_sasl, uwimap
+ , pam, libiconv, enchant1, libXpm, gd, libwebp, libjpeg, libpng, freetype
+-, libffi, freetds, postgresql, sqlite, recode, net-snmp, unixODBC, libedit
+-, readline
++, libffi, freetds, postgresql, sqlite, net-snmp, unixODBC, libedit, readline
+ }:
  
-   php72Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php72;
-+    php = php72base;
-   });
+ let
+@@ -804,6 +803,7 @@ let
+           "--with-zlib-dir=${zlib.dev}"
+           "--enable-gd-jis-conv"
+         ];
++        doCheck = false;
+         enable = lib.versionOlder php.version "7.4"; }
+       { name = "gettext";
+         buildInputs = [ gettext ];
+@@ -842,18 +842,21 @@ let
+         configureFlags = [ "--with-mysqli=mysqlnd" "--with-mysql-sock=/run/mysqld/mysqld.sock" ];
+         doCheck = false; }
+       { name = "mysqlnd";
+-        buildInputs = [ zlib openssl ];
++        buildInputs = [ zlib openssl ]
++          ++ lib.optional (lib.versionOlder php.version "7.4") [ openssl.dev ];
++        internalDeps = [ "openssl" ];
+         postPhpize = ''
+-          sed '/#include "php.h"/i\
++          sed -i '/#include "php.h"/i\
+           #ifdef HAVE_CONFIG_H\
+           #include "config.h"\
+-          #endif' php_mysqlnd.c > php_mysqlnd.c.tmp
+-
+-          mv php_mysqlnd.c.tmp php_mysqlnd.c
++          #endif' php_mysqlnd.c
+         ''; }
+       # oci8 (7.4, 7.3, 7.2)
+       # odbc (7.4, 7.3, 7.2)
+-      { name = "opcache"; buildInputs = [ pcre' ]; zendExtension = true; }
++      { name = "opcache";
++        buildInputs = [ pcre' ];
++        zendExtension = true;
++        doCheck = !(lib.versionOlder php.version "7.4"); }
+       { name = "openssl";
+         buildInputs = [ openssl ];
+         configureFlags = [ "--with-openssl" ];
+@@ -895,13 +898,10 @@ let
+         buildInputs = [ libedit readline ];
+         configureFlags = [ "--with-readline=${readline.dev}" ];
+         postPhpize = lib.optionalString (lib.versionOlder php.version "7.4") ''
+-          substituteInPlace configure --replace 'as_fn_error $? "Please reinstall libedit - I cannot find readline.h" "$LINENO" 5' ':' 
++          substituteInPlace configure --replace 'as_fn_error $? "Please reinstall libedit - I cannot find readline.h" "$LINENO" 5' ':'
+         '';
+         doCheck = false; }
+-      { name = "recode";
+-        configureFlags = [ "--with-recode=${recode}" ];
+-        # Removed in php 7.4.
+-        enable = lib.versionOlder php.version "7.4"; }
++      # recode (7.3, 7.2)
+       { name = "session"; }
+       { name = "shmop"; }
+       { name = "simplexml";
+@@ -931,6 +931,7 @@ let
+       { name = "tokenizer"; }
+       { name = "wddx";
+         buildInputs = [ libxml2 ];
++        internalDeps = [ "session" ];
+         configureFlags = [ "--enable-wddx" "--with-libxml-dir=${libxml2.dev}" ];
+         # Removed in php 7.4.
+         enable = lib.versionOlder php.version "7.4"; }
+@@ -955,7 +956,10 @@ let
+         configureFlags = [ "--enable-xmlwriter" ]
+           # Required to build on darwin.
+           ++ lib.optional (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ]; }
+-      { name = "xsl"; buildInputs = [ libxslt libxml2 ]; configureFlags = [ "--with-xsl=${libxslt.dev}" ]; }
++      { name = "xsl";
++        buildInputs = [ libxslt libxml2 ];
++        doCheck = !(lib.versionOlder php.version "7.4");
++        configureFlags = [ "--with-xsl=${libxslt.dev}" ]; }
+       { name = "zend_test"; }
+       { name = "zip";
+         buildInputs = [ libzip pcre' ];
+@@ -965,7 +969,8 @@ let
+         doCheck = false; }
+       { name = "zlib";
+         buildInputs = [ zlib ];
+-        configureFlags = [ "--with-zlib" ]; }
++        configureFlags = [ "--with-zlib" ]
++          ++ lib.optional (lib.versionOlder php.version "7.4") [ "--with-zlib-dir=${zlib.dev}" ]; }
+     ];
  
-   php73Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php73;
-+    php = php73base;
-   });
- 
-   php74Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php74;
-+    php = php74base;
-   });
- 
-   inherit (callPackages ../development/interpreters/php {
-     stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
--  }) php74 php73 php72;
-+  }) php74 php73 php72 php74base php73base php72base;
- 
-   picoc = callPackage ../development/interpreters/picoc {};
- 
+     # Convert the list of attrs:
