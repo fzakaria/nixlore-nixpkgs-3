@@ -1,30 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyexiv2: 0.3.2 -> 2.1.0
-Date: Tue, 17 Mar 2020 23:51:39 +0000
-Message-ID: <82771.rc394035221@nixpkgs.nixlore.dev>
-In-Reply-To: <82771.patch.2e660b086636@nixpkgs.nixlore.dev>
-References: <82771@nixpkgs.nixlore.dev> <82771.patch.2e660b086636@nixpkgs.nixlore.dev>
+Subject: Re: smartd module notification emails report "lack of SMART capability"
+Date: Tue, 17 Mar 2020 23:56:50 +0000
+Message-ID: <82744.c600356619@nixpkgs.nixlore.dev>
+In-Reply-To: <82744@nixpkgs.nixlore.dev>
+References: <82744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82771#discussion_r394035221
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82744#issuecomment-600356619
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyexiv2/default.nix b/pkgs/development/python-modules/pyexiv2/default.nix
-> @@ -1,28 +1,46 @@
-> [...]
-> +    # XXX: pyexiv2 needs libexiv2 in its own library directory.
-> +    ln -sf "${exiv2.out}/lib/libexiv2.so" "./pyexiv2/lib/libexiv2.so"
-> +  '';
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
-> +    description = "Python bindings for exiv2, for reading/writing EXIF data.";
-> +    homepage = https://github.com/LeoHsiao1/pyexiv2/;
+Apparently the value of `$SMARTD_DEVICETYPE` is sometimes wrong: the smartd log contains `Device: /dev/sdd, type changed from 'scsi' to 'sat'`, but `$SMARTD_DEVICETYPE` is set to `scsi` instead of `sat` in the notification script, which leads to the incorrect status to be reported.
 
-rfc 45
-```suggestion
-    homepage = "https://github.com/LeoHsiao1/pyexiv2";
-```
+Upstream issue: https://github.com/smartmontools/smartmontools/issues/52
