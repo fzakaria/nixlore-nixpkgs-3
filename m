@@ -1,22 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
-Date: Tue, 17 Mar 2020 04:48:49 +0000
-Message-ID: <82634.rc393443218@nixpkgs.nixlore.dev>
-In-Reply-To: <82634.rc393438554@nixpkgs.nixlore.dev>
-References: <82634@nixpkgs.nixlore.dev> <82634.rc393438554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall: fix types in reverse path assertion
+Date: Tue, 17 Mar 2020 04:59:13 +0000
+Message-ID: <82767.rc393445600@nixpkgs.nixlore.dev>
+In-Reply-To: <82767.patch.e110f5ecc103@nixpkgs.nixlore.dev>
+References: <82767@nixpkgs.nixlore.dev> <82767.patch.e110f5ecc103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r393443218
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82767#discussion_r393445600
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/update.sh b/pkgs/applications/science/electronics/kicad/update.sh
-> @@ -175,6 +175,13 @@ done
->  printf "}\n"
->  } > "${tmp}"
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -546,7 +546,7 @@ in
+>        options nf_conntrack nf_conntrack_helper=1
+>      '';
 >  
-> +grep "\"\"" "${tmp}"
+> -    assertions = [ { assertion = cfg.checkReversePath -> kernelHasRPFilter;
+> +    assertions = [ { assertion = (cfg.checkReversePath != false) -> kernelHasRPFilter;
 
-Of course, `set -e` would not know that there is disk involved, so it won't provide informative error messages by itself. The point of using it is that shell scripts fail for other reasons and they better be failing immediately whenever something unexpected occurs.
+Do you think it would be more readable to say?
+
+```suggestion
+    assertions = [ { assertion = cfg.checkReversePath == false || kernelHasRPFilter;
+```
