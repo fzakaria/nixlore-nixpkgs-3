@@ -1,60 +1,38 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: binutils override withAllTargets does not work
-Date: Tue, 17 Mar 2020 17:13:13 +0000
-Message-ID: <82792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] openssl: 1.1.1d -> 1.1.1e
+Date: Tue, 17 Mar 2020 17:14:14 +0000
+Message-ID: <82793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82792
-X-GitHub-Login: parthy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82793
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I am trying to get binutils to support all targets by overriding the withAllTargets argument. But I get the following error message:
-```
-error: anonymous function at /nix/store/5w02kc6nw8xybgfy4n787ssks3a88c5i-nixpkgs-20.03pre211462.0c960262d15/nixpkgs/pkgs/build-support/fetchurl/boot.nix:5:1 called with unexpected argument 'meta', at /nix/store/5w02kc6nw8xybgfy4n787ssks3a88c5i-nixpkgs-20.03pre211462.0c960262d15/nixpkgs/pkgs/build-support/fetchpatch/default.nix:14:1
-(use '--show-trace' to show detailed location information)
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Create shell.nix:
-```
-{
-  pkgs ? import <nixpkgs> {},
-}:
+###### Motivation for this change
 
-pkgs.mkShell {
-  nativeBuildInputs = [ (pkgs.binutils-unwrapped.override { withAllTargets = true; }) ];
-}
-```
-2. Execute nix-shell
+a "Low severity" [0] security issue:
 
-**Expected behavior**
-A shell environment containing binutils with all targets enabled.
+> Fixed an overflow bug in the x64_64 Montgomery squaring procedure used
+> in exponentiation with 512-bit moduli (CVE-2019-1551)
 
-**Additional context**
-The higher-level goal is to obtain a version of `objcopy` that supports `pe-i386` and `pe-x86-64` targets. I need to copy a 32-bit PE object file to a 64-bit one. If there is a better way to accomplish this goal, I'd appreciate guidance.
+[0] https://www.openssl.org/news/vulnerabilities.html#y2019
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.15.0-76-generic, Ubuntu, 18.04.4 LTS (Bionic Beaver)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(parthy): `"nixpkgs-20.03pre211462.0c960262d15"`
- - nixpkgs: `/home/parthy/.nix-defexpr/channels/nixpkgs`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82792
+GitHub: https://github.com/NixOS/nixpkgs/pull/82793
+base-commit: feb386f6ebc1931cb1cf22b2747103fad942d4f0
