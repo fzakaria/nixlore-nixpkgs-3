@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-pandoc: fix startup
-Date: Tue, 17 Mar 2020 22:24:39 +0000
-Message-ID: <82810.merged.1584483879@nixpkgs.nixlore.dev>
-In-Reply-To: <82810@nixpkgs.nixlore.dev>
-References: <82810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matrix-nio: 0.8.0 -> 0.9.0
+Date: Tue, 17 Mar 2020 22:39:24 +0000
+Message-ID: <82809.r376453688@nixpkgs.nixlore.dev>
+In-Reply-To: <82809@nixpkgs.nixlore.dev>
+References: <82809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82810
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82809#pullrequestreview-376453688
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8a67fd37b00ba43afb7def0fdcde1e141c8e9a3.
+Approved.
+
+Reviewed-by: tilpner <tilpner@users.noreply.github.com>
