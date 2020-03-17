@@ -1,23 +1,27 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Tue, 17 Mar 2020 10:36:55 +0000
-Message-ID: <82753.rc393583980@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.rc393453900@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.rc393453900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
+Date: Tue, 17 Mar 2020 10:44:22 +0000
+Message-ID: <82584.rc393588098@nixpkgs.nixlore.dev>
+In-Reply-To: <82584.rc392658144@nixpkgs.nixlore.dev>
+References: <82584@nixpkgs.nixlore.dev> <82584.rc392658144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r393583980
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r393588098
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
-> @@ -0,0 +1,43 @@
-> +{
-> +  stdenv
-> +, fetchzip
-> +, php
-> +}:
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -35,7 +44,25 @@ in
+> [...]
+> +          let
+> +            # Settings extracted from the upstream example
+> +            exampleSettings = builtins.fromJSON (
+> +              builtins.readFile (
+> +                pkgs.runCommand "example-dnscrypt-proxy.json" {} ''
+> +                  ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > $out
+> +                ''
+> +              )
 
-fix the style
+Do you mean that we should merge the TOML files directly instead of updating attrsets?
