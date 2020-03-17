@@ -1,39 +1,15 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
-Date: Tue, 17 Mar 2020 14:27:12 +0000
-Message-ID: <82729.c600101086@nixpkgs.nixlore.dev>
-In-Reply-To: <82729@nixpkgs.nixlore.dev>
-References: <82729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brial: 1.2.7 -> 1.2.8
+Date: Tue, 17 Mar 2020 14:28:44 +0000
+Message-ID: <82766.c600101921@nixpkgs.nixlore.dev>
+In-Reply-To: <82766@nixpkgs.nixlore.dev>
+References: <82766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-600101086
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82766#issuecomment-600101921
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you can install it in you system by using the (internal) opengl.package option. Alternatively, add it to opengl.extraPackages if you only want to test openCL.
-
-Thanks for the tips, @rnhmjoj! This works for me with a 5700XT:
-```nix
-{
-hardware.opengl = let
-    opencl_pr = import (builtins.fetchTarball {
-        name = "opencl_pr";
-        url = "https://github.com/athas/nixpkgs/archive/f92a2a9b69eba9909d25ffaab6ded4d6f0f4efad.tar.gz";
-    }) { };
-in {
-    enable = true;
-    driSupport32Bit = true;
-    package = opencl_pr.mesa.drivers;
-    extraPackages = [ opencl_pr.mesa ];
-};
-}
-```
-`clinfo` output looks good, but it also contains
-```console
-=== CL_PROGRAM_BUILD_LOG ===
-fatal error: cannot open file '/nix/store/l81x3yfwahahhxmfk4wbg2ki025v451p-libclc-2019-06-09/lib/clc/gfx1010-amdgcn-mesa-mesa3d.bc': No such file or directory
-  Preferred work group size multiple              <getWGsizes:1200: create kernel : error -46>
-```
-Not sure if I should worry about that.
+Tests pass locally. The ofBorg failures seem to be timeouts, but it's [weird](https://logs.nix.samueldr.com/nixos-dev/2020-03-17#3188107;) that they are not indicated as timeouts. Need to keep an eye on that.
