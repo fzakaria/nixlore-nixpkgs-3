@@ -1,15 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-instrument: Init at 0.0.7
-Date: Mon, 16 Mar 2020 23:54:25 +0000
-Message-ID: <82746.merged.1584402865@nixpkgs.nixlore.dev>
-In-Reply-To: <82746@nixpkgs.nixlore.dev>
-References: <82746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] retroarch: 1.8.1 -> 1.8.5
+Date: Tue, 17 Mar 2020 00:01:53 +0000
+Message-ID: <82633.rc393375677@nixpkgs.nixlore.dev>
+In-Reply-To: <82633.rc393363054@nixpkgs.nixlore.dev>
+References: <82633@nixpkgs.nixlore.dev> <82633.rc393363054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82746
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82633#discussion_r393375677
+X-GitHub-Login: kolbycrouch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5dda83d915888cca1fba02bc078fc50f5b11309.
+> diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+> @@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  configureFlags = if stdenv.isLinux then [ "--enable-kms" ] else "";
+> +  configureFlags = stdenv.lib.optionals stdenv.isLinux [ "--enable-kms" "--enable-egl" ];
+
+I thought that it didn't pick it up when I tested it on aarch64. Maybe it does though. I'm still afraid to change anything until I understand why the check is failing, if it matters.
