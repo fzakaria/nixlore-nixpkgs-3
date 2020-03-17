@@ -1,33 +1,39 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rethinkdb: 2.3.6 -> 2.3.7
-Date: Tue, 17 Mar 2020 16:55:39 +0000
-Message-ID: <82788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.rethinkdb: fix build
+Date: Tue, 17 Mar 2020 16:55:40 +0000
+Message-ID: <82788.patch.c66bddf13128@nixpkgs.nixlore.dev>
+In-Reply-To: <82788@nixpkgs.nixlore.dev>
+References: <82788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82788/commits/c66bddf13128b6e725381d65e2806924d9cc165f
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Making this package work. Not upgrading to 2.4.0 because I have no idea how to make 2.4.0 work with Nix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82788
-base-commit: 7806df1e5f5d49864d917497a4cd2f5ec1a359f8
+ pkgs/development/python-modules/rethinkdb/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/rethinkdb/default.nix b/pkgs/development/python-modules/rethinkdb/default.nix
+index 7eea5d2c39fc..416b3a5181c9 100644
+--- a/pkgs/development/python-modules/rethinkdb/default.nix
++++ b/pkgs/development/python-modules/rethinkdb/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, six
+ }:
+ 
+ buildPythonPackage rec {
+@@ -12,6 +13,8 @@ buildPythonPackage rec {
+     sha256 = "e1c1f8ad93bc1c6f2aaa73afc333c57d505d8cc08c437d78a5c1eb8dc4b7e8c2";
+   };
+ 
++  propagatedBuildInputs = [ six ];
++
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
