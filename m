@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tintin: 2.02.01 -> 2.02.02
-Date: Tue, 17 Mar 2020 13:06:22 +0000
-Message-ID: <82726.merged.1584450382@nixpkgs.nixlore.dev>
-In-Reply-To: <82726@nixpkgs.nixlore.dev>
-References: <82726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elmi-to-json: 1.2.0 -> 1.3.0
+Date: Tue, 17 Mar 2020 13:06:28 +0000
+Message-ID: <82778.c600060275@nixpkgs.nixlore.dev>
+In-Reply-To: <82778@nixpkgs.nixlore.dev>
+References: <82778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82726
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82778#issuecomment-600060275
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cddbcd75dcd6c2eccb876c27bfd7994702b28c72.
+@GrahamcOfBorg build elmPackages.elmi-to-json elmPackages.elm-test
