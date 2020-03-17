@@ -1,30 +1,15 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rethinkdb: disable for aarch64-linux
-Date: Tue, 17 Mar 2020 16:55:42 +0000
-Message-ID: <82788.patch.7b1503ed6121@nixpkgs.nixlore.dev>
-In-Reply-To: <82788@nixpkgs.nixlore.dev>
-References: <82788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.5 -> 9.0.6
+Date: Tue, 17 Mar 2020 16:58:01 +0000
+Message-ID: <82754.merged.1584464281@nixpkgs.nixlore.dev>
+In-Reply-To: <82754@nixpkgs.nixlore.dev>
+References: <82754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82788/commits/7b1503ed6121d4b6f9a855933de72a1adcdbafca
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82754
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/rethinkdb/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/servers/nosql/rethinkdb/default.nix b/pkgs/servers/nosql/rethinkdb/default.nix
-index a56692cf1d5a..39154b5edaeb 100644
---- a/pkgs/servers/nosql/rethinkdb/default.nix
-+++ b/pkgs/servers/nosql/rethinkdb/default.nix
-@@ -54,5 +54,7 @@ stdenv.mkDerivation rec {
-     license     = stdenv.lib.licenses.asl20;
-     platforms   = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ thoughtpolice bluescreen303 ];
-+    # causes "unsupported architecture" error
-+    badPlatforms = [ "aarch64-linux" ];
-   };
- }
+Merged into master as 7806df1e5f5d49864d917497a4cd2f5ec1a359f8.
