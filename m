@@ -1,23 +1,15 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
-Date: Tue, 17 Mar 2020 12:46:15 +0000
-Message-ID: <82729.rc393652167@nixpkgs.nixlore.dev>
-In-Reply-To: <82729.rc393600024@nixpkgs.nixlore.dev>
-References: <82729@nixpkgs.nixlore.dev> <82729.rc393600024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opensmtpd: 6.4.2p1 -> 6.6.4p1 [backport 19.09]
+Date: Tue, 17 Mar 2020 13:04:06 +0000
+Message-ID: <82775.merged.1584450246@nixpkgs.nixlore.dev>
+In-Reply-To: <82775@nixpkgs.nixlore.dev>
+References: <82775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#discussion_r393652167
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82775
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -52,7 +53,7 @@ stdenv.mkDerivation {
->    #  ~35 MB in $drivers; watch https://launchpad.net/ubuntu/+source/mesa/+changelog
->    patches = [
->      ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
-> -    ./opencl-install-dir.patch
-> +    ./opencl.patch
-
-Oops.
+Merged into release-19.09 as bf7c0f0461e047bec108a5c5d5d1b144289a65ba.
