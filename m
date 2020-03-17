@@ -1,24 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender: add OpenImageDenoise support
-Date: Tue, 17 Mar 2020 05:33:14 +0000
-Message-ID: <82736.rc393453027@nixpkgs.nixlore.dev>
-In-Reply-To: <82736.patch.2cc3a34d4a8e@nixpkgs.nixlore.dev>
-References: <82736@nixpkgs.nixlore.dev> <82736.patch.2cc3a34d4a8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
+Date: Tue, 17 Mar 2020 05:35:35 +0000
+Message-ID: <82753.c599886689@nixpkgs.nixlore.dev>
+In-Reply-To: <82753@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82736#discussion_r393453027
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#issuecomment-599886689
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openimagedenoise/default.nix b/pkgs/development/libraries/openimagedenoise/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, cmake, tbb, git, python }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "openimagedenoise";
-
-```suggestion
-  pname = "openimagedenoise";
-```
+We can merge the package first, without a module. It can still be useful to people who write their own configuration (non-reusable modules), or even to people who don’t run NixOS.
