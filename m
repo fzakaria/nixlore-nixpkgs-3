@@ -1,27 +1,52 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] libnma: init at 1.8.28
-Date: Tue, 17 Mar 2020 00:09:30 +0000
-Message-ID: <82699.rc393377657@nixpkgs.nixlore.dev>
-In-Reply-To: <82699.rc392755811@nixpkgs.nixlore.dev>
-References: <82699@nixpkgs.nixlore.dev> <82699.rc392755811@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2020 00:10:02 +0000
+Message-ID: <82699.rc393377766@nixpkgs.nixlore.dev>
+In-Reply-To: <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
+References: <82699@nixpkgs.nixlore.dev> <82699.patch.2b77be7cd7c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r393377657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82699#discussion_r393377766
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/networking/network-manager/libnma/default.nix b/pkgs/tools/networking/network-manager/libnma/default.nix
-> @@ -0,0 +1,79 @@
+> @@ -0,0 +1,90 @@
 > [...]
-> +  postPatch = ''
-> +    substituteInPlace src/nma-ws/nma-eap.c --subst-var-by NM_APPLET_GSETTINGS ${glib.makeSchemaPath "$lib" "${pname}-${version}"}
-> +  '';
+> +  version = "1.8.28";
 > +
-> +  passthru = {
-> +    updateScript = gnome3.updateScript {
-> +      packageName = pname;
-> +      attrPath = "networkmanagerapplet";
+> +  src = fetchurl {
+> +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+> +    sha256 = "09mp6k0hfam1vyyv9kcd8j4gb2r58i05ipx2nswb58ris599bxja";
+> +  };
+> +
+> +  mesonFlags = [
 
-This should still be removed.
+Though maybe we could follow the traditional order as per https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887:
+
+```
+pname
+version
+
+outputs
+
+src
+
+patches
+
+nativeBuildInputs
+
+buildInputs
+
+mesonFlags
+
+postPatch
+
+postInstall
+
+passthru
+
+meta
+```
