@@ -1,13 +1,13 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.muffin: init at 4.4.2
-Date: Tue, 17 Mar 2020 11:40:21 +0000
-Message-ID: <78117.rc393617402@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2020 11:43:11 +0000
+Message-ID: <78117.rc393618815@nixpkgs.nixlore.dev>
 In-Reply-To: <78117.rc393058448@nixpkgs.nixlore.dev>
 References: <78117@nixpkgs.nixlore.dev> <78117.rc393058448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78117#discussion_r393617402
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78117#discussion_r393618815
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  preAutoreconf = "NOCONFIGURE=1 ./autogen.sh";
 
-does autoreconf hook add any flags to autotools? otherwise those (like destination for installing or whatever) would be missed (unless that's fully handled by configure phase)
+`autoreconfHook` just runs `autoreconf`, just like `autogen.sh`:
+
+https://github.com/NixOS/nixpkgs/blob/4ad4523600c293a03ca2d51b1bee61e83170de90/pkgs/build-support/setup-hooks/autoreconf.sh#L5
+
+The flags are indeed passed in `configurePhase`.
