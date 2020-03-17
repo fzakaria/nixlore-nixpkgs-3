@@ -1,111 +1,35 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.binary-strict: 0.4.8.4 -> 0.4.8.5
-Date: Tue, 17 Mar 2020 13:55:09 +0000
-Message-ID: <82780.patch.8583ad142560@nixpkgs.nixlore.dev>
-In-Reply-To: <82780@nixpkgs.nixlore.dev>
-References: <82780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] llvmPackages_10: rc3 -> rc4 -> rc5, polly enabled by default
+Date: Tue, 17 Mar 2020 13:55:51 +0000
+Message-ID: <82781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82780/commits/8583ad1425603669e31953447296d0b01f6187bd
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82781
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build, also of
+###### Motivation for this change
+ *  rc4 was released.
+ *  No reason to keep two separate llvm-version, since polly needs to be enabled to use during compilation (size difference 26MB or ~10% for llvm, but only one llvm and clang is build instead of two). Originally this was done to defer rebuilds (see ed60483257b62c32b5b58c6e91c9c8cd586f77d0)
 
-- eths-rlp
-- vorbiscomment
-- webify
+###### Things done
+ *  Updated hashed and version (rc3 -> rc4).
+ *  removed non polly build
 
-which depend on binary-strict. Everything else that depends on
-binary-strict remains broken, so this commit shouldn't break anything
-that wasn't broken yet.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../haskell-modules/configuration-hackage2nix.yaml   |  4 ----
- .../development/haskell-modules/hackage-packages.nix | 12 ++----------
- 2 files changed, 2 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f95b6efe1988..45c5fe9e7188 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -3238,7 +3238,6 @@ broken-packages:
-   - binary-protocol
-   - binary-protocol-zmq
-   - binary-streams
--  - binary-strict
-   - binary-typed
-   - bind-marshal
-   - binding-gtk
-@@ -4562,7 +4561,6 @@ broken-packages:
-   - ethereum-analyzer-webui
-   - ethereum-client-haskell
-   - ethereum-merkle-patricia-db
--  - eths-rlp
-   - euler-tour-tree
-   - euphoria
-   - eurofxref
-@@ -10105,7 +10103,6 @@ broken-packages:
-   - vk-aws-route53
-   - VKHS
-   - voicebase
--  - vorbiscomment
-   - vowpal-utils
-   - voyeur
-   - vpq
-@@ -10208,7 +10205,6 @@ broken-packages:
-   - webdriver-w3c
-   - WeberLogic
-   - webfinger-client
--  - webify
-   - webkit-javascriptcore
-   - Webrexp
-   - webserver
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 93f2790000cd..309fdd479e2c 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -38912,13 +38912,11 @@ self: {
-     ({ mkDerivation, array, base, bytestring, mtl }:
-      mkDerivation {
-        pname = "binary-strict";
--       version = "0.4.8.4";
--       sha256 = "07b62k4vqdxwaa8fp3zy2xgzc8j1wgzjh04jij2dabk0329flham";
-+       version = "0.4.8.5";
-+       sha256 = "1m1r6dnvnj5ghvhb2wsh5sczvqx500xyh2f8qs1j1ddzn70bb6wp";
-        libraryHaskellDepends = [ array base bytestring mtl ];
-        description = "Binary deserialisation using strict ByteStrings";
-        license = stdenv.lib.licenses.bsd3;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "binary-tagged" = callPackage
-@@ -80804,8 +80802,6 @@ self: {
-        ];
-        description = "Ethereum Recursive Length Prefix Encoding";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "ety" = callPackage
-@@ -257899,8 +257895,6 @@ self: {
-        ];
-        description = "Reading of Vorbis comments from Ogg Vorbis files";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "vowpal-utils" = callPackage
-@@ -261508,8 +261502,6 @@ self: {
-        ];
-        description = "webfont generator";
-        license = stdenv.lib.licenses.mit;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "webkit" = callPackage
+GitHub: https://github.com/NixOS/nixpkgs/pull/82781
+base-commit: d57719b5b670320762ea17ad95e137b8ba98e936
