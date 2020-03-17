@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sane-airscan: init at 0.9.17
-Date: Tue, 17 Mar 2020 12:36:46 +0000
-Message-ID: <82267.rc393647007@nixpkgs.nixlore.dev>
-In-Reply-To: <82267.patch.af7de69849e1@nixpkgs.nixlore.dev>
-References: <82267@nixpkgs.nixlore.dev> <82267.patch.af7de69849e1@nixpkgs.nixlore.dev>
+Date: Tue, 17 Mar 2020 13:17:30 +0000
+Message-ID: <82267.rc393670773@nixpkgs.nixlore.dev>
+In-Reply-To: <82267.rc393647007@nixpkgs.nixlore.dev>
+References: <82267@nixpkgs.nixlore.dev> <82267.rc393647007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82267#discussion_r393647007
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82267#discussion_r393670773
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  fixupPhase = ''
 
-Avoid overriding phases. Instead, use `preFixup` or `postFixup`.
+Thanks, missed that.
