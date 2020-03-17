@@ -1,44 +1,33 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-pandoc: fix startup
-Date: Tue, 17 Mar 2020 22:06:26 +0000
-Message-ID: <82810.patch.880f5a612516@nixpkgs.nixlore.dev>
-In-Reply-To: <82810@nixpkgs.nixlore.dev>
-References: <82810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conmon: 2.0.12 -> 2.0.13
+Date: Tue, 17 Mar 2020 22:20:12 +0000
+Message-ID: <82811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82810/commits/880f5a61251647d7dcb52c04e37062bd23d0202a
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82811
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+https://github.com/containers/conmon/releases/tag/v2.0.13
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index e4710e27193c..a8bf2f56b2af 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -112,6 +112,21 @@ self: super: {
-     '';
-   });
- 
-+  vim-pandoc = super.vim-pandoc.overrideAttrs(old: {
-+    patches = (super.patches or []) ++ [
-+      # Fix a failure on startup, which breaks the rplugin manifest generation
-+      # https://github.com/vim-pandoc/vim-pandoc/pull/363#issuecomment-599080366
-+      (fetchpatch {
-+        name = "fix-fdetect.patch";
-+        url = "https://github.com/vim-pandoc/vim-pandoc/commit/da4c0b0325c1bfad20f7cfd15abb53943fe22fc4.patch";
-+        revert = true;
-+        # For some reason that part was already reverted upstream.
-+        excludes = ["ftdetect/pandoc.vim"];
-+        sha256 = "10nykgsqpxx5hlagk83khjl8p58zx7z3bcryzinv5vv52wlqkq5p";
-+      })
-+    ];
-+  });
-+
-   clighter8 = super.clighter8.overrideAttrs(old: {
-     preFixup = ''
-       sed "/^let g:clighter8_libclang_path/s|')$|${llvmPackages.clang.cc.lib}/lib/libclang.so')|" \
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82811
+base-commit: 2ef42e07fd5a178a73da7f67d69e687b48163729
