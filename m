@@ -1,25 +1,32 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document postgresql upgrade
-Date: Tue, 17 Mar 2020 19:21:16 +0000
-Message-ID: <82739.rc393914923@nixpkgs.nixlore.dev>
-In-Reply-To: <82739.rc393910149@nixpkgs.nixlore.dev>
-References: <82739@nixpkgs.nixlore.dev> <82739.rc393910149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fail2ban: add warning if work fail2ban without firewall
+Date: Tue, 17 Mar 2020 19:26:08 +0000
+Message-ID: <82801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82739#discussion_r393914923
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82801
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-> @@ -51,9 +43,7 @@ Type "help" for help.
->  -->
-> 
->    <para>
-> -   By default, PostgreSQL stores its databases in
-> -   <filename>/var/lib/postgresql/$psqlSchema</filename>. You can override this using
-> -   <xref linkend="opt-services.postgresql.dataDir"/>, e.g.
-> +   By default, PostgreSQL stores its databases in <filename>/var/lib/postgresql/$psqlSchema</filename>. You can override this using <xref linkend="opt-services.postgresql.dataDir"/>, e.g.
+###### Motivation for this change
+Fixed this issue - https://github.com/NixOS/nixpkgs/issues/41422
 
-https://github.com/NixOS/nixpkgs/commit/641f6356d387ef493812de23f75114effc0cc398
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82801
+base-commit: 1e593070cdd8953f2c4f661535684d7aa8783441
