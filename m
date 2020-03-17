@@ -1,15 +1,39 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.rpy2: fix tests with pandas 1.x, 3.2.5 -> 3.2.6
-Date: Tue, 17 Mar 2020 11:16:31 +0000
-Message-ID: <82773.merged.1584443791@nixpkgs.nixlore.dev>
-In-Reply-To: <82773@nixpkgs.nixlore.dev>
-References: <82773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualboxExtpack: synchronize version with virtualbox
+Date: Tue, 17 Mar 2020 11:17:19 +0000
+Message-ID: <82774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82773
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82774
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad4523600c293a03ca2d51b1bee61e83170de90.
+###### Motivation for this change
+
+Since #82479 the `virtualboxExtpack` version is out of sync with `virtualbox` (`6.0.14` vs `6.1.4`).
+
+This change synchronizes the `virtualboxExtpack` version with the `virtualbox` version.
+
+The next time the packages are not updated in parallel building `virtualboxExtpack` will fail with a hash mismatch and therefore fail fast.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @m-scr @alyssais
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82774
+base-commit: 4ad4523600c293a03ca2d51b1bee61e83170de90
