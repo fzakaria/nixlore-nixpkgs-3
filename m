@@ -1,32 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tomcat: 7.0.92 -> 7.0.100, 8.5.42 -> 8.5.51, 9.0.21 -> 9.0.31 [20.03 backport]
-Date: Tue, 17 Mar 2020 00:07:22 +0000
-Message-ID: <82761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tomcat7: 7.0.92 -> 7.0.100
+Date: Tue, 17 Mar 2020 00:07:23 +0000
+Message-ID: <82761.patch.0dde8f4c5f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <82761@nixpkgs.nixlore.dev>
+References: <82761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82761/commits/0dde8f4c5f7a8a8c51c31fc968b67e401dff9a65
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport of https://github.com/NixOS/nixpkgs/pull/82319
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 78b0222cb20c8d641433aded1b8408106e5b42e3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82761
-base-commit: db52e1a7f26a2a1671e3cb72602d8bffb1494d29
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 38b4974e1554..64843febdd6b 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -32,8 +32,8 @@ let
+ in {
+   tomcat7 = common {
+     versionMajor = "7";
+-    versionMinor = "0.92";
+-    sha256 = "0j015mf15drl92kvgyi1ppzjziw0k1rwvfnih8r20h92ylk8mznk";
++    versionMinor = "0.100";
++    sha256 = "0wjjnvxjz0xbnsfgyp0xc7nlij4z093v54hg59vww2nmkz5mg01v";
+   };
+ 
+   tomcat8 = common {
