@@ -1,25 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Minor module improvements
-Date: Tue, 17 Mar 2020 18:22:31 +0000
-Message-ID: <82751.rc393882348@nixpkgs.nixlore.dev>
-In-Reply-To: <82751.rc393805214@nixpkgs.nixlore.dev>
-References: <82751@nixpkgs.nixlore.dev> <82751.rc393805214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.IMAPClient: 0.13 -> 2.1.0
+Date: Tue, 17 Mar 2020 18:23:20 +0000
+Message-ID: <82752.r376295260@nixpkgs.nixlore.dev>
+In-Reply-To: <82752@nixpkgs.nixlore.dev>
+References: <82752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#discussion_r393882348
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82752#pullrequestreview-376295260
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -410,7 +415,7 @@ rec {
->      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
->      mergedValue =
->        if isDefined then
-> -        foldl' (res: def:
-> +        foldl (res: def:
+Approved.
 
-> `res`
+diff LGTM
+commit LGTM
 
-I mean the merge result. That didn't have to be the fold "accumulator".
+```
+https://github.com/NixOS/nixpkgs/pull/82752
+4 package built:
+gmvault python27Packages.IMAPClient python37Packages.IMAPClient python38Packages.IMAPClient
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
