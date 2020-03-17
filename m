@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elmi-to-json: 1.2.0 -> 1.3.0
-Date: Tue, 17 Mar 2020 13:06:28 +0000
-Message-ID: <82778.c600060275@nixpkgs.nixlore.dev>
-In-Reply-To: <82778@nixpkgs.nixlore.dev>
-References: <82778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-cli: 2.1.1 -> 2.2.1
+Date: Tue, 17 Mar 2020 13:07:21 +0000
+Message-ID: <82731.merged.1584450441@nixpkgs.nixlore.dev>
+In-Reply-To: <82731@nixpkgs.nixlore.dev>
+References: <82731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82778#issuecomment-600060275
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82731
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build elmPackages.elmi-to-json elmPackages.elm-test
+Merged into master as 65363113154e7205a474b65b2b905bd6d91ab087.
