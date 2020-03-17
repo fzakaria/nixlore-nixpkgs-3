@@ -1,27 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] [WIP] PHP: Make the default package more sane
-Date: Tue, 17 Mar 2020 20:37:34 +0000
-Message-ID: <82794.rc393954436@nixpkgs.nixlore.dev>
-In-Reply-To: <82794.rc393902511@nixpkgs.nixlore.dev>
-References: <82794@nixpkgs.nixlore.dev> <82794.rc393902511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: 1.9.14 -> 1.9.21
+Date: Tue, 17 Mar 2020 20:45:23 +0000
+Message-ID: <82806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794#discussion_r393954436
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82806
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -86,6 +86,53 @@
-> [...]
-> +             gd
-> +             pdo_mysql
-> +             pdo_pgsql
-> +           ]; })
-> +         ];
-> +       </programlisting>
-> +
-> +       All native PHP extensions are available under <literal><![CDATA[phpPackages.exts.<name?>]]></literal>.
+###### Motivation for this change
 
-I've switched to the `<package>` element and mentioned that the listed extensions that aren't loaded as default are available as loadable extensions. That makes it at least a bit discoverable to the end user reading the release log. See 42b24cf064e
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82806
+base-commit: 5241e5a193f009bc8b1235904a8bc15cbe0e2c00
