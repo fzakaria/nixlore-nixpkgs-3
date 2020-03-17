@@ -1,45 +1,33 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy: Create a mopidyPackages set
-Date: Tue, 17 Mar 2020 15:37:24 +0000
-Message-ID: <82651.c600139044@nixpkgs.nixlore.dev>
-In-Reply-To: <82651@nixpkgs.nixlore.dev>
-References: <82651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_10: rc3 -> rc4
+Date: Tue, 17 Mar 2020 15:42:39 +0000
+Message-ID: <82785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82651#issuecomment-600139044
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82785
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis I tested Mopidy quickly with a minimal setup and it seems to work, thanks!
+http://lists.llvm.org/pipermail/llvm-dev/2020-March/139905.html
 
-Just for reference, here's my config:
+###### Motivation for this change
 
-```
-    config.services.mopidy = let
-      dataDir = config.services.mopidy.dataDir;
-    in {
-      enable = true;
-      configuration = ''
-      [mpd]
-      hostname = 0.0.0.0
-      [audio]
-      output = pulsesink server=127.0.0.1
-      '';
-      extensionPackages = [
-        pkgs.mopidy-iris
-      ];
-    };
+###### Things done
 
-    # Allow Mopidy to play sound via Pulseaudio that might be running under some
-    # other user.
-    hardware.pulseaudio.extraConfig = ''
-      load-module module-native-protocol-tcp auth-ip-acl=127.0.0.1
-    '';
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    # The default doesn't set permissions correctly
-    systemd.services.mopidy.preStart = "mkdir -p ${dataDir} && chown -R mopidy:mopidy  ${dataDir} && chmod -R o-rwx ${dataDir}";
-```
-
-I could then try to look into the extensions once this PR is merged.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82785
+base-commit: 09f55f8f17ebb4d9b01c8f8d0563ac9e4fd2a1f2
