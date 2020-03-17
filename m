@@ -1,19 +1,29 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: "Halo: The Master Chief Collection" fails to run on Proton
-Date: Mon, 16 Mar 2020 17:24:06 +0000
-Message-ID: <76516.c599663719@nixpkgs.nixlore.dev>
-In-Reply-To: <76516@nixpkgs.nixlore.dev>
-References: <76516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] XP-PEN G430 Driver: init at 20190820
+Date: Tue, 17 Mar 2020 01:46:01 +0000
+Message-ID: <76180.rc393400751@nixpkgs.nixlore.dev>
+In-Reply-To: <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
+References: <76180@nixpkgs.nixlore.dev> <76180.patch.b6d1a7d209bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76516#issuecomment-599663719
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76180#discussion_r393400751
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @shirona, trough trial and error I got Halo: MCC running on nixos-20.03pre with the following entry on systemPackages:
+> diff --git a/pkgs/misc/drivers/xp-pen-g430/default.nix b/pkgs/misc/drivers/xp-pen-g430/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp Linux_Pentablet_V1.3.0.0/Pentablet_Driver Linux_Pentablet_V1.3.0.0/config.xml $out/bin
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://www.xp-pen.com/download-46.html;
 
-`(steam.override { extraPkgs = pkgs: [ cabextract gnutls openldap winetricks ]; nativeOnly = true; })`
-
-Hope it helps
+```suggestion
+    homepage = "https://www.xp-pen.com/download-46.html";
+```
