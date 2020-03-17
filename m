@@ -1,23 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Minor module improvements
-Date: Tue, 17 Mar 2020 16:23:10 +0000
-Message-ID: <82751.rc393805214@nixpkgs.nixlore.dev>
-In-Reply-To: <82751.patch.e931de58a2f7@nixpkgs.nixlore.dev>
-References: <82751@nixpkgs.nixlore.dev> <82751.patch.e931de58a2f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.5 -> 9.0.6
+Date: Tue, 17 Mar 2020 16:34:49 +0000
+Message-ID: <82754.c600171162@nixpkgs.nixlore.dev>
+In-Reply-To: <82754@nixpkgs.nixlore.dev>
+References: <82754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#discussion_r393805214
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82754#issuecomment-600171162
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -410,7 +415,7 @@ rec {
->      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
->      mergedValue =
->        if isDefined then
-> -        foldl' (res: def:
-> +        foldl (res: def:
-
-why?
+This should be backported into stable as well.
