@@ -1,25 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: restore OpenCL support.
-Date: Tue, 17 Mar 2020 13:04:12 +0000
-Message-ID: <82729.c600059203@nixpkgs.nixlore.dev>
-In-Reply-To: <82729@nixpkgs.nixlore.dev>
-References: <82729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elmi-to-json: 1.2.0 -> 1.3.0
+Date: Tue, 17 Mar 2020 13:05:48 +0000
+Message-ID: <82778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82729#issuecomment-600059203
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82778
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@athas As you said, this should be behind a guard like `enableOpenCL`.
+**This also fixes elmPackages.elm-test**
 
-I would suggest to create a package `mesa-opencl = mesa.override { enableOpenCL = true; }` or maybe an output like `mesa.opencl`, if possible.
-Then just adding it to `opengl.extraPackages` should install the ICD and the driver.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> If someone can tell me how to best test this, I'll give it a go!
-
-If you build mesa from you nixpkgs checkout, you can install it in you system by using the (internal) `opengl.package` option. Alternatively, add it to `opengl.extraPackages` if you only want to test openCL.
-
-To test wheter the openCL driver can be loaded you can use `opengl-info`.
-I have a small program that uses an OpenCL kernel to compute the Hurst exponent laying around, I could give you that but I'm sure there are better tests.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82778
+base-commit: 4ad4523600c293a03ca2d51b1bee61e83170de90
