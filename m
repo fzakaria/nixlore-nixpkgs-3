@@ -1,27 +1,15 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] http2tcp: init at 0.5
-Date: Tue, 17 Mar 2020 10:19:56 +0000
-Message-ID: <81895.rc393574282@nixpkgs.nixlore.dev>
-In-Reply-To: <81895.rc391142966@nixpkgs.nixlore.dev>
-References: <81895@nixpkgs.nixlore.dev> <81895.rc391142966@nixpkgs.nixlore.dev>
+Subject: Re: Bulidkite agent does not work anymore
+Date: Tue, 17 Mar 2020 12:09:30 +0000
+Message-ID: <82042.c600036089@nixpkgs.nixlore.dev>
+In-Reply-To: <82042@nixpkgs.nixlore.dev>
+References: <82042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81895#discussion_r393574282
-X-GitHub-Login: clkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82042#issuecomment-600036089
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/http2tcp/default.nix b/pkgs/tools/networking/http2tcp/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share/${pname}}
-> +    cp http2tcp* $out/bin
-> +    cp Protocol $out/share/${pname}/
-> +  '';
-
-I have changed it that way
+golang/go#37807 is merged now.
