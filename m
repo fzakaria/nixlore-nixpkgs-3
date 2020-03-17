@@ -1,23 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Minor module improvements
-Date: Tue, 17 Mar 2020 18:21:26 +0000
-Message-ID: <82751.rc393881702@nixpkgs.nixlore.dev>
-In-Reply-To: <82751.rc393805214@nixpkgs.nixlore.dev>
-References: <82751@nixpkgs.nixlore.dev> <82751.rc393805214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyperrogue: 11.2d -> 11.3f
+Date: Tue, 17 Mar 2020 18:21:29 +0000
+Message-ID: <82798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82751#discussion_r393881702
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82798
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -410,7 +415,7 @@ rec {
->      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
->      mergedValue =
->        if isDefined then
-> -        foldl' (res: def:
-> +        foldl (res: def:
+###### Motivation for this change
 
-`res` didn't need to go through the fold. I've contributed a fix for the potential stack overflow resulting from `foldl`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82798
+base-commit: ee9362f880ee445204efbb4b880fd5dfc3b28f30
