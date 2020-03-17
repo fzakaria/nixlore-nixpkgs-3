@@ -1,101 +1,100 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] php: init phpXYbase packages and make the default php extended by default
-Date: Tue, 17 Mar 2020 17:20:34 +0000
-Message-ID: <82794.patch.2e32255b6b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] doc/php: Add initial documentation for PHP
+Date: Tue, 17 Mar 2020 17:20:35 +0000
+Message-ID: <82794.patch.d39a91e76215@nixpkgs.nixlore.dev>
 In-Reply-To: <82794@nixpkgs.nixlore.dev>
 References: <82794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/2e32255b6b1a72a087d3c36ecde4fa8dec3fa518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794/commits/d39a91e762156db3aacf45ed03eca32607f4606f
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 20 +++++++++++++++----
- pkgs/top-level/all-packages.nix               | 12 +++++------
- 2 files changed, 21 insertions(+), 11 deletions(-)
+ doc/languages-frameworks/php.section.md | 75 +++++++++++++++++++++++++
+ 1 file changed, 75 insertions(+)
+ create mode 100644 doc/languages-frameworks/php.section.md
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index ec6689a5b140..f2b556b39ba0 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -188,8 +188,7 @@ let
-     };
-   });
- 
--in {
--  php72 = generic' {
-+  php72base = generic' {
-     version = "7.2.28";
-     sha256 = "18sjvl67z5a2x5s2a36g6ls1r3m4hbrsw52hqr2qsgfvg5dkm5bw";
- 
-@@ -197,7 +196,7 @@ in {
-     extraPatches = lib.optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
-   };
- 
--  php73 = generic' {
-+  php73base = generic' {
-     version = "7.3.15";
-     sha256 = "0g84hws15s8gh8iq4h6q747dyfazx47vh3da3whz8d80x83ibgld";
- 
-@@ -205,8 +204,21 @@ in {
-     extraPatches = lib.optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
-   };
- 
--  php74 = generic' {
-+  php74base = generic' {
-     version = "7.4.3";
-     sha256 = "wVF7pJV4+y3MZMc6Ptx21PxQfEp6xjmYFYTMfTtMbRQ=";
-   };
+diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+new file mode 100644
+index 000000000000..c5c739d2b08b
+--- /dev/null
++++ b/doc/languages-frameworks/php.section.md
+@@ -0,0 +1,75 @@
++# PHP
 +
-+  defaultPhpExtensions = {
-+    exts = pp: with pp.exts; ([
-+      bcmath calendar curl exif ftp gd gmp intl ldap mysqli pcntl pdo_mysql
-+      pdo_odbc pdo_pgsql pgsql soap sodium zip
-+    ] ++ lib.optionals (!stdenv.isDarwin) [ imap ]);
-+  };
++## User Guide
++
++### Using PHP
++
++#### Overview
++
++Several versions of PHP is available on Nix, as well as a bunch of extensions
++and libraries available for each version of PHP.
++
++The attribute `php` refers to the latest version of PHP that has undergone
++sufficient testing in nixpkgs. This may not be the latest and we tend to upgrade
++to the latest after branch-off for a new NixOS release so we get more testing
++before the next release.
++
++We also have an attribute called `phpbase` that contains a smaller set of default
++extensions but can be extended to your liking.
++
++We keep releases as long as they are supported for the entirety of the next
++NixOS release life cycle. See [PHP Supported Versions](https://www.php.net/supported-versions.php).
++
++As for packages we have `phpPackages` that contains a bunch of attributes where
++some are suitable as extensions (notable example: `phpPackages.imagick`). And some
++are more suitable for command line use (notable example: `phpPackages.composer`).
++
++We have a special section within `phpPackages` called `phpPackages.exts` that
++contain certain PHP modules that may not be part of the default PHP derivation
++(example: `phpPackages.exts.opcache`).
++
++The `phpPackages.exts.*` attributes are official extensions that originates from
++the mainline PHP project while other extensions within the `phpPackages.*`
++attribute is a mix of sources (such as `pecl` and other places).
++
++The different versions of PHP that nixpkgs fetch is located under attributes
++named based on major and minor version number (example: `php74` is PHP 7.4).
++
++The same pattern with the versioning applies to the packages attribute set and
++to the base attributes.
++
++The packages attribute set for PHP 7.4 is named `php74Packages` and the attribute
++for PHP 7.4 base package is named `php74base`.
++
++#### Installing PHP with packages
++
++There's two different kinds of things you could install:
++ - A command line utility. Simply refer to it via `php*Packages.*`, and it
++   automatically comes with the necessary PHP environment, certain extensions
++   and libraries around it.
++ - A PHP interpreter with certain extensions available.
++   The `phpbase` attribute provides `phpbase.buildEnv` that allows you to wrap
++   the PHP derivation with an additional config file that makes PHP import
++   additional libraries or dependencies.
++
++##### Example setup for `phpfpm`
++
++Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
++the "foo" `phpfpm` pool:
++
++```nix
++let
++  myPhp = phpbase.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
 +in {
-+  inherit php72base php73base php74base;
++  services.phpfpm.pools."foo".phpPackage = myPhp;
++};
++```
 +
-+  php74 = php74base.buildEnv defaultPhpExtensions;
-+  php73 = php73base.buildEnv defaultPhpExtensions;
-+  php72 = php72base.buildEnv defaultPhpExtensions;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1055a5a13ce..d64e239a1969 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9351,26 +9351,24 @@ in
-   pachyderm = callPackage ../applications/networking/cluster/pachyderm { };
- 
-   php = php74;
-+  phpbase = php74base;
-   phpPackages = php74Packages;
- 
-   php72Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php72;
-+    php = php72base;
-   });
- 
-   php73Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php73;
-+    php = php73base;
-   });
- 
-   php74Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php74;
-+    php = php74base;
-   });
- 
-   inherit (callPackages ../development/interpreters/php {
-     stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
--  })
--    php74
--    php73
--    php72;
-+  }) php74 php73 php72 php74base php73base php72base;
- 
-   picoc = callPackage ../development/interpreters/picoc {};
- 
++##### Example usage with `nix-shell`
++
++This brings up a temporary environment that contains a PHP interpreter with
++`imagick` and `opcache` enabled.
++
++```sh
++nix-shell -p 'phpbase.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; }'
++```
