@@ -1,31 +1,57 @@
-From: "davidak" <git@davidak.de>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Doc: Fix typo
-Date: Tue, 17 Mar 2020 12:30:17 +0000
-Message-ID: <82776.patch.dc434b070440@nixpkgs.nixlore.dev>
-In-Reply-To: <82776@nixpkgs.nixlore.dev>
-References: <82776@nixpkgs.nixlore.dev>
+Subject: Doc: Release notes QA
+Date: Tue, 17 Mar 2020 12:32:38 +0000
+Message-ID: <82777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82776/commits/dc434b0704400d80fe4657a7be797418450b9430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82777
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2003.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have read the release notes of 20.03, here are the things i noticed:
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 20f232c9110e..1a6460336de8 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -235,7 +235,7 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-    <listitem>
-     <para>
-       The <literal>buildRustCrate</literal> infrastructure now produces <literal>lib</literal> outputs in addition to the <literal>out</literal> output.
--      This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-+      This has led to drastically reduced closure sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-     </para>
-     </listitem>
-    <listitem>
+## B.1.1. Highlights
+
+>Linux kernel is updated to branch 5.4 by default (from 4.19). Users of Intel GPUs may prefer to explicitly set branch to 4.19 to avoid some regressions.
+
+Can you add a link to an open issue to see when it is fixed? At least link to "more information" e.g.:
+
+https://linuxreviews.org/Linux_Kernel_5.5_Will_Not_Fix_The_Frequent_Intel_GPU_Hangs_In_Recent_Kernels
+
+## B.1.2. New Services
+
+Not all entries are services. Maybe "Modules" would be more accurate? If we decide to change it, apply it to all NixOS releases.
+
+
+Some services are listed here, but they where just moved. For example:
+
+./services/networking/ntp/chrony.nix
+./services/networking/ntp/ntpd.nix
+
+https://github.com/NixOS/nixpkgs/commit/a61e94329fd1698e31ffb798b7ed50e882249d49#diff-b2313bbf3af788db31010cee19681051
+
+Best would be to update the tooling to exclude moved files and update it.
+
+## B.1.3. Backward Incompatibilities
+
+>The services.dnscrypt-proxy module has been removed as it used the deprecated version of dnscrypt-proxy. We've added services.dnscrypt-proxy2.enable to use the supported version.
+
+can't it be a drop-in replacement? it would be more user friendly if the new version would just be used with services.dnscrypt-proxy (i don't know the software, so it might makes sense)
+
+**Update**: This seems fine since the options have changed completely. It has `settings` option now.
+
+https://nixos.org/nixos/options.html#dnscrypt
+https://github.com/NixOS/nixpkgs/blob/92d689d66bf68e31acdc85b54a4d9d8866497b50/nixos/modules/services/networking/dnscrypt-proxy2.nix
+
+Maybe mention that the options have changed. Like "options are now organized using a settings option" or something like that to make it really clear
+
+---
+
+fixed small typo myself https://github.com/NixOS/nixpkgs/pull/82776 (backported in https://github.com/NixOS/nixpkgs/pull/83726)
+
+@worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82777
