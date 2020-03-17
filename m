@@ -1,21 +1,25 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust Application Migration to fetchCargoTarball Implementation
-Date: Tue, 17 Mar 2020 20:42:06 +0000
-Message-ID: <79975.c600286936@nixpkgs.nixlore.dev>
-In-Reply-To: <79975@nixpkgs.nixlore.dev>
-References: <79975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-mpd: init at version 3.0.0
+Date: Tue, 17 Mar 2020 22:55:54 +0000
+Message-ID: <80000.r376460354@nixpkgs.nixlore.dev>
+In-Reply-To: <80000@nixpkgs.nixlore.dev>
+References: <80000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79975#issuecomment-600286936
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80000#pullrequestreview-376460354
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are just three uses of the legacy fetcher left:
+Is this supposed to be a python package? I don't see any applications being published:
 
-- https://github.com/NixOS/nixpkgs/pull/80243
-- https://github.com/NixOS/nixpkgs/pull/81994
-- https://github.com/NixOS/nixpkgs/pull/82213
-
-If someone could help with reviewing/merging, that'd be great.  Once those three are gone, we can proceed with the deletion of the legacy infra and complete this ticket!
+```
+$ tree -L 3 ./results/mopidy-mpd
+./results/mopidy-mpd
+├── lib
+│   └── python3.7
+│       └── site-packages
+└── nix-support
+    └── propagated-build-inputs
+```
