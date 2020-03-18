@@ -1,34 +1,15 @@
-From: "David Anderson" <dave@natulte.net>
+From: "luispedro" <luispedro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tailscale: build using Go 1.13 explicitly.
-Date: Wed, 18 Mar 2020 07:48:23 +0000
-Message-ID: <82831.patch.609a3da59e64@nixpkgs.nixlore.dev>
-In-Reply-To: <82831@nixpkgs.nixlore.dev>
-References: <82831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: 6.4.6 -> 6.6.4
+Date: Wed, 18 Mar 2020 07:53:29 +0000
+Message-ID: <82690.c600474926@nixpkgs.nixlore.dev>
+In-Reply-To: <82690@nixpkgs.nixlore.dev>
+References: <82690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82831/commits/609a3da59e6491ea923e7a8aa25d946483d248ae
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82690#issuecomment-600474926
+X-GitHub-Login: luispedro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tailscale does not support Go 1.12.
-
-Signed-off-by: David Anderson <dave@natulte.net>
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index e4cc0889c31f..ebcd5d3b5617 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -1,6 +1,6 @@
--{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute }:
-+{ lib, buildGo113Module, fetchFromGitHub, makeWrapper, iptables, iproute }:
- 
--buildGoModule rec {
-+buildGo113Module rec {
-   pname = "tailscale";
-   version = "0.97";
- 
+I wonder if these dependencies (`zstd`, `snappy`,...) should not move to `propagatedBuildInputs`?
