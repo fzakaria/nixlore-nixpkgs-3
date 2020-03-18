@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifmetric: init at 0.3
-Date: Tue, 17 Mar 2020 21:45:47 +0000
-Message-ID: <79186.c600316472@nixpkgs.nixlore.dev>
-In-Reply-To: <79186@nixpkgs.nixlore.dev>
-References: <79186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.0-rc4 -> 3.0.0-rc34
+Date: Wed, 18 Mar 2020 02:57:32 +0000
+Message-ID: <79356.merged.1584500252@nixpkgs.nixlore.dev>
+In-Reply-To: <79356@nixpkgs.nixlore.dev>
+References: <79356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79186#issuecomment-600316472
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79356
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 4366606c1ef384b356be8defe5ef95b46e9236bf.
