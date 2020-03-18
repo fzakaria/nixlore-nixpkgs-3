@@ -1,17 +1,17 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipscan: 3.6.2 -> 3.7.0
-Date: Wed, 18 Mar 2020 17:23:35 +0000
-Message-ID: <82829.r377080800@nixpkgs.nixlore.dev>
-In-Reply-To: <82829@nixpkgs.nixlore.dev>
-References: <82829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.32.5 -> 1.33.1
+Date: Wed, 18 Mar 2020 17:23:38 +0000
+Message-ID: <82730.r377080839@nixpkgs.nixlore.dev>
+In-Reply-To: <82730@nixpkgs.nixlore.dev>
+References: <82730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82829#pullrequestreview-377080800
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82730#pullrequestreview-377080839
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Doesn't run currently.
+Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
