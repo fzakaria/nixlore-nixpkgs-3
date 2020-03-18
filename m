@@ -1,33 +1,33 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] cargo-update: fix strict deps build
-Date: Wed, 18 Mar 2020 13:51:38 +0000
-Message-ID: <82852.patch.49787b63b940@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] fluxus: fix hash definition
+Date: Wed, 18 Mar 2020 13:51:39 +0000
+Message-ID: <82852.patch.22fe76d27db3@nixpkgs.nixlore.dev>
 In-Reply-To: <82852@nixpkgs.nixlore.dev>
 References: <82852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82852/commits/49787b63b940d3385781af4d28b61b7ae2c98049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82852/commits/22fe76d27db30c0a6017395ef0370d94272da02a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+error: unknown hash algorithm '', at /home/s1691654/git/nixpkgs/pkgs/build-support/fetchurl/default.
+(use '--show-trace' to show detailed location information)
 ---
- pkgs/tools/package-management/cargo-update/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/fluxus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/cargo-update/default.nix b/pkgs/tools/package-management/cargo-update/default.nix
-index c0a1e8edc0f4..8dc07d287d2d 100644
---- a/pkgs/tools/package-management/cargo-update/default.nix
-+++ b/pkgs/tools/package-management/cargo-update/default.nix
-@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage rec {
-   cargoPatches = [ ./0001-Generate-lockfile-for-cargo-update-v3.0.0.patch ];
-   cargoSha256 = "034v1ql5k3n3rgi3aqszkybvv3vc80v263c9nlwxcwbswsh9jpp1";
+diff --git a/pkgs/applications/graphics/fluxus/default.nix b/pkgs/applications/graphics/fluxus/default.nix
+index a80940711013..e31b5fae9c4d 100644
+--- a/pkgs/applications/graphics/fluxus/default.nix
++++ b/pkgs/applications/graphics/fluxus/default.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     owner = "nebogeo";
+     repo = "fluxus";
+     rev = "ba9aee218dd4a9cfab914ad78bdb6d59e9a37400";
+-    hash = "sha256:0mwghpgq4n1khwlmgscirhmcdhi6x00c08q4idi2zcqz961bbs28";
++    sha256 = "0mwghpgq4n1khwlmgscirhmcdhi6x00c08q4idi2zcqz961bbs28";
+   };
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libgit2 libssh2 openssl pkg-config zlib ]
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ libgit2 libssh2 openssl zlib ]
-     ++ stdenv.lib.optional stdenv.isDarwin curl;
- 
-   meta = with stdenv.lib; {
+   buildInputs = [
