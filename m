@@ -1,47 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-clhpp: 2.0.10 -> 2.0.11
-Date: Wed, 18 Mar 2020 09:29:03 +0000
-Message-ID: <82837.patch.df7734911eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <82837@nixpkgs.nixlore.dev>
-References: <82837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.8.6 -> 12.8.7
+Date: Wed, 18 Mar 2020 09:29:56 +0000
+Message-ID: <82838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82837/commits/df7734911eb37f600df2171e8409459c32219d97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82838
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencl-clhpp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencl-clhpp/default.nix b/pkgs/development/libraries/opencl-clhpp/default.nix
-index 5ed2dd5e23d2..cb8d9c788ca9 100644
---- a/pkgs/development/libraries/opencl-clhpp/default.nix
-+++ b/pkgs/development/libraries/opencl-clhpp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opencl-clhpp";
--  version = "2.0.10";
-+  version = "2.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-CLHPP";
-     rev = "v${version}";
--    sha256 = "0h5kpg5cl8wzfnqmv6i26aig2apv06ffm9p3rh35938n9r8rladm";
-+    sha256 = "0a0n0f1lb86cwfm0ndzykcn965vz1v0n9n3rfmkiwrzkdhc9iy2y";
-   };
- 
-   nativeBuildInputs = [ cmake python ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "OpenCL Host API C++ bindings";
--    homepage = http://github.khronos.org/OpenCL-CLHPP/;
-+    homepage = "http://github.khronos.org/OpenCL-CLHPP/";
-     license = licenses.mit;
-     platforms = platforms.unix;
-   };
+###### Motivation for this change
+Update GitLab to the latest patch release.
+
+Includes these fixes:
+- Fix/x509 signed commit
+- Allow packages multipart uploads
+
+For more info, see [the update blog post](https://about.gitlab.com/releases/2020/03/16/gitlab-12-8-7-released/
+).
+###### Things done
+
+- Tested locally in a VM
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82838
+base-commit: 5f357b20b3b05aad591701c374ade77f470e4d89
