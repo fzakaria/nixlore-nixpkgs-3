@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Wed, 18 Mar 2020 13:23:12 +0000
-Message-ID: <82753.rc394341431@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.rc394339142@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.rc394339142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslog: remove libksi from default build because it is broken
+Date: Wed, 18 Mar 2020 13:26:57 +0000
+Message-ID: <82846.r376859702@nixpkgs.nixlore.dev>
+In-Reply-To: <82846@nixpkgs.nixlore.dev>
+References: <82846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r394341431
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82846#pullrequestreview-376859702
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -0,0 +1,654 @@
-> [...]
-> +  user = "engelsystem";
-> +  package = pkgs.engelsystem;
-> +
-> +  engelsystemConfig = pkgs.writeTextFile {
-> +    name = "config.php";
-> +    text = ''
-> +      <?php
-> +      return [
+Approved.
 
-i.e. https://github.com/NixOS/nixpkgs/pull/75584
+Reviewed-by: marsam <marsam@users.noreply.github.com>
