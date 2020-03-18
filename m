@@ -1,51 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] satysfi: use packaged Latin Modern fonts
-Date: Wed, 18 Mar 2020 02:48:04 +0000
-Message-ID: <82821.patch.cdde5967458c@nixpkgs.nixlore.dev>
-In-Reply-To: <82821@nixpkgs.nixlore.dev>
-References: <82821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ripcord:_make_version_overriding_easier_by_allo?= =?utf-8?q?wing_version_and_hash_=E2=80=A6?=
+Date: Wed, 18 Mar 2020 02:48:53 +0000
+Message-ID: <82799.rc394078235@nixpkgs.nixlore.dev>
+In-Reply-To: <82799.rc394072409@nixpkgs.nixlore.dev>
+References: <82799@nixpkgs.nixlore.dev> <82799.rc394072409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82821/commits/cdde5967458c06d73389b6a9667139318f913e16
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82799#discussion_r394078235
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/satysfi/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+> @@ -6,11 +6,12 @@
+> [...]
+>    version = "0.4.24";
+> +  imageHash = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
+>  
+>    src = let
+>      appimage = fetchurl {
+>        url = "https://cancel.fm/dl/Ripcord-${version}-x86_64.AppImage";
+> -      sha256 = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
+> +      sha256 = "${imageHash}";
 
-diff --git a/pkgs/tools/typesetting/satysfi/default.nix b/pkgs/tools/typesetting/satysfi/default.nix
-index f2d447f66f6e..c355d7b6d986 100644
---- a/pkgs/tools/typesetting/satysfi/default.nix
-+++ b/pkgs/tools/typesetting/satysfi/default.nix
-@@ -1,16 +1,7 @@
- { stdenv, fetchzip, fetchFromGitHub, ruby, dune, ocamlPackages
--, ipaexfont, junicode
-+, ipaexfont, junicode, lmodern, lmmath
- }:
- let
--  lm = fetchzip {
--    url = "http://www.gust.org.pl/projects/e-foundry/latin-modern/download/lm2.004otf.zip";
--    sha256 = "1mc88fbhfd2wki2vr700pgv96smya6d1z783xs3mfy138yb6ga2p";
--    stripRoot = false;
--  };
--  lm-math = fetchzip {
--    url = "http://www.gust.org.pl/projects/e-foundry/lm-math/download/latinmodern-math-1959.zip";
--    sha256 = "15l3lxjciyjmbh0q6jjvzz16ibk4ij79in9fs47qhrfr2wrddpvs";
--  };
-   camlpdf = ocamlPackages.camlpdf.overrideAttrs (o: {
-     src = fetchFromGitHub {
-       owner = "gfngfn";
-@@ -63,8 +54,8 @@ in
-     installPhase = ''
-       cp -r ${ipaexfont}/share/fonts/opentype/* lib-satysfi/dist/fonts/
-       cp -r ${junicode}/share/fonts/junicode-ttf/* lib-satysfi/dist/fonts/
--      cp -r ${lm}/* lib-satysfi/dist/fonts/
--      cp -r ${lm-math}/otf/latinmodern-math.otf lib-satysfi/dist/fonts/
-+      cp -r ${lmodern}/share/fonts/opentype/public/lm/* lib-satysfi/dist/fonts/
-+      cp -r ${lmmath}/share/fonts/opentype/latinmodern-math.otf lib-satysfi/dist/fonts/
-       make install PREFIX=$out LIBDIR=$out/share/satysfi
-       mkdir -p $out/share/satysfi/
-       cp -r lib-satysfi/dist/ $out/share/satysfi/
+override the `src` entirely
