@@ -1,52 +1,42 @@
 From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tailscale: 0.96-33 -> 0.97-0.
-Date: Wed, 18 Mar 2020 07:02:02 +0000
-Message-ID: <82827.patch.1fceda471b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tailscale: switch version and git ref to use a tag.
+Date: Wed, 18 Mar 2020 07:02:03 +0000
+Message-ID: <82827.patch.752d9766a18b@nixpkgs.nixlore.dev>
 In-Reply-To: <82827@nixpkgs.nixlore.dev>
 References: <82827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82827/commits/1fceda471b34656ba579a888ca51e6a64197ef5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82827/commits/752d9766a18b823cda49a79919547ecaa331749d
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a severe bug with subnet routing.
+The tag points to the same commit hash, so the binary
+is unchanged.
 
 Signed-off-by: David Anderson <dave@natulte.net>
-(cherry picked from commit f61f686dfea53a0e5bb3faf0a5307dcc8f8d03aa)
+(cherry picked from commit 3fa813e820a90b475e7144512070d7e55d93732e)
 ---
- pkgs/servers/tailscale/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 52b6f36dd020..2fc08e754b18 100644
+index 2fc08e754b18..e4cc0889c31f 100644
 --- a/pkgs/servers/tailscale/default.nix
 +++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
+@@ -2,12 +2,12 @@
  
  buildGoModule rec {
    pname = "tailscale";
--  version = "0.96-33";
-+  version = "0.97-0";
+-  version = "0.97-0";
++  version = "0.97";
  
    src = fetchFromGitHub {
      owner = "tailscale";
      repo = "tailscale";
--    rev = "19cc4f8b8ecfdc16136d8489a1c2b899f556fda7";
--    sha256 = "0kcf3mz7fs15dm1dnkvrmdkm3agrl1zlg9ngb7cwfmvkkw1rkl6i";
-+    rev = "dd14b658a2f42a3b4d78682e4f4f82f730262c5c";
-+    sha256 = "0ckjqhj99c25h8xgyfkrd19nw5w4a7972nvba9r5faw5micjs02n";
+-    rev = "dd14b658a2f42a3b4d78682e4f4f82f730262c5c";
++    rev = "v${version}";
+     sha256 = "0ckjqhj99c25h8xgyfkrd19nw5w4a7972nvba9r5faw5micjs02n";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
-@@ -16,7 +16,7 @@ buildGoModule rec {
-   CGO_ENABLED = 0;
- 
-   goPackagePath = "tailscale.com";
--  modSha256 = "1pjqfzw411k6kw8hqf56irnlhnl8947p1ad8yd84zvqqpzfs3jmz";
-+  modSha256 = "0anpakcqz4irwxnm0iwm7wqzh84kv3yxxdvyr38154pbd0ys5pa2";
-   subPackages = [ "cmd/tailscale" "cmd/tailscaled" ];
- 
-   postInstall = ''
