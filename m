@@ -1,45 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gede: 2.15.4 -> 2.16.1
-Date: Wed, 18 Mar 2020 20:24:00 +0000
-Message-ID: <82876.patch.fbc01ec1bb37@nixpkgs.nixlore.dev>
-In-Reply-To: <82876@nixpkgs.nixlore.dev>
-References: <82876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.snowflake-connector-python: 2.2.0 -> 2.2.2
+Date: Wed, 18 Mar 2020 20:28:47 +0000
+Message-ID: <82877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82876/commits/fbc01ec1bb370a2922948fc50cc215b9f74c16e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82877
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gede/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+noticed it was broken while reviewing another PR
 
-diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-index 00cc411dc403..99145996442b 100644
---- a/pkgs/development/tools/misc/gede/default.nix
-+++ b/pkgs/development/tools/misc/gede/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "gede";
--  version = "2.15.4";
-+  version = "2.16.1";
- 
-   src = fetchurl {
-     url = "http://gede.acidron.com/uploads/source/${pname}-${version}.tar.xz";
--    sha256 = "0bg7vyvznn1gn6w5yn14j59xph9psf2fyxr434pk62wmbzdpmkfg";
-+    sha256 = "0r8vxsw6q93iip522ghy53wf45rdyzw6npm3ndcfvdg774fkgkln";
-   };
- 
-   nativeBuildInputs = [ qmake makeWrapper python ];
-@@ -25,7 +25,7 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Graphical frontend (GUI) to GDB";
--    homepage = http://gede.acidron.com;
-+    homepage = "http://gede.acidron.com";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ juliendehos ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82877
+base-commit: 2092a1a13384e3c1bc82a2f5a117cebc120c2bcc
