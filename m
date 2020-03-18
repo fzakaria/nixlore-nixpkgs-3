@@ -1,27 +1,33 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ripcord:_make_version_overriding_easier_by_allo?= =?utf-8?q?wing_version_and_hash_=E2=80=A6?=
-Date: Wed, 18 Mar 2020 02:32:38 +0000
-Message-ID: <82799.rc394074356@nixpkgs.nixlore.dev>
-In-Reply-To: <82799.rc394072409@nixpkgs.nixlore.dev>
-References: <82799@nixpkgs.nixlore.dev> <82799.rc394072409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cleanup duplicate Latin Modern fonts
+Date: Wed, 18 Mar 2020 02:48:01 +0000
+Message-ID: <82821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82799#discussion_r394074356
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82821
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
-> @@ -6,11 +6,12 @@
-> [...]
->    version = "0.4.24";
-> +  imageHash = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
->  
->    src = let
->      appimage = fetchurl {
->        url = "https://cancel.fm/dl/Ripcord-${version}-x86_64.AppImage";
-> -      sha256 = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
-> +      sha256 = "${imageHash}";
+###### Motivation for this change
 
-oh, gotcha. How best then?
+Fixes: #76923
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82821
+base-commit: 1e593070cdd8953f2c4f661535684d7aa8783441
