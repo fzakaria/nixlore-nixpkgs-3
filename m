@@ -1,49 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecated child options appear in manual when renaming submodule
-Date: Wed, 18 Mar 2020 16:51:17 +0000
-Message-ID: <82862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jc: 1.7.5 -> 1.9.2
+Date: Wed, 18 Mar 2020 17:11:30 +0000
+Message-ID: <82863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82862
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82863
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When renaming a submodule, the `mkRenamedOptionModule` makes the child options reappear in the docs at the old location.
-This did not happen before https://github.com/NixOS/nixpkgs/pull/78135 (ping @Infinisil)
+###### Things done
 
-I've encountered the problem in the arion docs when [upgrading](https://github.com/hercules-ci/arion/pull/94/files) its tooling to nixpkgs 20.03. The move is `docker-compose.services` -> `services`. The regression makes the docs start with a mountain of legacy options comprising just under half of all options.
-Reverting https://github.com/NixOS/nixpkgs/pull/78135 fixes the problem.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Have an option `legacy.services.<name>.enable`
-2. Move `legacy.services` to `services`
-3. `legacy.services.<name>.enable` is in the docs, despite `legacy.services.visible = false`
-
-**Expected behavior**
-
-The option docs should have at most one entry per renamed option. Any suboptions should be omitted.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixosOptionDoc
-# a list of nixos modules affected by the problem
-module: system.build.manual
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/82862
+GitHub: https://github.com/NixOS/nixpkgs/pull/82863
+base-commit: 053ad4e0db7241ae6a02394d62750fdc5d64aa9f
