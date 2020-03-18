@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LeshaInc" <LeshaInc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeval: don't include huge schema to save space in hydra
-Date: Wed, 18 Mar 2020 10:52:04 +0000
-Message-ID: <82816.merged.1584528724@nixpkgs.nixlore.dev>
-In-Reply-To: <82816@nixpkgs.nixlore.dev>
-References: <82816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: add OpenImageDenoise support
+Date: Wed, 18 Mar 2020 11:02:55 +0000
+Message-ID: <82736.c600558893@nixpkgs.nixlore.dev>
+In-Reply-To: <82736@nixpkgs.nixlore.dev>
+References: <82736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82816
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82736#issuecomment-600558893
+X-GitHub-Login: LeshaInc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52ee55fe0f760368cb492bb3922f15ae3365005a.
+> Could be "blender: build with OpenImageDenoise support" now
+
+Fixed.
