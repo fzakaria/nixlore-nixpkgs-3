@@ -1,17 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [ZHF] kicad: don't build versions with 3d on Hydra
-Date: Wed, 18 Mar 2020 13:23:01 +0000
-Message-ID: <82760.c600619756@nixpkgs.nixlore.dev>
-In-Reply-To: <82760@nixpkgs.nixlore.dev>
-References: <82760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
+Date: Wed, 18 Mar 2020 13:23:12 +0000
+Message-ID: <82753.rc394341431@nixpkgs.nixlore.dev>
+In-Reply-To: <82753.rc394339142@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev> <82753.rc394339142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82760#issuecomment-600619756
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r394341431
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why you say that kicad-unstable will be marked as broken.
+> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+> @@ -0,0 +1,654 @@
+> [...]
+> +  user = "engelsystem";
+> +  package = pkgs.engelsystem;
+> +
+> +  engelsystemConfig = pkgs.writeTextFile {
+> +    name = "config.php";
+> +    text = ''
+> +      <?php
+> +      return [
 
-I confused it not building for it failing to build.
+i.e. https://github.com/NixOS/nixpkgs/pull/75584
