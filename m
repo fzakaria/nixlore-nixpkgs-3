@@ -1,21 +1,16 @@
-From: "talkara" <talkara@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/fetchgitlab: enable to pass private_token as an option
-Date: Wed, 18 Mar 2020 06:19:45 +0000
-Message-ID: <82804.c600445286@nixpkgs.nixlore.dev>
-In-Reply-To: <82804@nixpkgs.nixlore.dev>
-References: <82804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdesktop: 1.9.14 -> 1.9.21
+Date: Wed, 18 Mar 2020 06:26:48 +0000
+Message-ID: <82806.c600447230@nixpkgs.nixlore.dev>
+In-Reply-To: <82806@nixpkgs.nixlore.dev>
+References: <82806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82804#issuecomment-600445286
-X-GitHub-Login: talkara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82806#issuecomment-600447230
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our use case is providing token from environment variable like:
-
-`token = builtins.getEnv "GITLAB_PERSONAL_ACCESS_TOKEN";`
-
-Does this protect the token from the world?
-
-I would appreciate some instructions how this should be implemented here.
+works for me,
+even fixes a context menu bug that's been bothering me, thanks
