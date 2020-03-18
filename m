@@ -1,45 +1,30 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trackpy: 0.4.1 -> 0.4.2, mark broken
-Date: Wed, 18 Mar 2020 20:30:28 +0000
-Message-ID: <82878.patch.4c86fc9aa88f@nixpkgs.nixlore.dev>
-In-Reply-To: <82878@nixpkgs.nixlore.dev>
-References: <82878@nixpkgs.nixlore.dev>
+Subject: gitea migration after upgrade failed
+Date: Wed, 18 Mar 2020 20:30:49 +0000
+Message-ID: <82879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82878/commits/4c86fc9aa88f3e2b3149264bb33b873f9568ef9a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82879
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trackpy/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Today updated nixos unstable and got this:
 
-diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
-index 32c8c64c68c7..d77ca31687fd 100644
---- a/pkgs/development/python-modules/trackpy/default.nix
-+++ b/pkgs/development/python-modules/trackpy/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "trackpy";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "soft-matter";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "01fdv93f6z16gypmvqnlbjmcih7dmr7a63n5w9swmp11x3if4iyq";
-+    sha256 = "16mc22z3104fvygky4gy3gvifjijm42db48v2z1y0fmyf6whi9p6";
-   };
- 
-   propagatedBuildInputs = [
-@@ -54,5 +54,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/soft-matter/trackpy;
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true; # not compatible with latest pandas
-   };
- }
+```
+Mar 18 21:15:58 nixos gitea[15955]: 2020/03/18 21:15:58 .../xorm/session_raw.go:76:queryRows() [I] [SQL] SELECT `name` FROM `user` WHERE `id`=? LIMIT 1 []interface {}{2} - took: 34.418µs
+Mar 18 21:15:58 nixos gitea[15955]: 2020/03/18 21:15:58 .../xorm/session_raw.go:76:queryRows() [I] [SQL] SELECT `name` FROM `user` WHERE `id`=? LIMIT 1 []interface {}{2} - took: 33.698µs
+Mar 18 21:15:58 nixos gitea[15955]: 2020/03/18 21:15:58 .../xorm/session_raw.go:76:queryRows() [I] [SQL] SELECT `name` FROM `user` WHERE `id`=? LIMIT 1 []interface {}{2} - took: 35.319µs
+Mar 18 21:15:58 nixos gitea[15955]: 2020/03/18 21:15:58 routers/init.go:100:GlobalInit() [F] Failed to initialize issue indexer: leveldb: manifest corrupted (field 'comparer'): missing [file=MANIFEST-000542]
+Mar 18 21:15:58 nixos gitea[15955]: 2020/03/18 21:15:58 .../xorm/session_raw.go:76:queryRows() [I] [SQL] SELECT `name` FROM `user` WHERE `id`=? LIMIT 1 []interface {}{2} - took: 36.98µs
+Mar 18 21:15:58 nixos systemd[1]: gitea.service: Main process exited, code=exited, status=1/FAILURE
+Mar 18 21:15:58 nixos systemd[1]: gitea.service: Failed with result 'exit-code'.
+Mar 18 21:15:59 nixos systemd[1]: gitea.service: Scheduled restart job, restart counter is at 5.
+Mar 18 21:15:59 nixos systemd[1]: Stopped gitea.
+```
+
+Any idea how to fix that?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82879
