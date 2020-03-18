@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Update Haskell package set to LTS 15.3 (plus other fixes)
-Date: Wed, 18 Mar 2020 12:53:23 +0000
-Message-ID: <82345.c600605579@nixpkgs.nixlore.dev>
-In-Reply-To: <82345@nixpkgs.nixlore.dev>
-References: <82345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Wed, 18 Mar 2020 14:05:59 +0000
+Message-ID: <82410.c600642696@nixpkgs.nixlore.dev>
+In-Reply-To: <82410@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82345#issuecomment-600605579
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-600642696
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next week, we'll merge https://github.com/NixOS/nixpkgs/pull/82849.
+PR to update packages:
+
+- [ ] https://github.com/sebp/scikit-survival/pull/100
+- [ ] https://github.com/oxfordcontrol/osqp-python/pull/42
