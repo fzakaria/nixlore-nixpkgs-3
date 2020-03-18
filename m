@@ -1,27 +1,28 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passh: init at 2020-03-18
-Date: Wed, 18 Mar 2020 19:58:39 +0000
-Message-ID: <82289.rc394604657@nixpkgs.nixlore.dev>
-In-Reply-To: <82289.rc394601166@nixpkgs.nixlore.dev>
-References: <82289@nixpkgs.nixlore.dev> <82289.rc394601166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Wed, 18 Mar 2020 20:52:52 +0000
+Message-ID: <82410.rc394632660@nixpkgs.nixlore.dev>
+In-Reply-To: <82410.rc394560217@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev> <82410.rc394560217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82289#discussion_r394604657
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r394632660
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/passh/default.nix b/pkgs/tools/networking/passh/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp passh $out/bin/
-> +  '';
+> +    url = "https://github.com/GuillaumeDesforges/scikit-survival";
+> +    rev = "a181b739500ba3a6c8553052dfefaca42ac501cd";
+> +    deepClone = true;  # submodules required
+> +    leaveDotGit = true;  # required for setuptools_cm
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/clarkwang/passh";
-> +    description = "sshpass alternative for non-interactive ssh auth";
-> +    license = licenses.unfree; # Author does not set a license
+> +    # warning : might not be deterministic, see https://github.com/NixOS/nixpkgs/issues/8567
+> +    sha256 = "0nf8ghs6xgqrxbsvy0vgm0wdw7y6x69zvac7hh9rh3gqygiyfkqc";
+> +  };
 
-https://github.com/clarkwang/passh/issues/5
+Hell, that was what I was looking for! Thanks
+Patching pandas required version should be sufficient
