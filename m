@@ -1,30 +1,30 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] haskell-weeder: build with latest generic-lens
-Date: Wed, 18 Mar 2020 12:44:01 +0000
-Message-ID: <82849.patch.3f0bc2e7c281@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] haskell-fast-logger: fix the build with ghc-8.4.x
+Date: Wed, 18 Mar 2020 12:44:02 +0000
+Message-ID: <82849.patch.1b2b88671ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <82849@nixpkgs.nixlore.dev>
 References: <82849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82849/commits/3f0bc2e7c2817f64442d2a321c405d5e27958e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82849/commits/1b2b88671ee7642208f878e6029b50f725ee3e95
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 13566f3afd43..afa3c5338949 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1485,4 +1485,7 @@ self: super: {
-     sha256 = "097wqn8hxsr50b9mhndg5pjim5jma2ym4ylpibakmmb5m98n17zp";
-   });
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+index 513c55ea9e9c..c4c5ed9422f7 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
+@@ -83,4 +83,7 @@ self: super: {
+   # Newer versions don't compile.
+   resolv = self.resolv_0_1_1_2;
  
-+  # Needs a version that's newer than LTS-15.x provides.
-+  weeder = super.weeder.override { generic-lens = self.generic-lens_2_0_0_0;  };
++  # The old Haddock cannot process the newer documentation syntax.
++  fast-logger = dontHaddock super.fast-logger;
 +
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+ }
