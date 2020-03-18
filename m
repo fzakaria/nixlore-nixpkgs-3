@@ -1,45 +1,32 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] visualvm: gtk is part of the JVM disto
-Date: Wed, 18 Mar 2020 11:15:46 +0000
-Message-ID: <82842.patch.e97b89e17a47@nixpkgs.nixlore.dev>
-In-Reply-To: <82842@nixpkgs.nixlore.dev>
-References: <82842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia: 7.1.0 -> 7.1.1
+Date: Wed, 18 Mar 2020 11:15:49 +0000
+Message-ID: <82843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82842/commits/e97b89e17a4731f34259c7f5fed343b99266b748
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82843
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/java/visualvm/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+###### Motivation for this change
+This fixes some performances issues: https://insomnia.rest/changelog/7.1.1
 
-diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
-index 58bc204f2879..b85ae307ee5a 100644
---- a/pkgs/development/tools/java/visualvm/default.nix
-+++ b/pkgs/development/tools/java/visualvm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchzip, lib, makeWrapper, makeDesktopItem, jdk, gtk2, gawk }:
-+{ stdenv, fetchzip, lib, makeWrapper, makeDesktopItem, jdk, gawk }:
- 
- stdenv.mkDerivation rec {
-   version = "2.0";
-@@ -26,16 +26,11 @@ stdenv.mkDerivation rec {
-     substituteInPlace etc/visualvm.conf \
-       --replace "#visualvm_jdkhome=" "visualvm_jdkhome=" \
-       --replace "/path/to/jdk" "${jdk.home}" \
--      --replace 'visualvm_default_options="' 'visualvm_default_options="--laf com.sun.java.swing.plaf.gtk.GTKLookAndFeel -J-Dawt.useSystemAAFontSettings=lcd -J-Dswing.aatext=true '
- 
-     substituteInPlace platform/lib/nbexec \
-       --replace /usr/bin/\''${awk} ${gawk}/bin/awk
- 
-     cp -r . $out
--
--    # To get the native LAF, JVM needs to see GTK’s .so-s.
--    wrapProgram $out/bin/visualvm \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk2 ]}"
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82843
+base-commit: 52ee55fe0f760368cb492bb3922f15ae3365005a
