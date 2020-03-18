@@ -1,39 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: 0.6.1 -> 0.6.2
-Date: Wed, 18 Mar 2020 22:05:04 +0000
-Message-ID: <82888.patch.20f197d0b9e9@nixpkgs.nixlore.dev>
-In-Reply-To: <82888@nixpkgs.nixlore.dev>
-References: <82888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
+Date: Wed, 18 Mar 2020 22:07:21 +0000
+Message-ID: <82584.rc394667005@nixpkgs.nixlore.dev>
+In-Reply-To: <82584.rc392658144@nixpkgs.nixlore.dev>
+References: <82584@nixpkgs.nixlore.dev> <82584.rc392658144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82888/commits/20f197d0b9e97964d9c6a9aadd4b02f99afbcfe8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r394667005
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v0.6.2
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
+> @@ -35,7 +44,25 @@ in
+> [...]
+> +          let
+> +            # Settings extracted from the upstream example
+> +            exampleSettings = builtins.fromJSON (
+> +              builtins.readFile (
+> +                pkgs.runCommand "example-dnscrypt-proxy.json" {} ''
+> +                  ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > $out
+> +                ''
+> +              )
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index a7e6918b4d8f..e74bd78fc59b 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "0jqr7i67s00gvi6cbww397jnh8qzwr37prd7frbl12j89glshwy1";
-+    sha256 = "10vylfsc8lldmr1l6r882sx87pgxl687k419c19faq90vd403i14";
-   };
- 
-   modSha256 = "03m193ny5z77yy586cwh099ypi1lmhb5vdj7d4kphxycnvpndr66";
+Yes. If you don't import the configuration into nix, this is not import from derivation.
