@@ -1,27 +1,29 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
-Date: Mon, 16 Mar 2020 17:16:19 +0000
-Message-ID: <76723.rc393186328@nixpkgs.nixlore.dev>
-In-Reply-To: <76723.rc393112548@nixpkgs.nixlore.dev>
-References: <76723@nixpkgs.nixlore.dev> <76723.rc393112548@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2020 11:18:11 +0000
+Message-ID: <76723.rc394272391@nixpkgs.nixlore.dev>
+In-Reply-To: <76723.patch.9360e3723dd9@nixpkgs.nixlore.dev>
+References: <76723@nixpkgs.nixlore.dev> <76723.patch.9360e3723dd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#discussion_r393186328
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#discussion_r394272391
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
-> @@ -4,56 +4,111 @@ with lib;
+> diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+> @@ -1,39 +1,36 @@
 > [...]
->        default = null;
-> -      example = literalExample "/path/to/config.toml";
-> +      example = literalExample "/path/to/static_config.toml";
->        type = types.nullOr types.path;
->        description = ''
-> -        Path to verbatim traefik.toml to use.
-> -        (Using that option has precedence over <literal>configOptions</literal>)
-> +        Path to traefik's static configuration to use.
+> -        -X github.com/containous/traefik/version.Codename=$CODENAME \
+> -      " -a -o $bin/bin/traefik ./cmd/traefik
+> -    )
+> -    runHook postBuild
+> +  modSha256 = "1mdzjc9v54b0gc8f97gpdgym1dxhyc1p1qivgfvjraj3vgfc7i5g";
+> +  subPackages = [ "cmd/traefik" ];
+> +
+> +  buildInputs = [ go-bindata ];
 
-Static vs Dynamic configuration is a concept Traefik has. Static being that specific config file. And dynamic being for example a label on a container.
+```suggestion
+  nativeBuildInputs = [ go-bindata ];
+```
