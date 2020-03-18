@@ -1,35 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Misc fixes for armv6 bare metal cross
-Date: Wed, 18 Mar 2020 21:18:42 +0000
-Message-ID: <82882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] lib/systems: Assume newlib when no kernel and no libc is provided
+Date: Wed, 18 Mar 2020 21:18:43 +0000
+Message-ID: <82882.patch.acb24b4cc443@nixpkgs.nixlore.dev>
+In-Reply-To: <82882@nixpkgs.nixlore.dev>
+References: <82882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882/commits/acb24b4cc4432687e063ae2b5a08f449934e5fbf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+newlib is the default for most tools when no kernel is provided. Other
+exist, but this seems like a safe default.
 
-Best to review commit by commit.
-
-The thing that makes this novel is it's doing cross compilation with clang *without* `useLLVM = true`, which forces us for the first time to make the ugly clang + gcc hacks work with cross.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8009c2071179ee3490f244b91a49202728efe403)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82882
-base-commit: 2092a1a13384e3c1bc82a2f5a117cebc120c2bcc
+ lib/systems/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 36afdae38668..4ca932d17921 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -36,9 +36,8 @@ rec {
+         else if final.isUClibc              then "uclibc"
+         else if final.isAndroid             then "bionic"
+         else if final.isLinux /* default */ then "glibc"
+-        else if final.isMsp430              then "newlib"
+-        else if final.isVc4                 then "newlib"
+         else if final.isAvr                 then "avrlibc"
++        else if final.isNone                then "newlib"
+         else if final.isNetBSD              then "nblibc"
+         # TODO(@Ericson2314) think more about other operating systems
+         else                                     "native/impure";
