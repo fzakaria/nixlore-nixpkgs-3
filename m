@@ -1,32 +1,41 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] vector: fix strict deps build
-Date: Wed, 18 Mar 2020 13:51:53 +0000
-Message-ID: <82852.patch.e1bea9e8b131@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] sequoia: fix strict deps build
+Date: Wed, 18 Mar 2020 13:51:54 +0000
+Message-ID: <82852.patch.5f0925811428@nixpkgs.nixlore.dev>
 In-Reply-To: <82852@nixpkgs.nixlore.dev>
 References: <82852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82852/commits/e1bea9e8b131e6830c2bd929f10873660bb169ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82852/commits/5f092581142897341630b43be30dbdc6a02b0b8f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/vector/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/security/sequoia/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 17e764698d52..c441242885e6 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -21,7 +21,8 @@ rustPlatform.buildRustPackage rec {
-   };
+diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
+index fe0b13bbb973..d1a24f49d802 100644
+--- a/pkgs/tools/security/sequoia/default.nix
++++ b/pkgs/tools/security/sequoia/default.nix
+@@ -28,6 +28,7 @@ rustPlatform.buildRustPackage rec {
+     llvmPackages.libclang
+     llvmPackages.clang
+     ensureNewerSourcesForZipFilesHook
++    capnproto
+   ] ++
+     lib.optionals pythonSupport [ pythonPackages.setuptools ]
+   ;
+@@ -41,9 +42,7 @@ rustPlatform.buildRustPackage rec {
+     openssl
+     sqlite
+     nettle
+-    capnproto
+-  ]
+-    ++ lib.optionals pythonSupport [ pythonPackages.python pythonPackages.cffi ]
++  ] ++ lib.optionals pythonSupport [ pythonPackages.python pythonPackages.cffi ]
+     ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ]
+   ;
  
-   cargoSha256 = "1al8jzjxjhxwb5n1d52pvl59d11g0bdg2dcw8ir2nclya1w68f2w";
--  buildInputs = [ openssl pkg-config protobuf rdkafka ]
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ openssl protobuf rdkafka ]
-                 ++ stdenv.lib.optional stdenv.isDarwin [ Security libiconv ];
- 
-   # needed for internal protobuf c wrapper library
