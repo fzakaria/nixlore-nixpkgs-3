@@ -1,33 +1,37 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cura: Re-enable OpenMP. Fixes #59901.
-Date: Wed, 18 Mar 2020 02:04:44 +0000
-Message-ID: <82820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cura: Re-enable OpenMP. Fixes #59901.
+Date: Wed, 18 Mar 2020 02:04:45 +0000
+Message-ID: <82820.patch.cd536ece3fb2@nixpkgs.nixlore.dev>
+In-Reply-To: <82820@nixpkgs.nixlore.dev>
+References: <82820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82820/commits/cd536ece3fb21e60f52a34f4a1cf7e7a39f798dd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
+With the newer openblas version mentioned around
 https://github.com/NixOS/nixpkgs/issues/59901#issuecomment-599234731
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this seems to work again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82820
-base-commit: 05cf8a7c07bf6a56d9e4b786894389babe85f317
+ pkgs/applications/misc/cura/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+index d48efb1a1127..8d6bb1d42e81 100644
+--- a/pkgs/applications/misc/cura/default.nix
++++ b/pkgs/applications/misc/cura/default.nix
+@@ -29,11 +29,6 @@ mkDerivation rec {
+     "-DCURA_VERSION=${version}"
+   ];
+ 
+-  makeWrapperArgs = [
+-    # hacky workaround for https://github.com/NixOS/nixpkgs/issues/59901
+-    "--set OMP_NUM_THREADS 1"
+-  ];
+-
+   postPatch = ''
+     sed -i 's,/python''${PYTHON_VERSION_MAJOR}/dist-packages,/python''${PYTHON_VERSION_MAJOR}.''${PYTHON_VERSION_MINOR}/site-packages,g' CMakeLists.txt
+     sed -i 's, executable_name = .*, executable_name = "${curaengine}/bin/CuraEngine",' plugins/CuraEngineBackend/CuraEngineBackend.py
