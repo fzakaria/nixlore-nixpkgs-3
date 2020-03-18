@@ -1,33 +1,152 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rt: update dependency list
-Date: Wed, 18 Mar 2020 05:22:48 +0000
-Message-ID: <82823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rt: update dependency list
+Date: Wed, 18 Mar 2020 05:22:49 +0000
+Message-ID: <82823.patch.99bc3d1132a6@nixpkgs.nixlore.dev>
+In-Reply-To: <82823@nixpkgs.nixlore.dev>
+References: <82823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82823/commits/99bc3d1132a603393549a98d441db73cb94766e4
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82823
-base-commit: 8e44423a9667b7fa8fba3c8b7c05fa379a67389f
+ pkgs/servers/rt/default.nix | 117 +++++++++++++++++++++++++++---------
+ 1 file changed, 88 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
+index b4400215dd01..065b77fc20b5 100644
+--- a/pkgs/servers/rt/default.nix
++++ b/pkgs/servers/rt/default.nix
+@@ -42,33 +42,88 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./override-generated.patch ];
+ 
+-  buildInputs = [
+-    makeWrapper
+-    perl
+-    (buildEnv {
+-      name = "rt-perl-deps";
+-      paths = (with perlPackages; [
+-        ApacheSession BusinessHours CGIEmulatePSGI CGIPSGI
+-        CSSMinifierXS CSSSquish ConvertColor CryptEksblowfish
+-        CryptSSLeay DBDSQLite DBDmysql DBIxSearchBuilder DataGUID
+-        DataICal DataPagePageset DateExtract DateManip
+-        DateTimeFormatNatural DevelGlobalDestruction EmailAddress
+-        EmailAddressList FCGI FCGIProcManager FileShareDir FileWhich
+-        GD GDGraph GnuPGInterface GraphViz HTMLFormatTextWithLinks
+-        HTMLFormatTextWithLinksAndTables HTMLMason
+-        HTMLMasonPSGIHandler HTMLQuoted HTMLRewriteAttributes
+-        HTMLScrubber IPCRun IPCRun3 JSON JavaScriptMinifierXS LWP
+-        LWPProtocolHttps LocaleMaketextFuzzy LocaleMaketextLexicon
+-        LogDispatch MIMETools MIMETypes MailTools ModuleRefresh
+-        ModuleVersionsReport MozillaCA NetCIDR NetIP PerlIOeol Plack
+-        RegexpCommon RegexpCommonnetCIDR RegexpIPv6 RoleBasic
+-        ScopeUpper Starlet SymbolGlobalName TermReadKey
+-        TextPasswordPronounceable TextQuoted TextTemplate
+-        TextWikiFormat TextWrapper TimeParseDate TreeSimple
+-        UNIVERSALrequire XMLRSS
+-      ]);
+-    })
+-  ];
++  buildInputs = [ makeWrapper perl ] ++ (with perlPackages; [
++    ApacheSession
++    BusinessHours
++    CGI
++    CGIEmulatePSGI
++    CGIPSGI
++    CSSMinifierXS
++    CSSSquish
++    ClassAccessorFast
++    Clone
++    ConvertColor
++    CryptEksblowfish
++    DBDSQLite
++    DBI
++    DBIxSearchBuilder
++    DataGUID
++    DataICal
++    DataPagePageset
++    DateExtract
++    DateManip
++    DateTime
++    DateTimeFormatNatural
++    DateTimeLocale
++    DevelGlobalDestruction
++    DevelStackTrace
++    EmailAddress
++    EmailAddressList
++    FCGI
++    FileShareDir
++    FileWhich
++    GD
++    GDGraph
++    GDText
++    GnuPGInterface
++    GraphViz
++    HTMLFormatTextWithLinks
++    HTMLFormatTextWithLinksAndTables
++    HTMLMason
++    HTMLMasonPSGIHandler
++    HTMLQuoted
++    HTMLRewriteAttributes
++    HTMLScrubber
++    HTTPMessage
++    IPCRun
++    IPCRun3
++    JSON
++    JavaScriptMinifierXS
++    LWP
++    LWPProtocolhttps
++    LWPUserAgent
++    ListMoreUtils
++    LocaleMaketextFuzzy
++    LocaleMaketextLexicon
++    LogDispatch
++    MIMETools
++    MIMETypes
++    ModuleRefresh
++    ModuleVersionsReport
++    MozillaCA
++    NetCIDR
++    NetIP
++    PerlIOeol
++    Plack
++    RegexpCommon
++    RegexpCommonnetCIDR
++    RegexpIPv6
++    RoleBasic
++    ScopeUpper
++    Starlet
++    SymbolGlobalName
++    TermReadKey
++    TextPasswordPronounceable
++    TextQuoted
++    TextTemplate
++    TextWikiFormat
++    TextWrapper
++    TimeParseDate
++    TreeSimple
++    UNIVERSALrequire
++    URI
++    XMLRSS
++  ]);
+ 
+   preConfigure = ''
+     configureFlags="$configureFlags --with-web-user=$UID"
+@@ -96,7 +151,11 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
+-  meta = {
+-    platforms = stdenv.lib.platforms.unix;
++  meta = with stdenv.lib; {
++    homepage = "https://bestpractical.com/request-tracker";
++    description = "Extensible trouble-ticket tracking system";
++    maintainers = [ maintainers.xfix ];
++    license = licenses.gpl2;
++    platforms = platforms.unix;
+   };
+ }
