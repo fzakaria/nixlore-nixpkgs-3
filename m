@@ -1,54 +1,57 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] python3Packages.google_cloud_automl: 0.9.0 -> 0.10.0
-Date: Wed, 18 Mar 2020 21:39:25 +0000
-Message-ID: <82884.patch.8700d4c51ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] python3Packages.google_cloud_container: 0.3.0 -> 0.4.0
+Date: Wed, 18 Mar 2020 21:39:26 +0000
+Message-ID: <82884.patch.2514a3da0aa9@nixpkgs.nixlore.dev>
 In-Reply-To: <82884@nixpkgs.nixlore.dev>
 References: <82884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/8700d4c51ccf83bef7a1a1d623df73ff2d1e35bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/2514a3da0aa94f9787e01db74ca8949c37dd03dc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_cloud_automl/default.nix    | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/google_cloud_container/default.nix    | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
-index 3fc0fc8598d5..e081d4e3c317 100644
---- a/pkgs/development/python-modules/google_cloud_automl/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
-@@ -3,24 +3,27 @@
+diff --git a/pkgs/development/python-modules/google_cloud_container/default.nix b/pkgs/development/python-modules/google_cloud_container/default.nix
+index d0994ce5e0bf..5afaf97cfaad 100644
+--- a/pkgs/development/python-modules/google_cloud_container/default.nix
++++ b/pkgs/development/python-modules/google_cloud_container/default.nix
+@@ -2,21 +2,22 @@
+ , buildPythonPackage
  , fetchPypi
- , enum34
  , google_api_core
-+, google_cloud_storage
-+, pandas
++, grpc_google_iam_v1
  , pytest
  , mock
  }:
  
  buildPythonPackage rec {
-   pname = "google-cloud-automl";
--  version = "0.9.0";
-+  version = "0.10.0";
+   pname = "google-cloud-container";
+-  version = "0.3.0";
++  version = "0.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6541245cdee3e3ba5d98bb3ecd0b343fd5d3de1e880cfc5daf59f4a69a045171";
-+    sha256 = "031331fs97jpyxacwsmhig0ndidn97r288qnkrzfdvg1wxw5rdhi";
+-    sha256 = "90cceceb487f1f4f2336b3674d594bc5e492fadbe27a5f06ca056d7148fd90ba";
++    sha256 = "07zjwwliz8wx83l3bv7244qzrv0s3fchp8kgsy5xy41kmkg79a2d";
    };
  
--  checkInputs = [ pytest mock ];
-+  checkInputs = [ pandas pytest mock google_cloud_storage ];
-   propagatedBuildInputs = [ enum34 google_api_core ];
+   checkInputs = [ pytest mock ];
+-  propagatedBuildInputs = [ google_api_core ];
++  propagatedBuildInputs = [ google_api_core grpc_google_iam_v1 ];
  
-+  # ignore tests which need credentials
    checkPhase = ''
--    pytest tests/unit
-+    pytest tests/unit -k 'not upload and not prediction_client_client_info'
-   '';
+     pytest tests/unit
+@@ -24,7 +25,7 @@ buildPythonPackage rec {
  
    meta = with stdenv.lib; {
+     description = "Google Container Engine API client library";
+-    homepage = https://github.com/GoogleCloudPlatform/google-cloud-python;
++    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
+   };
