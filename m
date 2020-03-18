@@ -1,46 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.billiards: 3.6.1.0 -> 3.6.3.0
-Date: Wed, 18 Mar 2020 19:48:29 +0000
-Message-ID: <82871.patch.feaab9c15f66@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.kombu: 4.6.7 -> 4.6.8
+Date: Wed, 18 Mar 2020 19:48:30 +0000
+Message-ID: <82871.patch.21ecf1e3f1c6@nixpkgs.nixlore.dev>
 In-Reply-To: <82871@nixpkgs.nixlore.dev>
 References: <82871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82871/commits/feaab9c15f66858bd1a4e6110abcab98ff3d4853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82871/commits/21ecf1e3f1c62d677b90b59f6c88f5d2016d781d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/billiard/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/kombu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
-index e53aa40446eb..91624210bb56 100644
---- a/pkgs/development/python-modules/billiard/default.nix
-+++ b/pkgs/development/python-modules/billiard/default.nix
-@@ -1,16 +1,19 @@
--{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest_4, case, psutil }:
-+{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest, case, psutil }:
+diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
+index 5caab5a377e1..e0ac9e0fc18d 100644
+--- a/pkgs/development/python-modules/kombu/default.nix
++++ b/pkgs/development/python-modules/kombu/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "billiard";
--  version = "3.6.1.0";
-+  version = "3.6.3.0";
-   disabled = isPyPy;
+   pname = "kombu";
+-  version = "4.6.7";
++  version = "4.6.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b8809c74f648dfe69b973c8e660bcec00603758c9db8ba89d7719f88d5f01f26";
-+    sha256 = "0spssl3byzqsplra166d59jx8iqfxyzvcbx7vybkmwr5ck72a5yr";
+-    sha256 = "67b32ccb6fea030f8799f8fd50dd08e03a4b99464ebc4952d71d8747b1a52ad1";
++    sha256 = "0xlv1rsfc3vn22l35csaj939zygd15nzmxbz3bcl981685vxl71d";
    };
  
--  checkInputs = [ pytest_4 case psutil ];
-+  checkInputs = [ pytest case psutil ];
-+  checkPhase = ''
-+    pytest
-+  '';
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/celery/billiard;
+   postPatch = ''
