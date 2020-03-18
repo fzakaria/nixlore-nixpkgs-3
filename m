@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] habitat: 0.30.2 -> 0.90.6
-Date: Wed, 18 Mar 2020 15:11:04 +0000
-Message-ID: <82213.merged.1584544264@nixpkgs.nixlore.dev>
-In-Reply-To: <82213@nixpkgs.nixlore.dev>
-References: <82213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
+Date: Wed, 18 Mar 2020 18:26:58 +0000
+Message-ID: <82342.r377129349@nixpkgs.nixlore.dev>
+In-Reply-To: <82342@nixpkgs.nixlore.dev>
+References: <82342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82213
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#pullrequestreview-377129349
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 053ad4e0db7241ae6a02394d62750fdc5d64aa9f.
+Approved.
+
+Thanks! I tried (unsuccessfully) to do this a while ago. Looks great!
+
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
