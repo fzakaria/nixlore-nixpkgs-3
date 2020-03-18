@@ -1,48 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] texworks: 0.6.3 -> 0.6.4
-Date: Wed, 18 Mar 2020 19:59:05 +0000
-Message-ID: <82873.patch.0cd70d4d02e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] texworks: fix qt build
+Date: Wed, 18 Mar 2020 19:59:06 +0000
+Message-ID: <82873.patch.acf6d1ce80b3@nixpkgs.nixlore.dev>
 In-Reply-To: <82873@nixpkgs.nixlore.dev>
 References: <82873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82873/commits/0cd70d4d02e263c00e34c19e9fe4d50e2e7ee17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82873/commits/acf6d1ce80b3049272ea7e76ae1f84130d5cfaf1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b35de30a2bcc0507330b760716719fff0428d774)
 ---
- pkgs/applications/editors/texworks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/texworks/default.nix | 12 ++++++------
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/editors/texworks/default.nix b/pkgs/applications/editors/texworks/default.nix
-index 8042363f73c9..f2bb9279c871 100644
+index f2bb9279c871..d5549c525928 100644
 --- a/pkgs/applications/editors/texworks/default.nix
 +++ b/pkgs/applications/editors/texworks/default.nix
-@@ -5,13 +5,13 @@
+@@ -1,9 +1,9 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig
+-, qt5, libsForQt5, hunspell
++{ mkDerivation, lib, fetchFromGitHub, cmake, pkg-config
++, qtscript, poppler, hunspell
+ , withLua ? true, lua
+ , withPython ? true, python3 }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++mkDerivation rec {
    pname = "texworks";
--  version = "0.6.3";
-+  version = "0.6.4";
+   version = "0.6.4";
  
-   src = fetchFromGitHub {
-     owner = "TeXworks";
-     repo = "texworks";
-     rev = "release-${version}";
--    sha256 = "1ljfl784z7dmh6f1qacqhc6qhcaqdzw033yswbvpvkkck0lsk2mr";
-+    sha256 = "0d7f23c6c1wj4aii4h5w9piv01qfb69zrd79dvxwydrk99i8gnl4";
+@@ -14,15 +14,15 @@ stdenv.mkDerivation rec {
+     sha256 = "0d7f23c6c1wj4aii4h5w9piv01qfb69zrd79dvxwydrk99i8gnl4";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ qt5.qtscript libsForQt5.poppler hunspell ]
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ qtscript poppler hunspell ]
+                 ++ lib.optional withLua lua
+                 ++ lib.optional withPython python3;
  
-   meta = with stdenv.lib; {
+   cmakeFlags = lib.optional withLua "-DWITH_LUA=ON"
+                ++ lib.optional withPython "-DWITH_PYTHON=ON";
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
      description = "Simple TeX front-end program inspired by TeXShop";
--    homepage = http://www.tug.org/texworks/;
-+    homepage = "http://www.tug.org/texworks/";
+     homepage = "http://www.tug.org/texworks/";
      license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ dotlambda ];
-     platforms = with platforms; linux;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f01a224f392a..60da1eeaf5b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6855,7 +6855,7 @@ in
+ 
+   textadept = callPackage ../applications/editors/textadept { };
+ 
+-  texworks = callPackage ../applications/editors/texworks { };
++  texworks = libsForQt5.callPackage ../applications/editors/texworks { };
+ 
+   thc-hydra = callPackage ../tools/security/thc-hydra { };
+ 
