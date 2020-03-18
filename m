@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cura: Re-enable OpenMP. Fixes #59901.
-Date: Wed, 18 Mar 2020 22:53:33 +0000
-Message-ID: <82820.c600898409@nixpkgs.nixlore.dev>
-In-Reply-To: <82820@nixpkgs.nixlore.dev>
-References: <82820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: 2.2.0 -> 2.2.2
+Date: Wed, 18 Mar 2020 22:53:40 +0000
+Message-ID: <82877.c600898442@nixpkgs.nixlore.dev>
+In-Reply-To: <82877@nixpkgs.nixlore.dev>
+References: <82877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82820#issuecomment-600898409
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82877#issuecomment-600898442
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played a bit with it, and I still get corrupted meshes.  This bug typically happens with large files, but unfortunately I can't reproduce it reliable.  Sometimes it works, sometimes it doesn't.  Here is a 150M STL file that triggers it almost every time: https://1drv.ms/u/s!Au1u53SHpLowjGhzY5Npp1DNAW6k?e=LYbvEk
+fixes broken build
