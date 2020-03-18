@@ -1,45 +1,46 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.celery: 4.4.0 -> 4.4.2
-Date: Wed, 18 Mar 2020 19:48:28 +0000
-Message-ID: <82871.patch.970edbbfea1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.billiards: 3.6.1.0 -> 3.6.3.0
+Date: Wed, 18 Mar 2020 19:48:29 +0000
+Message-ID: <82871.patch.feaab9c15f66@nixpkgs.nixlore.dev>
 In-Reply-To: <82871@nixpkgs.nixlore.dev>
 References: <82871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82871/commits/970edbbfea1bf9da887cc51ddcd90d3f4d74a510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82871/commits/feaab9c15f66858bd1a4e6110abcab98ff3d4853
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/celery/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/billiard/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 4522379fa64a..68c6c282c9b9 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/billiard/default.nix b/pkgs/development/python-modules/billiard/default.nix
+index e53aa40446eb..91624210bb56 100644
+--- a/pkgs/development/python-modules/billiard/default.nix
++++ b/pkgs/development/python-modules/billiard/default.nix
+@@ -1,16 +1,19 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest_4, case, psutil }:
++{ stdenv, buildPythonPackage, fetchPypi, isPyPy, pytest, case, psutil }:
  
  buildPythonPackage rec {
-   pname = "celery";
--  version = "4.4.0";
-+  version = "4.4.2";
+   pname = "billiard";
+-  version = "3.6.1.0";
++  version = "3.6.3.0";
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d3363bb5df72d74420986a435449f3c3979285941dff57d5d97ecba352a0e3e2";
-+    sha256 = "0ps1c6ill7q0m5kzb87hisgshdk3kzpa6cvcjch1d1wa07whp2hh";
+-    sha256 = "b8809c74f648dfe69b973c8e660bcec00603758c9db8ba89d7719f88d5f01f26";
++    sha256 = "0spssl3byzqsplra166d59jx8iqfxyzvcbx7vybkmwr5ck72a5yr";
    };
  
-   postPatch = ''
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   # test_eventlet touches network
-   # test_mongodb requires pymongo
-   checkPhase = ''
--    pytest -k 'not restore_current_app_fallback and not msgpack' \
-+    pytest -k 'not restore_current_app_fallback and not msgpack and not on_apply' \
-       --ignore=t/unit/concurrency/test_eventlet.py \
-       --ignore=t/unit/backends/test_mongodb.py
-   '';
+-  checkInputs = [ pytest_4 case psutil ];
++  checkInputs = [ pytest case psutil ];
++  checkPhase = ''
++    pytest
++  '';
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/celery/billiard;
