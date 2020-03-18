@@ -1,68 +1,53 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] texworks: fix qt build
-Date: Wed, 18 Mar 2020 19:59:06 +0000
-Message-ID: <82873.patch.acf6d1ce80b3@nixpkgs.nixlore.dev>
-In-Reply-To: <82873@nixpkgs.nixlore.dev>
-References: <82873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 80.0.3987.132 -> 80.0.3987.149
+Date: Wed, 18 Mar 2020 20:01:52 +0000
+Message-ID: <82874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82873/commits/acf6d1ce80b3049272ea7e76ae1f84130d5cfaf1
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82874
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texworks/default.nix | 12 ++++++------
- pkgs/top-level/all-packages.nix                |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+#### Status
 
-diff --git a/pkgs/applications/editors/texworks/default.nix b/pkgs/applications/editors/texworks/default.nix
-index f2bb9279c871..d5549c525928 100644
---- a/pkgs/applications/editors/texworks/default.nix
-+++ b/pkgs/applications/editors/texworks/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, lib, fetchFromGitHub, cmake, pkgconfig
--, qt5, libsForQt5, hunspell
-+{ mkDerivation, lib, fetchFromGitHub, cmake, pkg-config
-+, qtscript, poppler, hunspell
- , withLua ? true, lua
- , withPython ? true, python3 }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "texworks";
-   version = "0.6.4";
- 
-@@ -14,15 +14,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0d7f23c6c1wj4aii4h5w9piv01qfb69zrd79dvxwydrk99i8gnl4";
-   };
- 
--  nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ qt5.qtscript libsForQt5.poppler hunspell ]
-+  nativeBuildInputs = [ cmake pkg-config ];
-+  buildInputs = [ qtscript poppler hunspell ]
-                 ++ lib.optional withLua lua
-                 ++ lib.optional withPython python3;
- 
-   cmakeFlags = lib.optional withLua "-DWITH_LUA=ON"
-                ++ lib.optional withPython "-DWITH_PYTHON=ON";
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Simple TeX front-end program inspired by TeXShop";
-     homepage = "http://www.tug.org/texworks/";
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f01a224f392a..60da1eeaf5b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6855,7 +6855,7 @@ in
- 
-   textadept = callPackage ../applications/editors/textadept { };
- 
--  texworks = callPackage ../applications/editors/texworks { };
-+  texworks = libsForQt5.callPackage ../applications/editors/texworks { };
- 
-   thc-hydra = callPackage ../tools/security/thc-hydra { };
- 
+| platform | attribute | status | tester |
+| --- | --- | --- | --- |
+| x86_64 | chromium | :heavy_check_mark: | @Frostman and @danielfullmer |
+| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman and @danielfullmer |
+| x86_64 | google-chrome | :heavy_check_mark: | @primeos |
+| aarch64 | chromium | | @thefloweringash |
+
+### Info
+
+https://chromereleases.googleblog.com/2020/03/stable-channel-update-for-desktop_18.html
+
+This update includes 13 security fixes.
+
+CVEs:
+CVE-2020-6422 CVE-2020-6424 CVE-2020-6425 CVE-2020-6426 CVE-2020-6427
+CVE-2020-6428 CVE-2020-6429 CVE-2019-20503 CVE-2020-6449
+
+Note: The release of version 81 is currently on pause:
+https://chromereleases.googleblog.com/2020/03/upcoming-chrome-and-chrome-os-releases.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82874
+base-commit: 2b25d0e2a9af814ad8cb9703c3fe0fa0880e639b
