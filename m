@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eventstore: 5.0.6 -> 5.0.7
-Date: Wed, 18 Mar 2020 17:14:37 +0000
-Message-ID: <82864.patch.2fe09ed2bfda@nixpkgs.nixlore.dev>
-In-Reply-To: <82864@nixpkgs.nixlore.dev>
-References: <82864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipscan: 3.6.2 -> 3.7.0
+Date: Wed, 18 Mar 2020 17:23:07 +0000
+Message-ID: <82829.c600761066@nixpkgs.nixlore.dev>
+In-Reply-To: <82829@nixpkgs.nixlore.dev>
+References: <82829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82864/commits/2fe09ed2bfdace786e5a8f4d94050c0e76d89af3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82829#issuecomment-600761066
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/eventstore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nosql/eventstore/default.nix b/pkgs/servers/nosql/eventstore/default.nix
-index 90dd16417465..d1f4938197ca 100644
---- a/pkgs/servers/nosql/eventstore/default.nix
-+++ b/pkgs/servers/nosql/eventstore/default.nix
-@@ -16,13 +16,13 @@ in
- stdenv.mkDerivation rec {
- 
-   pname = "EventStore";
--  version = "5.0.6";
-+  version = "5.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "EventStore";
-     repo = "EventStore";
-     rev = "oss-v${version}";
--    sha256 = "0jlyyqs1z2xrw0dkai2k2zr3dsdbdsvmhx81qa92k7ga9hv04sqj";
-+    sha256 = "0yvprql73g4lc88b6kp1kk8h64az2hn4am5hc4gyiaxfavaww3ci";
-   };
- 
-   buildInputs = [
+Seems to build, but fails on running with:
+```
+java.lang.UnsatisfiedLinkError: org.eclipse.swt.internal.gtk.OS._cachejvmptr()V
+	at org.eclipse.swt.internal.gtk.OS._cachejvmptr(Native Method)
+	at org.eclipse.swt.internal.gtk.OS.cachejvmptr(OS.java:492)
+	at org.eclipse.swt.internal.gtk.OS.<clinit>(OS.java:91)
+	at org.eclipse.swt.internal.Converter.wcsToMbcs(Converter.java:209)
+	at org.eclipse.swt.internal.Converter.wcsToMbcs(Converter.java:155)
+	at org.eclipse.swt.widgets.Display.<clinit>(Display.java:161)
+	at net.azib.ipscan.gui.GUI.<init>(GUI.java:31)
+	at net.azib.ipscan.Main.main(Main.java:45)
+```
+Investigating.
