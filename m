@@ -1,51 +1,70 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] python3Packages.google_cloud_spanner: 1.13.0 -> 1.15.0, fix tests
-Date: Wed, 18 Mar 2020 21:39:22 +0000
-Message-ID: <82884.patch.59d0b9e48c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] python3Packages.google_auth: 1.10.0 -> 1.11.3
+Date: Wed, 18 Mar 2020 21:39:23 +0000
+Message-ID: <82884.patch.b6b48a923b2a@nixpkgs.nixlore.dev>
 In-Reply-To: <82884@nixpkgs.nixlore.dev>
 References: <82884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/59d0b9e48c53612776c7d6097220b33b85099c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/b6b48a923b2ab4c5624ca04ce1c0b566366cbe9a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_cloud_spanner/default.nix       | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/google_auth/default.nix    | 33 ++++++++++++++++---
+ 1 file changed, 29 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_spanner/default.nix b/pkgs/development/python-modules/google_cloud_spanner/default.nix
-index 80e88d53f1fc..f6c54be1279a 100644
---- a/pkgs/development/python-modules/google_cloud_spanner/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_spanner/default.nix
-@@ -11,23 +11,25 @@
+diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
+index 1f86c2a2af2e..d8c6a12aeaaf 100644
+--- a/pkgs/development/python-modules/google_auth/default.nix
++++ b/pkgs/development/python-modules/google_auth/default.nix
+@@ -1,18 +1,43 @@
+ { stdenv, buildPythonPackage, fetchpatch, fetchPypi
+-, pytest, mock, oauth2client, flask, requests, setuptools, urllib3, pytest-localserver, six, pyasn1-modules, cachetools, rsa, freezegun }:
++, cachetools
++, flask
++, freezegun
++, mock
++, oauth2client
++, pyasn1-modules
++, pytest
++, pytest-localserver
++, requests
++, responses
++, rsa
++, setuptools
++, six
++, urllib3
++}:
  
  buildPythonPackage rec {
-   pname = "google-cloud-spanner";
--  version = "1.13.0";
-+  version = "1.15.0";
+   pname = "google-auth";
+-  version = "1.10.0";
++  version = "1.11.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eafa09cc344339a23702ee74eac5713974fefafdfd56afb589bd25548c79c80d";
-+    sha256 = "1ra1cim9kcs680yrhvfn5hjx8y1sccp3lw7id5j5pj53sshdng8h";
+-    sha256 = "1xs8ch6bz57vs6j0p8061c7wj9ahkvrfpf1y9v7r009979507ckv";
++    sha256 = "05av4clwv7kdk1v55ibcv8aim6dwfg1mi4wy0vv91fr6wq3205zc";
    };
  
-   checkInputs = [ pytest mock ];
-   propagatedBuildInputs = [ grpcio-gcp grpc_google_iam_v1 google_api_core google_cloud_core ];
+-  checkInputs = [ pytest mock oauth2client flask requests urllib3 pytest-localserver freezegun ];
+   propagatedBuildInputs = [ six pyasn1-modules cachetools rsa setuptools ];
  
-+  # avoid importing local package
++  checkInputs = [
++    flask
++    freezegun
++    mock
++    oauth2client
++    pytest
++    pytest-localserver
++    requests
++    responses
++    urllib3
++  ];
++
    checkPhase = ''
-+    rm -r google
-     pytest tests/unit
+     py.test
    '';
- 
-   meta = with stdenv.lib; {
-     description = "Cloud Spanner API client library";
--    homepage = https://github.com/GoogleCloudPlatform/google-cloud-python;
-+    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-     license = licenses.asl20;
-     maintainers = [ maintainers.costrouc ];
-   };
