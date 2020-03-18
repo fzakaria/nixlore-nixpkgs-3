@@ -1,27 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
-Date: Wed, 18 Mar 2020 18:36:06 +0000
-Message-ID: <82410.rc394560538@nixpkgs.nixlore.dev>
-In-Reply-To: <82410@nixpkgs.nixlore.dev>
-References: <82410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi 18.5 -> 18.6
+Date: Wed, 18 Mar 2020 19:23:12 +0000
+Message-ID: <82317.r377168133@nixpkgs.nixlore.dev>
+In-Reply-To: <82317@nixpkgs.nixlore.dev>
+References: <82317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r394560538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82317#pullrequestreview-377168133
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-> @@ -12,11 +12,14 @@
-> [...]
-> -    inherit pname version;
-> -    sha256 = "130frig5bznfacqp9jwbshmbqd2xw3ixdspsbkrwsvkdaab7kca7";
-> +  src = fetchgit {
-> +    url = "https://github.com/GuillaumeDesforges/osqp-python";
-> +    rev = "770ecc3b96a94b30344cf3721a2e0771ef5c8259";
-> +    # branch = "pr/update-version";
-> +    fetchSubmodules = true;
-> +    sha256 = "0rzx1sqdgih42wjyymilcm6hj5hihq3rnjacflmlr5i14wsjpric";
+Approved.
 
-I would just apply the patch instead, and just mark when it can be removed
+LGTM
+
+```
+[14 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/82317
+13 package built:
+kodi kodi-wayland kodiPlain kodiPlainWayland kodiPlugins.inputstream-adaptive kodiPlugins.joystick kodiPlugins.kodi-platform kodiPlugins.pvr-hdhomerun kodiPlugins.pvr-hts kodiPlugins.pvr-iptvsimple kodiPlugins.steam-controller kodiPlugins.vfs-libarchive kodiPlugins.vfs-sftp
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
