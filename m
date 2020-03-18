@@ -1,64 +1,63 @@
 From: "Joseph Morag" <jm4157@columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] mir_eval: init at 0.5
-Date: Wed, 18 Mar 2020 23:20:28 +0000
-Message-ID: <82892.patch.3ab201fada20@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] jams: init at 0.3.4
+Date: Wed, 18 Mar 2020 23:20:29 +0000
+Message-ID: <82892.patch.184cd63de381@nixpkgs.nixlore.dev>
 In-Reply-To: <82892@nixpkgs.nixlore.dev>
 References: <82892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892/commits/3ab201fada20fc596382e1f7fae2a80408ac21dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892/commits/184cd63de381056409b8c99bf118b00fe758023c
 X-GitHub-Login: jmorag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mir_eval/default.nix       | 25 +++++++++++++++++++
+ .../python-modules/jams/default.nix           | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/mir_eval/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jams/default.nix
 
-diff --git a/pkgs/development/python-modules/mir_eval/default.nix b/pkgs/development/python-modules/mir_eval/default.nix
+diff --git a/pkgs/development/python-modules/jams/default.nix b/pkgs/development/python-modules/jams/default.nix
 new file mode 100644
-index 000000000000..61e6f567d231
+index 000000000000..66895056bee4
 --- /dev/null
-+++ b/pkgs/development/python-modules/mir_eval/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, buildPythonPackage, fetchPypi, numpy, scipy, future, six, matplotlib
-+}:
++++ b/pkgs/development/python-modules/jams/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi, pandas, sortedcontainers, jsonschema
++, numpy, six, decorator, mir_eval, future }:
 +
 +buildPythonPackage rec {
-+  pname = "mir_eval";
-+  version = "0.5";
++  pname = "jams";
++  version = "0.3.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b656eed19311fb8d73a7fa85e9dbc613cca255ff2342fbd3ebcedfec4ef73c5e";
++    sha256 = "8bb2158bd19b4f057b8b90321b44b1dd1659c66cbebe0d4219889d31d7f888b9";
 +  };
 +
-+  propagatedBuildInputs = [ numpy scipy future six ];
-+  checkInputs = [ matplotlib ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/craffel/mir_eval";
-+    description = ''
-+      Evaluation functions for music/audio information retrieval/signal processing algorithms.
-+    '';
-+    license = licenses.mit;
++    homepage = "https://github.com/marl/jams";
++    description =
++      "A JSON Annotated Music Specification for Reproducible MIR Research";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ jmorag ];
 +  };
 +
++  propagatedBuildInputs =
++    [ pandas sortedcontainers jsonschema numpy six decorator mir_eval future ];
++  doCheck = false;
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 40b42fbca78c..8b323e22cf86 100644
+index 8b323e22cf86..761fdc53cce1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2995,6 +2995,8 @@ in {
+@@ -812,6 +812,8 @@ in {
  
-   midiutil = callPackage ../development/python-modules/midiutil {};
+   itanium_demangler = callPackage ../development/python-modules/itanium_demangler { };
  
-+  mir_eval = callPackage ../development/python-modules/mir_eval { };
++  jams = callPackage ../development/python-modules/jams { };
 +
-   misaka = callPackage ../development/python-modules/misaka {};
+   janus = callPackage ../development/python-modules/janus { };
  
-   mlrose = callPackage ../development/python-modules/mlrose { };
+   jc = callPackage ../development/python-modules/jc { };
