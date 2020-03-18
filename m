@@ -1,46 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.3.4 -> 1.4.0
-Date: Wed, 18 Mar 2020 04:07:07 +0000
-Message-ID: <82822.patch.d27b2f842cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <82822@nixpkgs.nixlore.dev>
-References: <82822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.CryptSSLeay: 0.72 -> 0.73_06
+Date: Wed, 18 Mar 2020 04:26:52 +0000
+Message-ID: <82644.c600418447@nixpkgs.nixlore.dev>
+In-Reply-To: <82644@nixpkgs.nixlore.dev>
+References: <82644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82822/commits/d27b2f842cf0de852e4aa4baa66715e9f897de71
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82644#issuecomment-600418447
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/syncthing/syncthing/releases/tag/v1.4.0
----
- pkgs/applications/networking/syncthing/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 2d7624ed89cb..516acab10f8b 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -3,19 +3,17 @@
- let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
--      version = "1.3.4";
-+      version = "1.4.0";
-       name = "${stname}-${version}";
- 
-       src = fetchFromGitHub {
-         owner  = "syncthing";
-         repo   = "syncthing";
-         rev    = "v${version}";
--        sha256 = "076k06p2vqqz2r5bgvqkjipnhznbfbalp3pa2gjm2j9hy7nldr9f";
-+        sha256 = "049f9h03qq9a7pa8ngwampwf5xc7kr7mm473zn56yl3nrmv0nid6";
-       };
- 
--      goPackagePath = "github.com/syncthing/syncthing";
--
--      modSha256 = "10fgfjip5xr8lim2z0dh7399xpcnhxis9s9yd36fk934h1k1hwzd";
-+      modSha256 = "1qq0979cm42wd3scy3blyi0hg67mkghis9r5rn2x1lqi2b982wfh";
- 
-       patches = [
-         ./add-stcli-target.patch
+@JeffLabonte I'm aware of `rt` error, I want to say it's out of scope for this pull request. `rt` doesn't even have a dependency on `CryptSSLeay` in its current version, this is a leftover from an older version, see https://github.com/bestpractical/rt/commit/c567d147a9e5ebc4045c5e4c009094db1069529b.
