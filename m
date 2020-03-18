@@ -1,31 +1,39 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kotatogram-desktop: 1.1.5 -> 1.2
-Date: Wed, 18 Mar 2020 21:38:19 +0000
-Message-ID: <82883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtgvoip: unstable-2020-01-21 -> unstable-2020-03-02
+Date: Wed, 18 Mar 2020 21:38:20 +0000
+Message-ID: <82883.patch.8d5d6fb6b7fb@nixpkgs.nixlore.dev>
+In-Reply-To: <82883@nixpkgs.nixlore.dev>
+References: <82883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82883/commits/8d5d6fb6b7fb08abe5f34f9e44b46c8769f4e6e1
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82883
-base-commit: 57bf2557f796e3cc3a751f70130ebf695ec40ba7
+ pkgs/development/libraries/libtgvoip/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtgvoip/default.nix b/pkgs/development/libraries/libtgvoip/default.nix
+index 80c6e7e204ee..d59ec2132e53 100644
+--- a/pkgs/development/libraries/libtgvoip/default.nix
++++ b/pkgs/development/libraries/libtgvoip/default.nix
+@@ -6,13 +6,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtgvoip";
+-  version = "unstable-2020-01-21";
++  version = "unstable-2020-03-02";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "libtgvoip";
+-    rev = "ade4434f1c6efabecc3b548ca1f692f8d103d22a";
+-    sha256 = "1bhnx3sknadx7a4qk9flh356kffb02xx32grj7cj7ik4rarccgp0";
++    rev = "e422d2a80546a32ab7166a9b1058bacfc5daeefc";
++    sha256 = "0n6f7215k74039j0zmicjzhj6f45mq6fvkrwzyzibcrv87ib17fc";
+   };
+ 
+   outputs = [ "out" "dev" ];
