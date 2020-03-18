@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubeval: don't include huge schema to save space in hydra
-Date: Wed, 18 Mar 2020 09:10:48 +0000
-Message-ID: <82816.rc394197863@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2020 09:11:49 +0000
+Message-ID: <82816.rc394198451@nixpkgs.nixlore.dev>
 In-Reply-To: <82816.rc394060899@nixpkgs.nixlore.dev>
 References: <82816@nixpkgs.nixlore.dev> <82816.rc394060899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82816#discussion_r394197863
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82816#discussion_r394198451
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # the schema is huge (> 7GB), we don't get any benefit from building int on hydra
 > +  meta.hydraPlatforms = [];
 
-Fixed!
-
-```console
-$ nix-instantiate --eval nixos/release-combined.nix -A nixpkgs.kubeval-schema
-{ }
-```
+Genial!
