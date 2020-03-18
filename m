@@ -1,15 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ipscan: 3.6.2 -> 3.7.0
-Date: Wed, 18 Mar 2020 22:16:26 +0000
-Message-ID: <82829.merged.1584569786@nixpkgs.nixlore.dev>
-In-Reply-To: <82829@nixpkgs.nixlore.dev>
-References: <82829@nixpkgs.nixlore.dev>
+Subject: junixsocket is awfully out of date
+Date: Wed, 18 Mar 2020 22:31:05 +0000
+Message-ID: <82889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82829
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82889
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166c9ef85eed0e6edb1cc5ea798e02b8eff12b56.
+**Describe the bug**
+currently `junixsocket-1.3` is in nixpkgs, which is from 2014
+since then the project has moved to GitHub and Maven (from Google Code and Ant)
+
+An updated `default.nix`should carry sth. like
+```
+  name = "junixsocket";
+  version = "2.3.2";
+
+  src = fetchurl {
+    url = "https://github.com/kohlschutter/junixsocket/archive/${name}-parent-${version}.tar.gz";
+    sha256 = "0xggvh2zndlfspld5g184sfg42abg0ksqyk18b8c6878dhgc42ml";
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82889
