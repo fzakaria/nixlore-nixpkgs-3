@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.85.0 -> 0.102.0
-Date: Tue, 17 Mar 2020 16:26:07 +0000
-Message-ID: <82545.c600166393@nixpkgs.nixlore.dev>
-In-Reply-To: <82545@nixpkgs.nixlore.dev>
-References: <82545@nixpkgs.nixlore.dev>
+Subject: Re: upower segfaults on 20.03 unless service is enabled
+Date: Wed, 18 Mar 2020 01:44:19 +0000
+Message-ID: <82529.closed.1584495859@nixpkgs.nixlore.dev>
+In-Reply-To: <82529@nixpkgs.nixlore.dev>
+References: <82529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82545#issuecomment-600166393
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82529
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot to mention I tested this and it seemed fine. Thanks!
+Closed.
