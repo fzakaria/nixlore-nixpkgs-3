@@ -1,32 +1,37 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: =?utf-8?q?Bastien_Rivi=C3=A8re?= <babathriviere@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insomnia: 7.1.0 -> 7.1.1
-Date: Wed, 18 Mar 2020 11:15:49 +0000
-Message-ID: <82843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insomnia: 7.1.0 -> 7.1.1
+Date: Wed, 18 Mar 2020 11:15:50 +0000
+Message-ID: <82843.patch.09529ef1138d@nixpkgs.nixlore.dev>
+In-Reply-To: <82843@nixpkgs.nixlore.dev>
+References: <82843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82843/commits/09529ef1138d73b5194ba9c4f7288b3c906780c1
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes some performances issues: https://insomnia.rest/changelog/7.1.1
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82843
-base-commit: 52ee55fe0f760368cb492bb3922f15ae3365005a
+ pkgs/development/web/insomnia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index d05fbff5e0c1..d877aa5331d5 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -16,12 +16,12 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "insomnia";
+-  version = "7.1.0";
++  version = "7.1.1";
+ 
+   src = fetchurl {
+     url =
+       "https://github.com/getinsomnia/insomnia/releases/download/v${version}/insomnia_${version}_amd64.deb";
+-    sha256 = "1aqzg01dwgm1jidavwxichydxsz1c4ck8xhgvlgw24qddx5gwq1y";
++    sha256 = "0lg3j5pr2bkjq5rq035fwh4mgpqsja3ndp11zpcz85ni3nvhn657";
+   };
+ 
+   nativeBuildInputs =
