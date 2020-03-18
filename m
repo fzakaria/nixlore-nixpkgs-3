@@ -1,37 +1,36 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] lib: Add armv6l-none to doubles list
-Date: Wed, 18 Mar 2020 21:18:44 +0000
-Message-ID: <82882.patch.00afca09295d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] rustc: Add way to override the arch and config triple for rust
+Date: Wed, 18 Mar 2020 21:18:45 +0000
+Message-ID: <82882.patch.783fa4616e04@nixpkgs.nixlore.dev>
 In-Reply-To: <82882@nixpkgs.nixlore.dev>
 References: <82882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882/commits/00afca09295db93bf8bffe3f6f2d92a74eb97b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882/commits/783fa4616e044ca33e4841514a180ad1325b48d4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Sometimes it is useful for it to be slightly different. Going forward we
+should, however, try to make this fallback rarely needed.
 ---
- lib/systems/doubles.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/rust/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 96e602d0e167..619b0427918d 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -26,7 +26,13 @@ let
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index da3421a987da..7dc30f48c50a 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -17,8 +17,9 @@
+       "armv7a" = "armv7";
+       "armv7l" = "armv7";
+       "armv6l" = "arm";
+-    }.${cpu.name} or cpu.name;
+-  in "${cpu_}-${vendor.name}-${kernel.name}${lib.optionalString (abi.name != "unknown") "-${abi.name}"}";
++    }.${cpu.name} or platform.rustc.arch or cpu.name;
++  in platform.rustc.config
++    or "${cpu_}-${vendor.name}-${kernel.name}${lib.optionalString (abi.name != "unknown") "-${abi.name}"}";
  
-     "riscv32-linux" "riscv64-linux"
- 
--    "aarch64-none" "avr-none" "arm-none" "i686-none" "x86_64-none" "powerpc-none" "msp430-none" "riscv64-none" "riscv32-none" "vc4-none"
-+    "arm-none" "armv6l-none" "aarch64-none"
-+    "avr-none"
-+    "i686-none" "x86_64-none"
-+    "powerpc-none"
-+    "msp430-none"
-+    "riscv64-none" "riscv32-none"
-+    "vc4-none"
- 
-     "js-ghcjs"
-   ];
+   makeRustPlatform = { rustc, cargo, ... }: rec {
+     rust = {
