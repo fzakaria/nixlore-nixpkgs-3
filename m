@@ -1,15 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Wed, 18 Mar 2020 02:21:07 +0000
-Message-ID: <82743.c600390705@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ripcord:_make_version_overriding_easier_by_allo?= =?utf-8?q?wing_version_and_hash_=E2=80=A6?=
+Date: Wed, 18 Mar 2020 02:24:13 +0000
+Message-ID: <82799.rc394072409@nixpkgs.nixlore.dev>
+In-Reply-To: <82799.patch.de671f810b37@nixpkgs.nixlore.dev>
+References: <82799@nixpkgs.nixlore.dev> <82799.patch.de671f810b37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-600390705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82799#discussion_r394072409
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I think I see what you mean, this might be possible, I'll give it a try soon. Implementation would be a bit like: Do a recursive `mergeModules'` for declared options first. After that, determine which definitions haven't been matched with a declaration, and merge those with a single unstructured type. Then combine the results of the `mergeModules'` and the unstructured merge with something like `recursiveUpdate` (it will need to insert the fake option declarations). I don't think it needs to be configurable though, as it will essentially only allow unstructured values under option sets, which makes a lot of sense, and is also the behavior of the current implementation.
+> diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+> @@ -6,11 +6,12 @@
+> [...]
+>    version = "0.4.24";
+> +  imageHash = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
+>  
+>    src = let
+>      appimage = fetchurl {
+>        url = "https://cancel.fm/dl/Ripcord-${version}-x86_64.AppImage";
+> -      sha256 = "0rscmnwxvbdl0vfx1pz7x5gxs9qsjk905zmcad4f330j5l5m227z";
+> +      sha256 = "${imageHash}";
+
+This doesn't do what you expect it to. Overriding both `version` and `imageHash` will still result in it using the old source
