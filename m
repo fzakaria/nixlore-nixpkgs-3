@@ -1,15 +1,23 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update 20.03 release notes regarding upower
-Date: Wed, 18 Mar 2020 01:44:19 +0000
-Message-ID: <82665.merged.1584495859@nixpkgs.nixlore.dev>
-In-Reply-To: <82665@nixpkgs.nixlore.dev>
-References: <82665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall: fix types in reverse path assertion
+Date: Wed, 18 Mar 2020 01:56:00 +0000
+Message-ID: <82767.rc394065383@nixpkgs.nixlore.dev>
+In-Reply-To: <82767.rc393445600@nixpkgs.nixlore.dev>
+References: <82767@nixpkgs.nixlore.dev> <82767.rc393445600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82665
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82767#discussion_r394065383
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0908ec495220a830d06a71e067bce5118610c86d.
+> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+> @@ -546,7 +546,7 @@ in
+>        options nf_conntrack nf_conntrack_helper=1
+>      '';
+>  
+> -    assertions = [ { assertion = cfg.checkReversePath -> kernelHasRPFilter;
+> +    assertions = [ { assertion = (cfg.checkReversePath != false) -> kernelHasRPFilter;
+
+Yeah, I think that improves things. Having to read `!= false` is not pleasant.
