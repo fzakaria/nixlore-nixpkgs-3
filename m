@@ -1,39 +1,32 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: 1.14.2 -> 1.14.3
-Date: Wed, 18 Mar 2020 12:18:14 +0000
-Message-ID: <82845.patch.243ec842aa1a@nixpkgs.nixlore.dev>
-In-Reply-To: <82845@nixpkgs.nixlore.dev>
-References: <82845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsyslog: remove libksi from default build because it is broken
+Date: Wed, 18 Mar 2020 12:25:27 +0000
+Message-ID: <82846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82845/commits/243ec842aa1a9c9e8fd000cc5b9ccf1a2bb07c71
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82846
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/buildah/releases/tag/v1.14.3
----
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+The default `rsyslog` package depends on `libksi` which is marked as broken due to a dependency on `openssl-1.0.2u`. ZHF, backport required (and coming).
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 55e0dc790ed3..f48aa35852b0 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoPackage rec {
-   pname = "buildah";
--  version = "1.14.2";
-+  version = "1.14.3";
- 
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "buildah";
-     rev    = "v${version}";
--    sha256 = "1475k8h1l8rbbs6hyq9gxksh9884l1674z77fmiyr5vzql5yf7ca";
-+    sha256 = "1qghlba8396gj9dfih8hg249gzwx0gpw9cysdw2vh8z52jhi5sx9";
-   };
- 
-   outputs = [ "bin" "man" "out" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82846
+base-commit: ddf87fb1baf8f5022281dad13fb318fa5c17a7c6
