@@ -1,24 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchsvn: Fix for cross
-Date: Wed, 18 Mar 2020 14:58:19 +0000
-Message-ID: <82248.rc394411115@nixpkgs.nixlore.dev>
-In-Reply-To: <82248.rc392619739@nixpkgs.nixlore.dev>
-References: <82248@nixpkgs.nixlore.dev> <82248.rc392619739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] habitat: 0.30.2 -> 0.90.6
+Date: Wed, 18 Mar 2020 15:11:04 +0000
+Message-ID: <82213.merged.1584544264@nixpkgs.nixlore.dev>
+In-Reply-To: <82213@nixpkgs.nixlore.dev>
+References: <82213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82248#discussion_r394411115
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82213
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
-> @@ -32,13 +38,16 @@ else
->  stdenvNoCC.mkDerivation {
->    name = name_;
->    builder = ./builder.sh;
-> -  nativeBuildInputs = [ subversion glibcLocales ];
-> +  nativeBuildInputs = [ subversion glibcLocales ]
-> +    ++ stdenvNoCC.lib.optional sshSupport openssh;
-
-Probably not, but I sort of like to explicitly put down deps like that anyways, in case there is or will be a setup hook or something.
+Merged into master as 053ad4e0db7241ae6a02394d62750fdc5d64aa9f.
