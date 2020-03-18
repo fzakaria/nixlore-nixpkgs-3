@@ -1,19 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Wed, 18 Mar 2020 18:30:28 +0000
-Message-ID: <82342.r377131798@nixpkgs.nixlore.dev>
-In-Reply-To: <82342@nixpkgs.nixlore.dev>
-References: <82342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
+Date: Wed, 18 Mar 2020 18:32:11 +0000
+Message-ID: <82410.rc394558253@nixpkgs.nixlore.dev>
+In-Reply-To: <82410.patch.80748d278918@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev> <82410.patch.80748d278918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#pullrequestreview-377131798
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r394558253
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    git  # required for setuptools_cm
+> +  ];
+> +
+> +  buildInputs = [
+> +    setuptools_scm
+> +    cython
+> +  ];
 
-FWIW, I built a few packages that I use (`hyperfine`, `alacritty`, and `ripgrep`) with this patch applied and it was all sunshine and rainbows. No more compiling 250+ dependencies twice for a test run!
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+these should be in nativeBuildInputs
