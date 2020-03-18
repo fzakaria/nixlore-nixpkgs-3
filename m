@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "gila" <gila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visualvm: 1.4.4 -> 2.0
-Date: Wed, 18 Mar 2020 23:08:59 +0000
-Message-ID: <82842.r377298558@nixpkgs.nixlore.dev>
-In-Reply-To: <82842@nixpkgs.nixlore.dev>
-References: <82842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.lxd: init at 1.3.0
+Date: Wed, 18 Mar 2020 23:11:50 +0000
+Message-ID: <82861.c600903491@nixpkgs.nixlore.dev>
+In-Reply-To: <82861@nixpkgs.nixlore.dev>
+References: <82861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82842#pullrequestreview-377298558
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82861#issuecomment-600903491
+X-GitHub-Login: gila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Personally, I think these should be squashed. Otherwise LGTM
-
-```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82842
-1 package built:
-visualvm
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Mic92 Thanks for the review, I've forced pushed the changes requested.
