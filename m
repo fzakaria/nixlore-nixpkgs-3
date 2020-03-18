@@ -1,70 +1,49 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] python3Packages.google_auth: 1.10.0 -> 1.11.3
-Date: Wed, 18 Mar 2020 21:39:23 +0000
-Message-ID: <82884.patch.b6b48a923b2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python3Packages.google_cloud_storage: 1.23.0 -> 1.26.0
+Date: Wed, 18 Mar 2020 21:39:24 +0000
+Message-ID: <82884.patch.b80cef19c9a9@nixpkgs.nixlore.dev>
 In-Reply-To: <82884@nixpkgs.nixlore.dev>
 References: <82884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/b6b48a923b2ab4c5624ca04ce1c0b566366cbe9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884/commits/b80cef19c9a98c99a00a225c3bdcc64b8102a295
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_auth/default.nix    | 33 ++++++++++++++++---
- 1 file changed, 29 insertions(+), 4 deletions(-)
+ .../python-modules/google_cloud_storage/default.nix      | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
-index 1f86c2a2af2e..d8c6a12aeaaf 100644
---- a/pkgs/development/python-modules/google_auth/default.nix
-+++ b/pkgs/development/python-modules/google_auth/default.nix
-@@ -1,18 +1,43 @@
- { stdenv, buildPythonPackage, fetchpatch, fetchPypi
--, pytest, mock, oauth2client, flask, requests, setuptools, urllib3, pytest-localserver, six, pyasn1-modules, cachetools, rsa, freezegun }:
-+, cachetools
-+, flask
-+, freezegun
-+, mock
-+, oauth2client
-+, pyasn1-modules
-+, pytest
-+, pytest-localserver
-+, requests
-+, responses
-+, rsa
-+, setuptools
-+, six
-+, urllib3
-+}:
+diff --git a/pkgs/development/python-modules/google_cloud_storage/default.nix b/pkgs/development/python-modules/google_cloud_storage/default.nix
+index ff750602465b..856de74dd938 100644
+--- a/pkgs/development/python-modules/google_cloud_storage/default.nix
++++ b/pkgs/development/python-modules/google_cloud_storage/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-auth";
--  version = "1.10.0";
-+  version = "1.11.3";
+   pname = "google-cloud-storage";
+-  version = "1.23.0";
++  version = "1.26.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1xs8ch6bz57vs6j0p8061c7wj9ahkvrfpf1y9v7r009979507ckv";
-+    sha256 = "05av4clwv7kdk1v55ibcv8aim6dwfg1mi4wy0vv91fr6wq3205zc";
+-    sha256 = "c66e876ae9547884fa42566a2ebfec51d280f488d7a058af9611ba90c78bed78";
++    sha256 = "0caxqf6vda89cmc81fxhmfk3n61aypqz2sswnbsylzf436rsxpzz";
    };
  
--  checkInputs = [ pytest mock oauth2client flask requests urllib3 pytest-localserver freezegun ];
-   propagatedBuildInputs = [ six pyasn1-modules cachetools rsa setuptools ];
+   propagatedBuildInputs = [
+@@ -26,8 +26,11 @@ buildPythonPackage rec {
+   ];
+   checkInputs = [ pytest mock ];
  
-+  checkInputs = [
-+    flask
-+    freezegun
-+    mock
-+    oauth2client
-+    pytest
-+    pytest-localserver
-+    requests
-+    responses
-+    urllib3
-+  ];
-+
++  # remove directory from interferring with importing modules
++  # ignore tests which require credentials
    checkPhase = ''
-     py.test
+-   pytest tests/unit
++    rm -r google
++    pytest tests/unit -k 'not create'
    '';
+ 
+   meta = with stdenv.lib; {
