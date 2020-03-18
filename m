@@ -1,42 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] amass: 3.4.4 -> 3.5.0
-Date: Wed, 18 Mar 2020 14:31:08 +0000
-Message-ID: <82854.patch.92f08e07af3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] amass: enable on darwin
+Date: Wed, 18 Mar 2020 14:31:09 +0000
+Message-ID: <82854.patch.692b8900046f@nixpkgs.nixlore.dev>
 In-Reply-To: <82854@nixpkgs.nixlore.dev>
 References: <82854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82854/commits/92f08e07af3bfc3d5334160adef2622a85c75d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82854/commits/692b8900046f2c25a64472b56f0df62ff9004aba
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/amass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/amass/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix         | 4 +++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/amass/default.nix b/pkgs/tools/networking/amass/default.nix
-index a79540eaeca9..548f6cfe7898 100644
+index 548f6cfe7898..bb3744d83342 100644
 --- a/pkgs/tools/networking/amass/default.nix
 +++ b/pkgs/tools/networking/amass/default.nix
-@@ -5,16 +5,16 @@
+@@ -1,6 +1,7 @@
+ { buildGoModule
+ , fetchFromGitHub
+-, lib
++, stdenv
++, Security
+ }:
  
  buildGoModule rec {
-   pname = "amass";
--  version = "3.4.4";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "OWASP";
-     repo = "Amass";
-     rev = "v${version}";
--    sha256 = "1qr9cd22m6w5r32bsvg08bmvyvzz7agaklrghf8n1d23ijj1563p";
-+    sha256 = "12xd5ig7d69ryflsl0vr0hab4rr10dxxdk3rlbl20am9zrfyz4x4";
-   };
- 
--  modSha256 = "00pd0xi0m3w4xqdqq7ldqcpirq9plln45nhpjrsp5r9bz7yc5wn9";
-+  modSha256 = "1nahmgzd2akkr0zb80k6s1lz2s1fkggvilwi6bnafwqlaw0qxwcl";
+@@ -18,13 +19,15 @@ buildGoModule rec {
  
    outputs = [ "out" "wordlists" ];
+ 
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
++
+   postInstall = ''
+     mkdir -p $wordlists
+     cp -R $src/examples/wordlists/*.txt $wordlists
+     gzip $wordlists/*.txt
+   '';
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "In-Depth DNS Enumeration and Network Mapping";
+     longDescription = ''
+       The OWASP Amass tool suite obtains subdomain names by scraping data
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c30bc270ad47..d8ae6648f534 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -563,7 +563,9 @@ in
+ 
+   acme-client = callPackage ../tools/networking/acme-client { inherit (darwin) apple_sdk; };
+ 
+-  amass = callPackage ../tools/networking/amass { };
++  amass = callPackage ../tools/networking/amass {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   afew = callPackage ../applications/networking/mailreaders/afew { };
  
