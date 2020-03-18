@@ -1,46 +1,27 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-cli missing dependency: junixsocket
-Date: Wed, 18 Mar 2020 22:35:52 +0000
-Message-ID: <82890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Misc fixes for armv6 bare metal cross
+Date: Wed, 18 Mar 2020 22:40:12 +0000
+Message-ID: <82882.rc394680183@nixpkgs.nixlore.dev>
+In-Reply-To: <82882.patch.0c73297c075c@nixpkgs.nixlore.dev>
+References: <82882@nixpkgs.nixlore.dev> <82882.patch.0c73297c075c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82890
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882#discussion_r394680183
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+> @@ -11,27 +20,26 @@ stdenv.mkDerivation rec {
+> [...]
+>      "-DCOMPILER_RT_BUILD_XRAY=OFF"
+>      "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+>      "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+> +  ] ++ stdenv.lib.optionals (useLLVM || bareMetal) [
+> +    "-DCMAKE_C_COMPILER_WORKS=ON"
+> +    "-DCMAKE_CXX_COMPILER_WORKS=ON"
+>      "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+> +    "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
 
-`signal-cli -u MYNUMBER daemon` should start the daemon but states junixsocket is missing.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. register a number with signal-cli, see https://gist.github.com/wamserma/5889730d80de23db680cc56689196acb
-2. run `signal-cli -u YOUR_NUMBER daemon' 
-
-**Expected behavior**
-The daemon starts.
-
-related: https://github.com/NixOS/nixpkgs/issues/82889
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.109, NixOS, 19.09.2260.3b9b10e49be (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-19.09.2260.3b9b10e49be, unstable-20.09pre215333.42f0be81ae0"`
- - channels(markus): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: junixsocket signal-cli
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82890
+I would port those at least to llvm-10 as well so we will have them in future versions of llvm as well.
