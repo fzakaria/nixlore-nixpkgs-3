@@ -1,38 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kaldonir" <kaldonir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yder: 1.4.9 -> 1.4.10
-Date: Wed, 18 Mar 2020 12:54:09 +0000
-Message-ID: <82850.patch.a17aab35584e@nixpkgs.nixlore.dev>
-In-Reply-To: <82850@nixpkgs.nixlore.dev>
-References: <82850@nixpkgs.nixlore.dev>
+Subject: NixOS: switch-to-configuration script does not correctly add a boot entry when executed standalone
+Date: Wed, 18 Mar 2020 12:56:17 +0000
+Message-ID: <82851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82850/commits/a17aab35584eb9ad19c76f4b129ff69e3d1448d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82851
+X-GitHub-Login: kaldonir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/yder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/yder/default.nix b/pkgs/development/libraries/yder/default.nix
-index 924a06e9551d..11eda01a76a8 100644
---- a/pkgs/development/libraries/yder/default.nix
-+++ b/pkgs/development/libraries/yder/default.nix
-@@ -4,13 +4,13 @@
- assert withSystemd -> systemd != null;
- stdenv.mkDerivation rec {
-   pname = "yder";
--  version = "1.4.9";
-+  version = "1.4.10";
- 
-   src = fetchFromGitHub {
-     owner = "babelouest";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06kxkq8ydgbb6b827hkvmaqd0irpal0n4hm96r3inq1bigz9gnvx";
-+    sha256 = "1m1aw4im1vvddkl7mknq0h0nj0x2zpql3r17lxhw4mmib05zbdgj";
-   };
- 
-   patches = [
+Activating a NixOS configuration not through `nixos-rebuild switch`, but through `${(pkgs.nixos ./configuration.nix).toplevel}/bin/switch-to-configuration switch` does activate the configuration correctly, but does not correctly add a boot entry.
+
+The help text of the `switch-to-configuration` script states that `switch` should make this configuration the boot default.
+
+The concrete symptoms differ between the different boot loaders:
+- For GRUB, the default boot is updated, but no boot entries for older generations are created.
+- For systemd boot, the new generation is not even accessible through the default boot entry.
+
+**To Reproduce**
+Steps to reproduce the behavior on a UEFI system:
+1. `cd /etc/nixos/`
+2. Change something in `configuration.nix`
+2. `sudo nix-build -E "with import <nixpkgs> { }; (nixos ./configuration.nix).toplevel"`
+3. `result/bin/switch-to-configuration switch`
+4. Observe that the change has been applied
+5. Reboot
+6. Observe that the change has been reverted
+
+**Expected behavior**
+The `switch-to-configuration` script should work in a standalone manner, and its help text should match its behaviour.
+
+**Additional context**
+The grub and systemd boot scripts in `nixos/modules/system/boot/loader/` assume that the target generation has been addded to `/nix/var/nix/profiles/system`. This happens when I run `nixos-rebuild switch`, but is not a part of the `switch-to-configuration` script.
+
+A workaround is to run `nix-env -p /nix/var/nix/profiles/system --set ./result` before running `switch-to-configuration`.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.24, NixOS, 19.09pre-git (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"nixos-19.09.2229.d7843c8add6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82851
