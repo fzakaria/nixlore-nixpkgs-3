@@ -1,19 +1,15 @@
-From: "cw789" <cw789@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR22: 22.1.7 -> 22.3
-Date: Tue, 17 Mar 2020 05:57:51 +0000
-Message-ID: <75430.c599892047@nixpkgs.nixlore.dev>
-In-Reply-To: <75430@nixpkgs.nixlore.dev>
-References: <75430@nixpkgs.nixlore.dev>
+Subject: Re: fonts: provide opentype files for X11 bitmap fonts
+Date: Wed, 18 Mar 2020 17:59:26 +0000
+Message-ID: <75160.c600778661@nixpkgs.nixlore.dev>
+In-Reply-To: <75160@nixpkgs.nixlore.dev>
+References: <75160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75430#issuecomment-599892047
-X-GitHub-Login: cw789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75160#issuecomment-600778661
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @the-kenny @sjmackenzie @gleber
-
-I've updated this PR one again.
-Could anybody tell me why there is currently really no progress on updating Erlang within `nixpkgs`?
-This PR is now 4 months old.
+When will all the fixes be ~merged to~ available in the 20.03 channel?
