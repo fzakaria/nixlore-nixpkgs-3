@@ -1,27 +1,24 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
-Date: Wed, 18 Mar 2020 21:03:01 +0000
-Message-ID: <82410.rc394638077@nixpkgs.nixlore.dev>
-In-Reply-To: <82410.rc394560538@nixpkgs.nixlore.dev>
-References: <82410@nixpkgs.nixlore.dev> <82410.rc394560538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchsvn: Fix for cross
+Date: Wed, 18 Mar 2020 21:15:38 +0000
+Message-ID: <82248.rc394644191@nixpkgs.nixlore.dev>
+In-Reply-To: <82248.rc392619739@nixpkgs.nixlore.dev>
+References: <82248@nixpkgs.nixlore.dev> <82248.rc392619739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r394638077
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82248#discussion_r394644191
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-> @@ -12,11 +12,14 @@
-> [...]
-> -    inherit pname version;
-> -    sha256 = "130frig5bznfacqp9jwbshmbqd2xw3ixdspsbkrwsvkdaab7kca7";
-> +  src = fetchgit {
-> +    url = "https://github.com/GuillaumeDesforges/osqp-python";
-> +    rev = "770ecc3b96a94b30344cf3721a2e0771ef5c8259";
-> +    # branch = "pr/update-version";
-> +    fetchSubmodules = true;
-> +    sha256 = "0rzx1sqdgih42wjyymilcm6hj5hihq3rnjacflmlr5i14wsjpric";
+> diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
+> @@ -32,13 +38,16 @@ else
+>  stdenvNoCC.mkDerivation {
+>    name = name_;
+>    builder = ./builder.sh;
+> -  nativeBuildInputs = [ subversion glibcLocales ];
+> +  nativeBuildInputs = [ subversion glibcLocales ]
+> +    ++ stdenvNoCC.lib.optional sshSupport openssh;
 
-It comes from the fact that 0.6.1 had issues (that impacted the scikit-survival package) and that apparently they solved it on GitHub, but did not release the fixes. I was hoping that they'd do so (and release a 0.6.2). So it's not just a bump of the version that my PR gives, because it also carries the latest fixes from upstream.
+I'd already merged to master in #82130 So I'll mere this as I have more commits on top, but happy to change this on both branches later if you like.
