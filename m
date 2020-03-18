@@ -1,31 +1,44 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
-Date: Wed, 18 Mar 2020 23:21:33 +0000
-Message-ID: <82892.rc394693831@nixpkgs.nixlore.dev>
-In-Reply-To: <82892.patch.c9c021d87b39@nixpkgs.nixlore.dev>
-References: <82892@nixpkgs.nixlore.dev> <82892.patch.c9c021d87b39@nixpkgs.nixlore.dev>
+Date: Wed, 18 Mar 2020 23:22:59 +0000
+Message-ID: <82892.rc394694244@nixpkgs.nixlore.dev>
+In-Reply-To: <82892.patch.184cd63de381@nixpkgs.nixlore.dev>
+References: <82892@nixpkgs.nixlore.dev> <82892.patch.184cd63de381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#discussion_r394693831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#discussion_r394694244
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3469,6 +3469,12 @@
+> diff --git a/pkgs/development/python-modules/jams/default.nix b/pkgs/development/python-modules/jams/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
->      name = "Jonathan Mettes";
->    };
-> +  jmorag = {
-> +    email = "jm@josephmorag.com";
-> +    github = "jmorag";
-> +    githubId = 24941170;
-> +    name = "Joseph Morag";
+> +      "A JSON Annotated Music Specification for Reproducible MIR Research";
+> +    license = licenses.isc;
+> +    maintainers = with maintainers; [ jmorag ];
 > +  };
+> +
+> +  buildInputs =
+> +    [ pandas sortedcontainers jsonschema numpy six decorator mir_eval future ];
+> +  doCheck = false;
 
-should be a separate commit
+python modules go into propagatedBuildInputs.
 
-```
-maintainers: add jmorag
+Meta section usually is last in an expression
+
+why no tests?
+```suggestion
+  propagatedBuildInputs =
+    [ pandas sortedcontainers jsonschema numpy six decorator mir_eval future ];
+  doCheck = false;
+  
+  meta = with stdenv.lib; {
+    homepage = "https://github.com/marl/jams";
+    description =
+      "A JSON Annotated Music Specification for Reproducible MIR Research";
+    license = licenses.isc;
+    maintainers = with maintainers; [ jmorag ];
+  };
 ```
