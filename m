@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylandpp: 0.2.5 -> 0.2.6
-Date: Sat, 14 Mar 2020 03:33:00 +0000
-Message-ID: <70811.closed.1584156780@nixpkgs.nixlore.dev>
-In-Reply-To: <70811@nixpkgs.nixlore.dev>
-References: <70811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] openjdk: 12.0.2 -> 13.0.2
+Date: Wed, 18 Mar 2020 05:36:11 +0000
+Message-ID: <70983.c600434122@nixpkgs.nixlore.dev>
+In-Reply-To: <70983@nixpkgs.nixlore.dev>
+References: <70983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70811
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70983#issuecomment-600434122
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What is a status of this? This blocks update to OpenJDK 14, as OpenJDK 13 compiler is needed for that.
