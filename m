@@ -1,57 +1,44 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] aws-sam-cli: 0.43.0 -> 0.44.0
-Date: Wed, 18 Mar 2020 18:51:22 +0000
-Message-ID: <82867.patch.6e12f072ff8b@nixpkgs.nixlore.dev>
-In-Reply-To: <82867@nixpkgs.nixlore.dev>
-References: <82867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tensorflow: disable for python2.7 and 3.8+
+Date: Wed, 18 Mar 2020 19:06:33 +0000
+Message-ID: <82868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82867/commits/6e12f072ff8b5a72126231df4178a5a5e3da9896
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82868
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/aws-sam-cli/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
+tired of my machine taking up 10+ GB of ram, and 30mins to try and build for versions which aren't supported: https://pypi.org/project/tensorflow/1.15.2/#files
+```
+builder for '/nix/store/a58jmaxxjy9b9sfqjskq0xigl93dlmqp-tensorflow-1.15.2.drv' failed with exit code 37; last 10 log lines:
+      Compiling .../core/kernels/matrix_logarithm_op.cc [for host]; 81s local
+      Compiling tensorflow/core/kernels/svd_op_float.cc [for host]; 79s local
+      Compiling .../core/kernels/svd_op_complex64.cc [for host]; 78s local
+      Compiling .../core/kernels/svd_op_complex128.cc [for host]; 76s local
+      Compiling .../core/kernels/matrix_exponential_op.cc [for host]; 74s local
+      Compiling tensorflow/core/kernels/svd_op_double.cc [for host]; 57s local
+      Compiling .../compiler/mlir/lite/ir/tfl_ops.cc [for host]; 50s local ...
 
-diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 38fd32f38b65..94ca01faef2c 100644
---- a/pkgs/development/tools/aws-sam-cli/default.nix
-+++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -30,11 +30,11 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "aws-sam-cli";
--  version = "0.43.0";
-+  version = "0.44.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0v852636chil5n4cjqjvh29hhik881pkljs64jy5jiznbrph9ryr";
-+    sha256 = "0r3m41xjmg8m2jwsqwc9kdkcs3xbz8dsl240ybwbnr7rp29pnirf";
-   };
- 
-   # Tests are not included in the PyPI package
-@@ -50,6 +50,7 @@ buildPythonApplication rec {
-     docker
-     flask
-     idna
-+    jmespath
-     pathlib2
-     requests
-     serverlessrepo
-@@ -65,11 +66,9 @@ buildPythonApplication rec {
-   # fix over-restrictive version bounds
-   postPatch = ''
-     substituteInPlace requirements/base.txt \
--      --replace "requests==2.20.1" "requests==2.22.0" \
-       --replace "serverlessrepo==0.1.9" "serverlessrepo~=0.1.9" \
--      --replace "six~=1.11.0" "six~=1.12.0" \
-       --replace "python-dateutil~=2.6, <2.8.1" "python-dateutil~=2.6" \
--      --replace "PyYAML~=3.12" "PyYAML~=5.1"
-+      --replace "tomlkit==0.5.8" "tomlkit~=0.5.8" \
-   '';
- 
-   meta = with lib; {
+  Server terminated abruptly (error code: 14, error message: 'Socket closed', log file: '/build/output/server/jvm.out')
+cannot build derivation '/nix/store/hlyighpyvm83cgnn7jzv52m2mw6mkbbw-python3.8-tensorflow-1.15.2.drv': 1 dependencies couldn't be built
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82868
+base-commit: 3d846aa29e9e881bb58c98e9c48ea0e882b2dbea
