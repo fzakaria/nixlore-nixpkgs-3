@@ -1,41 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.trackpy: 0.4.1 -> 0.4.2, mark broken
-Date: Wed, 18 Mar 2020 20:30:27 +0000
-Message-ID: <82878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.trackpy: 0.4.1 -> 0.4.2, mark broken
+Date: Wed, 18 Mar 2020 20:30:28 +0000
+Message-ID: <82878.patch.4c86fc9aa88f@nixpkgs.nixlore.dev>
+In-Reply-To: <82878@nixpkgs.nixlore.dev>
+References: <82878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82878/commits/4c86fc9aa88f3e2b3149264bb33b873f9568ef9a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken when reviewing another package, tried to bump it, but it still failed:
-```
-        try:
-            with warnings.catch_warnings(record=True):
-                # We want to silence any warnings about, e.g. moved modules.
-                warnings.simplefilter("ignore", Warning)
->               return pickle.load(f)
-E               TypeError: _reconstruct: First argument must be a sub-type of ndarray
-```
-looks like serialization is broken with current pandas.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82878
-base-commit: 75b0fc6f0c58e9193dcc383765b45efd90bc0f48
+ pkgs/development/python-modules/trackpy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
+index 32c8c64c68c7..d77ca31687fd 100644
+--- a/pkgs/development/python-modules/trackpy/default.nix
++++ b/pkgs/development/python-modules/trackpy/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "trackpy";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "soft-matter";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "01fdv93f6z16gypmvqnlbjmcih7dmr7a63n5w9swmp11x3if4iyq";
++    sha256 = "16mc22z3104fvygky4gy3gvifjijm42db48v2z1y0fmyf6whi9p6";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -54,5 +54,6 @@ buildPythonPackage rec {
+     homepage = https://github.com/soft-matter/trackpy;
+     license = licenses.bsd3;
+     maintainers = [ maintainers.costrouc ];
++    broken = true; # not compatible with latest pandas
+   };
+ }
