@@ -1,15 +1,32 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Wed, 18 Mar 2020 10:39:35 +0000
-Message-ID: <80355.c600548305@nixpkgs.nixlore.dev>
-In-Reply-To: <80355@nixpkgs.nixlore.dev>
-References: <80355@nixpkgs.nixlore.dev>
+Subject: Re: nixUnstable: error - disabled experimental feature
+Date: Wed, 18 Mar 2020 14:49:14 +0000
+Message-ID: <80332.c600666722@nixpkgs.nixlore.dev>
+In-Reply-To: <80332@nixpkgs.nixlore.dev>
+References: <80332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-600548305
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80332#issuecomment-600666722
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be a shame not to have a working aarch64 GHC in 20.03. In the absence of a more 'correct' solution, would it make sense to put this into 20.03, but not into master?
+Just FYI the same error is happening on activation of NixOS system after rebuild. The activation step fails:
+
+```
+> sudo nixos-rebuild switch
+[sudo] password for mark: 
+building Nix...
+building the system configuration...
+activating the configuration...
+setting up /etc...
+error: experimental Nix feature 'nix-command' is disabled
+Activation script snippet 'nix' failed (1)
+reloading user units for sddm...
+reloading user units for mark...
+setting up tmpfiles
+warning: error(s) occurred while switching to the new configuration
+```
+
+I do not understand what in my configuration is using this experimental hidden feature. Probably nothing?
