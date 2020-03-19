@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
-Date: Thu, 19 Mar 2020 00:50:52 +0000
-Message-ID: <82603.c600929435@nixpkgs.nixlore.dev>
-In-Reply-To: <82603@nixpkgs.nixlore.dev>
-References: <82603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.53 -> 5.54
+Date: Thu, 19 Mar 2020 00:54:25 +0000
+Message-ID: <82858.c600930265@nixpkgs.nixlore.dev>
+In-Reply-To: <82858@nixpkgs.nixlore.dev>
+References: <82858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#issuecomment-600929435
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82858#issuecomment-600930265
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix conflict in the release notes.
-
-@GrahamcOfBorg test initrd-network-ssh
-
-cc @volth @Mic92 for having touched this module (relatively) recently
+Interesting; the tag is there, but it doesn't look like they have any announcement or release notes:
+https://git.kernel.org/pub/scm/bluetooth/bluez.git
+http://www.bluez.org/
