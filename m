@@ -1,49 +1,27 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RPCS3 Needs QTWrapping
-Date: Thu, 19 Mar 2020 18:21:51 +0000
-Message-ID: <82954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] page: init at 2.3.4
+Date: Thu, 19 Mar 2020 18:24:01 +0000
+Message-ID: <82949.rc395232485@nixpkgs.nixlore.dev>
+In-Reply-To: <82949.rc395218554@nixpkgs.nixlore.dev>
+References: <82949@nixpkgs.nixlore.dev> <82949.rc395218554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82954
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#discussion_r395232485
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-trying to launch `rpcs3` (a Play Station 3 emulator) in a terminal tells you
-```
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-```
+> diff --git a/pkgs/tools/misc/page/default.nix b/pkgs/tools/misc/page/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  cargoSha256 = "0z1qlz0kpj2vpg3snl51qhmdgs71d2g6bs9mjkb11j545z9b0rrf";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Use neovim as pager";
+> +    homepage = "https://github.com/I60R/page";
+> +    license = stenv.lib.licenses.mit;
+> +    platforms = platforms.all;
+> +    maintainer = stdenv.lib.maintainers.s1341;
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p rpcs3`
-2. `rpcs3`
-
-**Expected behavior**
-I expect the emulator to start and show the window
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.108, NixOS, 19.09.2218.a81842b6994 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(dan): `"home-manager-19.09, nixos-19.09.2218.a81842b6994, nixos-unstable-20.09pre215947.82b54d49066"`
- - channels(root): `"nixos-19.09.2218.a81842b6994"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - rpcs3
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82954
+done
