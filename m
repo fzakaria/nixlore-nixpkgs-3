@@ -1,39 +1,39 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] belcard: 1.0.2 -> 4.3.1
-Date: Thu, 19 Mar 2020 12:24:10 +0000
-Message-ID: <82939.patch.187ae7c30e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] bzrtp: 1.0.6 -> 4.3.1
+Date: Thu, 19 Mar 2020 12:24:11 +0000
+Message-ID: <82939.patch.7c5bff5428bc@nixpkgs.nixlore.dev>
 In-Reply-To: <82939@nixpkgs.nixlore.dev>
 References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/187ae7c30e1cc67160104ffbe3cf5be6fc2b2a08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/7c5bff5428bc6a0173527ff0d1c9a699e03da615
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/belcard/default.nix | 32 ++++++++++++-------
- 1 file changed, 21 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/bzrtp/default.nix | 30 ++++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
-index aa6cb8513ae4..11de04889159 100644
---- a/pkgs/development/libraries/belcard/default.nix
-+++ b/pkgs/development/libraries/belcard/default.nix
-@@ -1,24 +1,34 @@
--{ stdenv, cmake, fetchFromGitHub, bctoolbox, belr }:
+diff --git a/pkgs/development/libraries/bzrtp/default.nix b/pkgs/development/libraries/bzrtp/default.nix
+index b2dc295db5b7..2eb5a2dfcffb 100644
+--- a/pkgs/development/libraries/bzrtp/default.nix
++++ b/pkgs/development/libraries/bzrtp/default.nix
+@@ -1,26 +1,38 @@
+-{ stdenv, cmake, fetchFromGitHub, bctoolbox, sqlite }:
 +{ bctoolbox
-+, belr
 +, cmake
 +, fetchFromGitLab
++, sqlite
 +, stdenv
 +}:
  
  stdenv.mkDerivation rec {
--  baseName = "belcard";
--  version = "1.0.2";
+-  baseName = "bzrtp";
+-  version = "1.0.6";
 -  name = "${baseName}-${version}";
-+  pname = "belcard";
++  pname = "bzrtp";
 +  version = "4.3.1";
  
 -  src = fetchFromGitHub {
@@ -45,22 +45,24 @@ index aa6cb8513ae4..11de04889159 100644
 +    group = "BC";
 +    repo = pname;
      rev = version;
--    sha256 = "1pwji83vpsdrfma24rnj3rz1x0a0g6zk3v4xjnip7zf2ys3zcnlk";
-+    sha256 = "1w6rbp53cwxr00clp957458x27cgc2y9ylwa5mp812qva7zadmfw";
+-    sha256 = "0438zzxp82bj5fmvqnwlljkgrz9ab5qm5lgpwwgmg1cp78bp2l45";
++    sha256 = "14fqp6r9rf7z6j5phbsrdxlbjak03hs8kb94b6jgcrcdxrxhy3fy";
    };
  
-   buildInputs = [ bctoolbox belr ];
+   buildInputs = [ bctoolbox sqlite ];
    nativeBuildInputs = [ cmake ];
  
--  meta = with stdenv.lib;{
--    description = "Belcard is a C++ library to manipulate VCard standard format";
--    homepage = https://github.com/BelledonneCommunications/belcard;
 +  # Do not build static libraries
 +  cmakeFlags = [ "-DENABLE_STATIC=NO" ];
 +
-+  meta = with stdenv.lib; {
-+    description = "C++ library to manipulate VCard standard format";
-+    homepage = "https://gitlab.linphone.org/BC/public/belcard";
+   NIX_CFLAGS_COMPILE = "-Wno-error=cast-function-type";
+ 
+   meta = with stdenv.lib; {
+     description = "BZRTP is an opensource implementation of ZRTP keys exchange protocol";
+-    homepage = https://github.com/BelledonneCommunications/bzrtp;
++    homepage = "https://gitlab.linphone.org/BC/public/bzrtp";
++    # They have switched to GPLv3 on git HEAD so probably the next release will
++    # be GPL3.
      license = licenses.lgpl21;
      platforms = platforms.all;
 +    maintainers = with maintainers; [ jluttine ];
