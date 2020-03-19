@@ -1,18 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Thu, 19 Mar 2020 10:07:06 +0000
-Message-ID: <82743.c601093965@nixpkgs.nixlore.dev>
-In-Reply-To: <82743@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] demo of nixpkgs-fmt 35ae8e6498e23d1b05091976acc0ae2a6f749096
+Date: Thu, 19 Mar 2020 10:11:08 +0000
+Message-ID: <82932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#issuecomment-601093965
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82932
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error message
+###### Motivation for this change
 
-This can probably be improved quite a bit by rethrowing the error with an extra message.
-"The module at ${prefix} allows undeclared definitions to be mixed with known options, but a definition did not satisfy the type for undeclared definitions: ${caughtMsg}. This may also be the result of mistyping an otherwise known option."
+Get some feedback on the nixpkgs-fmt formatting engine. This is the output from the latest version of master.
+
+###### Things done
+
+**Not intended to be merged**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82932
+base-commit: d57719b5b670320762ea17ad95e137b8ba98e936
