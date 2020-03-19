@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passh: init at 2020-03-18
-Date: Thu, 19 Mar 2020 03:57:17 +0000
-Message-ID: <82289.r377408627@nixpkgs.nixlore.dev>
-In-Reply-To: <82289@nixpkgs.nixlore.dev>
-References: <82289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gerrit: init
+Date: Thu, 19 Mar 2020 09:48:37 +0000
+Message-ID: <82137.c601085976@nixpkgs.nixlore.dev>
+In-Reply-To: <82137@nixpkgs.nixlore.dev>
+References: <82137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82289#pullrequestreview-377408627
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82137#issuecomment-601085976
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+@edef1c I had too much changes to group them into logical commit so I made a separate PR. Hope that's ok! https://github.com/NixOS/nixpkgs/pull/82929
