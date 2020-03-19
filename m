@@ -1,15 +1,16 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] page: init at 2.3.4
-Date: Thu, 19 Mar 2020 18:24:52 +0000
-Message-ID: <82949.c601341350@nixpkgs.nixlore.dev>
-In-Reply-To: <82949@nixpkgs.nixlore.dev>
-References: <82949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miller: 5.6.2 -> 5.7.0
+Date: Thu, 19 Mar 2020 18:28:22 +0000
+Message-ID: <82931.c601343114@nixpkgs.nixlore.dev>
+In-Reply-To: <82931@nixpkgs.nixlore.dev>
+References: <82931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#issuecomment-601341350
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82931#issuecomment-601343114
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien thanks for the review. Pushed the changes.
+ :+1:
+Did some smoke testing, looks like it is working. Please merge the branch.
