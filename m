@@ -1,35 +1,35 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] page: init at 2.3.4
-Date: Thu, 19 Mar 2020 16:38:32 +0000
-Message-ID: <82949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add s1341 as a maintainer
+Date: Thu, 19 Mar 2020 16:38:33 +0000
+Message-ID: <82949.patch.7554a8cffbaf@nixpkgs.nixlore.dev>
+In-Reply-To: <82949@nixpkgs.nixlore.dev>
+References: <82949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949/commits/7554a8cffbaf96f925e95c803f6abda2d4b625ad
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the page utility, which is a pager using nvim's :terminal feature.
-
-See #82948 82948
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82949
-base-commit: 1504df58e2b677fae72ebcae39585e345935f51d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 699707e1f3ac..7c24cc55242b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6497,6 +6497,12 @@
+     githubId = 766350;
+     name = "Richard Zetterberg";
+   };
++  s1341 = {
++    email = "s1341@shmarya.net";
++    name = "Shmarya Rubenstein";
++    github = "s1341";
++    githubId = 5682183;
++  };
+   samdoshi = {
+     email = "sam@metal-fish.co.uk";
+     github = "samdoshi";
