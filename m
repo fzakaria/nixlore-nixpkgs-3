@@ -1,26 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-wk-switch: 2019-05-10 -> 2020-03-18
-Date: Thu, 19 Mar 2020 18:55:31 +0000
-Message-ID: <82950.r378006571@nixpkgs.nixlore.dev>
-In-Reply-To: <82950@nixpkgs.nixlore.dev>
-References: <82950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslinux: hardcode HEXDATE
+Date: Thu, 19 Mar 2020 18:55:44 +0000
+Message-ID: <82839.rc395250727@nixpkgs.nixlore.dev>
+In-Reply-To: <82839.rc395222179@nixpkgs.nixlore.dev>
+References: <82839@nixpkgs.nixlore.dev> <82839.rc395222179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82950#pullrequestreview-378006571
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82839#discussion_r395250727
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
+> @@ -66,6 +66,7 @@ stdenv.mkDerivation {
+>      "DATADIR=$(out)/share"
+>      "MANDIR=$(out)/share/man"
+>      "PERL=perl"
+> +    "HEXDATE=0x00000000" # hardcode HEXDATE to improve reproducibility
 
-diff LGTM
+Actually, I don't think that's an issue. Integrity checking tries to detect whether the memdisk image was written completely, and the value is intended to be random. This looks like it:
 
 ```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82950
-1 package built:
-i3-wk-switch
+ldlinux_magic	dd LDLINUX_MAGIC
+		dd LDLINUX_MAGIC^HEXDATE
 ```
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+However, I don't think this should cause practical issues as syslinux is specifically to be used for our ISO images - the chance the process will stop in middle of inserting syslinux is very very very very small. As such, I think 0x00000000 is fine. LDLINUX_MAGIC is a sufficiently random-looking value.
