@@ -1,15 +1,17 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ekg-core,ekg-prometheus-adapter: unmark broken
-Date: Thu, 19 Mar 2020 01:55:04 +0000
-Message-ID: <82904.merged.1584582904@nixpkgs.nixlore.dev>
-In-Reply-To: <82904@nixpkgs.nixlore.dev>
-References: <82904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tasty-tap: fix failing build
+Date: Thu, 19 Mar 2020 01:56:09 +0000
+Message-ID: <82906.c600946001@nixpkgs.nixlore.dev>
+In-Reply-To: <82906@nixpkgs.nixlore.dev>
+References: <82906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82906#issuecomment-600946001
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 1c3e61776fdf1e1bad50bb8152f7672930c48639.
+:v: 
+
+Compiles locally, so looks good
