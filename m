@@ -1,15 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecated child options appear in manual when renaming submodule
+Subject: Re: [PATCH 0/1] lib/options: Only recurse into visible sub options
 Date: Thu, 19 Mar 2020 10:24:58 +0000
-Message-ID: <82862.closed.1584613498@nixpkgs.nixlore.dev>
-In-Reply-To: <82862@nixpkgs.nixlore.dev>
-References: <82862@nixpkgs.nixlore.dev>
+Message-ID: <82897.merged.1584613498@nixpkgs.nixlore.dev>
+In-Reply-To: <82897@nixpkgs.nixlore.dev>
+References: <82897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82897
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9b3515eb95d9b3bc033f43cd562fe2b14f9efd86.
