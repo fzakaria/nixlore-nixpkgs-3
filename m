@@ -1,35 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Freeform modules
-Date: Thu, 19 Mar 2020 09:46:05 +0000
-Message-ID: <82743.rc394901944@nixpkgs.nixlore.dev>
-In-Reply-To: <82743.patch.42cf8130d76a@nixpkgs.nixlore.dev>
-References: <82743@nixpkgs.nixlore.dev> <82743.patch.42cf8130d76a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos gerrit module
+Date: Thu, 19 Mar 2020 09:46:18 +0000
+Message-ID: <82929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82743#discussion_r394901944
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82929
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -291,19 +333,41 @@ rec {
-> [...]
-> +        // removeAttrs defnsByName' (attrNames matchedOptions);
-> +    in {
-> +      inherit matchedOptions;
-> +
-> +      # Transforms unmatchedDefnsByName into a list of definitions
-> +      unmatchedDefns = concatLists (mapAttrsToList (name: defs:
-> +        map (def: def // {
-> +          # Set this so we know when the definition first left unmatched territory
+##### Motivation for this change
 
-You could already modify the `value` as you go.
+A convenient way to manage gerrit on a NixOS machine.
 
-```
-value = { ${name} = def.value; };
-```
+This PR also adds a git config generator in the lib/ folder.
 
-This removes the need to `map` right before `structuredConfig._module.unstructuredType.merge`. You'd just maintain a consistent `def` all the time.
+This PR was highly inspired by #82137
 
-It may also remove the need for `def.prefix`, depending on whether we need it for error messages.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82929
+base-commit: 461784ffe476f7c0148f8191386ca49c621436d9
