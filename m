@@ -1,15 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: fix load go.d.plugin
-Date: Thu, 19 Mar 2020 16:23:00 +0000
-Message-ID: <82947.c601275095@nixpkgs.nixlore.dev>
-In-Reply-To: <82947@nixpkgs.nixlore.dev>
-References: <82947@nixpkgs.nixlore.dev>
+Subject: Add package for page
+Date: Thu, 19 Mar 2020 16:31:20 +0000
+Message-ID: <82948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82947#issuecomment-601275095
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82948
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test netdata
+**Project description**
+page is a pager using nvim's :terminal capability.
+
+**Metadata**
+
+* homepage URL: https://github.com/I60R/page
+* source URL: https://github.com/I60R/page
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/82948
