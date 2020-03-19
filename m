@@ -1,61 +1,74 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jmorag" <jmorag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: fix build on darwin
-Date: Thu, 19 Mar 2020 02:58:32 +0000
-Message-ID: <82916.patch.a51275f3b5f8@nixpkgs.nixlore.dev>
-In-Reply-To: <82916@nixpkgs.nixlore.dev>
-References: <82916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
+Date: Thu, 19 Mar 2020 02:59:15 +0000
+Message-ID: <82892.c600961710@nixpkgs.nixlore.dev>
+In-Reply-To: <82892@nixpkgs.nixlore.dev>
+References: <82892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82916/commits/a51275f3b5f82fe3e45ff4536ee2994c9fc4029a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#issuecomment-600961710
+X-GitHub-Login: jmorag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/default.nix             | 4 +++-
- .../version-management/git-and-tools/gh/default.nix          | 5 +++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
-index 8df8d96e6411..a4b3ac1a65aa 100644
---- a/pkgs/applications/version-management/git-and-tools/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/default.nix
-@@ -30,7 +30,9 @@ let
- 
-   diff-so-fancy = callPackage ./diff-so-fancy { };
- 
--  gh = callPackage ./gh { };
-+  gh = callPackage ./gh {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   ghq = callPackage ./ghq { };
- 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index e74bd78fc59b..e655813d3403 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoModule, installShellFiles }:
-+{ stdenv, fetchFromGitHub, buildGoModule, installShellFiles, Security }:
- 
- buildGoModule rec {
-   pname = "gh";
-@@ -20,6 +20,7 @@ buildGoModule rec {
-   subPackages = [ "cmd/gh" ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
-   postInstall = ''
-     for shell in bash fish zsh; do
-       $out/bin/gh completion -s $shell > gh.$shell
-@@ -27,7 +28,7 @@ buildGoModule rec {
-     done
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "GitHub CLI tool";
-     homepage = "https://cli.github.com/";
-     license = licenses.mit;
+Music21 tests fail with
+```
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 71, in <module>
+    include_package_data=True,
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/__init__.py", line 144, in setup
+    return distutils.core.setup(**attrs)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/distutils/core.py", line 148, in setup
+    dist.run_commands()
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/distutils/dist.py", line 966, in run_commands
+    self.run_command(cmd)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/distutils/dist.py", line 985, in run_command
+    cmd_obj.run()
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 238, in run
+    self.run_tests()
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 260, in run_tests
+    exit=False,
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/main.py", line 100, in __init__
+    self.parseArgs(argv)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/main.py", line 124, in parseArgs
+    self._do_discovery(argv[2:])
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/main.py", line 244, in _do_discovery
+    self.createTests(from_discovery=True, Loader=Loader)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/main.py", line 154, in createTests
+    self.test = loader.discover(self.start, self.pattern, self.top)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 349, in discover
+    tests = list(self._find_tests(start_dir, pattern))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 406, in _find_tests
+    full_path, pattern, namespace)
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 483, in _find_test_path
+    tests = self.loadTestsFromModule(package, pattern=pattern)
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 55, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 191, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 55, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 191, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 55, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 191, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 55, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 191, in loadTestsFromName
+    return self.loadTestsFromModule(obj)
+  File "/nix/store/110cqfw7ncbn4haynn8x8ziwzmr55dlg-python3.7-setuptools-45.2.0/lib/python3.7/site-packages/setuptools/command/test.py", line 55, in loadTestsFromModule
+    tests.append(self.loadTestsFromName(submodule))
+  File "/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/unittest/loader.py", line 154, in loadTestsFromName
+    module = __import__(module_name)
+  File "/build/music21-5.7.2/music21/ext/joblib/externals/cloudpickle/cloudpickle_fast.py", line 388, in <module>
+    class CloudPickler(Pickler):
+  File "/build/music21-5.7.2/music21/ext/joblib/externals/cloudpickle/cloudpickle_fast.py", line 410, in CloudPickler
+    dispatch[types.CellType] = _cell_reduce
+AttributeError: module 'types' has no attribute 'CellType'
+```
+which I think has to do with a python2/3 incompatibility.
