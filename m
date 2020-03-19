@@ -1,30 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dvipng extremely slow
-Date: Thu, 19 Mar 2020 08:06:11 +0000
-Message-ID: <82923.c601042031@nixpkgs.nixlore.dev>
-In-Reply-To: <82923@nixpkgs.nixlore.dev>
-References: <82923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] pdftools.pdfposter init at 0.7.post1
+Date: Thu, 19 Mar 2020 08:11:59 +0000
+Message-ID: <82926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82923#issuecomment-601042031
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this:
-```
-Benchmark #1: dvipng -T tight -o test.png test.dvi
-  Time (mean ± σ):     914.2 ms ±  16.1 ms    [User: 574.7 ms, System: 229.2 ms]
-  Range (min … max):   893.3 ms … 942.3 ms    10 runs
- 
-Benchmark #2: convert -trim -antialias test.dvi -quality 100 test.png
-  Time (mean ± σ):     165.0 ms ±   1.6 ms    [User: 126.0 ms, System: 29.8 ms]
-  Range (min … max):   163.0 ms … 169.4 ms    17 runs
- 
-Summary
-  'convert -trim -antialias test.dvi -quality 100 test.png' ran
-    5.54 ± 0.11 times faster than 'dvipng -T tight -o test.png test.dvi'
-```
+###### Motivation for this change
 
-@jethrokuan Do you think you could bring this up with the upstream? https://lists.nongnu.org/mailman/listinfo/dvipng
+pdfposter is packaged for other distriutions and easy enough to package for NixOS so I can maintain it
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82926
+base-commit: e57d07f2ae8295e84a1fdb39f07dc3226b72e3ad
