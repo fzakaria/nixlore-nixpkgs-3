@@ -1,70 +1,69 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] soci: init at 4.0.0
-Date: Thu, 19 Mar 2020 12:24:03 +0000
-Message-ID: <82939.patch.3125cc670729@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] bcunit: 3.0.2 -> unstable-2019-11-19
+Date: Thu, 19 Mar 2020 12:24:04 +0000
+Message-ID: <82939.patch.4179075b4d6c@nixpkgs.nixlore.dev>
 In-Reply-To: <82939@nixpkgs.nixlore.dev>
 References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/3125cc6707299801b9e87a48a202dd78b8ab0d92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/4179075b4d6cd4ea2badbef8025caba79df364d6
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/soci/default.nix | 31 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/soci/default.nix
+ pkgs/tools/misc/bcunit/default.nix | 40 ++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/soci/default.nix b/pkgs/development/libraries/soci/default.nix
-new file mode 100644
-index 000000000000..1f9b77cc3c92
---- /dev/null
-+++ b/pkgs/development/libraries/soci/default.nix
-@@ -0,0 +1,31 @@
+diff --git a/pkgs/tools/misc/bcunit/default.nix b/pkgs/tools/misc/bcunit/default.nix
+index 4a440e133feb..203735d79b0b 100644
+--- a/pkgs/tools/misc/bcunit/default.nix
++++ b/pkgs/tools/misc/bcunit/default.nix
+@@ -1,22 +1,30 @@
+-{stdenv, fetchFromGitHub, cmake}:
 +{ cmake
-+, fetchFromGitHub
-+, sqlite
++, fetchFromGitLab
 +, stdenv
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "soci";
-+  version = "4.0.0";
+ stdenv.mkDerivation rec {
+-  name = "${baseName}-${version}";
+-  baseName = "bcunit";
+-  version = "3.0.2";
+-  buildInputs = [cmake];
+-  src = fetchFromGitHub {
+-    owner = "BelledonneCommunications";
+-    repo = baseName;
+-    rev = version;
+-    sha256 = "063yl7kxkix76r49qrj0h1qpz2p538d1yw8aih0x4i47g35k00y7";
++  pname = "bcunit";
++  # Latest release 3.0.2 is missing some functions needed by bctoolbox. See:
++  # https://gitlab.linphone.org/BC/public/bcunit/issues/1
++  version = "unstable-2019-11-19";
 +
-+  src = fetchFromGitHub {
-+    owner = "SOCI";
++  buildInputs = [ cmake ];
++  src = fetchFromGitLab {
++    domain = "gitlab.linphone.org";
++    owner = "public";
++    group = "BC";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "06faswdxd2frqr9xnx6bxc7zwarlzsbdi3bqpz7kwdxsjvq41rnb";
-+  };
-+
-+  # Do not build static libraries
-+  cmakeFlags = [ "-DSOCI_STATIC=OFF" ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ sqlite ];
-+
++    rev = "3c720fbf67dd3c02b0c7011ed4036982b2c93532";
++    sha256 = "1237hpmkls2igp60gdfkbknxpgwvxn1vmv2m41vyl25xw1d3g35w";
+   };
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "Database access library for C++";
-+    homepage = "http://soci.sourceforge.net/";
-+    license = licenses.boost;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e469380abbd..2e51e5a54d6b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22009,6 +22009,8 @@ in
- 
-   skanlite = libsForQt5.callPackage ../applications/office/skanlite { };
- 
-+  soci = callPackage ../development/libraries/soci { };
-+
-   sonic-lineup = libsForQt5.callPackage ../applications/audio/sonic-lineup { };
- 
-   sonic-visualiser = libsForQt5.callPackage ../applications/audio/sonic-visualiser { };
+     inherit version;
+-    description = ''A fork of CUnit test framework'';
+-    license = stdenv.lib.licenses.lgpl2Plus;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
++    description = "A fork of CUnit test framework";
++    homepage = "https://gitlab.linphone.org/BC/public/bcunit";
++    license = licenses.lgpl2Plus;
++    maintainers = with maintainers; [ raskin jluttine ];
++    platforms = platforms.linux;
+   };
+ }
+-
