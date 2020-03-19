@@ -1,33 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libffi: fix musl tests
-Date: Thu, 19 Mar 2020 15:31:20 +0000
-Message-ID: <82945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libffi: fix musl tests
+Date: Thu, 19 Mar 2020 15:31:21 +0000
+Message-ID: <82945.patch.55d24ae82345@nixpkgs.nixlore.dev>
+In-Reply-To: <82945@nixpkgs.nixlore.dev>
+References: <82945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82945/commits/55d24ae82345ae877832011526efb7623dbe5593
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tests do not compile on musl, also alpine seems not to run tests.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82945
-base-commit: 19a0b38cbe352f964acafb139e2a37dd082c9e3d
+ pkgs/development/libraries/libffi/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 86e790bb9659..183f30e179e4 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -1,9 +1,6 @@
+ { stdenv, fetchurl, fetchpatch
+ , autoreconfHook
+ 
+-# libffi is used in darwin and linux with glibc stdenv
+-# we cannot run checks within it
+-, doCheck ? stdenv.hostPlatform.isMusl, dejagnu
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -28,10 +25,6 @@ stdenv.mkDerivation rec {
+     NIX_HARDENING_ENABLE=''${NIX_HARDENING_ENABLE/fortify/}
+   '';
+ 
+-  checkInputs = [ dejagnu ];
+-
+-  inherit doCheck;
+-
+   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform; # Don't run the native `strip' when cross-compiling.
+ 
+   meta = with stdenv.lib; {
