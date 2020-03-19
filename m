@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slirp4netns: 0.4.3 -> 0.4.4
-Date: Thu, 19 Mar 2020 03:02:38 +0000
-Message-ID: <82902.r377392702@nixpkgs.nixlore.dev>
-In-Reply-To: <82902@nixpkgs.nixlore.dev>
-References: <82902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: remove legacy cargo fetcher
+Date: Thu, 19 Mar 2020 03:03:25 +0000
+Message-ID: <82901.r377392889@nixpkgs.nixlore.dev>
+In-Reply-To: <82901@nixpkgs.nixlore.dev>
+References: <82901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82902#pullrequestreview-377392702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82901#pullrequestreview-377392889
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
-commit LGTM
-shows usage
+LGTM
 
 ```
-[3 built, 2 copied (0.1 MiB), 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82902
-1 package built:
-slirp4netns
+Nothing changed
+https://github.com/NixOS/nixpkgs/pull/82901
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-82901/shell.nix
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
