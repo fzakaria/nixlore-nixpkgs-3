@@ -1,31 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.0.6 -> 1.2
-Date: Thu, 19 Mar 2020 02:25:00 +0000
-Message-ID: <82912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_auto_failover: 1.0.6 -> 1.2
+Date: Thu, 19 Mar 2020 02:25:01 +0000
+Message-ID: <82912.patch.44f3de77d95c@nixpkgs.nixlore.dev>
+In-Reply-To: <82912@nixpkgs.nixlore.dev>
+References: <82912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82912/commits/44f3de77d95c6d26e71fcbeaf5dc6dbf36e1ae63
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82912
-base-commit: eb3e75e78832461c2462b9a5280b8a19cfc5246b
+ pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+index c872e8bf95d2..257af21cec97 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pg_auto_failover";
+-  version = "1.0.6";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "citusdata";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0fli8wxi5f3vyn9cjjqi0a2z4i9npx4nqndx2lqzzx95khqqknp1";
++    sha256 = "128bfxy7aabyvlcrzdi20f51k9xxgynd76f01v6w1314wrjg2r8f";
+   };
+ 
+   buildInputs = [ postgresql openssl zlib readline ];
