@@ -1,44 +1,42 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libffi: fix musl tests
-Date: Thu, 19 Mar 2020 15:31:21 +0000
-Message-ID: <82945.patch.55d24ae82345@nixpkgs.nixlore.dev>
-In-Reply-To: <82945@nixpkgs.nixlore.dev>
-References: <82945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] virtualbox: 6.0.14 -> 6.1.4
+Date: Thu, 19 Mar 2020 15:32:38 +0000
+Message-ID: <82693.c601246064@nixpkgs.nixlore.dev>
+In-Reply-To: <82693@nixpkgs.nixlore.dev>
+References: <82693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82945/commits/55d24ae82345ae877832011526efb7623dbe5593
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82693#issuecomment-601246064
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests do not compile on musl, also alpine seems not to run tests.
----
- pkgs/development/libraries/libffi/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+> What's the right way to load these changes in my /etc/nixos/configuration.nix so I can give it a try?
 
-diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
-index 86e790bb9659..183f30e179e4 100644
---- a/pkgs/development/libraries/libffi/default.nix
-+++ b/pkgs/development/libraries/libffi/default.nix
-@@ -1,9 +1,6 @@
- { stdenv, fetchurl, fetchpatch
- , autoreconfHook
- 
--# libffi is used in darwin and linux with glibc stdenv
--# we cannot run checks within it
--, doCheck ? stdenv.hostPlatform.isMusl, dejagnu
- }:
- 
- stdenv.mkDerivation rec {
-@@ -28,10 +25,6 @@ stdenv.mkDerivation rec {
-     NIX_HARDENING_ENABLE=''${NIX_HARDENING_ENABLE/fortify/}
-   '';
- 
--  checkInputs = [ dejagnu ];
--
--  inherit doCheck;
--
-   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform; # Don't run the native `strip' when cross-compiling.
- 
-   meta = with stdenv.lib; {
+You can add an overlay like this to your `configuration.nix`:
+
+```nix
+nixpkgs.overlays = [
+  (
+    self: super:
+      let
+        repo = self.fetchFromGitHub rec {
+          owner = "NixOS";
+          repo = "nixpkgs";
+          name = "nixpkgs-${rev}";
+          rev = "b3323db";
+          sha256 = "1yir0k2kv3daa6cnzyscwxk89dxazwbc6ja0z5m60qjiv632007r";
+        };
+      in {
+        virtualbox = self.libsForQt5.callPackage "${repo}/pkgs/applications/virtualization/virtualbox" {
+          stdenv = self.stdenv_32bit;
+          inherit (self.gnome2) libIDL;
+        };
+        virtualboxExtpack = self.callPackage "${repo}/pkgs/applications/virtualization/virtualbox/extpack.nix" {};
+      }
+  )
+];
+```
+
+This overrides virtualbox, the extension pack and all builds derived from them like `virtualboxWithExtpack`.
