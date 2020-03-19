@@ -1,32 +1,27 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/options: Only recurse into visible sub options
-Date: Thu, 19 Mar 2020 10:27:59 +0000
-Message-ID: <82933.patch.970ea9616f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <82933@nixpkgs.nixlore.dev>
-References: <82933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demo of nixpkgs-fmt 35ae8e6498e23d1b05091976acc0ae2a6f749096
+Date: Thu, 19 Mar 2020 10:28:01 +0000
+Message-ID: <82932.rc394926581@nixpkgs.nixlore.dev>
+In-Reply-To: <82932.r377582544@nixpkgs.nixlore.dev>
+References: <82932@nixpkgs.nixlore.dev> <82932.r377582544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82933/commits/970ea9616f8da04e2646970d74cb1234dec90531
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82932#discussion_r394926581
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1956252270ce7d37c39906b892d21969a2e1787)
----
- lib/options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/lib/debug.nix b/lib/debug.nix
+> @@ -95,17 +94,28 @@ rec {
+> [...]
+> +    let
+> +      snip = v:
+> +        if isList v
+> +        then noQuotes "[…]" v
+> +        else
+> +          if isAttrs v
+> +          then noQuotes "{…}" v
+> +          else v;
 
-diff --git a/lib/options.nix b/lib/options.nix
-index e5c0631a5437..71481c9250ab 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -159,7 +159,7 @@ rec {
-           let ss = opt.type.getSubOptions opt.loc;
-           in if ss != {} then optionAttrSetToDocList' opt.loc ss else [];
-       in
--        [ docOption ] ++ subOptions) (collect isOption options);
-+        [ docOption ] ++ optionals docOption.visible subOptions) (collect isOption options);
- 
- 
-   /* This function recursively removes all derivation attributes from
+the original formatting was more readable to me
