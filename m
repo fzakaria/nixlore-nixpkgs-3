@@ -1,155 +1,190 @@
 From: "Marcus Boyd" <mwb@geosol.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.spyder-kernels: Add spyder-kernels_0_5
-Date: Thu, 19 Mar 2020 02:15:32 +0000
-Message-ID: <82910.patch.a1f451981481@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.spyder_3: Added spyder_3
+Date: Thu, 19 Mar 2020 02:15:33 +0000
+Message-ID: <82910.patch.c5ceb64a5d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <82910@nixpkgs.nixlore.dev>
 References: <82910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82910/commits/a1f45198148197dbf2a460be17a7fb50686b1b4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82910/commits/c5ceb64a5d5c90f3b411c824a762f34cf75c9fb3
 X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously top-level/python-packages.nix called spyder-kernels v0.5 for
-Py2k. Now both v0.5 and v1.8 (default.nix) are in pythonPackages, as
-required by cq-editor and spyder v4 respectively.
-v0.5 also now comes from GitHub instead of PyPi, with checks enabled.
+cq-editor currently requires spyder v3.x
 ---
- .../python-modules/spyder-kernels/0.x.nix     | 72 +++++++++++++++++++
- .../python-modules/spyder-kernels/2.nix       | 30 --------
- pkgs/top-level/python-packages.nix            |  4 +-
- 3 files changed, 74 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/spyder-kernels/0.x.nix
- delete mode 100644 pkgs/development/python-modules/spyder-kernels/2.nix
+ pkgs/development/python-modules/spyder/2.nix | 70 --------------------
+ pkgs/development/python-modules/spyder/3.nix | 70 ++++++++++++++++++++
+ pkgs/top-level/python-packages.nix           |  4 +-
+ 3 files changed, 72 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/spyder/2.nix
+ create mode 100644 pkgs/development/python-modules/spyder/3.nix
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/0.x.nix b/pkgs/development/python-modules/spyder-kernels/0.x.nix
-new file mode 100644
-index 000000000000..c4a61520333e
---- /dev/null
-+++ b/pkgs/development/python-modules/spyder-kernels/0.x.nix
-@@ -0,0 +1,72 @@
-+{ 
-+  lib
-+  , buildPythonPackage
-+  , fetchFromGitHub
-+  , cloudpickle
-+  , ipykernel
-+  , wurlitzer
-+  , jupyter_client
-+  , pyzmq 
-+  , numpy
-+  , pandas
-+  , scipy
-+  , matplotlib
-+  , xarray
-+  , pytest
-+  , flaky
-+  , isPy3k
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spyder-kernels";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "spyder-ide";
-+    repo = "spyder-kernels";
-+    rev = "v0.5.2";
-+    sha256 = "1yan589g0470y61bcyjy3wj13i94ndyffckqdyrg97vw2qhfrisb";
-+  };
-+
-+  # requirement xarray not available on Py2k
-+  disabled = !isPy3k;
-+
-+  propagatedBuildInputs = [
-+    cloudpickle
-+    ipykernel
-+    wurlitzer
-+    jupyter_client
-+    pyzmq
-+  ];
-+
-+  checkInputs = [
-+    numpy
-+    pandas
-+    scipy
-+    matplotlib
-+    xarray
-+    pytest
-+    flaky
-+  ];
-+
-+  # skipped tests:
-+  # turtle requires graphics
-+  # cython test fails, I don't think this can ever access cython?
-+  # umr pathlist test assumes standard directories, not compatible with nix
-+  checkPhase = ''
-+    export JUPYTER_RUNTIME_DIR=$(mktemp -d)
-+    pytest -x -vv -k '\
-+      not test_turtle_launch \
-+      and not test_umr_skip_cython \
-+      and not test_umr_pathlist' \
-+      -W 'ignore::DeprecationWarning' \
-+      spyder_kernels
-+  '';
-+
-+  meta = with lib; {
-+    description = "Jupyter kernels for Spyder's console";
-+    homepage = "https://github.com/spyder-ide/spyder-kernels";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ gebner marcus7070 ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/spyder-kernels/2.nix b/pkgs/development/python-modules/spyder-kernels/2.nix
+diff --git a/pkgs/development/python-modules/spyder/2.nix b/pkgs/development/python-modules/spyder/2.nix
 deleted file mode 100644
-index 86daec23d954..000000000000
---- a/pkgs/development/python-modules/spyder-kernels/2.nix
+index b707d4a0abc1..000000000000
+--- a/pkgs/development/python-modules/spyder/2.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, buildPythonPackage, fetchPypi, cloudpickle, ipykernel, wurlitzer,
--  jupyter_client, pyzmq }:
+@@ -1,70 +0,0 @@
+-{ stdenv, buildPythonPackage, fetchPypi, makeDesktopItem, jedi, pycodestyle,
+-  psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint, keyring, numpydoc,
+-  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
+-  spyder-kernels, qtpy, pyzmq, chardet
+-, pyqtwebengine
+-}:
 -
 -buildPythonPackage rec {
--  pname = "spyder-kernels";
--  version = "0.5.2";
+-  pname = "spyder";
+-  version = "3.3.6";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "01354b7fa180a87212cc005553b31a7300159b108d36828e301d3782291323f7";
+-    sha256 = "1z7qw1h3rhca12ycv8xrzw6z2gf81v0j6lfq9kpwh472w4vk75v1";
 -  };
 -
+-  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
+-
 -  propagatedBuildInputs = [
--    cloudpickle
--    ipykernel
--    wurlitzer
--    jupyter_client
--    pyzmq
+-    jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint keyring
+-    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels
+-    pygments qtpy pyzmq chardet pyqtwebengine
 -  ];
 -
--  # No tests
+-  # There is no test for spyder
 -  doCheck = false;
 -
+-  desktopItem = makeDesktopItem {
+-    name = "Spyder";
+-    exec = "spyder";
+-    icon = "spyder";
+-    comment = "Scientific Python Development Environment";
+-    desktopName = "Spyder";
+-    genericName = "Python IDE";
+-    categories = "Application;Development;Editor;IDE;";
+-  };
+-
+-  postPatch = ''
+-    # remove dependency on pyqtwebengine
+-    # this is still part of the pyqt 5.11 version we have in nixpkgs
+-    sed -i /pyqtwebengine/d setup.py
+-    substituteInPlace setup.py --replace "pyqt5<5.13" "pyqt5"
+-  '';
+-
+-  # Create desktop item
+-  postInstall = ''
+-    mkdir -p $out/share/icons
+-    cp spyder/images/spyder.svg $out/share/icons
+-    cp -r $desktopItem/share/applications/ $out/share
+-  '';
+-
+-  dontWrapQtApps = true;
+-
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
 -  meta = with stdenv.lib; {
--    description = "Jupyter kernels for Spyder's console";
--    homepage = "https://github.com/spyder-ide/spyder-kernels";
+-    description = "Scientific python development environment";
+-    longDescription = ''
+-      Spyder (previously known as Pydee) is a powerful interactive development
+-      environment for the Python language with advanced editing, interactive
+-      testing, debugging and introspection features.
+-    '';
+-    homepage = "https://github.com/spyder-ide/spyder/";
 -    license = licenses.mit;
+-    platforms = platforms.linux;
 -    maintainers = with maintainers; [ gebner ];
 -  };
 -}
+diff --git a/pkgs/development/python-modules/spyder/3.nix b/pkgs/development/python-modules/spyder/3.nix
+new file mode 100644
+index 000000000000..7987775cee1d
+--- /dev/null
++++ b/pkgs/development/python-modules/spyder/3.nix
+@@ -0,0 +1,70 @@
++{ stdenv, buildPythonPackage, fetchPypi, makeDesktopItem, jedi, pycodestyle,
++  psutil, pyflakes, rope, numpy, scipy, matplotlib, pylint, keyring, numpydoc,
++  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
++  spyder-kernels_0_5, qtpy, pyzmq, chardet
++, pyqtwebengine
++}:
++
++buildPythonPackage rec {
++  pname = "spyder";
++  version = "3.3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1z7qw1h3rhca12ycv8xrzw6z2gf81v0j6lfq9kpwh472w4vk75v1";
++  };
++
++  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
++
++  propagatedBuildInputs = [
++    jedi pycodestyle psutil pyflakes rope numpy scipy matplotlib pylint keyring
++    numpydoc qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels_0_5
++    pygments qtpy pyzmq chardet pyqtwebengine
++  ];
++
++  # There is no test for spyder
++  doCheck = false;
++
++  desktopItem = makeDesktopItem {
++    name = "Spyder";
++    exec = "spyder";
++    icon = "spyder";
++    comment = "Scientific Python Development Environment";
++    desktopName = "Spyder";
++    genericName = "Python IDE";
++    categories = "Application;Development;Editor;IDE;";
++  };
++
++  postPatch = ''
++    # remove dependency on pyqtwebengine
++    # this is still part of the pyqt 5.11 version we have in nixpkgs
++    sed -i /pyqtwebengine/d setup.py
++    substituteInPlace setup.py --replace "pyqt5<5.13" "pyqt5"
++  '';
++
++  # Create desktop item
++  postInstall = ''
++    mkdir -p $out/share/icons
++    cp spyder/images/spyder.svg $out/share/icons
++    cp -r $desktopItem/share/applications/ $out/share
++  '';
++
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Scientific python development environment";
++    longDescription = ''
++      Spyder (previously known as Pydee) is a powerful interactive development
++      environment for the Python language with advanced editing, interactive
++      testing, debugging and introspection features.
++    '';
++    homepage = "https://github.com/spyder-ide/spyder/";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gebner ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d1c36f2d874..cd594153eec5 100644
+index cd594153eec5..28695722a92e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1504,8 +1504,8 @@ in {
+@@ -1507,8 +1507,8 @@ in {
+   spyder-kernels = callPackage ../development/python-modules/spyder-kernels {};
+   spyder-kernels_0_5 = callPackage ../development/python-modules/spyder-kernels/0.x.nix {};
  
-   sniffio = callPackage ../development/python-modules/sniffio { };
+-  spyder = if isPy3k then callPackage ../development/python-modules/spyder {}
+-    else callPackage ../development/python-modules/spyder/2.nix {};
++  spyder = callPackage ../development/python-modules/spyder {};
++  spyder_3 = callPackage ../development/python-modules/spyder/3.nix { };
  
--  spyder-kernels = if isPy3k then callPackage ../development/python-modules/spyder-kernels {}
--    else callPackage ../development/python-modules/spyder-kernels/2.nix {};
-+  spyder-kernels = callPackage ../development/python-modules/spyder-kernels {};
-+  spyder-kernels_0_5 = callPackage ../development/python-modules/spyder-kernels/0.x.nix {};
+   tenacity = callPackage ../development/python-modules/tenacity { };
  
-   spyder = if isPy3k then callPackage ../development/python-modules/spyder {}
-     else callPackage ../development/python-modules/spyder/2.nix {};
