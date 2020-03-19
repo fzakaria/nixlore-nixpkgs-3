@@ -1,37 +1,37 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] lib/systems: Assume newlib when no kernel and no libc is provided
-Date: Thu, 19 Mar 2020 14:39:46 +0000
-Message-ID: <82943.patch.acb24b4cc443@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] lib: Add armv6l-none to doubles list
+Date: Thu, 19 Mar 2020 14:39:47 +0000
+Message-ID: <82943.patch.00afca09295d@nixpkgs.nixlore.dev>
 In-Reply-To: <82943@nixpkgs.nixlore.dev>
 References: <82943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943/commits/acb24b4cc4432687e063ae2b5a08f449934e5fbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943/commits/00afca09295db93bf8bffe3f6f2d92a74eb97b38
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-newlib is the default for most tools when no kernel is provided. Other
-exist, but this seems like a safe default.
-
-(cherry picked from commit 8009c2071179ee3490f244b91a49202728efe403)
 ---
- lib/systems/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ lib/systems/doubles.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 36afdae38668..4ca932d17921 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -36,9 +36,8 @@ rec {
-         else if final.isUClibc              then "uclibc"
-         else if final.isAndroid             then "bionic"
-         else if final.isLinux /* default */ then "glibc"
--        else if final.isMsp430              then "newlib"
--        else if final.isVc4                 then "newlib"
-         else if final.isAvr                 then "avrlibc"
-+        else if final.isNone                then "newlib"
-         else if final.isNetBSD              then "nblibc"
-         # TODO(@Ericson2314) think more about other operating systems
-         else                                     "native/impure";
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 96e602d0e167..619b0427918d 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -26,7 +26,13 @@ let
+ 
+     "riscv32-linux" "riscv64-linux"
+ 
+-    "aarch64-none" "avr-none" "arm-none" "i686-none" "x86_64-none" "powerpc-none" "msp430-none" "riscv64-none" "riscv32-none" "vc4-none"
++    "arm-none" "armv6l-none" "aarch64-none"
++    "avr-none"
++    "i686-none" "x86_64-none"
++    "powerpc-none"
++    "msp430-none"
++    "riscv64-none" "riscv32-none"
++    "vc4-none"
+ 
+     "js-ghcjs"
+   ];
