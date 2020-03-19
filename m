@@ -1,19 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pynanoleaf: init at 0.0.5
-Date: Thu, 19 Mar 2020 20:52:32 +0000
-Message-ID: <82962.r378084779@nixpkgs.nixlore.dev>
-In-Reply-To: <82962@nixpkgs.nixlore.dev>
-References: <82962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: Init at 2020.306.0
+Date: Thu, 19 Mar 2020 20:55:31 +0000
+Message-ID: <82742.c601412377@nixpkgs.nixlore.dev>
+In-Reply-To: <82742@nixpkgs.nixlore.dev>
+References: <82742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82962#pullrequestreview-378084779
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82742#issuecomment-601412377
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-the expression seams reasonable, didn't test though
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+https://discourse.nixos.org/t/dotnet-package-build-access-to-the-path-homeless-shelter-dotnet-is-denied-error/6181/5
