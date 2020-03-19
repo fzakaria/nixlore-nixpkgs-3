@@ -1,15 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19 09] brave 1.4.95 to 1.5.112
-Date: Thu, 19 Mar 2020 00:11:43 +0000
-Message-ID: <81789.merged.1584576703@nixpkgs.nixlore.dev>
-In-Reply-To: <81789@nixpkgs.nixlore.dev>
-References: <81789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: Allow specifying extraSources
+Date: Thu, 19 Mar 2020 03:28:13 +0000
+Message-ID: <81557.rc394770629@nixpkgs.nixlore.dev>
+In-Reply-To: <81557.patch.34dd64b0cc14@nixpkgs.nixlore.dev>
+References: <81557@nixpkgs.nixlore.dev> <81557.patch.34dd64b0cc14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81789
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81557#discussion_r394770629
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 8963012192c473490bbd8240e363b8d2db3953b0.
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -163,6 +164,19 @@ in
+>          '';
+>        };
+>  
+> +      nixos.extraSources = mkOption {
+
+I suggest the renaming `extraSources` -> `extraModuleSources` for clarity
