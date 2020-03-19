@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidequest: 0.8.4 -> 0.8.7
-Date: Thu, 19 Mar 2020 19:10:57 +0000
-Message-ID: <82679.r378017237@nixpkgs.nixlore.dev>
-In-Reply-To: <82679@nixpkgs.nixlore.dev>
-References: <82679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 80.0.3987.132 -> 80.0.3987.149
+Date: Thu, 19 Mar 2020 19:12:49 +0000
+Message-ID: <82874.c601365768@nixpkgs.nixlore.dev>
+In-Reply-To: <82874@nixpkgs.nixlore.dev>
+References: <82874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82679#pullrequestreview-378017237
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82874#issuecomment-601365768
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @primeos If you're interested, in the future you can add me as an another potential tester for these two attributes. I have a fancy new 32-core 3970x threadripper that loves big parallel compile jobs like these.
 
-diff LGTM
-app launches fine
+Awesome, thank you very much for the offer! I've added you in https://github.com/NixOS/nixpkgs/issues/78450 :)
 
-```
-[9 built, 2 copied, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82679
-1 package built:
-sidequest
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Can you also run/test Chromium on this system or is it headless? If you can run Chromium it might e.g. make sense if you'd test the PR for nixos-unstable and @Frostman for the stable channel (running `nixosTests.chromium` was fine so far, but it might be nice to quickly check WebGL (e.g. https://get.webgl.org/) and video+audio (e.g. YT) manually as well).
