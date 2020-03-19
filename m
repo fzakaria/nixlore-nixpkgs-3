@@ -1,33 +1,55 @@
-From: "bandali" <bandali@users.noreply.github.com>
+From: "Amin Bandali" <bandali@gnu.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update entry for notbandali (previously aminb)
-Date: Thu, 19 Mar 2020 00:55:05 +0000
-Message-ID: <82900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update entry for notbandali (previously aminb)
+Date: Thu, 19 Mar 2020 00:55:06 +0000
+Message-ID: <82900.patch.f4a7afe47175@nixpkgs.nixlore.dev>
+In-Reply-To: <82900@nixpkgs.nixlore.dev>
+References: <82900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82900/commits/f4a7afe4717559dde48b1951804b5f39f5652912
 X-GitHub-Login: bandali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update my long-out-of-date maintainers entry.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82900
-base-commit: fbebd5f2fa57623d5a3b47fe618565433aa9d6e4
+ maintainers/maintainer-list.nix          | 11 ++++++++---
+ pkgs/development/tools/alloy/default.nix |  2 +-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 336ee7a88306..22033f143cd3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -412,10 +412,15 @@
+     githubId = 20530052;
+     name = "Andrew Miloradovsky";
+   };
+-  aminb = {
+-    email = "amin@aminb.org";
+-    github = "aminb";
++  notbandali = {
+     name = "Amin Bandali";
++    email = "bandali@gnu.org";
++    github = "notbandali";
++    githubId = 1254858;
++    keys = [{
++      longkeyid = "rsa4096/0xA21A020248816103";
++      fingerprint = "BE62 7373 8E61 6D6D 1B3A  08E8 A21A 0202 4881 6103";
++    }];
+   };
+   aminechikhaoui = {
+     email = "amine.chikhaoui91@gmail.com";
+diff --git a/pkgs/development/tools/alloy/default.nix b/pkgs/development/tools/alloy/default.nix
+index 0b34055274d0..01706bd9b681 100644
+--- a/pkgs/development/tools/alloy/default.nix
++++ b/pkgs/development/tools/alloy/default.nix
+@@ -45,7 +45,7 @@ let generic = { major, version, src }:
+       downloadPage = http://alloytools.org/download.html;
+       license = licenses.mit;
+       platforms = platforms.linux;
+-      maintainers = with maintainers; [ aminb ];
++      maintainers = with maintainers; [ notbandali ];
+     };
+   };
+ 
