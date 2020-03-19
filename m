@@ -1,16 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build npm packages from source?
-Date: Thu, 19 Mar 2020 14:06:15 +0000
-Message-ID: <82935.c601198071@nixpkgs.nixlore.dev>
-In-Reply-To: <82935@nixpkgs.nixlore.dev>
-References: <82935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_10: rc3 -> rc4 -> rc5, polly enabled by default
+Date: Thu, 19 Mar 2020 14:08:31 +0000
+Message-ID: <82781.c601199202@nixpkgs.nixlore.dev>
+In-Reply-To: <82781@nixpkgs.nixlore.dev>
+References: <82781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82935#issuecomment-601198071
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82781#issuecomment-601199202
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the amount of package this would would bring in a lot of maintenance work that currently can't be met by manpower.
-The only way I can see is some (semi-)automated way as is done for TeXLive.
+rc5 is out, I will update the hashes later.
