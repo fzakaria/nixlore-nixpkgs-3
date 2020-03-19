@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pymetno: init at 0.5.0
-Date: Wed, 18 Mar 2020 21:29:36 +0000
-Message-ID: <78132.merged.1584566976@nixpkgs.nixlore.dev>
-In-Reply-To: <78132@nixpkgs.nixlore.dev>
-References: <78132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lcd: add support for Logitech LCD
+Date: Thu, 19 Mar 2020 15:19:46 +0000
+Message-ID: <78166.c601238909@nixpkgs.nixlore.dev>
+In-Reply-To: <78166@nixpkgs.nixlore.dev>
+References: <78166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78132
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78166#issuecomment-601238909
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57bf2557f796e3cc3a751f70130ebf695ec40ba7.
+We want to merge this first: https://github.com/NixOS/nixpkgs/pull/82944
