@@ -1,27 +1,37 @@
-From: "jmorag" <jmorag@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
-Date: Thu, 19 Mar 2020 15:08:37 +0000
-Message-ID: <82892.rc395098764@nixpkgs.nixlore.dev>
-In-Reply-To: <82892.rc394814828@nixpkgs.nixlore.dev>
-References: <82892@nixpkgs.nixlore.dev> <82892.rc394814828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libusb-compat: fix up the .so so it can find libusb1
+Date: Thu, 19 Mar 2020 15:09:25 +0000
+Message-ID: <82944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#discussion_r395098764
-X-GitHub-Login: jmorag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82944
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mir_eval/default.nix b/pkgs/development/python-modules/mir_eval/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  version = "0.5";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "b656eed19311fb8d73a7fa85e9dbc613cca255ff2342fbd3ebcedfec4ef73c5e";
-> +  };
-> +
-> +  buildInputs = [ numpy scipy future six ];
+###### Motivation for this change
 
-Just changed to `propagatedBuildInputs`
+Applications using libusb-compat do not run after
+https://github.com/NixOS/nixpkgs/pull/48434 as libusb-compat is no longer able
+to find libusb1.
+
+With this in place, g15daemon is running again.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82944
+base-commit: bd0fef954a56b1040b1027ff8b6737cbe5bd687b
