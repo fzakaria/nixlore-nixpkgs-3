@@ -1,29 +1,35 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syslinux: hardcode HEXDATE
-Date: Thu, 19 Mar 2020 18:55:44 +0000
-Message-ID: <82839.rc395250727@nixpkgs.nixlore.dev>
-In-Reply-To: <82839.rc395222179@nixpkgs.nixlore.dev>
-References: <82839@nixpkgs.nixlore.dev> <82839.rc395222179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] page: init at 2.3.4
+Date: Thu, 19 Mar 2020 18:56:34 +0000
+Message-ID: <82949.rc395251243@nixpkgs.nixlore.dev>
+In-Reply-To: <82949.patch.f9b239e25acd@nixpkgs.nixlore.dev>
+References: <82949@nixpkgs.nixlore.dev> <82949.patch.f9b239e25acd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82839#discussion_r395250727
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#discussion_r395251243
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/syslinux/default.nix b/pkgs/os-specific/linux/syslinux/default.nix
-> @@ -66,6 +66,7 @@ stdenv.mkDerivation {
->      "DATADIR=$(out)/share"
->      "MANDIR=$(out)/share/man"
->      "PERL=perl"
-> +    "HEXDATE=0x00000000" # hardcode HEXDATE to improve reproducibility
+> diff --git a/pkgs/tools/misc/page/default.nix b/pkgs/tools/misc/page/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "I60R";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "1plnli0h9zcmncjn8xv1114lp4pw18hajcpmb1cbmhn43isqn3v5";
+> +  };
+> +
+> +  cargoSha256 = "0z1qlz0kpj2vpg3snl51qhmdgs71d2g6bs9mjkb11j545z9b0rrf";
 
-Actually, I don't think that's an issue. Integrity checking tries to detect whether the memdisk image was written completely, and the value is intended to be random. This looks like it:
+```suggestion
+  cargoSha256 = "0kjfyyzz29fibazvfgvgh9ds3nnf8cpsm6d91d5jy47nbn060i75";
+```
 
 ```
-ldlinux_magic	dd LDLINUX_MAGIC
-		dd LDLINUX_MAGIC^HEXDATE
+hash mismatch in fixed-output derivation '/nix/store/vs3i7lifk5gvjjvqs3pwjl7ds5hf1kcp-page-2.3.2-vendor.tar.gz':
+  wanted: sha256:0z1qlz0kpj2vpg3snl51qhmdgs71d2g6bs9mjkb11j545z9b0rrf
+  got:    sha256:0kjfyyzz29fibazvfgvgh9ds3nnf8cpsm6d91d5jy47nbn060i75
 ```
-
-However, I don't think this should cause practical issues as syslinux is specifically to be used for our ISO images - the chance the process will stop in middle of inserting syslinux is very very very very small. As such, I think 0x00000000 is fine. LDLINUX_MAGIC is a sufficiently random-looking value.
