@@ -1,19 +1,15 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.8.1 -> 0.8.2
-Date: Thu, 19 Mar 2020 19:46:28 +0000
-Message-ID: <82957.r378041341@nixpkgs.nixlore.dev>
-In-Reply-To: <82957@nixpkgs.nixlore.dev>
-References: <82957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cheesecutter: init at unstable-2019-12-06
+Date: Thu, 19 Mar 2020 19:47:12 +0000
+Message-ID: <82666.r378039444@nixpkgs.nixlore.dev>
+In-Reply-To: <82666@nixpkgs.nixlore.dev>
+References: <82666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82957#pullrequestreview-378041341
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82666#pullrequestreview-378039444
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-👍
-
-Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
+I generally prefer patching the elf, rather than wrapping, as it composes better if addition wrapping is needed else where
