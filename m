@@ -1,37 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.etesync: 0.9.3 -> 0.10.0
-Date: Thu, 19 Mar 2020 22:11:57 +0000
-Message-ID: <82967.patch.fac6ee175c42@nixpkgs.nixlore.dev>
-In-Reply-To: <82967@nixpkgs.nixlore.dev>
-References: <82967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
+Date: Thu, 19 Mar 2020 22:26:36 +0000
+Message-ID: <82603.rc395354037@nixpkgs.nixlore.dev>
+In-Reply-To: <82603.rc395337704@nixpkgs.nixlore.dev>
+References: <82603@nixpkgs.nixlore.dev> <82603.rc395337704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82967/commits/fac6ee175c420b8fa61b1e5631e29a3c5ab2e4c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#discussion_r395354037
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/etesync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+> @@ -10,123 +10,192 @@ in
+> [...]
+> -      dropbear -s -j -k -E -p ${toString cfg.port} ${optionalString (cfg.hostRSAKey == null && cfg.hostDSSKey == null && cfg.hostECDSAKey == null) "-R"}
+> +      ${flip concatMapStrings cfg.hostKeys (k: ''
+> +        if [ -f "${initrdKeyPath k}" ]; then
+> +          # keys from Nix store are world-readable, which sshd doesn't like
+> +          chmod 0600 "${initrdKeyPath k}"
+> +        else
+> +          # TODO: Fix duplication with nixos/modules/services/networking/ssh/sshd.nix
+> +          ssh-keygen \
 
-diff --git a/pkgs/development/python-modules/etesync/default.nix b/pkgs/development/python-modules/etesync/default.nix
-index f96c3e10883c..4edf0f71cf20 100644
---- a/pkgs/development/python-modules/etesync/default.nix
-+++ b/pkgs/development/python-modules/etesync/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "etesync";
--  version = "0.9.3";
-+  version = "0.10.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1i6v7i4xmbpkc1pgpzq8gyl2kvg3a1kpdwp8q6l3l0vf9p5qm06w";
-+    sha256 = "09sdqviv9jyd013gxjjcw6vd4si860304haylvw4dp9kljsd94qa";
-   };
- 
-   propagatedBuildInputs = [
+¯\\\_(ツ)_/¯
+
+It matches the behaviour of the previous dropbear implementation; removing it would break what I assume is the most common configuration of the module (not specifying any host keys). I don't use it myself and am happy to remove it if people don't care for the complexity, though.
