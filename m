@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnscrypt-proxy2: base settings on example config
-Date: Thu, 19 Mar 2020 12:25:15 +0000
-Message-ID: <82584.rc394987243@nixpkgs.nixlore.dev>
-In-Reply-To: <82584.rc392658144@nixpkgs.nixlore.dev>
-References: <82584@nixpkgs.nixlore.dev> <82584.rc392658144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Misc fixes for armv6 bare metal cross
+Date: Thu, 19 Mar 2020 12:28:32 +0000
+Message-ID: <82882.rc394989001@nixpkgs.nixlore.dev>
+In-Reply-To: <82882.rc394680183@nixpkgs.nixlore.dev>
+References: <82882@nixpkgs.nixlore.dev> <82882.rc394680183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82584#discussion_r394987243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82882#discussion_r394989001
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dnscrypt-proxy2.nix b/nixos/modules/services/networking/dnscrypt-proxy2.nix
-> @@ -35,7 +44,25 @@ in
+> diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+> @@ -11,27 +20,26 @@ stdenv.mkDerivation rec {
 > [...]
-> +          let
-> +            # Settings extracted from the upstream example
-> +            exampleSettings = builtins.fromJSON (
-> +              builtins.readFile (
-> +                pkgs.runCommand "example-dnscrypt-proxy.json" {} ''
-> +                  ${pkgs.remarshal}/bin/toml2json ${pkgs.dnscrypt-proxy2.src}/dnscrypt-proxy/example-dnscrypt-proxy.toml > $out
-> +                ''
-> +              )
+>      "-DCOMPILER_RT_BUILD_XRAY=OFF"
+>      "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
+>      "-DCOMPILER_RT_BUILD_PROFILE=OFF"
+> +  ] ++ stdenv.lib.optionals (useLLVM || bareMetal) [
+> +    "-DCMAKE_C_COMPILER_WORKS=ON"
+> +    "-DCMAKE_CXX_COMPILER_WORKS=ON"
+>      "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
+> +    "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
 
-Yes. You need to do the merge in a derivation without nix. i.e. `runCommand`.
+alright
