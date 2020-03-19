@@ -1,8 +1,8 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Freeform modules
-Date: Thu, 19 Mar 2020 23:35:44 +0000
-Message-ID: <82743.closed.1584660944@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2020 23:37:17 +0000
+Message-ID: <82743.reopened.1584661037@nixpkgs.nixlore.dev>
 In-Reply-To: <82743@nixpkgs.nixlore.dev>
 References: <82743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
