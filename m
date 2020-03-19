@@ -1,12 +1,12 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pdftools.pdfposter init at 0.7.post1
-Date: Thu, 19 Mar 2020 08:12:00 +0000
-Message-ID: <82926.patch.039fd368b9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] add myself (wamserma) to maintainer list
+Date: Thu, 19 Mar 2020 08:12:01 +0000
+Message-ID: <82926.patch.7c239f902fae@nixpkgs.nixlore.dev>
 In-Reply-To: <82926@nixpkgs.nixlore.dev>
 References: <82926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926/commits/039fd368b9eab20a09b179b4c15ac4bb5cf50088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926/commits/7c239f902fae13cfa0a9a45b0cab703fb5d3d01f
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,48 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Markus S. Wamser <github-dev@mail2013.wamser.eu>
 ---
- .../python-modules/pdfposter/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/pdfposter/default.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pdfposter/default.nix b/pkgs/development/python-modules/pdfposter/default.nix
-new file mode 100644
-index 000000000000..d0621a400f3f
---- /dev/null
-+++ b/pkgs/development/python-modules/pdfposter/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pypdf2 }:
-+
-+buildPythonPackage rec {
-+  pname = "pdftools.pdfposter";
-+  version = "0.7.post1";
-+
-+  propagatedBuildInputs = [ pypdf2 ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0c1avpbr9q53yzq5ar2x485rmp9d0l3z27aham32bg7gplzd7w0j";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 336ee7a88306..f225cbde15ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7809,6 +7809,12 @@
+     githubId = 3889405;
+     name = "vyp";
+   };
++  wamserma = {
++    name = "Markus S. Wamser";
++    email = "github-dev@mail2013.wamser.eu";
++    github = "wamserma";
++    githubId = 60148;
 +  };
-+
-+  meta = with stdenv.lib; {
-+    description = "pdfposter is much like poster does for Postscript files, but working with PDF.";
-+    homepage = https://gitlab.com/pdftools/pdfposter;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ wamserma ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d1c36f2d874..4c16457a47b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -992,6 +992,8 @@ in {
- 
-   pdfminer = callPackage ../development/python-modules/pdfminer_six { };
- 
-+  pdfposter = callPackage ../development/python-modules/pdfposter { };
-+
-   pdftotext = callPackage ../development/python-modules/pdftotext { };
- 
-   pdfx = callPackage ../development/python-modules/pdfx { };
+   waynr = {
+     name = "Wayne Warren";
+     email = "wayne.warren.s@gmail.com";
