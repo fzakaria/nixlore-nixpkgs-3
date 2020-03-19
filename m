@@ -1,28 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python3Packages.google*: fix many packages
-Date: Thu, 19 Mar 2020 17:20:46 +0000
-Message-ID: <82884.c601309686@nixpkgs.nixlore.dev>
-In-Reply-To: <82884@nixpkgs.nixlore.dev>
-References: <82884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb-compat: fix up the .so so it can find libusb1
+Date: Thu, 19 Mar 2020 17:22:22 +0000
+Message-ID: <82944.r377935568@nixpkgs.nixlore.dev>
+In-Reply-To: <82944@nixpkgs.nixlore.dev>
+References: <82944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82884#issuecomment-601309686
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82944#pullrequestreview-377935568
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-24 built (11 failed), 14 copied (4.4 MiB), 0.5 MiB DL]
-error: build of '/nix/store/857q80a2mx2m9niqwi1gv2zzzpj7zd47-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/82884
-2 package marked as broken and skipped:
-python37Packages.pyro-ppl python38Packages.pyro-ppl
+Approved.
 
-18 package failed to build:
-fluidasserts python27Packages.tensorflow-bin python37Packages.cirq python37Packages.google_cloud_bigquery python37Packages.ignite python37Packages.pytorchWithCuda python37Packages.pywick python37Packages.rl-coach python37Packages.tensorly python37Packages.torchvision python38Packages.cirq python38Packages.google_cloud_bigquery python38Packages.ignite python38Packages.pytorch python38Packages.pytorchWithCuda python38Packages.pywick python38Packages.tensorly python38Packages.torchvision
+However this patch does make sense, I just tested with your `g15daemon` and both libusb-compat and libusb1 propagate through to the `RPATH`. I can't verify the functionality of `g15daemon` itself.
 
-106 package built:
-beancount deja-dup duplicity duply dvc-with-remotes fava gcalcli gmailieer kmymoney patroni python27Packages.google-auth-httplib2 python27Packages.google-auth-oauthlib python27Packages.google_auth python27Packages.google_cloud_testutils python27Packages.kubernetes python27Packages.tensorflow-tensorboard python37Packages.goobook python37Packages.google-auth-httplib2 python37Packages.google-auth-oauthlib python37Packages.google_api_core python37Packages.google_api_python_client python37Packages.google_auth python37Packages.google_cloud_asset python37Packages.google_cloud_automl python37Packages.google_cloud_bigquery_datatransfer python37Packages.google_cloud_bigtable python37Packages.google_cloud_container python37Packages.google_cloud_core python37Packages.google_cloud_dataproc python37Packages.google_cloud_datastore python37Packages.google_cloud_dlp python37Packages.google_cloud_dns python37Packages.google_cloud_error_reporting python37Packages.google_cloud_firestore python37Packages.google_cloud_iot python37Packages.google_cloud_kms python37Packages.google_cloud_language python37Packages.google_cloud_logging python37Packages.google_cloud_monitoring python37Packages.google_cloud_pubsub python37Packages.google_cloud_redis python37Packages.google_cloud_resource_manager python37Packages.google_cloud_runtimeconfig python37Packages.google_cloud_securitycenter python37Packages.google_cloud_spanner python37Packages.google_cloud_speech python37Packages.google_cloud_storage python37Packages.google_cloud_tasks python37Packages.google_cloud_testutils python37Packages.google_cloud_texttospeech python37Packages.google_cloud_trace python37Packages.google_cloud_translate python37Packages.google_cloud_videointelligence python37Packages.google_cloud_vision python37Packages.google_cloud_websecurityscanner python37Packages.kubernetes python37Packages.pydrive python37Packages.pytorch python37Packages.tensorflow-bin python37Packages.tensorflow-tensorboard python37Packages.weboob python38Packages.beancount python38Packages.goobook python38Packages.google-auth-httplib2 python38Packages.google-auth-oauthlib python38Packages.google_api_core python38Packages.google_api_python_client python38Packages.google_auth python38Packages.google_cloud_asset python38Packages.google_cloud_automl python38Packages.google_cloud_bigquery_datatransfer python38Packages.google_cloud_bigtable python38Packages.google_cloud_container python38Packages.google_cloud_core python38Packages.google_cloud_dataproc python38Packages.google_cloud_datastore python38Packages.google_cloud_dlp python38Packages.google_cloud_dns python38Packages.google_cloud_error_reporting python38Packages.google_cloud_firestore python38Packages.google_cloud_iot python38Packages.google_cloud_kms python38Packages.google_cloud_language python38Packages.google_cloud_logging python38Packages.google_cloud_monitoring python38Packages.google_cloud_pubsub python38Packages.google_cloud_redis python38Packages.google_cloud_resource_manager python38Packages.google_cloud_runtimeconfig python38Packages.google_cloud_securitycenter python38Packages.google_cloud_spanner python38Packages.google_cloud_speech python38Packages.google_cloud_storage python38Packages.google_cloud_tasks python38Packages.google_cloud_testutils python38Packages.google_cloud_texttospeech python38Packages.google_cloud_trace python38Packages.google_cloud_translate python38Packages.google_cloud_videointelligence python38Packages.google_cloud_vision python38Packages.google_cloud_websecurityscanner python38Packages.kubernetes python38Packages.pydrive python38Packages.tensorflow-tensorboard python38Packages.weboob s3ql
-```
-this may have broken 1 package, but it fixes many others
+This has my go! I'd like to wait for @Infinisil's comments though.
+
+Reviewed-by: lschuermann <lschuermann@users.noreply.github.com>
