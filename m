@@ -1,12 +1,12 @@
 From: "millerjason" <millerjason@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimacs: init at 2016-03-24
-Date: Thu, 19 Mar 2020 22:18:28 +0000
-Message-ID: <69130.rc395350955@nixpkgs.nixlore.dev>
-In-Reply-To: <69130.rc395313999@nixpkgs.nixlore.dev>
-References: <69130@nixpkgs.nixlore.dev> <69130.rc395313999@nixpkgs.nixlore.dev>
+Date: Thu, 19 Mar 2020 22:18:36 +0000
+Message-ID: <69130.rc395350995@nixpkgs.nixlore.dev>
+In-Reply-To: <69130.rc395315073@nixpkgs.nixlore.dev>
+References: <69130@nixpkgs.nixlore.dev> <69130.rc395315073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69130#discussion_r395350955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69130#discussion_r395350995
 X-GitHub-Login: millerjason
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,34 @@
 > [...]
 > +
-> +  buildInputs = [ vim (if useMacvim then macvim else vim_configurable) vimPlugins.vimacs ];
-> +
 > +  buildCommand = ''
 > +    mkdir -p "$out"/bin
 > +    cp "${vimPlugins.vimacs}"/share/vim-plugins/vimacs/bin/vim $out/bin/vimacs
 > +    substituteInPlace "$out"/bin/vimacs \
 > +      --replace '-vim}' '-@bin@/bin/vim}' \
+> +      --replace '-gvim}' '-@bin@/bin/vim -g}' \
+> +      --replace '--cmd "let g:VM_Enabled = 1"' \
 
-Unfortunately, the hard coded paths upstream require that the wrapper will need to be modified.
+See above.
