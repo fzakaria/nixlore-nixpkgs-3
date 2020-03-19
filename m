@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dvipng extremely slow
-Date: Thu, 19 Mar 2020 10:37:04 +0000
-Message-ID: <82923.c601107676@nixpkgs.nixlore.dev>
-In-Reply-To: <82923@nixpkgs.nixlore.dev>
-References: <82923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] demo of nixpkgs-fmt 35ae8e6498e23d1b05091976acc0ae2a6f749096
+Date: Thu, 19 Mar 2020 10:37:44 +0000
+Message-ID: <82932.c601107933@nixpkgs.nixlore.dev>
+In-Reply-To: <82932@nixpkgs.nixlore.dev>
+References: <82932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82923#issuecomment-601107676
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82932#issuecomment-601107933
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the cited `convert` invocation produces a lower-resolution image. The timestamps in the strace output seem to be too low for a 1-second process. Interesting…
+> Is evaluation failure caused by a merge problem, or by the original revision being broken?
+
+this is a bug in the rnix parser that needs to be fixed. It looks like it's not parsing URLs exactly the same way yet and `https://git-ssb.celehner.com/%25n92DiQh7ietE%2BR%2BX%2FI403LQoyf2DtR3WQfCkDKlheQU%3D.sha256` is causing the problem.
