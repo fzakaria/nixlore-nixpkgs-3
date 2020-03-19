@@ -1,48 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keybase-gui 5.3 broken
-Date: Thu, 19 Mar 2020 09:53:06 +0000
-Message-ID: <82930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos gerrit module
+Date: Thu, 19 Mar 2020 09:53:37 +0000
+Message-ID: <82929.rc394906403@nixpkgs.nixlore.dev>
+In-Reply-To: <82929.patch.d37a0dca1322@nixpkgs.nixlore.dev>
+References: <82929@nixpkgs.nixlore.dev> <82929.patch.d37a0dca1322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82930
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82929#discussion_r394906403
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Since the update to 5.3 (#82740) I'm getting the following error when running keybase-gui:
-```
-segmentation fault (core dumped)  keybase-gui
-```
+> diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
+> @@ -0,0 +1,209 @@
+> [...]
+> +        StateDirectory = "gerrit";
+> +        Type = "simple";
+> +        WorkingDirectory = "%S/gerrit";
+> +      };
+> +    };
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [ zimbatm ];
 
-It's apparently an upstream issue: https://github.com/keybase/client/issues/23018
-
-**To Reproduce**
-Update to the latest keybase-gui version on `nixos-unstable` and try to run it.
-
-**Expected behavior**
-keybase-gui should start without error.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.9, NixOS, 20.09pre217446.ddf87fb1baf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre217446.ddf87fb1baf, home-manager"`
- - channels(felschr): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: keybase-gui
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/82930
+@edef1c do you want to share the maintenance with me?
