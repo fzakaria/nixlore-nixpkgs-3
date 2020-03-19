@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gerrit: init
-Date: Thu, 19 Mar 2020 09:48:37 +0000
-Message-ID: <82137.c601085976@nixpkgs.nixlore.dev>
-In-Reply-To: <82137@nixpkgs.nixlore.dev>
-References: <82137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
+Date: Thu, 19 Mar 2020 10:40:25 +0000
+Message-ID: <82342.c601109043@nixpkgs.nixlore.dev>
+In-Reply-To: <82342@nixpkgs.nixlore.dev>
+References: <82342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82137#issuecomment-601085976
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#issuecomment-601109043
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edef1c I had too much changes to group them into logical commit so I made a separate PR. Hope that's ok! https://github.com/NixOS/nixpkgs/pull/82929
+Fix the build issue and also changed the base to `staging` as there's quite much to rebuild :)
