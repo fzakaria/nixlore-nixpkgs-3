@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
-Date: Thu, 19 Mar 2020 03:18:30 +0000
-Message-ID: <77762.c600966243@nixpkgs.nixlore.dev>
-In-Reply-To: <77762@nixpkgs.nixlore.dev>
-References: <77762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.0.1
+Date: Thu, 19 Mar 2020 16:13:39 +0000
+Message-ID: <78052.c601270065@nixpkgs.nixlore.dev>
+In-Reply-To: <78052@nixpkgs.nixlore.dev>
+References: <78052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762#issuecomment-600966243
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78052#issuecomment-601270065
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to fix the icon thing? I think I saw a comment somewhere that users are expected to have one icon theme in their environment according to the manual, so this would not strictly be a bug.
-
-Also, could users still change the icon theme used by deluge by adding one to their environment if we include one?
+@alyssais no particular reason, I can move them python3Packages if it's better to have them there
