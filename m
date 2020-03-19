@@ -1,27 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos gerrit module
-Date: Thu, 19 Mar 2020 17:06:46 +0000
-Message-ID: <82929.rc395183959@nixpkgs.nixlore.dev>
-In-Reply-To: <82929.rc394968157@nixpkgs.nixlore.dev>
-References: <82929@nixpkgs.nixlore.dev> <82929.rc394968157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/fetchgitlab: enable to pass private_token as an option
+Date: Thu, 19 Mar 2020 17:08:32 +0000
+Message-ID: <82804.c601303302@nixpkgs.nixlore.dev>
+In-Reply-To: <82804@nixpkgs.nixlore.dev>
+References: <82804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82929#discussion_r395183959
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82804#issuecomment-601303302
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
-> @@ -0,0 +1,209 @@
-> [...]
-> +        cp -v ${gerritConfig} etc/gerrit.config
-> +      ''
-> +      + lib.optionalString hasBuiltinPlugins ''
-> +        find plugins -type f -delete
-> +        for name in ${toString cfg.builtinPlugins}; do
-> +          echo "Installing builtin plugin $name.jar"
-> +          rm -f plugins/$name.jar
-> +          gerrit cat plugins/$name.jar > plugins/$name.jar
-
-ce33e81f229d5b4d154355fb77065d12ee6b7ff4 makes the plugins immutable
+Passing environment variables is unlikely to work because of the sandbox.
+Even if you disable the sandbox, the build is executed by the daemon, not by the nix-build process for which you set the environment variable.
+Also if you do so, *anyone* with enough privileges to run builds can leak the environment variable.
+No security is gained overall.
