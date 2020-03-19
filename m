@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 1.7.4 -> 2.0.4
-Date: Thu, 19 Mar 2020 18:06:37 +0000
-Message-ID: <82855.r377971325@nixpkgs.nixlore.dev>
-In-Reply-To: <82855@nixpkgs.nixlore.dev>
-References: <82855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] half: 1.12.0 -> 2.1.0
+Date: Thu, 19 Mar 2020 18:07:01 +0000
+Message-ID: <82899.r377971605@nixpkgs.nixlore.dev>
+In-Reply-To: <82899@nixpkgs.nixlore.dev>
+References: <82899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82855#pullrequestreview-377971325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82899#pullrequestreview-377971605
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
