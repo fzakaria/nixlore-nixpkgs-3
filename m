@@ -1,55 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "dominikh" <dominikh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fd: use installShellFiles
-Date: Thu, 19 Mar 2020 01:46:31 +0000
-Message-ID: <82908.patch.815f15929615@nixpkgs.nixlore.dev>
-In-Reply-To: <82908@nixpkgs.nixlore.dev>
-References: <82908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] epkowa: fix parsing of interpreters
+Date: Thu, 19 Mar 2020 01:52:01 +0000
+Message-ID: <82909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82908/commits/815f15929615c458e13ec2c727c44ea8e1bfebfb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82909
+X-GitHub-Login: dominikh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fd/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+Building with -std=c99 breaks the obsolete "%as" format string, which
+completely breaks the parsing of epkowa interpreters. This means that
+no scanner requiring plugins worked.
 
-diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
-index 3136381dd8eb..3dfe7c80a5a5 100644
---- a/pkgs/tools/misc/fd/default.nix
-+++ b/pkgs/tools/misc/fd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, rustPlatform }:
-+{ lib, fetchFromGitHub, rustPlatform, installShellFiles }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fd";
-@@ -13,18 +13,17 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1nhlarrl0m6as3j2547yf1xxjm88qy3v8jgvhd47z3f5s63bb6w5";
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   preFixup = ''
--    install -Dm644 "$src/doc/fd.1" "$out/man/man1/fd.1"
--
--    install -Dm644 target/release/build/fd-find-*/out/fd.bash \
--      "$out/share/bash-completion/completions/fd.bash"
--    install -Dm644 target/release/build/fd-find-*/out/fd.fish \
--      "$out/share/fish/vendor_completions.d/fd.fish"
--    install -Dm644 target/release/build/fd-find-*/out/_fd \
--      "$out/share/zsh/site-functions/_fd"
-+    installManPage "$src/doc/fd.1"
-+
-+    (cd target/release/build/fd-find-*/out
-+    installShellCompletion fd.{bash,fish}
-+    installShellCompletion --zsh _fd)
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "A simple, fast and user-friendly alternative to find";
-     longDescription = ''
-       `fd` is a simple, fast and user-friendly alternative to `find`.
+###### Motivation for this change
+Fix support for epkowa/iscan plugins.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82909
+base-commit: d0cf54223cc49e49b718472457b6da053d1fdc7e
