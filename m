@@ -1,33 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Armv6 embedded
-Date: Thu, 19 Mar 2020 14:39:45 +0000
-Message-ID: <82943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] lib/systems: Assume newlib when no kernel and no libc is provided
+Date: Thu, 19 Mar 2020 14:39:46 +0000
+Message-ID: <82943.patch.acb24b4cc443@nixpkgs.nixlore.dev>
+In-Reply-To: <82943@nixpkgs.nixlore.dev>
+References: <82943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943/commits/acb24b4cc4432687e063ae2b5a08f449934e5fbf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+newlib is the default for most tools when no kernel is provided. Other
+exist, but this seems like a safe default.
 
-Backport of #82882.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8009c2071179ee3490f244b91a49202728efe403)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82943
-base-commit: e26bc8445a290879815f85e980cb115a63c4f82e
+ lib/systems/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 36afdae38668..4ca932d17921 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -36,9 +36,8 @@ rec {
+         else if final.isUClibc              then "uclibc"
+         else if final.isAndroid             then "bionic"
+         else if final.isLinux /* default */ then "glibc"
+-        else if final.isMsp430              then "newlib"
+-        else if final.isVc4                 then "newlib"
+         else if final.isAvr                 then "avrlibc"
++        else if final.isNone                then "newlib"
+         else if final.isNetBSD              then "nblibc"
+         # TODO(@Ericson2314) think more about other operating systems
+         else                                     "native/impure";
