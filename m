@@ -1,75 +1,68 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] lime: init at 4.3.1
-Date: Thu, 19 Mar 2020 12:24:09 +0000
-Message-ID: <82939.patch.dcf2f1186aa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] belcard: 1.0.2 -> 4.3.1
+Date: Thu, 19 Mar 2020 12:24:10 +0000
+Message-ID: <82939.patch.187ae7c30e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <82939@nixpkgs.nixlore.dev>
 References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/dcf2f1186aa78e2381ac70cc89f1d490577c9f6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/187ae7c30e1cc67160104ffbe3cf5be6fc2b2a08
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lime/default.nix | 36 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/libraries/lime/default.nix
+ .../development/libraries/belcard/default.nix | 32 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/lime/default.nix b/pkgs/development/libraries/lime/default.nix
-new file mode 100644
-index 000000000000..3ebcc7ad78a6
---- /dev/null
-+++ b/pkgs/development/libraries/lime/default.nix
-@@ -0,0 +1,36 @@
+diff --git a/pkgs/development/libraries/belcard/default.nix b/pkgs/development/libraries/belcard/default.nix
+index aa6cb8513ae4..11de04889159 100644
+--- a/pkgs/development/libraries/belcard/default.nix
++++ b/pkgs/development/libraries/belcard/default.nix
+@@ -1,24 +1,34 @@
+-{ stdenv, cmake, fetchFromGitHub, bctoolbox, belr }:
 +{ bctoolbox
-+, belle-sip
++, belr
 +, cmake
 +, fetchFromGitLab
-+, soci
-+, sqlite
 +, stdenv
 +}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lime";
+ 
+ stdenv.mkDerivation rec {
+-  baseName = "belcard";
+-  version = "1.0.2";
+-  name = "${baseName}-${version}";
++  pname = "belcard";
 +  version = "4.3.1";
-+
+ 
+-  src = fetchFromGitHub {
+-    owner = "BelledonneCommunications";
+-    repo = baseName;
 +  src = fetchFromGitLab {
 +    domain = "gitlab.linphone.org";
 +    owner = "public";
 +    group = "BC";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "1ilpp9ai4sah23ngnxisvmwhrv5jkk5f831yp7smpl225z5nv83g";
-+  };
-+
-+  buildInputs = [ bctoolbox soci belle-sip sqlite ];
-+  nativeBuildInputs = [ cmake ];
-+
+     rev = version;
+-    sha256 = "1pwji83vpsdrfma24rnj3rz1x0a0g6zk3v4xjnip7zf2ys3zcnlk";
++    sha256 = "1w6rbp53cwxr00clp957458x27cgc2y9ylwa5mp812qva7zadmfw";
+   };
+ 
+   buildInputs = [ bctoolbox belr ];
+   nativeBuildInputs = [ cmake ];
+ 
+-  meta = with stdenv.lib;{
+-    description = "Belcard is a C++ library to manipulate VCard standard format";
+-    homepage = https://github.com/BelledonneCommunications/belcard;
 +  # Do not build static libraries
 +  cmakeFlags = [ "-DENABLE_STATIC=NO" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "End-to-end encryption library for instant messaging";
-+    homepage = "http://www.linphone.org/technical-corner/lime";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
++    description = "C++ library to manipulate VCard standard format";
++    homepage = "https://gitlab.linphone.org/BC/public/belcard";
+     license = licenses.lgpl21;
+     platforms = platforms.all;
 +    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e51e5a54d6b..0bf59b2ec131 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20605,6 +20605,8 @@ in
-     flavour = "git";
    };
- 
-+  lime = callPackage ../development/libraries/lime { };
-+
-   luakit = callPackage ../applications/networking/browsers/luakit {
-     inherit (luajitPackages) luafilesystem;
-   };
+ }
