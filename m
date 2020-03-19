@@ -1,80 +1,75 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] belle-sip: 1.6.3 -> unstable-2020-02-18
-Date: Thu, 19 Mar 2020 12:24:08 +0000
-Message-ID: <82939.patch.810dac320afa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] lime: init at 4.3.1
+Date: Thu, 19 Mar 2020 12:24:09 +0000
+Message-ID: <82939.patch.dcf2f1186aa7@nixpkgs.nixlore.dev>
 In-Reply-To: <82939@nixpkgs.nixlore.dev>
 References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/810dac320afa3fa629d2abe8a5ef04683abd476a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939/commits/dcf2f1186aa78e2381ac70cc89f1d490577c9f6c
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/belle-sip/default.nix           | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/lime/default.nix | 36 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/libraries/lime/default.nix
 
-diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
-index 0d3df37d8e09..a935372656e7 100644
---- a/pkgs/development/libraries/belle-sip/default.nix
-+++ b/pkgs/development/libraries/belle-sip/default.nix
-@@ -1,22 +1,36 @@
--{ stdenv, antlr3_4, libantlr3c, jre, mbedtls, fetchFromGitHub
--  , cmake, zlib, bctoolbox
-+{ antlr3_4
-+, bctoolbox
+diff --git a/pkgs/development/libraries/lime/default.nix b/pkgs/development/libraries/lime/default.nix
+new file mode 100644
+index 000000000000..3ebcc7ad78a6
+--- /dev/null
++++ b/pkgs/development/libraries/lime/default.nix
+@@ -0,0 +1,36 @@
++{ bctoolbox
++, belle-sip
 +, cmake
 +, fetchFromGitLab
-+, jre
-+, libantlr3c
-+, mbedtls
++, soci
++, sqlite
 +, stdenv
-+, zlib
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "belle-sip";
--  version = "1.6.3";
--
--  src = fetchFromGitHub {
--    owner = "BelledonneCommunications";
-+  # Using master branch for linphone-desktop caused a chain reaction that many
-+  # of its dependencies needed to use master branch too.
-+  version = "unstable-2020-02-18";
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lime";
++  version = "4.3.1";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.linphone.org";
 +    owner = "public";
 +    group = "BC";
-     repo = pname;
--    rev = version;
--    sha256 = "0q70db1klvhca1af29bm9paka3gyii5hfbzrj4178gclsg7cj8fk";
-+    rev = "0dcb13416eae87edf140771b886aedaf6be8cf60";
-+    sha256 = "0pzxk8mkkg6zsnmj1bwggbdjv864psx89gglfm51h8s501kg11fv";
-   };
- 
-   nativeBuildInputs = [ jre cmake ];
- 
-   buildInputs = [ zlib ];
- 
++    repo = pname;
++    rev = version;
++    sha256 = "1ilpp9ai4sah23ngnxisvmwhrv5jkk5f831yp7smpl225z5nv83g";
++  };
++
++  buildInputs = [ bctoolbox soci belle-sip sqlite ];
++  nativeBuildInputs = [ cmake ];
++
 +  # Do not build static libraries
 +  cmakeFlags = [ "-DENABLE_STATIC=NO" ];
 +
-   NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=deprecated-declarations"
-     "-Wno-error=format-truncation"
-@@ -29,9 +43,10 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   meta = with stdenv.lib; {
--    homepage = https://linphone.org/technical-corner/belle-sip;
-+    homepage = "https://linphone.org/technical-corner/belle-sip";
-     description = "Modern library implementing SIP (RFC 3261) transport, transaction and dialog layers";
--    license = licenses.gpl2;
++  meta = with stdenv.lib; {
++    description = "End-to-end encryption library for instant messaging";
++    homepage = "http://www.linphone.org/technical-corner/lime";
 +    license = licenses.gpl3;
-     platforms = platforms.all;
++    platforms = platforms.all;
 +    maintainers = with maintainers; [ jluttine ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e51e5a54d6b..0bf59b2ec131 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20605,6 +20605,8 @@ in
+     flavour = "git";
    };
- }
+ 
++  lime = callPackage ../development/libraries/lime { };
++
+   luakit = callPackage ../applications/networking/browsers/luakit {
+     inherit (luajitPackages) luafilesystem;
+   };
