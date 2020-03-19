@@ -1,60 +1,127 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] clang-*: Sync wrapping logic
-Date: Thu, 19 Mar 2020 14:39:49 +0000
-Message-ID: <82943.patch.99c18b34410f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] cc-wrapper, clang: `libstdcxxHook` should a propagated build input
+Date: Thu, 19 Mar 2020 14:39:50 +0000
+Message-ID: <82943.patch.bc054004ac04@nixpkgs.nixlore.dev>
 In-Reply-To: <82943@nixpkgs.nixlore.dev>
 References: <82943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943/commits/99c18b34410fe7bbbe3f6417258b06a3d5e3171d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82943/commits/bc054004ac04b2500247c2efe504e6b3da444e61
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We only want to refer to GCC under these conditions.
+Lumping it in with the target platform libraries was incorrect, and
+caused eval failures when gcc couldn't be built for the target platform.
 ---
- pkgs/development/compilers/llvm/5/default.nix | 2 +-
- pkgs/development/compilers/llvm/6/default.nix | 2 +-
- pkgs/development/compilers/llvm/7/default.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix     | 4 ++--
+ pkgs/development/compilers/llvm/5/default.nix | 4 +++-
+ pkgs/development/compilers/llvm/6/default.nix | 4 +++-
+ pkgs/development/compilers/llvm/7/default.nix | 4 +++-
+ pkgs/development/compilers/llvm/8/default.nix | 4 +++-
+ pkgs/development/compilers/llvm/9/default.nix | 4 +++-
+ 6 files changed, 17 insertions(+), 7 deletions(-)
 
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index b078bf2fbbd3..b7c5ea6e20f2 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -10,7 +10,7 @@
+ , cc ? null, libc ? null, bintools, coreutils ? null, shell ? stdenvNoCC.shell
+ , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
+ , propagateDoc ? cc != null && cc ? man
+-, extraPackages ? [], extraBuildCommands ? ""
++, extraTools ? [], extraPackages ? [], extraBuildCommands ? ""
+ , isGNU ? false, isClang ? cc.isClang or false, gnugrep ? null
+ , buildPackages ? {}
+ , libcxx ? null
+@@ -212,7 +212,7 @@ stdenv.mkDerivation {
+     '';
+ 
+   strictDeps = true;
+-  propagatedBuildInputs = [ bintools ];
++  propagatedBuildInputs = [ bintools ] ++ extraTools;
+   depsTargetTargetPropagated = extraPackages;
+ 
+   wrapperName = "CC_WRAPPER";
 diff --git a/pkgs/development/compilers/llvm/5/default.nix b/pkgs/development/compilers/llvm/5/default.nix
-index 05f4dbf6aa06..fd4aaa363bf4 100644
+index fd4aaa363bf4..3c1b07e7ca70 100644
 --- a/pkgs/development/compilers/llvm/5/default.nix
 +++ b/pkgs/development/compilers/llvm/5/default.nix
-@@ -23,7 +23,7 @@ let
-       ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
-       ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
-       echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--    '' + stdenv.lib.optionalString stdenv.targetPlatform.isLinux ''
-+    '' + stdenv.lib.optionalString (stdenv.targetPlatform.isLinux && tools.clang-unwrapped ? gcc && !(stdenv.targetPlatform.useLLVM or false)) ''
-       echo "--gcc-toolchain=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
-     '';
-   in {
+@@ -50,8 +50,10 @@ let
+ 
+     libstdcxxClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+-      extraPackages = [
++      extraTools = [
+         libstdcxxHook
++      ];
++      extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
 diff --git a/pkgs/development/compilers/llvm/6/default.nix b/pkgs/development/compilers/llvm/6/default.nix
-index d4745930ed3f..85bb00d80c76 100644
+index 85bb00d80c76..ba704f972c31 100644
 --- a/pkgs/development/compilers/llvm/6/default.nix
 +++ b/pkgs/development/compilers/llvm/6/default.nix
-@@ -23,7 +23,7 @@ let
-       ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
-       ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
-       echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--    '' + stdenv.lib.optionalString stdenv.targetPlatform.isLinux ''
-+    '' + stdenv.lib.optionalString (stdenv.targetPlatform.isLinux && tools.clang-unwrapped ? gcc && !(stdenv.targetPlatform.useLLVM or false)) ''
-       echo "--gcc-toolchain=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
-     '';
-   in {
+@@ -50,8 +50,10 @@ let
+ 
+     libstdcxxClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+-      extraPackages = [
++      extraTools = [
+         libstdcxxHook
++      ];
++      extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
 diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
-index 04e1610fb791..816649e62ad3 100644
+index 816649e62ad3..5124a5df00b3 100644
 --- a/pkgs/development/compilers/llvm/7/default.nix
 +++ b/pkgs/development/compilers/llvm/7/default.nix
-@@ -23,7 +23,7 @@ let
-       ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
-       ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
-       echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
--    '' + stdenv.lib.optionalString (stdenv.targetPlatform.isLinux && tools.clang-unwrapped ? gcc) ''
-+    '' + stdenv.lib.optionalString (stdenv.targetPlatform.isLinux && tools.clang-unwrapped ? gcc && !(stdenv.targetPlatform.useLLVM or false)) ''
-       echo "--gcc-toolchain=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
-     '';
-   in {
+@@ -57,8 +57,10 @@ let
+ 
+     libstdcxxClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+-      extraPackages = [
++      extraTools = [
+         libstdcxxHook
++      ];
++      extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
+diff --git a/pkgs/development/compilers/llvm/8/default.nix b/pkgs/development/compilers/llvm/8/default.nix
+index d604dda5fe5e..105011595c8b 100644
+--- a/pkgs/development/compilers/llvm/8/default.nix
++++ b/pkgs/development/compilers/llvm/8/default.nix
+@@ -57,8 +57,10 @@ let
+ 
+     libstdcxxClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+-      extraPackages = [
++      extraTools = [
+         libstdcxxHook
++      ];
++      extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
+diff --git a/pkgs/development/compilers/llvm/9/default.nix b/pkgs/development/compilers/llvm/9/default.nix
+index 11e44b8bdfaa..d42e5187c3c7 100644
+--- a/pkgs/development/compilers/llvm/9/default.nix
++++ b/pkgs/development/compilers/llvm/9/default.nix
+@@ -57,8 +57,10 @@ let
+ 
+     libstdcxxClang = wrapCCWith rec {
+       cc = tools.clang-unwrapped;
+-      extraPackages = [
++      extraTools = [
+         libstdcxxHook
++      ];
++      extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+       extraBuildCommands = mkExtraBuildCommands cc;
