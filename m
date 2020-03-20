@@ -1,35 +1,68 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpiod: add support for Python bindings
-Date: Fri, 20 Mar 2020 01:50:52 +0000
-Message-ID: <82972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpiod: add support for Python bindings
+Date: Fri, 20 Mar 2020 01:50:53 +0000
+Message-ID: <82972.patch.5f22cd895576@nixpkgs.nixlore.dev>
+In-Reply-To: <82972@nixpkgs.nixlore.dev>
+References: <82972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82972/commits/5f22cd895576cf015c3ece892fd814fff2dd57b3
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds support for building the Python bindings to libgpiod.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @expipiplus1
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82972
-base-commit: a437fe25652dea5b86de63891ce9c779c6e8bb9d
+ pkgs/development/libraries/libgpiod/default.nix | 10 ++++++----
+ pkgs/top-level/python-packages.nix              |  5 +++++
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
+index 7bb2785dbcf2..76887347a182 100644
+--- a/pkgs/development/libraries/libgpiod/default.nix
++++ b/pkgs/development/libraries/libgpiod/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, autoreconfHook, autoconf-archive, pkgconfig, kmod, enable-tools ? true }:
++{ lib, stdenv, fetchurl, autoreconfHook, autoconf-archive, pkgconfig, kmod
++, enable-tools ? true
++, enablePython ? false, python3, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgpiod";
+@@ -9,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1r337ici2nvi9v2h33nf3b7nisirc4s8p31cpv1cg8jbzn3wi15g";
+   };
+ 
+-  buildInputs = [ kmod ];
++  buildInputs = [ kmod ] ++ lib.optionals enablePython [ python3 ncurses ];
+   nativeBuildInputs = [
+     autoconf-archive
+     pkgconfig
+@@ -20,9 +22,9 @@ stdenv.mkDerivation rec {
+     "--enable-tools=${if enable-tools then "yes" else "no"}"
+     "--enable-bindings-cxx"
+     "--prefix=${placeholder "out"}"
+-  ];
++  ] ++ lib.optional enablePython "--enable-bindings-python";
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "C library and tools for interacting with the linux GPIO character device";
+     longDescription = ''
+       Since linux 4.8 the GPIO sysfs interface is deprecated. User space should use
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40b42fbca78c..c100c831e3c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4149,6 +4149,11 @@ in {
+     inherit (pkgs.linuxPackages) nvidia_x11;
+   };
+ 
++  libgpiod = disabledIf (!isPy3k) (toPythonModule (pkgs.libgpiod.override {
++    enablePython = true;
++    python3 = python;
++  }));
++
+   libkeepass = callPackage ../development/python-modules/libkeepass { };
+ 
+   librepo = pipe pkgs.librepo [
