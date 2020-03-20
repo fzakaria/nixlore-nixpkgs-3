@@ -1,12 +1,12 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vimPlugins.SimpylFold: init at 2017-06-13
-Date: Fri, 20 Mar 2020 15:32:05 +0000
-Message-ID: <83002.patch.4ce71bec740c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.splitjoin-vim: init at 2020-03-10
+Date: Fri, 20 Mar 2020 15:32:06 +0000
+Message-ID: <83002.patch.37ad69217b07@nixpkgs.nixlore.dev>
 In-Reply-To: <83002@nixpkgs.nixlore.dev>
 References: <83002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83002/commits/4ce71bec740ca0f28698c25bde0b9fa8d016e79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83002/commits/37ad69217b07a194603fffc168522580cb265f70
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 89dd7781065f..07d52df5fdde 100644
+index 07d52df5fdde..0568545c1e21 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2707,6 +2707,17 @@ let
+@@ -2817,6 +2817,17 @@ let
      };
    };
  
-+  SimpylFold = buildVimPluginFrom2Nix {
-+    pname = "SimpylFold";
-+    version = "2017-06-13";
++  splitjoin-vim = buildVimPluginFrom2Nix {
++    pname = "splitjoin-vim";
++    version = "2020-03-10";
 +    src = fetchFromGitHub {
-+      owner = "tmhedberg";
-+      repo = "SimpylFold";
-+      rev = "aa0371d9d708388f3ba385ccc67a7504586a20d9";
-+      sha256 = "1gjv78x2cgh79a04l411kdhkm53f93czs54p07kadpa9659z93ss";
++      owner = "AndrewRadev";
++      repo = "splitjoin.vim";
++      rev = "fef5079e9dee55c2cf879ce2a4412fb5dcb40808";
++      sha256 = "1v6cm86klzbmzx2grzxprpxci3001yjfbnwdd1891rfggjlm4wj9";
 +    };
 +  };
 +
-   sky-color-clock-vim = buildVimPluginFrom2Nix {
-     pname = "sky-color-clock-vim";
-     version = "2018-11-03";
+   starsearch-vim = buildVimPluginFrom2Nix {
+     pname = "starsearch-vim";
+     version = "2014-09-21";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4d4be5c8654f..059244db57fe 100644
+index 059244db57fe..595a2b9ad846 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -444,6 +444,7 @@ ternjs/tern_for_vim
- terryma/vim-expand-region
- terryma/vim-multiple-cursors
- tex/vimpreviewpandoc
-+tmhedberg/SimpylFold
- thinca/vim-ft-diff_fold
- thinca/vim-prettyprint
- thinca/vim-quickrun
+@@ -10,6 +10,7 @@ alx741/vim-hindent
+ alx741/vim-stylishask
+ amiorin/ctrlp-z
+ andreshazard/vim-logreview
++AndrewRadev/splitjoin.vim
+ andsild/peskcolor.vim
+ andviro/flake8-vim
+ andys8/vim-elm-syntax
