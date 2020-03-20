@@ -1,45 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lzma: 5.2.4 -> 5.2.5
-Date: Fri, 20 Mar 2020 18:07:52 +0000
-Message-ID: <83015.patch.18482042bbda@nixpkgs.nixlore.dev>
-In-Reply-To: <83015@nixpkgs.nixlore.dev>
-References: <83015@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run currently fails to build on NixOS
+Date: Fri, 20 Mar 2020 18:08:50 +0000
+Message-ID: <82768.c601841039@nixpkgs.nixlore.dev>
+In-Reply-To: <82768@nixpkgs.nixlore.dev>
+References: <82768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83015/commits/18482042bbda00419507c6f770786814cdb64f0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82768#issuecomment-601841039
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/xz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 0ff349e96e80..545384c396d2 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, enableStatic ? false }:
- 
- stdenv.mkDerivation rec {
--  name = "xz-5.2.4";
-+  name = "xz-5.2.5";
- 
-   src = fetchurl {
-     url = "https://tukaani.org/xz/${name}.tar.bz2";
--    sha256 = "1gxpayfagb4v7xfhs2w6h7k56c6hwwav1rk48bj8hggljlmgs4rk";
-+    sha256 = "1ps2i8i212n0f4xpq6clp7h13q7m1y8slqvxha9i8d0bj0qgj5si";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   postInstall = "rm -rf $out/share/doc";
- 
-   meta = with stdenv.lib; {
--    homepage = https://tukaani.org/xz/;
-+    homepage = "https://tukaani.org/xz/";
-     description = "XZ, general-purpose data compression software, successor of LZMA";
- 
-     longDescription =
+Builds fine now.
