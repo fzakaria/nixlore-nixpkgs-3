@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mate.mate-power-manager: 1.24.0 -> 1.24.1
-Date: Fri, 20 Mar 2020 12:56:37 +0000
-Message-ID: <82994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mate.mate-power-manager: 1.24.0 -> 1.24.1
+Date: Fri, 20 Mar 2020 12:56:38 +0000
+Message-ID: <82994.patch.1922268d8fed@nixpkgs.nixlore.dev>
+In-Reply-To: <82994@nixpkgs.nixlore.dev>
+References: <82994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994/commits/1922268d8fedaff25543014f85270272db27e1e0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.24.1](https://github.com/mate-desktop/mate-power-manager/releases/tag/v1.24.1)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82994
-base-commit: ecce3a7bc9a35415b82169630d352abddf6bcdd2
+ pkgs/desktops/mate/mate-power-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
+index 37ff34e081ab..63a27dec0283 100644
+--- a/pkgs/desktops/mate/mate-power-manager/default.nix
++++ b/pkgs/desktops/mate/mate-power-manager/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mate-power-manager";
+-  version = "1.24.0";
++  version = "1.24.1";
+ 
+   src = fetchurl {
+     url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1h6wm8vna97iayhwqh7rfsc87715np12nxa72w27p4zl54bdkdlg";
++    sha256 = "13ar40x5hs4d4h81q8qsy0agbx5wnarry3mbhws54zydcxd7j20a";
+   };
+ 
+   nativeBuildInputs = [
