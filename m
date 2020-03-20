@@ -1,16 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 20.03 highlights
-Date: Wed, 18 Mar 2020 18:53:49 +0000
-Message-ID: <79180.c600803392@nixpkgs.nixlore.dev>
-In-Reply-To: <79180@nixpkgs.nixlore.dev>
-References: <79180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hercules: init at 3.13 (attempt 2)
+Date: Fri, 20 Mar 2020 01:05:43 +0000
+Message-ID: <79069.c601484457@nixpkgs.nixlore.dev>
+In-Reply-To: <79069@nixpkgs.nixlore.dev>
+References: <79069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79180#issuecomment-600803392
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79069#issuecomment-601484457
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Nextcloud issue is fixed in #82353 (not merged yet).
-Btw would be cool to get some feedback on my Hydra bump in case we want to have it in 20.03: #82176
+HTTP url seems to work with the bot.
+For example [here](https://github.com/NixOS/nixpkgs/blob/fb170183c4099bcd9332f321b9f4e28fd3eeac8e/pkgs/tools/networking/davix/default.nix#L13) is an HTTP url and [here](https://github.com/NixOS/nixpkgs/pull/69516) is the PR and it seems the bot (ofborg) works fine.
+
+The problem may come because you're using `builtins.fetchurl` instead of `pkgs.fetchurl` ?
