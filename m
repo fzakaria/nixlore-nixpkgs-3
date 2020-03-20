@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Fri, 20 Mar 2020 10:05:33 +0000
-Message-ID: <80379.c601620177@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea 1.10.3 -> 1.11.0
+Date: Fri, 20 Mar 2020 14:47:56 +0000
+Message-ID: <80175.c601738616@nixpkgs.nixlore.dev>
+In-Reply-To: <80175@nixpkgs.nixlore.dev>
+References: <80175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-601620177
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80175#issuecomment-601738616
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Well, it tries to get gitea running as your local user and needs the git config for it.
 
-https://discourse.nixos.org/t/i-want-to-help-out-easy-to-fix-issues/6334/2
+I just updated gitea locally to 1.11.3 (based on your patch) and while the test and the db migration appear to work fine, the frontend is broken and needs to be built from source by us or we find a tarball with a prebuilt frontend.
+
+Currently investigating which solution is the best :)
