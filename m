@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eventstore: 5.0.6 -> 5.0.7
-Date: Fri, 20 Mar 2020 11:26:54 +0000
-Message-ID: <82864.merged.1584703614@nixpkgs.nixlore.dev>
-In-Reply-To: <82864@nixpkgs.nixlore.dev>
-References: <82864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cheesecutter: init at unstable-2019-12-06
+Date: Fri, 20 Mar 2020 11:27:07 +0000
+Message-ID: <82666.c601652534@nixpkgs.nixlore.dev>
+In-Reply-To: <82666@nixpkgs.nixlore.dev>
+References: <82666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82864
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82666#issuecomment-601652534
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecce3a7bc9a35415b82169630d352abddf6bcdd2.
+Addressed, thanks.
