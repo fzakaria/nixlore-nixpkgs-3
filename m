@@ -1,12 +1,12 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mate.mate-power-manager: 1.24.0 -> 1.24.1
-Date: Fri, 20 Mar 2020 12:56:38 +0000
-Message-ID: <82994.patch.1922268d8fed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mate.mate-power-manager: use mate-panel explicitly instead of mate.mate-panel
+Date: Fri, 20 Mar 2020 12:56:39 +0000
+Message-ID: <82994.patch.20b5cf2aa22b@nixpkgs.nixlore.dev>
 In-Reply-To: <82994@nixpkgs.nixlore.dev>
 References: <82994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994/commits/1922268d8fedaff25543014f85270272db27e1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994/commits/20b5cf2aa22b8427e4d9af87d70bdcdd6a613cf3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
-index 37ff34e081ab..63a27dec0283 100644
+index 63a27dec0283..30f1c48fa5f6 100644
 --- a/pkgs/desktops/mate/mate-power-manager/default.nix
 +++ b/pkgs/desktops/mate/mate-power-manager/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gettext, glib, itstool, libxml2, mate, libnotify, libcanberra-gtk3, dbus-glib, upower, gnome3, gtk3, libtool, polkit, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, gettext, glib, itstool, libxml2, mate-panel, libnotify, libcanberra-gtk3, dbus-glib, upower, gnome3, gtk3, libtool, polkit, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
    pname = "mate-power-manager";
--  version = "1.24.0";
-+  version = "1.24.1";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+      dbus-glib
+      upower
+      polkit
+-     mate.mate-panel
++     mate-panel
+   ];
  
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1h6wm8vna97iayhwqh7rfsc87715np12nxa72w27p4zl54bdkdlg";
-+    sha256 = "13ar40x5hs4d4h81q8qsy0agbx5wnarry3mbhws54zydcxd7j20a";
-   };
- 
-   nativeBuildInputs = [
+   configureFlags = [ "--enable-applets" ];
