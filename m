@@ -1,43 +1,74 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] ptyhonPackages.django_tagging_0_4_3: drop
-Date: Fri, 20 Mar 2020 16:16:42 +0000
-Message-ID: <83005.patch.f14f514b1e59@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pythonPackages.django_1_8: drop
+Date: Fri, 20 Mar 2020 16:16:43 +0000
+Message-ID: <83005.patch.b80272880463@nixpkgs.nixlore.dev>
 In-Reply-To: <83005@nixpkgs.nixlore.dev>
 References: <83005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83005/commits/f14f514b1e5924d53515deab24659cafa06dff6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83005/commits/b802728804637e59370169fabe6acc8a84d93960
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+This version is heavily outdated and is not required anymore.
 
+Closes #52679
+---
+ .../development/python-modules/django/1_8.nix | 32 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django/1_8.nix
+
+diff --git a/pkgs/development/python-modules/django/1_8.nix b/pkgs/development/python-modules/django/1_8.nix
+deleted file mode 100644
+index d575599cbe1d..000000000000
+--- a/pkgs/development/python-modules/django/1_8.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchurl
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "Django";
+-  version = "1.8.19";
+-
+-  src = fetchurl {
+-    url = "http://www.djangoproject.com/m/releases/1.8/${pname}-${version}.tar.gz";
+-    sha256 = "0iy0ni9j1rnx9b06ycgbg2dkrf3qid3y2jipk9x28cykz5f4mm1k";
+-  };
+-
+-  # too complicated to setup
+-  doCheck = false;
+-
+-  meta = with stdenv.lib; {
+-    description = "A high-level Python Web framework";
+-    homepage = https://www.djangoproject.com/;
+-    license = licenses.bsd0;
+-    knownVulnerabilities = [
+-      # The patches were not backported due to Django 1.8 having reached EOL
+-      https://www.djangoproject.com/weblog/2018/aug/01/security-releases/
+-      https://www.djangoproject.com/weblog/2019/jan/04/security-releases/
+-      https://www.djangoproject.com/weblog/2019/feb/11/security-releases/
+-      https://www.djangoproject.com/weblog/2019/jun/03/security-releases/
+-      https://www.djangoproject.com/weblog/2019/jul/01/security-releases/
+-    ];
+-  };
+-
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d6de221e308..a4b6dc942906 100644
+index a4b6dc942906..49de95139f57 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3423,20 +3423,6 @@ in {
+@@ -3341,8 +3341,6 @@ in {
  
-   django_tagging = callPackage ../development/python-modules/django_tagging { };
+   django_2_2 = callPackage ../development/python-modules/django/2_2.nix { };
  
--  django_tagging_0_4_3 = if
--       self.django.version != "1.8.19"
--  then throw "django_tagging_0_4_3 should be build with django_1_8"
--  else (callPackage ../development/python-modules/django_tagging {}).overrideAttrs (attrs: rec {
--    pname = "django-tagging";
--    version = "0.4.3";
+-  django_1_8 = callPackage ../development/python-modules/django/1_8.nix { };
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "0617azpmp6jpg3d88v2ir97qrc9aqcs2s9gyvv9bgf2cp55khxhs";
--    };
--    propagatedBuildInputs = with self; [ django ];
--  });
--
-   django_classytags = callPackage ../development/python-modules/django_classytags { };
+   django-allauth = callPackage ../development/python-modules/django-allauth { };
  
-   # This package may need an older version of Django.
+   django-anymail = callPackage ../development/python-modules/django-anymail {};
