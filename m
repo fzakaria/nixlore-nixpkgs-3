@@ -1,40 +1,21 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 0.8.2 -> 0.8.3
-Date: Fri, 20 Mar 2020 12:23:25 +0000
-Message-ID: <82992.patch.7fe795d366d0@nixpkgs.nixlore.dev>
-In-Reply-To: <82992@nixpkgs.nixlore.dev>
-References: <82992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: fix redirected urls (again)
+Date: Fri, 20 Mar 2020 12:39:07 +0000
+Message-ID: <82993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82992/commits/7fe795d366d09b9afd03fdf0fd7f52b0691f3c46
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82993
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ran the same script as #78265.
+Additionally, manually replaced `http://goodies.xfce.org`
+with https.
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 6a6aafaf9e5e..85a27fd9150b 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   baseName = "metals";
--  version = "0.8.2";
-+  version = "0.8.3";
-   deps = stdenv.mkDerivation {
-     name = "${baseName}-deps-${version}";
-     buildCommand = ''
-@@ -15,7 +15,7 @@ let
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "09acvrfv23q1iv4sq7jhpf5frcv7dk2nq147licma5iixc726bdx";
-+    outputHash     = "1l196glr7rbsvrqmq6i7iw532jkz8d1w5m9nh0kh5z12visc7bkk";
-   };
- in
- stdenv.mkDerivation rec {
+@ryantm: Maybe we could integrate this behaviour in @r-ryantm?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82993
+base-commit: ecce3a7bc9a35415b82169630d352abddf6bcdd2
