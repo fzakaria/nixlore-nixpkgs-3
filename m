@@ -1,27 +1,31 @@
-From: "Oro" <Oro@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pynanoleaf: init at 0.0.5
-Date: Fri, 20 Mar 2020 11:31:32 +0000
-Message-ID: <82962.rc395578568@nixpkgs.nixlore.dev>
-In-Reply-To: <82962.rc395436956@nixpkgs.nixlore.dev>
-References: <82962@nixpkgs.nixlore.dev> <82962.rc395436956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tesserocr: 2.5.0 -> 2.5.1
+Date: Fri, 20 Mar 2020 11:43:24 +0000
+Message-ID: <82991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82962#discussion_r395578568
-X-GitHub-Login: Oro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82991
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynanoleaf/default.nix b/pkgs/development/python-modules/pynanoleaf/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  };
-> +
-> +  disabled = !isPy3k;
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
-> +  meta = with lib; {
-> +    homepage = https://github.com/Oro/pynanoleaf;
+###### Motivation for this change
 
-Thanks for the review! Force pushed the suggested change
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82991
+base-commit: e71419b11cced2639b56402a1017a787c0164e2e
