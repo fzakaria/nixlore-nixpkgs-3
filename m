@@ -1,27 +1,25 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Fri, 20 Mar 2020 13:55:11 +0000
-Message-ID: <82753.rc395651862@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.rc394339142@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.rc394339142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: add support for netdata
+Date: Fri, 20 Mar 2020 14:02:33 +0000
+Message-ID: <82985.rc395656639@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r395651862
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395656639
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -0,0 +1,654 @@
-> [...]
-> +  user = "engelsystem";
-> +  package = pkgs.engelsystem;
-> +
-> +  engelsystemConfig = pkgs.writeTextFile {
-> +    name = "config.php";
-> +    text = ''
-> +      <?php
-> +      return [
+> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
+>    };
+>  
+> +  patches = [
+> +    # Add support for netdata
+> +    # https://github.com/koct9i/ioping/pull/41
+> +    ./ioping-netdata.patch
 
-You mean to parse the json from the php? I'm not good enough in PHP to do that
+This variant possible?
