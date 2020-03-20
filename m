@@ -1,26 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 17:43:22 +0000
-Message-ID: <82985.rc395795386@nixpkgs.nixlore.dev>
-In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
-References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/graphite: fix + cleanups
+Date: Fri, 20 Mar 2020 17:47:35 +0000
+Message-ID: <83005.rc395797569@nixpkgs.nixlore.dev>
+In-Reply-To: <83005.rc395778271@nixpkgs.nixlore.dev>
+References: <83005@nixpkgs.nixlore.dev> <83005.rc395778271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395795386
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83005#discussion_r395797569
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
->    };
+> diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+> @@ -344,49 +340,6 @@ in {
+>        };
+>      };
 >  
-> +  patches = [
-> +    # Add support for netdata
-> +    # https://github.com/koct9i/ioping/pull/41
-> +    ./ioping-netdata.patch
+> -    pager = {
 
-Well, if we have to support this patch anyway we can as well unconditionally apply it.
-Otherwise it just bitrots: a696be603702ef66dd8312dd52fd4f2dcac1020b
+Last release for graphite-pager is from 2016 (https://pypi.org/project/graphitepager/), and the upstream github repository does not even exist anymore (https://github.com/seatgeek/graphite-pager).
+
+From this, I think it is safe to assume that this is dead.
+
+I could however have a look at `mkRemovedOptionModule` to properly document it (even if I am pretty sure no one is using it anymore, so it will not break for anyone)
