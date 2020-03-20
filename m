@@ -1,37 +1,25 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mate.mate-power-manager: use mate-panel explicitly instead of mate.mate-panel
-Date: Fri, 20 Mar 2020 12:56:39 +0000
-Message-ID: <82994.patch.20b5cf2aa22b@nixpkgs.nixlore.dev>
-In-Reply-To: <82994@nixpkgs.nixlore.dev>
-References: <82994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: add support for netdata
+Date: Fri, 20 Mar 2020 13:09:21 +0000
+Message-ID: <82985.rc395624192@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994/commits/20b5cf2aa22b8427e4d9af87d70bdcdd6a613cf3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395624192
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/mate/mate-power-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
+>    };
+>  
+> +  patches = [
+> +    # Add support for netdata
+> +    # https://github.com/koct9i/ioping/pull/41
+> +    ./ioping-netdata.patch
 
-diff --git a/pkgs/desktops/mate/mate-power-manager/default.nix b/pkgs/desktops/mate/mate-power-manager/default.nix
-index 63a27dec0283..30f1c48fa5f6 100644
---- a/pkgs/desktops/mate/mate-power-manager/default.nix
-+++ b/pkgs/desktops/mate/mate-power-manager/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, gettext, glib, itstool, libxml2, mate, libnotify, libcanberra-gtk3, dbus-glib, upower, gnome3, gtk3, libtool, polkit, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, gettext, glib, itstool, libxml2, mate-panel, libnotify, libcanberra-gtk3, dbus-glib, upower, gnome3, gtk3, libtool, polkit, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "mate-power-manager";
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-      dbus-glib
-      upower
-      polkit
--     mate.mate-panel
-+     mate-panel
-   ];
- 
-   configureFlags = [ "--enable-applets" ];
+Yes the chart block needs to printed from bash itself upfront.
