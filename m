@@ -1,37 +1,32 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtkWithQt4: remove package
-Date: Fri, 20 Mar 2020 20:29:51 +0000
-Message-ID: <83025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtkWithQt4: remove package
+Date: Fri, 20 Mar 2020 20:29:52 +0000
+Message-ID: <83025.patch.38a0a8a4bef3@nixpkgs.nixlore.dev>
+In-Reply-To: <83025@nixpkgs.nixlore.dev>
+References: <83025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83025/commits/38a0a8a4bef3185cef4dbf462eb7af479b68f2c2
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - for #33248 (Qt4 deprecation)
-
-Not used anywhere in Nixpkgs.
-
-I haven't added an alias but could do so.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83025
-base-commit: 2f9a9064bc19b22231fc939f483ce75be89c2cb1
+ pkgs/top-level/all-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 901313d8e632..7a4b4e0e7424 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14811,8 +14811,6 @@ in
+     });
+   };
+ 
+-  vtkWithQt4 = vtk.override { qtLib = qt4; };
+-
+   vxl = callPackage ../development/libraries/vxl {
+     libpng = libpng12;
+     stdenv = gcc6Stdenv; # upstream code incompatible with gcc7
