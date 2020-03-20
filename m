@@ -1,27 +1,15 @@
 From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onesixtyone: init at unstable-2019-12-26
-Date: Fri, 20 Mar 2020 19:56:48 +0000
-Message-ID: <78609.rc395861138@nixpkgs.nixlore.dev>
-In-Reply-To: <78609.rc395265156@nixpkgs.nixlore.dev>
-References: <78609@nixpkgs.nixlore.dev> <78609.rc395265156@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2020 20:03:20 +0000
+Message-ID: <78609.c601887461@nixpkgs.nixlore.dev>
+In-Reply-To: <78609@nixpkgs.nixlore.dev>
+References: <78609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78609#discussion_r395861138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78609#issuecomment-601887461
 X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/onesixtyone/default.nix b/pkgs/tools/security/onesixtyone/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    owner = "trailofbits";
-> +    repo = "onesixtyone";
-> +    rev = "9ce1dcdad73d45c8694086a4f90d7713be1cbdd7";
-> +    sha256 = "111nxn4pcbx6p9j8cjjxv1j1s7dgf7f4dix8acsmahwbpzinzkg3";
-> +  };
-> +
-> +  buildPhase = ''
-> +    gcc -o onesixtyone onesixtyone.c
-
-Thank you for the advice. Fixed it now.
+The `onesixtyone` git repo does not offer releases. I recently learned [here](https://github.com/NixOS/nixpkgs/pull/78483#discussion_r389249477) that in those cases the version should be `unstable-${date of last commit}`. That's why I adjusted the version now to `unstable-2019-12-26`.
