@@ -1,32 +1,65 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "Piotr Szegda" <piotrszegda@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keybase,kbfs,keybase-gui: 5.3.0 -> 5.3.1
-Date: Fri, 20 Mar 2020 17:10:36 +0000
-Message-ID: <83011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keybase,kbfs,keybase-gui: 5.3.0 -> 5.3.1
+Date: Fri, 20 Mar 2020 17:10:37 +0000
+Message-ID: <83011.patch.4fa3bd1770f2@nixpkgs.nixlore.dev>
+In-Reply-To: <83011@nixpkgs.nixlore.dev>
+References: <83011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83011/commits/4fa3bd1770f2a18c37c2216e91b8e18e60a1ae89
 X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Keybase to 5.3.1. Bug fix release that fix GUI crash for some users https://github.com/keybase/client/issues/23073.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83011
-base-commit: 4e8d0993a978acb8e150bdbe6ce90e621a60a556
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ pkgs/tools/security/keybase/gui.nix     | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index da4b9c99e20b..6f2eaf577011 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -6,7 +6,7 @@
+ 
+ buildGoPackage rec {
+   pname = "keybase";
+-  version = "5.3.0";
++  version = "5.3.1";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/kbnm" "go/keybase" ];
+@@ -17,7 +17,7 @@ buildGoPackage rec {
+     owner = "keybase";
+     repo = "client";
+     rev = "v${version}";
+-    sha256 = "0xqqzjlvq9sgjx1jzv0w2ls0365xzfh4iapzqkrqka635xfggwcn";
++    sha256 = "1a1h2c8jr4r20w4gyvyrpsslmh69bl8syl3jbr0fcr2kka7vqnzg";
+   };
+ 
+   patches = [
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index 0573391139b8..0a5855b20605 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -4,16 +4,16 @@
+ , runtimeShell, gsettings-desktop-schemas }:
+ 
+ let
+-  versionSuffix = "20200310205642.4f2689009b";
++  versionSuffix = "20200320154633.3e235215b3";
+ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "keybase-gui";
+-  version = "5.3.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
++  version = "5.3.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
+ 
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
+-    sha256 = "0zasw2dk33k6c6xqsjnyz3b3s1j27vza9alkp0hpvds88mnnmjv1";
++    sha256 = "00k1xg27arbqpa836c55fhkxjvjbhjgkf6jqzprjzz76zksfdcx4";
+   };
+ 
+   nativeBuildInputs = [
