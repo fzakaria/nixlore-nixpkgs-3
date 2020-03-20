@@ -1,33 +1,63 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "Jos van Bakel" <jos@codeaddict.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goreleaser: init at 0.132.0
-Date: Fri, 20 Mar 2020 09:25:22 +0000
-Message-ID: <82986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goreleaser: init at 0.132.0
+Date: Fri, 20 Mar 2020 09:25:23 +0000
+Message-ID: <82986.patch.d0cdc4423547@nixpkgs.nixlore.dev>
+In-Reply-To: <82986@nixpkgs.nixlore.dev>
+References: <82986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82986/commits/d0cdc4423547fd9c5464ab8429fc54c1911d6c57
 X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using this package at my workplace.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/82986
-base-commit: d79c2dd4d4772c26ee95c4980764b56a5e46e4aa
+ pkgs/tools/misc/goreleaser/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/misc/goreleaser/default.nix
+
+diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
+new file mode 100644
+index 000000000000..da82da129e33
+--- /dev/null
++++ b/pkgs/tools/misc/goreleaser/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "goreleaser";
++  version = "0.132.0";
++
++  src = fetchFromGitHub {
++    owner = "goreleaser";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1iwxlvwsmasp8gq1yh84hl9rys0hgm9fwpmsqh2mx9ln4prm7sgq";
++  };
++
++  modSha256 = "0a4qr8xsi4szggvzapw2ljvvvqjbyi15i4mi8myfhknlpxf65kcl";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
++
++  meta = with lib; {
++    description = "Deliver Go binaries as fast and easily as possible";
++    homepage = "https://goreleaser.com";
++    maintainers = [ maintainers.c0deaddict ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fba7e4732e8..6539961ccd1d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3791,6 +3791,8 @@ in
+ 
+   gopro = callPackage ../tools/video/gopro { };
+ 
++  goreleaser = callPackage ../tools/misc/goreleaser { };
++
+   gource = callPackage ../applications/version-management/gource { };
+ 
+   govc = callPackage ../tools/virtualization/govc { };
