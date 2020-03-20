@@ -1,10 +1,12 @@
-From: "basilgood" <basilgood@users.noreply.github.com>
+From: "vasile luta" <elsile69@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlassian-jira: 8.7.1 -> 8.8.0
-Date: Fri, 20 Mar 2020 17:32:47 +0000
-Message-ID: <83014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlassian-jira: 8.7.1 -> 8.8.0
+Date: Fri, 20 Mar 2020 17:32:48 +0000
+Message-ID: <83014.patch.097479d0f3bf@nixpkgs.nixlore.dev>
+In-Reply-To: <83014@nixpkgs.nixlore.dev>
+References: <83014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83014/commits/097479d0f3bfa35acd9c9e18e66f63e3c94d3934
 X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 update package;
 fix awk dependency when services.jira.jrePackage = pkgs.jdk11
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83014
-base-commit: 4738b1f89f716023d7e7af771e9446c0351c6b7f
+ pkgs/servers/atlassian/jira.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+index 611db53d6458..90a937fae7a2 100644
+--- a/pkgs/servers/atlassian/jira.nix
++++ b/pkgs/servers/atlassian/jira.nix
+@@ -1,17 +1,23 @@
+-{ stdenv, lib, fetchurl
++{ stdenv
++, lib
++, fetchurl
++, makeWrapper
++, gawk
+ , enableSSO ? false
+ , crowdProperties ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "atlassian-jira";
+-  version = "8.7.1";
++  version = "8.8.0";
+ 
+   src = fetchurl {
+     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
+-    sha256 = "0f46j94xjb5a5f74fsykjif64s9w2yd9ccy9098yrzaa8lbwdgpz";
++    sha256 = "1gn0iknli8pi3c3kxb8hdn19wzn2fx0193ppf0niw3cqf1h2c5cz";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   buildPhase = ''
+     mv conf/server.xml conf/server.xml.dist
+     ln -sf /run/atlassian-jira/server.xml conf/server.xml
+@@ -30,6 +36,9 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     cp -rva . $out
++    for f in $out/bin/*.sh; do
++      wrapProgram $f --prefix PATH : ${stdenv.lib.makeBinPath [ gawk ]}
++    done
+   '';
+ 
+   meta = with stdenv.lib; {
