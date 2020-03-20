@@ -1,51 +1,35 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-plugins: Add --sync flag to update.py.
-Date: Fri, 20 Mar 2020 16:54:49 +0000
-Message-ID: <83008.patch.655cf6212764@nixpkgs.nixlore.dev>
-In-Reply-To: <83008@nixpkgs.nixlore.dev>
-References: <83008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.rope: disable for Python>=3.8
+Date: Fri, 20 Mar 2020 16:55:49 +0000
+Message-ID: <83009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008/commits/655cf621276438164977293dba742b51413f841b
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83009
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/update.py | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+- browsing the github page suggests the upcoming 0.17 release should support 3.8
 
-diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index 0ef93ac569ab..647a9b4ce224 100755
---- a/pkgs/misc/vim-plugins/update.py
-+++ b/pkgs/misc/vim-plugins/update.py
-@@ -407,6 +407,12 @@ def parse_args():
-         default=DEFAULT_OUT,
-         help="Filename to save generated nix code",
-     )
-+    parser.add_argument(
-+        "--sync",
-+        dest="sync",
-+        action="store_true",
-+        help="Fetch plugins synchronously. This can be useful for debugging."
-+    )
- 
-     return parser.parse_args()
- 
-@@ -421,10 +427,11 @@ def main() -> None:
-     prefetch_with_cache = functools.partial(prefetch, cache=cache)
- 
-     try:
--        # synchronous variant for debugging
--        # results = list(map(prefetch_with_cache, plugin_names))
--        pool = Pool(processes=30)
--        results = pool.map(prefetch_with_cache, plugin_names)
-+        if args.sync:
-+            results = list(map(prefetch_with_cache, plugin_names))
-+        else:
-+            pool = Pool(processes=30)
-+            results = pool.map(prefetch_with_cache, plugin_names)
-     finally:
-         cache.store()
- 
+for ZHF: #80379
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83009
+base-commit: 793c1b5c72abbfed2f98add0811a022fc713dbf3
