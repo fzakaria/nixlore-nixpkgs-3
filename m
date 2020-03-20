@@ -1,31 +1,31 @@
-From: "Manfred Endres" <2523575+Larusso@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update maintainers/maintainer-list.nix
-Date: Fri, 20 Mar 2020 10:31:17 +0000
-Message-ID: <82989.patch.4ab0a9c3f146@nixpkgs.nixlore.dev>
-In-Reply-To: <82989@nixpkgs.nixlore.dev>
-References: <82989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry: 1.0.3 -> 1.0.5
+Date: Fri, 20 Mar 2020 10:32:24 +0000
+Message-ID: <82990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82989/commits/4ab0a9c3f14641c6cc10ca6924096a06395a958d
-X-GitHub-Login: Larusso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82990
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a5071b0ce2cd..9d3af4dd1a56 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4828,6 +4828,7 @@
-   larusso = {
-     email = "manfred.endres@tslarusso.de";
-     github = "larusso";
-+    githubId = 2523575;
-     name = "Manfred Endres";
-   };
-   lasandell = {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82990
+base-commit: a08d4f605bca62c282ce9955d5ddf7d824e89809
