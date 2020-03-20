@@ -1,48 +1,33 @@
-From: "Dominik Honnef" <dominik@honnef.co>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epkowa: add dominikh as maintainer
-Date: Fri, 20 Mar 2020 16:53:20 +0000
-Message-ID: <83007.patch.baa4798f567c@nixpkgs.nixlore.dev>
-In-Reply-To: <83007@nixpkgs.nixlore.dev>
-References: <83007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
+Date: Fri, 20 Mar 2020 16:54:48 +0000
+Message-ID: <83008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83007/commits/baa4798f567cba95f1efdee08f93d8e69ab434a1
-X-GitHub-Login: dominikh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix      | 6 ++++++
- pkgs/misc/drivers/epkowa/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ea498f582595..7eaf8513d398 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1925,6 +1925,12 @@
-     githubId = 126339;
-     name = "Domen Kozar";
-   };
-+  dominikh = {
-+    email = "dominik@honnef.co";
-+    github = "dominikh";
-+    githubId = 39825;
-+    name = "Dominik Honnef";
-+  };
-   doronbehar = {
-     email = "me@doronbehar.com";
-     github = "doronbehar";
-diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
-index 964618f1fc66..ecf79a953fe3 100644
---- a/pkgs/misc/drivers/epkowa/default.nix
-+++ b/pkgs/misc/drivers/epkowa/default.nix
-@@ -311,6 +311,6 @@ stdenv.mkDerivation rec {
-       Supported hardware: at least :
-     '' +
-     stdenv.lib.concatStringsSep ", " (stdenv.lib.mapAttrsToList (name: value: value.passthru.hw) plugins);
--    maintainers = with stdenv.lib.maintainers; [ symphorien ];
-+    maintainers = with stdenv.lib.maintainers; [ symphorien dominikh ];
-   };
- }
+I don't know how anybody is able to use this pooling so many github requests simultaneously. Github has always rate-banned me for doing stuff like this, even synchronously if it's too fast. At least with this flag one doesn't have to edit update.py to toggle this behavior.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83008
+base-commit: 7401afc428799acb19f72028d0914092a978c909
