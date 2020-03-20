@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 1.0.6 -> 1.2
-Date: Fri, 20 Mar 2020 00:00:27 +0000
-Message-ID: <82912.merged.1584662427@nixpkgs.nixlore.dev>
-In-Reply-To: <82912@nixpkgs.nixlore.dev>
-References: <82912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: 0.2.1 -> 0.2.2
+Date: Fri, 20 Mar 2020 00:16:06 +0000
+Message-ID: <82961.merged.1584663366@nixpkgs.nixlore.dev>
+In-Reply-To: <82961@nixpkgs.nixlore.dev>
+References: <82961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82961
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38bd987bbf8a85a7cbde4ab1ee1d4b57012028ff.
+Merged into master as 8e63168be068ed01e15dc6fd47841ebc4844b084.
