@@ -1,77 +1,70 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuse3: 3.9.0 -> 3.9.1
-Date: Fri, 20 Mar 2020 15:04:03 +0000
-Message-ID: <82999.patch.095e331b0948@nixpkgs.nixlore.dev>
-In-Reply-To: <82999@nixpkgs.nixlore.dev>
-References: <82999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
+Date: Fri, 20 Mar 2020 15:16:52 +0000
+Message-ID: <82939.c601753033@nixpkgs.nixlore.dev>
+In-Reply-To: <82939@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82999/commits/095e331b0948a9dc9ea1a32a9e47889981426a2d
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-601753033
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/fuse/common.nix                | 11 ++++++++++-
- pkgs/os-specific/linux/fuse/default.nix               |  4 ++--
- .../linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch  |  6 +++---
- 3 files changed, 15 insertions(+), 6 deletions(-)
+Ok, I suppose I got all the dependencies updated and added. At least they all build up to liblinphone. Now, just linphone (i.e., linphone-desktop) remains. That's probably quite a beast.. With the current state I'm getting the following error:
 
-diff --git a/pkgs/os-specific/linux/fuse/common.nix b/pkgs/os-specific/linux/fuse/common.nix
-index 35c91c5ec071..b0f684e6242a 100644
---- a/pkgs/os-specific/linux/fuse/common.nix
-+++ b/pkgs/os-specific/linux/fuse/common.nix
-@@ -84,8 +84,17 @@ in stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
-+    description = "Library that allows filesystems to be implemented in user space";
-+    longDescription = ''
-+      FUSE (Filesystem in Userspace) is an interface for userspace programs to
-+      export a filesystem to the Linux kernel. The FUSE project consists of two
-+      components: The fuse kernel module (maintained in the regular kernel
-+      repositories) and the libfuse userspace library (this package). libfuse
-+      provides the reference implementation for communicating with the FUSE
-+      kernel module.
-+    '';
-     inherit (src.meta) homepage;
--    description = "Kernel module and library that allows filesystems to be implemented in user space";
-+    changelog = "https://github.com/libfuse/libfuse/releases/tag/fuse-${version}";
-     platforms = platforms.linux;
-     license = with licenses; [ gpl2 lgpl21 ];
-     maintainers = [ maintainers.primeos ];
-diff --git a/pkgs/os-specific/linux/fuse/default.nix b/pkgs/os-specific/linux/fuse/default.nix
-index 6792e05829d1..415226509b7b 100644
---- a/pkgs/os-specific/linux/fuse/default.nix
-+++ b/pkgs/os-specific/linux/fuse/default.nix
-@@ -11,7 +11,7 @@ in {
-   };
- 
-   fuse_3 = mkFuse {
--    version = "3.9.0";
--    sha256Hash = "00yppzmv15jqjy3wq5ki9d49jl6bfxrlwr5sfz50ihr40d6dgx9p";
-+    version = "3.9.1";
-+    sha256Hash = "1i3f4h3vnjxls8hdi6w2n2ksrgbs7brbzj65rvxginyxicykh857";
-   };
- }
-diff --git a/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch b/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
-index 1d41a26b0a4d..903f30325df2 100644
---- a/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
-+++ b/pkgs/os-specific/linux/fuse/fuse3-Do-not-set-FUSERMOUNT_DIR.patch
-@@ -1,12 +1,12 @@
- --- a/lib/meson.build
- +++ b/lib/meson.build
--@@ -36,8 +36,7 @@ libfuse = library('fuse3', libfuse_sources, version: meson.project_version(),
-+@@ -37,8 +37,7 @@ libfuse = library('fuse3', libfuse_sources, version: meson.project_version(),
-                    soversion: '3', include_directories: include_dirs,
-                    dependencies: deps, install: true,
-                    link_depends: 'fuse_versionscript',
---                  c_args: [ '-DFUSE_USE_VERSION=34',
-+-                  c_args: [ '-DFUSE_USE_VERSION=35',
- -                            '-DFUSERMOUNT_DIR="@0@"'.format(fusermount_path) ],
--+                  c_args: [ '-DFUSE_USE_VERSION=34' ],
-++                  c_args: [ '-DFUSE_USE_VERSION=35' ],
-                    link_args: ['-Wl,--version-script,' + meson.current_source_dir()
-                                + '/fuse_versionscript' ])
-  
+```
+these derivations will be built:
+  /nix/store/qw7av2y7f0iafmgbjgj9vzqhxkw1qx2j-linphone-desktop-4.1.1.drv
+building '/nix/store/qw7av2y7f0iafmgbjgj9vzqhxkw1qx2j-linphone-desktop-4.1.1.drv'...
+unpacking sources
+unpacking source archive /nix/store/9iw7hd3sh6a76r532xvhlqyjwd1g98mp-linphone-desktop-4.1.1.tar.gz
+source root is linphone-desktop-4.1.1
+setting SOURCE_DATE_EPOCH to timestamp 1500642153 of file linphone-desktop-4.1.1/ui/views/App/Styles/qmldir
+patching sources
+configuring
+fixing cmake files...
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP_BUILD_RPATH=ON -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/share/doc/ -DCMAKE_INSTALL_INFODIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/include -DCMAKE_INSTALL_SBINDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_OSX_ARCHITECTURES=x86_64 -DCMAKE_FIND_FRAMEWORK=last -DCMAKE_STRIP=/nix/store/m6bb8cbdmb5yirxm8pa9ah9xri4557v7-binutils-2.31.1/bin/strip -DCMAKE_RANLIB=/nix/store/m6bb8cbdmb5yirxm8pa9ah9xri4557v7-binutils-2.31.1/bin/ranlib -DCMAKE_AR=/nix/store/m6bb8cbdmb5yirxm8pa9ah9xri4557v7-binutils-2.31.1/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/g1mb2a3r1pxhhwlkj6y13cx2b7lkv6ji-linphone-desktop-4.1.1 -DCMAKE_BUILD_TYPE=Release
+-- The C compiler identification is GNU 9.2.0
+-- The CXX compiler identification is GNU 9.2.0
+-- Check for working C compiler: /nix/store/35hd6lq59a4926n6c0rfra8dffkrp2pg-gcc-wrapper-9.2.0/bin/gcc
+-- Check for working C compiler: /nix/store/35hd6lq59a4926n6c0rfra8dffkrp2pg-gcc-wrapper-9.2.0/bin/gcc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /nix/store/35hd6lq59a4926n6c0rfra8dffkrp2pg-gcc-wrapper-9.2.0/bin/g++
+-- Check for working CXX compiler: /nix/store/35hd6lq59a4926n6c0rfra8dffkrp2pg-gcc-wrapper-9.2.0/bin/g++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test SUGGEST_OVERRIDE
+-- Performing Test SUGGEST_OVERRIDE - Success
+CMake Error at CMakeLists.txt:99 (find_package):
+  By not providing "FindLinphone.cmake" in CMAKE_MODULE_PATH this project has
+  asked CMake to find a package configuration file provided by "Linphone",
+  but CMake did not find one.
+
+  Could not find a package configuration file provided by "Linphone" with any
+  of the following names:
+
+    LinphoneConfig.cmake
+    linphone-config.cmake
+
+  Add the installation prefix of "Linphone" to CMAKE_PREFIX_PATH or set
+  "Linphone_DIR" to a directory containing one of the above files.  If
+  "Linphone" provides a separate development package or SDK, be sure it has
+  been installed.
+
+
+-- Configuring incomplete, errors occurred!
+See also "/build/linphone-desktop-4.1.1/build/CMakeFiles/CMakeOutput.log".
+builder for '/nix/store/qw7av2y7f0iafmgbjgj9vzqhxkw1qx2j-linphone-desktop-4.1.1.drv' failed with exit code 1
+error: build of '/nix/store/qw7av2y7f0iafmgbjgj9vzqhxkw1qx2j-linphone-desktop-4.1.1.drv' failed
+```
+
+Perhaps the default CMake build in nixpkgs doesn't work here and I should use these steps: https://gitlab.linphone.org/BC/public/linphone-desktop#building
+
+Not quite sure how to do it.. Any ideas appreciated! :slightly_smiling_face:
