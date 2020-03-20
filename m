@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pandas: parallelize build
-Date: Fri, 20 Mar 2020 21:54:02 +0000
-Message-ID: <83004.merged.1584741242@nixpkgs.nixlore.dev>
-In-Reply-To: <83004@nixpkgs.nixlore.dev>
-References: <83004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 0.8.2 -> 0.8.3
+Date: Fri, 20 Mar 2020 21:55:13 +0000
+Message-ID: <82992.r378833317@nixpkgs.nixlore.dev>
+In-Reply-To: <82992@nixpkgs.nixlore.dev>
+References: <82992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83004
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82992#pullrequestreview-378833317
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4027538dfef3847efaddeb08a7894176d478a746.
+Approved.
+
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
