@@ -1,21 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: enable building on aarch64
-Date: Fri, 20 Mar 2020 08:22:38 +0000
-Message-ID: <82728.r378294222@nixpkgs.nixlore.dev>
-In-Reply-To: <82728@nixpkgs.nixlore.dev>
-References: <82728@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] haskellPackages.hoggl: fix build
+Date: Fri, 20 Mar 2020 08:27:29 +0000
+Message-ID: <82984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82728#pullrequestreview-378294222
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82984
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+`hoggl` was broken
 
-The build succeeds on `aarch64.nixos.community`.  I'll assume you've tested it a bit more.
+###### Things done
+Use GitHub [upstream](https://github.com/markus1189/hoggl)
 
-EDIT: seems suitable for 20.03 as well.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/82984
+base-commit: 743747999ed212e60e6baa044d45dcf4fbcb521f
