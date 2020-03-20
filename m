@@ -1,31 +1,53 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add vim plugins (lightline-bufferline, SimpylFold, splitjoin-vim, vim-python-pep8-indent)
-Date: Fri, 20 Mar 2020 15:32:03 +0000
-Message-ID: <83002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimPlugins.lightline-bufferline: init at 2020-02-14
+Date: Fri, 20 Mar 2020 15:32:04 +0000
+Message-ID: <83002.patch.b1d93bebca01@nixpkgs.nixlore.dev>
+In-Reply-To: <83002@nixpkgs.nixlore.dev>
+References: <83002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83002/commits/b1d93bebca0190ce165850233143df84ff8117e5
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83002
-base-commit: 365eb878a976abdf516402d7c6b4a7c8b605504d
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 1ce4cf0b7a33..89dd7781065f 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -1816,6 +1816,17 @@ let
+     };
+   };
+ 
++  lightline-bufferline = buildVimPluginFrom2Nix {
++    pname = "lightline-bufferline";
++    version = "2020-02-14";
++    src = fetchFromGitHub {
++      owner = "mengelbrecht";
++      repo = "lightline-bufferline";
++      rev = "17683bc5802de7f295f2583a15461e2bc662f98b";
++      sha256 = "1rlamxwk2gm9pyxl9vym9w6rhgimzqa2hjghy3qdqwvif6w8ir6l";
++    };
++  };
++
+   lightline-vim = buildVimPluginFrom2Nix {
+     pname = "lightline-vim";
+     version = "2020-02-15";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 874b2471d5c4..4d4be5c8654f 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -267,6 +267,7 @@ MaxMEllon/vim-jsx-pretty
+ mbbill/undotree
+ megaannum/forms
+ megaannum/self
++mengelbrecht/lightline-bufferline
+ mfukar/robotframework-vim
+ mg979/vim-visual-multi
+ mhinz/vim-grepper
