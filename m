@@ -1,12 +1,12 @@
 From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 14:02:33 +0000
-Message-ID: <82985.rc395656639@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2020 14:03:35 +0000
+Message-ID: <82985.rc395657316@nixpkgs.nixlore.dev>
 In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
 References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395656639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395657316
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/koct9i/ioping/pull/41
 > +    ./ioping-netdata.patch
 
-This variant possible?
+`patches = ++  optional withNetdata [`
