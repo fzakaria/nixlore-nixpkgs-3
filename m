@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 09:55:36 +0000
-Message-ID: <82985.rc395533281@nixpkgs.nixlore.dev>
-In-Reply-To: <82985.patch.fb7d3348ab3f@nixpkgs.nixlore.dev>
-References: <82985@nixpkgs.nixlore.dev> <82985.patch.fb7d3348ab3f@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2020 09:56:16 +0000
+Message-ID: <82985.rc395533632@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395533281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395533632
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/koct9i/ioping/pull/41
 > +    ./ioping-netdata.patch
 
-I would prefer not to maintain this patch in nixpkgs.
-I would suggest either to write a plugin that provides this output format or
-maintain the patch in your own overlay.
+ioping also seems to output json so maybe a simple jq filter could do the job.
