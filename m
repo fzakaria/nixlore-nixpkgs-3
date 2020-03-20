@@ -1,48 +1,36 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.python-language-server: 0.31.8 -> 0.31.9
-Date: Fri, 20 Mar 2020 23:05:12 +0000
-Message-ID: <83038.patch.6bc8f69ea052@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.spyder-kernels: 1.8.1 -> 1.9.0
+Date: Fri, 20 Mar 2020 23:05:13 +0000
+Message-ID: <83038.patch.ceeec544de33@nixpkgs.nixlore.dev>
 In-Reply-To: <83038@nixpkgs.nixlore.dev>
 References: <83038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038/commits/6bc8f69ea052492ade52e22927976bf2fe22d531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038/commits/ceeec544de33acbdc443b52bddaf659e3ba93449
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-language-server/default.nix      | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-language-server/default.nix b/pkgs/development/python-modules/python-language-server/default.nix
-index 74eadd9b2de3..c8bb1b5fa6f8 100644
---- a/pkgs/development/python-modules/python-language-server/default.nix
-+++ b/pkgs/development/python-modules/python-language-server/default.nix
-@@ -21,13 +21,13 @@ in
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index f4d57ce579e7..1f9455c8087d 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -3,11 +3,11 @@
  
  buildPythonPackage rec {
-   pname = "python-language-server";
--  version = "0.31.8";
-+  version = "0.31.9";
+   pname = "spyder-kernels";
+-  version = "1.8.1";
++  version = "1.9.0";
  
-   src = fetchFromGitHub {
-     owner = "palantir";
-     repo = "python-language-server";
-     rev = version;
--    sha256 = "sha256:1h0w7x7d9g3z7vmxn5w7qxdkjya3sl0xfnklfaaaj8dkb5mjldpi";
-+    sha256 = "06hd6a1hhd57hrq4vbwfs0saplkhsrz2krv8kq9kw4fz4hx7zj74";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a782fc5961a9dd48d520ddc1c868b960d54b8edb1116c21fc2e3c347fe5a4474";
++    sha256 = "1sqjagabqccrc73a423smfjmiph7lfjzj26r6hn3j3vf3drm3rpj";
    };
  
-   # The tests require all the providers, disable otherwise.
-@@ -53,8 +53,7 @@ buildPythonPackage rec {
-     "test_pandas_completions"
-     "test_matplotlib_completions"
-     "test_snippet_parsing"
--
--  ];
-+  ] ++ stdenv.lib.optional isPy27 "test_flake8_lint";
-   # checkPhase = ''
-   #   HOME=$TEMPDIR pytest -k "not test_pyqt_completion and not 
-   # '';
+   propagatedBuildInputs = [
