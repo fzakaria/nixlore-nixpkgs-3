@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 13:09:21 +0000
-Message-ID: <82985.rc395624192@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2020 13:17:11 +0000
+Message-ID: <82985.rc395628505@nixpkgs.nixlore.dev>
 In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
 References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395624192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395628505
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/koct9i/ioping/pull/41
 > +    ./ioping-netdata.patch
 
-Yes the chart block needs to printed from bash itself upfront.
+But yeah the jq output itself is also still incorrect.
