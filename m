@@ -1,15 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epkowa: add the GT-S650 plugin
-Date: Fri, 20 Mar 2020 21:38:17 +0000
-Message-ID: <83007.c601921363@nixpkgs.nixlore.dev>
-In-Reply-To: <83007@nixpkgs.nixlore.dev>
-References: <83007@nixpkgs.nixlore.dev>
+Subject: teeworlds: missing menu icons
+Date: Fri, 20 Mar 2020 21:43:02 +0000
+Message-ID: <83033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83007#issuecomment-601921363
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83033
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+**Describe the bug**
+Teeworlds does not have a .desktop file so it doesn't show up in any menus.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixos.teeworlds
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83033
