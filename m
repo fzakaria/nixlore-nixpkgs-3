@@ -1,31 +1,31 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] lsd: improve robustness of build
-Date: Fri, 20 Mar 2020 07:23:02 +0000
-Message-ID: <82982.patch.699103e2dabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] tox-node: improve robustness of installPhase
+Date: Fri, 20 Mar 2020 07:23:03 +0000
+Message-ID: <82982.patch.857bf884f4df@nixpkgs.nixlore.dev>
 In-Reply-To: <82982@nixpkgs.nixlore.dev>
 References: <82982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82982/commits/699103e2dabb6993615381f8f626619ec0a3d6d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82982/commits/857bf884f4dfc4d34dba01200159b502ec03e8dc
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lsd/default.nix | 2 +-
+ pkgs/tools/networking/tox-node/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
-index 6291ad013ea5..73dcbd3bc3cb 100644
---- a/pkgs/tools/misc/lsd/default.nix
-+++ b/pkgs/tools/misc/lsd/default.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/tools/networking/tox-node/default.nix b/pkgs/tools/networking/tox-node/default.nix
+index 1124c2ab5575..feeceef81f45 100644
+--- a/pkgs/tools/networking/tox-node/default.nix
++++ b/pkgs/tools/networking/tox-node/default.nix
+@@ -24,7 +24,7 @@ buildRustPackage rec {
+   installPhase = ''
+     runHook preInstall
  
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = ''
--    installShellCompletion target/release/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
-+    installShellCompletion $releaseDir/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
+-    install -D target/release/tox-node $out/bin/tox-node
++    install -D $releaseDir/tox-node $out/bin/tox-node
+ 
+     runHook postInstall
    '';
- 
-   meta = with stdenv.lib; {
