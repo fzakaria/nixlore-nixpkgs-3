@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pproxy: init at 2.3.2
-Date: Fri, 20 Mar 2020 04:49:18 +0000
-Message-ID: <78899.r378232327@nixpkgs.nixlore.dev>
-In-Reply-To: <78899@nixpkgs.nixlore.dev>
-References: <78899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onesixtyone: init at unstable-2019-12-26
+Date: Fri, 20 Mar 2020 19:56:48 +0000
+Message-ID: <78609.rc395861138@nixpkgs.nixlore.dev>
+In-Reply-To: <78609.rc395265156@nixpkgs.nixlore.dev>
+References: <78609@nixpkgs.nixlore.dev> <78609.rc395265156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78899#pullrequestreview-378232327
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78609#discussion_r395861138
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/onesixtyone/default.nix b/pkgs/tools/security/onesixtyone/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    owner = "trailofbits";
+> +    repo = "onesixtyone";
+> +    rev = "9ce1dcdad73d45c8694086a4f90d7713be1cbdd7";
+> +    sha256 = "111nxn4pcbx6p9j8cjjxv1j1s7dgf7f4dix8acsmahwbpzinzkg3";
+> +  };
+> +
+> +  buildPhase = ''
+> +    gcc -o onesixtyone onesixtyone.c
 
-diff LGTM
-commit LGTM
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/78899
-1 package built:
-python37Packages.pproxy
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thank you for the advice. Fixed it now.
