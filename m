@@ -1,30 +1,32 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python38Packages.rope: disable for Python>=3.8
-Date: Fri, 20 Mar 2020 17:08:51 +0000
-Message-ID: <83009.c601812358@nixpkgs.nixlore.dev>
-In-Reply-To: <83009@nixpkgs.nixlore.dev>
-References: <83009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keybase,kbfs,keybase-gui: 5.3.0 -> 5.3.1
+Date: Fri, 20 Mar 2020 17:10:36 +0000
+Message-ID: <83011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83009#issuecomment-601812358
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83011
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it's as at [0.16 now](https://github.com/python-rope/rope/releases). Why not update?
+###### Motivation for this change
+Update Keybase to 5.3.1. Bug fix release that fix GUI crash for some users https://github.com/keybase/client/issues/23073.
 
-Edit: this is for ZHF so understand why no version bump
+###### Things done
 
-Result of `nixpkgs-review pr 83009` [1](https://github.com/Mic92/nixpkgs-review)
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  9 package marked as broken and skipped:
-- linuxPackages_hardkernel_4_14.r8125
-  - linuxPackages_hardkernel_4_14.r8168
-  - python38Packages.nixpkgs-pytools
-  - python38Packages.pyls-isort
-  - python38Packages.pyls-mypy
-  - python38Packages.python-language-server
-  - python38Packages.spyder
-  - python38Packages.spyder_3
-  - qes
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83011
+base-commit: 4e8d0993a978acb8e150bdbe6ce90e621a60a556
