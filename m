@@ -1,33 +1,62 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] volctl: 0.6.2 -> 0.6.3
-Date: Fri, 20 Mar 2020 15:24:22 +0000
-Message-ID: <83001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] volctl: 0.6.2 -> 0.6.3
+Date: Fri, 20 Mar 2020 15:24:23 +0000
+Message-ID: <83001.patch.5071f0b93a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <83001@nixpkgs.nixlore.dev>
+References: <83001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83001/commits/5071f0b93a7fc7b3c98a77f4912dfbea4a5629dc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.6.3](https://github.com/buzz/volctl/releases/tag/0.6.3)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83001
-base-commit: feff5202d208f1ab04331c543583acb688719904
+ pkgs/tools/audio/volctl/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/audio/volctl/default.nix b/pkgs/tools/audio/volctl/default.nix
+index 7b4cdd6b5315..dd58671824db 100644
+--- a/pkgs/tools/audio/volctl/default.nix
++++ b/pkgs/tools/audio/volctl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "volctl";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "buzz";
+     repo = pname;
+     rev = version;
+-    sha256 = "1bqq5mrpi7qxzl37z6fj67pqappjmwhi8d8db95j3lmf16svm2xk";
++    sha256 = "0rppqc5wiqxd83z2mgvhi6gdx7yhy9wnav1dbbi1wvm7lzw6fnil";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,14 +28,6 @@ pythonPackages.buildPythonApplication rec {
+ 
+   strictDeps = false;
+ 
+-  postPatch = ''
+-    # The user can set a mixer application in the preferences. The
+-    # default is pavucontrol. Do not hard code its path and hope it
+-    # can be found in $PATH.
+-
+-    substituteInPlace volctl/app.py --replace /usr/bin/pavucontrol pavucontrol
+-  '';
+-
+   preBuild = ''
+     export LD_LIBRARY_PATH=${libpulseaudio}/lib
+   '';
+@@ -50,7 +42,7 @@ pythonPackages.buildPythonApplication rec {
+ 
+   meta = with stdenv.lib; {
+     description = "PulseAudio enabled volume control featuring per-app sliders";
+-    homepage = https://buzz.github.io/volctl/;
++    homepage = "https://buzz.github.io/volctl/";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
