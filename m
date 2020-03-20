@@ -1,25 +1,32 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 18:12:23 +0000
-Message-ID: <82985.rc395811244@nixpkgs.nixlore.dev>
-In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
-References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcstar 1.7.1
+Date: Fri, 20 Mar 2020 18:18:52 +0000
+Message-ID: <83016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395811244
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83016
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
->    };
->  
-> +  patches = [
-> +    # Add support for netdata
-> +    # https://github.com/koct9i/ioping/pull/41
-> +    ./ioping-netdata.patch
+###### Motivation for this change
 
-Found error, fixed
+###### Things done
+Built my first nix package from scratch.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83016
+base-commit: 078b222dc61f6d6c0e6397efe83e97a08d2d78f3
