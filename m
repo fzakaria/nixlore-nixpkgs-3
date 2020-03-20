@@ -1,28 +1,17 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X server not listening even with xserver.enableTCP
-Date: Thu, 06 Feb 2020 13:22:19 +0000
-Message-ID: <25125.c582903060@nixpkgs.nixlore.dev>
-In-Reply-To: <25125@nixpkgs.nixlore.dev>
-References: <25125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
+Date: Fri, 20 Mar 2020 16:00:50 +0000
+Message-ID: <25311.c601776441@nixpkgs.nixlore.dev>
+In-Reply-To: <25311@nixpkgs.nixlore.dev>
+References: <25311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25125#issuecomment-582903060
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-601776441
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens on SDDM as well. I was able get it working using:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-{
-  services.xserver.enableTCP = true;
-  services.xserver.displayManager.xserverArgs = [ "-listen tcp" ]; # Probably not necessary
-  services.xserver.displayManager.sddm.extraConfig = ''
-    [X11]
-    ServerArguments=-listen tcp
-  '';
-}
-```
-
-Could be relevant: https://github.com/sddm/sddm/issues/325
+https://discourse.nixos.org/t/boot-faster-by-disabling-udev-settle-and-nm-wait-online/6339/1
