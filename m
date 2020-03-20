@@ -1,61 +1,26 @@
-From: "vasile luta" <elsile69@yahoo.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-jira: 8.7.1 -> 8.8.0
-Date: Fri, 20 Mar 2020 17:32:48 +0000
-Message-ID: <83014.patch.097479d0f3bf@nixpkgs.nixlore.dev>
-In-Reply-To: <83014@nixpkgs.nixlore.dev>
-References: <83014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: add support for netdata
+Date: Fri, 20 Mar 2020 17:43:22 +0000
+Message-ID: <82985.rc395795386@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83014/commits/097479d0f3bfa35acd9c9e18e66f63e3c94d3934
-X-GitHub-Login: basilgood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395795386
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update package;
-fix awk dependency when services.jira.jrePackage = pkgs.jdk11
----
- pkgs/servers/atlassian/jira.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
+>    };
+>  
+> +  patches = [
+> +    # Add support for netdata
+> +    # https://github.com/koct9i/ioping/pull/41
+> +    ./ioping-netdata.patch
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 611db53d6458..90a937fae7a2 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -1,17 +1,23 @@
--{ stdenv, lib, fetchurl
-+{ stdenv
-+, lib
-+, fetchurl
-+, makeWrapper
-+, gawk
- , enableSSO ? false
- , crowdProperties ? null
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-jira";
--  version = "8.7.1";
-+  version = "8.8.0";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "0f46j94xjb5a5f74fsykjif64s9w2yd9ccy9098yrzaa8lbwdgpz";
-+    sha256 = "1gn0iknli8pi3c3kxb8hdn19wzn2fx0193ppf0niw3cqf1h2c5cz";
-   };
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   buildPhase = ''
-     mv conf/server.xml conf/server.xml.dist
-     ln -sf /run/atlassian-jira/server.xml conf/server.xml
-@@ -30,6 +36,9 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     cp -rva . $out
-+    for f in $out/bin/*.sh; do
-+      wrapProgram $f --prefix PATH : ${stdenv.lib.makeBinPath [ gawk ]}
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+Well, if we have to support this patch anyway we can as well unconditionally apply it.
+Otherwise it just bitrots: a696be603702ef66dd8312dd52fd4f2dcac1020b
