@@ -1,15 +1,25 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: appimage-run currently fails to build on NixOS
-Date: Fri, 20 Mar 2020 18:08:50 +0000
-Message-ID: <82768.closed.1584727730@nixpkgs.nixlore.dev>
-In-Reply-To: <82768@nixpkgs.nixlore.dev>
-References: <82768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: add support for netdata
+Date: Fri, 20 Mar 2020 18:12:23 +0000
+Message-ID: <82985.rc395811244@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82768
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395811244
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
+>    };
+>  
+> +  patches = [
+> +    # Add support for netdata
+> +    # https://github.com/koct9i/ioping/pull/41
+> +    ./ioping-netdata.patch
+
+Found error, fixed
