@@ -1,28 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pylint-django: 2.0.13 -> 2.0.14
-Date: Fri, 20 Mar 2020 04:41:13 +0000
-Message-ID: <82973.r378230681@nixpkgs.nixlore.dev>
-In-Reply-To: <82973@nixpkgs.nixlore.dev>
-References: <82973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pynanoleaf: init at 0.0.5
+Date: Fri, 20 Mar 2020 04:42:00 +0000
+Message-ID: <82962.rc395436956@nixpkgs.nixlore.dev>
+In-Reply-To: <82962.patch.a08133fd8e96@nixpkgs.nixlore.dev>
+References: <82962@nixpkgs.nixlore.dev> <82962.patch.a08133fd8e96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82973#pullrequestreview-378230681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82962#discussion_r395436956
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/pynanoleaf/default.nix b/pkgs/development/python-modules/pynanoleaf/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  };
+> +
+> +  disabled = !isPy3k;
+> +
+> +  propagatedBuildInputs = [ requests ];
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/Oro/pynanoleaf;
 
-regression in prospector
-
-```
-[3 built (1 failed), 10 copied (0.7 MiB), 0.2 MiB DL]
-error: build of '/nix/store/a0qik1bfpvbvxl6v40mbmmilk1y8frf5-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/82973
-1 package failed to build:
-prospector
-
-2 package built:
-python37Packages.pylint-django python38Packages.pylint-django
+rfc 45
+```suggestion
+    homepage = "https://github.com/Oro/pynanoleaf";
 ```
