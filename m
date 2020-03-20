@@ -1,15 +1,35 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "acarrico" <acarrico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jetbrains IDEs don't use user cursor theme
-Date: Sat, 14 Mar 2020 16:25:23 +0000
-Message-ID: <50344.c599090923@nixpkgs.nixlore.dev>
-In-Reply-To: <50344@nixpkgs.nixlore.dev>
-References: <50344@nixpkgs.nixlore.dev>
+Subject: Re: ssh-add doesn't work anymore
+Date: Fri, 20 Mar 2020 17:44:47 +0000
+Message-ID: <50455.c601830629@nixpkgs.nixlore.dev>
+In-Reply-To: <50455@nixpkgs.nixlore.dev>
+References: <50455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50344#issuecomment-599090923
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-601830629
+X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far a I can tell Android Studio from nixpkgs now uses system wide KDE cursor theme but IntelliJ IDEA doesn't. I'm not sure was it something that was patched in Android Studio upstream or there are some differences between Android Studio and IntelliJ IDEA nix packages.
+I can confirm this behavior:
+
+At a tty, after a new install. SSH_AUTH_SOCK is set:
+
+```
+echo $SSH_AUTH_SOCK
+/run/user/1000/ssh-agent
+```
+
+but the socket isn't there:
+
+```
+$ ls /run/user/1000
+gnupg pulse systemd
+```
+It appears after a reboot:
+
+```
+$ ls /run/user/1000/
+gnupg pulse ssh-agent systemd
+```
