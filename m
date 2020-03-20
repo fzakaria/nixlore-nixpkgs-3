@@ -1,27 +1,26 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] page: init at 2.3.4
-Date: Fri, 20 Mar 2020 11:02:50 +0000
-Message-ID: <82949.c601642944@nixpkgs.nixlore.dev>
-In-Reply-To: <82949@nixpkgs.nixlore.dev>
-References: <82949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: add support for netdata
+Date: Fri, 20 Mar 2020 11:03:24 +0000
+Message-ID: <82985.rc395565518@nixpkgs.nixlore.dev>
+In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
+References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82949#issuecomment-601642944
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395565518
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When running
-> 
-> ```
-> echo test | LANG=C page
-> ```
-> 
-> I get a spurious message:
-> 
-> ```
-> /nix/store/kp60cyq5iig35gzp7l2pr0ilxxa4m919-bash-interactive-4.4-p23/bin/bash: warning: here-document at line 0 delimited by end-of-file (wanted `EOF')
-> ```
+> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
+>    };
+>  
+> +  patches = [
+> +    # Add support for netdata
+> +    # https://github.com/koct9i/ioping/pull/41
+> +    ./ioping-netdata.patch
 
-I don't get that error from either bash or zsh...
+If make a forked package version - https://github.com/netdata/ioping
+Incleuded with this patch.
