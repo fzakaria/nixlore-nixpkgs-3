@@ -1,24 +1,33 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] haskellPackages.hoggl: fix build
-Date: Fri, 20 Mar 2020 19:28:07 +0000
-Message-ID: <82984.rc395848197@nixpkgs.nixlore.dev>
-In-Reply-To: <82984.rc395840850@nixpkgs.nixlore.dev>
-References: <82984@nixpkgs.nixlore.dev> <82984.rc395840850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simutrans: 120.2.2 -> 120.4.1
+Date: Fri, 20 Mar 2020 19:30:04 +0000
+Message-ID: <83022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82984#discussion_r395848197
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83022
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1485,4 +1485,13 @@ self: super: {
->      sha256 = "097wqn8hxsr50b9mhndg5pjim5jma2ym4ylpibakmmb5m98n17zp";
->    });
->  
-> +  # hackage version does not support newer servant api
-> +  hoggl = overrideSrc super.hoggl {
-> +    src = pkgs.fetchFromGitHub {
+###### Motivation for this change
 
-Oh, yes, thanks! I totally forgot about the `appendPatch`/`fetchpatch` option. I'm trying to do (a) in the mean time https://github.com/markus1189/hoggl/issues/12
+Fix broken build.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83022
+base-commit: 0b08c636f2baddd4ab40af47916ed1099c13b8bb
