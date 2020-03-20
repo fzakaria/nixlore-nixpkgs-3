@@ -1,17 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/loolwsd: init - LibreOffice/Collabora Online
-Date: Fri, 20 Mar 2020 10:18:35 +0000
-Message-ID: <77383.c601625095@nixpkgs.nixlore.dev>
+Date: Fri, 20 Mar 2020 10:22:04 +0000
+Message-ID: <77383.rc395545822@nixpkgs.nixlore.dev>
 In-Reply-To: <77383@nixpkgs.nixlore.dev>
 References: <77383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#issuecomment-601625095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77383#discussion_r395545822
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For the record, we do have a VM test where a web browser is launched, then some keystrokes are sent to click the desired element, then OCR verifies if the expected text is on the screen. WebDriver would be indeed better in this case, but probably doesn't have an example to start with.
+> diff --git a/pkgs/applications/office/libreoffice/online/kit-chroot-symlinks.patch b/pkgs/applications/office/libreoffice/online/kit-chroot-symlinks.patch
+> @@ -0,0 +1,81 @@
+> +commit a745cbdee2f4571917b420553f8cbcd5f51a4cf0
+> +Author: Martin Milata <martin@martinmilata.cz>
+> +Date:   Thu Jan 30 17:44:31 2020 +0100
+> +
+> +    tdf#129895: handle symlinks when populating chroot
 
-That sounds quite brittle. I would prefer a simpler test.
+Did you also send this to upstream?
