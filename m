@@ -1,51 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 0.4.17 -> 0.4.18
-Date: Fri, 20 Mar 2020 21:04:32 +0000
-Message-ID: <83027.patch.cdf418e850d8@nixpkgs.nixlore.dev>
-In-Reply-To: <83027@nixpkgs.nixlore.dev>
-References: <83027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vollkorn: init at 4.105
+Date: Fri, 20 Mar 2020 21:10:57 +0000
+Message-ID: <83028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83027/commits/cdf418e850d8cec3520337b534ab0a3104b5be2c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83028
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-expand/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+I want to use this font.
 
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index a799fc0bec27..7ffb77f741bf 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "0.4.17";
-+  version = "0.4.18";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "043adbvc1slswwygibgghfl2ryry3ja1x3zjz39qqv63f81pd5id";
-+    sha256 = "1dhrzfy1ii2vg8psvz9rrgk0blj5bl64ghr0z44vh5y0kxn9v62p";
-   };
- 
--  cargoSha256 = "0kwpc62nwjjhlh3rd5d27sjv0p53q5gj0gky9xx9khxy8xazbh91";
-+  cargoSha256 = "13ib0binyw1rzxjg59ly3ahyr53wdq3z7wfp11gd61kzwz34gs9d";
- 
-   buildInputs = [ llvmPackages.libclang ]
-     ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
--    homepage = https://github.com/dtolnay/cargo-expand;
-+    homepage = "https://github.com/dtolnay/cargo-expand";
-     license = with licenses; [ mit asl20 ];
-     platforms = platforms.all;
-     maintainers = with maintainers; [ xrelkd ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83028
+base-commit: 99b5068c263b09e5c401e5d677ba57c470aec702
