@@ -1,34 +1,31 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] fd: improve robustness of build
-Date: Fri, 20 Mar 2020 07:23:01 +0000
-Message-ID: <82982.patch.e4383ce1fb9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] lsd: improve robustness of build
+Date: Fri, 20 Mar 2020 07:23:02 +0000
+Message-ID: <82982.patch.699103e2dabb@nixpkgs.nixlore.dev>
 In-Reply-To: <82982@nixpkgs.nixlore.dev>
 References: <82982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82982/commits/e4383ce1fb9ca24b432df0b4c3069debf0758013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82982/commits/699103e2dabb6993615381f8f626619ec0a3d6d5
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/fd/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/lsd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/fd/default.nix b/pkgs/tools/misc/fd/default.nix
-index 060e1c3fcdf6..20a2de74d274 100644
---- a/pkgs/tools/misc/fd/default.nix
-+++ b/pkgs/tools/misc/fd/default.nix
-@@ -18,9 +18,8 @@ rustPlatform.buildRustPackage rec {
-   preFixup = ''
-     installManPage "$src/doc/fd.1"
+diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+index 6291ad013ea5..73dcbd3bc3cb 100644
+--- a/pkgs/tools/misc/lsd/default.nix
++++ b/pkgs/tools/misc/lsd/default.nix
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
  
--    (cd target/release/build/fd-find-*/out
--    installShellCompletion fd.{bash,fish}
--    installShellCompletion --zsh _fd)
-+    installShellCompletion $releaseDir/build/fd-find-*/out/fd.{bash,fish}
-+    installShellCompletion --zsh $releaseDir/build/fd-find-*/out/_fd
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
+-    installShellCompletion target/release/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
++    installShellCompletion $releaseDir/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
    '';
  
-   meta = with lib; {
+   meta = with stdenv.lib; {
