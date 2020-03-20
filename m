@@ -1,25 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Fri, 20 Mar 2020 09:56:16 +0000
-Message-ID: <82985.rc395533632@nixpkgs.nixlore.dev>
-In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
-References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
+Date: Fri, 20 Mar 2020 10:09:05 +0000
+Message-ID: <82939.c601621425@nixpkgs.nixlore.dev>
+In-Reply-To: <82939@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r395533632
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-601621425
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
->    };
->  
-> +  patches = [
-> +    # Add support for netdata
-> +    # https://github.com/koct9i/ioping/pull/41
-> +    ./ioping-netdata.patch
+Not really as I now have to use web-based chat applications, and this is a different version from what I have ever touched… it seems to offer another `bcunit` function, so it is not like it doesn't find it at all.
 
-ioping also seems to output json so maybe a simple jq filter could do the job.
+The missing function seems to have been added a year after that latest release of `bcunit`, you could add a package for an unstable version?
