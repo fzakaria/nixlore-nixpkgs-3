@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_botocore,boto3,awscli:_1.13.2->1.13.37,1.10.1->?= =?utf-8?q?1.10.37,1.16.266->1.16=E2=80=A6?=
-Date: Wed, 18 Mar 2020 20:07:32 +0000
-Message-ID: <75573.c600833893@nixpkgs.nixlore.dev>
-In-Reply-To: <75573@nixpkgs.nixlore.dev>
-References: <75573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytorch: 1.2.0 -> 1.4.1, python3Packages.ignite: 0.2.1 -> 0.3.0
+Date: Sat, 21 Mar 2020 12:05:48 +0000
+Message-ID: <75827.c602034947@nixpkgs.nixlore.dev>
+In-Reply-To: <75827@nixpkgs.nixlore.dev>
+References: <75827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75573#issuecomment-600833893
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75827#issuecomment-602034947
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you for submitting the PR, however, most of these packages have been updated on master.
+At the moment the build fails for me with 
+
+```
+Unable to checkout 6aaaa4754fe2a7467c5f0584648ba47482caad7d from https://github.com/pytorch/fbgemm.
+```
+
+More info about the cause can be found here https://github.com/pytorch/pytorch/issues/35149
