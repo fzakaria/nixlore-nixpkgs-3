@@ -1,36 +1,45 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] libgpiod: 1.5 -> 1.5.1
-Date: Sat, 21 Mar 2020 20:52:51 +0000
-Message-ID: <83106.patch.bf3e71ab7d58@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] groovy: 3.0.0 -> 3.0.2
+Date: Sat, 21 Mar 2020 20:52:52 +0000
+Message-ID: <83106.patch.d6d2007e7c90@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/bf3e71ab7d586946499ab2834dc4f875ef91874e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/d6d2007e7c90eeb635353071f4ab29a16720f59a
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libgpiod/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/groovy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-index 76887347a182..6d77a28d55f3 100644
---- a/pkgs/development/libraries/libgpiod/default.nix
-+++ b/pkgs/development/libraries/libgpiod/default.nix
+diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
+index e1d404a6b15d..1572f5e4be2c 100644
+--- a/pkgs/development/interpreters/groovy/default.nix
++++ b/pkgs/development/interpreters/groovy/default.nix
 @@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "libgpiod";
--  version = "1.5";
-+  version = "1.5.1";
+   pname = "groovy";
+-  version = "3.0.0";
++  version = "3.0.2";
  
    src = fetchurl {
-     url = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/snapshot/libgpiod-${version}.tar.gz";
--    sha256 = "1r337ici2nvi9v2h33nf3b7nisirc4s8p31cpv1cg8jbzn3wi15g";
-+    sha256 = "14iv8iwyvfznyifhkqz1bjh24dvb03gmpjn8v3fs6h734l93vvw5";
+     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
+-    sha256 = "10nn04hfky4x75nss33vvslw958pjvhw35lcfb3lxvaifqg23cpl";
++    sha256 = "1ddw3fqrmwh4w6z6xgck4jhmq33rwgbmpjw07g12ri1vgw4xks9w";
    };
  
-   buildInputs = [ kmod ] ++ lib.optionals enablePython [ python3 ncurses ];
+   buildInputs = [ unzip makeWrapper ];
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "An agile dynamic language for the Java Platform";
+-    homepage = http://groovy-lang.org/;
++    homepage = "http://groovy-lang.org/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ pSub ];
+     platforms = with platforms; unix;
