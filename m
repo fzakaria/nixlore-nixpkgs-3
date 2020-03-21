@@ -1,64 +1,36 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] zfs: Add enablePython argument
-Date: Sat, 21 Mar 2020 20:53:17 +0000
-Message-ID: <83106.patch.0a43c6e0f9bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] xpra: 3.0.7 -> 3.0.8
+Date: Sat, 21 Mar 2020 20:53:18 +0000
+Message-ID: <83106.patch.f7b0d0e4f0ff@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/0a43c6e0f9bc13b00df67e74a0182f48d98ec2f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/f7b0d0e4f0ffbb38ccebdd9bbbfae9fe4977f6a3
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reduces closure size with it disabled from 236.0M to 176.7M
 ---
- pkgs/os-specific/linux/zfs/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/tools/X11/xpra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 738171bb5ec8..a75b22abc2cb 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -11,6 +11,7 @@
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 968c695c464a..1f9efc31061a 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -30,11 +30,11 @@ let
  
- # Kernel dependencies
- , kernel ? null
-+, enablePython ? true
- }:
+ in buildPythonApplication rec {
+   pname = "xpra";
+-  version = "3.0.7";
++  version = "3.0.8";
  
- with stdenv.lib;
-@@ -51,7 +52,12 @@ let
-       '' + optionalString buildUser ''
-         substituteInPlace ./lib/libzfs/libzfs_mount.c --replace "/bin/umount"             "${utillinux}/bin/umount" \
-                                                       --replace "/bin/mount"              "${utillinux}/bin/mount"
--        substituteInPlace ./lib/libshare/nfs.c        --replace "/usr/sbin/exportfs"      "${nfs-utils}/bin/exportfs"
-+        substituteInPlace ./lib/libshare/nfs.c        --replace "/usr/sbin/exportfs"      "${
-+          # We don't *need* python support, but we set it like this to minimize closure size:
-+          # If it's disabled by default, no need to enable it, even if we have python enabled
-+          # And if it's enabled by default, only change that if we explicitly disable python to remove python from the closure
-+          nfs-utils.override (old: { enablePython = old.enablePython or true && enablePython; })
-+        }/bin/exportfs"
-         substituteInPlace ./config/user-systemd.m4    --replace "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
-         substituteInPlace ./config/zfs-build.m4       --replace "\$sysconfdir/init.d"     "$out/etc/init.d"
-         substituteInPlace ./etc/zfs/Makefile.am       --replace "\$(sysconfdir)"          "$out/etc"
-@@ -86,7 +92,8 @@ let
-       nativeBuildInputs = [ autoreconfHook nukeReferences ]
-         ++ optionals buildKernel (kernel.moduleBuildDependencies ++ [ perl ]);
-       buildInputs = optionals buildUser [ zlib libuuid attr ]
--        ++ optionals (buildUser) [ openssl python3 ]
-+        ++ optional buildUser openssl
-+        ++ optional (buildUser && enablePython) python3
-         ++ optional stdenv.hostPlatform.isMusl libtirpc;
+   src = fetchurl {
+     url = "https://xpra.org/src/${pname}-${version}.tar.xz";
+-    sha256 = "0i4c5cdr5prbz54jinsinhvb60s5s5yskjzjg47zbw0if17sp26w";
++    sha256 = "0d78bn7s03nwnyc4ryznxaivbg55kvsb26q75p8747j3562s9p2b";
+   };
  
-       # for zdb to get the rpath to libgcc_s, needed for pthread_cancel to work
-@@ -96,7 +103,7 @@ let
- 
-       configureFlags = [
-         "--with-config=${configFile}"
--        (withFeatureAs buildUser "python" python3.interpreter)
-+        (withFeatureAs (buildUser && enablePython) "python" python3.interpreter)
-       ] ++ optionals buildUser [
-         "--with-dracutdir=$(out)/lib/dracut"
-         "--with-udevdir=$(out)/lib/udev"
+   patches = [
