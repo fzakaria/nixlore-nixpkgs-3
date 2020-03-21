@@ -1,20 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
-Date: Sat, 21 Mar 2020 18:08:39 +0000
-Message-ID: <83021.c602081257@nixpkgs.nixlore.dev>
-In-Reply-To: <83021@nixpkgs.nixlore.dev>
-References: <83021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: enable multimedia support by default
+Date: Sat, 21 Mar 2020 18:32:27 +0000
+Message-ID: <82807.c602084296@nixpkgs.nixlore.dev>
+In-Reply-To: <82807@nixpkgs.nixlore.dev>
+References: <82807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#issuecomment-602081257
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82807#issuecomment-602084296
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I run it, after selecting a collection type, the UI stays frozen:
-```
-***   undef is not of type Gtk2::Widget at /nix/store/vgx575rq53c02vvryw8k4pzxvhdv2689-gcstar-1.7.1/bin/../lib/gcstar/GCGraphicComponents/GCBaseWidgets.pm line 1013.
-```
-
-Maybe you need wrapGappsHook ?
+Actually, it seems to have been introduced in 9.0.6, not this pull request https://github.com/NixOS/nixpkgs/issues/83096
+That means this pull request is still ready to merge.
