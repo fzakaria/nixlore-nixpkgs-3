@@ -1,55 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] editorconfig-checker: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:24 +0000
-Message-ID: <83099.patch.6552397b674d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] eksctl: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:25 +0000
+Message-ID: <83099.patch.da93b5a367ec@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/6552397b674dfcd3c9b757382f708e6d54f83b3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/da93b5a367ecd08d56a38b8d66ff24fca5112c32
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/misc/editorconfig-checker/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                             | 4 +++-
+ pkgs/tools/admin/eksctl/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix     | 4 +++-
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/editorconfig-checker/default.nix b/pkgs/development/tools/misc/editorconfig-checker/default.nix
-index 88c43a8c42a5..335cd2f25247 100644
---- a/pkgs/development/tools/misc/editorconfig-checker/default.nix
-+++ b/pkgs/development/tools/misc/editorconfig-checker/default.nix
+diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
+index 4c01383f8986..c700e4f397c7 100644
+--- a/pkgs/tools/admin/eksctl/default.nix
++++ b/pkgs/tools/admin/eksctl/default.nix
 @@ -1,4 +1,4 @@
--{ buildGoModule, fetchFromGitHub, lib }:
-+{ buildGoModule, fetchFromGitHub, stdenv, Security }:
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "editorconfig-checker";
-@@ -13,7 +13,9 @@ buildGoModule rec {
+   pname = "eksctl";
+@@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "1iiv12ginb3ky739z7v8wf4z5lv24gmghbybs3lzay0kqn449n4x";
+   modSha256 = "0f8dlcp3q84fa5dnnzx4347ngb1raw1mxkcqpz2s3zq6d1kv0nvf";
  
--  meta = with lib; {
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
+   subPackages = [ "cmd/eksctl" ];
+ 
+   buildFlags = [ "-tags netgo" "-tags release" ];
+@@ -25,7 +27,7 @@ buildGoModule rec {
+     $out/bin/eksctl completion zsh > "$out/share/zsh/site-functions/_eksctl"
+   '';
+ 
+-  meta = with lib; {
 +  meta = with stdenv.lib; {
-     description = "A tool to verify that your files are in harmony with your .editorconfig";
-     homepage = "https://editorconfig-checker.github.io/";
-     license = licenses.mit;
+     description = "A CLI for Amazon EKS";
+     homepage = "https://github.com/weaveworks/eksctl";
+     license = licenses.asl20;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bd4a35736987..9552565dbd54 100644
+index 9552565dbd54..3d5e05b79ea1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10233,7 +10233,9 @@ in
+@@ -1750,7 +1750,9 @@ in
  
-   drush = callPackage ../development/tools/misc/drush { };
+   eggdrop = callPackage ../tools/networking/eggdrop { };
  
--  editorconfig-checker = callPackage ../development/tools/misc/editorconfig-checker { };
-+  editorconfig-checker = callPackage ../development/tools/misc/editorconfig-checker {
+-  eksctl = callPackage ../tools/admin/eksctl { };
++  eksctl = callPackage ../tools/admin/eksctl {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   editorconfig-core-c = callPackage ../development/tools/misc/editorconfig-core-c { };
+   elementary-xfce-icon-theme = callPackage ../data/icons/elementary-xfce-icon-theme { };
  
