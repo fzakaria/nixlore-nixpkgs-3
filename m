@@ -1,15 +1,31 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] Merge pull request #84368 from r-ryantm/auto-update/freetds
-Date: Sat, 21 Mar 2020 20:53:19 +0000
-Message-ID: <83106.patch.4d942683f3ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libbass: fix sha
+Date: Sat, 21 Mar 2020 20:53:20 +0000
+Message-ID: <83106.patch.7c8d21790de1@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/4d942683f3ec93055be4b3fffe072b24a5d67652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/7c8d21790de1daa806a2d4652d02276c0fbbddb8
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4d942683f3ec93055be4b3fffe072b24a5d67652 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/audio/libbass/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
+index 3552e335feda..0165e8ea0d3c 100644
+--- a/pkgs/development/libraries/audio/libbass/default.nix
++++ b/pkgs/development/libraries/audio/libbass/default.nix
+@@ -15,7 +15,7 @@ let
+         x86_64-linux = "x64/libbass.so";
+       };
+       urlpath = "bass24-linux.zip";
+-      sha256 = "1nyzs08z0djyvz6jx1y9y99y0ksp4sxz9l2x43k1c9irls24xpfy";
++      sha256 = "1z01im0l2ydi608vc0n0c1cfyp1vrh6681zn2zkhg98vvs20y805";
+     };
+ 
+     bass_fx = {
