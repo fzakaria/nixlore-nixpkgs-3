@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 3.0.6 -> 3.0.7
-Date: Sat, 21 Mar 2020 06:41:14 +0000
-Message-ID: <83020.r378897275@nixpkgs.nixlore.dev>
-In-Reply-To: <83020@nixpkgs.nixlore.dev>
-References: <83020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x11docker: 6.5.0 -> 6.6.0
+Date: Sat, 21 Mar 2020 06:43:04 +0000
+Message-ID: <83055.r378897367@nixpkgs.nixlore.dev>
+In-Reply-To: <83055@nixpkgs.nixlore.dev>
+References: <83055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83020#pullrequestreview-378897275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83055#pullrequestreview-378897367
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 Approved.
 
 LGTM
+shows usage
 
 ```
-[5 built (2 failed), 2 copied (9.3 MiB), 3.2 MiB DL]
-error: build of '/nix/store/i4k4qd4kdxfmcza8mi2p1wkp6is5rjfl-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/83020
-1 package failed to build:
-ib-controller
-
-2 package built:
-run-scaled xpra
+[3 built, 5 copied (15.4 MiB), 3.2 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83055
+1 package built:
+x11docker
 ```
-failures are broken on master
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
