@@ -1,67 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] hetzner-kube: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:39 +0000
-Message-ID: <83099.patch.e0ce72f90104@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] geoipupdate: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:40 +0000
+Message-ID: <83099.patch.dbb3f260cae3@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/e0ce72f9010405c25b9bd748902650a36ce1ff1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/dbb3f260cae38cd2d53a1e3744160970d5e39f13
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/hetzner-kube/default.nix      | 12 +++++++-----
- pkgs/top-level/all-packages.nix                      |  4 +++-
- 2 files changed, 10 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/geoipupdate/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-index 1d9940c8f318..8a59bf3197a9 100644
---- a/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-+++ b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
+diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
+index b7b90448e4bc..71ea8a3d43f4 100644
+--- a/pkgs/applications/misc/geoipupdate/default.nix
++++ b/pkgs/applications/misc/geoipupdate/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "hetzner-kube";
-@@ -13,16 +13,18 @@ buildGoModule rec {
+   pname = "geoipupdate";
+@@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "0jjrk93wdi13wrb5gchhqk7rgwm74kcizrbqsibgkgs2dszwfazh";
+   modSha256 = "1bypanvrkcqp8rk84cv2569671irgaf3cy27lcrknyina4pdvir5";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   buildFlagsArray = ''
-     -ldflags=
-     -X github.com/xetys/hetzner-kube/cmd.version=${version}
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A CLI tool for provisioning Kubernetes clusters on Hetzner Cloud";
-     homepage = "https://github.com/xetys/hetzner-kube";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ eliasp ];
--    platforms = lib.platforms.unix;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ eliasp ];
-+    platforms = platforms.unix;
-   };
- }
+   meta = with stdenv.lib; {
+     description = "Automatic GeoIP database updater";
+     homepage = "https://github.com/maxmind/geoipupdate";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf6cd38a939c..9c50f00a2ced 100644
+index 9c50f00a2ced..c6e0fd0eb797 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17838,7 +17838,9 @@ in
+@@ -19326,7 +19326,9 @@ in
+   geany = callPackage ../applications/editors/geany { };
+   geany-with-vte = callPackage ../applications/editors/geany/with-vte.nix { };
  
-   helvetica-neue-lt-std = callPackage ../data/fonts/helvetica-neue-lt-std { };
- 
--  hetzner-kube = callPackage ../applications/networking/cluster/hetzner-kube { };
-+  hetzner-kube = callPackage ../applications/networking/cluster/hetzner-kube {
+-  geoipupdate = callPackage ../applications/misc/geoipupdate/default.nix { };
++  geoipupdate = callPackage ../applications/misc/geoipupdate/default.nix {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   hicolor-icon-theme = callPackage ../data/icons/hicolor-icon-theme { };
+   ghostwriter = libsForQt5.callPackage ../applications/editors/ghostwriter { };
  
