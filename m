@@ -1,74 +1,125 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.IBMQuantumExperience: remove deprecated package
-Date: Sat, 21 Mar 2020 20:53:25 +0000
-Message-ID: <83106.patch.42a1271047cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.qiskit: 0.14.0 -> 0.17.0
+Date: Sat, 21 Mar 2020 20:53:26 +0000
+Message-ID: <83106.patch.e6b50a24b78b@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/42a1271047cf8915069e2a71ed557e352bce02b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/e6b50a24b78b393fd3ffb06aa4ccb146cbbdd92b
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package was deprecated, and effectively replaced by
-pythonPackages.qiskit-ibmq-provider.
----
- .../ibmquantumexperience/default.nix          | 33 -------------------
- pkgs/top-level/python-packages.nix            |  2 --
- 2 files changed, 35 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ibmquantumexperience/default.nix
+Updates the qiskit package to follow new Git structure, where
+subcomponents are broken into separate packages (terra, aer, etc).
 
-diff --git a/pkgs/development/python-modules/ibmquantumexperience/default.nix b/pkgs/development/python-modules/ibmquantumexperience/default.nix
-deleted file mode 100644
-index dcf39dd24f02..000000000000
---- a/pkgs/development/python-modules/ibmquantumexperience/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib
--, buildPythonPackage
+Refactor/cleanup
+---
+ .../python-modules/qiskit/default.nix         | 82 ++++++++-----------
+ 1 file changed, 33 insertions(+), 49 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index 89d02f7b8034..3b5c9e706dc4 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -1,65 +1,49 @@
+-{ stdenv
+-, isPy3k
++{ lib
++, pythonOlder
+ , buildPythonPackage
 -, fetchPypi
+-, numpy
+-, scipy
+-, sympy
+-, matplotlib
+-, networkx
+-, ply
+-, pillow
+-, cffi
 -, requests
 -, requests_ntlm
--}:
--
--buildPythonPackage rec {
--  pname = "IBMQuantumExperience";
--  version = "2.0.4";
--
+-, IBMQuantumExperience
+-, jsonschema
+-, psutil
+-, cmake
+-, llvmPackages 
++, fetchFromGitHub
++  # Python Inputs
++, qiskit-aer
++, qiskit-aqua
++, qiskit-ibmq-provider
++, qiskit-ignis
++, qiskit-terra
++  # Check Inputs
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "qiskit";
+-  version = "0.14.0";
++  # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
++  version = "0.17.0";
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.5";
+ 
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "0szn743sbm3cs80982cf4994c1xcg6iz5xkhdbpm1kfv5qn1phja";
--  };
+-    sha256 = "d086a21d0eee61bb12e1f2cd6148a7292005fd10584ca33d6c404dd5c53ba95f";
++  src = fetchFromGitHub {
++    owner = "Qiskit";
++    repo = "qiskit";
++    rev = version;
++    sha256 = "1cnjcvvzklyq102fipqnwd5ham0sp0451gp7j79cwwsxzvji6pcc";
+   };
+ 
+-  buildInputs = [ cmake ]
+-    ++ stdenv.lib.optional stdenv.isDarwin llvmPackages.openmp;
 -
--  propagatedBuildInputs = [
+   propagatedBuildInputs = [
+-    numpy
+-    matplotlib
+-    networkx
+-    ply
+-    scipy
+-    sympy
+-    pillow
+-    cffi
 -    requests
 -    requests_ntlm
--  ];
--
--  # test requires an API token
+-    IBMQuantumExperience
+-    jsonschema
+-    psutil
++    qiskit-aer
++    qiskit-aqua
++    qiskit-ibmq-provider
++    qiskit-ignis
++    qiskit-terra
+   ];
+ 
+-  # Pypi's tarball doesn't contain tests
 -  doCheck = false;
--
--  meta = {
--    description = "A Python library for the Quantum Experience API";
--    homepage    = https://github.com/QISKit/qiskit-api-py;
--    license     = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
++  checkInputs = [ pytestCheckHook ];
++  dontUseSetuptoolsCheck = true;
++  # following doesn't work b/c they are distributed across different nix sitePackages dirs. Tested with pytest though.
++  # pythonImportsCheck = [ "qiskit" "qiskit.terra" "qiskit.ignis" "qiskit.aer" "qiskit.aqua" ];
+ 
+   meta = {
+-    description = "Quantum Software Development Kit for writing quantum computing experiments, programs, and applications";
+-    homepage    = https://github.com/QISKit/qiskit-terra;
+-    license     = stdenv.lib.licenses.asl20;
+-    maintainers = with stdenv.lib.maintainers; [
 -      pandaman
 -    ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7f20f3ddba63..5ed3a0d7cc3c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7136,8 +7136,6 @@ in {
- 
-   gast = callPackage ../development/python-modules/gast { };
- 
--  IBMQuantumExperience = callPackage ../development/python-modules/ibmquantumexperience { };
--
-   ibis = callPackage ../development/python-modules/ibis { };
- 
-   ibis-framework = callPackage ../development/python-modules/ibis-framework { };
+-    # Needs to be updated and have its new dependencies added
+-    broken = true;
++    description = "Software for developing quantum computing programs";
++    homepage = "https://qiskit.org";
++    downloadPage = "https://github.com/QISKit/qiskit/releases";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ drewrisinger pandaman ];
+   };
+ }
