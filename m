@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.five-or-more: 3.32.0 -> 3.32.1
-Date: Sat, 21 Mar 2020 14:48:44 +0000
-Message-ID: <83081.reopened.1584802124@nixpkgs.nixlore.dev>
-In-Reply-To: <83081@nixpkgs.nixlore.dev>
-References: <83081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo edit: 0.5.0 -> 0.6.0
+Date: Sat, 21 Mar 2020 14:53:51 +0000
+Message-ID: <83070.rc395999145@nixpkgs.nixlore.dev>
+In-Reply-To: <83070.rc395997310@nixpkgs.nixlore.dev>
+References: <83070@nixpkgs.nixlore.dev> <83070.rc395997310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83081
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83070#discussion_r395999145
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+> @@ -4,25 +4,27 @@
+> [...]
+>  
+> -  cargoSha256 = "1zwkar914zyghky09lgk0s374m5d6yccn0m15bqlgxxyymg4b59y";
+> +  cargoSha256 = "0b06jsilj87rnr1qlarn29hnz0i9p455fdxg6nf6r2fli2xpv1f0";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+>  
+> +  checkPhase = null; # integration tests depend on changing cargo config
+
+Ah, I didn't know. Updated.
