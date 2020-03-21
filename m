@@ -1,47 +1,49 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiledb: 1.7.5 -> 1.7.6
-Date: Sat, 21 Mar 2020 05:07:48 +0000
-Message-ID: <83052.patch.c82f8448bd1e@nixpkgs.nixlore.dev>
-In-Reply-To: <83052@nixpkgs.nixlore.dev>
-References: <83052@nixpkgs.nixlore.dev>
+Subject: Gajim: Emoji picker look broken on Pantheon Desktop
+Date: Sat, 21 Mar 2020 05:09:03 +0000
+Message-ID: <83053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83052/commits/c82f8448bd1ea554754f99a7f2ab6bdd6707296a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83053
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tiledb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+![Screenshot from 2020-03-21 05-42-43](https://user-images.githubusercontent.com/91113/77219839-db9c8f80-6b39-11ea-9547-8e3a8215fa25.png)
 
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-index d1aea0c82a2c..a20e4383278b 100644
---- a/pkgs/development/libraries/tiledb/default.nix
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tiledb";
--  version = "1.7.5";
-+  version = "1.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB";
-     rev = version;
--    sha256 = "1fx0db4x0vcahzk5lk2p0ls644s48vfz7mf9qgsr72pplyn1kcnc";
-+    sha256 = "0khxd1w5piqkxjiibnfvxcpk9lb8pi5x95zll5qs7vpbznn56b18";
-   };
- 
-   nativeBuildInputs = [
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "TileDB allows you to manage the massive dense and sparse multi-dimensional array data";
--    homepage = https://github.com/TileDB-Inc/TileDB;
-+    homepage = "https://github.com/TileDB-Inc/TileDB";
-     license = licenses.mit;
-     platforms = [ "x86_64-linux"];
-     maintainers = with maintainers; [ rakesh4g ];
+@worldofpeace have you seen something like that already?
+
+**To Reproduce**
+Steps to reproduce the behavior:
+0. open gajim
+1. join chat room
+2. click emoji picker
+
+**Expected behavior**
+the dialog should have a solid background, not transparent
+
+**Additional context**
+Find my whole config here: https://github.com/davidak/nixos-config/blob/0b49d91fc42270dda8eaacc13b89ef20174182a3/machines/thinkpad_X230/configuration.nix
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.107, NixOS, 19.09.2196.00115f2f9c7 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-19.09.2284.bf7c0f0461e, nixos-hardware, nixos-unstable-20.09pre217537.d96bd3394b7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: gajim
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83053
