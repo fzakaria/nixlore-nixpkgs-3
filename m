@@ -1,15 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust2: 2.20.2 -> unstable-2020-03-20
-Date: Sat, 21 Mar 2020 10:36:27 +0000
-Message-ID: <82650.c602024946@nixpkgs.nixlore.dev>
-In-Reply-To: <82650@nixpkgs.nixlore.dev>
-References: <82650@nixpkgs.nixlore.dev>
+Subject: Re: generate-config.pl breaks on kernel compilation
+Date: Sat, 21 Mar 2020 11:35:22 +0000
+Message-ID: <82951.c602031597@nixpkgs.nixlore.dev>
+In-Reply-To: <82951@nixpkgs.nixlore.dev>
+References: <82951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82650#issuecomment-602024946
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82951#issuecomment-602031597
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I upped the version again, because of https://github.com/grame-cncm/faust/issues/419.
+it's not a crash, just a difficulty in generating the kernel config:
+`NAME: VIRTIO_NET, ALTS: N/m/?, ANSWER: y` 
+y is not a valid answer, most likely you need to set VIRTIO to `y` first, as VIRTIO_NET  `Depends on: NETDEVICES [=y] && NET_CORE [=y] && VIRTIO [=m]`
