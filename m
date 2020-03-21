@@ -1,49 +1,65 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook: 0.3.5 -> 0.3.6
-Date: Sat, 21 Mar 2020 01:16:01 +0000
-Message-ID: <83044.patch.4d1a74b829fd@nixpkgs.nixlore.dev>
-In-Reply-To: <83044@nixpkgs.nixlore.dev>
-References: <83044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpactor: init at 0.14.1
+Date: Sat, 21 Mar 2020 01:20:54 +0000
+Message-ID: <83045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83044/commits/4d1a74b829fd97cfe4c175b862e242be12dfe435
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83045
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index 2aad1755cff0..09e0b24ab7ff 100644
---- a/pkgs/tools/text/mdbook/default.nix
-+++ b/pkgs/tools/text/mdbook/default.nix
-@@ -2,22 +2,22 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook";
--  version = "0.3.5";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang-nursery";
-     repo = "mdBook";
-     rev = "v${version}";
--    sha256 = "0gcrv54iswphzxxkmak1c7pmmpakiri6jk50j4bxrsplwjr76f7n";
-+    sha256 = "07rpak233mi6ssqbpqsccn66a32jcgl90a5iyl2l5yyxw95rcya0";
-   };
- 
--  cargoSha256 = "12i9w9dgji36yvvdks0vkjjkh32nbnhz76sgrl2827pj49h9vnn0";
-+  cargoSha256 = "0aanngwx7k86fb11zjx4wx954md446nn8667f2plr6bkqmlpxlkr";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
- 
-   meta = with stdenv.lib; {
-     description = "Create books from MarkDown";
--    homepage = https://github.com/rust-lang-nursery/mdbook;
-+    homepage = "https://github.com/rust-lang-nursery/mdbook";
-     license = [ licenses.mpl20 ];
-     maintainers = [ maintainers.havvy ];
-     platforms = platforms.all;
+Creates a basic package for [phpactor](https://phpactor.github.io/phpactor/) using [composer2nix](https://github.com/svanderburg/composer2nix). `phpactor` is a completion, refactoring and introspection tool for PHP codebases and can be used e.g. with `deoplete-phpactor` like this:
+``` nix
+with import ./. { };
+
+let p = neovim.override {
+  configure.vam = {
+    knownPlugins = pkgs.vimPlugins;
+    pluginDictionaries = [
+      { name = "deoplete-nvim"; }
+      { name = "deoplete-phpactor"; }
+    ];
+  };
+  configure.customRC = ''
+    let g:deoplete#enable_at_startup = 1
+    let g:phpactorPhpBin = '${php}/bin/php'
+    let g:deoplete#auto_complete_delay=120
+    let &runtimepath.=',${phpPackages.phpactor}'
+  '';
+}; in
+  symlinkJoin {
+    name = "phptest";
+    paths = [ p ];
+    nativeBuildInputs = [ makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/nvim \
+        --prefix PATH : "${phpPackages.phpactor}/bin"
+    '';
+  }
+```
+Things to be fixed before merging:
+
+* `$out/bin` contains additional executables like `composer` that should be removed
+* Pin `phpactor` version in `pkgs/development/interpreters/php/packages/phpactor/composer.json` rather than using a wildcard.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83045
+base-commit: 9462109fb89391edd42d60bdcd61e70584355280
