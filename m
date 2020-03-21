@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Enable nvidia-optical-flow-sdk when building opencv4 with cuda
-Date: Sat, 21 Mar 2020 08:29:36 +0000
-Message-ID: <81922.rc395973796@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 08:37:07 +0000
+Message-ID: <81922.rc395974200@nixpkgs.nixlore.dev>
 In-Reply-To: <81922.rc395973484@nixpkgs.nixlore.dev>
 References: <81922@nixpkgs.nixlore.dev> <81922.rc395973484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81922#discussion_r395973796
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81922#discussion_r395974200
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://developer.nvidia.com/opticalflow-sdk";
 > +    license = licenses.unfree;
 
-Edited to add the comment for in case we add unfree stuff to the SDK.
+Fixed, good catch!
