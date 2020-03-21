@@ -1,33 +1,33 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "Reno Reckling" <exi@wthack.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] i3lock-fancy: Fix wrong path to mktemp
-Date: Sat, 21 Mar 2020 16:00:26 +0000
-Message-ID: <83083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] i3lock-fancy: Fix wrong path to mktemp
+Date: Sat, 21 Mar 2020 16:00:27 +0000
+Message-ID: <83083.patch.55fb13e5e119@nixpkgs.nixlore.dev>
+In-Reply-To: <83083@nixpkgs.nixlore.dev>
+References: <83083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83083/commits/55fb13e5e119d939a0dc88ed61512991b53a07dc
 X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 mktemp was not correctly replaced in this package. Leading to
 "command not found: mktemp" error.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83083
-base-commit: 267edd343fb19926cf22515f27c987a9ffd84ad0
+ pkgs/applications/window-managers/i3/lock-fancy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
+index 4ca69ce31b44..4017ed170368 100644
+--- a/pkgs/applications/window-managers/i3/lock-fancy.nix
++++ b/pkgs/applications/window-managers/i3/lock-fancy.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "00lqsvz1knb8iqy8lnkn3sf4c2c4nzb0smky63qf48m8za5aw9b1";
+   };
+   patchPhase = ''
+-    sed -i -e "s|(mktemp)|(${coreutils}/bin/mktemp)|" i3lock-fancy
++    sed -i -e "s|(mktemp|(${coreutils}/bin/mktemp|" i3lock-fancy
+     sed -i -e "s|'rm -f |'${coreutils}/bin/rm -f |" i3lock-fancy
+     sed -i -e "s|scrot -z |${scrot}/bin/scrot -z |" i3lock-fancy
+     sed -i -e "s|convert |${imagemagick.out}/bin/convert |" i3lock-fancy
