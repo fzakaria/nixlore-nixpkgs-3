@@ -1,62 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] fly: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:23 +0000
-Message-ID: <83099.patch.b49ca4818def@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] editorconfig-checker: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:24 +0000
+Message-ID: <83099.patch.6552397b674d@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/b49ca4818defaeb052cb21a7afc08a393a4c36e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/6552397b674dfcd3c9b757382f708e6d54f83b3a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/fly/default.nix            | 6 ++++--
+ .../development/tools/misc/editorconfig-checker/default.nix | 6 ++++--
  pkgs/top-level/all-packages.nix                             | 4 +++-
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/fly/default.nix b/pkgs/development/tools/continuous-integration/fly/default.nix
-index e5454796b7e4..4093e7e01728 100644
---- a/pkgs/development/tools/continuous-integration/fly/default.nix
-+++ b/pkgs/development/tools/continuous-integration/fly/default.nix
+diff --git a/pkgs/development/tools/misc/editorconfig-checker/default.nix b/pkgs/development/tools/misc/editorconfig-checker/default.nix
+index 88c43a8c42a5..335cd2f25247 100644
+--- a/pkgs/development/tools/misc/editorconfig-checker/default.nix
++++ b/pkgs/development/tools/misc/editorconfig-checker/default.nix
 @@ -1,4 +1,4 @@
--{ buildGoModule, fetchFromGitHub, lib, writeText }:
-+{ buildGoModule, fetchFromGitHub, stdenv, writeText, Security }:
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, stdenv, Security }:
  
  buildGoModule rec {
-   pname = "fly";
-@@ -20,6 +20,8 @@ buildGoModule rec {
-       -X github.com/concourse/concourse.Version=${version}
-   '';
+   pname = "editorconfig-checker";
+@@ -13,7 +13,9 @@ buildGoModule rec {
  
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
-+
-   # The fly.bash file included with this derivation can be replaced by a
-   # call to `fly completion bash` once the `completion` subcommand has
-   # made it into a release. Similarly, `fly completion zsh` will provide
-@@ -28,7 +30,7 @@ buildGoModule rec {
-     install -D -m 444 ${./fly.bash} $out/share/bash-completion/completions/fly
-   '';
+   modSha256 = "1iiv12ginb3ky739z7v8wf4z5lv24gmghbybs3lzay0kqn449n4x";
  
 -  meta = with lib; {
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
++
 +  meta = with stdenv.lib; {
-     description = "A command line interface to Concourse CI";
-     homepage = "https://concourse-ci.org";
-     license = licenses.asl20;
+     description = "A tool to verify that your files are in harmony with your .editorconfig";
+     homepage = "https://editorconfig-checker.github.io/";
+     license = licenses.mit;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6643f3456605..bd4a35736987 100644
+index bd4a35736987..9552565dbd54 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10274,7 +10274,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+@@ -10233,7 +10233,9 @@ in
  
--  fly = callPackage ../development/tools/continuous-integration/fly { };
-+  fly = callPackage ../development/tools/continuous-integration/fly {
+   drush = callPackage ../development/tools/misc/drush { };
+ 
+-  editorconfig-checker = callPackage ../development/tools/misc/editorconfig-checker { };
++  editorconfig-checker = callPackage ../development/tools/misc/editorconfig-checker {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   foreman = callPackage ../tools/system/foreman { };
-   goreman = callPackage ../tools/system/goreman { };
+   editorconfig-core-c = callPackage ../development/tools/misc/editorconfig-core-c { };
+ 
