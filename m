@@ -1,17 +1,24 @@
-From: "tsaeger" <tsaeger@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin regressions on hydra
-Date: Sat, 21 Mar 2020 16:43:24 +0000
-Message-ID: <82893.c602070589@nixpkgs.nixlore.dev>
-In-Reply-To: <82893@nixpkgs.nixlore.dev>
-References: <82893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.spyder: 4.0.1 -> 4.1.1 (and unbreak with Python3)
+Date: Sat, 21 Mar 2020 16:52:19 +0000
+Message-ID: <83038.rc396008453@nixpkgs.nixlore.dev>
+In-Reply-To: <83038.rc395969327@nixpkgs.nixlore.dev>
+References: <83038@nixpkgs.nixlore.dev> <83038.rc395969327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82893#issuecomment-602070589
-X-GitHub-Login: tsaeger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038#discussion_r396008453
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW - this fixed my go issues on darwin
+> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+> @@ -66,6 +68,7 @@ buildPythonPackage rec {
+>      license = licenses.mit;
+>      platforms = platforms.linux;
+>      maintainers = with maintainers; [ gebner ];
+> -    broken = true;
+> +    broken = isPy27;
+> +    # UnicodeEncodeError: 'ascii' codec can't encode character u'\u2014' in position 15: ordinal not in range(128)
 
-https://github.com/tsaeger/nixpkgs/commit/39386e9f81552720468acd0eb35becec863c0e37
+Disabled.
