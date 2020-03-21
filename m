@@ -1,39 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] buildah: 1.14.6 -> 1.14.7
-Date: Sat, 21 Mar 2020 20:53:08 +0000
-Message-ID: <83106.patch.0ea00213c749@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] chromiumDev: Add the missing setuptools dependency
+Date: Sat, 21 Mar 2020 20:53:09 +0000
+Message-ID: <83106.patch.d782c440aedd@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/0ea00213c74908c0cb0c955c9f2633bd1f3dda03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/d782c440aedd13c9191434cf7fdfb442559fc4fc
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/buildah/releases/tag/v1.14.7
+The build was failing with:
+```
+[1625/39505] ACTION //components/schema_org:generate_schema_org_code(//build/toolchain/linux:clang_x64)
+FAILED: gen/components/schema_org/schema_org_entity_names.h gen/components/schema_org/schema_org_entity_names.cc gen/components/schema_org/schema_org_property_configurations.h gen/components/schema_org/schema_org_property_configurations.cc gen/components/schema_org/schema_org_property_names.h gen/components/schema_org/schema_org_property_names.cc
+python ../../components/schema_org/generate_schema_org_code.py --schema-file ../../third_party/schema_org/schema.jsonld --output-dir gen/components/schema_org --templates templates/schema_org_entity_names.cc.tmpl templates/schema_org_entity_names.h.tmpl templates/schema_org_property_configurations.cc.tmpl templates/schema_org_property_configurations.h.tmpl templates/schema_org_property_names.cc.tmpl templates/schema_org_property_names.h.tmpl
+Traceback (most recent call last):
+  File "../../components/schema_org/generate_schema_org_code.py", line 22, in <module>
+    env = Environment(loader=PackageLoader('generate_schema_org_code', ''))
+  File "/build/chromium-83.0.4100.3/components/schema_org/../../third_party/jinja2/loaders.py", line 222, in __init__
+    from pkg_resources import DefaultProvider, ResourceManager, \
+ImportError: No module named pkg_resources
+```
 ---
- pkgs/development/tools/buildah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index 719aad17203a..80c2d3625a9a 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 6f14b2f00e48..78d99e9945f3 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -117,7 +117,7 @@ let
+       ninja which python2Packages.python perl pkgconfig
+       python2Packages.ply python2Packages.jinja2 nodejs
+       gnutar
+-    ];
++    ] ++ optional (versionAtLeast version "83") python2Packages.setuptools;
  
- buildGoPackage rec {
-   pname = "buildah";
--  version = "1.14.6";
-+  version = "1.14.7";
- 
-   src = fetchFromGitHub {
-     owner  = "containers";
-     repo   = "buildah";
-     rev    = "v${version}";
--    sha256 = "1sx4jl34l9djf115zv266qhz4sm1ndv0k0z49fbr3b6m7ll2mmlv";
-+    sha256 = "1nlmika4lw9qn10hh6scxypjfblm3a8gda6a0r8lnbd594as282l";
-   };
- 
-   outputs = [ "bin" "man" "out" ];
+     buildInputs = defaultDependencies ++ [
+       nspr nss systemd
