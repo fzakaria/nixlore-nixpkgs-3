@@ -1,62 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] echoip: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:19 +0000
-Message-ID: <83099.patch.ecec7dff61f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] caddy: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:20 +0000
+Message-ID: <83099.patch.e260f4861c5d@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ecec7dff61f0a6af1b6b8a7164ada42dd2ae1434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/e260f4861c5d5b034427eac98005f228a316d478
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/echoip/default.nix | 6 ++++--
+ pkgs/servers/caddy/default.nix  | 4 +++-
  pkgs/top-level/all-packages.nix | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
-index b3402933f9fe..ae6057c34697 100644
---- a/pkgs/servers/echoip/default.nix
-+++ b/pkgs/servers/echoip/default.nix
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index bcd4b7065b58..8b51e584e3ec 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
- buildGoModule {
-   pname = "echoip";
-@@ -13,6 +13,8 @@ buildGoModule {
- 
-   modSha256 = "025p891klwpid5fw4z39fimgfkwgkcwqpn5276hflzdp1hfv35ly";
+ buildGoModule rec {
+   pname = "caddy";
+@@ -16,6 +16,8 @@ buildGoModule rec {
+   };
+   modSha256 = "1gc0xvsihr4zp7hkrdfrplvzkaphz1y4q53rgwn2jhd8s98l57an";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   outputs = [ "out" "index" ];
- 
-   postInstall = ''
-@@ -20,7 +22,7 @@ buildGoModule {
-     cp $src/index.html $index/index.html
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     homepage = https://github.com/mpolden/echoip;
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ rvolosatovs ];
+   preBuild = ''
+     cat << EOF > caddy/main.go
+     package main
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b75b5c77884..abc4b8fbaa54 100644
+index abc4b8fbaa54..09506da906f4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19030,7 +19030,9 @@ in
+@@ -1400,7 +1400,9 @@ in
+     '';
+   });
  
-   eaglemode = callPackage ../applications/misc/eaglemode { };
- 
--  echoip = callPackage ../servers/echoip { };
-+  echoip = callPackage ../servers/echoip {
+-  caddy = callPackage ../servers/caddy { };
++  caddy = callPackage ../servers/caddy {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
+   caddy2 = callPackage ../servers/caddy/v2.nix { };
+   traefik = callPackage ../servers/traefik { };
  
-   eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse {
-     jdk = jdk11;
