@@ -1,42 +1,29 @@
-From: "Pascal Hertleif" <killercup@gmail.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tokei: 10.1.2 -> 11.0.0
-Date: Sat, 21 Mar 2020 15:02:16 +0000
-Message-ID: <83082.patch.bdddf3c07ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <83082@nixpkgs.nixlore.dev>
-References: <83082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo edit: 0.5.0 -> 0.6.0
+Date: Sat, 21 Mar 2020 15:05:39 +0000
+Message-ID: <83070.rc395999976@nixpkgs.nixlore.dev>
+In-Reply-To: <83070.rc395999518@nixpkgs.nixlore.dev>
+References: <83070@nixpkgs.nixlore.dev> <83070.rc395999518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83082/commits/bdddf3c07ff9858a5ac377b18034d16ecd9728ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83070#discussion_r395999976
 X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/tokei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+> @@ -4,25 +4,27 @@
+> [...]
+>  
+> -  cargoSha256 = "1zwkar914zyghky09lgk0s374m5d6yccn0m15bqlgxxyymg4b59y";
+> +  cargoSha256 = "0b06jsilj87rnr1qlarn29hnz0i9p455fdxg6nf6r2fli2xpv1f0";
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
+>  
+> +  checkPhase = false; # integration tests depend on changing cargo config
 
-diff --git a/pkgs/development/tools/misc/tokei/default.nix b/pkgs/development/tools/misc/tokei/default.nix
-index aaf6efc03aee..a06bf4f248ac 100644
---- a/pkgs/development/tools/misc/tokei/default.nix
-+++ b/pkgs/development/tools/misc/tokei/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tokei";
--  version = "10.1.2";
-+  version = "11.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "XAMPPRocky";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1h9vk30wdcjkf6wdv1xdiv94ln5ivwhmfhx5kwdvrxx8cci2m3yx";
-+    sha256 = "0as3knld6vlni2s347wgh4g1fg531ky23pg7wx5fzzy6gxl4rgi1";
-   };
- 
--  cargoSha256 = "11xf2vkhar4y0rb4blq3hk9xlw0ixnig88zzc72hcnkv2yamgkhi";
-+  cargoSha256 = "1f385gjym3mm1vsjvss3yq21ixnbjkrx705hp3spyhghffxi00q1";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [
-     libiconv darwin.apple_sdk.frameworks.Security
+Updated.
+
+Is this documented somewhere, btw? I only copied this from some other package (sccache, I think).
