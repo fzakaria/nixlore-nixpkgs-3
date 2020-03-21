@@ -1,22 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: Add metadata from lutris-unwrapped also to lutris
-Date: Fri, 20 Mar 2020 23:29:08 +0000
-Message-ID: <81107.rc395931017@nixpkgs.nixlore.dev>
-In-Reply-To: <81107.patch.b737ddbac4ba@nixpkgs.nixlore.dev>
-References: <81107@nixpkgs.nixlore.dev> <81107.patch.b737ddbac4ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
+Date: Sat, 21 Mar 2020 00:48:07 +0000
+Message-ID: <81079.rc395944128@nixpkgs.nixlore.dev>
+In-Reply-To: <81079.rc395930329@nixpkgs.nixlore.dev>
+References: <81079@nixpkgs.nixlore.dev> <81079.rc395930329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81107#discussion_r395931017
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r395944128
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lutris/chrootenv.nix b/pkgs/applications/misc/lutris/chrootenv.nix
-> @@ -113,5 +113,13 @@ in buildFHSUserEnv {
->      mkdir -p $out/share
->      ln -sf ${lutris-unwrapped}/share/applications $out/share
->      ln -sf ${lutris-unwrapped}/share/icons $out/share
-> +    ln -s $out/bin/lutris-${lutris-unwrapped.version} $out/bin/lutris
+> diff --git a/pkgs/desktops/gnome-3/extensions/text-translator/default.nix b/pkgs/desktops/gnome-3/extensions/text-translator/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A text translator extension for GNOME Shell";
+> +    license = licenses.unlicense;
+> +    maintainers = with maintainers; [ ericdallo ];
+> +    platforms = gnome3.gnome-shell.meta.platforms;
+> +    homepage = https://github.com/gufoe/text-translator;
 
-This is not a metadata change. Please move it to separate commit.
+Done @veprbl
