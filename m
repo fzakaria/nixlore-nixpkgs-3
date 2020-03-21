@@ -1,57 +1,54 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] kepubify: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:58 +0000
-Message-ID: <83099.patch.378de230c169@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] kubernetes-helm: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:59 +0000
+Message-ID: <83099.patch.8e2dd1164f38@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/378de230c169a3379223bd8ac21b63711829e463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/8e2dd1164f38b67847d5e56a496fb1a2f302aacc
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kepubify/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix      | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/helm/default.nix | 5 ++++-
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/kepubify/default.nix b/pkgs/tools/misc/kepubify/default.nix
-index 207492a89449..a7b7da451fb7 100644
---- a/pkgs/tools/misc/kepubify/default.nix
-+++ b/pkgs/tools/misc/kepubify/default.nix
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 88ca9b3da947..822df7656554 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildGoModule }:
-+{ stdenv, fetchFromGitHub, buildGoModule, Security }:
+-{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
++{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles, Security }:
  
  buildGoModule rec {
-   pname = "kepubify";
-@@ -15,9 +15,11 @@ buildGoModule rec {
+   pname = "helm";
+@@ -16,6 +16,9 @@ buildGoModule rec {
+   buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
  
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+   nativeBuildInputs = [ installShellFiles ];
++
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   subPackages = [ "." "covergen" "seriesmeta" ];
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "EPUB to KEPUB converter";
-     homepage = "https://pgaskin.net/kepubify";
-     license = licenses.mit;
+   postInstall = ''
+     $out/bin/helm completion bash > helm.bash
+     $out/bin/helm completion zsh > helm.zsh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcb0e12c63ec..53677e2b77cd 100644
+index 53677e2b77cd..cdf85a8e8cfe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20229,7 +20229,9 @@ in
+@@ -20318,7 +20318,9 @@ in
  
-   kega-fusion = pkgsi686Linux.callPackage ../misc/emulators/kega-fusion { };
+   linkerd = callPackage ../applications/networking/cluster/linkerd { };
  
--  kepubify = callPackage ../tools/misc/kepubify { };
-+  kepubify = callPackage ../tools/misc/kepubify {
+-  kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
++  kubernetes-helm = callPackage ../applications/networking/cluster/helm {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   kermit = callPackage ../tools/misc/kermit { };
+   kubetail = callPackage ../applications/networking/cluster/kubetail { } ;
  
