@@ -1,53 +1,56 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] linkerd: fix build on darwin
-Date: Sat, 21 Mar 2020 18:50:03 +0000
-Message-ID: <83099.patch.55fa7fd5856a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] lnd: fix build on darwin
+Date: Sat, 21 Mar 2020 18:50:04 +0000
+Message-ID: <83099.patch.d6950431b7c8@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/55fa7fd5856ab36332b0cc2d46e367a73b447fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/d6950431b7c878af009b8c47eceb2da507a64487
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/linkerd/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix                          | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/lnd.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix       | 1 +
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 8c0265d14914..d52b25c2e015 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
+diff --git a/pkgs/applications/blockchains/lnd.nix b/pkgs/applications/blockchains/lnd.nix
+index dd45746c8df5..4be19beedc39 100644
+--- a/pkgs/applications/blockchains/lnd.nix
++++ b/pkgs/applications/blockchains/lnd.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, buildGoModule }:
-+{ stdenv, fetchFromGitHub, buildGoModule, Security }:
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, stdenv, Security }:
  
- buildGoModule {
-   pname = "linkerd-unstablle";
-@@ -13,6 +13,8 @@ buildGoModule {
+ buildGoModule rec {
+   pname = "lnd";
+@@ -13,10 +13,12 @@ buildGoModule rec {
  
-   modSha256 = "0gahhywpcj16ww4l8s3wjwvavq24fpy258snhyf94ipy6lb797sl";
+   modSha256 = "1pvcvpiz6ck8xkgpypchrq9kgkik0jxd7f3jhihbgldsh4zaqiaq";
  
+-  meta = with lib; {
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   subPackages = [ "cli/cmd" ];
- 
-   meta = with stdenv.lib; {
++  meta = with stdenv.lib; {
+     description = "Lightning Network Daemon";
+     homepage = "https://github.com/lightningnetwork/lnd";
+-    license = lib.licenses.mit;
++    license = licenses.mit;
+     maintainers = with maintainers; [ cypherpunk2140 ];
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bedd21d2dd48..719b78825394 100644
+index 719b78825394..be3efb384686 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20322,7 +20322,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
+@@ -23099,6 +23099,7 @@ in
+ 
+   lnd = callPackage ../applications/blockchains/lnd.nix {
+     buildGoModule = buildGo112Module;
++    inherit (darwin.apple_sdk.frameworks) Security;
    };
  
--  linkerd = callPackage ../applications/networking/cluster/linkerd { };
-+  linkerd = callPackage ../applications/networking/cluster/linkerd {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   kubernetes-helm = callPackage ../applications/networking/cluster/helm {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   monero = callPackage ../applications/blockchains/monero {
