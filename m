@@ -1,61 +1,68 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] scry: build against crystal 0.31
-Date: Sat, 21 Mar 2020 05:26:51 +0000
-Message-ID: <83054.patch.4805be654d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ameba: 0.12.0 -> 0.12.1
+Date: Sat, 21 Mar 2020 05:26:52 +0000
+Message-ID: <83054.patch.61660a7aeba2@nixpkgs.nixlore.dev>
 In-Reply-To: <83054@nixpkgs.nixlore.dev>
 References: <83054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83054/commits/4805be654d282bc3a120ddca076d0133b2e80480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83054/commits/61660a7aeba2c7882539432a43e6880877090e93
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/scry/default.nix | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ pkgs/development/tools/ameba/default.nix | 36 +++++-------------------
+ 1 file changed, 7 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/tools/scry/default.nix b/pkgs/development/tools/scry/default.nix
-index 7bd3fa38332d..ed823896ad0f 100644
---- a/pkgs/development/tools/scry/default.nix
-+++ b/pkgs/development/tools/scry/default.nix
-@@ -1,6 +1,8 @@
--{ lib, fetchFromGitHub, crystal }:
-+{ lib, fetchFromGitHub, crystal_0_31, coreutils, shards, makeWrapper, which }:
+diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
+index 2f3ebcbed0a6..a2d829f85c28 100644
+--- a/pkgs/development/tools/ameba/default.nix
++++ b/pkgs/development/tools/ameba/default.nix
+@@ -1,38 +1,16 @@
+-{ stdenv, lib, fetchFromGitHub, crystal, shards }:
++{ stdenv, lib, fetchFromGitHub, crystal }:
  
--crystal.buildCrystalPackage rec {
-+let crystal = crystal_0_31;
-+
-+in crystal.buildCrystalPackage rec {
-   pname = "scry";
-   version = "0.8.1";
+-stdenv.mkDerivation rec {
++crystal.buildCrystalPackage rec {
+   pname = "ameba";
+-  version = "0.12.0";
++  version = "0.12.1";
  
-@@ -11,9 +13,27 @@ crystal.buildCrystalPackage rec {
-     sha256 = "0ii4k9l3dgm1c9lllc8ni9dar59lrxik0v9iz7gk3d6v62wwnq79";
+   src = fetchFromGitHub {
+-    owner  = "crystal-ameba";
+-    repo   = "ameba";
+-    rev    = "v${version}";
+-    sha256 = "0g68yijbm2j4ig536fwq49d1z7x2iv9kp4g3gjklf5zn1sbqhm12";
++    owner = "crystal-ameba";
++    repo = "ameba";
++    rev = "v${version}";
++    sha256 = "0c2j2qki0czkpsqxv75qg95pk9f0w4rqa5ln07rs4bj9dk2lrr3l";
    };
  
-+  # we are already testing for this, so we can ignore the failures
-+  postPatch = ''
-+    rm spec/scry/executable_spec.cr
-+  '';
-+
-+  format = "crystal";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-   shardsFile = ./shards.nix;
-+
-   crystalBinaries.scry.src = "src/scry.cr";
- 
-+  postFixup = ''
-+    wrapProgram $out/bin/scry \
-+      --prefix PATH : ${lib.makeBinPath [ crystal coreutils ]}
-+  '';
-+
-+  # the binary doesn't take any arguments, so this will hang
-+  doInstallCheck = false;
-+
-   meta = with lib; {
-     description = "Code analysis server for the Crystal programming language";
-     homepage = "https://github.com/crystal-lang-tools/scry";
+-  nativeBuildInputs = [ crystal shards ];
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    shards build --release
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 -t $out/bin bin/ameba
+-    runHook postInstall
+-  '';
+-
+-  doCheck = true;
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    crystal spec
+-    runHook postCheck
+-  '';
+-
+   meta = with stdenv.lib; {
+     description = "A static code analysis tool for Crystal";
+     homepage = "https://crystal-ameba.github.io";
