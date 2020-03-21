@@ -1,47 +1,81 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_066/100]_alt-ergo:_2.3.1_=E2=86=92_2.3.2?=
-Date: Sat, 21 Mar 2020 20:53:50 +0000
-Message-ID: <83106.patch.f4ff33cce69f@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] beast: drop
+Date: Sat, 21 Mar 2020 20:53:51 +0000
+Message-ID: <83106.patch.0195347f5f64@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/f4ff33cce69f0bf56206bf3ee2e1230565c089e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/0195347f5f645fff577a486f8d3ae25a87f6996f
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It depends on ton of cruft, has been broken for three years and upstream switched to electron 🙈
 ---
- pkgs/applications/science/logic/alt-ergo/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/beast/default.nix | 38 -----------------------
+ pkgs/top-level/all-packages.nix           |  5 ---
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/applications/audio/beast/default.nix
 
-diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
-index ad931c23d53c..e396f1c4a91a 100644
---- a/pkgs/applications/science/logic/alt-ergo/default.nix
-+++ b/pkgs/applications/science/logic/alt-ergo/default.nix
-@@ -2,12 +2,11 @@
+diff --git a/pkgs/applications/audio/beast/default.nix b/pkgs/applications/audio/beast/default.nix
+deleted file mode 100644
+index 29cecb169998..000000000000
+--- a/pkgs/applications/audio/beast/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ stdenv, fetchurl, zlib, guile, libart_lgpl, pkgconfig, intltool
+-, gtk2, glib, libogg, libvorbis, libgnomecanvas, gettext, perl }:
+-
+-stdenv.mkDerivation rec {
+-  name = "beast-0.7.1";
+-
+-  src = fetchurl {
+-    url = "https://ftp.gtk.org/pub/beast/v0.7/${name}.tar.bz2";
+-    sha256 = "0jyl1i1918rsn4296w07fsf6wx3clvad522m3bzgf8ms7gxivg5l";
+-  };
+-
+-  buildInputs =
+-    [ zlib guile libart_lgpl pkgconfig intltool gtk2 glib
+-      libogg libvorbis libgnomecanvas gettext
+-    ];
+-
+-  patchPhase = ''
+-    unset patchPhase; patchPhase
+-    sed 's=-DG_DISABLE_DEPRECATED==g' -i `find -type f` # the patches didn't remove all occurences
+-    sed 's=/bin/bash=/${stdenv.shell}=g' -i `find -type f`
+-    sed 's=/usr/bin/perl=/${perl}/bin/perl=g' -i `find -type f`
+-  '';
+-
+-  patches =
+-    [ (fetchurl {
+-        url = mirror://gentoo/distfiles/beast-0.7.1-guile-1.8.diff.bz2;
+-        sha256 = "dc5194deff4b0a0eec368a69090db682d0c3113044ce2c2ed017ddfec9d3814e";
+-      })
+-      ./patch.patch # patches taken from gentoo
+-    ];
+-
+-  meta = with stdenv.lib; {
+-    description = "A music composition and modular synthesis application";
+-    homepage = http://beast.gtk.org;
+-    license = with licenses; [ gpl2 lgpl21 ];
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13f65d7c1c7f..a34e5de61f33 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18514,11 +18514,6 @@ in
  
- let
-   pname = "alt-ergo";
--  version = "2.3.1";
-+  version = "2.3.2";
+   bb =  callPackage ../applications/misc/bb { };
  
-   src = fetchurl {
--    url    = "https://alt-ergo.ocamlpro.com/download_manager.php?target=${pname}-${version}.tar.gz";
--    name   = "${pname}-${version}.tar.gz";
--    sha256 = "124n836alqm13245hcnxixzc6a15rip919shfflvxqnl617mkmhg";
-+    url = "https://alt-ergo.ocamlpro.com/http/alt-ergo-${version}/alt-ergo-${version}.tar.gz";
-+    sha256 = "130hisjzkaslygipdaaqib92spzx9rapsd45dbh5ssczjn5qnhb9";
-   };
+-  beast = callPackage ../applications/audio/beast {
+-    inherit (gnome2) libgnomecanvas libart_lgpl;
+-    guile = guile_1_8;
+-  };
+-
+   bevelbar = callPackage ../applications/window-managers/bevelbar { };
  
-   preConfigure = "patchShebangs ./configure";
-@@ -20,7 +19,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
-   pname = "alt-ergo-lib";
-   inherit version src preConfigure nativeBuildInputs;
-   configureFlags = pname;
--  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex zarith ];
-+  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex stdlib-shims zarith ];
- }; in
- 
- let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
+   bibletime = libsForQt5.callPackage ../applications/misc/bibletime { };
