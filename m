@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catch2: 2.11.1 -> 2.11.3
-Date: Sat, 21 Mar 2020 06:40:12 +0000
-Message-ID: <83030.r378897221@nixpkgs.nixlore.dev>
-In-Reply-To: <83030@nixpkgs.nixlore.dev>
-References: <83030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 3.0.6 -> 3.0.7
+Date: Sat, 21 Mar 2020 06:41:14 +0000
+Message-ID: <83020.r378897275@nixpkgs.nixlore.dev>
+In-Reply-To: <83020@nixpkgs.nixlore.dev>
+References: <83020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83030#pullrequestreview-378897221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83020#pullrequestreview-378897275
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,15 @@ Approved.
 LGTM
 
 ```
-[9 built, 17 copied (46.0 MiB), 18.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83030
-7 package built:
-catch2 fcppt grip-search nuspell python37Packages.tiledb python38Packages.tiledb tiledb
+[5 built (2 failed), 2 copied (9.3 MiB), 3.2 MiB DL]
+error: build of '/nix/store/i4k4qd4kdxfmcza8mi2p1wkp6is5rjfl-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/83020
+1 package failed to build:
+ib-controller
+
+2 package built:
+run-scaled xpra
 ```
+failures are broken on master
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
