@@ -1,36 +1,72 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] bacula: 9.6.2 -> 9.6.3
-Date: Sat, 21 Mar 2020 20:52:59 +0000
-Message-ID: <83106.patch.c824f1ec1e42@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] notmuch: make emacs a separate output
+Date: Sat, 21 Mar 2020 20:53:00 +0000
+Message-ID: <83106.patch.d0dd8e6cca3f@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/c824f1ec1e425f0c5ad2080d4cf05d5ab9ff9b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/d0dd8e6cca3f4663373451b8f779cfd58a801107
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This puts all emacs-related binaries and code to a separate output,
+removing emacs from the runtime closure of neomutt.
 ---
- pkgs/tools/backup/bacula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2009.xml                | 8 +++++++-
+ .../networking/mailreaders/notmuch/default.nix            | 7 ++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
-index f40d54adfc85..a9fd2f19b897 100644
---- a/pkgs/tools/backup/bacula/default.nix
-+++ b/pkgs/tools/backup/bacula/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, sqlite, postgresql, zlib, acl, ncurses, openssl, readline }:
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 0d90d2b5f790..f875cef1cc34 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -215,7 +215,13 @@ environment.systemPackages = [
  
- stdenv.mkDerivation rec {
--  name = "bacula-9.6.2";
-+  name = "bacula-9.6.3";
+   <itemizedlist>
+    <listitem>
+-    <para />
++    <para>
++     The <package>notmuch</package> package move its emacs-related binaries and
++     emacs lisp files to a separate output. They're not part
++     of the default <literal>out<literal> output anymore - if you relied on the
++     <literal>notmuch-emacs-mua</literal> binary or the emacs lisp files, access them via
++     the <literal>notmuch.emacs</literal> output.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 4e31f2b99968..35e7a9be4277 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+     "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
+     "--infodir=${placeholder "info"}"
+   ] ++ optional (!withEmacs) "--without-emacs"
++    ++ optional (withEmacs) "--emacslispdir=${placeholder "emacs"}/share/emacs/site-lisp"
+     ++ optional (isNull ruby) "--without-ruby";
  
-   src = fetchurl {
-     url    = "mirror://sourceforge/bacula/${name}.tar.gz";
--    sha256 = "0hw7wvgh7ymyyar5diqjn9kflhcb8a9kjgz6phb0x9r06j8yahaw";
-+    sha256 = "02jvijwfw8nqrq61pyr5b9d5zjpmrsimkg6dq42rbd71g2k6a4zc";
-   };
+   # Notmuch doesn't use autoconf and consequently doesn't tag --bindir and
+@@ -67,7 +68,7 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "V=1" ];
  
-   buildInputs = [ postgresql sqlite zlib ncurses openssl readline ]
+ 
+-  outputs = [ "out" "man" "info" ];
++  outputs = [ "out" "man" "info" ] ++ stdenv.lib.optional withEmacs "emacs";
+ 
+   preCheck = let
+     test-database = fetchurl {
+@@ -86,6 +87,10 @@ stdenv.mkDerivation rec {
+ 
+   installTargets = [ "install" "install-man" "install-info" ];
+ 
++  postInstall = stdenv.lib.optionalString withEmacs ''
++    moveToOutput bin/notmuch-emacs-mua $emacs
++  '';
++
+   dontGzipMan = true; # already compressed
+ 
+   meta = {
