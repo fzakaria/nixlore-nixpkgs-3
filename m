@@ -1,33 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackage2nix: Restore arion-compose
-Date: Sat, 21 Mar 2020 00:39:31 +0000
-Message-ID: <83041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackage2nix: Restore arion-compose
+Date: Sat, 21 Mar 2020 00:39:32 +0000
+Message-ID: <83041.patch.77afaefd2dce@nixpkgs.nixlore.dev>
+In-Reply-To: <83041@nixpkgs.nixlore.dev>
+References: <83041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83041/commits/77afaefd2dcefc9bc42ba742fd4c8ad8f5c0b96c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#83040 rebased
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83041
-base-commit: e7d046cb287aca704673d695c23c00567787ce61
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f0717b3514f6..bce42b342a56 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2466,6 +2466,8 @@ package-maintainers:
+     - shakespeare
+   abbradar:
+     - Agda
++  roberth:
++    - arion-compose
+   cdepillabout:
+     - pretty-simple
+     - spago
+@@ -2860,7 +2862,6 @@ broken-packages:
+   - arguedit
+   - ariadne
+   - arion
+-  - arion-compose
+   - armada
+   - armor
+   - arpa
