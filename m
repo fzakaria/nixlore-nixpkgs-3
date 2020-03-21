@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x11docker: 6.5.0 -> 6.6.0
-Date: Sat, 21 Mar 2020 06:43:04 +0000
-Message-ID: <83055.r378897367@nixpkgs.nixlore.dev>
-In-Reply-To: <83055@nixpkgs.nixlore.dev>
-References: <83055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.spyder: 4.0.1 -> 4.1.1 (and unbreak with Python3)
+Date: Sat, 21 Mar 2020 07:10:56 +0000
+Message-ID: <83038.rc395969322@nixpkgs.nixlore.dev>
+In-Reply-To: <83038.patch.17ed2964d907@nixpkgs.nixlore.dev>
+References: <83038@nixpkgs.nixlore.dev> <83038.patch.17ed2964d907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83055#pullrequestreview-378897367
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038#discussion_r395969322
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+> @@ -47,6 +48,7 @@ buildPythonPackage rec {
+>      mkdir -p $out/share/icons
+>      cp spyder/images/spyder.svg $out/share/icons
+>      cp -r $desktopItem/share/applications/ $out/share
+> +    wrapProgram $out/bin/spyder* --prefix PYTHONPATH : "$PYTHONPATH"
 
-LGTM
-shows usage
-
-```
-[3 built, 5 copied (15.4 MiB), 3.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83055
-1 package built:
-x11docker
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+why?
