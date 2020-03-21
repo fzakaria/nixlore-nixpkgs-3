@@ -1,48 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clutter: 1.26.2 -> 1.26.4
-Date: Sat, 21 Mar 2020 09:20:13 +0000
-Message-ID: <83062.patch.e87f50a5e7c4@nixpkgs.nixlore.dev>
-In-Reply-To: <83062@nixpkgs.nixlore.dev>
-References: <83062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.openwrt-luci-rpc: init at 1.1.2
+Date: Sat, 21 Mar 2020 09:35:37 +0000
+Message-ID: <83063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83062/commits/e87f50a5e7c40261370b5689f81322377fc4e8ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83063
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/clutter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/clutter/default.nix b/pkgs/development/libraries/clutter/default.nix
-index 32e723671e8c..8a70a872b9ef 100644
---- a/pkgs/development/libraries/clutter/default.nix
-+++ b/pkgs/development/libraries/clutter/default.nix
-@@ -5,14 +5,14 @@
- 
- let
-   pname = "clutter";
--  version = "1.26.2";
-+  version = "1.26.4";
- in
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0mif1qnrpkgxi43h7pimim6w6zwywa16ixcliw0yjm9hk0a368z7";
-+    sha256 = "1rn4cd1an6a9dfda884aqpcwcgq8dgydpqvb19nmagw4b70zlj4b";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-       '';
- 
-     license = stdenv.lib.licenses.lgpl2Plus;
--    homepage = http://www.clutter-project.org/;
-+    homepage = "http://www.clutter-project.org/";
- 
-     maintainers = with stdenv.lib.maintainers; [ lethalman ];
-     platforms = stdenv.lib.platforms.mesaPlatforms;
+Currently home-assistant does not install extra components for [openwrt luci][hass-luci-component] because [openwrt-luci-rpc][openwrt-luci-rpc] hasn't yet been packaged yet. This means that it is missing from the output when [parse-requirements.py][parse-requirements] runs.
+
+Question: should I be running `parse-requirements.py` or is it run automatically at some point?
+
+[hass-luci-component]: https://github.com/NixOS/nixpkgs/blob/473366f5cabfbbc5ed1be4477c90ffe5b30e772c/pkgs/servers/home-assistant/component-packages.nix#L430
+[parse-requirements]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/home-assistant/parse-requirements.py
+[openwrt-luci-rpc]: https://github.com/fbradyirl/openwrt-luci-rpc
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83063
+base-commit: 473366f5cabfbbc5ed1be4477c90ffe5b30e772c
