@@ -1,47 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folks: 0.13.2 -> 0.14.0
-Date: Sat, 21 Mar 2020 16:00:28 +0000
-Message-ID: <83084.patch.81ed09a88dba@nixpkgs.nixlore.dev>
-In-Reply-To: <83084@nixpkgs.nixlore.dev>
-References: <83084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 12.8.0 -> 12.9.0
+Date: Sat, 21 Mar 2020 16:18:42 +0000
+Message-ID: <83085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83084/commits/81ed09a88dbafdd4e7bfa3d3001bea4801b5f545
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83085
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/folks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index 89b7938de1e4..ca66e03dfa4d 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "folks";
--  version = "0.13.2";
-+  version = "0.14.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0wq14yjs7m3axziy679a854vc7r7fj1l38p9jnyapb21vswdcqq2";
-+    sha256 = "1f9b52vmwnq7s51vj26w2618dn2ph5g12ibbkbyk6fvxcgd7iryn";
-   };
- 
-   mesonFlags = [
-@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A library that aggregates people from multiple sources to create metacontacts";
--    homepage = https://wiki.gnome.org/Projects/Folks;
-+    homepage = "https://wiki.gnome.org/Projects/Folks";
-     license = licenses.lgpl2Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.gnu ++ platforms.linux;  # arbitrary choice
+Bump to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bachp @zimbatm @globin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83085
+base-commit: 11315a3e2717f98b87c1c62b57c851d4e436e365
