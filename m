@@ -1,46 +1,23 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: No input devices available
-Date: Sat, 21 Mar 2020 18:27:50 +0000
-Message-ID: <80960.c602083754@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 20:49:36 +0000
+Message-ID: <80960.c602102898@nixpkgs.nixlore.dev>
 In-Reply-To: <80960@nixpkgs.nixlore.dev>
 References: <80960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80960#issuecomment-602083754
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80960#issuecomment-602102898
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse thanks to @Ma27 we were able to fix the culprit for me. Seems on my system were some leftovers within `$HOME/.config/systemd/user/` which led to
+@aanderse just one more thing: @calbrecht and I suspect some weird systemd-issue in his case. I'll try to make it reproducible during the next days (though I can't promise anything), but as we aren't sure what exactly caused (and fixed) this, I'd recommend to post the `pulseaudio`-log here after increasing the loglevel like this:
+
+``` nix
+{
+  hardware.pulseaudio.extraConfig = ''
+    set-log-level 4
+  '';
+}
 ```
-% systemctl --user status pulseaudio
-Unit pulseaudio.service could not be found.
-```
-and in the boot journal were entries like
-```
-% journalctl -b | grep pulseaudio
-Mar 19 14:32:54 tutnix systemd[1427]: pulseaudio.service: Failed to open /nix/store/c30jlj541x1vn87dvdswzmx7cq73fgkl-pulseaudio-13.0/lib/systemd/user/pulseaudio.service: No such file or directory
-Mar 19 14:32:54 tutnix systemd[1427]: pulseaudio.socket: Failed to open /nix/store/c30jlj541x1vn87dvdswzmx7cq73fgkl-pulseaudio-13.0/lib/systemd/user/pulseaudio.socket: No such file or directory
-```
-despite
-```
-% ls -la /etc/systemd/user/pulse*
-lrwxrwxrwx 1 root root   95 Jan  1  1970 /etc/systemd/user/pulseaudio.service -> /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.service
-lrwxrwxrwx 1 root root   94 Jan  1  1970 /etc/systemd/user/pulseaudio.socket -> /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.socket
-```
-After running `systemctl --user reenable pulseaudio` twice
-```
-% systemctl --user reenable pulseaudio.service
-Failed to reenable unit: Unit file /nix/store/c30jlj541x1vn87dvdswzmx7cq73fgkl-pulseaudio-13.0/lib/systemd/user/pulseaudio.service does not exist.
-% systemctl --user reenable pulseaudio.service      
-Removed ~/.config/systemd/user/default.target.wants/pulseaudio.service.
-Removed ~/.config/systemd/user/pulseaudio.service.
-Removed ~/.config/systemd/user/sockets.target.wants/pulseaudio.socket.
-Removed ~/.config/systemd/user/pulseaudio.socket.
-Created symlink ~/.config/systemd/user/default.target.wants/pulseaudio.service → /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.service.
-Created symlink ~/.config/systemd/user/pulseaudio.service → /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.service.
-Created symlink ~/.config/systemd/user/sockets.target.wants/pulseaudio.socket → /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.socket.
-Created symlink ~/.config/systemd/user/pulseaudio.socket → /nix/store/ckijn7gwv48431rps1k555apm5gqlzv4-pulseaudio-13.0/lib/systemd/user/pulseaudio.socket.
-```
-Now i guess the glibc failures were due to the fact that the older pulseaudio store path was present at the time of writing.
