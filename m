@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folks: 0.13.2 -> 0.14.0
-Date: Sat, 21 Mar 2020 19:47:20 +0000
-Message-ID: <83084.closed.1584820040@nixpkgs.nixlore.dev>
-In-Reply-To: <83084@nixpkgs.nixlore.dev>
-References: <83084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clutter: 1.26.2 -> 1.26.4
+Date: Sat, 21 Mar 2020 19:48:21 +0000
+Message-ID: <83062.closed.1584820101@nixpkgs.nixlore.dev>
+In-Reply-To: <83062@nixpkgs.nixlore.dev>
+References: <83062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83062
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
