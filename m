@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Enable nvidia-optical-flow-sdk when building opencv4 with cuda
-Date: Sat, 21 Mar 2020 04:31:07 +0000
-Message-ID: <81922.rc395960565@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 04:37:35 +0000
+Message-ID: <81922.rc395960882@nixpkgs.nixlore.dev>
 In-Reply-To: <81922.rc395923713@nixpkgs.nixlore.dev>
 References: <81922@nixpkgs.nixlore.dev> <81922.rc395923713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81922#discussion_r395960565
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81922#discussion_r395960882
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,12 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    # in contrib when generating the Python bindings:
 > +  patches = lib.optionals enableCuda [ ./cuda_opt_flow.patch];
 
-Sorry, I meant:
-```nix
-patches = lib.optional enableCuda ./cuda_opt_flow.patch;
-```
-Your fix:
-```nix
-patches = lib.optionals enableCuda [ ./cuda_opt_flow.patch ];
-```
-is also fine, of course.
+Changed it to the above
