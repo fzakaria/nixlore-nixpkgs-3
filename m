@@ -1,16 +1,17 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: enable multimedia support by default
-Date: Sat, 21 Mar 2020 18:32:27 +0000
-Message-ID: <82807.c602084296@nixpkgs.nixlore.dev>
-In-Reply-To: <82807@nixpkgs.nixlore.dev>
-References: <82807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcstar: init at 1.7.2 + perl package dependencies
+Date: Sat, 21 Mar 2020 18:49:05 +0000
+Message-ID: <83021.c602086309@nixpkgs.nixlore.dev>
+In-Reply-To: <83021@nixpkgs.nixlore.dev>
+References: <83021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82807#issuecomment-602084296
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83021#issuecomment-602086309
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it seems to have been introduced in 9.0.6, not this pull request https://github.com/NixOS/nixpkgs/issues/83096
-That means this pull request is still ready to merge.
+@symphorien I only made it fail selecting board games or music collection type so far... which type did you select?
+
+Edit: I investigated a bit and it seems the error happens because of a missing dependency perl-gtk2 which is not in nix yet... so I'll try to package that as well
