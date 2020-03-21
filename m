@@ -1,62 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] eksctl: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:25 +0000
-Message-ID: <83099.patch.da93b5a367ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] fluxctl: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:26 +0000
+Message-ID: <83099.patch.c8359c42e0d4@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/da93b5a367ecd08d56a38b8d66ff24fca5112c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/c8359c42e0d4996aa63f909c75aab118212fb205
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/eksctl/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix     | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/fluxctl/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                          | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 4c01383f8986..c700e4f397c7 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
+diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
+index 982add3d517f..75e097131ea8 100644
+--- a/pkgs/applications/networking/cluster/fluxctl/default.nix
++++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "eksctl";
+   pname = "fluxctl";
 @@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "0f8dlcp3q84fa5dnnzx4347ngb1raw1mxkcqpz2s3zq6d1kv0nvf";
+   modSha256 = "0ij5q31a0818nmqsdql1ii6rhq6nb0liplnw509qih8py7dk5xkg";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   subPackages = [ "cmd/eksctl" ];
+   subPackages = [ "cmd/fluxctl" ];
  
-   buildFlags = [ "-tags netgo" "-tags release" ];
-@@ -25,7 +27,7 @@ buildGoModule rec {
-     $out/bin/eksctl completion zsh > "$out/share/zsh/site-functions/_eksctl"
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "A CLI for Amazon EKS";
-     homepage = "https://github.com/weaveworks/eksctl";
-     license = licenses.asl20;
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9552565dbd54..3d5e05b79ea1 100644
+index 3d5e05b79ea1..3dcc312a635f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1750,7 +1750,9 @@ in
+@@ -20271,7 +20271,9 @@ in
  
-   eggdrop = callPackage ../tools/networking/eggdrop { };
+   k9s = callPackage ../applications/networking/cluster/k9s { };
  
--  eksctl = callPackage ../tools/admin/eksctl { };
-+  eksctl = callPackage ../tools/admin/eksctl {
+-  fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
++  fluxctl = callPackage ../applications/networking/cluster/fluxctl {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   elementary-xfce-icon-theme = callPackage ../data/icons/elementary-xfce-icon-theme { };
+   linkerd = callPackage ../applications/networking/cluster/linkerd { };
  
