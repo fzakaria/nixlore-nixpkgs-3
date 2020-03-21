@@ -1,451 +1,64 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ghc: 8.6.3-binary -> 8.6.5-binary
-Date: Sat, 21 Mar 2020 03:01:32 +0000
-Message-ID: <83048.patch.2a826e4c0eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ghc865Binary: aarch64 support
+Date: Sat, 21 Mar 2020 03:01:33 +0000
+Message-ID: <83048.patch.731b879a6d15@nixpkgs.nixlore.dev>
 In-Reply-To: <83048@nixpkgs.nixlore.dev>
 References: <83048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83048/commits/2a826e4c0eb037649002d4af35872fe6a0953fac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83048/commits/731b879a6d15b77c4a3548f031b7edf3dfa89c1d
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/ghc/8.6.3-binary.nix            | 172 -----------------
- .../compilers/ghc/8.6.5-binary.nix            | 173 ++++++++++++++++++
- pkgs/top-level/haskell-packages.nix           |  20 +-
- 3 files changed, 183 insertions(+), 182 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/8.6.3-binary.nix
- create mode 100644 pkgs/development/compilers/ghc/8.6.5-binary.nix
+ pkgs/development/compilers/ghc/8.6.5-binary.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.6.3-binary.nix b/pkgs/development/compilers/ghc/8.6.3-binary.nix
-deleted file mode 100644
-index fe576186b0e5..000000000000
---- a/pkgs/development/compilers/ghc/8.6.3-binary.nix
-+++ /dev/null
-@@ -1,172 +0,0 @@
--{ stdenv
--, fetchurl, perl, gcc
--, ncurses5, gmp, glibc, libiconv
--}:
--
--# Prebuilt only does native
--assert stdenv.targetPlatform == stdenv.hostPlatform;
--
--let
--  libPath = stdenv.lib.makeLibraryPath ([
--    ncurses5 gmp
--  ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
--
--  libEnvVar = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin "DY"
--    + "LD_LIBRARY_PATH";
--
--  glibcDynLinker = assert stdenv.isLinux;
--    if stdenv.hostPlatform.libc == "glibc" then
--       # Could be stdenv.cc.bintools.dynamicLinker, keeping as-is to avoid rebuild.
--       ''"$(cat $NIX_CC/nix-support/dynamic-linker)"''
--    else
--      "${stdenv.lib.getLib glibc}/lib/ld-linux*";
--
--in
--
--stdenv.mkDerivation rec {
--  version = "8.6.3";
--
--  name = "ghc-${version}-binary";
--
--  src = fetchurl ({
--    i686-linux = {
--      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-i386-deb8-linux.tar.xz";
--      sha256 = "0bw8a7fxcbskf93rb4m542ff66vrmx5i5kj77qx37cbhijx70w5m";
--    };
--    x86_64-linux = {
--      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-deb8-linux.tar.xz";
--      sha256 = "1m9gaga2pzi2cx5gvasg0rx1dlvr68gmi20l67652kag6xjsa719";
--    };
--    x86_64-darwin = {
--      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
--      sha256 = "1hbzk57v45176kxcx848p5jn5p1xbp2129ramkbzsk6plyhnkl3r";
--    };
--  }.${stdenv.hostPlatform.system}
--    or (throw "cannot bootstrap GHC on this platform"));
--
--  nativeBuildInputs = [ perl ];
--
--  # Cannot patchelf beforehand due to relative RPATHs that anticipate
--  # the final install location/
--  ${libEnvVar} = libPath;
--
--  postUnpack =
--    # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
--    # during linking
--    stdenv.lib.optionalString stdenv.isDarwin ''
--      export NIX_LDFLAGS+=" -no_dtrace_dof"
--      # not enough room in the object files for the full path to libiconv :(
--      for exe in $(find . -type f -executable); do
--        isScript $exe && continue
--        ln -fs ${libiconv}/lib/libiconv.dylib $(dirname $exe)/libiconv.dylib
--        install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.dylib -change /usr/local/lib/gcc/6/libgcc_s.1.dylib ${gcc.cc.lib}/lib/libgcc_s.1.dylib $exe
--      done
--    '' +
--
--    # Some scripts used during the build need to have their shebangs patched
--    ''
--      patchShebangs ghc-${version}/utils/
--      patchShebangs ghc-${version}/configure
--    '' +
--
--    # Strip is harmful, see also below. It's important that this happens
--    # first. The GHC Cabal build system makes use of strip by default and
--    # has hardcoded paths to /usr/bin/strip in many places. We replace
--    # those below, making them point to our dummy script.
--    ''
--      mkdir "$TMP/bin"
--      for i in strip; do
--        echo '#! ${stdenv.shell}' > "$TMP/bin/$i"
--        chmod +x "$TMP/bin/$i"
--      done
--      PATH="$TMP/bin:$PATH"
--    '' +
--    # We have to patch the GMP paths for the integer-gmp package.
--    ''
--      find . -name integer-gmp.buildinfo \
--          -exec sed -i "s@extra-lib-dirs: @extra-lib-dirs: ${gmp.out}/lib@" {} \;
--    '' + stdenv.lib.optionalString stdenv.isDarwin ''
--      find . -name base.buildinfo \
--          -exec sed -i "s@extra-lib-dirs: @extra-lib-dirs: ${libiconv}/lib@" {} \;
--    '' +
--    # Rename needed libraries and binaries, fix interpreter
--    stdenv.lib.optionalString stdenv.isLinux ''
--      find . -type f -perm -0100 -exec patchelf \
--          --replace-needed libncurses${stdenv.lib.optionalString stdenv.is64bit "w"}.so.5 libncurses.so \
--          --replace-needed libtinfo.so libtinfo.so.5 \
--          --interpreter ${glibcDynLinker} {} \;
--
--      sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
--      sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
--    '' +
--    # We're kludging a glibc bindist into working with non-glibc...
--    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
--    # to instead use `strdup` since musl doesn't provide __strdup
--    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
--    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
--    # Use objcopy magic to make the change:
--    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
--      find ./ghc-${version}/rts -name "libHSrts*.a" -exec ''${OBJCOPY:-objcopy} --redefine-sym __strdup=strdup {} \;
--    '';
--
--  configurePlatforms = [ ];
--  configureFlags = [
--    "--with-gmp-libraries=${stdenv.lib.getLib gmp}/lib"
--    "--with-gmp-includes=${stdenv.lib.getDev gmp}/include"
--  ] ++ stdenv.lib.optional stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"
--    ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-ld-override";
--
--  # Stripping combined with patchelf breaks the executables (they die
--  # with a segfault or the kernel even refuses the execve). (NIXPKGS-85)
--  dontStrip = true;
--
--  # No building is necessary, but calling make without flags ironically
--  # calls install-strip ...
--  dontBuild = true;
--
--  # On Linux, use patchelf to modify the executables so that they can
--  # find editline/gmp.
--  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
--    for p in $(find "$out" -type f -executable); do
--      if isELF "$p"; then
--        echo "Patchelfing $p"
--        patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
--      fi
--    done
--  '' + stdenv.lib.optionalString stdenv.isDarwin ''
--    # not enough room in the object files for the full path to libiconv :(
--    for exe in $(find "$out" -type f -executable); do
--      isScript $exe && continue
--      ln -fs ${libiconv}/lib/libiconv.dylib $(dirname $exe)/libiconv.dylib
--      install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.dylib -change /usr/local/lib/gcc/6/libgcc_s.1.dylib ${gcc.cc.lib}/lib/libgcc_s.1.dylib $exe
--    done
--
--    for file in $(find "$out" -name setup-config); do
--      substituteInPlace $file --replace /usr/bin/ranlib "$(type -P ranlib)"
--    done
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    unset ${libEnvVar}
--    # Sanity check, can ghc create executables?
--    cd $TMP
--    mkdir test-ghc; cd test-ghc
--    cat > main.hs << EOF
--      {-# LANGUAGE TemplateHaskell #-}
--      module Main where
--      main = putStrLn \$([|"yes"|])
--    EOF
--    $out/bin/ghc --make main.hs || exit 1
--    echo compilation ok
--    [ $(./main) == "yes" ]
--  '';
--
--  passthru = {
--    targetPrefix = "";
--    enableShared = true;
--  };
--
--  meta.license = stdenv.lib.licenses.bsd3;
--  meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
--}
 diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-new file mode 100644
-index 000000000000..dcce7f80281e
---- /dev/null
+index dcce7f80281e..97793d912895 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
 +++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
-@@ -0,0 +1,173 @@
-+{ stdenv
-+, fetchurl, perl, gcc
-+, ncurses5, gmp, glibc, libiconv
-+}:
-+
-+# Prebuilt only does native
-+assert stdenv.targetPlatform == stdenv.hostPlatform;
-+
-+let
-+  libPath = stdenv.lib.makeLibraryPath ([
-+    ncurses5 gmp
-+  ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
-+
-+  libEnvVar = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin "DY"
-+    + "LD_LIBRARY_PATH";
-+
-+  glibcDynLinker = assert stdenv.isLinux;
-+    if stdenv.hostPlatform.libc == "glibc" then
-+       # Could be stdenv.cc.bintools.dynamicLinker, keeping as-is to avoid rebuild.
-+       ''"$(cat $NIX_CC/nix-support/dynamic-linker)"''
-+    else
-+      "${stdenv.lib.getLib glibc}/lib/ld-linux*";
-+
-+in
-+
-+stdenv.mkDerivation rec {
-+  version = "8.6.5";
-+
-+  name = "ghc-${version}-binary";
-+
-+  # https://downloads.haskell.org/~ghc/8.6.5/
-+  src = fetchurl ({
-+    i686-linux = {
-+      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-i386-deb9-linux.tar.xz";
-+      sha256 = "1p2h29qghql19ajk755xa0yxkn85slbds8m9n5196ris743vkp8w";
-+    };
-+    x86_64-linux = {
-+      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-deb9-linux.tar.xz";
-+      sha256 = "1pqlx6rdjs2110g0y1i9f8x18lmdizibjqd15f5xahcz39hgaxdw";
-+    };
-+    x86_64-darwin = {
-+      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
-+      sha256 = "0s9188vhhgf23q3rjarwhbr524z6h2qga5xaaa2pma03sfqvvhfz";
-+    };
-+  }.${stdenv.hostPlatform.system}
-+    or (throw "cannot bootstrap GHC on this platform"));
-+
-+  nativeBuildInputs = [ perl ];
-+
-+  # Cannot patchelf beforehand due to relative RPATHs that anticipate
-+  # the final install location/
-+  ${libEnvVar} = libPath;
-+
-+  postUnpack =
-+    # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
-+    # during linking
-+    stdenv.lib.optionalString stdenv.isDarwin ''
-+      export NIX_LDFLAGS+=" -no_dtrace_dof"
-+      # not enough room in the object files for the full path to libiconv :(
-+      for exe in $(find . -type f -executable); do
-+        isScript $exe && continue
-+        ln -fs ${libiconv}/lib/libiconv.dylib $(dirname $exe)/libiconv.dylib
-+        install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.dylib -change /usr/local/lib/gcc/6/libgcc_s.1.dylib ${gcc.cc.lib}/lib/libgcc_s.1.dylib $exe
-+      done
-+    '' +
-+
-+    # Some scripts used during the build need to have their shebangs patched
-+    ''
-+      patchShebangs ghc-${version}/utils/
-+      patchShebangs ghc-${version}/configure
-+    '' +
-+
-+    # Strip is harmful, see also below. It's important that this happens
-+    # first. The GHC Cabal build system makes use of strip by default and
-+    # has hardcoded paths to /usr/bin/strip in many places. We replace
-+    # those below, making them point to our dummy script.
-+    ''
-+      mkdir "$TMP/bin"
-+      for i in strip; do
-+        echo '#! ${stdenv.shell}' > "$TMP/bin/$i"
-+        chmod +x "$TMP/bin/$i"
-+      done
-+      PATH="$TMP/bin:$PATH"
-+    '' +
-+    # We have to patch the GMP paths for the integer-gmp package.
-+    ''
-+      find . -name integer-gmp.buildinfo \
-+          -exec sed -i "s@extra-lib-dirs: @extra-lib-dirs: ${gmp.out}/lib@" {} \;
-+    '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+      find . -name base.buildinfo \
-+          -exec sed -i "s@extra-lib-dirs: @extra-lib-dirs: ${libiconv}/lib@" {} \;
-+    '' +
-+    # Rename needed libraries and binaries, fix interpreter
-+    stdenv.lib.optionalString stdenv.isLinux ''
-+      find . -type f -perm -0100 -exec patchelf \
-+          --replace-needed libncurses${stdenv.lib.optionalString stdenv.is64bit "w"}.so.5 libncurses.so \
-+          --replace-needed libtinfo.so libtinfo.so.5 \
-+          --interpreter ${glibcDynLinker} {} \;
-+
-+      sed -i "s|/usr/bin/perl|perl\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
-+      sed -i "s|/usr/bin/gcc|gcc\x00        |" ghc-${version}/ghc/stage2/build/tmp/ghc-stage2
-+    '' +
-+    # We're kludging a glibc bindist into working with non-glibc...
-+    # Here we patch up the use of `__strdup` (part of glibc binary ABI)
-+    # to instead use `strdup` since musl doesn't provide __strdup
-+    # (`__strdup` is defined to be an alias of `strdup` anyway[1]).
-+    # [1] http://refspecs.linuxbase.org/LSB_4.0.0/LSB-Core-generic/LSB-Core-generic/baselib---strdup-1.html
-+    # Use objcopy magic to make the change:
-+    stdenv.lib.optionalString stdenv.hostPlatform.isMusl ''
-+      find ./ghc-${version}/rts -name "libHSrts*.a" -exec ''${OBJCOPY:-objcopy} --redefine-sym __strdup=strdup {} \;
-+    '';
-+
-+  configurePlatforms = [ ];
-+  configureFlags = [
-+    "--with-gmp-libraries=${stdenv.lib.getLib gmp}/lib"
-+    "--with-gmp-includes=${stdenv.lib.getDev gmp}/include"
-+  ] ++ stdenv.lib.optional stdenv.isDarwin "--with-gcc=${./gcc-clang-wrapper.sh}"
-+    ++ stdenv.lib.optional stdenv.hostPlatform.isMusl "--disable-ld-override";
-+
-+  # Stripping combined with patchelf breaks the executables (they die
-+  # with a segfault or the kernel even refuses the execve). (NIXPKGS-85)
-+  dontStrip = true;
-+
-+  # No building is necessary, but calling make without flags ironically
-+  # calls install-strip ...
-+  dontBuild = true;
-+
-+  # On Linux, use patchelf to modify the executables so that they can
-+  # find editline/gmp.
-+  preFixup = stdenv.lib.optionalString stdenv.isLinux ''
-+    for p in $(find "$out" -type f -executable); do
-+      if isELF "$p"; then
-+        echo "Patchelfing $p"
-+        patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
-+      fi
-+    done
-+  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+    # not enough room in the object files for the full path to libiconv :(
-+    for exe in $(find "$out" -type f -executable); do
-+      isScript $exe && continue
-+      ln -fs ${libiconv}/lib/libiconv.dylib $(dirname $exe)/libiconv.dylib
-+      install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.dylib -change /usr/local/lib/gcc/6/libgcc_s.1.dylib ${gcc.cc.lib}/lib/libgcc_s.1.dylib $exe
-+    done
-+
-+    for file in $(find "$out" -name setup-config); do
-+      substituteInPlace $file --replace /usr/bin/ranlib "$(type -P ranlib)"
-+    done
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    unset ${libEnvVar}
-+    # Sanity check, can ghc create executables?
-+    cd $TMP
-+    mkdir test-ghc; cd test-ghc
-+    cat > main.hs << EOF
-+      {-# LANGUAGE TemplateHaskell #-}
-+      module Main where
-+      main = putStrLn \$([|"yes"|])
-+    EOF
-+    $out/bin/ghc --make main.hs || exit 1
-+    echo compilation ok
-+    [ $(./main) == "yes" ]
-+  '';
-+
-+  passthru = {
-+    targetPrefix = "";
-+    enableShared = true;
-+  };
-+
-+  meta.license = stdenv.lib.licenses.bsd3;
-+  meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
-+}
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 2d03b3ed8f44..052b84f269e6 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -4,7 +4,7 @@ let
-   # These are attributes in compiler and packages that don't support integer-simple.
-   integerSimpleExcludes = [
-     "ghc822Binary"
--    "ghc863Binary"
-+    "ghc865Binary"
-     "ghc844"
-     "ghcjs"
-     "ghcjs86"
-@@ -42,7 +42,7 @@ in {
+@@ -1,12 +1,15 @@
+ { stdenv
+ , fetchurl, perl, gcc
+ , ncurses5, gmp, glibc, libiconv
++, llvmPackages
+ }:
  
-     ghc822Binary = callPackage ../development/compilers/ghc/8.2.2-binary.nix { };
+ # Prebuilt only does native
+ assert stdenv.targetPlatform == stdenv.hostPlatform;
  
--    ghc863Binary = callPackage ../development/compilers/ghc/8.6.3-binary.nix { };
-+    ghc865Binary = callPackage ../development/compilers/ghc/8.6.5-binary.nix { };
+ let
++  useLLVM = !stdenv.targetPlatform.isx86;
++
+   libPath = stdenv.lib.makeLibraryPath ([
+     ncurses5 gmp
+   ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
+@@ -38,6 +41,10 @@ stdenv.mkDerivation rec {
+       url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-deb9-linux.tar.xz";
+       sha256 = "1pqlx6rdjs2110g0y1i9f8x18lmdizibjqd15f5xahcz39hgaxdw";
+     };
++    aarch64-linux = {
++      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-aarch64-ubuntu18.04-linux.tar.xz";
++      sha256 = "11n7l2a36i5vxzzp85la2555q4m34l747g0pnmd81cp46y85hlhq";
++    };
+     x86_64-darwin = {
+       url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
+       sha256 = "0s9188vhhgf23q3rjarwhbr524z6h2qga5xaaa2pma03sfqvvhfz";
+@@ -46,6 +53,7 @@ stdenv.mkDerivation rec {
+     or (throw "cannot bootstrap GHC on this platform"));
  
-     ghc844 = callPackage ../development/compilers/ghc/8.4.4.nix {
-       bootPkgs = packages.ghc822Binary;
-@@ -57,31 +57,31 @@ in {
-       llvmPackages = pkgs.llvmPackages_6;
-     };
-     ghc881 = callPackage ../development/compilers/ghc/8.8.1.nix {
--      bootPkgs = packages.ghc863Binary;
-+      bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_7;
-       llvmPackages = pkgs.llvmPackages_7;
-     };
-     ghc882 = callPackage ../development/compilers/ghc/8.8.2.nix {
--      bootPkgs = packages.ghc863Binary;
-+      bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_7;
-       llvmPackages = pkgs.llvmPackages_7;
-     };
-     ghc883 = callPackage ../development/compilers/ghc/8.8.3.nix {
--      bootPkgs = packages.ghc863Binary;
-+      bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_7;
-       llvmPackages = pkgs.llvmPackages_7;
-     };
-     ghc8101 = callPackage ../development/compilers/ghc/8.10.1.nix {
--      bootPkgs = packages.ghc863Binary;
-+      bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_9;
-       llvmPackages = pkgs.llvmPackages_9;
-     };
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
--      bootPkgs = packages.ghc863Binary;
-+      bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_6;
-       llvmPackages = pkgs.llvmPackages_6;
-@@ -117,9 +117,9 @@ in {
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.2.x.nix { };
-       packageSetConfig = bootstrapPackageSet;
-     };
--    ghc863Binary = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc863Binary;
--      ghc = bh.compiler.ghc863Binary;
-+    ghc865Binary = callPackage ../development/haskell-modules {
-+      buildHaskellPackages = bh.packages.ghc865Binary;
-+      ghc = bh.compiler.ghc865Binary;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.6.x.nix { };
-       packageSetConfig = bootstrapPackageSet;
-     };
+   nativeBuildInputs = [ perl ];
++  propagatedBuildInputs = stdenv.lib.optionals useLLVM [ llvmPackages.llvm ];
+ 
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+   # the final install location/
+@@ -169,5 +177,5 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta.license = stdenv.lib.licenses.bsd3;
+-  meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
++  meta.platforms = ["x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
+ }
