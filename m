@@ -1,53 +1,57 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] mautrix-whatsapp: fix build on darwin
-Date: Sat, 21 Mar 2020 18:50:05 +0000
-Message-ID: <83099.patch.b85ea945043d@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] minify: fix build on darwin
+Date: Sat, 21 Mar 2020 18:50:06 +0000
+Message-ID: <83099.patch.6e973c66a0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/b85ea945043d903bc125b01face450b426f23dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/6e973c66a0cfb9257cdc45cc935a1ab18f799107
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix           | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/web/minify/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix         | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 578f125ee2b5..b94eb00547aa 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
+diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
+index 3752519d0609..cd602317c70d 100644
+--- a/pkgs/development/web/minify/default.nix
++++ b/pkgs/development/web/minify/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, stdenv, Security }:
  
- buildGoModule {
-   pname = "mautrix-whatsapp-unstable";
-@@ -13,6 +13,8 @@ buildGoModule {
+ buildGoModule rec {
+   pname = "minify";
+@@ -13,9 +13,11 @@ buildGoModule rec {
  
-   modSha256 = "0ypj79rjwj5bls6aq2cz0d034dnv1sddl43iz51b4fl2bfv0drm9";
+   modSha256 = "09jk3mxf7n9wf1cgyiw9mhsr55fb12k399dmzhnib3vhd9xav15i";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     homepage = https://github.com/tulir/mautrix-whatsapp;
-     description = "Matrix <-> Whatsapp hybrid puppeting/relaybot bridge";
+   buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Minifiers for web formats";
+     license = licenses.mit;
+     homepage = "https://go.tacodewolff.nl/minify";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be3efb384686..c36d9404b9c4 100644
+index c36d9404b9c4..912c0126f8be 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4691,7 +4691,9 @@ in
+@@ -10571,7 +10571,9 @@ in
  
-   mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
+   mdl = callPackage ../development/tools/misc/mdl { };
  
--  mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp { };
-+  mautrix-whatsapp = callPackage ../servers/mautrix-whatsapp {
+-  minify = callPackage ../development/web/minify { };
++  minify = callPackage ../development/web/minify {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   mcfly = callPackage ../tools/misc/mcfly {
-     inherit (darwin.apple_sdk.frameworks) Security;
+   minizinc = callPackage ../development/tools/minizinc { };
+   minizincide = qt5.callPackage ../development/tools/minizinc/ide.nix { };
