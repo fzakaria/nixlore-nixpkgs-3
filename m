@@ -1,53 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] caddy: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:20 +0000
-Message-ID: <83099.patch.e260f4861c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] caddy2: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:21 +0000
+Message-ID: <83099.patch.5480f994e9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/e260f4861c5d5b034427eac98005f228a316d478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/5480f994e9fae7f53da1720de46844c2d56e37d4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/caddy/default.nix  | 4 +++-
+ pkgs/servers/caddy/v2.nix       | 4 +++-
  pkgs/top-level/all-packages.nix | 4 +++-
  2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
-index bcd4b7065b58..8b51e584e3ec 100644
---- a/pkgs/servers/caddy/default.nix
-+++ b/pkgs/servers/caddy/default.nix
+diff --git a/pkgs/servers/caddy/v2.nix b/pkgs/servers/caddy/v2.nix
+index c0b2134abded..7330388a7859 100644
+--- a/pkgs/servers/caddy/v2.nix
++++ b/pkgs/servers/caddy/v2.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+-{ stdenv, callPackage, buildGoModule, fetchFromGitHub }:
++{ stdenv, callPackage, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
    pname = "caddy";
 @@ -16,6 +16,8 @@ buildGoModule rec {
    };
-   modSha256 = "1gc0xvsihr4zp7hkrdfrplvzkaphz1y4q53rgwn2jhd8s98l57an";
+   modSha256 = "1sb8w6n84cpya2rjm0zm798kzf5vjpkr5440j1gfnnnr07jl2aqn";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   preBuild = ''
-     cat << EOF > caddy/main.go
-     package main
+   meta = with stdenv.lib; {
+     homepage = "https://caddyserver.com";
+     description = "Fast, cross-platform HTTP/2 web server with automatic HTTPS";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index abc4b8fbaa54..09506da906f4 100644
+index 09506da906f4..83d7248bee97 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1400,7 +1400,9 @@ in
-     '';
-   });
- 
--  caddy = callPackage ../servers/caddy { };
-+  caddy = callPackage ../servers/caddy {
+@@ -1403,7 +1403,9 @@ in
+   caddy = callPackage ../servers/caddy {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  caddy2 = callPackage ../servers/caddy/v2.nix { };
++  caddy2 = callPackage ../servers/caddy/v2.nix {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
-   caddy2 = callPackage ../servers/caddy/v2.nix { };
    traefik = callPackage ../servers/traefik { };
  
+   calamares = libsForQt5.callPackage ../tools/misc/calamares {
