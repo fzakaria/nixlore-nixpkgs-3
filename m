@@ -1,15 +1,36 @@
-From: "Ptival" <Ptival@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion in Haskell overlays for some packages
-Date: Sat, 21 Mar 2020 18:57:15 +0000
-Message-ID: <83098.c602087389@nixpkgs.nixlore.dev>
-In-Reply-To: <83098@nixpkgs.nixlore.dev>
-References: <83098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grafana: 6.7.0 -> 6.7.1
+Date: Sat, 21 Mar 2020 19:24:17 +0000
+Message-ID: <83102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-602087389
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83102
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this happened with commit 2645e1a1eb41742905394db9d7679a1bb3343eeb so I guess @madjar might know?
+###### Motivation for this change
+
+https://github.com/grafana/grafana/releases/tag/v6.7.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/83102)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83102
+base-commit: 1ff9d94f38c739b9d1e914651c1136f94749e159
