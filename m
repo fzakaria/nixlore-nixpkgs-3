@@ -1,192 +1,59 @@
-From: "Yves Fischer" <yvesf+git@xapek.org>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] qcad: init at 3.24.2.1 (#81209)
-Date: Sat, 21 Mar 2020 20:53:12 +0000
-Message-ID: <83106.patch.25c3d0da53ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] chromium: 80.0.3987.163 -> 81.0.4044.92
+Date: Sat, 21 Mar 2020 20:53:13 +0000
+Message-ID: <83106.patch.da832dd7d44e@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/25c3d0da53ffae6201e6333f763074d02b2d00e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/da832dd7d44e11f40aaa213f1a0ef02070c11a6c
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: zimbatm <zimbatm@zimbatm.com>
----
- maintainers/maintainer-list.nix               |  5 +
- .../misc/qcad/application-dir.patch           | 35 +++++++
- pkgs/applications/misc/qcad/default.nix       | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 134 insertions(+)
- create mode 100644 pkgs/applications/misc/qcad/application-dir.patch
- create mode 100644 pkgs/applications/misc/qcad/default.nix
+https://chromereleases.googleblog.com/2020/04/stable-channel-update-for-desktop_7.html
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3551ef849ed0..3bbeda150120 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8203,6 +8203,11 @@
-       fingerprint = "85F8 E850 F8F2 F823 F934  535B EC50 6589 9AEA AF4C";
-     }];
+This update includes 32 security fixes.
+
+CVEs:
+CVE-2020-6454 CVE-2020-6423 CVE-2020-6455 CVE-2020-6430 CVE-2020-6456
+CVE-2020-6431 CVE-2020-6432 CVE-2020-6433 CVE-2020-6434 CVE-2020-6435
+CVE-2020-6436 CVE-2020-6437 CVE-2020-6438 CVE-2020-6439 CVE-2020-6440
+CVE-2020-6441 CVE-2020-6442 CVE-2020-6443 CVE-2020-6444 CVE-2020-6445
+CVE-2020-6446 CVE-2020-6447 CVE-2020-6448
+---
+ pkgs/applications/networking/browsers/chromium/common.nix   | 3 ---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 78d99e9945f3..9f7583b1ef5c 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -149,9 +149,6 @@ let
+       #
+       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
+       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
+-    ] ++ optionals (versionRange "80" "81.0.4044.56") [
+-      # fix race condition in the interaction with pulseaudio
+-      (githubPatch "704dc99bd05a94eb61202e6127df94ddfd571e85" "0nzwzfwliwl0959j35l0gn94sbsnkghs3dh1b9ka278gi7q4648z")
+     ] ++ optionals (useVaapi) [
+       # source: https://aur.archlinux.org/cgit/aur.git/tree/vaapi-fix.patch?h=chromium-vaapi
+       ./patches/vaapi-fix.patch
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 7b44919043a8..c5f9d60122dc 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -11,8 +11,8 @@
+     version = "83.0.4100.3";
    };
-+  yvesf = {
-+    email = "yvesf+nix@xapek.org";
-+    github = "yvesf";
-+    name = "Yves Fischer";
-+  };
-   yvt = {
-     email = "i@yvt.jp";
-     github = "yvt";
-diff --git a/pkgs/applications/misc/qcad/application-dir.patch b/pkgs/applications/misc/qcad/application-dir.patch
-new file mode 100644
-index 000000000000..84782e1e7178
---- /dev/null
-+++ b/pkgs/applications/misc/qcad/application-dir.patch
-@@ -0,0 +1,35 @@
-+diff --git a/src/core/RS.cpp b/src/core/RS.cpp
-+index d8a135d6f..659795dbb 100644
-+--- a/src/core/RS.cpp
-++++ b/src/core/RS.cpp
-+@@ -151,7 +151,7 @@ QStringList RS::getDirectoryList(const QString& subDirectory) {
-+     dirList.append(appDir + "/../../../" + subDirectory);
-+     dirList.append(QDir::currentPath() + "/" + subDirectory);
-+ #else
-+-    dirList.append(appDir + "/" + subDirectory);
-++    dirList.append(appDir + "/../lib/" + subDirectory);
-+ #endif
-+ 
-+     /*
-+diff --git a/src/core/RSettings.cpp b/src/core/RSettings.cpp
-+index c6c31cbf5..c51b59ce6 100644
-+--- a/src/core/RSettings.cpp
-++++ b/src/core/RSettings.cpp
-+@@ -367,6 +367,8 @@ QString RSettings::getApplicationPath() {
-+         ret.cdUp();
-+     }
-+ 
-++    ret.cd("../lib");
-++
-+     return ret.path();
-+ }
-+ 
-+@@ -1268,7 +1270,7 @@ QString RSettings::getRevisionString() {
-+ }
-+ 
-+ QString RSettings::getReleaseDate() {
-+-    return __DATE__;
-++    return "";
-+ }
-+ 
-+ int RSettings::getSnapRange() {
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-new file mode 100644
-index 000000000000..4f046e34b189
---- /dev/null
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -0,0 +1,92 @@
-+{ boost
-+, fetchFromGitHub
-+, mkDerivationWith
-+, muparser
-+, pkgconfig
-+, qmake
-+, qt5
-+, stdenv
-+, libGLU
-+}:
-+
-+mkDerivationWith stdenv.mkDerivation rec {
-+  pname = "qcad";
-+  version = "3.24.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "qcad";
-+    repo = "qcad";
-+    rev = "v${version}";
-+    sha256 = "1g295gljq051x09f4d8k586bkg3vs8z22dn3rxj6xrm6803z8zw2";
-+  };
-+
-+  patches = [
-+    ./application-dir.patch
-+  ];
-+
-+  postPatch = ''
-+    mkdir src/3rdparty/qt-labs-qtscriptgenerator-${qt5.qtbase.version}
-+    cp \
-+      src/3rdparty/qt-labs-qtscriptgenerator-5.12.3/qt-labs-qtscriptgenerator-5.12.3.pro \
-+      src/3rdparty/qt-labs-qtscriptgenerator-${qt5.qtbase.version}/qt-labs-qtscriptgenerator-${qt5.qtbase.version}.pro
-+  '';
-+
-+  qmakeFlags = [
-+    "MUPARSER_DIR=${muparser}"
-+    "INSTALLROOT=$(out)"
-+    "BOOST_DIR=${boost.dev}"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm555 -t $out/bin release/qcad-bin
-+    install -Dm555 -t $out/lib release/libspatialindexnavel.so
-+    install -Dm555 -t $out/lib release/libqcadcore.so
-+    install -Dm555 -t $out/lib release/libqcadentity.so
-+    install -Dm555 -t $out/lib release/libqcadgrid.so
-+    install -Dm555 -t $out/lib release/libqcadsnap.so
-+    install -Dm555 -t $out/lib release/libqcadoperations.so
-+    install -Dm555 -t $out/lib release/libqcadstemmer.so
-+    install -Dm555 -t $out/lib release/libqcadspatialindex.so
-+    install -Dm555 -t $out/lib release/libqcadgui.so
-+    install -Dm555 -t $out/lib release/libqcadecmaapi.so
-+
-+    install -Dm444 -t $out/share/applications qcad.desktop
-+    install -Dm644 -t $out/share/pixmaps      scripts/qcad_icon.png
-+
-+    cp -r scripts $out/lib
-+    cp -r plugins $out/lib/plugins
-+    cp -r patterns $out/lib/patterns
-+
-+    install -Dm644 scripts/qcad_icon.svg $out/share/icons/hicolor/scalable/apps/qcad.svg
-+
-+    runHook postInstall
-+    '';
-+
-+  buildInputs = [
-+    boost
-+    muparser
-+    libGLU
-+    qt5.qtbase
-+    qt5.qtscript
-+    qt5.qtsvg
-+    qt5.qtxmlpatterns
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    qt5.qmake
-+    qt5.qttools
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "2D CAD package based on Qt";
-+    homepage = "https://qcad.org";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ yvesf ];
-+    platforms = qt5.qtbase.meta.platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9c72f2f069e6..e318a23f719d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21339,6 +21339,8 @@ in
-     guiSupport = false;
+   stable = {
+-    sha256 = "0ikk4cgz3jgjhyncsvlqvlc03y7jywjpa6v34fwsjxs88flyzpdn";
+-    sha256bin64 = "1ks0i6vdxbmixnfz2b128yf9hsk5pm9x2j17nm3xg3245k0z22xr";
+-    version = "80.0.3987.163";
++    sha256 = "0i0szd749ihb08rxnsmsbxq75b6x952wpk94jwc0ncv6gb83zkx2";
++    sha256bin64 = "1ig899cpahw1xfhdff5xj6w4k8jja5smxvrcbw6b0jcjmawdrf72";
++    version = "81.0.4044.92";
    };
- 
-+  qcad = libsForQt5.callPackage ../applications/misc/qcad { };
-+
-   qcomicbook = libsForQt5.callPackage ../applications/graphics/qcomicbook { };
- 
-   eiskaltdcpp = callPackage ../applications/networking/p2p/eiskaltdcpp {
+ }
