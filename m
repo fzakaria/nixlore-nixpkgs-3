@@ -1,41 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ansible package name contains wrong version
-Date: Sat, 21 Mar 2020 20:43:18 +0000
-Message-ID: <83105@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] razergenie: init at 0.8.1
+Date: Sat, 21 Mar 2020 20:52:44 +0000
+Message-ID: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83105
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-We have 4 ansible versions currently, but their package name is identical.
+###### Motivation for this change
+Add razergenie, a frontend for the openrazer daemon. To the best of my knowledge there is no openrazer frontend in nixpkgs at the moment, which renders nixos `hardware.openrazer` functionality almost useless. I also added myself as contributor and notified the RazerGenie maintainers here: https://github.com/z3ntu/RazerGenie/issues/70
 
-![Screenshot from 2020-03-21 21-41-18](https://user-images.githubusercontent.com/91113/77236202-c7e63d00-6bbc-11ea-96a3-310759f91fea.png)
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. https://nixos.org/nixos/packages.html?channel=nixpkgs-unstable&query=ansible
-
-**Expected behavior**
-package name should include the actual version
-
-**Metadata**
-unstable channel at 93144e0f4a5b21f561e4adda8a73d477d069b703
-
-not reproducible on stable 54a27fb2fc5fbd8927f9f6dc77fe1de1faa05266
-
-![Screenshot from 2020-03-21 21-44-14](https://user-images.githubusercontent.com/91113/77236254-3deaa400-6bbd-11ea-9545-640c9fb97d35.png)
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: ansible
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83105
+GitHub: https://github.com/NixOS/nixpkgs/pull/83106
+base-commit: 68e9ddacc2945893addf50f3721d6d530006dab6
