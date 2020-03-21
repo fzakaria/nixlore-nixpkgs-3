@@ -1,53 +1,57 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] fluxctl: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:26 +0000
-Message-ID: <83099.patch.c8359c42e0d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] frp: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:27 +0000
+Message-ID: <83099.patch.b1398870568b@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/c8359c42e0d4996aa63f909c75aab118212fb205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/b1398870568b51ff90c7540f572fa58dcd580ce8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/fluxctl/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix                          | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/frp/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix       | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/fluxctl/default.nix b/pkgs/applications/networking/cluster/fluxctl/default.nix
-index 982add3d517f..75e097131ea8 100644
---- a/pkgs/applications/networking/cluster/fluxctl/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxctl/default.nix
+diff --git a/pkgs/tools/networking/frp/default.nix b/pkgs/tools/networking/frp/default.nix
+index f44e2208646c..7323c914bfa1 100644
+--- a/pkgs/tools/networking/frp/default.nix
++++ b/pkgs/tools/networking/frp/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+-{ buildGoModule, lib, fetchFromGitHub }:
++{ buildGoModule, stdenv, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "fluxctl";
-@@ -13,6 +13,8 @@ buildGoModule rec {
+   pname = "frp";
+@@ -13,9 +13,11 @@ buildGoModule rec {
  
-   modSha256 = "0ij5q31a0818nmqsdql1ii6rhq6nb0liplnw509qih8py7dk5xkg";
+   modSha256 = "1v90w5grc0vjpcp0m56d73zi0qnbswgz1rcvcwrjfa3rwqhigbal";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   subPackages = [ "cmd/fluxctl" ];
+   subPackages = [ "cmd/frpc" "cmd/frps" ];
  
-   meta = with stdenv.lib; {
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Fast reverse proxy";
+     longDescription = ''
+       frp is a fast reverse proxy to help you expose a local server behind a
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d5e05b79ea1..3dcc312a635f 100644
+index 3dcc312a635f..cb3d41c89970 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20271,7 +20271,9 @@ in
+@@ -10289,7 +10289,9 @@ in
  
-   k9s = callPackage ../applications/networking/cluster/k9s { };
+   frame = callPackage ../development/libraries/frame { };
  
--  fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
-+  fluxctl = callPackage ../applications/networking/cluster/fluxctl {
+-  frp = callPackage ../tools/networking/frp { };
++  frp = callPackage ../tools/networking/frp {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   linkerd = callPackage ../applications/networking/cluster/linkerd { };
+   fsatrace = callPackage ../development/tools/misc/fsatrace { };
  
