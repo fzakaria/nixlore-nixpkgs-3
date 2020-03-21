@@ -1,18 +1,15 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Fri, 20 Mar 2020 21:36:53 +0000
-Message-ID: <77714.c601920949@nixpkgs.nixlore.dev>
-In-Reply-To: <77714@nixpkgs.nixlore.dev>
-References: <77714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
+Date: Sat, 21 Mar 2020 18:12:26 +0000
+Message-ID: <77982.c602081750@nixpkgs.nixlore.dev>
+In-Reply-To: <77982@nixpkgs.nixlore.dev>
+References: <77982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-601920949
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-602081750
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeesh, quite a few there. 
-
-How is this sort of breakage typically addressed? 
-Just a case-by-case investigation of the affected packages?
+bump
