@@ -1,29 +1,78 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "peelz" <LouisTakePILLz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmtrash: init at 1.13
-Date: Sat, 21 Mar 2020 08:14:20 +0000
-Message-ID: <83061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmtrash: init at 1.13
+Date: Sat, 21 Mar 2020 08:14:21 +0000
+Message-ID: <83061.patch.772202765ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <83061@nixpkgs.nixlore.dev>
+References: <83061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83061/commits/772202765ff381d72799f9098e4a0b1930922e84
 X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83061
-base-commit: 50281a823f220f74da8ea693955e60f7224cf4d9
+ pkgs/tools/misc/rmtrash/default.nix | 39 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/misc/rmtrash/default.nix
+
+diff --git a/pkgs/tools/misc/rmtrash/default.nix b/pkgs/tools/misc/rmtrash/default.nix
+new file mode 100644
+index 000000000000..073871b0f438
+--- /dev/null
++++ b/pkgs/tools/misc/rmtrash/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchFromGitHub, makeWrapper
++, trash-cli, coreutils, which, getopt }:
++
++stdenv.mkDerivation rec {
++  pname = "rmtrash";
++  version = "1.13";
++
++  src = fetchFromGitHub {
++    owner = "PhrozenByte";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "04a9c65wnkq1fj8qhdsdbps88xjbp7rn6p27y25v47kaysvrw01j";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    for f in rm{,dir}trash; do
++      install -D ./$f $out/bin/$f
++      wrapProgram $out/bin/$f \
++        --prefix PATH : ${lib.makeBinPath [ trash-cli coreutils which getopt ]}
++    done
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/PhrozenByte/rmtrash";
++    description = "trash-put made compatible with GNUs rm and rmdir";
++    longDescription = ''
++      Put files (and directories) in trash using the `trash-put` command in a
++      way that is, otherwise as `trash-put` itself, compatible to GNUs `rm`
++      and `rmdir`.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ peelz ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 014bb3e0b9a7..075f0cdf6b01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6276,6 +6276,8 @@ in
+ 
+   rlwrap = callPackage ../tools/misc/rlwrap { };
+ 
++  rmtrash = callPackage ../tools/misc/rmtrash { };
++
+   rockbox_utility = libsForQt5.callPackage ../tools/misc/rockbox-utility { };
+ 
+   rosegarden = libsForQt5.callPackage ../applications/audio/rosegarden { };
