@@ -1,36 +1,33 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] gnome-user-docs: 3.34.1 -> 3.36.1
-Date: Sat, 21 Mar 2020 20:53:48 +0000
-Message-ID: <83106.patch.c81c3177a190@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/gnome-remote-desktop: enable pipewire
+Date: Sat, 21 Mar 2020 20:53:49 +0000
+Message-ID: <83106.patch.94eb65a287d6@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/c81c3177a190fe34ea6c6b3420e4547606db4721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/94eb65a287d6f85bbed6c17f58d230852b6a862b
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need the pipewire service to actually use this.
+Tested with g-c-c Sharing.
 ---
- pkgs/data/documentation/gnome-user-docs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
-index a47ec9ea7909..07381a13e800 100644
---- a/pkgs/data/documentation/gnome-user-docs/default.nix
-+++ b/pkgs/data/documentation/gnome-user-docs/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix b/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
+index 4fbf726e724c..164a0a44f8c8 100644
+--- a/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
++++ b/nixos/modules/services/desktops/gnome3/gnome-remote-desktop.nix
+@@ -17,6 +17,8 @@ with lib;
  
- stdenv.mkDerivation rec {
-   pname = "gnome-user-docs";
--  version = "3.34.1";
-+  version = "3.36.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-user-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "11m9fv8k2hynrcgah4jvbm6yczg0s1ly302mipysbwpn6gbdkvf2";
-+    sha256 = "0vnwya5g7fg0jhdrg9drxnx83lhk8qa2nvcrmd1sdfanlz4qfhjf";
+   ###### implementation
+   config = mkIf config.services.gnome3.gnome-remote-desktop.enable {
++    services.pipewire.enable = true;
++
+     systemd.packages = [ pkgs.gnome3.gnome-remote-desktop ];
    };
- 
-   nativeBuildInputs = [
+ }
