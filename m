@@ -1,61 +1,58 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] imgproxy: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:50 +0000
-Message-ID: <83099.patch.ed310da73704@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] ipfs-cluster: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:51 +0000
+Message-ID: <83099.patch.6852ecdcf544@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ed310da7370474e65c1ced5037189be91ed06755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/6852ecdcf5448bae3c5a10e760a862dda1e5ce3b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/imgproxy/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix   | 4 +++-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/ipfs-cluster/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/imgproxy/default.nix b/pkgs/servers/imgproxy/default.nix
-index 4cdfddcff6f4..c7d0d910ac1e 100644
---- a/pkgs/servers/imgproxy/default.nix
-+++ b/pkgs/servers/imgproxy/default.nix
+diff --git a/pkgs/applications/networking/ipfs-cluster/default.nix b/pkgs/applications/networking/ipfs-cluster/default.nix
+index a214f222d566..9bf7faf51f3e 100644
+--- a/pkgs/applications/networking/ipfs-cluster/default.nix
++++ b/pkgs/applications/networking/ipfs-cluster/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, pkg-config, vips, gobject-introspection }:
-+{ stdenv, buildGoModule, fetchFromGitHub, pkg-config, vips, gobject-introspection, Security }:
+-{ stdenv, buildGoModule, fetchFromGitHub, fetchgx, gx-go }:
++{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "imgproxy";
-@@ -15,13 +15,14 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ gobject-introspection vips ];
-+  buildInputs = [ gobject-introspection vips ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
-   preBuild = ''
-     export CGO_LDFLAGS_ALLOW='-(s|w)'
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "Fast and secure on-the-fly image processing server written in Go";
-     homepage = "https://imgproxy.net";
-     license = licenses.mit;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd59172bbda6..dc004103a87f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15566,7 +15566,9 @@ in
-     theme-spring = callPackage ../servers/icingaweb2/theme-spring { };
+   pname = "ipfs-cluster";
+@@ -14,6 +14,8 @@ buildGoModule rec {
+     sha256 = "1jh6ynj50jd4w79widaqrgm3h3yz5h03vq0lbsx717a8d9073blh";
    };
  
--  imgproxy = callPackage ../servers/imgproxy { };
-+  imgproxy = callPackage ../servers/imgproxy {
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
++
+   meta = with stdenv.lib; {
+     description = "Allocate, replicate, and track Pins across a cluster of IPFS daemons";
+     homepage = https://cluster.ipfs.io/;
+@@ -22,4 +24,3 @@ buildGoModule rec {
+     maintainers = with maintainers; [ jglukasik ];
+   };
+ }
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc004103a87f..dc6aafba5ff3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4351,7 +4351,9 @@ in
+     buildGoModule = buildGo112Module;
+   };
+   ipfs-migrator = callPackage ../applications/networking/ipfs-migrator { };
+-  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster { };
++  ipfs-cluster = callPackage ../applications/networking/ipfs-cluster {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   ircdHybrid = callPackage ../servers/irc/ircd-hybrid { };
+   ipget = callPackage ../applications/networking/ipget { };
  
