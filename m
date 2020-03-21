@@ -1,69 +1,67 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pythonPackages.ipyvue: init at 1.3.1
-Date: Sat, 21 Mar 2020 20:53:22 +0000
-Message-ID: <83106.patch.2e231d51ec75@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] pythonPackages.ipyvuetify: init at 1.2.2
+Date: Sat, 21 Mar 2020 20:53:23 +0000
+Message-ID: <83106.patch.0261e874d6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/2e231d51ec75bf12ba83db8a0074bb539ceff1b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/0261e874d6f5c510b1dc63d450fe64ac3cbedcc6
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipyvue/default.nix         | 31 +++++++++++++++++++
+ .../python-modules/ipyvuetify/default.nix     | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipyvue/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipyvuetify/default.nix
 
-diff --git a/pkgs/development/python-modules/ipyvue/default.nix b/pkgs/development/python-modules/ipyvue/default.nix
+diff --git a/pkgs/development/python-modules/ipyvuetify/default.nix b/pkgs/development/python-modules/ipyvuetify/default.nix
 new file mode 100644
-index 000000000000..2b03fd368d92
+index 000000000000..dc9df34c0d01
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipyvue/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/ipyvuetify/default.nix
+@@ -0,0 +1,29 @@
 +{ lib
-+, isPy27
 +, buildPythonPackage
 +, fetchPypi
 +  # Python Inputs
-+, ipywidgets
++, ipyvue
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipyvue";
-+  version = "1.3.1";
++  pname = "ipyvuetify";
++  version = "1.2.2";
 +
-+  disabled = isPy27;
-+
++  # GitHub version tries to run npm (Node JS)
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "01kp7d8iyz04d0m4njhv8rg72daqmgd93bdljwyffzxg71pwq92a";
++    sha256 = "0vg3sdkdhba917xs6gyzwpp10gi2gszihf45cw2llwsfgb7kpfw8";
 +  };
 +
-+  propagatedBuildInputs = [ ipywidgets ];
++  propagatedBuildInputs = [ ipyvue ];
 +
-+  doCheck = false;  # No tests in package or GitHub
-+  pythonImportsCheck = [ "ipyvue" ];
++  doCheck = false;  # no tests on PyPi/GitHub
++  pythonImportsCheck = [ "ipyvuetify" ];
 +
 +  meta = with lib; {
-+    description = "Jupyter widgets base for Vue libraries.";
++    description = "Jupyter widgets based on Vuetify UI Components.";
 +    homepage = "https://github.com/mariobuikhuizen/ipyvuetify";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ drewrisinger ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e68d50b48c3e..c3eb4df28f2d 100644
+index c3eb4df28f2d..7f20f3ddba63 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4046,6 +4046,8 @@ in {
+@@ -4048,6 +4048,8 @@ in {
  
-   ipython_genutils = callPackage ../development/python-modules/ipython_genutils { };
+   ipyvue = callPackage ../development/python-modules/ipyvue { };
  
-+  ipyvue = callPackage ../development/python-modules/ipyvue { };
++  ipyvuetify = callPackage ../development/python-modules/ipyvuetify { };
 +
    ipywidgets = callPackage ../development/python-modules/ipywidgets { };
  
