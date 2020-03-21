@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytcc: 1.8.2 -> 1.8.3
-Date: Sat, 21 Mar 2020 06:11:09 +0000
-Message-ID: <83056.patch.e21f749fe9a5@nixpkgs.nixlore.dev>
-In-Reply-To: <83056@nixpkgs.nixlore.dev>
-References: <83056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] androidStudioPackages.beta: 4.0.0.11 -> 4.0.0.12
+Date: Sat, 21 Mar 2020 06:11:11 +0000
+Message-ID: <83057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83056/commits/e21f749fe9a5195ddb6d8c4dc213c6c70256d5e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83057
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ytcc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
-index 4675dac5f47f..f5086e15436e 100644
---- a/pkgs/tools/networking/ytcc/default.nix
-+++ b/pkgs/tools/networking/ytcc/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "ytcc";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "woefe";
-     repo = "ytcc";
-     rev = "v${version}";
--    sha256 = "0a4gxdan3aivbpkxw9cv1bgl7rfrwdii12d096dx06zlymb27gqs";
-+    sha256 = "0993vqbsqcnxgv5l3il432i4sqzp8ns69rnsgww872vpb4bp3cg8";
-   };
- 
-   nativeBuildInputs = [ gettext ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83057
+base-commit: 4755186bb44b56747646177918feec18cdb5389e
