@@ -1,53 +1,63 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] berglas: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:08 +0000
-Message-ID: <83099.patch.91aacecb693d@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] clair: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:09 +0000
+Message-ID: <83099.patch.b47c4218bb6e@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/91aacecb693d56c2ec2de13029c3da15d6bb8dff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/b47c4218bb6eeb52c177c7cb4a5025fea8889ed4
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/berglas/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/clair/default.nix | 8 +++++---
+ pkgs/top-level/all-packages.nix    | 4 +++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
-index c1c46da41b75..d088184f7a17 100644
---- a/pkgs/tools/admin/berglas/default.nix
-+++ b/pkgs/tools/admin/berglas/default.nix
+diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
+index 3f4d00736ad9..a12b8abe1206 100644
+--- a/pkgs/tools/admin/clair/default.nix
++++ b/pkgs/tools/admin/clair/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+-{ lib, buildGoModule, fetchFromGitHub, makeWrapper, rpm, xz }:
++{ stdenv, buildGoModule, fetchFromGitHub, makeWrapper, rpm, xz, Security }:
  
  buildGoModule rec {
-   pname = "berglas";
-@@ -13,6 +13,8 @@ buildGoModule rec {
+   pname = "clair";
+@@ -13,14 +13,16 @@ buildGoModule rec {
  
-   modSha256 = "0m2bqx102lf6nihdjbl8a08xcwi80rawvh91j1cav0njm9w5vmmm";
+   modSha256 = "0rgkrid58kji39nlmiii95r8shbzr6dwalj5m7qwxy5w1rcaljr5";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     description = "A tool for managing secrets on Google Cloud";
-     homepage = "https://github.com/GoogleCloudPlatform/berglas";
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/clair \
+-      --prefix PATH : "${lib.makeBinPath [ rpm xz ]}"
++      --prefix PATH : "${stdenv.lib.makeBinPath [ rpm xz ]}"
+   '';
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Vulnerability Static Analysis for Containers";
+     homepage = "https://github.com/quay/clair";
+     license = licenses.asl20;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 50e917c05de3..59b92a374471 100644
+index 59b92a374471..27c8314abdef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -769,7 +769,9 @@ in
+@@ -856,7 +856,9 @@ in
+     withDriver = false;
+   };
  
-   awless = callPackage ../tools/virtualization/awless { };
- 
--  berglas = callPackage ../tools/admin/berglas/default.nix { };
-+  berglas = callPackage ../tools/admin/berglas/default.nix {
+-  clair = callPackage ../tools/admin/clair { };
++  clair = callPackage ../tools/admin/clair {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   brakeman = callPackage ../development/tools/analysis/brakeman { };
+   cloud-sql-proxy = callPackage ../tools/misc/cloud-sql-proxy { };
  
