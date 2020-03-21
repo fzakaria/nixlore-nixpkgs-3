@@ -1,19 +1,15 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simutrans: 120.2.2 -> 120.4.1
-Date: Sat, 21 Mar 2020 09:41:21 +0000
-Message-ID: <83022.c602020101@nixpkgs.nixlore.dev>
-In-Reply-To: <83022@nixpkgs.nixlore.dev>
-References: <83022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2: 2.20.2 -> unstable-2020-03-20
+Date: Sat, 21 Mar 2020 10:36:27 +0000
+Message-ID: <82650.c602024946@nixpkgs.nixlore.dev>
+In-Reply-To: <82650@nixpkgs.nixlore.dev>
+References: <82650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83022#issuecomment-602020101
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82650#issuecomment-602024946
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is getting confusing. I removed my `~/.simutrans` directory, but running `result/bin/simutrans` still works for me.
-
-The startup script always sets `use_workdir`, so I do not understand why the work directory is `/nix/store/1vic2mmap93ahpmq5h957ddi3abwjmi1-simutrans-120.4.1/bin/` in your log.
-
-Can you post the content of `/nix/store/rhfdrmv5z8w1gy7dzwbpmqwx14yg6p74-simutrans-120.4.1/bin/simutrans`? What hapens if you run that? How are you building simutrans? `nix-build . -A simutrans` ?
+I upped the version again, because of https://github.com/grame-cncm/faust/issues/419.
