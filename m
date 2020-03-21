@@ -1,53 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] coredns: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:10 +0000
-Message-ID: <83099.patch.36ae531bc2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] corerad: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:11 +0000
+Message-ID: <83099.patch.5b6342e8af82@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/36ae531bc2e3d7266f3748e8911d0b0866e36393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/5b6342e8af8242e04a77060ca964dba29d263022
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/coredns/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix      | 4 +++-
+ pkgs/tools/networking/corerad/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index 017842f39dc1..8388968298ef 100644
---- a/pkgs/servers/dns/coredns/default.nix
-+++ b/pkgs/servers/dns/coredns/default.nix
+diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
+index 96798c1c17e9..0cfaddcf06ae 100644
+--- a/pkgs/tools/networking/corerad/default.nix
++++ b/pkgs/tools/networking/corerad/default.nix
 @@ -1,4 +1,4 @@
 -{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "coredns";
-@@ -15,6 +15,8 @@ buildGoModule rec {
+   pname = "corerad";
+@@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "0wlffk6wkcyn2lphw2vmdsmzag0wxljcxrvm7sv3i124x2x3yvy4";
+   modSha256 = "0vbbpndqwwz1mc59j7liaayxaj53cs8s3javgj3pvhkn4vp65p7c";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     homepage = "https://coredns.io";
-     description = "A DNS server that runs middleware";
+   buildFlagsArray = ''
+     -ldflags=
+     -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1583280117
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27c8314abdef..213585553349 100644
+index 213585553349..8a29f7f8375e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16347,7 +16347,9 @@ in
+@@ -16351,7 +16351,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
  
-   conntrack-tools = callPackage ../os-specific/linux/conntrack-tools { };
- 
--  coredns = callPackage ../servers/dns/coredns { };
-+  coredns = callPackage ../servers/dns/coredns {
+-  corerad = callPackage ../tools/networking/corerad { };
++  corerad = callPackage ../tools/networking/corerad {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   corerad = callPackage ../tools/networking/corerad { };
+   cpufrequtils = callPackage ../os-specific/linux/cpufrequtils { };
  
