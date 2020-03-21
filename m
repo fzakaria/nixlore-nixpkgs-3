@@ -1,55 +1,56 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] age: fix build on darwin
-Date: Sat, 21 Mar 2020 18:48:44 +0000
-Message-ID: <83099.patch.7db50540230a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] aerc: fix build on darwin
+Date: Sat, 21 Mar 2020 18:48:45 +0000
+Message-ID: <83099.patch.7449323baf9d@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/7db50540230a09982938ee86de5f3a9cd6f09e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/7449323baf9d2fb97f4248c27a4975d3a494122d
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/age/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix     | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mailreaders/aerc/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix                           | 4 +++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
-index bde597ba9f30..0448faf53b76 100644
---- a/pkgs/tools/security/age/default.nix
-+++ b/pkgs/tools/security/age/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+diff --git a/pkgs/applications/networking/mailreaders/aerc/default.nix b/pkgs/applications/networking/mailreaders/aerc/default.nix
+index 7b24ed93406e..e0f98208e7ab 100644
+--- a/pkgs/applications/networking/mailreaders/aerc/default.nix
++++ b/pkgs/applications/networking/mailreaders/aerc/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, buildGoModule, fetchurl
+ , go, ncurses, notmuch, scdoc
+-, python3, perl, w3m, dante
++, python3, perl, w3m, dante, Security
+ }:
  
- buildGoModule rec {
-   pname = "age";
-@@ -18,7 +18,9 @@ buildGoModule rec {
-     sha256 = "1n1ww8yjw0mg00dvnfmggww9kwp1hls0a85iv6vx9k89mzv8mdrq";
-   };
+ let
+@@ -29,7 +29,8 @@ in buildGoModule rec {
+     python3.pkgs.colorama
+   ];
  
--  meta = with lib; {
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
-+
-+  meta = with stdenv.lib; {
-     homepage = "https://age-encryption.org/";
-     description = "Modern encryption tool with small explicit keys";
-     license = licenses.bsd3;
+-  buildInputs = [ python3 notmuch ];
++  buildInputs = [ python3 notmuch ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
+ 
+   GOFLAGS="-tags=notmuch";
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 014bb3e0b9a7..b5d1934dbb93 100644
+index b5d1934dbb93..6d3b03780ddf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2614,7 +2614,9 @@ in
-     caps2esc = callPackage ../tools/inputmethods/interception-tools/caps2esc.nix { };
-   };
+@@ -553,7 +553,9 @@ in
+     wxGTK = wxGTK30;
+   } // (config.aegisub or {}));
  
--  age = callPackage ../tools/security/age { };
-+  age = callPackage ../tools/security/age {
+-  aerc = callPackage ../applications/networking/mailreaders/aerc { };
++  aerc = callPackage ../applications/networking/mailreaders/aerc {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   brotli = callPackage ../tools/compression/brotli { };
+   aerospike = callPackage ../servers/nosql/aerospike { };
  
