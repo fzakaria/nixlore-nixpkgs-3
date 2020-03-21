@@ -1,53 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] corerad: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:11 +0000
-Message-ID: <83099.patch.5b6342e8af82@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] dnsproxy: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:12 +0000
+Message-ID: <83099.patch.59bc2841b4b9@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/5b6342e8af8242e04a77060ca964dba29d263022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/59bc2841b4b960cacc558d40e25ad58414df38f3
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/corerad/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix           | 4 +++-
+ pkgs/tools/networking/dnsproxy/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix            | 4 +++-
  2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-index 96798c1c17e9..0cfaddcf06ae 100644
---- a/pkgs/tools/networking/corerad/default.nix
-+++ b/pkgs/tools/networking/corerad/default.nix
+diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
+index 8296600cf3d3..89173e7b4277 100644
+--- a/pkgs/tools/networking/dnsproxy/default.nix
++++ b/pkgs/tools/networking/dnsproxy/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, Security }:
+-{ stdenv, fetchFromGitHub, buildGoModule }:
++{ stdenv, fetchFromGitHub, buildGoModule, Security }:
  
  buildGoModule rec {
-   pname = "corerad";
+   pname = "dnsproxy";
 @@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "0vbbpndqwwz1mc59j7liaayxaj53cs8s3javgj3pvhkn4vp65p7c";
+   modSha256 = "0r5ybr4gpcdsldk12b0d4xiih6ckwnqkfwy89c97prv24v14zysv";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   buildFlagsArray = ''
-     -ldflags=
-     -X github.com/mdlayher/corerad/internal/build.linkTimestamp=1583280117
+   meta = with stdenv.lib; {
+     description = "Simple DNS proxy with DoH, DoT, and DNSCrypt support";
+     homepage = "https://github.com/AdguardTeam/dnsproxy";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 213585553349..8a29f7f8375e 100644
+index 8a29f7f8375e..83307c25f77d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16351,7 +16351,9 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -2872,7 +2872,9 @@ in
  
--  corerad = callPackage ../tools/networking/corerad { };
-+  corerad = callPackage ../tools/networking/corerad {
+   dnsmasq = callPackage ../tools/networking/dnsmasq { };
+ 
+-  dnsproxy = callPackage ../tools/networking/dnsproxy { };
++  dnsproxy = callPackage ../tools/networking/dnsproxy {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   cpufrequtils = callPackage ../os-specific/linux/cpufrequtils { };
+   dnsperf = callPackage ../tools/networking/dnsperf { };
  
