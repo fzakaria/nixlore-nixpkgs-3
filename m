@@ -1,62 +1,47 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE Wallet is not unlocked with SDDM
-Date: Sat, 21 Mar 2020 18:27:11 +0000
-Message-ID: <83095@nixpkgs.nixlore.dev>
+Subject: Tor Browser: add-ons disabled on start
+Date: Sat, 21 Mar 2020 18:31:20 +0000
+Message-ID: <83096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83095
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83096
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-
-After logging in with SDDM I see the following window:
-
-![kde-wallet](https://user-images.githubusercontent.com/8165792/77233680-54870000-6ba9-11ea-8349-1593efb44d48.png)
-
-Every time. This is annoying and should not happen. Previously, no manual intervention was necessary. This is a regression in 20.03.
+In Tor Browser, all add-ons, including HTTPS Everywhere and NoScript are disabled when you start up the browser. 
 
 **To Reproduce**
-
 Steps to reproduce the behavior:
-1. Switch to nixpkgs `b2935fbeceaea0b64df4401545d7c8ea29102120`. Set SDDM as your display manager and plasma5 as your desktop manager. Like so:
-
-```nix
-  services.xserver = {
-    enable = true;
-    layout = "us";
-    libinput.enable = true;
-
-    desktopManager = {
-      plasma5.enable = true;
-    };
-
-    displayManager = {
-      sddm.enable = true;
-      defaultSession = "plasma5";
-    };
-  };
-```
-
-2. Reboot or I guess just logging out and then logging in again will do.
-3. Observe the above-mentioned window.
+1. Ensure you have Tor Browser 9.0.6 (from 20.03 or unstable).
+2. Right-click on the starting page. 
+3. Observe that the "NoScript" option is missing.
 
 **Expected behavior**
+All add-ons should be enabled on startup.
 
-No manual intervention should be necessary.
+**Additional context**
+This appears to be a regression since 9.0.5 introduced in https://github.com/NixOS/nixpkgs/pull/82754
 
 **Metadata**
-
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
  - system: `"x86_64-linux"`
- - host os: `Linux 5.4.25, NixOS, 20.03.git.b2935fbecea (Markhor)`
+ - host os: `Linux 5.4.24-gnu, NixOS, 20.03beta591.99a3d7a86fc (Markhor)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre7250_94c93437`
- - channels(mark): `"nixos-18.09.2337.5d972dd2c94"`
- - channels(root): `"nixos-19.03.173651.ca6b6595392"`
- - nixpkgs: `/home/mark/nixpkgs`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03beta695.b2935fbecea, u-20.09pre217526.9b3515eb95d"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixos.tor-browser-bundle-bin
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83095
+GitHub: https://github.com/NixOS/nixpkgs/issues/83096
