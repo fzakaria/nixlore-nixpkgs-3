@@ -1,32 +1,47 @@
-From: "Reno Reckling" <e-github@wthack.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/window-managers/i3/lock-fancy.nix
+Subject: [PATCH 1/1] folks: 0.13.2 -> 0.14.0
 Date: Sat, 21 Mar 2020 16:00:28 +0000
-Message-ID: <83083.patch.accabd163ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <83083@nixpkgs.nixlore.dev>
-References: <83083@nixpkgs.nixlore.dev>
+Message-ID: <83084.patch.81ed09a88dba@nixpkgs.nixlore.dev>
+In-Reply-To: <83084@nixpkgs.nixlore.dev>
+References: <83084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83083/commits/accabd163ee823983b5501a606542eca8173a9e2
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83084/commits/81ed09a88dbafdd4e7bfa3d3001bea4801b5f545
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Enteee <ducksource@duckpond.ch>
 ---
- pkgs/applications/window-managers/i3/lock-fancy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/folks/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
-index 4017ed170368..b6b354021d96 100644
---- a/pkgs/applications/window-managers/i3/lock-fancy.nix
-+++ b/pkgs/applications/window-managers/i3/lock-fancy.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "00lqsvz1knb8iqy8lnkn3sf4c2c4nzb0smky63qf48m8za5aw9b1";
+diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
+index 89b7938de1e4..ca66e03dfa4d 100644
+--- a/pkgs/development/libraries/folks/default.nix
++++ b/pkgs/development/libraries/folks/default.nix
+@@ -32,13 +32,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "folks";
+-  version = "0.13.2";
++  version = "0.14.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0wq14yjs7m3axziy679a854vc7r7fj1l38p9jnyapb21vswdcqq2";
++    sha256 = "1f9b52vmwnq7s51vj26w2618dn2ph5g12ibbkbyk6fvxcgd7iryn";
    };
-   patchPhase = ''
--    sed -i -e "s|(mktemp|(${coreutils}/bin/mktemp|" i3lock-fancy
-+    sed -i -e "s|mktemp|${coreutils}/bin/mktemp|" i3lock-fancy
-     sed -i -e "s|'rm -f |'${coreutils}/bin/rm -f |" i3lock-fancy
-     sed -i -e "s|scrot -z |${scrot}/bin/scrot -z |" i3lock-fancy
-     sed -i -e "s|convert |${imagemagick.out}/bin/convert |" i3lock-fancy
+ 
+   mesonFlags = [
+@@ -106,7 +106,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "A library that aggregates people from multiple sources to create metacontacts";
+-    homepage = https://wiki.gnome.org/Projects/Folks;
++    homepage = "https://wiki.gnome.org/Projects/Folks";
+     license = licenses.lgpl2Plus;
+     maintainers = gnome3.maintainers;
+     platforms = platforms.gnu ++ platforms.linux;  # arbitrary choice
