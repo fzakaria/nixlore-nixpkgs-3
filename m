@@ -1,31 +1,31 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libbass: fix sha
-Date: Sat, 21 Mar 2020 20:53:20 +0000
-Message-ID: <83106.patch.7c8d21790de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] shfmt: set ldflags
+Date: Sat, 21 Mar 2020 20:53:21 +0000
+Message-ID: <83106.patch.190f3a6c060d@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/7c8d21790de1daa806a2d4652d02276c0fbbddb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/190f3a6c060d4b8f7f908752842afe760424879d
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/libbass/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/text/shfmt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
-index 3552e335feda..0165e8ea0d3c 100644
---- a/pkgs/development/libraries/audio/libbass/default.nix
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -15,7 +15,7 @@ let
-         x86_64-linux = "x64/libbass.so";
-       };
-       urlpath = "bass24-linux.zip";
--      sha256 = "1nyzs08z0djyvz6jx1y9y99y0ksp4sxz9l2x43k1c9irls24xpfy";
-+      sha256 = "1z01im0l2ydi608vc0n0c1cfyp1vrh6681zn2zkhg98vvs20y805";
-     };
+diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
+index 71bccfe35040..71f79724b9cb 100644
+--- a/pkgs/tools/text/shfmt/default.nix
++++ b/pkgs/tools/text/shfmt/default.nix
+@@ -14,6 +14,8 @@ buildGoModule rec {
+   modSha256 = "080k8d5rp8kyg0x7vjxm758b9ya9z336yd4rcqws7yhqawxiv55z";
+   subPackages = ["cmd/shfmt"];
  
-     bass_fx = {
++  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/mvdan/sh";
+     description = "A shell parser and formatter";
