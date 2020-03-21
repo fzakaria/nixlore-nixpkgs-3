@@ -1,37 +1,35 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] jellyfin: 10.5.2 -> 10.5.3
-Date: Sat, 21 Mar 2020 20:54:07 +0000
-Message-ID: <83106.patch.66c05279c395@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] androidStudioPackages.beta: 4.0.0.12 -> 4.0.0.13
+Date: Sat, 21 Mar 2020 20:54:08 +0000
+Message-ID: <83106.patch.20fd05448d5f@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/66c05279c395df8c28fba738b6070fa64aea7a9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/20fd05448d5f3b9b149ca38329701939c7448da1
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/android-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 3540db55d9a4..9e79faef0f9b 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.5.2";
-+  version = "10.5.3";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "0qfllpvaa0br5nqpsxyfij0xh0z9zwijaa521r7wg4636pkllyjr";
-+    sha256 = "04fq3g6yddyqiixgk45x3c90zjdhkm7glahlb71fyx8ivf1qkcvs";
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index b10ef9513daa..1134b67a24a6 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -13,9 +13,9 @@ let
+     sha256Hash = "04r4iwlmns1lf3wfd32cqmndbdz9rf7hfbi5r6qmvpi8j83fghvr";
    };
- 
-   buildInputs = [
+   betaVersion = {
+-    version = "4.0.0.12"; # "Android Studio 4.0 Beta 3"
+-    build = "193.6296804";
+-    sha256Hash = "072rvh20xkn7izh6f2r2bspy06jrvcibj2hc12hz76m8cwzf4v0m";
++    version = "4.0.0.13"; # "Android Studio 4.0 Beta 4"
++    build = "193.6348893";
++    sha256Hash = "0lchi3l50826n1af1z24yclpf27v2q5p1zjbvcmn37wz46d4s4g2";
+   };
+   latestVersion = { # canary & dev
+     version = "4.1.0.4"; # "Android Studio 4.1 Canary 4"
