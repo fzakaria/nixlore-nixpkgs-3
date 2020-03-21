@@ -1,53 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] elvish: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:18 +0000
-Message-ID: <83099.patch.ee41c79c9a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] echoip: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:19 +0000
+Message-ID: <83099.patch.ecec7dff61f0@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ee41c79c9a1d1341b0ae07ee82d70d0ef2bda60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ecec7dff61f0a6af1b6b8a7164ada42dd2ae1434
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/elvish/default.nix  | 4 +++-
+ pkgs/servers/echoip/default.nix | 6 ++++--
  pkgs/top-level/all-packages.nix | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/elvish/default.nix b/pkgs/shells/elvish/default.nix
-index ad2e845f9bc8..228692efe852 100644
---- a/pkgs/shells/elvish/default.nix
-+++ b/pkgs/shells/elvish/default.nix
+diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
+index b3402933f9fe..ae6057c34697 100644
+--- a/pkgs/servers/echoip/default.nix
++++ b/pkgs/servers/echoip/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
+-{ lib, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
- buildGoModule rec {
-   pname = "elvish";
-@@ -20,6 +20,8 @@ buildGoModule rec {
+ buildGoModule {
+   pname = "echoip";
+@@ -13,6 +13,8 @@ buildGoModule {
  
-   modSha256 = "13x4wbfj8049ygm3zbgzyr2bm4sq4x6xddrxx6shr8fydlcf1g8v";
+   modSha256 = "025p891klwpid5fw4z39fimgfkwgkcwqpn5276hflzdp1hfv35ly";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     description = "A friendly and expressive command shell";
-     longDescription = ''
+   outputs = [ "out" "index" ];
+ 
+   postInstall = ''
+@@ -20,7 +22,7 @@ buildGoModule {
+     cp $src/index.html $index/index.html
+   '';
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     homepage = https://github.com/mpolden/echoip;
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ rvolosatovs ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 33e45bed6164..6b75b5c77884 100644
+index 6b75b5c77884..abc4b8fbaa54 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -917,7 +917,9 @@ in
+@@ -19030,7 +19030,9 @@ in
  
-   sedutil = callPackage ../tools/security/sedutil { };
+   eaglemode = callPackage ../applications/misc/eaglemode { };
  
--  elvish = callPackage ../shells/elvish { };
-+  elvish = callPackage ../shells/elvish {
+-  echoip = callPackage ../servers/echoip { };
++  echoip = callPackage ../servers/echoip {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   emplace = callPackage ../tools/package-management/emplace { };
- 
+   eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse {
+     jdk = jdk11;
