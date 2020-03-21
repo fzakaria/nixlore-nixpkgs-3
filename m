@@ -1,55 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] hey: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:32 +0000
-Message-ID: <83099.patch.7e4f82ce7f85@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] hcloud: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:33 +0000
+Message-ID: <83099.patch.121bc52a524b@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/7e4f82ce7f85633c0582a6306a40141dfcc67ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/121bc52a524b460b87933400b32f0041727b2be8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/hey/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix       | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/tools/hcloud/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix           | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/hey/default.nix b/pkgs/tools/networking/hey/default.nix
-index d65d5c9e3235..69cfa4526029 100644
---- a/pkgs/tools/networking/hey/default.nix
-+++ b/pkgs/tools/networking/hey/default.nix
+diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+index 477a476dfe78..c20f3b9dc124 100644
+--- a/pkgs/development/tools/hcloud/default.nix
++++ b/pkgs/development/tools/hcloud/default.nix
 @@ -1,4 +1,4 @@
--{ buildGoModule, lib, fetchFromGitHub }:
-+{ buildGoModule, stdenv, fetchFromGitHub, Security }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "hey";
-@@ -13,7 +13,9 @@ buildGoModule rec {
+   pname = "hcloud";
+@@ -15,6 +15,8 @@ buildGoModule rec {
  
-   modSha256 = "0a00kcyagqczw0vhl8qs2xs1y8myw080y9kjs4qrcmj6kibdy55q";
+   modSha256 = "1zy41hi2qzrdmih3pkpng8im576lhkr64zm66w73p7jyvy0kf9sx";
  
--  meta = with lib; {
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-+  meta = with stdenv.lib; {
-     description = "HTTP load generator, ApacheBench (ab) replacement";
-     homepage = "https://github.com/rakyll/hey";
-     license = licenses.asl20;
+   buildFlagsArray = [ "-ldflags=" "-w -X github.com/hetznercloud/cli/cli.Version=${version}" ];
+ 
+   postInstall = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7b044f52c4d0..273346599727 100644
+index 273346599727..f6da0d4444db 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4147,7 +4147,9 @@ in
-   hexd = callPackage ../tools/misc/hexd { };
-   pixd = callPackage ../tools/misc/pixd { };
+@@ -10409,7 +10409,9 @@ in
  
--  hey = callPackage ../tools/networking/hey { };
-+  hey = callPackage ../tools/networking/hey {
+   halfempty = callPackage ../development/tools/halfempty {};
+ 
+-  hcloud = callPackage ../development/tools/hcloud { };
++  hcloud = callPackage ../development/tools/hcloud {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   hhpc = callPackage ../tools/misc/hhpc { };
+   help2man = callPackage ../development/tools/misc/help2man { };
  
