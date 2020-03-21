@@ -1,21 +1,17 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python.pkgs.pandas: parallelize build
-Date: Sat, 21 Mar 2020 11:55:19 +0000
-Message-ID: <83004.c602033779@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 11:57:22 +0000
+Message-ID: <83004.c602034017@nixpkgs.nixlore.dev>
 In-Reply-To: <83004@nixpkgs.nixlore.dev>
 References: <83004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83004#issuecomment-602033779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83004#issuecomment-602034017
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `setupPyBuildFlags` is a `buildPhase` parameter in `buildPythonPackage` when `format="setuptools"`, the default. It will be passed when building the wheel.
+> Find it a bit weird that the most recent hydra build with this patch still took an hour. https://hydra.nixos.org/build/115172163 (There seems to be a lot of variance in build time however)
 
-Yes, but I don't think that explains where the shell is expanding the environment variable. As far as I see it is passed through
-https://github.com/NixOS/nixpkgs/blob/bfb747aacf5bccf1609170839d63e519cf63ca0c/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh#L15
-and then exec'd in
-https://github.com/NixOS/nixpkgs/blob/bfb747aacf5bccf1609170839d63e519cf63ca0c/pkgs/development/interpreters/python/run_setup.py#L8
-and I don't really understand where it is evaluated by a shell (i.e. why this is not setting the argument to the literal `$NIX_BUILD_CORES`).
+Another factor is the tests, which are still serial. Its possible to parallelize them too with `pytest_xdist` (and there's some documentation regarding that for pandas), but that has a higher risk of introducing failures. I decided to only parallelize the build for now, since one can just disable the checks when frequent  rebuilds are needed.
