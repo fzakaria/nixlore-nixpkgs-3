@@ -1,17 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: update bootstrap 8.6.3 -> 8.6.5, add aarch64 support
-Date: Sat, 21 Mar 2020 13:14:41 +0000
-Message-ID: <83048.r378917889@nixpkgs.nixlore.dev>
-In-Reply-To: <83048@nixpkgs.nixlore.dev>
-References: <83048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Sat, 21 Mar 2020 13:15:11 +0000
+Message-ID: <82920.rc395991768@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83048#pullrequestreview-378917889
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r395991768
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/jitsi-meet.nix b/nixos/modules/services/networking/jitsi-meet.nix
+> @@ -0,0 +1,354 @@
+> [...]
+> +      description = ''
+> +        Hostname of the Jitsi Meet instance.
+> +      '';
+> +    };
+> +
+> +    config = mkOption {
+> +      type = attrs;
+> +      default = {};
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+```suggestion
+      default = {};
+      example = {
+        enableWelcomePage = true;
+      };
+```
