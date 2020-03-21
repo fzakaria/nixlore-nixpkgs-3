@@ -1,47 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlatype: 1.6.2 -> 2.0
-Date: Sat, 21 Mar 2020 02:43:26 +0000
-Message-ID: <83047.patch.36544f81a863@nixpkgs.nixlore.dev>
-In-Reply-To: <83047@nixpkgs.nixlore.dev>
-References: <83047@nixpkgs.nixlore.dev>
+Subject: Re: Broken Intel with or without Nvidia Configurations in unstable running XPS 15 9560
+Date: Sat, 21 Mar 2020 02:44:23 +0000
+Message-ID: <82819.c601982485@nixpkgs.nixlore.dev>
+In-Reply-To: <82819@nixpkgs.nixlore.dev>
+References: <82819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83047/commits/36544f81a8636d919aba418d58bdcb44f30803a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82819#issuecomment-601982485
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/parlatype/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The weird thing is that nvidia offload seems to be working. It seems that my intel driver aren't working at all.
 
-diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
-index fb5fe47f4f2d..e4728b9b9c45 100644
---- a/pkgs/applications/audio/parlatype/default.nix
-+++ b/pkgs/applications/audio/parlatype/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parlatype";
--  version = "1.6.2";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner  = "gkarsay";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "157423f40l8nd5da6y0qjmg4l3125zailp98w2hda3mxxn1j5ix3";
-+    sha256 = "026i19vkdq35rldbjp1wglamr22a1330iv736mmgbd8fs7vz22nx";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-       It plays audio sources to transcribe them in your favourite text application.
-       It’s intended to be useful for journalists, students, scientists and whoever needs to transcribe audio files.
-     '';
--    homepage = https://gkarsay.github.io/parlatype/;
-+    homepage = "https://gkarsay.github.io/parlatype/";
-     license = licenses.gpl3Plus;
-     maintainers = [ maintainers.melchips ];
-     platforms = platforms.linux;
+![image](https://user-images.githubusercontent.com/9425955/77217873-47f89e00-6afc-11ea-88e9-83aebcd07c4e.png)
+
+I will change the title
