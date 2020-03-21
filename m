@@ -1,44 +1,57 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "Ptival" <Ptival@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.67.1 -> 0.68.0
-Date: Sat, 21 Mar 2020 18:43:38 +0000
-Message-ID: <83097.patch.b5f779b1370e@nixpkgs.nixlore.dev>
-In-Reply-To: <83097@nixpkgs.nixlore.dev>
-References: <83097@nixpkgs.nixlore.dev>
+Subject: Infinite recursion in Haskell overlays for some packages
+Date: Sat, 21 Mar 2020 18:47:39 +0000
+Message-ID: <83098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83097/commits/b5f779b1370e17ff680386ae640586ba7ef846b5
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098
+X-GitHub-Login: Ptival
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Under nixos-unstable, as of at most a couple days ago, overlays that used to work suddenly undergo infinite recursion.
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index f1d68b926910..f98c23d2c27b 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.67.1";
-+  version = "0.68.0";
- 
-   goPackagePath = "github.com/gohugoio/hugo";
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0q55f8w0drc1miqziqp8r064h7900hrgj7nixxs71cb1p8ih4cq3";
-+    sha256 = "1jdk4mwflxm7n076x4gbqb362z4qriszq8fkc0sjsvd05z613ry6";
-   };
- 
--  modSha256 = "0s7a13jkhsr6h19a9ysr8877imac5skdray0zg2qgwrapic2nw17";
-+  modSha256 = "04vzm65kbj9905z4cf5yh6yc6g3b0pd5vc00lrxw84pwgqgc0ykb";
- 
-   buildFlags = [ "-tags" "extended" ];
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Try and build this shell
+```nix
+{ nixpkgs ? import <nixpkgs> {
+  overlays =
+    [
+      (self: super: {
+        haskellPackages = super.haskellPackages.extend(selfH: superH: rec {
+          time-compat =
+            super.haskellPackages.callCabal2nix
+              "time-compat"
+              (super.fetchFromGitHub
+                {
+                  owner = "phadej";
+                  repo = "time-compat";
+                  rev = "822e39074222ee01222c515a447c62a7df611ca3";
+                  sha256 = "1di817ayj4xz43l3msahp8lxzf3slqmm8jdslcq6cik2m0ci962a";
+                })
+              {}
+          ;
+        });
+      })
+    ];
+}
+}:
+nixpkgs.mkShell {
+  buildInputs = [
+    nixpkgs.haskellPackages.ghcide
+  ];
+}
+```
+**Expected behavior**
+It used to work, and now it says infinite recursion. I'm not sure whether it was never supposed to work, but I don't think I'm doing anything wrong.
+
+Works on nixos-20.03
+Fails on nixos-unstable (as of recently)
+
+I'm going to try and bisect the issue now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83098
