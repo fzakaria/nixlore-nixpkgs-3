@@ -1,17 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "tsaeger" <tsaeger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix service so it works with mysql80 package
-Date: Sat, 21 Mar 2020 16:18:00 +0000
-Message-ID: <83042.c602067082@nixpkgs.nixlore.dev>
-In-Reply-To: <83042@nixpkgs.nixlore.dev>
-References: <83042@nixpkgs.nixlore.dev>
+Subject: Re: Darwin regressions on hydra
+Date: Sat, 21 Mar 2020 16:43:24 +0000
+Message-ID: <82893.c602070589@nixpkgs.nixlore.dev>
+In-Reply-To: <82893@nixpkgs.nixlore.dev>
+References: <82893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83042#issuecomment-602067082
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82893#issuecomment-602070589
+X-GitHub-Login: tsaeger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I don't run mysqld service.
+FWIW - this fixed my go issues on darwin
 
-With your PR mysql80 test fails with the out of memory kernel panic. This can be fixed by adding `virtualisation.memorySize = 1024;` after `services.mysql.package = pkgs.mysql80;` in the test.
+https://github.com/tsaeger/nixpkgs/commit/39386e9f81552720468acd0eb35becec863c0e37
