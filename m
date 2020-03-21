@@ -1,31 +1,15 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nixos/release-combined.nix: test hibernate only on x86_64
-Date: Sat, 21 Mar 2020 20:54:24 +0000
-Message-ID: <83106.patch.918cb88d1f47@nixpkgs.nixlore.dev>
-In-Reply-To: <83106@nixpkgs.nixlore.dev>
-References: <83106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana: 6.7.0 -> 6.7.1
+Date: Sat, 21 Mar 2020 20:54:41 +0000
+Message-ID: <83102.c602103451@nixpkgs.nixlore.dev>
+In-Reply-To: <83102@nixpkgs.nixlore.dev>
+References: <83102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/918cb88d1f4710b8014c94f2c879f7f381506051
-X-GitHub-Login: f4814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83102#issuecomment-602103451
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release-combined.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 2eacd7a8cc83..02f19610f8a6 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -75,7 +75,7 @@ in rec {
-         (onFullSupported "nixos.tests.fontconfig-default-fonts")
-         (onFullSupported "nixos.tests.gnome3")
-         (onFullSupported "nixos.tests.gnome3-xorg")
--        (onFullSupported "nixos.tests.hibernate")
-+        (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
-         (onFullSupported "nixos.tests.i3wm")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSimple")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSubvolDefault")
+Thanks! Backported as 8b42fbc4c0811a8fa090a7d3f531641510bc1c51 (previous bump to 6.7.0), d5fff78b5b039500079a7f1b06a12284532ffcc1 and df820c7da59ba4fbf328ec1c6271e6f852597310.
