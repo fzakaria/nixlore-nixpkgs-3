@@ -1,61 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] aws-vault: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:01 +0000
-Message-ID: <83099.patch.798569a53403@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] dolt: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:02 +0000
+Message-ID: <83099.patch.f2dd2b863457@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/798569a534032f13db4b4f5b1265f11cdd2e7d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/f2dd2b8634572b9564af8a0b1d6e8901ac61210b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/aws-vault/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix        | 4 +++-
+ pkgs/servers/sql/dolt/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix   | 4 +++-
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/aws-vault/default.nix b/pkgs/tools/admin/aws-vault/default.nix
-index 48a1de61cd80..3e145f732362 100644
---- a/pkgs/tools/admin/aws-vault/default.nix
-+++ b/pkgs/tools/admin/aws-vault/default.nix
+diff --git a/pkgs/servers/sql/dolt/default.nix b/pkgs/servers/sql/dolt/default.nix
+index dbface601f54..27ab7d444bf1 100644
+--- a/pkgs/servers/sql/dolt/default.nix
++++ b/pkgs/servers/sql/dolt/default.nix
 @@ -1,4 +1,4 @@
--{ buildGoModule, lib, fetchFromGitHub }:
-+{ buildGoModule, stdenv, fetchFromGitHub, Security }:
+-{ stdenv, fetchFromGitHub, lib, buildGoModule }:
++{ stdenv, fetchFromGitHub, buildGoModule, Security }:
+ 
  buildGoModule rec {
-   pname = "aws-vault";
-   version = "5.3.2";
-@@ -13,13 +13,15 @@ buildGoModule rec {
-   modSha256 = "1d3hjfmfmlpw2scfyn597zkzz864w97p0wrsxjp49m9mi0pgmhq9";
-   subPackages = [ "." ];
+     pname = "dolt";
+@@ -15,7 +15,9 @@ buildGoModule rec {
+     subPackages = [ "cmd/dolt" "cmd/git-dolt" "cmd/git-dolt-smudge" ];
+     modSha256 = "04bsj8mfamnbq3y2aqbx1605azi8v15nbdh1zk5grni0ihlal75a";
  
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
+-    meta = with lib; {
++    buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   # set the version. see: aws-vault's Makefile
-   buildFlagsArray = ''
-     -ldflags=
-     -X main.Version=v${version}
-   '';
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description =
-       "A vault for securely storing and accessing AWS credentials in development environments";
-     homepage = "https://github.com/99designs/aws-vault";
++    meta = with stdenv.lib; {
+         description = "Relational database with version control and CLI a-la Git.";
+         homepage = "https://github.com/liquidata-inc/dolt";
+         license = licenses.asl20;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d084b2387d7a..b6d5c8e7a0a6 100644
+index b6d5c8e7a0a6..8a34ec0295db 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -753,7 +753,9 @@ in
+@@ -10182,7 +10182,9 @@ in
  
-   aws-sam-cli = callPackage ../development/tools/aws-sam-cli { python = python3; };
+   doit = callPackage ../development/tools/build-managers/doit { };
  
--  aws-vault = callPackage ../tools/admin/aws-vault { };
-+  aws-vault = callPackage ../tools/admin/aws-vault {
+-  dolt = callPackage ../servers/sql/dolt { };
++  dolt = callPackage ../servers/sql/dolt {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   iamy = callPackage ../tools/admin/iamy { };
+   dot2tex = pythonPackages.dot2tex;
  
