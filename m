@@ -1,40 +1,50 @@
-From: "Steve Purcell" <steve@sanityinc.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] docker-credential-gcr: 1.4.3 -> 2.0.1
-Date: Sat, 21 Mar 2020 20:54:00 +0000
-Message-ID: <83106.patch.07e003deb10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] gnome3.gnome-remote-desktop: 0.1.7 -> 0.1.8 (#84697)
+Date: Sat, 21 Mar 2020 20:54:01 +0000
+Message-ID: <83106.patch.29d76cf0e1d2@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/07e003deb10dcc21205c7897102e8aca25978828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/29d76cf0e1d2a37bddf75d4ecfce284e99f28e4a
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- ported to pipewire-0.3
 ---
- pkgs/tools/admin/docker-credential-gcr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/core/gnome-remote-desktop/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/docker-credential-gcr/default.nix b/pkgs/tools/admin/docker-credential-gcr/default.nix
-index a71958f8a099..4d71ebd2c5c9 100644
---- a/pkgs/tools/admin/docker-credential-gcr/default.nix
-+++ b/pkgs/tools/admin/docker-credential-gcr/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-remote-desktop/default.nix
+index fb78aa41f78f..0971e65e5a47 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-remote-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-remote-desktop/default.nix
+@@ -1,22 +1,22 @@
+ { stdenv, fetchFromGitLab, meson, ninja, pkgconfig, python3, wrapGAppsHook
+-, glib, pipewire_0_2, systemd, libvncserver, libsecret, libnotify, gdk-pixbuf, gnome3 }:
++, glib, pipewire, systemd, libvncserver, libsecret, libnotify, gdk-pixbuf, gnome3 }:
  
- buildGoPackage rec {
-   pname = "docker-credential-gcr";
--  version = "1.4.3";
-+  version = "2.0.1";
+ stdenv.mkDerivation rec {
+   pname = "gnome-remote-desktop";
+-  version = "0.1.7";
++  version = "0.1.8";
  
-   goPackagePath = "github.com/GoogleCloudPlatform/docker-credential-gcr";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
-     rev = "v${version}";
--    sha256 = "1xb88xjyyrdmjcgfv7fqdkv1ip3dpzsdif5vm7vkqvn83s5wj5df";
-+    sha256 = "0zazbfjbwclkz848vsyb6zhn95gngwrdhivaiw0m9f8a9xm4bp9r";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "jadahl";
+     repo = "gnome-remote-desktop";
+     rev = version;
+-    sha256 = "0gmazc8ww0lyhx9iclhi982bkpjsnflrzv4qfm3q6hcy0il21fsc";
++    sha256 = "1wcvk0w4p0wnqnrjkbwvqcby9dd4nj0cm9cz0fqna31qfjrvb913";
    };
  
-   meta = with stdenv.lib; {
+   nativeBuildInputs = [ meson ninja pkgconfig python3 wrapGAppsHook ];
+ 
+   buildInputs = [
+-    glib pipewire_0_2 systemd libvncserver libsecret libnotify
++    glib pipewire systemd libvncserver libsecret libnotify
+     gdk-pixbuf # For libnotify
+   ];
+ 
