@@ -1,53 +1,57 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] certigo: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:05 +0000
-Message-ID: <83099.patch.9fe9b597572c@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] cassowary: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:06 +0000
+Message-ID: <83099.patch.a35fcc100044@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/9fe9b597572c86c7e8ab360822a495c612395503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/a35fcc100044d9bfc0754f218e35e94ec89fa558
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/certigo/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/cassowary/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/certigo/default.nix b/pkgs/tools/admin/certigo/default.nix
-index 5474cb254298..89c6b8996fa3 100644
---- a/pkgs/tools/admin/certigo/default.nix
-+++ b/pkgs/tools/admin/certigo/default.nix
+diff --git a/pkgs/tools/networking/cassowary/default.nix b/pkgs/tools/networking/cassowary/default.nix
+index 6156f43b04b8..5b9ba71f8c9b 100644
+--- a/pkgs/tools/networking/cassowary/default.nix
++++ b/pkgs/tools/networking/cassowary/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
+-{ lib, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "certigo";
-@@ -13,6 +13,8 @@ buildGoModule rec {
+   pname = "cassowary";
+@@ -13,9 +13,11 @@ buildGoModule rec {
  
-   modSha256 = "1i5n5yh6nvv2i2nm60vqy1gngj8p5w6ma5fcwmp7bl4jxjrzbi83";
+   modSha256 = "1iylnnmj5slji89pkb3shp4xqar1zbpl7bzwddbzpp8y52fmsv1c";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     description = "A utility to examine and validate certificates in a variety of formats";
-     homepage = "https://github.com/square/certigo";
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     homepage = "https://github.com/rogerwelin/cassowary";
+     description = "Modern cross-platform HTTP load-testing tool written in Go";
+     license = licenses.mit;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bda4cd5c76df..085d5c5ea6b1 100644
+index 085d5c5ea6b1..51ec7dc3197f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -841,7 +841,9 @@ in
+@@ -1443,7 +1443,9 @@ in
  
-   calls = callPackage ../applications/networking/calls { };
+   ccnet = callPackage ../tools/networking/ccnet { };
  
--  certigo = callPackage ../tools/admin/certigo { };
-+  certigo = callPackage ../tools/admin/certigo {
+-  cassowary = callPackage ../tools/networking/cassowary { };
++  cassowary = callPackage ../tools/networking/cassowary {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   chezmoi = callPackage ../tools/misc/chezmoi {
+   croc = callPackage ../tools/networking/croc {
      inherit (darwin.apple_sdk.frameworks) Security;
