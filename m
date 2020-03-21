@@ -1,15 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Gnome 3.36
-Date: Sat, 21 Mar 2020 23:49:28 +0000
-Message-ID: <81626.c602120877@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 23:52:28 +0000
+Message-ID: <81626.c602121145@nixpkgs.nixlore.dev>
 In-Reply-To: <81626@nixpkgs.nixlore.dev>
 References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-602120877
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-602121145
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, how can I test this PR on my current NixOS? ([my current nix configuration](https://github.com/ericdallo/dotfiles/blob/master/nix/configurations/desktop.nix#L46))?
+@ericdallo I just check out the gnome-3.36 branch in my local nixpkgs clone and then use `sudo nixos-rebuild switch -I nixos-config=path/to/my/configuration.nix -I nixpkgs=path/to/my/nixpkgs`.
