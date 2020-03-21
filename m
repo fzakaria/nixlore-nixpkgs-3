@@ -1,33 +1,52 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible: Use overridePythonAttrs to get the right name attribute
-Date: Sat, 21 Mar 2020 23:09:32 +0000
-Message-ID: <83107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible: Use overridePythonAttrs to get the right name attribute
+Date: Sat, 21 Mar 2020 23:09:33 +0000
+Message-ID: <83107.patch.140309ded101@nixpkgs.nixlore.dev>
+In-Reply-To: <83107@nixpkgs.nixlore.dev>
+References: <83107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83107/commits/140309ded1017a11e9874976272932a223284184
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #83105.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83107
-base-commit: b94300945a0a43360c88dafea591e46bc30d5c08
+ pkgs/tools/admin/ansible/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+index 7dde0e4764c6..4af031118693 100644
+--- a/pkgs/tools/admin/ansible/default.nix
++++ b/pkgs/tools/admin/ansible/default.nix
+@@ -5,7 +5,7 @@ rec {
+ 
+   ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
+ 
+-  ansible_2_8 = with python3Packages; toPythonApplication (python3Packages.ansible.overrideAttrs(old: rec {
++  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+     pname = "ansible";
+     version = "2.8.7";
+ 
+@@ -15,7 +15,7 @@ rec {
+     };
+   }));
+ 
+-  ansible_2_7 = with python3Packages; toPythonApplication (ansible.overrideAttrs(old: rec {
++  ansible_2_7 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+     pname = "ansible";
+     version = "2.7.15";
+ 
+@@ -25,7 +25,7 @@ rec {
+     };
+   }));
+ 
+-  ansible_2_6 = with python3Packages; toPythonApplication (ansible.overrideAttrs(old: rec {
++  ansible_2_6 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+     pname = "ansible";
+     version = "2.6.20";
+ 
