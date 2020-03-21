@@ -1,15 +1,16 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "tsaeger" <tsaeger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python37Packages.spyder: 4.0.1 -> 4.1.1 (and unbreak with Python3)
-Date: Sat, 21 Mar 2020 16:53:33 +0000
-Message-ID: <83038.c602071832@nixpkgs.nixlore.dev>
-In-Reply-To: <83038@nixpkgs.nixlore.dev>
-References: <83038@nixpkgs.nixlore.dev>
+Subject: Re: Darwin regressions on hydra
+Date: Sat, 21 Mar 2020 16:58:31 +0000
+Message-ID: <82893.c602072451@nixpkgs.nixlore.dev>
+In-Reply-To: <82893@nixpkgs.nixlore.dev>
+References: <82893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038#issuecomment-602071832
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82893#issuecomment-602072451
+X-GitHub-Login: tsaeger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh -- all resolved, thanks.
+seems related to: 060a9227c24639ca5a339fbb57b8e05a5eabb92e
+reverting that commit also worked for me wrt golang on darwin.
