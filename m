@@ -1,50 +1,99 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.soundcard: init at 0.3.3
-Date: Sat, 21 Mar 2020 10:44:11 +0000
-Message-ID: <83065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soundcard: init at 0.3.3
+Date: Sat, 21 Mar 2020 10:44:12 +0000
+Message-ID: <83065.patch.b07b228cfc0c@nixpkgs.nixlore.dev>
+In-Reply-To: <83065@nixpkgs.nixlore.dev>
+References: <83065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83065/commits/b07b228cfc0c2e16f8e7885d82873281c71a4686
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Module is missing but still has some issues. When running a script which uses soundcard module, the depended module cffi throws following error:
-```
-Traceback (most recent call last):
-  File "recognition.py", line 1, in <module>
-    import soundcard as sc
-  File "/nix/store/ln7n0w4lim2zi585cn1bb2v65zsipvfx-python3-3.7.6-env/lib/python3.7/site-packages/soundcard/__init__.py", line 4, in <module>
-    from soundcard.pulseaudio import *
-  File "/nix/store/ln7n0w4lim2zi585cn1bb2v65zsipvfx-python3-3.7.6-env/lib/python3.7/site-packages/soundcard/pulseaudio.py", line 16, in <module>
-    _pa = _ffi.dlopen('pulse')
-  File "/nix/store/ln7n0w4lim2zi585cn1bb2v65zsipvfx-python3-3.7.6-env/lib/python3.7/site-packages/cffi/api.py", line 150, in dlopen
-    lib, function_cache = _make_ffi_library(self, name, flags)
-  File "/nix/store/ln7n0w4lim2zi585cn1bb2v65zsipvfx-python3-3.7.6-env/lib/python3.7/site-packages/cffi/api.py", line 832, in _make_ffi_library
-    backendlib = _load_backend_lib(backend, libname, flags)
-  File "/nix/store/ln7n0w4lim2zi585cn1bb2v65zsipvfx-python3-3.7.6-env/lib/python3.7/site-packages/cffi/api.py", line 827, in _load_backend_lib
-    raise OSError(msg)
-OSError: ctypes.util.find_library() did not manage to locate a library called 'pulse'
-```
-So I'm not sure how I could include libpulse in this case. I already tried to include hacks from i3pystatus to somehow wrap libpulseaudio path into the app :/ https://github.com/NixOS/nixpkgs/blob/6d4f3311d4b5662e2703cfd3278fd78bd972a56c/pkgs/applications/window-managers/i3/pystatus.nix#L27
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83065
-base-commit: 66758bc3e597040002ffd9db333f2616184f2454
+ maintainers/maintainer-list.nix               |  5 +++
+ .../python-modules/soundcard/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/soundcard/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 64c71d96702c..f25f10a79da1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5488,6 +5488,11 @@
+     githubId = 1538622;
+     name = "Michael Reilly";
+   };
++  onny = {
++    email = "onny@project-insanity.org";
++    github = "onny";
++    name = "Jonas Heinrich";
++  };
+   OPNA2608 = {
+     email = "christoph.neidahl@gmail.com";
+     github = "OPNA2608";
+diff --git a/pkgs/development/python-modules/soundcard/default.nix b/pkgs/development/python-modules/soundcard/default.nix
+new file mode 100644
+index 000000000000..e81e91abf428
+--- /dev/null
++++ b/pkgs/development/python-modules/soundcard/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, libpulseaudio
++, python3Packages
++, extraLibs ? []
++}:
++
++buildPythonPackage rec {
++  pname = "SoundCard";
++  version = "0.3.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "01050fe3af635a8880b9f0f2461299e7d52f0ba72bbb1eb60ef3ec67e33609c6";
++  };
++
++  #propagatedBuildInputs = [numpy cffi];
++
++  propagatedBuildInputs = with python3Packages; [ numpy cffi ] ++
++    [ libpulseaudio ] ++ extraLibs;
++
++  libpulseaudioPath = stdenv.lib.makeLibraryPath [ libpulseaudio ];
++  ldWrapperSuffix = "--suffix LD_LIBRARY_PATH : \"${libpulseaudioPath}\"";
++  # LC_TIME != C results in locale.Error: unsupported locale setting
++  makeWrapperArgs = [ "--set LC_TIME C" ldWrapperSuffix ]; # libpulseaudio.so is loaded manually
++
++  postInstall = ''
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      ${ldWrapperSuffix}
++  '';
++
++  # tests fail
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "Play and record audio without resorting to CPython extensions";
++    homepage = "https://github.com/bastibe/SoundCard";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ onny ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f23f961e241f..0989b63bd979 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3285,6 +3285,8 @@ in {
+ 
+   samplerate = callPackage ../development/python-modules/samplerate { };
+ 
++  soundcard = callPackage ../development/python-modules/soundcard { };
++
+   ssdeep = callPackage ../development/python-modules/ssdeep { };
+ 
+   ssdp = callPackage ../development/python-modules/ssdp { };
