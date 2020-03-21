@@ -1,54 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] dive: fix build on darwin
-Date: Sat, 21 Mar 2020 18:48:56 +0000
-Message-ID: <83099.patch.a3a9f0387d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] circleci-cli: fix build on darwin
+Date: Sat, 21 Mar 2020 18:48:57 +0000
+Message-ID: <83099.patch.e00ccb36b8c5@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/a3a9f0387d5966277d7e01dbcb640753716f4861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/e00ccb36b8c599402ea415083090523add588a3a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/dive/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix         | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/circleci-cli/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                      | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/dive/default.nix b/pkgs/development/tools/dive/default.nix
-index 5d4de99ffdbf..91889e80c044 100644
---- a/pkgs/development/tools/dive/default.nix
-+++ b/pkgs/development/tools/dive/default.nix
+diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
+index fde1c68d34d0..0ab126b63e73 100644
+--- a/pkgs/development/tools/misc/circleci-cli/default.nix
++++ b/pkgs/development/tools/misc/circleci-cli/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub, pkg-config, btrfs-progs, gpgme, lvm2 }:
-+{ stdenv, buildGoModule, fetchFromGitHub, pkg-config, btrfs-progs, gpgme, lvm2, Security }:
+-{ stdenv, fetchFromGitHub, buildGoModule }:
++{ stdenv, fetchFromGitHub, buildGoModule, Security }:
  
  buildGoModule rec {
-   pname = "dive";
-@@ -15,7 +15,8 @@ buildGoModule rec {
+   pname = "circleci-cli";
+@@ -13,6 +13,8 @@ buildGoModule rec {
  
-   nativeBuildInputs = [ pkg-config ];
+   modSha256 = "199ai38knp50mjjhddjd70qfwx63c69rf7ddw4hpzgx5cm5a04q2";
  
--  buildInputs = stdenv.lib.optionals stdenv.isLinux [ btrfs-progs gpgme lvm2 ];
-+  buildInputs = stdenv.lib.optionals stdenv.isLinux [ btrfs-progs gpgme lvm2 ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
++
+   buildFlagsArray = [ "-ldflags=-s -w -X github.com/CircleCI-Public/circleci-cli/version.Version=${version}" ];
  
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+   preBuild = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 630ef61f264b..e240f1836d1b 100644
+index e240f1836d1b..97ed4c25976e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10161,7 +10161,9 @@ in
-       binutils = binutils;
-     };
+@@ -2451,7 +2451,9 @@ in
  
--  dive = callPackage ../development/tools/dive { };
-+  dive = callPackage ../development/tools/dive {
+   ciopfs = callPackage ../tools/filesystems/ciopfs { };
+ 
+-  circleci-cli = callPackage ../development/tools/misc/circleci-cli { };
++  circleci-cli = callPackage ../development/tools/misc/circleci-cli {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   doclifter = callPackage ../development/tools/misc/doclifter { };
+   circus = callPackage ../tools/networking/circus { };
  
