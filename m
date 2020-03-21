@@ -1,45 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: 2.34.0 -> 2.36.0
-Date: Sat, 21 Mar 2020 07:48:17 +0000
-Message-ID: <83060.patch.825e648ef26e@nixpkgs.nixlore.dev>
-In-Reply-To: <83060@nixpkgs.nixlore.dev>
-References: <83060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmtrash: init at 1.13
+Date: Sat, 21 Mar 2020 08:14:20 +0000
+Message-ID: <83061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83060/commits/825e648ef26ea71e32f81b6035cb9de9bde4d72a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83061
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index cdb172d0d21f..fa7dd13b84f8 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.34.0";
-+  version = "2.36.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ihixwhh3c16q6253qj9gf69741rb2pi51822a4rylsfcyywsafn";
-+    sha256 = "0nn0lnf07ayysq8c8irmvc91c2dszn04m5qs6jy60g3y1bg5gnl8";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Assistive Technology Service Provider Interface protocol definitions and daemon for D-Bus";
--    homepage = https://gitlab.gnome.org/GNOME/at-spi2-core;
-+    homepage = "https://gitlab.gnome.org/GNOME/at-spi2-core";
-     license = licenses.lgpl21Plus;
-     maintainers = gnome3.maintainers;
-     platforms = platforms.unix;
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83061
+base-commit: 50281a823f220f74da8ea693955e60f7224cf4d9
