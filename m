@@ -1,57 +1,60 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] ctop: fix build on darwin
-Date: Sat, 21 Mar 2020 18:48:52 +0000
-Message-ID: <83099.patch.acac27bbefd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] conftest: fix build on darwin
+Date: Sat, 21 Mar 2020 18:48:53 +0000
+Message-ID: <83099.patch.e375bd2632c2@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/acac27bbefd2918623d9d1a04e18ec5d8eb02689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/e375bd2632c2278a2995288f8c713f2a9c232111
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/ctop/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix    | 4 +++-
+ pkgs/development/tools/conftest/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/ctop/default.nix b/pkgs/tools/system/ctop/default.nix
-index 4f492def1624..b9ea0c04aa85 100644
---- a/pkgs/tools/system/ctop/default.nix
-+++ b/pkgs/tools/system/ctop/default.nix
+diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
+index ae35170cd193..fe8d58f76827 100644
+--- a/pkgs/development/tools/conftest/default.nix
++++ b/pkgs/development/tools/conftest/default.nix
 @@ -1,4 +1,4 @@
 -{ lib, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "ctop";
-@@ -13,9 +13,11 @@ buildGoModule rec {
+   pname = "conftest";
+@@ -13,12 +13,14 @@ buildGoModule rec {
  
-   modSha256 = "0wxv6yzlgki7047qszx9p9xpph95bg097jkgaa0b3wbpx8vg7qml";
+   modSha256 = "1p7fjg1vcrcxb4f5hd00qxx4fqcl051klcjs6ljn4v46qcpn6dcn";
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version} -X main.build=v${version}" ];
+   buildFlagsArray = ''
+     -ldflags=
+         -X main.version=${version}
+   '';
  
 -  meta = with lib; {
 +  meta = with stdenv.lib; {
-     description = "Top-like interface for container metrics";
-     homepage = "https://ctop.sh/";
-     license = licenses.mit;
+     description = "Write tests against structured configuration data";
+     homepage = https://github.com/instrumenta/conftest;
+     license = licenses.asl20;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 135eebed8abf..28de31d76d16 100644
+index 28de31d76d16..53f1890d0564 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18785,7 +18785,9 @@ in
+@@ -161,7 +161,9 @@ in
  
-   csdp = callPackage ../applications/science/math/csdp { };
+   cm256cc = callPackage ../development/libraries/cm256cc {  };
  
--  ctop = callPackage ../tools/system/ctop { };
-+  ctop = callPackage ../tools/system/ctop {
+-  conftest = callPackage ../development/tools/conftest { };
++  conftest = callPackage ../development/tools/conftest {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   cubicsdr = callPackage ../applications/radio/cubicsdr { wxGTK = wxGTK31; };
+   corgi = callPackage ../development/tools/corgi { };
  
