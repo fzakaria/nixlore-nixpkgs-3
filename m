@@ -1,53 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] caddy2: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:21 +0000
-Message-ID: <83099.patch.5480f994e9fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] documize-community: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:22 +0000
+Message-ID: <83099.patch.ae47111f9031@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/5480f994e9fae7f53da1720de46844c2d56e37d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ae47111f90316be0459bf297cf1f8b0241244972
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/caddy/v2.nix       | 4 +++-
- pkgs/top-level/all-packages.nix | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/servers/documize-community/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/caddy/v2.nix b/pkgs/servers/caddy/v2.nix
-index c0b2134abded..7330388a7859 100644
---- a/pkgs/servers/caddy/v2.nix
-+++ b/pkgs/servers/caddy/v2.nix
+diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
+index 7780d900badf..a6477d61e984 100644
+--- a/pkgs/servers/documize-community/default.nix
++++ b/pkgs/servers/documize-community/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, callPackage, buildGoModule, fetchFromGitHub }:
-+{ stdenv, callPackage, buildGoModule, fetchFromGitHub, Security }:
+-{ lib, buildGoModule, fetchFromGitHub, go-bindata, go-bindata-assetfs }:
++{ stdenv, buildGoModule, fetchFromGitHub, go-bindata, go-bindata-assetfs, Security }:
  
  buildGoModule rec {
-   pname = "caddy";
-@@ -16,6 +16,8 @@ buildGoModule rec {
-   };
-   modSha256 = "1sb8w6n84cpya2rjm0zm798kzf5vjpkr5440j1gfnnnr07jl2aqn";
+   pname = "documize-community";
+@@ -15,6 +15,8 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ go-bindata go-bindata-assetfs ];
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   meta = with stdenv.lib; {
-     homepage = "https://caddyserver.com";
-     description = "Fast, cross-platform HTTP/2 web server with automatic HTTPS";
+   subPackages = [ "edition/community.go" ];
+ 
+   postInstall = ''
+@@ -23,7 +25,7 @@ buildGoModule rec {
+     mv $out/bin/community $out/bin/documize
+   '';
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Open source Confluence alternative for internal & external docs built with Golang + EmberJS";
+     license = licenses.agpl3;
+     maintainers = with maintainers; [ ma27 elseym ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 09506da906f4..83d7248bee97 100644
+index 83d7248bee97..6643f3456605 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1403,7 +1403,9 @@ in
-   caddy = callPackage ../servers/caddy {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
--  caddy2 = callPackage ../servers/caddy/v2.nix { };
-+  caddy2 = callPackage ../servers/caddy/v2.nix {
+@@ -17713,7 +17713,9 @@ in
+ 
+   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
+ 
+-  documize-community = callPackage ../servers/documize-community { };
++  documize-community = callPackage ../servers/documize-community {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
-   traefik = callPackage ../servers/traefik { };
  
-   calamares = libsForQt5.callPackage ../tools/misc/calamares {
+   doge = callPackage ../misc/doge { };
+ 
