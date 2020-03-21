@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-klotski: 3.34.4 -> 3.36.0
-Date: Sat, 21 Mar 2020 19:47:04 +0000
-Message-ID: <83089.closed.1584820024@nixpkgs.nixlore.dev>
-In-Reply-To: <83089@nixpkgs.nixlore.dev>
-References: <83089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folks: 0.13.2 -> 0.14.0
+Date: Sat, 21 Mar 2020 19:47:20 +0000
+Message-ID: <83084.closed.1584820040@nixpkgs.nixlore.dev>
+In-Reply-To: <83084@nixpkgs.nixlore.dev>
+References: <83084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83084
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
