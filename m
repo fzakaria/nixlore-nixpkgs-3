@@ -1,40 +1,37 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] signal-desktop: 1.32.3 -> 1.33.0
-Date: Sat, 21 Mar 2020 20:54:06 +0000
-Message-ID: <83106.patch.fdedc5d16c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] jellyfin: 10.5.2 -> 10.5.3
+Date: Sat, 21 Mar 2020 20:54:07 +0000
+Message-ID: <83106.patch.66c05279c395@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/fdedc5d16c4089d11331b1c0d0842fcebb147ff4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/66c05279c395df8c28fba738b6070fa64aea7a9f
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ pkgs/servers/jellyfin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 903b349edfa1..454d9b2884f6 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -23,7 +23,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.32.3"; # Please backport all updates to the stable channel.
-+  version = "1.33.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 3540db55d9a4..9e79faef0f9b 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -18,12 +18,12 @@ let
  
+ in stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.5.2";
++  version = "10.5.3";
+ 
+   # Impossible to build anything offline with dotnet
    src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1aqk0hdgdxjznj0nbh2glvyzdq2af8xgiw3qb4k7wpjd0my28r2l";
-+    sha256 = "0s403243cm8x3daj4p7cpp5z0hwmsnk21cq42zcfls2q5d30p6wz";
+     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
+-    sha256 = "0qfllpvaa0br5nqpsxyfij0xh0z9zwijaa521r7wg4636pkllyjr";
++    sha256 = "04fq3g6yddyqiixgk45x3c90zjdhkm7glahlb71fyx8ivf1qkcvs";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [
