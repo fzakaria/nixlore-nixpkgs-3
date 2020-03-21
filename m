@@ -1,55 +1,53 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] awsweeper: fix build on darwin
-Date: Sat, 21 Mar 2020 18:49:07 +0000
-Message-ID: <83099.patch.1da05f29db72@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] berglas: fix build on darwin
+Date: Sat, 21 Mar 2020 18:49:08 +0000
+Message-ID: <83099.patch.91aacecb693d@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/1da05f29db72e6e1209777a3f28a5938c45c9e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/91aacecb693d56c2ec2de13029c3da15d6bb8dff
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awsweeper/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/berglas/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix      | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awsweeper/default.nix b/pkgs/tools/admin/awsweeper/default.nix
-index 661747c2fd0d..1ea54953701d 100644
---- a/pkgs/tools/admin/awsweeper/default.nix
-+++ b/pkgs/tools/admin/awsweeper/default.nix
+diff --git a/pkgs/tools/admin/berglas/default.nix b/pkgs/tools/admin/berglas/default.nix
+index c1c46da41b75..d088184f7a17 100644
+--- a/pkgs/tools/admin/berglas/default.nix
++++ b/pkgs/tools/admin/berglas/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+-{ stdenv, buildGoModule, fetchFromGitHub }:
 +{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-   pname = "awsweeper";
-@@ -13,7 +13,9 @@ buildGoModule rec {
+   pname = "berglas";
+@@ -13,6 +13,8 @@ buildGoModule rec {
  
-   modSha256 = "14yvf0svh7xqpc2y7xr94pc6r7d3iv2nsr8qs3f5q29hdc5hv3fs";
+   modSha256 = "0m2bqx102lf6nihdjbl8a08xcwi80rawvh91j1cav0njm9w5vmmm";
  
--  meta = with lib; {
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-+  meta = with stdenv.lib; {
-     description = "A tool to clean out your AWS account";
-     homepage = "https://github.com/cloudetc/awsweeper/";
-     license = licenses.mpl20;
+   meta = with stdenv.lib; {
+     description = "A tool for managing secrets on Google Cloud";
+     homepage = "https://github.com/GoogleCloudPlatform/berglas";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51ec7dc3197f..50e917c05de3 100644
+index 50e917c05de3..59b92a374471 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1125,7 +1125,9 @@ in
+@@ -769,7 +769,9 @@ in
  
-   awstats = callPackage ../tools/system/awstats { };
+   awless = callPackage ../tools/virtualization/awless { };
  
--  awsweeper = callPackage ../tools/admin/awsweeper { };
-+  awsweeper = callPackage ../tools/admin/awsweeper {
+-  berglas = callPackage ../tools/admin/berglas/default.nix { };
++  berglas = callPackage ../tools/admin/berglas/default.nix {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   axel = callPackage ../tools/networking/axel {
-     libssl = openssl;
+   brakeman = callPackage ../development/tools/analysis/brakeman { };
+ 
