@@ -1,40 +1,38 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] xonsh: 0.9.15 -> 0.9.16
-Date: Sat, 21 Mar 2020 20:53:30 +0000
-Message-ID: <83106.patch.0f36050b1419@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] vault: 1.3.4 -> 1.4.0
+Date: Sat, 21 Mar 2020 20:53:31 +0000
+Message-ID: <83106.patch.09a1f3f60151@nixpkgs.nixlore.dev>
 In-Reply-To: <83106@nixpkgs.nixlore.dev>
 References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/0f36050b14192737f613421d698dcc0abc8e4a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/09a1f3f601512e6e2e4830f3654ff9f324a5e975
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/xonsh/xonsh/releases/tag/0.9.16
 ---
- pkgs/shells/xonsh/default.nix | 4 ++--
+ pkgs/tools/security/vault/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
-index e8430fbfbff5..2ae4abcb8ea8 100644
---- a/pkgs/shells/xonsh/default.nix
-+++ b/pkgs/shells/xonsh/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 9010d7663e0e..54be477cfe2c 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,13 +2,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "xonsh";
--  version = "0.9.15";
-+  version = "0.9.16";
+ buildGoPackage rec {
+   pname = "vault";
+-  version = "1.3.4";
++  version = "1.4.0";
  
-   # fetch from github because the pypi package ships incomplete tests
    src = fetchFromGitHub {
-     owner  = "xonsh";
-     repo   = "xonsh";
-     rev    = version;
--    sha256 = "1bc1cysh2jnqi9ihmpgpbh5l9bjq9q9zgpxmdhg8d7i2w4d3z421";
-+    sha256 = "12k6flj9lzmriy7xhhsi2cgdk75p9mhvhdndwbn50mh2ff4wbkyj";
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "1akcfrxnsb37apsxblyigdcgca6ma7al23h654hplfs6vmq9aypi";
++    sha256 = "13ycg9shara4ycbi79wj28z6nimnsqgisbf35ca3q9w066ac0ja2";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   goPackagePath = "github.com/hashicorp/vault";
