@@ -1,32 +1,36 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] razergenie: init at 0.8.1
-Date: Sat, 21 Mar 2020 20:52:44 +0000
-Message-ID: <83106@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python27Packages.sqlmap: 1.4.3 -> 1.4.4
+Date: Sat, 21 Mar 2020 20:52:45 +0000
+Message-ID: <83106.patch.52826281e7fd@nixpkgs.nixlore.dev>
+In-Reply-To: <83106@nixpkgs.nixlore.dev>
+References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106/commits/52826281e7fd727710184ad82832bf27585c2e1a
 X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add razergenie, a frontend for the openrazer daemon. To the best of my knowledge there is no openrazer frontend in nixpkgs at the moment, which renders nixos `hardware.openrazer` functionality almost useless. I also added myself as contributor and notified the RazerGenie maintainers here: https://github.com/z3ntu/RazerGenie/issues/70
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83106
-base-commit: 68e9ddacc2945893addf50f3721d6d530006dab6
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index 1e35d4024eb8..e6227e4ced3e 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sqlmap";
+-  version = "1.4.3";
++  version = "1.4.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0qp9j8c92zbkwlbv5ywrszil6kvlkkf3wkc4krh2vdsrwd9cnf2g";
++    sha256 = "0chnb421g4bsshbkx6d1xnhsda4250jsn8zyklg5p1vqyr12mhik";
+   };
+ 
+   postPatch = ''
