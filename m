@@ -1,65 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] wtf: fix build on darwin
-Date: Sat, 21 Mar 2020 18:50:16 +0000
-Message-ID: <83099.patch.0acc5e11b2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] websocketd: fix build on darwin
+Date: Sat, 21 Mar 2020 18:50:17 +0000
+Message-ID: <83099.patch.fda0e24e5879@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/0acc5e11b2bf0550261b11555ded92f7c7171f0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/fda0e24e5879b0cf4fb4ce54dda615f474a1c52f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/wtf/default.nix | 7 +++++--
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/websocketd/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix                     | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index f12f96871c00..8c34baba5828 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -1,8 +1,9 @@
- { buildGoModule
- , fetchFromGitHub
--, lib
-+, stdenv
- , makeWrapper
- , ncurses
-+, Security
- }:
+diff --git a/pkgs/applications/networking/websocketd/default.nix b/pkgs/applications/networking/websocketd/default.nix
+index 4160e70b9c44..8d0e92488dbb 100644
+--- a/pkgs/applications/networking/websocketd/default.nix
++++ b/pkgs/applications/networking/websocketd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ stdenv, buildGoModule, fetchFromGitHub, Security }:
  
  buildGoModule rec {
-@@ -24,12 +25,14 @@ buildGoModule rec {
+   pname = "websocketd";
+@@ -13,7 +13,9 @@ buildGoModule rec {
  
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
-+
-   postInstall = ''
-     mv "$out/bin/wtf" "$out/bin/wtfutil"
-     wrapProgram "$out/bin/wtfutil" --prefix PATH : "${ncurses.dev}/bin"
-   '';
+   modSha256 = "18hamj557ln8k3vmvcrpvnydjr1dy7zi9490iacwdldw5vp870xs";
  
 -  meta = with lib; {
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
++
 +  meta = with stdenv.lib; {
-     description = "The personal information dashboard for your terminal";
-     homepage = "https://wtfutil.com/";
-     license = licenses.mpl20;
+     description = "Turn any program that uses STDIN/STDOUT into a WebSocket server";
+     homepage = "http://websocketd.com/";
+     maintainers = [ maintainers.bjornfor ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e6aaa5292bf..5d17c9b3b688 100644
+index 5d17c9b3b688..80ac7745bb48 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26246,7 +26246,9 @@ in
+@@ -26026,7 +26026,9 @@ in
  
-   zimg = callPackage ../development/libraries/zimg { };
+   webfs = callPackage ../servers/http/webfs { };
  
--  wtf = callPackage ../applications/misc/wtf { };
-+  wtf = callPackage ../applications/misc/wtf {
+-  websocketd = callPackage ../applications/networking/websocketd { };
++  websocketd = callPackage ../applications/networking/websocketd {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   zk-shell = callPackage ../applications/misc/zk-shell { };
- 
+   wikicurses = callPackage ../applications/misc/wikicurses {
+     pythonPackages = python3Packages;
