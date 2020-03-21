@@ -1,17 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Sat, 21 Mar 2020 13:19:43 +0000
-Message-ID: <80355.c602042705@nixpkgs.nixlore.dev>
+Date: Sat, 21 Mar 2020 14:01:37 +0000
+Message-ID: <80355.c602047481@nixpkgs.nixlore.dev>
 In-Reply-To: <80355@nixpkgs.nixlore.dev>
 References: <80355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-602042705
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-602047481
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All of the non-bootstrap GHCs have LLVM (optionally) in `propagatedBuildInputs`. Maybe it's good, maybe it's bad, but it's certainly consistent, and consistency is good. Let's make it consistent and then make it better.
+@peti I agree that it would be great for it to be made better, but I think it is somewhat out of scope for this PR.
 
-I'd prefer we make it *better*. `propagatedBuildInputs` is not the right place for LLVM. If a platform requires that compiler, then the dependency should be configured in the generic builder, not in the compiler.
+I think it is reasonable to merge this in as-is (since it appears to just be making things consistent), and then correct all these uses of LLVM in a future PR.
