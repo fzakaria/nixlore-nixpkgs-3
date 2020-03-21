@@ -1,39 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: add support for netdata
-Date: Sat, 21 Mar 2020 16:01:15 +0000
-Message-ID: <82985.rc396004279@nixpkgs.nixlore.dev>
-In-Reply-To: <82985.rc395533281@nixpkgs.nixlore.dev>
-References: <82985@nixpkgs.nixlore.dev> <82985.rc395533281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mysql: fix service so it works with mysql80 package
+Date: Sat, 21 Mar 2020 16:18:00 +0000
+Message-ID: <83042.c602067082@nixpkgs.nixlore.dev>
+In-Reply-To: <83042@nixpkgs.nixlore.dev>
+References: <83042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82985#discussion_r396004279
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83042#issuecomment-602067082
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ioping/default.nix b/pkgs/tools/system/ioping/default.nix
-> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
->      sha256 = "10bv36bqga8sdifxzywzzpjil7vmy62psirz7jbvlsq1bw71aiid";
->    };
->  
-> +  patches = [
-> +    # Add support for netdata
-> +    # https://github.com/koct9i/ioping/pull/41
-> +    ./ioping-netdata.patch
+Personally I don't run mysqld service.
 
-Changed
-from
-```
--		if (quiet) {
-+    if (netdata_output) {
-+      print_netdata(ret_size, time_now, this_time);
-+    } else if (!quiet) {
-```
-to
-```
--		if (quiet) {
-+    if (netdata_output) {
-+      print_netdata(ret_size, time_now, this_time);
-+    } else if (quiet) {
-```
+With your PR mysql80 test fails with the out of memory kernel panic. This can be fixed by adding `virtualisation.memorySize = 1024;` after `services.mysql.package = pkgs.mysql80;` in the test.
