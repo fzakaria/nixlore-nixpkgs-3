@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pandas: parallelize build
-Date: Sat, 21 Mar 2020 07:19:30 +0000
-Message-ID: <83004.c602007062@nixpkgs.nixlore.dev>
-In-Reply-To: <83004@nixpkgs.nixlore.dev>
-References: <83004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.15.8.2 -> 1.15.8.3
+Date: Sat, 21 Mar 2020 07:37:55 +0000
+Message-ID: <83043.r378900021@nixpkgs.nixlore.dev>
+In-Reply-To: <83043@nixpkgs.nixlore.dev>
+References: <83043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83004#issuecomment-602007062
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83043#pullrequestreview-378900021
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra does not know ahead of time how many cores will be used by a build.
+Approved.
+
+Reviewed-by: lblasc <lblasc@users.noreply.github.com>
