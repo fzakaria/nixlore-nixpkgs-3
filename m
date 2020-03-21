@@ -1,57 +1,62 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] mod: fix build on darwin
-Date: Sat, 21 Mar 2020 18:50:11 +0000
-Message-ID: <83099.patch.ee2bda211971@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] mtail: fix build on darwin
+Date: Sat, 21 Mar 2020 18:50:12 +0000
+Message-ID: <83099.patch.7d3eb98d6226@nixpkgs.nixlore.dev>
 In-Reply-To: <83099@nixpkgs.nixlore.dev>
 References: <83099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/ee2bda21197134febf9dfaa8eb1d0595ff50a879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83099/commits/7d3eb98d6226cf2209691e3e1f45e7c1130e56ef
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/mod/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix        | 4 +++-
+ pkgs/servers/monitoring/mtail/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/mod/default.nix b/pkgs/development/tools/mod/default.nix
-index 67b829877b04..cc94692c023a 100644
---- a/pkgs/development/tools/mod/default.nix
-+++ b/pkgs/development/tools/mod/default.nix
+diff --git a/pkgs/servers/monitoring/mtail/default.nix b/pkgs/servers/monitoring/mtail/default.nix
+index 64966e183fea..75b58b65a9cc 100644
+--- a/pkgs/servers/monitoring/mtail/default.nix
++++ b/pkgs/servers/monitoring/mtail/default.nix
 @@ -1,4 +1,4 @@
--{ buildGoModule, fetchFromGitHub, lib }:
-+{ buildGoModule, fetchFromGitHub, stdenv, Security }:
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ stdenv, fetchFromGitHub, buildGoModule, Security }:
  
  buildGoModule rec {
-   pname = "mod";
-@@ -13,9 +13,11 @@ buildGoModule rec {
- 
-   modSha256 = "0x7bdhvam9l23cbdqpna8kwg0v6yhgmw0hlbm48bbhjl27lg7svc";
+   pname = "mtail";
+@@ -14,6 +14,8 @@ buildGoModule rec {
+   modSha256 = "0h3q1qd9a01wlfkk0yv74a4bk5nilpsppq522cv7kl8ysnrjh5yi";
+   subPackages = [ "cmd/mtail" ];
  
 +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
 +
-   subPackages = [ "cmd/mod" ];
+   preBuild = ''
+     go generate -x ./internal/vm/
+   '';
+@@ -22,7 +24,7 @@ buildGoModule rec {
+     "-ldflags=-X main.Version=${version}"
+   ];
  
 -  meta = with lib; {
 +  meta = with stdenv.lib; {
-     description = "Automated Semantic Import Versioning Upgrades for Go";
-     longDescription = ''
-       Command line tool to upgrade/downgrade Semantic Import Versioning in Go
+     license = licenses.asl20;
+     homepage = "https://github.com/google/mtail";
+     description = "Tool for extracting metrics from application logs";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9e9794b8914f..2f772ab3ebb4 100644
+index 2f772ab3ebb4..86bee3c57d57 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -301,7 +301,9 @@ in
+@@ -4732,7 +4732,9 @@ in
  
-   run = callPackage ../development/tools/run { };
+   motion = callPackage ../applications/video/motion { };
  
--  mod = callPackage ../development/tools/mod { };
-+  mod = callPackage ../development/tools/mod {
+-  mtail = callPackage ../servers/monitoring/mtail { };
++  mtail = callPackage ../servers/monitoring/mtail {
 +    inherit (darwin.apple_sdk.frameworks) Security;
 +  };
  
-   broadlink-cli = callPackage ../tools/misc/broadlink-cli {};
+   multitail = callPackage ../tools/misc/multitail { };
  
