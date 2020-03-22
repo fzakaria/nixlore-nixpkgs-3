@@ -1,19 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/filesender init
-Date: Sun, 22 Mar 2020 14:42:47 +0000
-Message-ID: <83077.c602218542@nixpkgs.nixlore.dev>
-In-Reply-To: <83077@nixpkgs.nixlore.dev>
-References: <83077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] OpenJDK: 13.0.2 -> 14.0.1
+Date: Sun, 22 Mar 2020 14:44:08 +0000
+Message-ID: <83116.c602218747@nixpkgs.nixlore.dev>
+In-Reply-To: <83116@nixpkgs.nixlore.dev>
+References: <83116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83077#issuecomment-602218542
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83116#issuecomment-602218747
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly, FileSender requires a working installation of SImpleSAMLphp (step 4 in https://docs.filesender.org/v2.0/install/). However, SimpleSAMLphp has a lot of PHP dependencies and they should be installed with Composer: https://simplesamlphp.org/docs/development/simplesamlphp-install-repo It looks like a very deep rabbit hole to me.. I really don't know how to install this kind of PHP beast in NixOS. Any ideas? In addition, there's some npm stuff and I'm not familiar with that either, but probably nixpkgs has better support for that.
+Yeah, we had that exact same problem in the 12 -> 13 PR (#70983), and I've just extended the same approach I took there: keep the expression for 13 around and use it to bootstrap 14.  Perhaps not elegant, but since i686 isn't a primary platform targeted by nixpkgs, it doesn't bother me too much to require a bit of extra building from source in that case.
 
-Alternatively, if FileSender can be installed without SimpleSAMLphp, that might be a good enough workaround.
-
-I'm a bit stuck now. :confused:
+I'm going to run my eclipse on top of this build for a couple of days at work this week, and if all goes well I'll remove the 'WIP' from the title here and be ready to merge.
