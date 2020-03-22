@@ -1,38 +1,39 @@
-From: "Benjamin Esham" <benjamin@esham.io>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftformat: 0.44.2 -> 0.44.9
-Date: Sun, 22 Mar 2020 01:26:57 +0000
-Message-ID: <83113.patch.004443143fb0@nixpkgs.nixlore.dev>
-In-Reply-To: <83113@nixpkgs.nixlore.dev>
-References: <83113@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion in Haskell overlays for some packages
+Date: Sun, 22 Mar 2020 01:30:22 +0000
+Message-ID: <83098.c602132784@nixpkgs.nixlore.dev>
+In-Reply-To: <83098@nixpkgs.nixlore.dev>
+References: <83098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83113/commits/004443143fb020a01f1c734bff59bb8815ac183c
-X-GitHub-Login: bdesham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-602132784
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/swiftformat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I believe this is happening because `cabal2nix` itself transitively depends on `time-compat`, so overriding `time-compat` to _use_ `cabal2nix` causes cyclic dependencies.
 
-diff --git a/pkgs/development/tools/swiftformat/default.nix b/pkgs/development/tools/swiftformat/default.nix
-index ac4502b05ab7..c47955695f5c 100644
---- a/pkgs/development/tools/swiftformat/default.nix
-+++ b/pkgs/development/tools/swiftformat/default.nix
-@@ -7,13 +7,13 @@
+An easy fix is just to get `cabal2nix` from a separate package set:
+
+```diff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68f16bae741..822df0de4a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1351,7 +1351,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "swiftformat";
--  version = "0.44.2";
-+  version = "0.44.9";
+   cue2pops = callPackage ../tools/cd-dvd/cue2pops { };
  
-   src = fetchFromGitHub {
-     owner = "nicklockwood";
-     repo = "SwiftFormat";
-     rev = "${version}";
--    sha256 = "17g4w8kmkrhcp7lrfi525ck9jhcm96d0nn93yadacdjcdnchmih1";
-+    sha256 = "0zajvbaf3r02k53lv5zdxf13apc6chnjmj69zkyac48lpnpbcxq6";
-   };
+-  cabal2nix-unwrapped = haskell.lib.justStaticExecutables (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskellPackages.cabal2nix);
++  cabal2nix-unwrapped = haskell.lib.justStaticExecutables (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskell.packages.ghc882.cabal2nix);
  
-   preConfigure = "LD=$CC";
+   cabal2nix = symlinkJoin {
+     inherit (cabal2nix-unwrapped) name meta;
+```
+
+------------------------------------
+
+@madjar In https://github.com/NixOS/nixpkgs/pull/81125#issuecomment-591480366 we were discussing why `cabal2nix` was being pulled from a separate package set.  I guess this is the reason?  If `cabal2nix` is pulled from a different package set, then it won't cause these circular dependencies.
+
+Could you send a PR fixing this?  (Probably just applying my patch from above...)
