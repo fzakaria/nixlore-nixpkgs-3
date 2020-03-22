@@ -1,40 +1,93 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: "Rostislav Benes" <r.dee.b.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] alsa-lib: 1.1.9 -> 1.2.2 and new alsa conf packages
-Date: Sun, 22 Mar 2020 18:31:49 +0000
-Message-ID: <83155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] alsa-ucm-conf: init at 1.2.2
+Date: Sun, 22 Mar 2020 18:31:50 +0000
+Message-ID: <83155.patch.4acda90e5aca@nixpkgs.nixlore.dev>
+In-Reply-To: <83155@nixpkgs.nixlore.dev>
+References: <83155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83155/commits/4acda90e5acaff1379c06fbd856f82118e4b1c0f
 X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-alsa-lib is behind upstream and other alsa tools in nixpkgs. This PR adds to new packages `alsa-ucm-conf` and `alsa-topology-conf` to reflect upstream's split to multiple repositories. Their content is linked into alsa-lib `$out/share/alsa` directory, where alsa searches them.
-
-It looks like new alsa-lib is needed by new sof drivers to fully support sound in newer intel notebooks like mine (tested with custom nixos build).
-https://bugzilla.redhat.com/show_bug.cgi?id=1772498
-https://bugzilla.kernel.org/show_bug.cgi?id=201251
-
-I removed some obsolete seds chaning `u_int` to `uint`. Upstream has fixed this some time ago. And the last remaining is probaly not needed anymore too.
-
-Replaces #74102
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83155
-base-commit: 237bf9e7bc3cd2966e8e581dd41f17eacf4ce142
+ maintainers/maintainer-list.nix               |  6 ++++
+ .../linux/alsa-ucm-conf/default.nix           | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/alsa-ucm-conf/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8e8c9f2fb107..7fde51d8210f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6305,6 +6305,12 @@
+       fingerprint = "92B2 904F D293 C94D C4C9  3E6B BFBA F4C9 75F7 6450";
+     }];
+   };
++  roastiek = {
++    email = "r.dee.b.b@gmail.com";
++    github = "roastiek";
++    githubId = 422802;
++    name = "Rostislav Beneš";
++  };
+   rob = {
+     email = "rob.vermaas@gmail.com";
+     github = "rbvermaa";
+diff --git a/pkgs/os-specific/linux/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
+new file mode 100644
+index 000000000000..6f2766ef9ff2
+--- /dev/null
++++ b/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "alsa-ucm-conf-${version}";
++  version = "1.2.2";
++
++  src = fetchurl {
++    url = "mirror://alsa/lib/${name}.tar.bz2";
++    sha256 = "0364fgzdm2qrsqvgqri25gzscbma7yqlv31wz8b1z9c5phlxkgvy";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/alsa
++    cp -r ucm ucm2 $out/share/alsa
++
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://www.alsa-project.org/;
++    description = "ALSA Use Case Manager configuration";
++
++    longDescription = ''
++      The Advanced Linux Sound Architecture (ALSA) provides audio and
++      MIDI functionality to the Linux-based operating system.
++    '';
++
++    license = licenses.bsd3;
++    maintainers = [ maintainers.roastiek ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3a7715b317f..0d7f4e690704 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16251,6 +16251,8 @@ in
+   alsaOss = callPackage ../os-specific/linux/alsa-oss { };
+   alsaTools = callPackage ../os-specific/linux/alsa-tools { };
+ 
++  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-ucm-conf { };
++
+   inherit (callPackage ../misc/arm-trusted-firmware {})
+     buildArmTrustedFirmware
+     armTrustedFirmwareTools
