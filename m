@@ -1,23 +1,23 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sun, 22 Mar 2020 12:08:04 +0000
-Message-ID: <82711.rc396086164@nixpkgs.nixlore.dev>
-In-Reply-To: <82711.rc396080762@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev> <82711.rc396080762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/supplicant: Don't *stop* supplicant on machine resume. Fixes #51582
+Date: Sun, 22 Mar 2020 12:10:39 +0000
+Message-ID: <83000.c602189804@nixpkgs.nixlore.dev>
+In-Reply-To: <83000@nixpkgs.nixlore.dev>
+References: <83000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r396086164
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83000#issuecomment-602189804
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15733,7 +15732,7 @@ in
->    mariadb = callPackage ../servers/sql/mariadb {
->      # As per mariadb's cmake, "static jemalloc_pic.a can only be used up to jemalloc 4".
->      # https://jira.mariadb.org/browse/MDEV-15034
+Heavily broken? I don’t know if I would say that. `post-resume.target` stops on resume, which works fine for use cases like
+```
+after = [ "post-resume.target" ];
+```
+(i.e., a unit which starts for the first time on resume)
 
-@flokli MariaDB 10.4 not worked with jammaloc 5. Need wait for release 10.5?
-Test Mariadb 10.5.1 here - https://github.com/Izorkin/nur-packages/blob/master/default.nix#L12
-Builded with jammalloc 5 and pcre2.
+But it doesn’t work very well in PartOf (like in the unit in this PR) because PartOf propagates the stop.
+
+It’s confusing, but I’m not sure it’s any more confusing than systemd is overall, nor is it clear some other behavior is possible or appropriate.
