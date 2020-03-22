@@ -1,8 +1,8 @@
 From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [19.09 unblock] grafana: Drop Frostman from maintainers
-Date: Sun, 22 Mar 2020 00:08:30 +0000
-Message-ID: <83109.closed.1584835710@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2020 00:08:36 +0000
+Message-ID: <83109.reopened.1584835716@nixpkgs.nixlore.dev>
 In-Reply-To: <83109@nixpkgs.nixlore.dev>
 References: <83109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
