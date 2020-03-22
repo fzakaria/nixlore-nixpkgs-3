@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib/systems:_don=E2=80=99t_clobber_"system"_in_?= =?utf-8?q?parsed_info?=
-Date: Sun, 22 Mar 2020 03:22:13 +0000
-Message-ID: <80820.closed.1584847333@nixpkgs.nixlore.dev>
-In-Reply-To: <80820@nixpkgs.nixlore.dev>
-References: <80820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nixpkgs.nix: Allow just using config in system
+Date: Sun, 22 Mar 2020 03:23:25 +0000
+Message-ID: <80818.merged.1584847405@nixpkgs.nixlore.dev>
+In-Reply-To: <80818@nixpkgs.nixlore.dev>
+References: <80818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80818
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9d8d66baf56210604cb78c2bc717e717be386812.
