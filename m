@@ -1,10 +1,12 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: Introduce nix.buildLocation option
-Date: Sun, 22 Mar 2020 23:53:57 +0000
-Message-ID: <83166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: Introduce nix.buildLocation option
+Date: Sun, 22 Mar 2020 23:53:58 +0000
+Message-ID: <83166.patch.5291925fd248@nixpkgs.nixlore.dev>
+In-Reply-To: <83166@nixpkgs.nixlore.dev>
+References: <83166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83166/commits/5291925fd2486175e781669412fa5a525da7602a
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Allow to specify where package build will happens.
 It helps big packages (like browsers) not to overflow tmpfs.
-
-###### Motivation for this change
-
-/tmp overflow during build big packages (like chromium and/or firefox) is very annoying, so I added option to run builds on dedicated filesystem/directory.
-
-/cc @cleverca22 for review, we discuss possibility of this change earlier.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83166
-base-commit: 3940ec2ed2f242999aa9412fe1be22795d7ee482
+ nixos/modules/services/misc/nix-daemon.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index 0c2407e1dd2f..022ddad8f367 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -430,6 +430,16 @@ in
+         '';
+       };
+ 
++      buildLocation = mkOption {
++        type = types.str;
++        default = "/tmp";
++        example = "/var/buildroot";
++        description = ''
++          Temporary directory, which used to unpack and build source packages.
++          (by default <filename>/tmp</filename> is used, which commonly reside on tmpfs,
++          and big packages (like browsers) can just not fit there)
++        '';
++      };
+     };
+ 
+   };
+@@ -476,7 +486,9 @@ in
+           ++ optionals cfg.distributedBuilds [ pkgs.gzip ];
+ 
+         environment = cfg.envVars
+-          // { CURL_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt"; }
++          // { CURL_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt";
++               TMPDIR = cfg.buildLocation;
++             }
+           // config.networking.proxy.envVars;
+ 
+         unitConfig.RequiresMountsFor = "/nix/store";
+@@ -490,6 +502,8 @@ in
+         restartTriggers = [ nixConf ];
+       };
+ 
++    systemd.tmpfiles.rules = [ "d ${cfg.buildLocation} 0775 root root -" ];
++
+     # Set up the environment variables for running Nix.
+     environment.sessionVariables = cfg.envVars //
+       { NIX_PATH = cfg.nixPath;
