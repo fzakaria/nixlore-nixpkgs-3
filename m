@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
-Date: Sun, 22 Mar 2020 16:06:50 +0000
-Message-ID: <81079.rc396110448@nixpkgs.nixlore.dev>
-In-Reply-To: <81079.patch.87c5830367c6@nixpkgs.nixlore.dev>
-References: <81079@nixpkgs.nixlore.dev> <81079.patch.87c5830367c6@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2020 16:17:56 +0000
+Message-ID: <81079.c602233719@nixpkgs.nixlore.dev>
+In-Reply-To: <81079@nixpkgs.nixlore.dev>
+References: <81079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r396110448
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#issuecomment-602233719
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/text-translator/fix-deps.patch b/pkgs/desktops/gnome-3/extensions/text-translator/fix-deps.patch
-> @@ -0,0 +1,45 @@
-> [...]
-> +index 421a2aa..6b84ef9 100644
-> +--- a/extension.js
-> ++++ b/extension.js
-> +@@ -6,6 +6,7 @@
-> +             GIRepository.Repository.prepend_search_path("/usr/lib/" + path);
-> +         }
-> +     );
-> ++    GIRepository.Repository.prepend_search_path('@clutter@');
-
-As mentioned in the comments, `extension.js` does not need path to clutter, it will get it from GNOME Shell/Mutter.
+It seems to work now the preferences @jtojnar, but the enable extension button is disabled...
+I think it's related to the journalctl error:
+```
+Mar 22 13:16:00 gregnix-note .gnome-shell-wr[2084]: JS ERROR: Extension text_translator@awamper.gmail.com: TypeError: this._player is null
+                                                    GoogleTTS@/run/current-system/sw/share/gnome-shell/extensions/text_translator@awamper.gmail.com/google_tts.js:12:9
+                                                    _init@/run/current-system/sw/share/gnome-shell/extensions/text_translator@awamper.gmail.com/translator_dialog.js:333:28
+                                                    TranslatorExtension@/run/current-system/sw/share/gnome-shell/extensions/text_translator@awamper.gmail.com/extension.js:287:24
+                                                    enable@/run/current-system/sw/share/gnome-shell/extensions/text_translator@awamper.gmail.com/extension.js:1079:18
+                                                    _callExtensionEnable@resource:///org/gnome/shell/ui/extensionSystem.js:160:32
+                                                    loadExtension@resource:///org/gnome/shell/ui/extensionSystem.js:311:26
+                                                    _loadExtensions/<@resource:///org/gnome/shell/ui/extensionSystem.js:536:18
+                                                    collectFromDatadirs@resource:///org/gnome/shell/misc/fileUtils.js:27:17
+                                                    _loadExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:515:19
+                                                    _enableAllExtensions@resource:///org/gnome/shell/ui/extensionSystem.js:545:18
+                                                    _sessionUpdated@resource:///org/gnome/shell/ui/extensionSystem.js:576:18
+                                                    init@resource:///org/gnome/shell/ui/extensionSystem.js:54:14
+                                                    _initializeUI@resource:///org/gnome/shell/ui/main.js:244:22
+                                                    start@resource:///org/gnome/shell/ui/main.js:138:5
+                                                    @<main>:1:47
+```
