@@ -1,31 +1,19 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "monkeyiq" <monkeyiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] all-cabal-hashes: update to Hackage at 2020-03-27T01:22:37Z
-Date: Sun, 22 Mar 2020 21:47:54 +0000
-Message-ID: <83164.patch.743747999ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <83164@nixpkgs.nixlore.dev>
-References: <83164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/filesender init
+Date: Sun, 22 Mar 2020 21:55:11 +0000
+Message-ID: <83077.c602279613@nixpkgs.nixlore.dev>
+In-Reply-To: <83077@nixpkgs.nixlore.dev>
+References: <83077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83164/commits/743747999ed212e60e6baa044d45dcf4fbcb521f
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83077#issuecomment-602279613
+X-GitHub-Login: monkeyiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You will want to use the latest stable release of SimpleSAMLphp. IIRC it is just a matter of extracting the archive for it. No additional npm install or composer usage required.
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 96617bb0f278..46db53e739b3 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/fcb0ed924c8504d54870d6dc2092b9dab8305732.tar.gz";
--  sha256 = "0b7dxgj40y9svddrx14scnxls20ww4f717zhz3lwigb16dm4crpi";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e0bc864e0b6edb5e5ce1ec4bfa763a442b343bf5.tar.gz";
-+  sha256 = "1lmjxam58srrv9cjqajqz4bishx8hy99db3cx83i95qb3qiiiz6m";
- }
+There are one or two commands in installation step 4 (from https://docs.filesender.org/v2.0/install/) before the extra suggestions for security starting with "There are some thoughts on updates to your SimpleSAMLphp configuration which may improve security". You might want to skip over the extra security suggestions for an initial build and add them if desired only once you know things are working.
+
+As far as SimpleSAMLphp goes, if you are using apache the config template in filesender distribution at config-templates/apache/filesender.conf will allow the web server to access things if they are in the expected location. So SimpleSAMLphp installation should be close to expanding it to a known location and mv/cp a few files. If you are using the shortcut auth then the username and password information is stored in a config file and you have to touch modules/exampleauth/enable in the simplesamlphp install which might as well be done by the packaging.
