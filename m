@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update riot-desktop & riot-web to v1.5.12
-Date: Sun, 22 Mar 2020 17:30:00 +0000
-Message-ID: <82277.closed.1584898200@nixpkgs.nixlore.dev>
-In-Reply-To: <82277@nixpkgs.nixlore.dev>
-References: <82277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] glibc: provide fallback for kernels with missing prlimit64
+Date: Sun, 22 Mar 2020 18:23:59 +0000
+Message-ID: <82065.merged.1584901439@nixpkgs.nixlore.dev>
+In-Reply-To: <82065@nixpkgs.nixlore.dev>
+References: <82065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82277
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82065
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging-20.03 as 1332522e00cb952ba5357bc39c583add369cdacc.
