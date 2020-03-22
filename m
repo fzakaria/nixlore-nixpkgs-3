@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] retroarch: 1.8.1 -> 1.8.5
-Date: Sun, 22 Mar 2020 22:08:47 +0000
-Message-ID: <82633.c602284107@nixpkgs.nixlore.dev>
-In-Reply-To: <82633@nixpkgs.nixlore.dev>
-References: <82633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Sun, 22 Mar 2020 22:43:31 +0000
+Message-ID: <82920.c602288201@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82633#issuecomment-602284107
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-602288201
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might it have something to do with setting gw license to just zlib?
+Force-pushed:
 
-Yeah - the license was being set to zlib the package, not zlib the license. Needed to add stdenv.lib.licenses to make it clear.
+* jitsi-meet (the webapp) is now built (copied) from release tarball (which I stumbled into after fighting node2nix for half a day)
