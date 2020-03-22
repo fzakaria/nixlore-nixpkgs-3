@@ -1,26 +1,32 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3lock-fancy: Fix wrong path to mktemp
-Date: Sun, 22 Mar 2020 02:30:50 +0000
-Message-ID: <83083.rc396047793@nixpkgs.nixlore.dev>
-In-Reply-To: <83083.patch.accabd163ee8@nixpkgs.nixlore.dev>
-References: <83083@nixpkgs.nixlore.dev> <83083.patch.accabd163ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monero-gui: 0.15.0.1 -> 0.15.0.4
+Date: Sun, 22 Mar 2020 02:41:57 +0000
+Message-ID: <83115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83083#discussion_r396047793
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83115
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/lock-fancy.nix b/pkgs/applications/window-managers/i3/lock-fancy.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "00lqsvz1knb8iqy8lnkn3sf4c2c4nzb0smky63qf48m8za5aw9b1";
->    };
->    patchPhase = ''
-> -    sed -i -e "s|(mktemp)|(${coreutils}/bin/mktemp)|" i3lock-fancy
-> +    sed -i -e "s|(mktemp|(${coreutils}/bin/mktemp|" i3lock-fancy
+###### Motivation for this change
+Fix #82154
 
-why don't you just do the following:
-```suggestion
-    sed -i -e "s|mktemp|${coreutils}/bin/mktemp|" i3lock-fancy
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested GUI and daemon syncronisation
+- [x] Tested compilation of all pkgs that depend on this change (monero, monero-gui)
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83115
+base-commit: b0c75e811a6ad20f2f23f6392eae06a4d854c4dd
