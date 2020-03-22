@@ -1,15 +1,16 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_10: rc3 -> rc4 -> rc5, polly enabled by default
-Date: Sun, 22 Mar 2020 06:00:42 +0000
-Message-ID: <82781.merged.1584856842@nixpkgs.nixlore.dev>
-In-Reply-To: <82781@nixpkgs.nixlore.dev>
-References: <82781@nixpkgs.nixlore.dev>
+Subject: Re: Package requests should start with "Package request:"
+Date: Sun, 22 Mar 2020 06:48:55 +0000
+Message-ID: <83031.c602156881@nixpkgs.nixlore.dev>
+In-Reply-To: <83031@nixpkgs.nixlore.dev>
+References: <83031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82781
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83031#issuecomment-602156881
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c08d6d55dc9a899f11bff2c5d545b56577b9c949.
+would it be possible to use the [labels](https://github.com/NixOS/nixpkgs/labels?q=package) in the template?
+maybe there should be more templates in the first place?
