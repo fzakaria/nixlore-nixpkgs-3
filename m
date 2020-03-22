@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc822Binary: propagate llvm dependency
-Date: Sat, 21 Mar 2020 14:01:37 +0000
-Message-ID: <80355.c602047481@nixpkgs.nixlore.dev>
-In-Reply-To: <80355@nixpkgs.nixlore.dev>
-References: <80355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hover: init at 0.43.0
+Date: Sun, 22 Mar 2020 13:25:12 +0000
+Message-ID: <80075.c602200242@nixpkgs.nixlore.dev>
+In-Reply-To: <80075@nixpkgs.nixlore.dev>
+References: <80075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80355#issuecomment-602047481
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80075#issuecomment-602200242
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti I agree that it would be great for it to be made better, but I think it is somewhat out of scope for this PR.
-
-I think it is reasonable to merge this in as-is (since it appears to just be making things consistent), and then correct all these uses of LLVM in a future PR.
+using `nix-locate GL/glx.h`, there is one package that stands out: `libglvnd.dev`.
