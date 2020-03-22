@@ -1,15 +1,37 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libaom aomenc creates only noise
-Date: Sun, 22 Mar 2020 15:38:06 +0000
-Message-ID: <83133.closed.1584891486@nixpkgs.nixlore.dev>
-In-Reply-To: <83133@nixpkgs.nixlore.dev>
-References: <83133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Conan 1.23.0
+Date: Sun, 22 Mar 2020 15:39:31 +0000
+Message-ID: <83144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83133
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83144
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+#80379 (Zero Hydra Failures for 20.03) -- conan fails there and on `master` because it does not support GCC >= 9. This newer version does (somehwere around this PR: https://github.com/conan-io/conan/issues/5093).
+
+I've added @HaoZeke as the maintainer of the newly added `patch-ng` dependency, also maintained by the Conan team.
+
+I myself am not a user of Conan nor do I know how to run it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83144
+base-commit: 54a0e269b390ed436f19cf66a74cc757eac8c84f
