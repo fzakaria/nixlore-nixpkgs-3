@@ -1,21 +1,31 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
-Date: Sun, 22 Mar 2020 14:06:28 +0000
-Message-ID: <81079.c602205896@nixpkgs.nixlore.dev>
-In-Reply-To: <81079@nixpkgs.nixlore.dev>
-References: <81079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swappy: Init at 1.2.1
+Date: Sun, 22 Mar 2020 14:07:42 +0000
+Message-ID: <81116.rc396097667@nixpkgs.nixlore.dev>
+In-Reply-To: <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
+References: <81116@nixpkgs.nixlore.dev> <81116.patch.a04e96d9387a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#issuecomment-602205896
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81116#discussion_r396097667
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I was on gnome 3.34thinking it was 3.36 when I tested @jtojnar, now I'm really on gnome 3.36 and the extension is with an error requiring `Clutter` :pensive: 
-![image](https://user-images.githubusercontent.com/7820865/77251443-24814080-6c2d-11ea-8a0b-4941450e2b50.png)
+> diff --git a/pkgs/applications/misc/swappy/default.nix b/pkgs/applications/misc/swappy/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jtheoof";
+> +    repo = "swappy";
+> +    rev = "b5cc433d75d77759cef139e0e232bde79196f886";
+> +    sha256 = "08r9hmhzzb5ac4g6zwm7w05n99v0hl2h0w4d8i694hg4pyjxb95y";
+> +  };
+> +
+> +  buildInputs = [ meson ninja pkgconfig cmake scdoc gio-sharp libnotify gtk pango cairo wayland];
 
-I also found this on `journalctl`
-![image](https://user-images.githubusercontent.com/7820865/77251526-8d68b880-6c2d-11ea-9a02-2bfec85e131d.png)
+So upstream [said](https://github.com/jtheoof/swappy/issues/11#issuecomment-591671337): 
 
-Should I open an issue to the upstream? It already has this issue for [gnome 3.36](https://github.com/gufoe/text-translator/issues/44)
+> gio-sharp does not exist in Arch.
+
+Are you sure `gio-sharp` is absolutely needed? How come he hasn't said so?
