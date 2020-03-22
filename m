@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiredis: 0.14.0 -> 0.14.1
-Date: Sun, 22 Mar 2020 16:51:58 +0000
-Message-ID: <83151.patch.b5e9503bf799@nixpkgs.nixlore.dev>
-In-Reply-To: <83151@nixpkgs.nixlore.dev>
-References: <83151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qxmledit: init at 0.9.15
+Date: Sun, 22 Mar 2020 16:53:59 +0000
+Message-ID: <83152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83151/commits/b5e9503bf7998162a7ea6a04d38fa2d4322c99fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83152
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hiredis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/hiredis/default.nix b/pkgs/development/libraries/hiredis/default.nix
-index 6dc3871e1c18..4055cb8eb71e 100644
---- a/pkgs/development/libraries/hiredis/default.nix
-+++ b/pkgs/development/libraries/hiredis/default.nix
-@@ -2,19 +2,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hiredis";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "hiredis";
-     rev = "v${version}";
--    sha256 = "0ik38lwpmm780jqrry95ckf6flmvd172444p3q8d1k9n99jwij9c";
-+    sha256 = "1r93ssniiv610pj6d78i1cngism0cdv2k8cmzy7jf9klf76jiwfq";
-   };
- 
-   PREFIX = "\${out}";
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/redis/hiredis;
-+    homepage = "https://github.com/redis/hiredis";
-     description = "Minimalistic C client for Redis >= 1.2";
-     license = licenses.bsd3;
-     platforms = platforms.all;
+Add editor to the codebase
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83152
+base-commit: e692babf05868c3081b0e9a6b4c2c6bd08f3ac45
