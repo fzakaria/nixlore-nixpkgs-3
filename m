@@ -1,47 +1,52 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtools: 4.0.23 -> 4.0.24
-Date: Sun, 22 Mar 2020 19:27:13 +0000
-Message-ID: <83156.patch.3f6962ee0058@nixpkgs.nixlore.dev>
-In-Reply-To: <83156@nixpkgs.nixlore.dev>
-References: <83156@nixpkgs.nixlore.dev>
+Subject: nixos-manual runs as root
+Date: Sun, 22 Mar 2020 19:41:14 +0000
+Message-ID: <83157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83156/commits/3f6962ee005840ad08fbdac5bc802d7beff66b8f
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83157
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2020-03/msg00010.html
-for release information
----
- pkgs/tools/filesystems/mtools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+With `services.nixos-manual.showManual = true;`, a helpful NixOS manual will run on a separate TTY for debugging.
 
-diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
-index b477ad8deace..58bd9340c5b0 100644
---- a/pkgs/tools/filesystems/mtools/default.nix
-+++ b/pkgs/tools/filesystems/mtools/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "mtools-4.0.23";
-+  name = "mtools-4.0.24";
- 
-   src = fetchurl {
-     url = "mirror://gnu/mtools/${name}.tar.bz2";
--    sha256 = "1qwfxzr964fasxlzhllahk8mzh7c82s808wvly95dsqsflkdp27i";
-+    sha256 = "1f9g7g8zspp8nvg1nz869il9pvxpdpchqd0vxfc89y8rjbda5x14";
-   };
- 
-   patches = stdenv.lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.gnu.org/software/mtools/;
-+    homepage = "https://www.gnu.org/software/mtools/";
-     description = "Utilities to access MS-DOS disks";
-     platforms = platforms.unix;
-     license = licenses.gpl3;
+By default, this process is w3m, and is running as the root user.
+
+This means if my computer is locked, someone can come over, switch to the manual TTY, and then press `@` (run shell command and output to w3m). From there, the user can start any process on the system as root (including `/bin/sh`).
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Add `services.nixos-manual-showManual = true;` to system config.
+2. Lock the system.
+2. Press `Ctrl-Alt-F8` to switch to the TTY where `w3m` is running the manual.
+3. Press `@`. You should see a prompt like `(read shell)!`.
+4. Type `/bin/sh 1>&2` (redirect output to stderr so `w3m` doesn't capture it)
+5. Type `whoami` to verify you are `root`.
+
+**Expected behavior**
+`w3m` does not run as root but an unprivileged user.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.9, NixOS, 20.09pre217537.d96bd3394b7 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"home-manager, mypkgs, nixos-20.09pre217537.d96bd3394b7"`
+ - channels(kyle): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- services.nixosManual
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83157
