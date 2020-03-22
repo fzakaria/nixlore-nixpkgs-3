@@ -1,27 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Sun, 22 Mar 2020 23:12:15 +0000
-Message-ID: <82753.rc396156270@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.rc394339142@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.rc394339142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tailscale: init at 0.97-0 [20.03 backport]
+Date: Sun, 22 Mar 2020 23:22:15 +0000
+Message-ID: <82827.rc396158563@nixpkgs.nixlore.dev>
+In-Reply-To: <82827.patch.752d9766a18b@nixpkgs.nixlore.dev>
+References: <82827@nixpkgs.nixlore.dev> <82827.patch.752d9766a18b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r396156270
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82827#discussion_r396158563
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -0,0 +1,654 @@
-> [...]
-> +  user = "engelsystem";
-> +  package = pkgs.engelsystem;
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute }:
 > +
-> +  engelsystemConfig = pkgs.writeTextFile {
-> +    name = "config.php";
-> +    text = ''
-> +      <?php
-> +      return [
+> +buildGoModule rec {
+> +  pname = "tailscale";
+> +  version = "0.97-0";
 
-@Kloenk see https://github.com/NixOS/nixpkgs/blob/216cd6c5a30af9018d59556f549af9e1c50bdb0a/nixos/modules/services/web-apps/limesurvey.nix#L21
+As mentioned on IRC, LGTM after switching to the official upstream release (`v0.97`).
