@@ -1,8 +1,8 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-loader: use vulkan-headers include path in pkgconfig file
-Date: Sun, 22 Mar 2020 17:17:44 +0000
-Message-ID: <82425.closed.1584897464@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2020 17:17:47 +0000
+Message-ID: <82425.reopened.1584897467@nixpkgs.nixlore.dev>
 In-Reply-To: <82425@nixpkgs.nixlore.dev>
 References: <82425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
