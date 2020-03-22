@@ -1,35 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jotta-cli: 0.6.21799 -> 0.6.24251
-Date: Sun, 22 Mar 2020 16:06:05 +0000
-Message-ID: <83145.patch.41b1f0202764@nixpkgs.nixlore.dev>
-In-Reply-To: <83145@nixpkgs.nixlore.dev>
-References: <83145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Fix/imagemagick default
+Date: Sun, 22 Mar 2020 16:29:37 +0000
+Message-ID: <83146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83145/commits/41b1f0202764bfff03fdc6f988d567bcf452bef8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83146
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jotta-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+It is not currently possible to build imagemagick with liquid rescaling on nix without an overlay.
 
-diff --git a/pkgs/applications/misc/jotta-cli/default.nix b/pkgs/applications/misc/jotta-cli/default.nix
-index 48f369d30290..1756aefe19a6 100644
---- a/pkgs/applications/misc/jotta-cli/default.nix
-+++ b/pkgs/applications/misc/jotta-cli/default.nix
-@@ -5,10 +5,10 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "jotta-cli";
--  version = "0.6.21799";
-+  version = "0.6.24251";
-   src = fetchzip {
-       url = "https://repo.jotta.us/archives/linux/${arch}/jotta-cli-${version}_linux_${arch}.tar.gz";
--      sha256 = "19axrcfmycmdfgphkfwl9qgwd9xj8g37gmwi4ynb45w7nhfid5vm";
-+      sha256 = "0f26fg5fqpz0f6jxp72cj5f2kf76jah5iaqlqsl87250y0hm330g";
-       stripRoot = false;
-     };
- 
+###### Things done
+
+This PR adds a optional dependency on `liblqr1`. If this library exists, imagemagick builds with with liquid rescale support. 
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83146
+base-commit: e692babf05868c3081b0e9a6b4c2c6bd08f3ac45
