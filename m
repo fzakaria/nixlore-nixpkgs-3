@@ -1,62 +1,34 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <christian.koegler@esg.de>
+From: "W95Psp" <W95Psp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: fix lirc support
-Date: Sun, 22 Mar 2020 11:48:56 +0000
-Message-ID: <83131.patch.8f12a72488a5@nixpkgs.nixlore.dev>
-In-Reply-To: <83131@nixpkgs.nixlore.dev>
-References: <83131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/webhook: init
+Date: Sun, 22 Mar 2020 11:51:54 +0000
+Message-ID: <83132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83131/commits/8f12a72488a508a6f477581ad9dfc49250e3e040
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83132
+X-GitHub-Login: W95Psp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* adapted to the way kodi finds the lircd socket
-* added lirc package to build support for lirc
----
- nixos/modules/services/x11/desktop-managers/kodi.nix | 2 +-
- pkgs/applications/video/kodi/default.nix             | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+Add a module for a webhook service
 
-diff --git a/nixos/modules/services/x11/desktop-managers/kodi.nix b/nixos/modules/services/x11/desktop-managers/kodi.nix
-index 65a7b9c628e5..e997b9a11343 100644
---- a/nixos/modules/services/x11/desktop-managers/kodi.nix
-+++ b/nixos/modules/services/x11/desktop-managers/kodi.nix
-@@ -20,7 +20,7 @@ in
-     services.xserver.desktopManager.session = [{
-       name = "kodi";
-       start = ''
--        ${pkgs.kodi}/bin/kodi --lircdev /run/lirc/lircd --standalone &
-+        LIRC_SOCKET_PATH=/run/lirc/lircd ${pkgs.kodi}/bin/kodi --standalone &
-         waitPID=$!
-       '';
-     }];
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-index eef390d30ed8..cacad5969e46 100644
---- a/pkgs/applications/video/kodi/default.nix
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -19,6 +19,7 @@
- , libcrossguid, libmicrohttpd
- , bluez, doxygen, giflib, glib, harfbuzz, lcms2, libidn, libpthreadstubs, libtasn1, libXdmcp
- , libplist, p11-kit, zlib, flatbuffers, fmt, fstrcmp, rapidjson
-+, lirc
- , dbusSupport ? true, dbus ? null
- , joystickSupport ? true, cwiid ? null
- , nfsSupport ? true, libnfs ? null
-@@ -168,6 +169,7 @@ in stdenv.mkDerivation {
-       libcrossguid cwiid libplist
-       bluez giflib glib harfbuzz lcms2 libpthreadstubs libXdmcp
-       ffmpeg flatbuffers fmt fstrcmp rapidjson
-+      lirc
-       # libdvdcss libdvdnav libdvdread
-     ]
-     ++ lib.optional  dbusSupport     dbus
-@@ -211,7 +213,6 @@ in stdenv.mkDerivation {
-       "-DENABLE_EVENTCLIENTS=ON"
-       "-DENABLE_INTERNAL_CROSSGUID=OFF"
-       "-DENABLE_OPTICAL=ON"
--      "-DLIRC_DEVICE=/run/lirc/lircd"
-     ] ++ lib.optional useWayland [
-       "-DCORE_PLATFORM_NAME=wayland"
-       "-DWAYLAND_RENDER_SYSTEM=gl"
+###### Motivation for this change
+I needed to setup a webhook service, so here it is.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83132
+base-commit: 28cb73749b6fe1ed7b470410b7e70b6b36902338
