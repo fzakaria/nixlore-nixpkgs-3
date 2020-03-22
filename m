@@ -1,33 +1,66 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notable: use .desktop file from AppImage
-Date: Sun, 22 Mar 2020 13:20:54 +0000
-Message-ID: <83138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notable: use .desktop file from AppImage
+Date: Sun, 22 Mar 2020 13:20:55 +0000
+Message-ID: <83138.patch.0ee07ed92b33@nixpkgs.nixlore.dev>
+In-Reply-To: <83138@nixpkgs.nixlore.dev>
+References: <83138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83138/commits/0ee07ed92b33ad8a6b60ef5db4102286d1ace81f
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-App lacked integration for Desktop Environments. Added build steps to extract `.desktop` file and icon from AppImage.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83138
-base-commit: 4e6bf03504c9e09f067cc6dee6b5aeec43a1405c
+ pkgs/applications/misc/notable/default.nix | 25 ++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/notable/default.nix b/pkgs/applications/misc/notable/default.nix
+index 9a00959de020..923f5fb4528e 100644
+--- a/pkgs/applications/misc/notable/default.nix
++++ b/pkgs/applications/misc/notable/default.nix
+@@ -3,14 +3,24 @@
+ let
+   pname = "notable";
+   version = "1.8.4";
+-in
+-appimageTools.wrapType2 rec {
++  sha256 = "0rvz8zwsi62kiq89pv8n2wh9h5yb030kvdr1vf65xwqkhqcrzrby";
++
+   name = "${pname}-${version}";
++
+   src = fetchurl {
+     url = "https://github.com/notable/notable/releases/download/v${version}/Notable-${version}.AppImage";
+-    sha256 = "0rvz8zwsi62kiq89pv8n2wh9h5yb030kvdr1vf65xwqkhqcrzrby";
++    inherit sha256;
++  };
++
++  appimageContents = appimageTools.extract {
++    inherit name src;
+   };
+ 
++in
++appimageTools.wrapType2 rec {
++
++  inherit name src;
++
+   profile = ''
+     export LC_ALL=C.UTF-8
+     export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_DATA_DIRS
+@@ -18,7 +28,14 @@ appimageTools.wrapType2 rec {
+ 
+   multiPkgs = null; # no 32bit needed
+   extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [ p.at-spi2-atk p.at-spi2-core ];
+-  extraInstallCommands = "mv $out/bin/{${name},${pname}}";
++  extraInstallCommands = ''
++    mv $out/bin/{${name},${pname}}
++    install -m 444 -D ${appimageContents}/notable.desktop $out/share/applications/notable.desktop
++    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/1024x1024/apps/notable.png \
++      $out/share/icons/hicolor/1024x1024/apps/notable.png
++    substituteInPlace $out/share/applications/notable.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
+ 
+   meta = with lib; {
+     description = "The markdown-based note-taking app that doesn't suck";
