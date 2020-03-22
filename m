@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Wallet is not unlocked with SDDM
-Date: Sun, 22 Mar 2020 06:12:39 +0000
-Message-ID: <83095.closed.1584857559@nixpkgs.nixlore.dev>
-In-Reply-To: <83095@nixpkgs.nixlore.dev>
-References: <83095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: Use overridePythonAttrs to get the right name attribute
+Date: Sun, 22 Mar 2020 06:22:51 +0000
+Message-ID: <83107.rc396058972@nixpkgs.nixlore.dev>
+In-Reply-To: <83107.rc396058045@nixpkgs.nixlore.dev>
+References: <83107@nixpkgs.nixlore.dev> <83107.rc396058045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83095
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83107#discussion_r396058972
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+> @@ -5,7 +5,7 @@ rec {
+>  
+>    ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
+>  
+> -  ansible_2_8 = with python3Packages; toPythonApplication (python3Packages.ansible.overrideAttrs(old: rec {
+> +  ansible_2_8 = with python3Packages; toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
+
+You’ve discovered why your first suggestion doesn’t work. I’ve removed the `with` as in your second suggestion.
