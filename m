@@ -1,189 +1,237 @@
-From: "Emily" <vcs@emily.moe>
+From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] h2o: use hash of path as ETag in Nix store
-Date: Sun, 22 Mar 2020 00:37:56 +0000
-Message-ID: <83111.patch.ccbd39103840@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/tests/common/etag: split out of nixos/tests/nginx-etag
+Date: Sun, 22 Mar 2020 00:37:57 +0000
+Message-ID: <83111.patch.5381e4e0b34c@nixpkgs.nixlore.dev>
 In-Reply-To: <83111@nixpkgs.nixlore.dev>
 References: <83111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111/commits/ccbd391038408a19a8ed907e3cb91f9d136fbc7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111/commits/5381e4e0b34c94b4ab286211ab96377c6627c1e7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the behaviour of the caddy2 patch;
-see 3e8b3c7bd00c275688fe0096e0c6ea080b18205f.
 ---
- pkgs/servers/http/h2o/default.nix          |   9 +-
- pkgs/servers/http/h2o/nix-store-etag.patch | 137 +++++++++++++++++++++
- 2 files changed, 145 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/servers/http/h2o/nix-store-etag.patch
+ nixos/tests/common/etag/default.nix       | 72 ++++++++++++++++++
+ nixos/tests/common/etag/test-1/index.html |  3 +
+ nixos/tests/common/etag/test-1/script.js  |  1 +
+ nixos/tests/common/etag/test-2/index.html |  3 +
+ nixos/tests/common/etag/test-2/script.js  |  1 +
+ nixos/tests/nginx-etag.nix                | 89 ++---------------------
+ 6 files changed, 85 insertions(+), 84 deletions(-)
+ create mode 100644 nixos/tests/common/etag/default.nix
+ create mode 100644 nixos/tests/common/etag/test-1/index.html
+ create mode 100644 nixos/tests/common/etag/test-1/script.js
+ create mode 100644 nixos/tests/common/etag/test-2/index.html
+ create mode 100644 nixos/tests/common/etag/test-2/script.js
 
-diff --git a/pkgs/servers/http/h2o/default.nix b/pkgs/servers/http/h2o/default.nix
-index 999016e4bd95..84871cd5d490 100644
---- a/pkgs/servers/http/h2o/default.nix
-+++ b/pkgs/servers/http/h2o/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub
-+{ stdenv, fetchFromGitHub, substituteAll
- , pkgconfig, cmake, ninja
- , openssl, libuv, zlib
- }:
-@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
-     sha256 = "0lwg5sfsr7fw7cfy0hrhadgixm35b5cgcvlhwhbk89j72y1bqi6n";
-   };
- 
-+  patches = [
-+    (substituteAll rec {
-+      src = ./nix-store-etag.patch;
-+      inherit (builtins) storeDir;
-+    })
-+  ];
-+
-   outputs = [ "out" "man" "dev" "lib" ];
- 
-   enableParallelBuilding = true;
-diff --git a/pkgs/servers/http/h2o/nix-store-etag.patch b/pkgs/servers/http/h2o/nix-store-etag.patch
+diff --git a/nixos/tests/common/etag/default.nix b/nixos/tests/common/etag/default.nix
 new file mode 100644
-index 000000000000..066e9a3f261c
+index 000000000000..553364d3ad39
 --- /dev/null
-+++ b/pkgs/servers/http/h2o/nix-store-etag.patch
-@@ -0,0 +1,137 @@
-+From f08b066f2bfb6f93e8657366d65f29aa7d7cba53 Mon Sep 17 00:00:00 2001
-+From: Emily <vcs@emily.moe>
-+Date: Tue, 31 Mar 2020 19:22:06 +0100
-+Subject: [PATCH] use hash of path as etag in Nix store
++++ b/nixos/tests/common/etag/default.nix
+@@ -0,0 +1,72 @@
++{ name, serverConfig }:
 +
-+---
-+ include/h2o/filecache.h |  6 ++++-
-+ lib/common/filecache.c  | 54 ++++++++++++++++++++++++++++++++++++++++-
-+ lib/handler/file.c      |  8 +++---
-+ 3 files changed, 63 insertions(+), 5 deletions(-)
++import ../../make-test-python.nix {
++  inherit name;
 +
-+diff --git a/include/h2o/filecache.h b/include/h2o/filecache.h
-+index 064e20e9..a845c83a 100644
-+--- a/include/h2o/filecache.h
-++++ b/include/h2o/filecache.h
-+@@ -29,7 +29,10 @@
-+ #include "h2o/memory.h"
-+ #include "h2o/time_.h"
-+ 
-+-#define H2O_FILECACHE_ETAG_MAXLEN (sizeof("\"deadbeef-deadbeefdeadbeef\"") - 1)
-++/*   28 bytes of truncated hash
-++ * ×  2 for hex encoding
-++ * +  2 bytes of double quotes */
-++#define H2O_FILECACHE_ETAG_MAXLEN ((28 * 2) + 2)
-+ 
-+ typedef struct st_h2o_filecache_ref_t {
-+     int fd;
-+@@ -65,5 +68,6 @@ void h2o_filecache_close_file(h2o_filecache_ref_t *ref);
-+ struct tm *h2o_filecache_get_last_modified(h2o_filecache_ref_t *ref, char *outbuf);
-+ size_t h2o_filecache_get_etag(h2o_filecache_ref_t *ref, char *outbuf);
-+ int h2o_filecache_compare_etag_strong(const char *tag1, size_t tag1_len, const char *tag2, size_t tag2_len);
-++int h2o_filecache_in_nix_store(h2o_filecache_ref_t *ref);
-+ 
-+ #endif
-+diff --git a/lib/common/filecache.c b/lib/common/filecache.c
-+index 2ba4679d..452853ca 100644
-+--- a/lib/common/filecache.c
-++++ b/lib/common/filecache.c
-+@@ -24,9 +24,13 @@
-+ #include <fcntl.h>
-+ #include <stddef.h>
-+ #include <unistd.h>
-++#include <limits.h>
-++#include <stdlib.h>
-++#include <openssl/sha.h>
-+ #include "khash.h"
-+ #include "h2o/memory.h"
-+ #include "h2o/filecache.h"
-++#include "h2o/string_.h"
-+ 
-+ KHASH_SET_INIT_STR(opencache_set)
-+ 
-+@@ -163,9 +167,48 @@ struct tm *h2o_filecache_get_last_modified(h2o_filecache_ref_t *ref, char *outbu
-+ size_t h2o_filecache_get_etag(h2o_filecache_ref_t *ref, char *outbuf)
-+ {
-+     assert(ref->fd != -1);
-++
-++    /* Nix store files have mtime = 1 */
-++    if (ref->_etag.len == 0 && ref->st.st_mtime == 1) {
-++        static const char nix_store_prefix[] = "@storeDir@/";
-++        static const size_t nix_store_prefix_len = sizeof(nix_store_prefix) - 1;
-++
-++        /* Even if the path doesn't start with the Nix store path,
-++         * mtime = 1 means it's most likely a link into the store, e.g.:
-++         *
-++         *     /var/www/riot.example.com
-++         *       -> /nix/store/00000000000000000000000000000000-riot-web
-++         *
-++         * We check ref->_path for the prefix before calling realpath to
-++         * avoid the overhead of the multiple syscalls involved (yes,
-++         * it's measurable!) */
-++        char *respath = NULL;
-++        if (strncmp(ref->_path, nix_store_prefix, nix_store_prefix_len) == 0 ||
-++            ((respath = realpath(respath, NULL)) != NULL &&
-++             strncmp(respath, nix_store_prefix, nix_store_prefix_len) == 0)) {
-++            const char *path = respath != NULL ? respath : ref->_path;
-++
-++            /* Hash the entire path so that ETag changes when switching /foo from:
-++             *     /nix/store/00000000000000000000000000000000-www/a/foo
-++             * to:
-++             *     /nix/store/00000000000000000000000000000000-www/b/foo */
-++            unsigned char path_digest[SHA512_DIGEST_LENGTH] = {0};
-++            SHA512((const unsigned char *)path, strlen(path), path_digest);
-++            ref->_etag.buf[0] = '"';
-++            h2o_hex_encode(ref->_etag.buf + 1, path_digest, (H2O_FILECACHE_ETAG_MAXLEN - 2) / 2);
-++            ref->_etag.buf[H2O_FILECACHE_ETAG_MAXLEN - 1] = '"';
-++            ref->_etag.buf[H2O_FILECACHE_ETAG_MAXLEN] = '\0';
-++            ref->_etag.len = H2O_FILECACHE_ETAG_MAXLEN;
-++        }
-++        free(respath);
-++    }
-++
-+     if (ref->_etag.len == 0)
-+         ref->_etag.len = sprintf(ref->_etag.buf, "\"%08x-%zx\"", (unsigned)ref->st.st_mtime, (size_t)ref->st.st_size);
-+-    memcpy(outbuf, ref->_etag.buf, ref->_etag.len + 1);
-++
-++    if (outbuf != NULL)
-++        memcpy(outbuf, ref->_etag.buf, ref->_etag.len + 1);
-++
-+     return ref->_etag.len;
-+ }
-+ 
-+@@ -184,3 +227,12 @@ int h2o_filecache_compare_etag_strong(const char *tag1, size_t tag1_len, const c
-+     }
-+     return h2o_memis(tag1, tag1_len, tag2, tag2_len);
-+ }
-++
-++int h2o_filecache_in_nix_store(h2o_filecache_ref_t *ref)
-++{
-++    /* initialize ref->_etag */
-++    size_t etag_len = h2o_filecache_get_etag(ref, NULL);
-++
-++    /* only Nix store etags use up the entire ref->_etag.buf */
-++    return etag_len == H2O_FILECACHE_ETAG_MAXLEN;
-++}
-+diff --git a/lib/handler/file.c b/lib/handler/file.c
-+index 0bc6ea74..56f6ea08 100644
-+--- a/lib/handler/file.c
-++++ b/lib/handler/file.c
-+@@ -344,9 +344,11 @@ static void do_send_file(struct st_h2o_sendfile_generator_t *self, h2o_req_t *re
-+         mime_type.len = sprintf(mime_type.base, "multipart/byteranges; boundary=%s", self->ranged.boundary.base);
-+     }
-+     h2o_add_header(&req->pool, &req->res.headers, H2O_TOKEN_CONTENT_TYPE, NULL, mime_type.base, mime_type.len);
-+-    h2o_filecache_get_last_modified(self->file.ref, self->header_bufs.last_modified);
-+-    h2o_add_header(&req->pool, &req->res.headers, H2O_TOKEN_LAST_MODIFIED, NULL, self->header_bufs.last_modified,
-+-                   H2O_TIMESTR_RFC1123_LEN);
-++    if (!h2o_filecache_in_nix_store(self->file.ref)) {
-++        h2o_filecache_get_last_modified(self->file.ref, self->header_bufs.last_modified);
-++        h2o_add_header(&req->pool, &req->res.headers, H2O_TOKEN_LAST_MODIFIED, NULL, self->header_bufs.last_modified,
-++                       H2O_TIMESTR_RFC1123_LEN);
-++    }
-+     add_headers_unconditional(self, req);
-+     if (self->content_encoding.base != NULL)
-+         h2o_add_header(&req->pool, &req->res.headers, H2O_TOKEN_CONTENT_ENCODING, NULL, self->content_encoding.base,
-+-- 
-+2.26.2
++  nodes = {
++    server = { lib, pkgs, ... } @ args: with lib; {
++      options.test-support.etag.root = mkOption {
++        default = ./test-1;
++      };
 +
++      config = serverConfig args // {
++        specialisation.test-2.configuration = {
++          test-support.etag.root = ./test-2;
++        };
++
++        networking.firewall.allowedTCPPorts = [ 80 ];
++      };
++    };
++
++    client = { pkgs, lib, ... }: {
++      virtualisation.memorySize = 512;
++
++      environment.systemPackages = let
++        testRunner = pkgs.writers.writePython3Bin "test-runner" {
++          libraries = [ pkgs.python3Packages.selenium ];
++        } ''
++          import os
++          import time
++
++          from selenium.webdriver import Firefox
++          from selenium.webdriver.firefox.options import Options
++
++          options = Options()
++          options.add_argument('--headless')
++          driver = Firefox(options=options)
++
++          driver.implicitly_wait(20)
++          driver.get('http://server')
++          driver.find_element_by_xpath('//div[@foo="1"]')
++          open('/tmp/test-1-complete', 'w').close()
++
++          while not os.path.exists('/tmp/test-2-ready'):
++              time.sleep(0.5)
++
++          driver.get('http://server')
++          driver.find_element_by_xpath('//div[@foo="2"]')
++          open('/tmp/test-2-complete', 'w').close()
++        '';
++      in [ pkgs.firefox-unwrapped pkgs.geckodriver testRunner ];
++    };
++  };
++
++  testScript = { nodes, ... }: let
++    inherit (nodes.server.config.system.build) toplevel;
++  in ''
++    start_all()
++
++    server.wait_for_unit("multi-user.target")
++    client.wait_for_unit("multi-user.target")
++
++    client.execute("test-runner &")
++    client.wait_for_file("/tmp/test-1-complete")
++
++    server.succeed(
++        "${toplevel}/specialisation/test-2/bin/switch-to-configuration test"
++    )
++
++    client.succeed("touch /tmp/test-2-ready")
++    client.wait_for_file("/tmp/test-2-complete")
++  '';
++}
+diff --git a/nixos/tests/common/etag/test-1/index.html b/nixos/tests/common/etag/test-1/index.html
+new file mode 100644
+index 000000000000..e498ee8bd578
+--- /dev/null
++++ b/nixos/tests/common/etag/test-1/index.html
+@@ -0,0 +1,3 @@
++<!DOCTYPE html>
++<div id="container"></div>
++<script src="script.js"></script>
+diff --git a/nixos/tests/common/etag/test-1/script.js b/nixos/tests/common/etag/test-1/script.js
+new file mode 100644
+index 000000000000..8cbe4e825b28
+--- /dev/null
++++ b/nixos/tests/common/etag/test-1/script.js
+@@ -0,0 +1 @@
++document.getElementById('container').setAttribute('foo', '1');
+diff --git a/nixos/tests/common/etag/test-2/index.html b/nixos/tests/common/etag/test-2/index.html
+new file mode 100644
+index 000000000000..e498ee8bd578
+--- /dev/null
++++ b/nixos/tests/common/etag/test-2/index.html
+@@ -0,0 +1,3 @@
++<!DOCTYPE html>
++<div id="container"></div>
++<script src="script.js"></script>
+diff --git a/nixos/tests/common/etag/test-2/script.js b/nixos/tests/common/etag/test-2/script.js
+new file mode 100644
+index 000000000000..930cf89af0e1
+--- /dev/null
++++ b/nixos/tests/common/etag/test-2/script.js
+@@ -0,0 +1 @@
++document.getElementById('container').setAttribute('foo', '2');
+diff --git a/nixos/tests/nginx-etag.nix b/nixos/tests/nginx-etag.nix
+index 63ab2e0c6c27..cfd680cbe6e2 100644
+--- a/nixos/tests/nginx-etag.nix
++++ b/nixos/tests/nginx-etag.nix
+@@ -1,89 +1,10 @@
+-import ./make-test-python.nix {
++import ./common/etag {
+   name = "nginx-etag";
+ 
+-  nodes = {
+-    server = { pkgs, lib, ... }: {
+-      networking.firewall.enable = false;
+-      services.nginx.enable = true;
+-      services.nginx.virtualHosts.server = {
+-        root = pkgs.runCommandLocal "testdir" {} ''
+-          mkdir "$out"
+-          cat > "$out/test.js" <<EOF
+-          document.getElementById('foobar').setAttribute('foo', 'bar');
+-          EOF
+-          cat > "$out/index.html" <<EOF
+-          <!DOCTYPE html>
+-          <div id="foobar">test</div>
+-          <script src="test.js"></script>
+-          EOF
+-        '';
+-      };
+-
+-      specialisation.pass-checks.configuration = {
+-        services.nginx.virtualHosts.server = {
+-          root = lib.mkForce (pkgs.runCommandLocal "testdir2" {} ''
+-            mkdir "$out"
+-            cat > "$out/test.js" <<EOF
+-            document.getElementById('foobar').setAttribute('foo', 'yay');
+-            EOF
+-            cat > "$out/index.html" <<EOF
+-            <!DOCTYPE html>
+-            <div id="foobar">test</div>
+-            <script src="test.js"></script>
+-            EOF
+-          '');
+-        };
+-      };
+-    };
+-
+-    client = { pkgs, lib, ... }: {
+-      virtualisation.memorySize = 512;
+-      environment.systemPackages = let
+-        testRunner = pkgs.writers.writePython3Bin "test-runner" {
+-          libraries = [ pkgs.python3Packages.selenium ];
+-        } ''
+-          import os
+-          import time
+-
+-          from selenium.webdriver import Firefox
+-          from selenium.webdriver.firefox.options import Options
+-
+-          options = Options()
+-          options.add_argument('--headless')
+-          driver = Firefox(options=options)
+-
+-          driver.implicitly_wait(20)
+-          driver.get('http://server/')
+-          driver.find_element_by_xpath('//div[@foo="bar"]')
+-          open('/tmp/passed_stage1', 'w')
+-
+-          while not os.path.exists('/tmp/proceed'):
+-              time.sleep(0.5)
+-
+-          driver.get('http://server/')
+-          driver.find_element_by_xpath('//div[@foo="yay"]')
+-          open('/tmp/passed', 'w')
+-        '';
+-      in [ pkgs.firefox-unwrapped pkgs.geckodriver testRunner ];
++  serverConfig = { config, ... }: {
++    services.nginx = {
++      enable = true;
++      virtualHosts.server.root = config.test-support.etag.root;
+     };
+   };
+-
+-  testScript = { nodes, ... }: let
+-    inherit (nodes.server.config.system.build) toplevel;
+-    newSystem = "${toplevel}/specialisation/pass-checks";
+-  in ''
+-    start_all()
+-
+-    server.wait_for_unit("nginx.service")
+-    client.wait_for_unit("multi-user.target")
+-    client.execute("test-runner &")
+-    client.wait_for_file("/tmp/passed_stage1")
+-
+-    server.succeed(
+-        "${newSystem}/bin/switch-to-configuration test >&2"
+-    )
+-    client.succeed("touch /tmp/proceed")
+-
+-    client.wait_for_file("/tmp/passed")
+-  '';
+ }
