@@ -1,33 +1,47 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] automake: 1.16.1 -> 1.16.2
-Date: Sun, 22 Mar 2020 13:48:23 +0000
-Message-ID: <83139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] automake: 1.16.1 -> 1.16.2
+Date: Sun, 22 Mar 2020 13:48:24 +0000
+Message-ID: <83139.patch.c445a1920c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <83139@nixpkgs.nixlore.dev>
+References: <83139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83139/commits/c445a1920c6f0c83ead758cfc46cc291094b6598
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This replaces #83122
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83139
-base-commit: 46f8756aee25ec58a4552a2c2213760a34c73726
+ pkgs/development/tools/misc/automake/automake-1.16.x.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/automake/automake-1.16.x.nix b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+index 1e432a6e149b..d6353fc0b9cf 100644
+--- a/pkgs/development/tools/misc/automake/automake-1.16.x.nix
++++ b/pkgs/development/tools/misc/automake/automake-1.16.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, perl, autoconf }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "automake-1.16.1";
++  name = "automake-1.16.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/automake/${name}.tar.xz";
+-    sha256 = "08g979ficj18i1w6w5219bgmns7czr03iadf20mk3lrzl8wbn1ax";
++    sha256 = "1l7dkqbsmbf94ax29jj1jf6a0r6ikc8jybg1p5m0c3ki7pg5ki6c";
+   };
+ 
+   nativeBuildInputs = [ autoconf perl ];
+@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
+   dontPatchShebangs = true;
+ 
+   meta = {
+-    branch = "1.15";
+-    homepage = https://www.gnu.org/software/automake/;
++    branch = "1.16";
++    homepage = "https://www.gnu.org/software/automake/";
+     description = "GNU standard-compliant makefile generator";
+     license = stdenv.lib.licenses.gpl2Plus;
+ 
