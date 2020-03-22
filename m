@@ -1,17 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] zathura: 0.4.4 -> 0.4.5 and plugins update
-Date: Sat, 21 Mar 2020 22:04:20 +0000
-Message-ID: <81124.c602111184@nixpkgs.nixlore.dev>
-In-Reply-To: <81124@nixpkgs.nixlore.dev>
-References: <81124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
+Date: Sun, 22 Mar 2020 01:17:20 +0000
+Message-ID: <81079.c602131336@nixpkgs.nixlore.dev>
+In-Reply-To: <81079@nixpkgs.nixlore.dev>
+References: <81079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81124#issuecomment-602111184
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#issuecomment-602131336
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switched to fetchFromGitLab in all plugin projects.
-
-Why?
+Tested on gnome 3.36, It works!
