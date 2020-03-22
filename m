@@ -1,92 +1,75 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] vimPlugins: --update-redirects improvements.
-Date: Sun, 22 Mar 2020 04:31:21 +0000
-Message-ID: <83119.patch.a9c9b0d40c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] vimPlugins: Update redirects without flag.
+Date: Sun, 22 Mar 2020 04:31:22 +0000
+Message-ID: <83119.patch.cffb6cb63762@nixpkgs.nixlore.dev>
 In-Reply-To: <83119@nixpkgs.nixlore.dev>
 References: <83119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119/commits/a9c9b0d40c9de6084b928e6e8d97b1abef553f35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119/commits/cffb6cb63762d0ddc5f7470b783159672ed683b1
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In response to @timokau's review here are a couple changes:
-
-- Decrease the fragility of the replacement code by normalizing
-whitespace on each line.
-- Throw an error when plugins are renamed rather than silently aliasing
-to the new name.
+Per review, the input file will now be rewritten automatically if
+redirects are found.
 ---
- pkgs/misc/vim-plugins/aliases.nix | 11 +++++++----
- pkgs/misc/vim-plugins/update.py   |  5 +++--
- 2 files changed, 10 insertions(+), 6 deletions(-)
+ doc/languages-frameworks/vim.section.md |  2 +-
+ pkgs/misc/vim-plugins/update.py         | 16 ++--------------
+ 2 files changed, 3 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/misc/vim-plugins/aliases.nix b/pkgs/misc/vim-plugins/aliases.nix
-index e301d40874a8..627008a2aebf 100644
---- a/pkgs/misc/vim-plugins/aliases.nix
-+++ b/pkgs/misc/vim-plugins/aliases.nix
-@@ -30,6 +30,9 @@ let
-                              (removeRecurseForDerivations
-                               (checkInPkgs n alias)))
-                      aliases;
-+
-+  deprecateName = oldName: newName:
-+    throw "${oldName} was renamed to ${newName}. Please update to ${newName}.";
- in
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index cd53926defeb..05a23d26cf2f 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -263,7 +263,7 @@ Sometimes plugins require an override that must be changed when the plugin is up
  
- mapAliases {
-@@ -68,7 +71,7 @@ mapAliases {
-   ghcmod              = ghcmod-vim;
-   goyo                = goyo-vim;
-   Gist                = vim-gist;
--  gist-vim            = vim-gist; # backwards compat, added 2020-3-22
-+  gist-vim            = deprecateName "vim-gist" "gist-vim"; # backwards compat, added 2020-3-22
-   gitgutter           = vim-gitgutter;
-   gundo               = gundo-vim;
-   Gundo               = gundo-vim; # backwards compat, added 2015-10-03
-@@ -126,17 +129,17 @@ mapAliases {
-   unite               = unite-vim;
-   UltiSnips           = ultisnips;
-   vim-addon-vim2nix   = vim2nix;
--  vim-jade            = vim-pug; # backwards compat, added 2020-3-22
-+  vim-jade            = deprecateName "vim-pug" "vim-jade"; # backwards compat, added 2020-3-22
-   vimproc             = vimproc-vim;
-   vimshell            = vimshell-vim;
-   vinegar             = vim-vinegar;
--  vundle              = Vundle-vim; # backwards compat, added 2020-3-22
-+  vundle              = deprecateName "Vundle-vim" "vundle"; # backwards compat, added 2020-3-22
-   watchdogs           = vim-watchdogs;
-   WebAPI              = webapi-vim;
-   wombat256           = wombat256-vim; # backwards compat, added 2015-7-8
-   yankring            = YankRing-vim;
-   Yankring            = YankRing-vim;
--  youcompleteme       = YouCompleteMe; # backwards compat, added 2020-3-22
-+  youcompleteme       = deprecateName "YouCompleteMe" "youcompleteme"; # backwards compat, added 2020-3-22
-   xterm-color-table   = xterm-color-table-vim;
-   zeavim              = zeavim-vim;
- }
+ To add a new plugin:
+ 
+-  1. run `./update.py --update-redirects` and create a commit named "vimPlugins: Update",
++  1. run `./update.py` and create a commit named "vimPlugins: Update",
+   2. add the new plugin to [vim-plugin-names](/pkgs/misc/vim-plugins/vim-plugin-names) and add overrides if required to [overrides.nix](/pkgs/misc/vim-plugins/overrides.nix),
+   3. run `./update.py` again and create a commit named "vimPlugins.[name]: init at [version]" (where `name` and `version` can be found in [generated.nix](/pkgs/misc/vim-plugins/generated.nix)), and
+   4. create a pull request.
 diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index 2a0688927114..9410f78be28a 100755
+index 9410f78be28a..c0ecd5d036e8 100755
 --- a/pkgs/misc/vim-plugins/update.py
 +++ b/pkgs/misc/vim-plugins/update.py
-@@ -419,6 +419,7 @@ in lib.fix' (lib.extends overrides packages)
- def update_redirects(input_file: Path, output_file: Path, redirects: dict):
-     with fileinput.input(input_file, inplace=True) as f:
-         for line in f:
-+            line = " ".join(line.split())
-             print(redirects.get(line, line), end="")
-     print(
-         f"""\
-@@ -427,8 +428,8 @@ following steps:
-     1. Go ahead and commit just the updated expressions as you intended to do:
-             git add {output_file}
-             git commit -m "vimPlugins: Update"
--    2. If any of the plugin names were changed, add the old names as aliases in
--    aliases.nix
-+    2. If any of the plugin names were changed, throw an error in aliases.nix:
-+            <oldName> = deprecateName "<oldName>" "<newName>"; # backwards compat, added YYYY-MM-DD
+@@ -433,7 +433,7 @@ following steps:
      3. Make sure the updated {input_file} is still correctly sorted:
              sort -udf ./vim-plugin-names > sorted && mv sorted vim-plugin-names
      4. Run this script again so these changes will be reflected in the
+-    generated expressions (no need to use the --update-redirects flag again):
++    generated expressions:
+             ./update.py
+     5. Commit {input_file} along with aliases and generated expressions:
+             git add {output_file} {input_file} aliases.nix
+@@ -463,12 +463,6 @@ def parse_args():
+         default=DEFAULT_OUT,
+         help="Filename to save generated nix code",
+     )
+-    parser.add_argument(
+-        "--update-redirects",
+-        dest="update_redirects",
+-        action="store_true",
+-        help="Update input file if repos have been redirected.",
+-    )
+ 
+     return parser.parse_args()
+ 
+@@ -495,13 +489,7 @@ def main() -> None:
+     generate_nix(plugins, args.outfile)
+ 
+     if redirects:
+-        if args.update_redirects:
+-            update_redirects(args.input_file, args.outfile, redirects)
+-        else:
+-            print(
+-                "Outdated vim-plugin-names found. Please run with "
+-                "--update-redirects flag."
+-            )
++        update_redirects(args.input_file, args.outfile, redirects)
+ 
+ 
+ if __name__ == "__main__":
