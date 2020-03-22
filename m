@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify + PulseAudio : No Sound
-Date: Fri, 13 Mar 2020 23:58:58 +0000
-Message-ID: <64686.c598977042@nixpkgs.nixlore.dev>
-In-Reply-To: <64686@nixpkgs.nixlore.dev>
-References: <64686@nixpkgs.nixlore.dev>
+Subject: Re: KMail/Akonadi major memory leak and CPU usage in NixOS 19.03
+Date: Sun, 22 Mar 2020 10:06:35 +0000
+Message-ID: <65019.c602174348@nixpkgs.nixlore.dev>
+In-Reply-To: <65019@nixpkgs.nixlore.dev>
+References: <65019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/64686#issuecomment-598977042
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65019#issuecomment-602174348
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexameen can you please re-test the issue on either release-20.03 and/or master? I'm a pretty heavy spotify user and I'm using pulseaudio by default on my laptop, so I'd be happy to debug this if it still exists :)
+As a follow-up, I cannot say if this is solved in 19.09, because in 19.09 Akonadi does not connect with MySQL/MariaDB and therefore I cannot even get to the stage to see if the bug persists or not.
