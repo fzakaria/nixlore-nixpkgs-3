@@ -1,21 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] [WIP] PHP: Make the default package more sane
-Date: Sun, 22 Mar 2020 15:49:02 +0000
-Message-ID: <82794.c602229365@nixpkgs.nixlore.dev>
-In-Reply-To: <82794@nixpkgs.nixlore.dev>
-References: <82794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Sun, 22 Mar 2020 15:49:31 +0000
+Message-ID: <82920.rc396108492@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.rc396030944@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.rc396030944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794#issuecomment-602229365
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r396108492
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recap: I had a very nice (remote) session with @etu hacking on this today.
+> diff --git a/nixos/modules/services/networking/jitsi-meet.nix b/nixos/modules/services/networking/jitsi-meet.nix
+> @@ -0,0 +1,354 @@
+> [...]
+> +        chown root:jitsi-meet /etc/jitsi/jicofo/prosody-ca.jks
+> +      '';
+> +    };
+> +
+> +    services.nginx = {
+> +      enable = true;
+> +      virtualHosts.${cfg.hostname} = {
+> +        enableACME = true;
 
-We need to do some more thinking about how to make this a bit less obstrusive (it currently breaks every NixOS module shipping software requiring some sort of database access).
-
-This could be solved by explicitly listing the required modules. However, the current approach istn't that nice. We could improve it by making the "default" php package configurable through system configuration, or by adding (some few) extensions.
-
-There were also some cleanups (`php-unit` and `php-embed`), and the initial addition of some docs about the PHP package tooling.
+I briefly looked, at least two services enable ACME by default: `grocy.nix` and `dokuwiki.nix`. I think these days HTTPS should be used everywhere there's no reason not to, and consider turning it off an advanced configuration that should be done explicitly by the minority of users that require it. Won't force this issue though, I'm the n00b here after all:)
