@@ -1,39 +1,38 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "cgevans" <cgevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Infinite recursion in Haskell overlays for some packages
-Date: Sun, 22 Mar 2020 01:30:22 +0000
-Message-ID: <83098.c602132784@nixpkgs.nixlore.dev>
-In-Reply-To: <83098@nixpkgs.nixlore.dev>
-References: <83098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
+Date: Sun, 22 Mar 2020 01:52:54 +0000
+Message-ID: <83114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-602132784
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114
+X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is happening because `cabal2nix` itself transitively depends on `time-compat`, so overriding `time-compat` to _use_ `cabal2nix` causes cyclic dependencies.
+###### Motivation for this change
 
-An easy fix is just to get `cabal2nix` from a separate package set:
+Gwyddion has a large number of optional dependencies. In this update, those dependencies have been added with options set mostly to true, and an option (default false) for working Python 2.7 support in the program and in Python (but without the gwyutils module) has been added. I have also added myself as a maintainer as no maintainer is currently set.
 
-```diff
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68f16bae741..822df0de4a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1351,7 +1351,7 @@ in
- 
-   cue2pops = callPackage ../tools/cd-dvd/cue2pops { };
- 
--  cabal2nix-unwrapped = haskell.lib.justStaticExecutables (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskellPackages.cabal2nix);
-+  cabal2nix-unwrapped = haskell.lib.justStaticExecutables (haskell.lib.generateOptparseApplicativeCompletion "cabal2nix" haskell.packages.ghc882.cabal2nix);
- 
-   cabal2nix = symlinkJoin {
-     inherit (cabal2nix-unwrapped) name meta;
-```
+Upstream has made the gwyutils module intentionally hard to use by placing it outside the Python path, and I'm not sure the best way to fix this, or whether it should be fixed.  I have also not added options for ruby and perl support, as I don't know how that support works (it isn't listed in the configuration summary).
 
-------------------------------------
+###### Things done
 
-@madjar In https://github.com/NixOS/nixpkgs/pull/81125#issuecomment-591480366 we were discussing why `cabal2nix` was being pulled from a separate package set.  I guess this is the reason?  If `cabal2nix` is pulled from a different package set, then it won't cause these circular dependencies.
+-  [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
 
-Could you send a PR fixing this?  (Probably just applying my patch from above...)
+(Tested both gwyddion (and confirmed no Python support) and python27Packages.gwyddion (and confirmed Python support))
+
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83114
+base-commit: 0bfd0187dafe3f597355e6be16b7b9a5f4b90376
