@@ -1,35 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] OpenJDK: 13.0.2 -> 14.0.1
-Date: Sun, 22 Mar 2020 03:00:24 +0000
-Message-ID: <83116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openjdk 12: fix possibly-unbound JAVA_HOME
+Date: Sun, 22 Mar 2020 03:00:25 +0000
+Message-ID: <83116.patch.bf326809b1d7@nixpkgs.nixlore.dev>
+In-Reply-To: <83116@nixpkgs.nixlore.dev>
+References: <83116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83116/commits/bf326809b1d7b279afc3c9de31bed8148701434d
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-- [x] build on i686
-- [x] test some more
-
-cc @edwtjo @shlevy @NeQuissimus @lopsided98 @xfix @petabyteboy
-
+as done in 373236ccfffe7053b1503a8992ddff7ebae3ed6f for all other uses
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83116
-base-commit: 8ff99ba57e656047f6a19890ab300c8269d3658f
+ pkgs/development/compilers/openjdk/12.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+index 29992fdae687..16c2fd766bce 100644
+--- a/pkgs/development/compilers/openjdk/12.nix
++++ b/pkgs/development/compilers/openjdk/12.nix
+@@ -114,7 +114,7 @@ let
+       # Set JAVA_HOME automatically.
+       mkdir -p $out/nix-support
+       cat <<EOF > $out/nix-support/setup-hook
+-      if [ -z "\$JAVA_HOME" ]; then export JAVA_HOME=$out/lib/openjdk; fi
++      if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
+       EOF
+     '';
+ 
