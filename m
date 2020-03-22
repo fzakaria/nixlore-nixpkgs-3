@@ -1,31 +1,29 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fail2ban: fix firewall warning
-Date: Sun, 22 Mar 2020 17:19:33 +0000
-Message-ID: <83153.patch.017dca51fa46@nixpkgs.nixlore.dev>
-In-Reply-To: <83153@nixpkgs.nixlore.dev>
-References: <83153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/webhook: init
+Date: Sun, 22 Mar 2020 17:57:36 +0000
+Message-ID: <83132.rc396122477@nixpkgs.nixlore.dev>
+In-Reply-To: <83132.patch.8af2e26211d8@nixpkgs.nixlore.dev>
+References: <83132@nixpkgs.nixlore.dev> <83132.patch.8af2e26211d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83153/commits/017dca51fa46df4f1b02f57eb17feaa75a1916ed
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83132#discussion_r396122477
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/fail2ban.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/webhook.nix b/nixos/modules/services/networking/webhook.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +
+> +  # Todo: more expressive type?
+> +  typeTriggerRule = types.attrs;
+> +  
+> +in {
+> +  options = {
+> +    services.webhook = {
+> +      enable = mkEnableOption "Webhook is a lightweight configurable tool written in Go, that allows you to easily create HTTP endpoints (hooks) on your server, which you can use to execute configured commands.";
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 976b01fd10ee..3f84f9c2560c 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -216,7 +216,7 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    warnings = mkIf (config.networking.firewall.enable == false || config.networking.nftables.enable == false) [
-+    warnings = mkIf (config.networking.firewall.enable == false && config.networking.nftables.enable == false) [
-       "fail2ban can not be used without a firewall"
-     ];
- 
+```suggestion
+      enable = mkEnableOption "Webhook is server written in Go, that allows you to create HTTP endpoints (hooks), which execute configured commands for any person or service that knows the URL.";
+```
