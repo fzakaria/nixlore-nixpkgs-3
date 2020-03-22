@@ -1,32 +1,31 @@
-From: "ciil" <ciil@users.noreply.github.com>
+From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fail2ban: fix firewall warning
-Date: Sun, 22 Mar 2020 17:19:32 +0000
-Message-ID: <83153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fail2ban: fix firewall warning
+Date: Sun, 22 Mar 2020 17:19:33 +0000
+Message-ID: <83153.patch.017dca51fa46@nixpkgs.nixlore.dev>
+In-Reply-To: <83153@nixpkgs.nixlore.dev>
+References: <83153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83153/commits/017dca51fa46df4f1b02f57eb17feaa75a1916ed
 X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Shouldn't this only warn if *no* firewall module is enabled?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83153
-base-commit: 58858fab899ba934046dfcaed4107d52d5573018
+ nixos/modules/services/security/fail2ban.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index 976b01fd10ee..3f84f9c2560c 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -216,7 +216,7 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    warnings = mkIf (config.networking.firewall.enable == false || config.networking.nftables.enable == false) [
++    warnings = mkIf (config.networking.firewall.enable == false && config.networking.nftables.enable == false) [
+       "fail2ban can not be used without a firewall"
+     ];
+ 
