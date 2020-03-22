@@ -1,24 +1,27 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
-Date: Sun, 22 Mar 2020 10:40:17 +0000
-Message-ID: <83114.c602178572@nixpkgs.nixlore.dev>
-In-Reply-To: <83114@nixpkgs.nixlore.dev>
-References: <83114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmtrash: init at 1.13
+Date: Sun, 22 Mar 2020 10:41:23 +0000
+Message-ID: <83061.rc396078392@nixpkgs.nixlore.dev>
+In-Reply-To: <83061.patch.772202765ff3@nixpkgs.nixlore.dev>
+References: <83061@nixpkgs.nixlore.dev> <83061.patch.772202765ff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#issuecomment-602178572
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83061#discussion_r396078392
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Adding an install phase takes care of your problem with the python path:                  ~
-```                                                                                  
-  installPhase = ''
-    make install   
-    mkdir -p $out/${pythonPackages.python.sitePackages}
-    cp $out/share/gwyddion/pygwy/* $out/${pythonPackages.python.sitePackages}
-  '';                                                                        
-```  
+> diff --git a/pkgs/tools/misc/rmtrash/default.nix b/pkgs/tools/misc/rmtrash/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rmtrash";
+> +  version = "1.13";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PhrozenByte";
+> +    repo = "rmtrash";
 
-But I can't get the python module to work, I keep getting an error: "could not import gtk". I don't understand where the python files are installed, do you?
+Maybe use `repo = pname;` instead.
