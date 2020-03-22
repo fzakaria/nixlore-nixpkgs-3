@@ -1,21 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sun, 22 Mar 2020 11:15:12 +0000
-Message-ID: <82711.rc396081425@nixpkgs.nixlore.dev>
-In-Reply-To: <82711.rc396080762@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev> <82711.rc396080762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-ami: update nvme_core.io_timeout for linux kernel >= 4.15
+Date: Sun, 22 Mar 2020 11:18:54 +0000
+Message-ID: <82696.merged.1584875934@nixpkgs.nixlore.dev>
+In-Reply-To: <82696@nixpkgs.nixlore.dev>
+References: <82696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r396081425
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82696
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15733,7 +15732,7 @@ in
->    mariadb = callPackage ../servers/sql/mariadb {
->      # As per mariadb's cmake, "static jemalloc_pic.a can only be used up to jemalloc 4".
->      # https://jira.mariadb.org/browse/MDEV-15034
-
-Jemmaloc 5 worked on MariaDB 10.5.1. With 10.4 and 10.3 error builld
+Merged into master as 28cb73749b6fe1ed7b470410b7e70b6b36902338.
