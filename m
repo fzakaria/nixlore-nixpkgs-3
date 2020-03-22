@@ -1,15 +1,15 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak SSL Certificate problem
-Date: Sun, 22 Mar 2020 06:31:40 +0000
-Message-ID: <82422.c602154609@nixpkgs.nixlore.dev>
-In-Reply-To: <82422@nixpkgs.nixlore.dev>
-References: <82422@nixpkgs.nixlore.dev>
+Subject: Re: monero-gui fails to build
+Date: Sun, 22 Mar 2020 08:14:21 +0000
+Message-ID: <82154.closed.1584864861@nixpkgs.nixlore.dev>
+In-Reply-To: <82154@nixpkgs.nixlore.dev>
+References: <82154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422#issuecomment-602154609
-X-GitHub-Login: pio2398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82154
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also this way: https://github.com/NixOS/nixpkgs/issues/41212. Anyone tried? I am not sure how to do this correctly for flatpak.
+Closed.
