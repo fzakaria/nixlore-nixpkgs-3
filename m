@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sslh: make it possible (and the default) to listen on ipv6, plus regression test
-Date: Sat, 21 Mar 2020 18:12:26 +0000
-Message-ID: <77982.c602081750@nixpkgs.nixlore.dev>
-In-Reply-To: <77982@nixpkgs.nixlore.dev>
-References: <77982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Sun, 22 Mar 2020 01:53:31 +0000
+Message-ID: <77752.c602135142@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77982#issuecomment-602081750
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-602135142
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump
+@jonringer ping
