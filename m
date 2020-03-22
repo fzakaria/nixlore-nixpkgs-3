@@ -1,50 +1,35 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libaom aomenc creates only noise
-Date: Sun, 22 Mar 2020 12:14:45 +0000
-Message-ID: <83133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redo-apenwarr: switch to python3 and fix building man
+Date: Sun, 22 Mar 2020 12:19:44 +0000
+Message-ID: <83134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83133
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83134
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-AOMENC is an AV1 video encoder included in libaom. Using nix the program outputs random noise for all videos encoded with it
+removed dependency to mkdoc, which is only needed to build the webpage.
+Python3 is not supported in 0.42, so I had to update to current master.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p libaom`
-2. `aomenc --passes=1 input.mkv -w 960 -h 540 --cq-level=39 --webm -o output.webm`
-3. wait a whole bunch
+###### Motivation for this change
+switch to python3
 
-**Expected behavior**
-A valid av1 stream  should be created
+###### Things done
 
-**Screenshots**
-![mpv-shot0003](https://user-images.githubusercontent.com/990767/77249072-f9075180-6c3e-11ea-8b2a-77e6530ce917.jpg)
-
-
-**Additional context**
-I've tested this on nixos and non nixos with nix
-
-**Metadata**
- - host os: `Linux 5.3.0-40-generic, Ubuntu, 19.10 (Eoan Ermine)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(slav1): `"nixpkgs-20.09pre215865.e113100be02"`
- - nixpkgs: `/home/slav1/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - libaom
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83133
+GitHub: https://github.com/NixOS/nixpkgs/pull/83134
+base-commit: 58858fab899ba934046dfcaed4107d52d5573018
