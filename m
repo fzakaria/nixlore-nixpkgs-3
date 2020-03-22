@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pschuprikov" <pschuprikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Create NixOS module for spice-gtk usb redirection
-Date: Mon, 16 Mar 2020 01:16:34 +0000
-Message-ID: <39618.c599295842@nixpkgs.nixlore.dev>
-In-Reply-To: <39618@nixpkgs.nixlore.dev>
-References: <39618@nixpkgs.nixlore.dev>
+Subject: Re: curl: (48) An unknown option was passed in to libcurl
+Date: Sun, 22 Mar 2020 09:01:15 +0000
+Message-ID: <39949.c602167919@nixpkgs.nixlore.dev>
+In-Reply-To: <39949@nixpkgs.nixlore.dev>
+References: <39949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39618#issuecomment-599295842
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39949#issuecomment-602167919
+X-GitHub-Login: pschuprikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/having-an-issue-with-virt-manager-not-allowing-usb-passthrough/6272/2
+**curl** works just fine with `nixos-20.03beta695.b2935fbecea`, maybe the issue can be closed?
