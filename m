@@ -1,31 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sun, 22 Mar 2020 14:54:38 +0000
-Message-ID: <82711.rc396102558@nixpkgs.nixlore.dev>
-In-Reply-To: <82711@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Sun, 22 Mar 2020 15:25:37 +0000
+Message-ID: <82920.rc396105936@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.rc396030122@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.rc396030122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r396102558
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r396105936
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-> @@ -22,6 +22,15 @@ let
+> diff --git a/nixos/modules/services/networking/jitsi-meet.nix b/nixos/modules/services/networking/jitsi-meet.nix
+> @@ -0,0 +1,354 @@
 > [...]
->      };
->  
-> +    jemalloc-mariadb = {
-> +      libPath = "${pkgs.jemalloc-mariadb}/lib/libjemalloc.so";
-> +      description = ''
-> +        A general purpose allocator that emphasizes fragmentation avoidance
-> +        and scalable concurrency support. This version of jemalloc is
-> +        compatible with mariadb.
+> +      '';
+> +      virtualHosts.${cfg.hostname} = {
+> +        enabled = true;
+> +        domain = cfg.hostname;
+> +        extraConfig = ''
+> +          authentication = "anonymous"
+> +          c2s_require_encryption = false
+> +          admins = { "focus@auth.${cfg.hostname}" }
 
-```suggestion
-        A general purpose allocator that emphasizes fragmentation avoidance
-        and scalable concurrency support.
-        MariaDB versions before 10.5.1 need a special version of jemalloc, otherwise they'll crash on start.
-```
+Indeed, the `jicofo` service requires an admin user: https://github.com/jitsi/jicofo#manual-prosody-configuration
