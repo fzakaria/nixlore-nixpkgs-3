@@ -1,47 +1,64 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ghc-8.10.1: reformat to minimize diff with 8.8.3.nix
-Date: Sun, 22 Mar 2020 21:47:47 +0000
-Message-ID: <83164.patch.f6d2dce2bf91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] ghc865Binary: aarch64 support
+Date: Sun, 22 Mar 2020 21:47:48 +0000
+Message-ID: <83164.patch.5180ec350613@nixpkgs.nixlore.dev>
 In-Reply-To: <83164@nixpkgs.nixlore.dev>
 References: <83164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83164/commits/f6d2dce2bf911f76abb2407a65a654da84c82800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83164/commits/5180ec3506133665e49e7ac42274d677c1705d36
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.10.1.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/ghc/8.6.5-binary.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index dba715285b1e..9198d08cef45 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -149,15 +149,21 @@ stdenv.mkDerivation (rec {
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
-   configurePlatforms = [ "build" "host" ]
-     ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index dcce7f80281e..97793d912895 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -1,12 +1,15 @@
+ { stdenv
+ , fetchurl, perl, gcc
+ , ncurses5, gmp, glibc, libiconv
++, llvmPackages
+ }:
+ 
+ # Prebuilt only does native
+ assert stdenv.targetPlatform == stdenv.hostPlatform;
+ 
+ let
++  useLLVM = !stdenv.targetPlatform.isx86;
 +
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
--  ] ++ stdenv.lib.optionals (libffi != null) ["--with-system-libffi" "--with-ffi-includes=${targetPackages.libffi.dev}/include" "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
-+  ] ++ stdenv.lib.optionals (libffi != null) [
-+    "--with-system-libffi"
-+    "--with-ffi-includes=${targetPackages.libffi.dev}/include"
-+    "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && !enableIntegerSimple) [
--    "--with-gmp-includes=${targetPackages.gmp.dev}/include" "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-+    "--with-gmp-includes=${targetPackages.gmp.dev}/include"
-+    "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
--    "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
-+    "--with-iconv-includes=${libiconv}/include"
-+    "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
-     "--enable-bootstrap-with-devel-snapshot"
-   ] ++ stdenv.lib.optionals useLdGold [
+   libPath = stdenv.lib.makeLibraryPath ([
+     ncurses5 gmp
+   ] ++ stdenv.lib.optional (stdenv.hostPlatform.isDarwin) libiconv);
+@@ -38,6 +41,10 @@ stdenv.mkDerivation rec {
+       url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-deb9-linux.tar.xz";
+       sha256 = "1pqlx6rdjs2110g0y1i9f8x18lmdizibjqd15f5xahcz39hgaxdw";
+     };
++    aarch64-linux = {
++      url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-aarch64-ubuntu18.04-linux.tar.xz";
++      sha256 = "11n7l2a36i5vxzzp85la2555q4m34l747g0pnmd81cp46y85hlhq";
++    };
+     x86_64-darwin = {
+       url = "http://haskell.org/ghc/dist/${version}/ghc-${version}-x86_64-apple-darwin.tar.xz";
+       sha256 = "0s9188vhhgf23q3rjarwhbr524z6h2qga5xaaa2pma03sfqvvhfz";
+@@ -46,6 +53,7 @@ stdenv.mkDerivation rec {
+     or (throw "cannot bootstrap GHC on this platform"));
+ 
+   nativeBuildInputs = [ perl ];
++  propagatedBuildInputs = stdenv.lib.optionals useLLVM [ llvmPackages.llvm ];
+ 
+   # Cannot patchelf beforehand due to relative RPATHs that anticipate
+   # the final install location/
+@@ -169,5 +177,5 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta.license = stdenv.lib.licenses.bsd3;
+-  meta.platforms = ["x86_64-linux" "i686-linux" "x86_64-darwin"];
++  meta.platforms = ["x86_64-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
+ }
