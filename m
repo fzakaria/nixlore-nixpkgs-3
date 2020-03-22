@@ -1,25 +1,31 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sun, 22 Mar 2020 14:53:03 +0000
-Message-ID: <82711.rc396102417@nixpkgs.nixlore.dev>
-In-Reply-To: <82711.patch.287a8e28e62a@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev> <82711.patch.287a8e28e62a@nixpkgs.nixlore.dev>
+Date: Sun, 22 Mar 2020 14:54:38 +0000
+Message-ID: <82711.rc396102558@nixpkgs.nixlore.dev>
+In-Reply-To: <82711@nixpkgs.nixlore.dev>
+References: <82711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r396102417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r396102558
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15733,7 +15732,7 @@ in
->    mariadb = callPackage ../servers/sql/mariadb {
->      # As per mariadb's cmake, "static jemalloc_pic.a can only be used up to jemalloc 4".
->      # https://jira.mariadb.org/browse/MDEV-15034
-> -    jemalloc = jemalloc450.override ({ disableInitExecTls = true; });
-> +    jemalloc = jemalloc-mariadb;
+> diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+> @@ -22,6 +22,15 @@ let
+> [...]
+>      };
+>  
+> +    jemalloc-mariadb = {
+> +      libPath = "${pkgs.jemalloc-mariadb}/lib/libjemalloc.so";
+> +      description = ''
+> +        A general purpose allocator that emphasizes fragmentation avoidance
+> +        and scalable concurrency support. This version of jemalloc is
+> +        compatible with mariadb.
 
 ```suggestion
-    jemalloc = jemalloc450-mariadb;
+        A general purpose allocator that emphasizes fragmentation avoidance
+        and scalable concurrency support.
+        MariaDB versions before 10.5.1 need a special version of jemalloc, otherwise they'll crash on start.
 ```
