@@ -1,17 +1,24 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3lock-fancy: Fix wrong path to mktemp
-Date: Sun, 22 Mar 2020 10:35:42 +0000
-Message-ID: <83083.r378991287@nixpkgs.nixlore.dev>
-In-Reply-To: <83083@nixpkgs.nixlore.dev>
-References: <83083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
+Date: Sun, 22 Mar 2020 10:40:17 +0000
+Message-ID: <83114.c602178572@nixpkgs.nixlore.dev>
+In-Reply-To: <83114@nixpkgs.nixlore.dev>
+References: <83114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83083#pullrequestreview-378991287
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#issuecomment-602178572
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ Adding an install phase takes care of your problem with the python path:                  ~
+```                                                                                  
+  installPhase = ''
+    make install   
+    mkdir -p $out/${pythonPackages.python.sitePackages}
+    cp $out/share/gwyddion/pygwy/* $out/${pythonPackages.python.sitePackages}
+  '';                                                                        
+```  
 
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+But I can't get the python module to work, I keep getting an error: "could not import gtk". I don't understand where the python files are installed, do you?
