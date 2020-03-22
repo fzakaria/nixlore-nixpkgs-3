@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/7]_suitesparse:_5.4.0_=E2=86=92_5.7.1_+_clean_up?=
-Date: Sun, 22 Mar 2020 05:58:26 +0000
-Message-ID: <82274.merged.1584856706@nixpkgs.nixlore.dev>
-In-Reply-To: <82274@nixpkgs.nixlore.dev>
-References: <82274@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak SSL Certificate problem
+Date: Sun, 22 Mar 2020 06:31:40 +0000
+Message-ID: <82422.c602154609@nixpkgs.nixlore.dev>
+In-Reply-To: <82422@nixpkgs.nixlore.dev>
+References: <82422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82274
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422#issuecomment-602154609
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d951c534dae01be0f8fdd36c3bd88490b89a5a7d.
+There is also this way: https://github.com/NixOS/nixpkgs/issues/41212. Anyone tried? I am not sure how to do this correctly for flatpak.
