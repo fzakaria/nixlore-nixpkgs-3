@@ -1,27 +1,31 @@
-From: "rpearce" <rpearce@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nixpkgs/lib/strings: add stringToValidNixPath
-Date: Mon, 23 Mar 2020 16:13:45 +0000
-Message-ID: <83223.rc396573169@nixpkgs.nixlore.dev>
-In-Reply-To: <83223.rc396567543@nixpkgs.nixlore.dev>
-References: <83223@nixpkgs.nixlore.dev> <83223.rc396567543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.icalendar: 4.0.4 -> 4.0.5
+Date: Mon, 23 Mar 2020 16:13:58 +0000
+Message-ID: <83205.r379586387@nixpkgs.nixlore.dev>
+In-Reply-To: <83205@nixpkgs.nixlore.dev>
+References: <83205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83223#discussion_r396573169
-X-GitHub-Login: rpearce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83205#pullrequestreview-379586387
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -678,4 +678,31 @@ rec {
-> [...]
-> +     Example:
-> +       stringToValidNixPath "foo_" ".stack/config.yml"
-> +       => "foo_.stackconfig.yml"
-> +       stringToValidNixPath "  " ".stack/config.yml"
-> +       => "safePrefix_.stackconfig.yml"
-> +  */
-> +
-> +  stringToValidNixPath = prefix: path:
+Approved.
 
-That sounds much better!
+LGTM
+
+topydo broken on master
+```
+[9 built (1 failed), 13 copied (10.3 MiB), 2.6 MiB DL]
+error: build of '/nix/store/7r29ghfkkfzb30hpkdqhhlwds3lsbxwj-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/83205
+1 package failed to build:
+topydo
+
+7 package built:
+khal python27Packages.icalendar python37Packages.icalendar python38Packages.icalendar todoman xandikos yokadi
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
