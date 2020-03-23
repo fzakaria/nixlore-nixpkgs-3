@@ -1,32 +1,65 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.varint: init at 1.0.2
-Date: Mon, 23 Mar 2020 09:25:27 +0000
-Message-ID: <83197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.varint: init at 1.0.2
+Date: Mon, 23 Mar 2020 09:25:28 +0000
+Message-ID: <83197.patch.5f5453db37a7@nixpkgs.nixlore.dev>
+In-Reply-To: <83197@nixpkgs.nixlore.dev>
+References: <83197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83197/commits/5f5453db37a7ab07390eb92b53f5e1642dc09a17
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is needed for adding py-multihash package. https://github.com/NixOS/nixpkgs/pull/83203
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83197
-base-commit: 2f41064d862c8289c00c515d414ab9460cea154a
+ .../python-modules/varint/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/varint/default.nix
+
+diff --git a/pkgs/development/python-modules/varint/default.nix b/pkgs/development/python-modules/varint/default.nix
+new file mode 100644
+index 000000000000..5f32dff4aa5c
+--- /dev/null
++++ b/pkgs/development/python-modules/varint/default.nix
+@@ -0,0 +1,25 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++}:
++buildPythonPackage rec {
++  pname = "varint";
++  version = "1.0.2";
++
++  src = fetchPypi {
++    inherit pname version ;
++    sha256 = "a6ecc02377ac5ee9d65a6a8ad45c9ff1dac8ccee19400a5950fb51d594214ca5";
++  };
++
++  # No tests are available
++  doCheck = false;
++
++  pythonImportsCheck = [ "varint" ];
++
++  meta = with lib; {
++    description = "A basic varint implementation in python";
++    homepage = "https://github.com/fmoo/python-varint";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rakesh4g ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1a412e679210..fb9589c32a51 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2643,6 +2643,8 @@ in {
+ 
+   urllib3 = callPackage ../development/python-modules/urllib3 {};
+ 
++  varint =  callPackage ../development/python-modules/varint {};
++
+   drf-yasg = callPackage ../development/python-modules/drf-yasg { };
+ 
+   dropbox = callPackage ../development/python-modules/dropbox {};
