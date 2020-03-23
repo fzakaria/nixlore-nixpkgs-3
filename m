@@ -1,54 +1,40 @@
-From: "vasile luta" <elsile69@yahoo.com>
+From: "dredozubov" <dredozubov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-jira: 8.7.1 - 8.8.0
-Date: Mon, 23 Mar 2020 14:33:27 +0000
-Message-ID: <83218.patch.c91603053f05@nixpkgs.nixlore.dev>
-In-Reply-To: <83218@nixpkgs.nixlore.dev>
-References: <83218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Mon, 23 Mar 2020 14:48:06 +0000
+Message-ID: <83219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83218/commits/c91603053f05d9928aa6f37b2ac99853ebdd5870
-X-GitHub-Login: basilgood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219
+X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix not starting service when jdk is jdk11
----
- pkgs/servers/atlassian/jira.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 611db53d6458..d0d95d24068c 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -1,15 +1,18 @@
--{ stdenv, lib, fetchurl
-+{ stdenv
-+, lib
-+, fetchurl
-+, gawk
- , enableSSO ? false
- , crowdProperties ? null
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-jira";
--  version = "8.7.1";
-+  version = "8.8.0";
- 
-   src = fetchurl {
-     url = "https://product-downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "0f46j94xjb5a5f74fsykjif64s9w2yd9ccy9098yrzaa8lbwdgpz";
-+    sha256 = "1gn0iknli8pi3c3kxb8hdn19wzn2fx0193ppf0niw3cqf1h2c5cz";
-   };
- 
-   buildPhase = ''
-@@ -18,6 +21,8 @@ stdenv.mkDerivation rec {
-     rm -r logs; ln -sf /run/atlassian-jira/logs/ .
-     rm -r work; ln -sf /run/atlassian-jira/work/ .
-     rm -r temp; ln -sf /run/atlassian-jira/temp/ .
-+    substituteInPlace bin/check-java.sh \
-+      --replace "awk" "${gawk}/bin/gawk"
-   '' + lib.optionalString enableSSO ''
-     substituteInPlace atlassian-jira/WEB-INF/classes/seraph-config.xml \
-       --replace com.atlassian.jira.security.login.JiraSeraphAuthenticator \
+###### Motivation for this change
+
+Helm 2 and 3 are architecturally different and there are lots of projects still using helm 2. It makes sense to be able to build the last version of Helm 2 as well as Helm 3.
+
+###### Things done
+
+* split `kubernetes helm` to `kubernetes-helm2` and `kubernetes-helm3`
+* default `kubernetes-helm` to `kubernetes-helm3` for compatibility
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/83219)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83219
+base-commit: 26f39e533d9a2c4848907a59d559458828157112
