@@ -1,36 +1,27 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pymavlink: 2.4.3 -> 2.4.6
-Date: Mon, 23 Mar 2020 16:57:45 +0000
-Message-ID: <83227.patch.26f798a0f28b@nixpkgs.nixlore.dev>
-In-Reply-To: <83227@nixpkgs.nixlore.dev>
-References: <83227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.variants: init at 0.2.0
+Date: Mon, 23 Mar 2020 16:58:14 +0000
+Message-ID: <83200.rc396605909@nixpkgs.nixlore.dev>
+In-Reply-To: <83200.patch.b0ca4602b3dc@nixpkgs.nixlore.dev>
+References: <83200@nixpkgs.nixlore.dev> <83200.patch.b0ca4602b3dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83227/commits/26f798a0f28b7d05e055e4afd17d4bd8954e28f2
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200#discussion_r396605909
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/variants/default.nix b/pkgs/development/python-modules/variants/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version ;
+> +    sha256 = "511f75b4cf7483c27e4d86d9accf2b5317267900c166d17636beeed118929b90";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    pytestrunner
+> +    setuptools_scm
 
-diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
-index b909886ddb5b..d47ea812ca8f 100644
---- a/pkgs/development/python-modules/pymavlink/default.nix
-+++ b/pkgs/development/python-modules/pymavlink/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pymavlink";
--  version = "2.4.3";
-+  version = "2.4.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "332d3d0291b4482641a5b3cd97e879817f50eb9c2b2ddcc30d51d619bad01b51";
-+    sha256 = "1c8bxbm18h4idfdxqgklcz4n5bgsyl9y14gl9314fpflwa2c7ds8";
-   };
- 
-   propagatedBuildInputs = [ future lxml ];
+pytestrunner and setuptools_scm should be in nativeBuildInputs, pytest should be in checkInputs
