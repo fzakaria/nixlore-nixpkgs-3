@@ -1,17 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.12.0
-Date: Mon, 23 Mar 2020 21:34:15 +0000
-Message-ID: <83239.c602868664@nixpkgs.nixlore.dev>
-In-Reply-To: <83239@nixpkgs.nixlore.dev>
-References: <83239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: move .dll.a* outputs to $lib
+Date: Mon, 23 Mar 2020 21:36:36 +0000
+Message-ID: <83181.r379840940@nixpkgs.nixlore.dev>
+In-Reply-To: <83181@nixpkgs.nixlore.dev>
+References: <83181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83239#issuecomment-602868664
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83181#pullrequestreview-379840940
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.03: fa02997264fc053e2e1c3fad775cf2e7d4a928b3, 905316df4ad63d65b88a5f0b104008cfbabb62fd
+Approved.
 
-19.09 will take a bit more time as I need to fight python's dependency-hell first :)
+Oh, I see, the `.la` files were patched to reference `$lib`. I don't know why I assumed the `cc_solib` change was the cause.
+
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
