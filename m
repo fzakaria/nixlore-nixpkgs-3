@@ -1,37 +1,61 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memcached: 1.5.22 -> 1.6.2
-Date: Mon, 23 Mar 2020 18:53:25 +0000
-Message-ID: <83235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memcached: 1.5.22 -> 1.6.2
+Date: Mon, 23 Mar 2020 18:53:26 +0000
+Message-ID: <83235.patch.58a491aa801a@nixpkgs.nixlore.dev>
+In-Reply-To: <83235@nixpkgs.nixlore.dev>
+References: <83235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83235/commits/58a491aa801aab83ed8eed28fce211a185689236
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, 1.6 is completely backwards compatible with 1.5, so we can just backport this to stable as is.
-
-cc @coreyoconnor
-
-###### Motivation for this change
-Fixes remote DoS/possibly code execution, as described in
+fixes remote DoS/possibly code execution, as described in
 https://github.com/memcached/memcached/issues/629
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83235
-base-commit: 353c6c948e0db50cddac8eca4bffe979267b285d
+ pkgs/servers/memcached/default.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
+index 98bd92c75318..0449144b07a2 100644
+--- a/pkgs/servers/memcached/default.nix
++++ b/pkgs/servers/memcached/default.nix
+@@ -1,24 +1,14 @@
+-{stdenv, fetchurl, fetchpatch, cyrus_sasl, libevent}:
++{stdenv, fetchurl, cyrus_sasl, libevent}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.5.22";
++  version = "1.6.2";
+   pname = "memcached";
+ 
+   src = fetchurl {
+     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
+-    sha256 = "14qzbxgz40j4yhi3lzrsdjd6kyy3zwv9c8kw11kj6njp42fpxd62";
++    sha256 = "12qn8m0jdvdckz53m2akrvixbrn64g5kv6r4hl5vx286qhc02wh6";
+   };
+ 
+-  patches = [
+-    # Fixes compilation error on Darwin due to redeclaration of
+-    # htonll. The fix should appear in 1.5.23.
+-    # https://github.com/memcached/memcached/issues/598
+-    (fetchpatch {
+-      url = "https://github.com/memcached/memcached/commit/95c67710aaf5cfe188d94b510faef8c66d6f5604.diff";
+-      sha256 = "0ab5l24p4n4fpx78ilmg7jvs9nl84pdza90jbpbx3ns5n23pqbfs";
+-    })
+-  ];
+-
+   configureFlags = [
+      "ac_cv_c_endian=${if stdenv.hostPlatform.isBigEndian then "big" else "little"}"
+   ];
+@@ -32,7 +22,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "A distributed memory object caching system";
+     repositories.git = https://github.com/memcached/memcached.git;
+-    homepage = http://memcached.org/;
++    homepage = "http://memcached.org/";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.coconnor ];
+     platforms = platforms.linux ++ platforms.darwin;
