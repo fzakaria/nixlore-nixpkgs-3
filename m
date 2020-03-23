@@ -1,12 +1,12 @@
 From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Mon, 23 Mar 2020 20:45:07 +0000
-Message-ID: <83119.rc396745342@nixpkgs.nixlore.dev>
-In-Reply-To: <83119.rc396707492@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev> <83119.rc396707492@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 20:48:55 +0000
+Message-ID: <83119.rc396747255@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.rc396705841@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.rc396705841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396745342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396747255
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
 > @@ -386,6 +416,31 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]], outfile: str):
 > [...]
-> +        f"""\
-> +Redirects have been detected and {input_file} has been updated. Please take the
 > +following steps:
 > +    1. Go ahead and commit just the updated expressions as you intended to do:
 > +            git add {output_file}
 > +            git commit -m "vimPlugins: Update"
 > +    2. If any of the plugin names were changed, add the old names as aliases in
 > +    aliases.nix
+> +    3. Make sure the updated {input_file} is still correctly sorted:
+> +            sort -udf ./vim-plugin-names > sorted && mv sorted vim-plugin-names
 
-I'd rather invest effort into eliminating aliases.nix if possible.
+I agree it would be good if `update.py` automatically sorted `vim-plugin-names`, though that might be out of scope for this PR.
