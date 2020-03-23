@@ -1,12 +1,12 @@
 From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tailscale: init at 0.97-0 [20.03 backport]
-Date: Mon, 23 Mar 2020 01:46:12 +0000
-Message-ID: <82827.rc396178847@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 01:52:25 +0000
+Message-ID: <82827.rc396179827@nixpkgs.nixlore.dev>
 In-Reply-To: <82827.rc396158563@nixpkgs.nixlore.dev>
 References: <82827@nixpkgs.nixlore.dev> <82827.rc396158563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82827#discussion_r396178847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82827#discussion_r396179827
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "tailscale";
 > +  version = "0.97-0";
 
-Done. However, just flagging that this will be a problem for future releases. Upstream, I'm about to mark 0.97-40 as stable, which will be the version number burned into the binaries. `v0.97` doesn't appear anywhere in the software itself.
+(as I tried to explain on IRC, the versioning logic of the tailscale repo is currently a bit broken, and the version names are based on the state of the non-OSS repo. So even though the code itself is all open, the releases end up pointing to an opaque commit hash right now.
 
-Fortunately, Nix itself doesn't care about the version number, so I'm happy with whatever is acceptable to nixpkgs for now, until we get to a release that's unrepresentable.
+I'm working on fixing that so that OSS build versions are entirely based on the OSS tree, but it's not done yet. So, just a heads up that the versioning for this package will change in the future, once all this is fixed upstream)
