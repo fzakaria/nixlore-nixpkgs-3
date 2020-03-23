@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.12.0
-Date: Mon, 23 Mar 2020 20:42:50 +0000
-Message-ID: <83239.c602845390@nixpkgs.nixlore.dev>
-In-Reply-To: <83239@nixpkgs.nixlore.dev>
-References: <83239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
+Date: Mon, 23 Mar 2020 20:44:31 +0000
+Message-ID: <83119.rc396745013@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.rc396703634@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.rc396703634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83239#issuecomment-602845390
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396745013
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw if you're interested in helping out maintaining matrix-related stuff in NixOS, you may want to join this (unofficial) channel: https://matrix.to/#/!vxTmkuJzhGPsMdkAOc:transformierende-gesellschaft.org?via=transformierende-gesellschaft.org&via=matrix.org&via=sene.ovh (AFAICS it's public, so an invite shouldn't be needed).
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -111,6 +118,22 @@ def latest_commit(self) -> Tuple[str, datetime]:
+> [...]
+> +        if url != response_url:
+> +            new_owner, new_name = (
+> +                urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
+> +            )
+> +            end_line = f" as {self.alias}\n" if self.alias else "\n"
+> +            plugin_line = "{owner}/{name}" + end_line
+> +
+> +            old_plugin = plugin_line.format(owner=self.owner, name=self.name)
 
-Will directly push the cherry-picked commits to the stable branches now.
+I'm not sure what you mean by a "whitespace change". The `vim-plugin-names` file is rewritten in the same run of `update.py` as the redirections are detected here so why would the file change?
