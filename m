@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.aioconsole: 0.1.15 -> 0.1.16
-Date: Mon, 23 Mar 2020 04:52:49 +0000
-Message-ID: <83182.patch.999569110669@nixpkgs.nixlore.dev>
-In-Reply-To: <83182@nixpkgs.nixlore.dev>
-References: <83182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zenith: init at 0.8.0
+Date: Mon, 23 Mar 2020 05:30:33 +0000
+Message-ID: <83183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83182/commits/99956911066975c87ad7737b807c3e220859e611
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83183
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioconsole/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aioconsole/default.nix b/pkgs/development/python-modules/aioconsole/default.nix
-index 36a1c1b76e4f..6e867d0b0f65 100644
---- a/pkgs/development/python-modules/aioconsole/default.nix
-+++ b/pkgs/development/python-modules/aioconsole/default.nix
-@@ -10,11 +10,11 @@
- # wrapped to be able to find aioconsole and any other packages.
- buildPythonPackage rec {
-   pname = "aioconsole";
--  version = "0.1.15";
-+  version = "0.1.16";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0gbl08p89959g8dqy2vainppg3kyf948xlh18p7iwk5p0mw5d3j9";
-+    sha256 = "0yk4ghvg47drfvdrrcw7nk14pg4shccmyhln9d8hy1lyafcqmnd5";
-   };
- 
-   # hardcodes a test dependency on an old version of pytest-asyncio
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Asynchronous console and interfaces for asyncio";
--    homepage = https://github.com/vxgmichel/aioconsole;
-+    homepage = "https://github.com/vxgmichel/aioconsole";
-     license = lib.licenses.gpl3;
-     maintainers = [ lib.maintainers.catern ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/1x1i6fsqfgs7sa3934imxx1wsclxa2aw-zenith-0.7.5	  34.6M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83183
+base-commit: f75c11cfdfff3448623250e151cb47df70d4f224
