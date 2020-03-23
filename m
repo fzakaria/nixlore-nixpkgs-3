@@ -1,31 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] browsh: fix build with strict deps enabled
-Date: Mon, 23 Mar 2020 08:18:30 +0000
-Message-ID: <83189.patch.e77dca6ca863@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] kubernetes: put build tools into nativeBuildInputs
+Date: Mon, 23 Mar 2020 08:18:31 +0000
+Message-ID: <83189.patch.0d3f06bfbfa8@nixpkgs.nixlore.dev>
 In-Reply-To: <83189@nixpkgs.nixlore.dev>
 References: <83189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/e77dca6ca8639b411c428b88492c5a0d58dca28f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/0d3f06bfbfa8bbf72803556d6ffbc3763f8a26b5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/browsh/default.nix | 2 +-
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/browsh/default.nix b/pkgs/applications/networking/browsers/browsh/default.nix
-index 2b910fe0c5c4..94e939b9ab42 100644
---- a/pkgs/applications/networking/browsers/browsh/default.nix
-+++ b/pkgs/applications/networking/browsers/browsh/default.nix
-@@ -26,7 +26,7 @@ in buildGoPackage rec {
-     sha256 = "0gvf5k1gm81xxg7ha309kgfkgl5357dli0fbc4z01rmfgbl0rfa0";
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 5178b7a2bd41..004e88ff44e4 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0caqczz8hrwqb8j94158hz6919i7c9v1v0zknh9m2zbbng4b1awi";
    };
  
--  buildInputs = [ go-bindata ];
-+  nativeBuildInputs = [ go-bindata ];
+-  buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
++  nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
  
-   # embed the web extension in a go file and place it where it's supposed to
-   # be. See
+   outputs = ["out" "man" "pause"];
+ 
