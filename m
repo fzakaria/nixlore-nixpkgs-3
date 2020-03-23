@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_wrapper: 1.1.8 -> 1.1.10
-Date: Mon, 23 Mar 2020 00:23:52 +0000
-Message-ID: <83167.patch.6cecb9ba48d2@nixpkgs.nixlore.dev>
-In-Reply-To: <83167@nixpkgs.nixlore.dev>
-References: <83167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] z-lua: 1.7.4 -> 1.8.4
+Date: Mon, 23 Mar 2020 00:42:59 +0000
+Message-ID: <83168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83167/commits/6cecb9ba48d23734a3106abcdd561f0164172c67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83168
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss_wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nss_wrapper/default.nix b/pkgs/development/libraries/nss_wrapper/default.nix
-index dec4e61a7bc8..e79ef1a0cded 100644
---- a/pkgs/development/libraries/nss_wrapper/default.nix
-+++ b/pkgs/development/libraries/nss_wrapper/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, cmake, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "nss_wrapper-1.1.8";
-+  name = "nss_wrapper-1.1.10";
- 
-   src = fetchurl {
-     url = "mirror://samba/cwrap/${name}.tar.gz";
--    sha256 = "1cnzhnz68ywx1jwj6xaxv8hg8hpm63ssxmrlhsz3sfgjhfkmw95l";
-+    sha256 = "1fifl3allz4hwl331j6fwacc4z2fqwyxdnnkadv518ir8nza3xl8";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83168
+base-commit: 72dca3638d4d4be0593b41bada8eba78a92e106d
