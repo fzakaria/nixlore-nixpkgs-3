@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Mon, 23 Mar 2020 19:30:05 +0000
-Message-ID: <83119.rc396703634@nixpkgs.nixlore.dev>
-In-Reply-To: <83119.patch.25fea4538e47@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev> <83119.patch.25fea4538e47@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 19:31:01 +0000
+Message-ID: <83119.rc396704164@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.rc396703634@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.rc396703634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396703634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396704164
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +            old_plugin = plugin_line.format(owner=self.owner, name=self.name)
 
-This seems very brittle to me, can't we use the original line instead? This breaks on any whitespace change.
+Or alternatively we could just rewrite the whole file and not bother replacing anything.
