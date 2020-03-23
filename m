@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nixpkgs/lib/strings: add stringToValidNixPath
-Date: Mon, 23 Mar 2020 19:40:31 +0000
-Message-ID: <83223.c602814921@nixpkgs.nixlore.dev>
-In-Reply-To: <83223@nixpkgs.nixlore.dev>
-References: <83223@nixpkgs.nixlore.dev>
+Subject: Re: An Emacs package cannot have more than 17 dependencies
+Date: Mon, 23 Mar 2020 19:41:08 +0000
+Message-ID: <83230.c602815235@nixpkgs.nixlore.dev>
+In-Reply-To: <83230@nixpkgs.nixlore.dev>
+References: <83230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83223#issuecomment-602814921
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83230#issuecomment-602815235
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm obviously biased towards my solution :). Some arguments for my solution are that it uses regex-based replacement, which should be faster than `builtins.replaceStrings` and the code is very clear as to what it does.
+Could it be that if two plugins depend on the same package it's simply included several times?
