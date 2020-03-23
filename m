@@ -1,27 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opuslib: init at 3.0.3
-Date: Mon, 23 Mar 2020 17:12:17 +0000
-Message-ID: <83221.rc396615788@nixpkgs.nixlore.dev>
-In-Reply-To: <83221.rc396610585@nixpkgs.nixlore.dev>
-References: <83221@nixpkgs.nixlore.dev> <83221.rc396610585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] reactivate nixos-option
+Date: Mon, 23 Mar 2020 17:13:15 +0000
+Message-ID: <83229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221#discussion_r396615788
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83229
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opuslib/default.nix b/pkgs/development/python-modules/opuslib/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  checkInputs = [ nose ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Python bindings to the libopus, IETF low-delay audio codec";
-> +    license = licenses.bsd3;
+###### Motivation for this change
 
-yes, that's fine
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested using `nix-build -E "with import ./nixos { configuration = {}; }; config.system.build.nixos
+-option"`
+
+The last revert patch could be reverted when nix will be updated in nixpkgs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83229
+base-commit: 664c6e273db0355c101e2198a20108baa48bd420
