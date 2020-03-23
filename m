@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove manual service
-Date: Mon, 23 Mar 2020 09:38:50 +0000
-Message-ID: <83199.c602484826@nixpkgs.nixlore.dev>
-In-Reply-To: <83199@nixpkgs.nixlore.dev>
-References: <83199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 7.0.0 -> 7.0.1
+Date: Mon, 23 Mar 2020 09:41:08 +0000
+Message-ID: <83195.r379264949@nixpkgs.nixlore.dev>
+In-Reply-To: <83195@nixpkgs.nixlore.dev>
+References: <83195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83199#issuecomment-602484826
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83195#pullrequestreview-379264949
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good to me in principle.  Let's add `mkRemovedOptionModule` I guess?  I certainly assume porting to 20.03; I'm not sure about 19.09.
+Built and tested, all good for me.
+
+Could you use this PR to also quote the `meta.homepage` attribute? (see https://github.com/NixOS/rfcs/blob/master/rfcs/0045-deprecate-url-syntax.md)
+
+Thanks.
