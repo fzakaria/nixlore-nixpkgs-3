@@ -1,19 +1,27 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: An Emacs package cannot have more than 17 dependencies
-Date: Mon, 23 Mar 2020 19:43:22 +0000
-Message-ID: <83230.c602816335@nixpkgs.nixlore.dev>
-In-Reply-To: <83230@nixpkgs.nixlore.dev>
-References: <83230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.mint-y-icons: init at unstable-2020-03-21
+Date: Mon, 23 Mar 2020 19:43:30 +0000
+Message-ID: <83126.rc396712202@nixpkgs.nixlore.dev>
+In-Reply-To: <83126.patch.a9708e0a22a0@nixpkgs.nixlore.dev>
+References: <83126@nixpkgs.nixlore.dev> <83126.patch.a9708e0a22a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83230#issuecomment-602816335
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83126#discussion_r396712202
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps some filtering here
+> diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
+> @@ -0,0 +1,28 @@
+> +{ fetchFromGitHub
+> +, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "mint-y-icons";
+> +  version = "unstable-20200321";
 
-https://github.com/NixOS/nixpkgs/blob/353c6c948e0db50cddac8eca4bffe979267b285d/pkgs/build-support/emacs/setup-hook.sh#L1-L15
-
-is necessary. Although this differs from my local nixpkgs checkout and looks like it may already be correct.
+```suggestion
+  version = "unstable-2020-03-21";
+```
