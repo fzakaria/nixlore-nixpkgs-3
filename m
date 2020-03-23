@@ -1,25 +1,25 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ant-dracula-theme: should not use a fixed output path
-Date: Mon, 23 Mar 2020 17:49:40 +0000
-Message-ID: <83232.patch.c8188d8284ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ant-nebula-theme: should not use a fixed output path
+Date: Mon, 23 Mar 2020 17:49:41 +0000
+Message-ID: <83232.patch.1aca373b5066@nixpkgs.nixlore.dev>
 In-Reply-To: <83232@nixpkgs.nixlore.dev>
 References: <83232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83232/commits/c8188d8284ed6ad9bd3870dd5bd434e7e3e9fe2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83232/commits/1aca373b5066aa705e64b63bbb9e1af489c35b06
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/ant-theme/ant-dracula.nix | 6 ------
+ pkgs/data/themes/ant-theme/ant-nebula.nix | 6 ------
  1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/data/themes/ant-theme/ant-dracula.nix b/pkgs/data/themes/ant-theme/ant-dracula.nix
-index baeafb255275..e365ab94c300 100644
---- a/pkgs/data/themes/ant-theme/ant-dracula.nix
-+++ b/pkgs/data/themes/ant-theme/ant-dracula.nix
+diff --git a/pkgs/data/themes/ant-theme/ant-nebula.nix b/pkgs/data/themes/ant-theme/ant-nebula.nix
+index 75aeb91f9022..03ee3b5d2d42 100644
+--- a/pkgs/data/themes/ant-theme/ant-nebula.nix
++++ b/pkgs/data/themes/ant-theme/ant-nebula.nix
 @@ -16,8 +16,6 @@ stdenv.mkDerivation rec {
      gtk-engine-murrine
    ];
@@ -35,8 +35,8 @@ index baeafb255275..e365ab94c300 100644
  
 -  outputHashAlgo = "sha256";
 -  outputHashMode = "recursive";
--  outputHash = "1a9mkxfb0zixx8s05h15lhnnzygh2qzc8k2q10i0khx90bf72x14";
+-  outputHash = "1lmlc4fvjnp05gshc0arfysh8r1xxzpzdv3j0bk40mjf3d59814c";
 -
    meta = with stdenv.lib; {
-     description = "Dracula variant of the Ant theme";
+     description = "Nebula variant of the Ant theme";
      homepage = "https://github.com/EliverLara/${themeName}";
