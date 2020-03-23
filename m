@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pygam: init at 0.8.0
-Date: Wed, 18 Mar 2020 20:31:16 +0000
-Message-ID: <68222.c600843958@nixpkgs.nixlore.dev>
-In-Reply-To: <68222@nixpkgs.nixlore.dev>
-References: <68222@nixpkgs.nixlore.dev>
+Subject: Re: Bundix does not work: "Could not find 'bundler'"
+Date: Mon, 23 Mar 2020 03:44:50 +0000
+Message-ID: <68089.c602369288@nixpkgs.nixlore.dev>
+In-Reply-To: <68089@nixpkgs.nixlore.dev>
+References: <68089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/68222#issuecomment-600843958
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/68089#issuecomment-602369288
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to freeze when doing the python2 build
+Seems to me that bundler2 now comes with ruby.
+
+```
+bash-3.2$ which bundler
+/nix/store/axmaq9if5bmffibr0lng7hkhn1hxqvl9-ruby-2.6.5/bin/bundler
+bash-3.2$ bundler --version
+Bundler version 2.1.4
+```
