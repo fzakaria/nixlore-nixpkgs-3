@@ -1,25 +1,29 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opuslib: init at 3.0.3
-Date: Mon, 23 Mar 2020 17:19:55 +0000
-Message-ID: <83221.rc396621229@nixpkgs.nixlore.dev>
-In-Reply-To: <83221.rc396619767@nixpkgs.nixlore.dev>
-References: <83221@nixpkgs.nixlore.dev> <83221.rc396619767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
+Date: Mon, 23 Mar 2020 17:22:09 +0000
+Message-ID: <83114.rc396622736@nixpkgs.nixlore.dev>
+In-Reply-To: <83114.patch.1f86f1ad53a8@nixpkgs.nixlore.dev>
+References: <83114@nixpkgs.nixlore.dev> <83114.patch.1f86f1ad53a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221#discussion_r396621229
-X-GitHub-Login: thelegy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#discussion_r396622736
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7318,6 +7318,12 @@
->      githubId = 8547242;
->      name = "Stefan Rohrbacher";
->    };
-> +  "thelegy" = {
-> +    email = "mail+nixos@0jb.de";
-> +    github = "thelegy";
-> +    githubId = "3105057";
+> diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+> @@ -1,17 +1,67 @@
+> [...]
+> +assert fitsSupport -> cfitsio != null;
+> +assert zlibSupport -> zlib != null;
+> +assert libuniqueSupport -> libunique != null;
+> +assert libpngSupport -> libpng != null;
+> +assert openglSupport -> gnome2 != null;
+> +assert pythonSupport -> (pythonPackages != null && gnome2 != null);
+> +
+> +let version = "2.55";
 
-sorry, i totally missed that
+```suggestion
+let
+```
