@@ -1,13 +1,13 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Mon, 23 Mar 2020 03:52:29 +0000
-Message-ID: <65231.rc396201467@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 13:10:13 +0000
+Message-ID: <65231.rc396437575@nixpkgs.nixlore.dev>
 In-Reply-To: <65231.rc379479187@nixpkgs.nixlore.dev>
 References: <65231@nixpkgs.nixlore.dev> <65231.rc379479187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r396201467
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r396437575
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +            };
 > +            password_plaintext_file = mkOption {
 
-In retrospect, I wonder if the ability to specify credentials inline is unnecessary. It's extra code paths to test, and it's possible nobody would use it (I probably wouldn't).
+> In retrospect, I wonder if the ability to specify credentials inline is unnecessary
 
-Additionally, the perl script can just check if hashes start with "grub.pbkdf2". This would leave room for future hash formats to be supported under the same single option, and get rid of the ugly "pbkdf2" in the option name.
+Security-wise these options should be avoided but they are convenient sometimes: in NixOS tests for examples.
 
-That would leave `passwordFile` and `hashedPasswordFile`, which sounds fine to me.
+> Additionally, the perl script can just check if hashes start with "grub.pbkdf2"...
+
+This looks like a good idea.
