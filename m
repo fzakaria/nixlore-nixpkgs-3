@@ -1,21 +1,29 @@
 From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scikit-survival: init at 0.11
-Date: Mon, 23 Mar 2020 18:31:18 +0000
-Message-ID: <82410.c602779994@nixpkgs.nixlore.dev>
-In-Reply-To: <82410@nixpkgs.nixlore.dev>
-References: <82410@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 18:32:57 +0000
+Message-ID: <82410.rc396670831@nixpkgs.nixlore.dev>
+In-Reply-To: <82410.rc394560538@nixpkgs.nixlore.dev>
+References: <82410@nixpkgs.nixlore.dev> <82410.rc394560538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-602779994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82410#discussion_r396670831
 X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reviews. I'll work on it asap.
+> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
+> @@ -12,11 +12,14 @@
+> [...]
+> -    inherit pname version;
+> -    sha256 = "130frig5bznfacqp9jwbshmbqd2xw3ixdspsbkrwsvkdaab7kca7";
+> +  src = fetchgit {
+> +    url = "https://github.com/GuillaumeDesforges/osqp-python";
+> +    rev = "770ecc3b96a94b30344cf3721a2e0771ef5c8259";
+> +    # branch = "pr/update-version";
+> +    fetchSubmodules = true;
+> +    sha256 = "0rzx1sqdgih42wjyymilcm6hj5hihq3rnjacflmlr5i14wsjpric";
 
-- Fix points raised by drewrisinger
-    - [x] fetchFromGitHub
-    - [x] Typos
-    - [x] Formatting
-- Fix builds for Python != 3.7
+It is here: https://github.com/oxfordcontrol/osqp-python/pull/42
+
+They will "release a new minor version soon". (https://github.com/oxfordcontrol/osqp-python/pull/42#issuecomment-602060826)
