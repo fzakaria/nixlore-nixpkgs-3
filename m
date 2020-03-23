@@ -1,41 +1,36 @@
-From: "David Anderson" <dave@natulte.net>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: switch version and git ref to use a tag.
-Date: Mon, 23 Mar 2020 19:13:48 +0000
-Message-ID: <83238.patch.3fa813e820a9@nixpkgs.nixlore.dev>
-In-Reply-To: <83238@nixpkgs.nixlore.dev>
-References: <83238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matrix-synapse: 1.12.0
+Date: Mon, 23 Mar 2020 19:16:28 +0000
+Message-ID: <83239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83238/commits/3fa813e820a90b475e7144512070d7e55d93732e
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83239
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tag points to the same commit hash, so the binary
-is unchanged.
+###### Motivation for this change
+Just a week after a consensus was finally reached on #80447 and it was merged, upstream has already put out a [new release](https://matrix.org/blog/2020/03/23/synapse-1-12-0-released/).
 
-Signed-off-by: David Anderson <dave@natulte.net>
+This one mentions some CVE fixes in Twisted, so I updated that as well.
+
+cc @Ma27
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 2fc08e754b18..e4cc0889c31f 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,12 +2,12 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "0.97-0";
-+  version = "0.97";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
--    rev = "dd14b658a2f42a3b4d78682e4f4f82f730262c5c";
-+    rev = "v${version}";
-     sha256 = "0ckjqhj99c25h8xgyfkrd19nw5w4a7972nvba9r5faw5micjs02n";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/83239
+base-commit: 353c6c948e0db50cddac8eca4bffe979267b285d
