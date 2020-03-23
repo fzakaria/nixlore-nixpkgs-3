@@ -1,19 +1,20 @@
-From: "sdier" <sdier@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/duosec: replace insecure skey option with secure secretKeyFile option
-Date: Sun, 22 Mar 2020 09:33:29 +0000
-Message-ID: <78938.r378986633@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 00:44:39 +0000
+Message-ID: <78938.c602308395@nixpkgs.nixlore.dev>
 In-Reply-To: <78938@nixpkgs.nixlore.dev>
 References: <78938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#pullrequestreview-378986633
-X-GitHub-Login: sdier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78938#issuecomment-602308395
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Summary:
+- I've done some final testing, all good :+1: 
+- While storing a secret under `/etc/duo` with restricted permissions isn't perfect, it sure is better than storing a secret under `/nix/store` which is word readable
+- Existing user @sdier has no problems
 
-LGTM.  Sorry I've been non-responsive, my routine has been very different lately.
-
-Reviewed-by: sdier <sdier@users.noreply.github.com>
+So merge it is.
