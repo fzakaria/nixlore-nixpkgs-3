@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiredis: 0.14.0 -> 0.14.1
-Date: Mon, 23 Mar 2020 05:39:17 +0000
-Message-ID: <83151.r379143908@nixpkgs.nixlore.dev>
-In-Reply-To: <83151@nixpkgs.nixlore.dev>
-References: <83151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2020.2.64397 -> 2020.3.69010
+Date: Mon, 23 Mar 2020 06:00:11 +0000
+Message-ID: <83175.r379149691@nixpkgs.nixlore.dev>
+In-Reply-To: <83175@nixpkgs.nixlore.dev>
+References: <83175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83151#pullrequestreview-379143908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83175#pullrequestreview-379149691
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,9 @@ Approved.
 
 LGTM
 
+works fine with:
 ```
-[13 built, 43 copied (100.8 MiB), 25.2 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83151
-11 package built:
-collectd collectd-data gawk-with-extensions gawkextlib.redis hiredis minetestserver_4 minetestserver_5 opensmtpd-extras rsyslog suricata webdis
+nix-shell -p "with import ./nixpkgs {}; vscode-with-extensions.override { vscodeExtensions = with vscode-extensions; [ms-python.python];}"
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
