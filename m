@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.cinnamon-session: init at 4.4.0
-Date: Mon, 23 Mar 2020 19:57:25 +0000
-Message-ID: <78445.rc396720444@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 19:58:08 +0000
+Message-ID: <78445.rc396720844@nixpkgs.nixlore.dev>
 In-Reply-To: <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
 References: <78445@nixpkgs.nixlore.dev> <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396720444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396720844
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
 > @@ -0,0 +1,107 @@
 > [...]
-> +    xorg.libXau
-> +    xorg.libXcomposite
+> +    # other (not meson.build)
 > +
-> +    systemd
-> +    elogind
-> +
-> +    xorg.libXtst
-> +    xmlto
+> +    cinnamon-desktop
+> +    cinnamon-settings-daemon
+> +    dbus-glib
+> +    glib
+> +    gsettings-desktop-schemas
+> +    libxslt
 
-this is nativeBuildInputs because it's for creating documentation
+also native since it's for transforming xsl
