@@ -1,15 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "414owen" <414owen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] newsboat: 2.18 -> 2.19
-Date: Mon, 23 Mar 2020 23:36:02 +0000
-Message-ID: <83212.closed.1585006562@nixpkgs.nixlore.dev>
-In-Reply-To: <83212@nixpkgs.nixlore.dev>
-References: <83212@nixpkgs.nixlore.dev>
+Subject: Package pantheon's mail client
+Date: Mon, 23 Mar 2020 23:53:03 +0000
+Message-ID: <83252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83212
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83252
+X-GitHub-Login: 414owen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+The [elementary mail client](https://github.com/elementary/mail) shares a history with [geary](https://wiki.gnome.org/Apps/Geary), but is a different app, which fits the pantheon desktop.
+
+**Metadata**
+
+* homepage URL: https://elementary.io/
+* source URL: https://github.com/elementary/mail
+* license: GPLv3
+* platforms: Linux
+
+@worldofpeace I think you're coordinating pantheon efforts? I'd be happy to take a look at this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83252
