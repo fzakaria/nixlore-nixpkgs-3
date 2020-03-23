@@ -1,27 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Mon, 23 Mar 2020 19:31:01 +0000
-Message-ID: <83119.rc396704164@nixpkgs.nixlore.dev>
-In-Reply-To: <83119.rc396703634@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev> <83119.rc396703634@nixpkgs.nixlore.dev>
+Subject: Re: An Emacs package cannot have more than 17 dependencies
+Date: Mon, 23 Mar 2020 19:33:15 +0000
+Message-ID: <83230.c602811473@nixpkgs.nixlore.dev>
+In-Reply-To: <83230@nixpkgs.nixlore.dev>
+References: <83230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396704164
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83230#issuecomment-602811473
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -111,6 +118,22 @@ def latest_commit(self) -> Tuple[str, datetime]:
-> [...]
-> +        if url != response_url:
-> +            new_owner, new_name = (
-> +                urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
-> +            )
-> +            end_line = f" as {self.alias}\n" if self.alias else "\n"
-> +            plugin_line = "{owner}/{name}" + end_line
-> +
-> +            old_plugin = plugin_line.format(owner=self.owner, name=self.name)
-
-Or alternatively we could just rewrite the whole file and not bother replacing anything.
+This is different. You use `emacsWithPackages`, whereas I try to define a Emacs Lisp package itself with its own dependencies. It is as if `magit` had 17+ dependencies and failed to build.
