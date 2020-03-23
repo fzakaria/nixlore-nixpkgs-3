@@ -1,51 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] kops: fix strict deps build
-Date: Mon, 23 Mar 2020 08:18:38 +0000
-Message-ID: <83189.patch.72f4001e1ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] traefik: fix build with strict deps
+Date: Mon, 23 Mar 2020 08:18:39 +0000
+Message-ID: <83189.patch.c0c7c00f1857@nixpkgs.nixlore.dev>
 In-Reply-To: <83189@nixpkgs.nixlore.dev>
 References: <83189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/72f4001e1ec950c3b92599d7dfe48dafe38f477b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/c0c7c00f18571fd1f7e407ca8b3dc64d75b4cbd7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kops/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/traefik/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 76afaa47cee7..0e71e91fbc1e 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -18,8 +18,8 @@ let
-           inherit sha256;
-         };
- 
--        buildInputs = [go-bindata];
--        subPackages = ["cmd/kops"];
-+        nativeBuildInputs = [ go-bindata ];
-+        subPackages = [ "cmd/kops" ];
- 
-         buildFlagsArray = ''
-           -ldflags=
-@@ -43,7 +43,7 @@ let
-           description = "Easiest way to get a production Kubernetes up and running";
-           homepage = https://github.com/kubernetes/kops;
-           license = licenses.asl20;
--          maintainers = with maintainers; [offline zimbatm kampka];
-+          maintainers = with maintainers; [ offline zimbatm kampka ];
-           platforms = platforms.unix;
-         };
-       } // attrs';
-@@ -60,7 +60,7 @@ in rec {
-     version = "1.13.2";
-     sha256 = "0lkkg34vn020r62ga8vg5d3a8jwvq00xlv3p1s01nkz33f6salng";
+diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
+index 1707eb403b70..f3c97e8adcc1 100644
+--- a/pkgs/servers/traefik/default.nix
++++ b/pkgs/servers/traefik/default.nix
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     sha256 = "1j3p09j8rpdkp8v4d4mz224ddakkvhzchvccm9qryrqc2fq4022v";
    };
--  
-+
-   kops_1_14 = mkKops {
-     version = "1.14.1";
-     sha256 = "0ikd8qwrjh8s1sc95g18sm0q6p33swz2m1rjd8zw34mb2w9jv76n";
+ 
+-  buildInputs = [ go-bindata bash ];
++  nativeBuildInputs = [ go-bindata bash ];
+ 
+   buildPhase = ''
+     runHook preBuild
