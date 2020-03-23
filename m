@@ -1,30 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.opuslib: init at 3.0.3
-Date: Mon, 23 Mar 2020 16:38:45 +0000
-Message-ID: <83221.rc396591819@nixpkgs.nixlore.dev>
-In-Reply-To: <83221.patch.d625a6a64fa8@nixpkgs.nixlore.dev>
-References: <83221@nixpkgs.nixlore.dev> <83221.patch.d625a6a64fa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.fiona: 1.8.13 -> 1.8.13.post1
+Date: Mon, 23 Mar 2020 16:42:58 +0000
+Message-ID: <83196.r379613991@nixpkgs.nixlore.dev>
+In-Reply-To: <83196@nixpkgs.nixlore.dev>
+References: <83196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221#discussion_r396591819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83196#pullrequestreview-379613991
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opuslib/default.nix b/pkgs/development/python-modules/opuslib/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  nose,
-> +  stdenv,
-> +  substituteAll,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "opuslib";
-> +  version = "3.0.3";
+Approved.
 
-```suggestion
-  version = "3.0.3";
-  disabled = isPy27;
+doesn't add any value, but there's no regressions
+
 ```
+[12 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83196
+10 package built:
+python27Packages.cartopy python27Packages.fiona python37Packages.cartopy python37Packages.fiona python37Packages.geopandas python37Packages.osmnx python38Packages.cartopy python38Packages.fiona python38Packages.geopandas python38Packages.osmnx
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
