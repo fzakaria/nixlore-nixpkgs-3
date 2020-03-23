@@ -1,26 +1,29 @@
-From: "414owen" <414owen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package pantheon's mail client
-Date: Mon, 23 Mar 2020 23:53:03 +0000
-Message-ID: <83252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
+Date: Mon, 23 Mar 2020 23:54:23 +0000
+Message-ID: <83245.rc396827986@nixpkgs.nixlore.dev>
+In-Reply-To: <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
+References: <83245@nixpkgs.nixlore.dev> <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83252
-X-GitHub-Login: 414owen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#discussion_r396827986
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The [elementary mail client](https://github.com/elementary/mail) shares a history with [geary](https://wiki.gnome.org/Apps/Geary), but is a different app, which fits the pantheon desktop.
+> diff --git a/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch b/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
+> @@ -0,0 +1,33 @@
+> [...]
+> +     QString m_gtkTheme = nullptr;
+> +     QPalette *m_palette = nullptr;
+> +     GSettings *m_cinnamonSettings = nullptr;
+> ++    GSettingsSchemaSource *m_schema_source = nullptr;
+> ++    GSettingsSchema *m_gnomeDesktopSchema = nullptr;
+> +     GSettings *m_gnomeDesktopSettings = nullptr;
+> ++    GSettingsSchema *m_settingsSchema = nullptr;
+> +     GSettings *m_settings = nullptr;
 
-**Metadata**
+Had to recheck how C++’s initializer lists work. Apparently, members are initialized [strictly in order](https://en.cppreference.com/w/cpp/language/initializer_list#Example) they appear in the class definition. Thankfully, we do not deal with properties of parent classes.
 
-* homepage URL: https://elementary.io/
-* source URL: https://github.com/elementary/mail
-* license: GPLv3
-* platforms: Linux
-
-@worldofpeace I think you're coordinating pantheon efforts? I'd be happy to take a look at this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/83252
+The order of members looks okay here so initialization should work fine.
