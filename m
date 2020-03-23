@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyhcl: 0.4.0 -> 0.4.1
-Date: Mon, 23 Mar 2020 16:46:08 +0000
-Message-ID: <83211.r379616951@nixpkgs.nixlore.dev>
-In-Reply-To: <83211@nixpkgs.nixlore.dev>
-References: <83211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pid: 2.2.5 -> 3.0.0
+Date: Mon, 23 Mar 2020 16:47:19 +0000
+Message-ID: <83209.r379618007@nixpkgs.nixlore.dev>
+In-Reply-To: <83209@nixpkgs.nixlore.dev>
+References: <83209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83211#pullrequestreview-379616951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83209#pullrequestreview-379618007
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,12 @@ Approved.
 
 LGTM
 
-fluidasserts broken on master
+appdeamon still shows usage
 ```
-[3 built (1 failed), 0.0 MiB DL]
-error: build of '/nix/store/ib36grx9ndrjvidivzin30c66jq0y9mv-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/83211
-1 package failed to build:
-fluidasserts
-
-2 package built:
-python37Packages.pyhcl python38Packages.pyhcl
+[6 built, 10 copied (20.7 MiB), 6.6 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83209
+4 package built:
+appdaemon python27Packages.pid python37Packages.pid python38Packages.pid
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
