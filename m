@@ -1,38 +1,43 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] terraform-libvirt: fix strict deps build
-Date: Mon, 23 Mar 2020 08:18:46 +0000
-Message-ID: <83189.patch.5f3f4cb1bef9@nixpkgs.nixlore.dev>
-In-Reply-To: <83189@nixpkgs.nixlore.dev>
-References: <83189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] newsboat: 2.18 -> 2.19
+Date: Mon, 23 Mar 2020 08:20:33 +0000
+Message-ID: <83190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/5f3f4cb1bef9f613ef47ee74fcea039157ae695d
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83190
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/libvirt/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-index 40a6bb11c7da..c2014a4d7bf1 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
-@@ -30,7 +30,9 @@ buildGoPackage rec {
-     sha256 = "1l2n97nj6g44n7bhnbjwmv36xi6754p4iq2qnpkdh39x4384a0zz";
-   };
- 
--  buildInputs = [ libvirt pkgconfig makeWrapper ];
-+  nativeBuildInputs = [ pkgconfig makeWrapper ];
-+
-+  buildInputs = [ libvirt ];
- 
-   # mkisofs needed to create ISOs holding cloud-init data,
-   # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
-@@ -48,4 +50,3 @@ buildGoPackage rec {
-     maintainers = with maintainers; [ mic92 ];
-   };
- }
--
+https://github.com/newsboat/newsboat/releases/tag/r2.19
+
+###### Things done
+
+- [x] Switched to asciidoctor - removed some not needed now deps.
+- [x] Quote homepage URL.
+- [x] Switched to `preCheck` from `checkPhase` so rust tests will run as well.
+- [x] Removed unneeded `NIX_CFLAGS` for NixOS / Linux
+- [ ] Checked that Darwin only NIX_CFLAGS are still needed.
+
+Please see TODO in code.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @dotlambda , @nicknovitski .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83190
+base-commit: db4ccddb35dc35d7014a8dafa6b82530ad9a4374
