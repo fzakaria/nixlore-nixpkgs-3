@@ -1,15 +1,27 @@
-From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
+From: "basilgood" <basilgood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: add an aarch64 channel
-Date: Mon, 23 Mar 2020 02:23:57 +0000
-Message-ID: <83049.c602327662@nixpkgs.nixlore.dev>
-In-Reply-To: <83049@nixpkgs.nixlore.dev>
-References: <83049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlassian-jira: 8.7.1 -> 8.8.0
+Date: Mon, 23 Mar 2020 03:29:48 +0000
+Message-ID: <83014.rc396197246@nixpkgs.nixlore.dev>
+In-Reply-To: <83014.rc396116695@nixpkgs.nixlore.dev>
+References: <83014@nixpkgs.nixlore.dev> <83014.rc396116695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-602327662
-X-GitHub-Login: kolbycrouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83014#discussion_r396197246
+X-GitHub-Login: basilgood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you really must have firefox in the meantime, using zram and setting nix.buildCores to 1 or 2 should allow you to finish the build.
+> diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
+> @@ -30,6 +36,9 @@ stdenv.mkDerivation rec {
+>  
+>    installPhase = ''
+>      cp -rva . $out
+> +    for f in $out/bin/*.sh; do
+> +      wrapProgram $f --prefix PATH : ${stdenv.lib.makeBinPath [ gawk ]}
+> +    done
+
+Thank you for the review. 
+I'm sorry to have wasted your time. 
+I made a mistake.
+I'll be back with a good job.
