@@ -1,61 +1,27 @@
-From: "ajs124" <git@ajs124.de>
+From: "rpearce" <rpearce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.5.22 -> 1.6.2
-Date: Mon, 23 Mar 2020 18:53:26 +0000
-Message-ID: <83235.patch.58a491aa801a@nixpkgs.nixlore.dev>
-In-Reply-To: <83235@nixpkgs.nixlore.dev>
-References: <83235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nixpkgs/lib/strings: add stringToValidNixPath
+Date: Mon, 23 Mar 2020 18:57:08 +0000
+Message-ID: <83223.rc396685161@nixpkgs.nixlore.dev>
+In-Reply-To: <83223.patch.be7b101983eb@nixpkgs.nixlore.dev>
+References: <83223@nixpkgs.nixlore.dev> <83223.patch.be7b101983eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83235/commits/58a491aa801aab83ed8eed28fce211a185689236
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83223#discussion_r396685161
+X-GitHub-Login: rpearce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes remote DoS/possibly code execution, as described in
-https://github.com/memcached/memcached/issues/629
----
- pkgs/servers/memcached/default.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -678,4 +678,31 @@ rec {
+> [...]
+> +       => "foo_.stackconfig.yml"
+> +       sanitizeNixPath "  " ".stack/config.yml"
+> +       => "safePrefix_.stackconfig.yml"
+> +  */
+> +
+> +  sanitizeNixPath = prefix: path:
+> +    let
+> +      safePrefix = if replaceStrings [" "] [""] prefix == "" then "safePrefix_" else prefix;
 
-diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index 98bd92c75318..0449144b07a2 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -1,24 +1,14 @@
--{stdenv, fetchurl, fetchpatch, cyrus_sasl, libevent}:
-+{stdenv, fetchurl, cyrus_sasl, libevent}:
- 
- stdenv.mkDerivation rec {
--  version = "1.5.22";
-+  version = "1.6.2";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "14qzbxgz40j4yhi3lzrsdjd6kyy3zwv9c8kw11kj6njp42fpxd62";
-+    sha256 = "12qn8m0jdvdckz53m2akrvixbrn64g5kv6r4hl5vx286qhc02wh6";
-   };
- 
--  patches = [
--    # Fixes compilation error on Darwin due to redeclaration of
--    # htonll. The fix should appear in 1.5.23.
--    # https://github.com/memcached/memcached/issues/598
--    (fetchpatch {
--      url = "https://github.com/memcached/memcached/commit/95c67710aaf5cfe188d94b510faef8c66d6f5604.diff";
--      sha256 = "0ab5l24p4n4fpx78ilmg7jvs9nl84pdza90jbpbx3ns5n23pqbfs";
--    })
--  ];
--
-   configureFlags = [
-      "ac_cv_c_endian=${if stdenv.hostPlatform.isBigEndian then "big" else "little"}"
-   ];
-@@ -32,7 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A distributed memory object caching system";
-     repositories.git = https://github.com/memcached/memcached.git;
--    homepage = http://memcached.org/;
-+    homepage = "http://memcached.org/";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.coconnor ];
-     platforms = platforms.linux ++ platforms.darwin;
+Should prefixing be left to consumers to figure out themselves?
