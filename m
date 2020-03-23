@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] visidata: add setuptools
-Date: Mon, 23 Mar 2020 13:29:56 +0000
-Message-ID: <83214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] visidata: add setuptools
+Date: Mon, 23 Mar 2020 13:29:57 +0000
+Message-ID: <83214.patch.a1c763efe635@nixpkgs.nixlore.dev>
+In-Reply-To: <83214@nixpkgs.nixlore.dev>
+References: <83214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83214/commits/a1c763efe635d7f48f3f469cf0ba3c3db0cdc567
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,62 @@ Content-Transfer-Encoding: 8bit
 
 and ran nixpkgs-fmt.
 
-This allows to access visidata's help via ctrl+H since right now this results in:
-`ModuleNotFoundError: No module named 'pkg_resources'`
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows to access visidata's help via ctrl+H.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83214
-base-commit: cbc357141e4828141c9ba2e6c44a84be9fabeabe
+ pkgs/applications/misc/visidata/default.nix | 33 +++++++++++++++++----
+ 1 file changed, 27 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
+index 64645e00bd85..cc88cb1751ef 100644
+--- a/pkgs/applications/misc/visidata/default.nix
++++ b/pkgs/applications/misc/visidata/default.nix
+@@ -1,5 +1,16 @@
+-{ buildPythonApplication, lib, fetchFromGitHub
+-, dateutil, pyyaml, openpyxl, xlrd, h5py, fonttools, lxml, pandas, pyshp
++{ buildPythonApplication
++, lib
++, fetchFromGitHub
++, dateutil
++, pyyaml
++, openpyxl
++, xlrd
++, h5py
++, fonttools
++, lxml
++, pandas
++, pyshp
++, setuptools
+ }:
+ buildPythonApplication rec {
+   pname = "visidata";
+@@ -12,16 +23,26 @@ buildPythonApplication rec {
+     sha256 = "19gs8i6chrrwibz706gib5sixx1cjgfzh7v011kp3izcrn524mc0";
+   };
+ 
+-  propagatedBuildInputs = [dateutil pyyaml openpyxl xlrd h5py fonttools
+-    lxml pandas pyshp ];
++  propagatedBuildInputs = [
++    dateutil
++    pyyaml
++    openpyxl
++    xlrd
++    h5py
++    fonttools
++    lxml
++    pandas
++    pyshp
++    setuptools
++  ];
+ 
+   doCheck = false;
+ 
+   meta = {
+     inherit version;
+     description = "Interactive terminal multitool for tabular data";
+-    license = lib.licenses.gpl3 ;
+-    maintainers = [lib.maintainers.raskin];
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.raskin ];
+     platforms = lib.platforms.linux;
+     homepage = "http://visidata.org/";
+   };
