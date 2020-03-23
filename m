@@ -1,31 +1,35 @@
-From: "thelegy" <thelegy@users.noreply.github.com>
+From: "Jan Beinke" <git@janbeinke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.opuslib: init at 3.0.3
-Date: Mon, 23 Mar 2020 15:32:34 +0000
-Message-ID: <83221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thelegy
+Date: Mon, 23 Mar 2020 15:32:35 +0000
+Message-ID: <83221.patch.0711fd4d0592@nixpkgs.nixlore.dev>
+In-Reply-To: <83221@nixpkgs.nixlore.dev>
+References: <83221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221/commits/0711fd4d0592af4a1cb69453b7f377ef0893e976
 X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83221
-base-commit: eb24f9efb98c32f2b3ce073573162399814e7167
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 241646310191..65f2cd1241d0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7318,6 +7318,12 @@
+     githubId = 8547242;
+     name = "Stefan Rohrbacher";
+   };
++  "thelegy" = {
++    email = "mail+nixos@0jb.de";
++    github = "thelegy";
++    githubId = 3105057;
++    name = "Jan Beinke";
++  };
+   thesola10 = {
+     email = "thesola10@bobile.fr";
+     github = "thesola10";
