@@ -1,32 +1,35 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] go2nix: fix build with strict deps enabled
-Date: Mon, 23 Mar 2020 08:18:32 +0000
-Message-ID: <83189.patch.b29aa1206d05@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] hydron: fix strict deps build
+Date: Mon, 23 Mar 2020 08:18:33 +0000
+Message-ID: <83189.patch.9050cd5a5a73@nixpkgs.nixlore.dev>
 In-Reply-To: <83189@nixpkgs.nixlore.dev>
 References: <83189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/b29aa1206d0541ae9dfaba259c7fc34ddff8858e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83189/commits/9050cd5a5a734389164ca2774ff51e113e9b6a66
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/go2nix/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/hydron/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/go2nix/default.nix b/pkgs/development/tools/go2nix/default.nix
-index 26458a3ca2ef..adf0977c67d4 100644
---- a/pkgs/development/tools/go2nix/default.nix
-+++ b/pkgs/development/tools/go2nix/default.nix
-@@ -19,7 +19,8 @@ buildGoPackage rec {
+diff --git a/pkgs/servers/hydron/default.nix b/pkgs/servers/hydron/default.nix
+index 6ac37a98deea..145d341bb516 100644
+--- a/pkgs/servers/hydron/default.nix
++++ b/pkgs/servers/hydron/default.nix
+@@ -15,8 +15,10 @@ buildGoPackage {
+   };
  
-   outputs = [ "bin" "out" "man" ];
- 
--  buildInputs = [ go-bindata gotools makeWrapper ];
-+  nativeBuildInputs = [ go-bindata gotools makeWrapper ];
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ ffmpeg-full graphicsmagick quicktemplate go-bindata easyjson ];
 +
-   preBuild = ''go generate ./...'';
++  nativeBuildInputs = [ pkgconfig go-bindata ];
++
++  buildInputs = [ ffmpeg-full graphicsmagick quicktemplate easyjson ];
  
-   postInstall = ''
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/bakape/hydron";
