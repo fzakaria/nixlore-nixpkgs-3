@@ -1,47 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcl: 1.10.0 -> 1.10.1
-Date: Mon, 23 Mar 2020 02:35:41 +0000
-Message-ID: <83178.patch.c533435681a8@nixpkgs.nixlore.dev>
-In-Reply-To: <83178@nixpkgs.nixlore.dev>
-References: <83178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.37.0 -> 0.38.1
+Date: Mon, 23 Mar 2020 03:21:25 +0000
+Message-ID: <83179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83178/commits/c533435681a84f8a82f68d2f2f008e30fccf2c3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83179
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pcl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/pcl/default.nix b/pkgs/development/libraries/pcl/default.nix
-index ba903d27ab7f..81da7332d0f4 100644
---- a/pkgs/development/libraries/pcl/default.nix
-+++ b/pkgs/development/libraries/pcl/default.nix
-@@ -4,13 +4,13 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "pcl-1.10.0";
-+  name = "pcl-1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "PointCloudLibrary";
-     repo = "pcl";
-     rev = name;
--    sha256 = "1dbfkdk9mgwzadkw9jx3f5vzrcj88qcyv745kjxld7gcv8by9g6g";
-+    sha256 = "1i4zfcikvdl5z1s3lh0n46fgi42s9vbki4hfmy7656hamajfai0v";
-   };
- 
-   enableParallelBuilding = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = {
--    homepage = http://pointclouds.org/;
-+    homepage = "http://pointclouds.org/";
-     description = "Open project for 2D/3D image and point cloud processing";
-     license = stdenv.lib.licenses.bsd3;
-     maintainers = with stdenv.lib.maintainers; [viric];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83179
+base-commit: 868f1ceb30432b9d09fb77d41a2dad5894f2db99
