@@ -1,33 +1,60 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2020.03.08 -> 2020.03.24
-Date: Mon, 23 Mar 2020 21:08:05 +0000
-Message-ID: <83244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2020.03.08 -> 2020.03.24
+Date: Mon, 23 Mar 2020 21:08:06 +0000
+Message-ID: <83244.patch.d6273a59341c@nixpkgs.nixlore.dev>
+In-Reply-To: <83244@nixpkgs.nixlore.dev>
+References: <83244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83244/commits/d6273a59341c9715643d2c14ef8fda2bfa6975e0
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/ytdl-org/youtube-dl/releases/tag/2020.03.24
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83244
-base-commit: 0bfd0187dafe3f597355e6be16b7b9a5f4b90376
+ pkgs/tools/misc/youtube-dl/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 2f875e01f3f8..7b58ccfa8531 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -10,7 +10,7 @@
+ , rtmpSupport ? true
+ , phantomjsSupport ? false
+ , hlsEncryptedSupport ? true
+-, makeWrapper }:
++, installShellFiles, makeWrapper }:
+ 
+ buildPythonPackage rec {
+ 
+@@ -18,14 +18,14 @@ buildPythonPackage rec {
+   # The websites youtube-dl deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2020.03.08";
++  version = "2020.03.24";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "1xbka14wnalcqkhibfcqw8f5bw1m9b1f44719yifv1jk0614q4bn";
++    sha256 = "05l4asakakxn53wrvxn6c03fd80zdizdbj6r2cj8c1ja3sj9i8s5";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
+   buildInputs = [ zip ] ++ lib.optional generateManPage pandoc;
+   propagatedBuildInputs = lib.optional hlsEncryptedSupport pycryptodome;
+ 
+@@ -46,8 +46,7 @@ buildPythonPackage rec {
+   ];
+ 
+   postInstall = ''
+-    mkdir -p $out/share/zsh/site-functions
+-    cp youtube-dl.zsh $out/share/zsh/site-functions/_youtube-dl
++    installShellCompletion youtube-dl.zsh
+   '';
+ 
+   # Requires network
