@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: e2fsprogs 1.45.2 transient failures
-Date: Mon, 23 Mar 2020 14:53:50 +0000
-Message-ID: <65471.c602649922@nixpkgs.nixlore.dev>
-In-Reply-To: <65471@nixpkgs.nixlore.dev>
-References: <65471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grub: add support for passwords
+Date: Mon, 23 Mar 2020 22:02:04 +0000
+Message-ID: <65231.rc396783292@nixpkgs.nixlore.dev>
+In-Reply-To: <65231.rc379479187@nixpkgs.nixlore.dev>
+References: <65231@nixpkgs.nixlore.dev> <65231.rc379479187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65471#issuecomment-602649922
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r396783292
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally running the excluded tests separately inside a VM &ndash; that sounds possible (we do NixOS VM tests already), but it would seem an overkill to me.
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -137,6 +138,67 @@ in
+> [...]
+> +              type = with types; uniq (nullOr str);
+> +              description = ''
+> +                Specifies the password hash for the account,
+> +                generated with grub-mkpasswd-pbkdf2.
+> +                This hash will be copied to the Nix store, and will be visible to all local users.
+> +              '';
+> +            };
+> +            password_plaintext_file = mkOption {
+
+Changes added. When I get a chance to spin up an VM I'll test everything.
