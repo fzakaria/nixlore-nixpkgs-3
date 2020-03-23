@@ -1,15 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
-Date: Mon, 23 Mar 2020 22:56:11 +0000
-Message-ID: <83241.c602901430@nixpkgs.nixlore.dev>
-In-Reply-To: <83241@nixpkgs.nixlore.dev>
-References: <83241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iconpack-obsidian: 4.10 -> 4.11
+Date: Mon, 23 Mar 2020 23:08:42 +0000
+Message-ID: <83251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#issuecomment-602901430
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83251
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the title of this PR I foolishly expected a `string -> bool`. May I suggest `sanitizeDerivationName`? It's accurate and it verbs.
+###### Motivation for this change
+
+Update to version [4.11](https://github.com/madmaxms/iconpack-obsidian/releases/tag/v4.11)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83251
+base-commit: 05096867a5eeab95310b3dee408fe6802ba9e26b
