@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python37Packages.spyder: 4.0.1 -> 4.1.1 (and unbreak with Python3)
-Date: Mon, 23 Mar 2020 17:49:21 +0000
-Message-ID: <83038.r379675804@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 17:50:35 +0000
+Message-ID: <83038.r379676876@nixpkgs.nixlore.dev>
 In-Reply-To: <83038@nixpkgs.nixlore.dev>
 References: <83038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038#pullrequestreview-379675804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83038#pullrequestreview-379676876
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
