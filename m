@@ -1,45 +1,27 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wireshark: install documentation to own directory
-Date: Mon, 23 Mar 2020 22:16:34 +0000
-Message-ID: <83248.patch.fa8623713c26@nixpkgs.nixlore.dev>
-In-Reply-To: <83248@nixpkgs.nixlore.dev>
-References: <83248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/release-combined.nix: fix tested/supportedSystems (master version of #82886)
+Date: Mon, 23 Mar 2020 22:27:23 +0000
+Message-ID: <83249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83248/commits/fa8623713c26fde40dba55fe91ecb7bd68430087
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83249
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before the documentation files would end up directly under
-`share/doc`.
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+This properly supports the `supportedSystems` and
+`limitedSupportedSystems` arguments of `release-combined.nix`.
+Previously, evaluation would fail if `x86_64-linux` was not part either
+of those, since the tested job always referenced the `x86_64-linux`
+nixos tests (which won't exist in an aarch64-only eval).
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index fe84787c21a7..e729a8805510 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -12,10 +12,10 @@ with stdenv.lib;
- let
-   version = "3.2.2";
-   variant = if withQt then "qt" else "cli";
-+  pname = "wireshark-${variant}";
- 
- in stdenv.mkDerivation {
--  pname = "wireshark-${variant}";
--  inherit version;
-+  inherit pname version;
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-@@ -28,6 +28,7 @@ in stdenv.mkDerivation {
-     "-DENABLE_APPLICATION_BUNDLE=${if withQt && stdenv.isDarwin then "ON" else "OFF"}"
-     # Fix `extcap` and `plugins` paths. See https://bugs.wireshark.org/bugzilla/show_bug.cgi?id=16444
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_DOCDIR=share/doc/${pname}"
-   ];
- 
-   nativeBuildInputs = [
+Since the hydra configuration for the jobset`trunk-combined` has both
+`aarch64-linux` and `x86_64-linux` as supported systems, this will make
+aarch64 be part of the tested job on that jobset.
+
+This is the version of #82886 for master.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83249
+base-commit: f3cf0f074a16b7a758e399e93f79e2037f329dc4
