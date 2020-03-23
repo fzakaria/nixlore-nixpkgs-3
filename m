@@ -1,45 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python27Packages.colorlog: 4.0.2 -> 4.1.0
-Date: Mon, 23 Mar 2020 08:51:54 +0000
-Message-ID: <83192.patch.a4f4c5170b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] esphome: remove version pinning
+Date: Mon, 23 Mar 2020 08:51:55 +0000
+Message-ID: <83192.patch.fb283dcd26ba@nixpkgs.nixlore.dev>
 In-Reply-To: <83192@nixpkgs.nixlore.dev>
 References: <83192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83192/commits/a4f4c5170b40bfe05ea324c58b08c9f5df859374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83192/commits/fb283dcd26baf68fb65e9de8f5078fc74cd83c10
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/colorlog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/esphome.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colorlog/default.nix b/pkgs/development/python-modules/colorlog/default.nix
-index edcd040b0665..aa39588f313e 100644
---- a/pkgs/development/python-modules/colorlog/default.nix
-+++ b/pkgs/development/python-modules/colorlog/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/home-assistant/esphome.nix b/pkgs/servers/home-assistant/esphome.nix
+index 12b36de49650..2dc023df5a27 100644
+--- a/pkgs/servers/home-assistant/esphome.nix
++++ b/pkgs/servers/home-assistant/esphome.nix
+@@ -33,11 +33,9 @@ in python.pkgs.buildPythonApplication rec {
+     protobuf
+   ];
  
- buildPythonPackage rec {
-   pname = "colorlog";
--  version = "4.0.2";
-+  version = "4.1.0";
++  # remove all version pinning (E.g tornado==5.1.1 -> tornado)
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "protobuf==3.10.0" "protobuf~=3.10" \
+-      --replace "paho-mqtt==1.4.0" "paho-mqtt~=1.4" \
+-      --replace "tornado==5.1.1" "tornado~=5.1"
++    sed -i -e "s/==[0-9.]*//" setup.py
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3cf31b25cbc8f86ec01fef582ef3b840950dea414084ed19ab922c8b493f9b42";
-+    sha256 = "1lpk8zmfv8vz090h5d0hzb4n39wgasxdd3x3bpn3v1x1n9dfzaih";
-   };
+   makeWrapperArgs = [
+@@ -49,11 +47,14 @@ in python.pkgs.buildPythonApplication rec {
+   ];
  
-   checkInputs = [ pytest ];
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   # Platformio will try to access the network
+-  doCheck = false;
++  # Instead, run the executable
++  checkPhase = ''
++    $out/bin/esphome --help > /dev/null
++  '';
  
-   meta = with stdenv.lib; {
-     description = "Log formatting with colors";
--    homepage = https://github.com/borntyping/python-colorlog;
-+    homepage = "https://github.com/borntyping/python-colorlog";
+   meta = with lib; {
+     description = "Make creating custom firmwares for ESP32/ESP8266 super easy";
+-    homepage = https://esphome.io/;
++    homepage = "https://esphome.io/";
      license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
+     maintainers = with maintainers; [ dotlambda globin ];
    };
