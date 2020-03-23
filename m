@@ -1,53 +1,30 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] esphome: remove version pinning
-Date: Mon, 23 Mar 2020 08:51:55 +0000
-Message-ID: <83192.patch.fb283dcd26ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] apache-airflow: unpin colorlog
+Date: Mon, 23 Mar 2020 08:51:56 +0000
+Message-ID: <83192.patch.44cd149ea466@nixpkgs.nixlore.dev>
 In-Reply-To: <83192@nixpkgs.nixlore.dev>
 References: <83192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83192/commits/fb283dcd26baf68fb65e9de8f5078fc74cd83c10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83192/commits/44cd149ea46634be4a480e8f03a4962a3609f724
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/esphome.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/apache-airflow/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/esphome.nix b/pkgs/servers/home-assistant/esphome.nix
-index 12b36de49650..2dc023df5a27 100644
---- a/pkgs/servers/home-assistant/esphome.nix
-+++ b/pkgs/servers/home-assistant/esphome.nix
-@@ -33,11 +33,9 @@ in python.pkgs.buildPythonApplication rec {
-     protobuf
-   ];
- 
-+  # remove all version pinning (E.g tornado==5.1.1 -> tornado)
-   postPatch = ''
--    substituteInPlace setup.py \
--      --replace "protobuf==3.10.0" "protobuf~=3.10" \
--      --replace "paho-mqtt==1.4.0" "paho-mqtt~=1.4" \
--      --replace "tornado==5.1.1" "tornado~=5.1"
-+    sed -i -e "s/==[0-9.]*//" setup.py
-   '';
- 
-   makeWrapperArgs = [
-@@ -49,11 +47,14 @@ in python.pkgs.buildPythonApplication rec {
-   ];
- 
-   # Platformio will try to access the network
--  doCheck = false;
-+  # Instead, run the executable
-+  checkPhase = ''
-+    $out/bin/esphome --help > /dev/null
-+  '';
- 
-   meta = with lib; {
-     description = "Make creating custom firmwares for ESP32/ESP8266 super easy";
--    homepage = https://esphome.io/;
-+    homepage = "https://esphome.io/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda globin ];
-   };
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+index c45a73f24bfa..f23d16c26955 100644
+--- a/pkgs/development/python-modules/apache-airflow/default.nix
++++ b/pkgs/development/python-modules/apache-airflow/default.nix
+@@ -145,6 +145,7 @@ buildPythonPackage rec {
+       --replace "dill>=0.2.2, <0.3" "dill" \
+       --replace "configparser>=3.5.0, <3.6.0" "configparser" \
+       --replace "jinja2>=2.7.3, <=2.10.0" "jinja2" \
++      --replace "colorlog==4.0.2" "colorlog" \
+       --replace "funcsigs==1.0.0" "funcsigs" \
+       --replace "flask-swagger==0.2.13" "flask-swagger" \
+       --replace "python-daemon>=2.1.1, <2.2" "python-daemon" \
