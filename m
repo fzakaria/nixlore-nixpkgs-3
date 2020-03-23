@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2020.2.64397 -> 2020.3.69010
-Date: Mon, 23 Mar 2020 06:00:11 +0000
-Message-ID: <83175.r379149691@nixpkgs.nixlore.dev>
-In-Reply-To: <83175@nixpkgs.nixlore.dev>
-References: <83175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.03] python3Packages.spyder: add v3.x
+Date: Mon, 23 Mar 2020 06:01:48 +0000
+Message-ID: <83184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83175#pullrequestreview-379149691
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83184
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backporting changes from https://github.com/NixOS/nixpkgs/pull/82910
+I have retested these commits on top of the release-20.03 branch and it all worked fine.
+cc @NixOS/nixos-release-managers
 
-LGTM
-
-works fine with:
-```
-nix-shell -p "with import ./nixpkgs {}; vscode-with-extensions.override { vscodeExtensions = with vscode-extensions; [ms-python.python];}"
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83184
+base-commit: 67e523c51983b564b09e3d2bde0510271f22657b
