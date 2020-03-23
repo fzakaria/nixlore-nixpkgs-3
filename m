@@ -1,13 +1,13 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] WIP gnomeExtensions.text-translator: init at unstable-2020-02-25
-Date: Mon, 23 Mar 2020 15:44:02 +0000
-Message-ID: <81079.rc396549867@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 15:48:17 +0000
+Message-ID: <81079.rc396553339@nixpkgs.nixlore.dev>
 In-Reply-To: <81079.rc396492214@nixpkgs.nixlore.dev>
 References: <81079@nixpkgs.nixlore.dev> <81079.rc396492214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r396549867
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81079#discussion_r396553339
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > + 
 > +     if (ch) {
 
-Or do you mean that upstream should open a PR for this change?
+Both. I meant opening upstream PR with this part (+ fixing the list of dependencies in readme) and then using `fetchpatch` to use it here.
