@@ -1,48 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcm: 201902 -> 202003
-Date: Mon, 23 Mar 2020 20:40:07 +0000
-Message-ID: <83242.patch.7f230a7fa6eb@nixpkgs.nixlore.dev>
-In-Reply-To: <83242@nixpkgs.nixlore.dev>
-References: <83242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.12.0
+Date: Mon, 23 Mar 2020 20:42:50 +0000
+Message-ID: <83239.c602845390@nixpkgs.nixlore.dev>
+In-Reply-To: <83239@nixpkgs.nixlore.dev>
+References: <83239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83242/commits/7f230a7fa6eb1c261a14cd1a2f260cccc3ad78d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83239#issuecomment-602845390
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pcm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Btw if you're interested in helping out maintaining matrix-related stuff in NixOS, you may want to join this (unofficial) channel: https://matrix.to/#/!vxTmkuJzhGPsMdkAOc:transformierende-gesellschaft.org?via=transformierende-gesellschaft.org&via=matrix.org&via=sene.ovh (AFAICS it's public, so an invite shouldn't be needed).
 
-diff --git a/pkgs/os-specific/linux/pcm/default.nix b/pkgs/os-specific/linux/pcm/default.nix
-index c00bd67f95c2..cc5c2efd46e6 100644
---- a/pkgs/os-specific/linux/pcm/default.nix
-+++ b/pkgs/os-specific/linux/pcm/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "201902";
-+  version = "202003";
-   pname = "pcm";
- 
-   src = fetchFromGitHub {
-     owner = "opcm";
-     repo = "pcm";
-     rev = version;
--    sha256 = "15kh5ry2w1zj2mbg98hlayw8g53jy79q2ixj2wm48g8vagamv77z";
-+    sha256 = "1f83dhzrzgcyv5j5xxibvywvpg8sgf1g72f5x40cdb4149nwbfra";
-   };
- 
-   installPhase = ''
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Processor counter monitor";
--    homepage = https://www.intel.com/software/pcm;
-+    homepage = "https://www.intel.com/software/pcm";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ roosemberth ];
-     platforms = [ "x86_64-linux" ];
+Will directly push the cherry-picked commits to the stable branches now.
