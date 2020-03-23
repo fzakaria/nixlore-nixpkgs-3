@@ -1,31 +1,32 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] newsboat: quote homepage
-Date: Mon, 23 Mar 2020 13:09:48 +0000
-Message-ID: <83212.patch.7777b106cf8f@nixpkgs.nixlore.dev>
-In-Reply-To: <83212@nixpkgs.nixlore.dev>
-References: <83212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk2-perl: init at 1.24993
+Date: Mon, 23 Mar 2020 13:20:58 +0000
+Message-ID: <83213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83212/commits/7777b106cf8f73db2a23a0884385a1d1086b9e3c
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83213
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/feedreaders/newsboat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+I build this accidentally as I thought I need it for gcstar. So since I ended with a package which might be useful in the future... here it is this PR
 
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-index dbf7ec397c0e..c60fbce74d1c 100644
---- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage    = https://newsboat.org/;
-+    homepage    = "https://newsboat.org/";
-     changelog   = "https://github.com/newsboat/newsboat/blob/${src.rev}/CHANGELOG.md";
-     description = "A fork of Newsbeuter, an RSS/Atom feed reader for the text console";
-     maintainers = with maintainers; [ dotlambda nicknovitski ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83213
+base-commit: cbc357141e4828141c9ba2e6c44a84be9fabeabe
