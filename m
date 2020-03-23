@@ -1,21 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: move .dll.a* outputs to $lib
-Date: Mon, 23 Mar 2020 21:17:02 +0000
-Message-ID: <83181.c602860767@nixpkgs.nixlore.dev>
-In-Reply-To: <83181@nixpkgs.nixlore.dev>
-References: <83181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
+Date: Mon, 23 Mar 2020 21:25:30 +0000
+Message-ID: <83245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83181#issuecomment-602860767
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand how this used to work. `cc_solib` used to point to `$lib`, while it now points to `$lib/$targetConfig`. The `.dll.a` files were never located in `$lib`, so I don't understand why changing `cc_solib` suddenly causes the toolchain to try to find them in `$lib/$targetConfig`.
+Fixes #81866
 
-Before we weren't moving $out/$targetConfig at all right? My assumption is that something referenced in there is getting patched to look for some .dll.a.
+###### Motivation for this change
 
-> Also, aren't `.dll.a` files static libraries, in which case they don't really belong in `$lib`?
+###### Things done
 
-I think they might be just archives of multiple dll's. It looks like they are referenced in the .la files.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83245
+base-commit: f8a78afd5c65a1919bd92754761e3470cf02194c
