@@ -1,75 +1,41 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nerdfonts: expand capabilities
-Date: Mon, 23 Mar 2020 01:58:38 +0000
-Message-ID: <83174.patch.c2d0e30e8c67@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc/builders: nerdfonts doc
+Date: Mon, 23 Mar 2020 01:58:39 +0000
+Message-ID: <83174.patch.951e8a51507e@nixpkgs.nixlore.dev>
 In-Reply-To: <83174@nixpkgs.nixlore.dev>
 References: <83174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83174/commits/c2d0e30e8c67ca09b41077d79ddf099d8cff6086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83174/commits/951e8a51507e54c3c69b7f47c26a7faa9c8265b6
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow patching of fonts from derivation outputs
-Fix output path of *.otf files
 ---
- pkgs/data/fonts/nerdfonts/default.nix | 32 ++++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ doc/builders/packages/nerdfonts.xml | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+ create mode 100644 doc/builders/packages/nerdfonts.xml
 
-diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
-index 8ffd0e3e43fd..2b437cdd16dc 100644
---- a/pkgs/data/fonts/nerdfonts/default.nix
-+++ b/pkgs/data/fonts/nerdfonts/default.nix
-@@ -1,26 +1,42 @@
--{ stdenv, fetchFromGitHub, which, withFont ? "" }:
-+{ lib, stdenv, fetchFromGitHub
-+, which, fonts ? []
-+, patchFontDrvs ? [], patchFlags ? [ "mono" "windows" "complete" "careful" ], fontforge ? null }:
+diff --git a/doc/builders/packages/nerdfonts.xml b/doc/builders/packages/nerdfonts.xml
+new file mode 100644
+index 000000000000..0c198ee30db8
+--- /dev/null
++++ b/doc/builders/packages/nerdfonts.xml
+@@ -0,0 +1,16 @@
++<section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xml:id="sec-nerdfonts">
++ <title>Nerd Fonts</title>
 +
-+assert patchFontDrvs != [] -> fontforge != null;
- 
- stdenv.mkDerivation rec {
--  version = "2.1.0";
-   pname = "nerdfonts";
-+  version = "2.1.0";
-+
-   src = fetchFromGitHub {
-     owner = "ryanoasis";
-     repo = "nerd-fonts";
-     rev = version;
-     sha256 = "1la79y16k9rwcl2zsxk73c0kgdms2ma43kpjfqnq5jlbfdj0niwg";
-   };
--  dontPatchShebangs = true;
--  buildInputs = [ which ];
-+
-+  nativeBuildInputs = [ which fontforge ];
-+
-   patchPhase = ''
-     patchShebangs install.sh
-     sed -i -e 's|font_dir="\$HOME/.local/share/fonts|font_dir="$out/share/fonts/truetype|g' install.sh
-   '';
--  installPhase = ''
--    mkdir -p $out/share/fonts/truetype
--    ./install.sh ${withFont}
-+
-+  ffPatcher = "fontforge -script font-patcher ${lib.concatMapStringsSep " " (flag: "--${flag}") patchFlags}";
-+
-+  installPhase = lib.concatMapStringsSep "\n" (drv: ''
-+    find ${drv.out}/share/fonts -name '*.otf' \
-+      -exec $ffPatcher --outputdir $out/share/fonts/opentype --extension otf "{}" \;
-+    find ${drv.out}/share/fonts -name '*.ttf' \
-+      -exec $ffPatcher --outputdir $out/share/fonts/truetype --extension ttf "{}" \;
-+  '') patchFontDrvs + lib.optionalString (fonts != null) ''
-+    ./install.sh ${lib.concatStringsSep " " fonts}
-+
-+    mkdir -p $out/share/fonts/opentype
-+    find $out/share/fonts -name '*.otf' -exec mv "{}" $out/share/fonts/opentype \;
-   '';
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = ''
-       Nerd Fonts is a project that attempts to patch as many developer targeted
-       and/or used fonts as possible. The patch is to specifically add a high
++ <para>
++  Nerd Fonts can be built to install the patched fonts from the repository:
++<programlisting>super.nerdfonts.override {
++  fonts = [ "FiraMono" "Hermit" ];
++};</programlisting>
++  or patch existing fonts given their derivation
++<programlisting>super.nerdfonts.override {
++  patchFontDrvs = [ hermit ibm-plex ];
++};</programlisting>
++ </para>
++</section>
