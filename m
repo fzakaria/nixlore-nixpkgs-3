@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
-Date: Mon, 23 Mar 2020 17:22:16 +0000
-Message-ID: <83114.rc396622813@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 17:22:23 +0000
+Message-ID: <83114.rc396622888@nixpkgs.nixlore.dev>
 In-Reply-To: <83114.patch.1f86f1ad53a8@nixpkgs.nixlore.dev>
 References: <83114@nixpkgs.nixlore.dev> <83114.patch.1f86f1ad53a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#discussion_r396622813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#discussion_r396622888
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
 > @@ -1,17 +1,67 @@
 > [...]
+> +
+> +let version = "2.55";
 > +    inherit (pythonPackages) pygtk pygobject2 python;
 > +
 > +in
 >  
 > -let version = "2.48"; in
 >  stdenv.mkDerivation {
->    pname = "gwyddion";
->    inherit version;
 
 ```suggestion
-   version = "2.55";
+stdenv.mkDerivation rec {
 ```
