@@ -1,27 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.cinnamon-session: init at 4.4.0
-Date: Mon, 23 Mar 2020 19:53:05 +0000
-Message-ID: <78445.rc396718114@nixpkgs.nixlore.dev>
-In-Reply-To: <78445.rc395983757@nixpkgs.nixlore.dev>
-References: <78445@nixpkgs.nixlore.dev> <78445.rc395983757@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 19:53:42 +0000
+Message-ID: <78445.rc396718457@nixpkgs.nixlore.dev>
+In-Reply-To: <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
+References: <78445@nixpkgs.nixlore.dev> <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396718114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396718457
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-> @@ -0,0 +1,112 @@
+> @@ -0,0 +1,108 @@
 > [...]
-> +      --replace "# elogind" "dbus_glib"
+> +    libexecinfo
+> +    docbook_xsl
+> +    docbook_xml_dtd_412
+> +    python3
+> +    pkgconfig
+> +  ];
 > +
-> +    sed -i "51i dbus_glib = dependency('dbus-glib-1')" meson.build
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
+> +  NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0"; # TODO: https://github.com/NixOS/nixpkgs/issues/36468
 
-This should be safe to remove yes.
+```suggestion
+```
+
+be sure to keep the todo link below, and maybe also multiline the mesonFlags
