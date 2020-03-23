@@ -1,36 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Joshua Fern" <JoshuaFern@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citra: 2019-10-05 -> 2020-03-21
-Date: Mon, 23 Mar 2020 08:57:34 +0000
-Message-ID: <83193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citra: 2019-10-05 -> 2020-03-21
+Date: Mon, 23 Mar 2020 08:57:35 +0000
+Message-ID: <83193.patch.83616f1bc50b@nixpkgs.nixlore.dev>
+In-Reply-To: <83193@nixpkgs.nixlore.dev>
+References: <83193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83193/commits/83616f1bc50b9727b5c7d0ff60e063dbdd5d5a92
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Version bump, also fixes the common qt xcb plugin error
-
-Note: Audio seems to require sdl2 to be selected (nothing new, also true in the previous version)
-
-@abbradar
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83193
-base-commit: 50281a823f220f74da8ea693955e60f7224cf4d9
+ pkgs/misc/emulators/citra/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/misc/emulators/citra/default.nix b/pkgs/misc/emulators/citra/default.nix
+index ca6ad37b5aae..efe4770a7b00 100644
+--- a/pkgs/misc/emulators/citra/default.nix
++++ b/pkgs/misc/emulators/citra/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchgit, cmake, SDL2, qtbase, qtmultimedia, boost }:
++{ stdenv, mkDerivation, lib, fetchgit, cmake, SDL2, qtbase, qtmultimedia, boost }:
+ 
+-stdenv.mkDerivation {
++mkDerivation {
+   pname = "citra";
+-  version = "2019-10-05";
++  version = "2020-03-21";
+ 
+   # Submodules
+   src = fetchgit {
+     url = "https://github.com/citra-emu/citra";
+-    rev = "35690e3ac7a340d941d3bf56080cf5aa6187c5c3";
+-    sha256 = "11a4mdjabn3qrh0nn4pjl5fxs9nhf1k27wd486csfx88q2q9jvq8";
++    rev = "8722b970c52f2c0d8e82561477edb62a53ae9dbb";
++    sha256 = "0c1zn1f84h4f6n6p0aqz905yvv5qpdmkj2z58yla6bfgbzabfyrj";
+   };
+ 
+   enableParallelBuilding = true;
