@@ -1,31 +1,34 @@
-From: "Kolby Crouch" <kjc.devel@gmail.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retroarch: fix picodrive on aarch64
-Date: Mon, 23 Mar 2020 19:24:20 +0000
-Message-ID: <83240.patch.1dc1789806d4@nixpkgs.nixlore.dev>
-In-Reply-To: <83240@nixpkgs.nixlore.dev>
-References: <83240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
+Date: Mon, 23 Mar 2020 19:26:38 +0000
+Message-ID: <83119.rc396701612@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.patch.25fea4538e47@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.patch.25fea4538e47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83240/commits/1dc1789806d4cc7544d707fb8c8d2d2a085f8f6b
-X-GitHub-Login: kolbycrouch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396701612
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/retroarch/cores.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -111,6 +118,22 @@ def latest_commit(self) -> Tuple[str, datetime]:
+>              updated = datetime.strptime(updated_tag.text, "%Y-%m-%dT%H:%M:%SZ")
+>              return Path(str(url.path)).name, updated
+>  
+> +    def check_for_redirect(self, url: str, req: http.client.HTTPResponse):
+> +        response_url = req.geturl()
+> +        if url != response_url:
+> +            new_owner, new_name = (
+> +                urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index e055e5a15fae..b1d01e12b626 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -786,7 +786,7 @@ in with stdenv.lib.licenses;
-     SDL_CONFIG = "${SDL.dev}/bin/sdl-config";
-     dontAddPrefix = true;
-     configurePlatforms = [];
--    meta.badPlatforms = [ "aarch64-linux" ];
-+    makeFlags = stdenv.lib.optional stdenv.hostPlatform.isAarch64 [ "platform=aarch64" ];
-   };
- 
-   play = mkLibRetroCore {
+This seems surprising to me. Why do we want the first two parts of the URL? I would assume we need the last two parts instead:
+
+```
+github.com/owner/repo
+```
+
+-> First two would be `github.com` as the owner and `owner` as the repo.
+
+Am I missing something?
