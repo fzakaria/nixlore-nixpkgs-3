@@ -1,33 +1,36 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pymavlink: 2.4.3 -> 2.4.6
-Date: Mon, 23 Mar 2020 16:57:44 +0000
-Message-ID: <83227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pymavlink: 2.4.3 -> 2.4.6
+Date: Mon, 23 Mar 2020 16:57:45 +0000
+Message-ID: <83227.patch.26f798a0f28b@nixpkgs.nixlore.dev>
+In-Reply-To: <83227@nixpkgs.nixlore.dev>
+References: <83227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83227/commits/26f798a0f28b7d05e055e4afd17d4bd8954e28f2
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates pymavlink to the latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83227
-base-commit: f24538c5707e6afe157db79630028cebbc619dd1
+ pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+index b909886ddb5b..d47ea812ca8f 100644
+--- a/pkgs/development/python-modules/pymavlink/default.nix
++++ b/pkgs/development/python-modules/pymavlink/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymavlink";
+-  version = "2.4.3";
++  version = "2.4.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "332d3d0291b4482641a5b3cd97e879817f50eb9c2b2ddcc30d51d619bad01b51";
++    sha256 = "1c8bxbm18h4idfdxqgklcz4n5bgsyl9y14gl9314fpflwa2c7ds8";
+   };
+ 
+   propagatedBuildInputs = [ future lxml ];
