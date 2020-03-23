@@ -1,32 +1,31 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "thelegy" <thelegy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-libre: added --force flag for deblobbing.
-Date: Mon, 23 Mar 2020 15:13:21 +0000
-Message-ID: <83220.patch.8431497dd2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <83220@nixpkgs.nixlore.dev>
-References: <83220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.opuslib: init at 3.0.3
+Date: Mon, 23 Mar 2020 15:32:34 +0000
+Message-ID: <83221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83220/commits/8431497dd2aeb507275317b64b0628ed22ca5b26
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83221
+X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index c6e850c99072..f4f3e0ffaf11 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -22,7 +22,8 @@ in linux.override {
-       name = "${linux.name}-libre-src";
-       src = linux.src;
-       buildPhase = ''
--        ${scripts}/${majorMinor}/deblob-${majorMinor} \
-+        # --force flag to skip empty files after deblobbing
-+        ${scripts}/${majorMinor}/deblob-${majorMinor} --force \
-             ${major} ${minor} ${patch}
-       '';
-       checkPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83221
+base-commit: eb24f9efb98c32f2b3ce073573162399814e7167
