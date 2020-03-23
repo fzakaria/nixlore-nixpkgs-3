@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iconpack-obsidian: 4.10 -> 4.11
-Date: Mon, 23 Mar 2020 23:08:42 +0000
-Message-ID: <83251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iconpack-obsidian: 4.10 -> 4.11
+Date: Mon, 23 Mar 2020 23:08:43 +0000
+Message-ID: <83251.patch.600f5444b4f1@nixpkgs.nixlore.dev>
+In-Reply-To: <83251@nixpkgs.nixlore.dev>
+References: <83251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83251/commits/600f5444b4f13005eed3af2474c94d18827fcff7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [4.11](https://github.com/madmaxms/iconpack-obsidian/releases/tag/v4.11)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83251
-base-commit: 05096867a5eeab95310b3dee408fe6802ba9e26b
+ pkgs/data/icons/iconpack-obsidian/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/icons/iconpack-obsidian/default.nix b/pkgs/data/icons/iconpack-obsidian/default.nix
+index 96514b6a4cda..c954af9e83dc 100644
+--- a/pkgs/data/icons/iconpack-obsidian/default.nix
++++ b/pkgs/data/icons/iconpack-obsidian/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iconpack-obsidian";
+-  version = "4.10";
++  version = "4.11";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1imnbfrmizs0yx2165qj423y3m5vw9z33pqxmvhvs0rcwwddgqix";
++    sha256 = "18sqnrvh4bbmg3zzm78n4s2hvv8a77ilg7xa3hl94mp9qla6gasn";
+   };
+ 
+   nativeBuildInputs = [ gtk3 ];
