@@ -1,32 +1,34 @@
-From: "shnarazk" <shnarazk@users.noreply.github.com>
+From: "Narazaki, Shuji" <shujinarazaki@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cadical: init at 1.2.1
-Date: Mon, 23 Mar 2020 16:14:43 +0000
-Message-ID: <83224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add shnarazk
+Date: Mon, 23 Mar 2020 16:14:44 +0000
+Message-ID: <83224.patch.42bd693d280e@nixpkgs.nixlore.dev>
+In-Reply-To: <83224@nixpkgs.nixlore.dev>
+References: <83224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224/commits/42bd693d280ea730ee5b010c97117c4b2dbe21ca
 X-GitHub-Login: shnarazk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CaDiCaL](https://github.com/arminbiere/cadical) is one of the best and art-of-the-state SAT solvers. It got a very good result in the [SAT Race 2019](http://sat-race-2019.ciirc.cvut.cz/index.php?cat=results), comparing with /pkgs/applications/science/logic/{minisat, cryptominisat, glucose}. So I think it's worth adding to nix packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83224
-base-commit: 4fe81e34c96d492721012b735be2e4e6c2c389a4
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b59199bc767c..21f335d8b30c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6736,6 +6736,11 @@
+     github = "shmish111";
+     name = "David Smith";
+   };
++  shnarazk = {
++    email = "shujinarazaki@protonmail.com";
++    github = "shnarazk";
++    name = "Narazaki Shuji";
++  };
+   shou = {
+     email = "x+g@shou.io";
+     github = "Shou";
