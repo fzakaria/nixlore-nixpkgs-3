@@ -1,16 +1,21 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform-providers: update-all doesn't find all modules anymore
-Date: Mon, 23 Mar 2020 13:37:05 +0000
-Message-ID: <83215.c602593262@nixpkgs.nixlore.dev>
-In-Reply-To: <83215@nixpkgs.nixlore.dev>
-References: <83215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove manual service
+Date: Mon, 23 Mar 2020 13:37:58 +0000
+Message-ID: <83199.r379435035@nixpkgs.nixlore.dev>
+In-Reply-To: <83199@nixpkgs.nixlore.dev>
+References: <83199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83215#issuecomment-602593262
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83199#pullrequestreview-379435035
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zimbatm/nixpkgs/blob/70cd3542017eebfe82fbebe703359e6b5f3609dc/pkgs/applications/networking/cluster/terraform-providers/update-all#L27-L31
-clearly somebody thought about the pagination issue and then didn't implement it :)
+Approved.
+
+LGTM, I like this approach and IMO we don't loose any functionality (regarding the default configuration) while removing unnecessary complexity.
+
+Adding a nice error message for the removed modules would improve the user experience, but I consider it optional as there should be very few users (but in any case it would probably be nice to have).
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
