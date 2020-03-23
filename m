@@ -1,59 +1,28 @@
-From: "David Guibert" <david.guibert@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Revert "nixos-options: findAlongAttrPath() now returns position"
-Date: Mon, 23 Mar 2020 17:13:21 +0000
-Message-ID: <83229.patch.e49e0bb6ce56@nixpkgs.nixlore.dev>
-In-Reply-To: <83229@nixpkgs.nixlore.dev>
-References: <83229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python27Packages.colorlog: 4.0.2 -> 4.1.0
+Date: Mon, 23 Mar 2020 17:15:00 +0000
+Message-ID: <83192.r379642911@nixpkgs.nixlore.dev>
+In-Reply-To: <83192@nixpkgs.nixlore.dev>
+References: <83192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83229/commits/e49e0bb6ce561c92ee42870165a291bb43e467f7
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83192#pullrequestreview-379642911
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 13f2f9053c0773fb695bd08377dad0651827ddaf.
----
- .../modules/installer/tools/nixos-option/nixos-option.cc  | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+regression in apache-airflow
 
-diff --git a/nixos/modules/installer/tools/nixos-option/nixos-option.cc b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-index 04beac539ea9..25e8267172f1 100644
---- a/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-+++ b/nixos/modules/installer/tools/nixos-option/nixos-option.cc
-@@ -231,7 +231,7 @@ MakeError(OptionPathError, EvalError);
- 
- Value getSubOptions(Context & ctx, Value & option)
- {
--    Value getSubOptions = evaluateValue(ctx, *findAlongAttrPath(ctx.state, "type.getSubOptions", ctx.autoArgs, option).first);
-+    Value getSubOptions = evaluateValue(ctx, *findAlongAttrPath(ctx.state, "type.getSubOptions", ctx.autoArgs, option));
-     if (getSubOptions.type != tLambda) {
-         throw OptionPathError("Option's type.getSubOptions isn't a function");
-     }
-@@ -336,7 +336,7 @@ void mapConfigValuesInOption(
- {
-     Value * option;
-     try {
--        option = findAlongAttrPath(ctx.state, path, ctx.autoArgs, ctx.configRoot).first;
-+        option = findAlongAttrPath(ctx.state, path, ctx.autoArgs, ctx.configRoot);
-     } catch (Error &) {
-         f(path, std::current_exception());
-         return;
-@@ -505,7 +505,7 @@ void printRecursive(Context & ctx, Out & out, const std::string & path)
- void printAttr(Context & ctx, Out & out, const std::string & path, Value & root)
- {
-     try {
--        printValue(ctx, out, *findAlongAttrPath(ctx.state, path, ctx.autoArgs, root).first, path);
-+        printValue(ctx, out, *findAlongAttrPath(ctx.state, path, ctx.autoArgs, root), path);
-     } catch (Error & e) {
-         out << describeError(e);
-     }
-@@ -514,7 +514,7 @@ void printAttr(Context & ctx, Out & out, const std::string & path, Value & root)
- bool hasExample(Context & ctx, Value & option)
- {
-     try {
--        findAlongAttrPath(ctx.state, "example", ctx.autoArgs, option).first;
-+        findAlongAttrPath(ctx.state, "example", ctx.autoArgs, option);
-         return true;
-     } catch (Error &) {
-         return false;
+```
+  ERROR: No matching distribution found for colorlog==4.0.2 (from apache-airflow==1.10.5)
+cannot build derivation '/nix/store/3gb4hib71hn3ms64whkqlf84zza4jxzx-env.drv': 3 dependencies couldn't be built
+[0 built (3 failed), 0.0 MiB DL]
+error: build of '/nix/store/3gb4hib71hn3ms64whkqlf84zza4jxzx-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/83192
+3 package failed to build:
+apache-airflow esphome python38Packages.apache-airflow
+
+6 package built:
+errbot python27Packages.colorlog python37Packages.colorlog python37Packages.optuna python38Packages.colorlog rapid-photo-downloader
+```
