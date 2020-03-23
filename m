@@ -1,33 +1,72 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.variants: init at 0.2.0
-Date: Mon, 23 Mar 2020 09:36:46 +0000
-Message-ID: <83200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.variants: init at 0.2.0
+Date: Mon, 23 Mar 2020 09:36:47 +0000
+Message-ID: <83200.patch.b0ca4602b3dc@nixpkgs.nixlore.dev>
+In-Reply-To: <83200@nixpkgs.nixlore.dev>
+References: <83200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200/commits/b0ca4602b3dc3f800fd07b162b3d06ea0f5dfb78
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pythonPackages.variants: init at 0.2.0
-Needed by py-multihash https://github.com/NixOS/nixpkgs/pull/83203
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83200
-base-commit: 0bfd0187dafe3f597355e6be16b7b9a5f4b90376
+ .../python-modules/variants/default.nix       | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/variants/default.nix
+
+diff --git a/pkgs/development/python-modules/variants/default.nix b/pkgs/development/python-modules/variants/default.nix
+new file mode 100644
+index 000000000000..af2224e3536e
+--- /dev/null
++++ b/pkgs/development/python-modules/variants/default.nix
+@@ -0,0 +1,32 @@
++{ buildPythonPackage
++, fetchPypi
++, pytestrunner
++, setuptools_scm
++, pytest
++, lib
++}:
++buildPythonPackage rec {
++  pname = "variants";
++  version = "0.2.0";
++
++  src = fetchPypi {
++    inherit pname version ;
++    sha256 = "511f75b4cf7483c27e4d86d9accf2b5317267900c166d17636beeed118929b90";
++  };
++
++  nativeBuildInputs = [
++    pytestrunner
++    setuptools_scm
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++  
++  meta = with lib; {
++    description = "Library providing syntactic sugar for creating variant forms of a canonical function";
++    homepage = "https://github.com/python-variants/variants";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ rakesh4g ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 49de95139f57..b9cc411d2334 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5807,6 +5807,8 @@ in {
+ 
+   user-agents = callPackage ../development/python-modules/user-agents { };
+ 
++  variants = callPackage ../development/python-modules/variants { };
++
+   verboselogs = callPackage ../development/python-modules/verboselogs { };
+ 
+   vega_datasets = callPackage ../development/python-modules/vega_datasets { };
