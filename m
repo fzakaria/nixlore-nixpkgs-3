@@ -1,33 +1,31 @@
-From: "kolbycrouch" <kolbycrouch@users.noreply.github.com>
+From: "Kolby Crouch" <kjc.devel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarch: fix picodrive on aarch64
-Date: Mon, 23 Mar 2020 19:24:19 +0000
-Message-ID: <83240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch: fix picodrive on aarch64
+Date: Mon, 23 Mar 2020 19:24:20 +0000
+Message-ID: <83240.patch.1dc1789806d4@nixpkgs.nixlore.dev>
+In-Reply-To: <83240@nixpkgs.nixlore.dev>
+References: <83240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83240/commits/1dc1789806d4cc7544d707fb8c8d2d2a085f8f6b
 X-GitHub-Login: kolbycrouch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-picodrive doesn't build right now on aarch64-linux.
-
-###### Things done
-adjusts makeFlags to get it working on aarch64-linux.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83240
-base-commit: 353c6c948e0db50cddac8eca4bffe979267b285d
+ pkgs/misc/emulators/retroarch/cores.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+index e055e5a15fae..b1d01e12b626 100644
+--- a/pkgs/misc/emulators/retroarch/cores.nix
++++ b/pkgs/misc/emulators/retroarch/cores.nix
+@@ -786,7 +786,7 @@ in with stdenv.lib.licenses;
+     SDL_CONFIG = "${SDL.dev}/bin/sdl-config";
+     dontAddPrefix = true;
+     configurePlatforms = [];
+-    meta.badPlatforms = [ "aarch64-linux" ];
++    makeFlags = stdenv.lib.optional stdenv.hostPlatform.isAarch64 [ "platform=aarch64" ];
+   };
+ 
+   play = mkLibRetroCore {
