@@ -1,29 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cinnamon.cinnamon-session: init at 4.4.0
-Date: Mon, 23 Mar 2020 19:36:36 +0000
-Message-ID: <78445.rc396707233@nixpkgs.nixlore.dev>
-In-Reply-To: <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
-References: <78445@nixpkgs.nixlore.dev> <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 19:38:32 +0000
+Message-ID: <78445.rc396708292@nixpkgs.nixlore.dev>
+In-Reply-To: <78445.rc395983757@nixpkgs.nixlore.dev>
+References: <78445@nixpkgs.nixlore.dev> <78445.rc395983757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396707233
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396708292
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-> @@ -0,0 +1,111 @@
+> @@ -0,0 +1,112 @@
 > [...]
-> +  ];
+> +      --replace "# elogind" "dbus_glib"
 > +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    wrapGAppsHook
-> +    makeWrapper
-> +    cmake
+> +    sed -i "51i dbus_glib = dependency('dbus-glib-1')" meson.build
+> +  '';
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
 
-cmake should only be needed if meson has to use cmake to find a dependency.
-```suggestion
-```
+So remove?
