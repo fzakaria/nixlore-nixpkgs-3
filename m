@@ -1,27 +1,34 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanSourceWith: don't use baseNameOf
-Date: Mon, 23 Mar 2020 09:44:32 +0000
-Message-ID: <83201.rc396322426@nixpkgs.nixlore.dev>
-In-Reply-To: <83201.patch.07f363fae3b1@nixpkgs.nixlore.dev>
-References: <83201@nixpkgs.nixlore.dev> <83201.patch.07f363fae3b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.morphys: init at 1.0
+Date: Mon, 23 Mar 2020 09:45:10 +0000
+Message-ID: <83202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83201#discussion_r396322426
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83202
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/sources.nix b/lib/sources.nix
-> @@ -63,17 +63,14 @@ rec {
-> [...]
->    #
->    cleanSourceWith = { filter ? _path: _type: true, src, name ? null }:
->      let
->        isFiltered = src ? _isLibCleanSourceWith;
->        origSrc = if isFiltered then src.origSrc else src;
->        filter' = if isFiltered then name: type: filter name type && src.filter name type else filter;
-> -      name' = if name != null then name else if isFiltered then src.name else baseNameOf src;
-> +      name' = if name != null then name else if isFiltered then src.name else "unnamed";
+###### Motivation for this change
+pythonPackages.morphys: init at 1.0
+**Required by:** py-multihash https://github.com/NixOS/nixpkgs/pull/83203
+py-multibase https://github.com/NixOS/nixpkgs/pull/83276
 
-This should probably be `"source"` (unconditionally!) to be in line with other tree fetchers. (See https://github.com/NixOS/nix/commit/65b5f177b5fbb1b0778ede047a13a3cee9c59cfe.)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83202
+base-commit: ec3c04340a833646d797399c9556734b5366a39f
