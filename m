@@ -1,27 +1,27 @@
 From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Mon, 23 Mar 2020 20:44:31 +0000
-Message-ID: <83119.rc396745013@nixpkgs.nixlore.dev>
-In-Reply-To: <83119.rc396703634@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev> <83119.rc396703634@nixpkgs.nixlore.dev>
+Date: Mon, 23 Mar 2020 20:45:07 +0000
+Message-ID: <83119.rc396745342@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.rc396707492@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.rc396707492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396745013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r396745342
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -111,6 +118,22 @@ def latest_commit(self) -> Tuple[str, datetime]:
+> @@ -386,6 +416,31 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]], outfile: str):
 > [...]
-> +        if url != response_url:
-> +            new_owner, new_name = (
-> +                urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
-> +            )
-> +            end_line = f" as {self.alias}\n" if self.alias else "\n"
-> +            plugin_line = "{owner}/{name}" + end_line
-> +
-> +            old_plugin = plugin_line.format(owner=self.owner, name=self.name)
+> +        f"""\
+> +Redirects have been detected and {input_file} has been updated. Please take the
+> +following steps:
+> +    1. Go ahead and commit just the updated expressions as you intended to do:
+> +            git add {output_file}
+> +            git commit -m "vimPlugins: Update"
+> +    2. If any of the plugin names were changed, add the old names as aliases in
+> +    aliases.nix
 
-I'm not sure what you mean by a "whitespace change". The `vim-plugin-names` file is rewritten in the same run of `update.py` as the redirections are detected here so why would the file change?
+I'd rather invest effort into eliminating aliases.nix if possible.
