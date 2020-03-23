@@ -1,33 +1,39 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mkl-service: 2.1.0 -> 2.3.0
-Date: Mon, 23 Mar 2020 01:49:20 +0000
-Message-ID: <83172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mkl-service: 2.1.0 -> 2.3.0
+Date: Mon, 23 Mar 2020 01:49:21 +0000
+Message-ID: <83172.patch.bd42541989bd@nixpkgs.nixlore.dev>
+In-Reply-To: <83172@nixpkgs.nixlore.dev>
+References: <83172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83172/commits/bd42541989bdf62428c7551c07a2cf04e1c05baa
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release notes: https://github.com/IntelPython/mkl-service/releases
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83172
-base-commit: de1bcd7819c27043329d131f8901ed7334145a52
+ pkgs/development/python-modules/mkl-service/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mkl-service/default.nix b/pkgs/development/python-modules/mkl-service/default.nix
+index ad3f30a66daa..c8531299620e 100644
+--- a/pkgs/development/python-modules/mkl-service/default.nix
++++ b/pkgs/development/python-modules/mkl-service/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "mkl-service";
+-  version = "2.1.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IntelPython";
+     repo = "mkl-service";
+     rev = "v${version}";
+-    sha256 = "1bnpgx629rxqf0yhn0jn68ypj3dqv6njc3981j1g8j8rsm5lycrn";
++    sha256 = "1b4dkkl439rfaa86ywzc2zf9ifawhvdlaiqcg0il83cn5bzs7g5z";
+   };
+ 
+   MKLROOT = mkl;
