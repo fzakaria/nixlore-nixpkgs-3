@@ -1,68 +1,17 @@
-From: "Narazaki, Shuji" <shujinarazaki@protonmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cadical: init at 1.2.1
-Date: Mon, 23 Mar 2020 16:14:45 +0000
-Message-ID: <83224.patch.c5a12e33d29e@nixpkgs.nixlore.dev>
-In-Reply-To: <83224@nixpkgs.nixlore.dev>
-References: <83224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: move .dll.a* outputs to $lib
+Date: Mon, 23 Mar 2020 16:15:21 +0000
+Message-ID: <83181.c602702841@nixpkgs.nixlore.dev>
+In-Reply-To: <83181@nixpkgs.nixlore.dev>
+References: <83181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224/commits/c5a12e33d29e5a420f6c8ddd77738504085e7645
-X-GitHub-Login: shnarazk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83181#issuecomment-602702841
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/cadical/default.nix         | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/science/logic/cadical/default.nix
+I don't understand how this used to work. `cc_solib` used to point to `$lib`, while it now points to `$lib/$targetConfig`. The `.dll.a` files were never located in `$lib`, so I don't understand why changing `cc_solib` suddenly causes the toolchain to try to find them in `$lib/$targetConfig`.
 
-diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
-new file mode 100644
-index 000000000000..5e6c0d55b7dd
---- /dev/null
-+++ b/pkgs/applications/science/logic/cadical/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "cadical";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "arminbiere";
-+    repo = "cadical";
-+    rev = "rel-${version}";
-+    hash = "sha256:1a66xkw42ad330fvw8i0sawrmg913m8wrq5c85lw5qandkwvxdi6";
-+  };
-+
-+  dontAddPrefix = true;
-+  installPhase = ''
-+    install -Dm0755 build/cadical "$out/bin/cadical"
-+    install -Dm0755 build/mobical "$out/bin/mobical"
-+    mkdir -p "$out/share/doc/${pname}-${version}/"
-+    install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}-${version}/"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Simplified Satisfiability Solver";
-+    maintainers = with maintainers; [ shnarazk ];
-+    platforms = platforms.unix;
-+    license = licenses.mit;
-+    homepage = "http://fmv.jku.at/cadical";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32571ec83361..64dae17c5218 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24555,6 +24555,8 @@ in
- 
-   boogie = dotnetPackages.Boogie;
- 
-+  cadical = callPackage ../applications/science/logic/cadical {};
-+
-   inherit (callPackage ./coq-packages.nix {
-     inherit (ocaml-ng) ocamlPackages_4_05;
-   }) mkCoqPackages
+Also, aren't `.dll.a` files static libraries, in which case they don't really belong in `$lib`?
