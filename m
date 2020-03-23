@@ -1,45 +1,33 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.HsYAML-aeson failed to build on 20.03
-Date: Mon, 23 Mar 2020 02:09:39 +0000
-Message-ID: <83176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.15.2 -> 0.15.3
+Date: Mon, 23 Mar 2020 02:29:05 +0000
+Message-ID: <83177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83176
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83177
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-Setup: Encountered missing dependencies:
-HsYAML >=0.2.0 && <0.3
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+###### Motivation for this change
+Changelog: https://github.com/terraform-linters/tflint/releases/tag/v0.15.3
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+###### Things done
 
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83176
+GitHub: https://github.com/NixOS/nixpkgs/pull/83177
+base-commit: 7e55f28cfe6b52afeb8aef742f99affd7fa5e273
