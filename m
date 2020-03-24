@@ -1,29 +1,29 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] pythonPackages.azure-keyvault-keys: 4.0.0 -> 4.1.0
-Date: Tue, 24 Mar 2020 23:10:21 +0000
-Message-ID: <83323.patch.ad0674edb767@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] pythonPackages.azure-keyvault-secrets: 4.0.0 -> 4.1.0
+Date: Tue, 24 Mar 2020 23:10:22 +0000
+Message-ID: <83323.patch.c2b1248f6f3c@nixpkgs.nixlore.dev>
 In-Reply-To: <83323@nixpkgs.nixlore.dev>
 References: <83323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83323/commits/ad0674edb7674864827acecaa5462b8c49c2b18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83323/commits/c2b1248f6f3c7b662b1640192069662909c429cf
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-keyvault-keys/default.nix            | 4 ++--
+ .../python-modules/azure-keyvault-secrets/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-keyvault-keys/default.nix b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-index 34629e6eb48d..de2b87ecb5c8 100644
---- a/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-+++ b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
+index e2b40c29d850..b4749711b9f2 100644
+--- a/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
++++ b/pkgs/development/python-modules/azure-keyvault-secrets/default.nix
+@@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
-   pname = "azure-keyvault-keys";
+   pname = "azure-keyvault-secrets";
 -  version = "4.0.0";
 +  version = "4.1.0";
    disabled = isPy27;
@@ -31,8 +31,8 @@ index 34629e6eb48d..de2b87ecb5c8 100644
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "1l1fwm8plzr5zbv02nlvs0i8ssmd88cxm5lb19i54b3scci77hiq";
-+    sha256 = "f9967b4deb48e619f6c40558f69e48978779cc09c8a7fad33d536cfc41cd68f9";
+-    sha256 = "066p4x2ixasz6qbxss2ilchl73w1kh2nc32lgh8qygl3d90059lp";
++    sha256 = "4f3bfac60e025e01dd1c1998b73649d45d706975356c0cf147174cf5a6ddf8be";
    };
  
    propagatedBuildInputs = [
