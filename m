@@ -1,42 +1,68 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pango-querymodules > '/etc/pango/pango.modules'
-Date: Tue, 24 Mar 2020 15:56:31 +0000
-Message-ID: <83298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tut: init at 0.0.2
+Date: Tue, 24 Mar 2020 15:59:20 +0000
+Message-ID: <83299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83298
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83299
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-While trying to install a gog program via `steam-run ./gog_hyper_light_drifter_2.8.0.9.sh`, I got:
-```
-(mojosetup:7374): Gtk-WARNING **: Unable to locate theme engine in module_path: "pixmap",
+Just saw this on reddit... if someone could give me a pointer with the error below... I'd finish this.
 
-(mojosetup:7374): Gtk-WARNING **: Could not find the icon 'system-software-installer'. The 'hicolor' theme
-was not found either, perhaps you need to install it.
-You can get a copy from:
-	http://icon-theme.freedesktop.org/releases
+###### Things done
 
-(mojosetup:7374): Pango-CRITICAL **: No modules found:
-No builtin or dynamically loaded modules were found.
-PangoFc will not work correctly.
-This probably means there was an error in the creation of:
-  '/etc/pango/pango.modules'
-You should create this file by running:
-  pango-querymodules > '/etc/pango/pango.modules'
-
-(mojosetup:7374): Pango-WARNING **: failed to choose a font, expect ugly output. engine-type='PangoRenderFc', script='latin'
-
-(mojosetup:7374): Pango-WARNING **: failed to choose a font, expect ugly output. engine-type='PangoRenderFc', script='common'
-
-```
-
-The installer runs fine but shows squares instead of proper characters.
-
-This is on nixos-unstable. I tried to nix-locate a pango-querymodules zihtout success. I might look into it later but post his in case someone already has a solution.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83298
+```
+$ nix-build -A tut
+these derivations will be built:
+  /nix/store/nmfz3rqvag3p1a509wx0rrbn4q1ggk3r-tut-0.0.2.drv 
+building '/nix/store/nmfz3rqvag3p1a509wx0rrbn4q1ggk3r-tut-0.0.2.drv'...
+unpacking sources
+unpacking source archive /nix/store/fb13jd7gmk6dji255h3iigkr64hfd3vq-source
+source root is source
+patching sources
+configuring       
+building                    
+go/src/github.com/RasmusLindroth/tut/config.go:6:2: cannot find package "github.com/gdamore/tcell" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/gdamore/tcell (from $GOROOT)
+        /build/go/src/github.com/gdamore/tcell (from $GOPATH)
+go/src/github.com/RasmusLindroth/tut/config.go:7:2: cannot find package "github.com/kyoh86/xdg" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/kyoh86/xdg (from $GOROOT)
+        /build/go/src/github.com/kyoh86/xdg (from $GOPATH)
+go/src/github.com/RasmusLindroth/tut/account.go:8:2: cannot find package "github.com/mattn/go-mastodon" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/mattn/go-mastodon (from $GOROOT)
+        /build/go/src/github.com/mattn/go-mastodon (from $GOPATH)
+go/src/github.com/RasmusLindroth/tut/util.go:14:2: cannot find package "github.com/microcosm-cc/bluemonday" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/microcosm-cc/bluemonday (from $GOROOT)
+        /build/go/src/github.com/microcosm-cc/bluemonday (from $GOPATH)
+go/src/github.com/RasmusLindroth/tut/account.go:9:2: cannot find package "github.com/pelletier/go-toml" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/pelletier/go-toml (from $GOROOT)
+        /build/go/src/github.com/pelletier/go-toml (from $GOPATH)             
+go/src/github.com/RasmusLindroth/tut/app.go:5:2: cannot find package "github.com/rivo/tview" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/github.com/rivo/tview (from $GOROOT)
+        /build/go/src/github.com/rivo/tview (from $GOPATH)
+go/src/github.com/RasmusLindroth/tut/util.go:16:2: cannot find package "golang.org/x/net/html" in any of:
+        /nix/store/nha5hv6zzdixkdp6icz8319ylk0ii60n-go-1.14/share/go/src/golang.org/x/net/html (from $GOROOT)
+        /build/go/src/golang.org/x/net/html (from $GOPATH)                                                             
+builder for '/nix/store/nmfz3rqvag3p1a509wx0rrbn4q1ggk3r-tut-0.0.2.drv' failed with exit code 1
+error: build of '/nix/store/nmfz3rqvag3p1a509wx0rrbn4q1ggk3r-tut-0.0.2.drv' failed
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83299
+base-commit: 7c345bb6943fdb4e4306bbc8064d10956038b0c9
