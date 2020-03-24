@@ -1,29 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
-Date: Mon, 23 Mar 2020 23:54:23 +0000
-Message-ID: <83245.rc396827986@nixpkgs.nixlore.dev>
-In-Reply-To: <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
-References: <83245@nixpkgs.nixlore.dev> <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] treewide get rid of go 1.12
+Date: Tue, 24 Mar 2020 00:02:16 +0000
+Message-ID: <83253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#discussion_r396827986
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch b/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
-> @@ -0,0 +1,33 @@
-> [...]
-> +     QString m_gtkTheme = nullptr;
-> +     QPalette *m_palette = nullptr;
-> +     GSettings *m_cinnamonSettings = nullptr;
-> ++    GSettingsSchemaSource *m_schema_source = nullptr;
-> ++    GSettingsSchema *m_gnomeDesktopSchema = nullptr;
-> +     GSettings *m_gnomeDesktopSettings = nullptr;
-> ++    GSettingsSchema *m_settingsSchema = nullptr;
-> +     GSettings *m_settings = nullptr;
+###### Motivation for this change
+Getting rid of go1.12 dependencies so we can drop go1.12. Also this accidentally got dropped out of #81159
 
-Had to recheck how C++’s initializer lists work. Apparently, members are initialized [strictly in order](https://en.cppreference.com/w/cpp/language/initializer_list#Example) they appear in the class definition. Thankfully, we do not deal with properties of parent classes.
+###### Things done
 
-The order of members looks okay here so initialization should work fine.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83253
+base-commit: c01ac3ed129fafeff69025882b227f8612f0aeb7
