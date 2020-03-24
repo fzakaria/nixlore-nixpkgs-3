@@ -1,38 +1,34 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: 2020-03-15 -> 2020-03-24
-Date: Tue, 24 Mar 2020 11:46:20 +0000
-Message-ID: <83278.patch.32d807f4b39f@nixpkgs.nixlore.dev>
-In-Reply-To: <83278@nixpkgs.nixlore.dev>
-References: <83278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bump terraform providers
+Date: Tue, 24 Mar 2020 11:50:40 +0000
+Message-ID: <83279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83278/commits/32d807f4b39f01a4be7f56ad174dcc5c07fb5284
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This updates the terraform provider update script (thanks @zimbatm for helping out here), and updates all providers.
 
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index c2274c57bbf4..ecf508a61b3b 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha";
--  version = "2020-03-15";
-+  version = "2020-03-24";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "0hj1hpg9p46hyfcssd5ac7m599zkq7nrbwdwfbp98g5rw4fq8jaw";
-+    sha256 = "13lcv2cihb24zjsdzhh188kd1rga49mzfa2sddqd63pqxxph188z";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
+I haven't finished rebuilding all providers yet.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83279
+base-commit: b4d68d88c667d3f22a3d7b3cae9250326b59844f
