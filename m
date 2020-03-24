@@ -1,45 +1,88 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Tue, 24 Mar 2020 21:57:20 +0000
-Message-ID: <83321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.matplotlib: add GTK and Qt wrapper hooks
+Date: Tue, 24 Mar 2020 21:57:21 +0000
+Message-ID: <83321.patch.f90a11a9df7e@nixpkgs.nixlore.dev>
+In-Reply-To: <83321@nixpkgs.nixlore.dev>
+References: <83321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321/commits/f90a11a9df7eb86c5b2b584e8fa01d985e0fb312
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python libraries that have runtime dependencies, like Qt and GTK
-libraries, are currently not working. These are not included in
-the interpreter wrapper and no mechanism exist to do so automatically.
-
-This commit adds a `nix-support/make-wrapper-args` file that stores
-the makeWrapper arguments of a python derivation (created with
-buildPythonPackage). The arguments are loaded from python.buildEnv
-when creating the Python environment and passed to the makeWrapper
-invocation.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [ ] Tested compilation of all pkgs that depend on this change: obviously not.
-- [x] Tested the wrapping is working for `pythonPackages.matplotlib` with Qt
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/matplotlib/2.nix       | 8 +++++---
+ pkgs/development/python-modules/matplotlib/default.nix | 8 +++++---
+ pkgs/top-level/python-packages.nix                     | 1 +
+ 3 files changed, 11 insertions(+), 6 deletions(-)
 
-This should fix issues #25351 #80147 #39637
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/83321
-base-commit: 6fc3562432357cdbcbb30804b47feacfac452acb
+diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
+index dd25860795ba..53c1a3403b5a 100644
+--- a/pkgs/development/python-modules/matplotlib/2.nix
++++ b/pkgs/development/python-modules/matplotlib/2.nix
+@@ -3,10 +3,10 @@
+ , freetype, libpng, pkgconfig, mock, pytz, pygobject3, gobject-introspection, functools32, subprocess32
+ , fetchpatch
+ , enableGhostscript ? false, ghostscript ? null, gtk3
+-, enableGtk3 ? false, cairo
++, enableGtk3 ? false, cairo, wrapGAppsHook ? null
+ # darwin has its own "MacOSX" backend
+ , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
+-, enableQt ? false, pyqt4
++, enableQt ? false, pyqt4 ? null, wrapQtAppsHook ? null
+ , Cocoa
+ , pythonOlder
+ }:
+@@ -43,7 +43,9 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ which sphinx ]
+     ++ stdenv.lib.optional enableGhostscript ghostscript
+-    ++ stdenv.lib.optional stdenv.isDarwin [ Cocoa ];
++    ++ stdenv.lib.optional stdenv.isDarwin Cocoa
++    ++ stdenv.lib.optional enableQt wrapQtAppsHook
++    ++ stdenv.lib.optional enableGtk3 wrapGAppsHook;
+ 
+   propagatedBuildInputs =
+     [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 45f317397467..e0f094fc4832 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -3,10 +3,10 @@
+ , freetype, libpng, pkgconfig, mock, pytz, pygobject3, gobject-introspection
+ , certifi, pillow
+ , enableGhostscript ? true, ghostscript ? null, gtk3
+-, enableGtk3 ? false, cairo
++, enableGtk3 ? false, cairo ? null, wrapGAppsHook ? null
+ # darwin has its own "MacOSX" backend
+ , enableTk ? !stdenv.isDarwin, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
+-, enableQt ? false, pyqt5 ? null
++, enableQt ? false, pyqt5 ? null, wrapQtAppsHook ? null
+ , Cocoa
+ , pythonOlder
+ }:
+@@ -32,7 +32,9 @@ buildPythonPackage rec {
+ 
+   XDG_RUNTIME_DIR = "/tmp";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ]
++    ++ stdenv.lib.optional enableQt wrapQtAppsHook
++    ++ stdenv.lib.optional enableGtk3 wrapGAppsHook;
+ 
+   buildInputs = [ which sphinx ]
+     ++ stdenv.lib.optional enableGhostscript ghostscript
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index db0ef635e9a5..e672fdff124c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3542,6 +3542,7 @@ in {
+     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
+     inherit (pkgs) pkgconfig;
++    inherit (pkgs.qt5) wrapQtAppsHook;
+   };
+ 
+   matrix-client = callPackage ../development/python-modules/matrix-client { };
