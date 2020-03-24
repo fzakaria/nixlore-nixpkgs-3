@@ -1,33 +1,17 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/sympa: fix outgoing messaging
-Date: Tue, 24 Mar 2020 01:45:44 +0000
-Message-ID: <83258.patch.fdc36e2c8975@nixpkgs.nixlore.dev>
-In-Reply-To: <83258@nixpkgs.nixlore.dev>
-References: <83258@nixpkgs.nixlore.dev>
+Subject: Re: haskell.packages.ghc882.http-media failed to build on 20.03
+Date: Tue, 24 Mar 2020 01:58:30 +0000
+Message-ID: <83186.c602962710@nixpkgs.nixlore.dev>
+In-Reply-To: <83186@nixpkgs.nixlore.dev>
+References: <83186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83258/commits/fdc36e2c89759db3bbf9d5fe2648c31b7988dbca
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83186#issuecomment-602962710
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because ProtectKernelModules implies NoNewPrivileges, postfix's sendmail
-executable, which is setgid, wasn't able to send mail.
----
- nixos/modules/services/mail/sympa.nix | 2 --
- 1 file changed, 2 deletions(-)
+20.03 is still using LTS-14 (ghc-8.6.5) as the main package set, so there may be lots of Haskell packages that don't compile under ghc-8.8.
 
-diff --git a/nixos/modules/services/mail/sympa.nix b/nixos/modules/services/mail/sympa.nix
-index 7b9c37aba208..0cad09927b2f 100644
---- a/nixos/modules/services/mail/sympa.nix
-+++ b/nixos/modules/services/mail/sympa.nix
-@@ -25,8 +25,6 @@ let
-     StateDirectory = "sympa";
-     ProtectHome = true;
-     ProtectSystem = "full";
--    ProtectKernelTunables = true;
--    ProtectKernelModules = true;
-     ProtectControlGroups = true;
-   };
- 
+If you want to use ghc-8.8 packages, I suggest you use `master`, which is currently on LTS-15 (ghc-8.8).
