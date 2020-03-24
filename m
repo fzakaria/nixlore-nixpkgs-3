@@ -1,86 +1,27 @@
-From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.py-multibase: init at 1.0.1
-Date: Tue, 24 Mar 2020 11:12:00 +0000
-Message-ID: <83276.patch.33508e7ee5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <83276@nixpkgs.nixlore.dev>
-References: <83276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
+Date: Tue, 24 Mar 2020 11:15:19 +0000
+Message-ID: <83234.rc397074644@nixpkgs.nixlore.dev>
+In-Reply-To: <83234.rc397051039@nixpkgs.nixlore.dev>
+References: <83234@nixpkgs.nixlore.dev> <83234.rc397051039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83276/commits/33508e7ee5c2911f17e001276610fc24c03f0052
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397074644
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/py-multibase/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-multibase/default.nix
+> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+> @@ -110,10 +138,40 @@ in buildFHSUserEnv {
+> [...]
+> +    for executable in $EXECUTABLES; do
+> +        echo "#!${stdenv.shell}" >> $out/$executable
+> +        echo "$WRAPPER ${quartus}/$executable \$@" >> $out/$executable
+> +    done
+> +
+> +    cd $out
+> +    chmod +x $EXECUTABLES
+> +    ln --symbolic --relative --target-directory ./bin $EXECUTABLES
 
-diff --git a/pkgs/development/python-modules/py-multibase/default.nix b/pkgs/development/python-modules/py-multibase/default.nix
-new file mode 100644
-index 000000000000..59876b473a91
---- /dev/null
-+++ b/pkgs/development/python-modules/py-multibase/default.nix
-@@ -0,0 +1,46 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, isPy27
-+, lib
-+, morphys
-+, pytest
-+, pytestrunner
-+, python-baseconv
-+, six
-+}:
-+buildPythonPackage rec {
-+  pname = "py-multibase";
-+  version = "1.0.1";
-+  disabled = isPy27;
-+
-+  src = fetchPypi {
-+    inherit pname version ;
-+    sha256 = "6ed706ea321b487ba82e4172a9c82d61dacd675c865f576a937a94bca1a23443";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "[pytest]" ""
-+    substituteInPlace setup.cfg --replace "python_classes = *TestCase" ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    pytestrunner
-+  ];
-+
-+  propagatedBuildInputs = [
-+    morphys
-+    six
-+    python-baseconv
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  meta = with lib; {
-+    description = "Multibase is a protocol for distinguishing base encodings and other simple string encodings";
-+    homepage = "https://github.com/multiformats/py-multibase";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rakesh4g ];
-+  };
-+}
-\ No newline at end of file
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a706d420e7b4..ad22e5dbcd16 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1129,6 +1129,8 @@ in {
- 
-   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
- 
-+  py-multibase = callPackage ../development/python-modules/py-multibase { };
-+
-   py-multihash = callPackage ../development/python-modules/py-multihash { };
- 
-   py-radix = callPackage ../development/python-modules/py-radix { };
+I added a comment to this last bit, is that what was missing or does anything else need commenting as well?
