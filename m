@@ -1,102 +1,100 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] Remove go1.12 from openshift
-Date: Tue, 24 Mar 2020 00:02:24 +0000
-Message-ID: <83253.patch.1f1d99260ff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] Update bazel-watcher and make it build with go 1.14
+Date: Tue, 24 Mar 2020 00:02:25 +0000
+Message-ID: <83253.patch.3b2cd5220d48@nixpkgs.nixlore.dev>
 In-Reply-To: <83253@nixpkgs.nixlore.dev>
 References: <83253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/1f1d99260ff39d2a804bf4b53ae21dee787cd95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/3b2cd5220d48a6f2ddff092abc9f62b8c1663641
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to update the version to 4.1.0 and do a bit of munging to get this
-to work
 ---
- .../networking/cluster/openshift/default.nix  | 23 +++++--------------
+ .../tools/bazel-watcher/default.nix           | 24 +++++++++----------
  pkgs/top-level/all-packages.nix               |  4 +---
- 2 files changed, 7 insertions(+), 20 deletions(-)
+ 2 files changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-index bcd259b138f7..19272c37ee8f 100644
---- a/pkgs/applications/networking/cluster/openshift/default.nix
-+++ b/pkgs/applications/networking/cluster/openshift/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, buildGoPackage, which, go-bindata, rsync, utillinux
--, coreutils, kerberos, clang, installShellFiles
-+, coreutils, kerberos, ncurses, clang, installShellFiles
- , components ? [
-   "cmd/oc"
-   "cmd/openshift"
-@@ -9,12 +9,12 @@
- with lib;
+diff --git a/pkgs/development/tools/bazel-watcher/default.nix b/pkgs/development/tools/bazel-watcher/default.nix
+index 27c72b351e73..9cdd72eeaaf4 100644
+--- a/pkgs/development/tools/bazel-watcher/default.nix
++++ b/pkgs/development/tools/bazel-watcher/default.nix
+@@ -5,35 +5,29 @@
+ , go
+ , python
+ , stdenv
++, iana-etc
++, mailcap
++, tzdata
+ }:
  
  let
--  version = "3.11.0";
-+  version = "4.1.0";
-   ver = stdenv.lib.elemAt (stdenv.lib.splitVersion version);
-   versionMajor = ver 0;
-   versionMinor = ver 1;
-   versionPatch = ver 2;
--  gitCommit = "0cbc58b";
-+  gitCommit = "b4261e0";
-   # version is in vendor/k8s.io/kubernetes/pkg/version/base.go
-   k8sversion = "v1.11.1";
-   k8sgitcommit = "b1b2997";
-@@ -28,29 +28,17 @@ in buildGoPackage rec {
-     owner = "openshift";
-     repo = "origin";
+   patches = [
+     ./use-go-in-path.patch
+-
+-    # update rules_go to fix the build. Remove these when updating past 0.10.3
+-    (fetchpatch {
+-      url = "https://github.com/bazelbuild/bazel-watcher/commit/686130f50cea274f7453f6abc8c5249654047462.patch";
+-      sha256 = "0rzs01sfiinl5d3dq9sx1bhl8kkzppdwh964fr7bzafqcxv5llmb";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/bazelbuild/bazel-watcher/commit/18bdb44832ccc533e0ab3923ef80060eeb24582d.patch";
+-      sha256 = "0k5hvlxlg4n092d53cbfxqqhzc6f1jv4licdhhi1dhckkhb4sdk6";
+-    })
+   ];
+ in
+ buildBazelPackage rec {
+   name = "bazel-watcher-${version}";
+-  version = "0.10.3";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-watcher";
      rev = "v${version}";
--    sha256 = "06q4v2a1mm6c659ab0rzkqz6b66vx4avqfg0s9xckwhq420lzgka";
-+    sha256 = "16bc6ljm418kxz92gz8ldm82491mvlqamrvigyr6ff72rf7ml7ba";
+-    sha256 = "17z4nqqsdrainbh8fmhf6sgrxwf7aknadmn94z1yqpxa7kb9x33v";
++    sha256 = "1fc3sp79znbbq1yjap56lham72n7cap8yfghpzrzmpl5brybjkvm";
    };
  
-   goPackagePath = "github.com/openshift/origin";
+   nativeBuildInputs = [ go git python ];
++  removeRulesCC = false;
  
--  buildInputs = [ kerberos ];
-+  buildInputs = [ kerberos ncurses ];
+   bazelTarget = "//ibazel";
  
-   nativeBuildInputs = [ which rsync go-bindata clang installShellFiles ];
+@@ -55,6 +49,10 @@ buildBazelPackage rec {
+       rm -rf $bazelOut/external/{go_sdk,\@go_sdk.marker}
+       sed -e '/^FILE:@go_sdk.*/d' -i $bazelOut/external/\@*.marker
  
-   patchPhase = ''
-     patchShebangs ./hack
--
--    substituteInPlace pkg/oc/clusterup/docker/host/host.go  \
--      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt findmnt' \
--      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/findmnt'
--
--    substituteInPlace pkg/oc/clusterup/docker/host/host.go  \
--      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mount' \
--      'nsenter --mount=/rootfs/proc/1/ns/mnt ${utillinux}/bin/mount'
--
--    substituteInPlace pkg/oc/clusterup/docker/host/host.go  \
--      --replace 'nsenter --mount=/rootfs/proc/1/ns/mnt mkdir' \
--      'nsenter --mount=/rootfs/proc/1/ns/mnt ${coreutils}/bin/mkdir'
-   '';
++      # Retains go build input markers
++      chmod -R 755 $bazelOut/external/{bazel_gazelle_go_repository_cache,@\bazel_gazelle_go_repository_cache.marker}
++      rm -rf $bazelOut/external/{bazel_gazelle_go_repository_cache,@\bazel_gazelle_go_repository_cache.marker}
++
+       # Remove the gazelle tools, they contain go binaries that are built
+       # non-deterministically. As long as the gazelle version matches the tools
+       # should be equivalent.
+@@ -62,7 +60,7 @@ buildBazelPackage rec {
+       sed -e '/^FILE:@bazel_gazelle_go_repository_tools.*/d' -i $bazelOut/external/\@*.marker
+     '';
  
-   buildPhase = ''
-@@ -58,6 +46,7 @@ in buildGoPackage rec {
-     # Openshift build require this variables to be set
-     # unless there is a .git folder which is not the case with fetchFromGitHub
-     echo "OS_GIT_VERSION=v${version}" >> os-version-defs
-+    echo "OS_GIT_TREE_STATE=clean" >> os-version-defs
-     echo "OS_GIT_MAJOR=${versionMajor}" >> os-version-defs
-     echo "OS_GIT_MINOR=${versionMinor}" >> os-version-defs
-     echo "OS_GIT_PATCH=${versionPatch}" >> os-version-defs
+-    sha256 = "0cmj186n2y1g9kkdhcivmh2qvigvpnbp03m575b7hgsxi1cp3ssj";
++    sha256 = "0wj573dcirssr2cmq90b4yl57mv3gsxaj1s26afvkz1dvyxmq7sz";
+   };
+ 
+   buildAttrs = {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e19d722a2651..fff0c8ebff50 100644
+index fff0c8ebff50..1aae4a8e1b22 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20811,9 +20811,7 @@ in
+@@ -9932,9 +9932,7 @@ in
  
-   open-policy-agent = callPackage ../development/tools/open-policy-agent { };
+   bazel-remote = callPackage ../development/tools/build-managers/bazel/bazel-remote { };
  
--  openshift = callPackage ../applications/networking/cluster/openshift {
--    buildGoPackage = buildGo112Package;
+-  bazel-watcher = callPackage ../development/tools/bazel-watcher {
+-    go = go_1_12;
 -  };
-+  openshift = callPackage ../applications/networking/cluster/openshift { };
++  bazel-watcher = callPackage ../development/tools/bazel-watcher { };
  
-   oroborus = callPackage ../applications/window-managers/oroborus {};
+   bazel-gazelle = callPackage ../development/tools/bazel-gazelle { };
  
