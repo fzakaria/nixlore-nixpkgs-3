@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
-Date: Tue, 24 Mar 2020 21:55:44 +0000
-Message-ID: <82892.c603525326@nixpkgs.nixlore.dev>
-In-Reply-To: <82892@nixpkgs.nixlore.dev>
-References: <82892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.rope: 0.14.0 -> 0.16.0
+Date: Tue, 24 Mar 2020 22:05:02 +0000
+Message-ID: <83019.c603529104@nixpkgs.nixlore.dev>
+In-Reply-To: <83019@nixpkgs.nixlore.dev>
+References: <83019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#issuecomment-603525326
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83019#issuecomment-603529104
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-true, also, if these are just plain python packages, it's enough to create a virtualenv/pipenv/conda env/poetry env with nix, and just jump into using normal python tooling to solve your needs.
-
-Main reason to add python packages is so that python applications can be exported, or a python package that has some native dependencies which may not play nicely in a nix-shell
+@drewrisinger  -- done, and I've re-run `nixpkgs-review` on a rebase onto master.
