@@ -1,15 +1,15 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.rope: 0.14.0 -> 0.16.0
-Date: Tue, 24 Mar 2020 21:22:56 +0000
-Message-ID: <83019.c603512048@nixpkgs.nixlore.dev>
-In-Reply-To: <83019@nixpkgs.nixlore.dev>
-References: <83019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add various Music Information Retrieval python libraries
+Date: Tue, 24 Mar 2020 21:25:37 +0000
+Message-ID: <82892.c603513226@nixpkgs.nixlore.dev>
+In-Reply-To: <82892@nixpkgs.nixlore.dev>
+References: <82892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83019#issuecomment-603512048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82892#issuecomment-603513226
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you amend to add double-quotes (i.e. "") around the homepage?
+Another option is https://github.com/nix-community/NUR. They're not in the main nixpkgs repository, but almost as easy to use, and faster to get them out there than the Nix PR process.
