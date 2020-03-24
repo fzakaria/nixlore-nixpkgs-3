@@ -1,38 +1,44 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: fix clipboard related crashes in wayland
-Date: Tue, 24 Mar 2020 16:46:43 +0000
-Message-ID: <83303.patch.e045b83a6f72@nixpkgs.nixlore.dev>
-In-Reply-To: <83303@nixpkgs.nixlore.dev>
-References: <83303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Enable swiftshader by default.
+Date: Tue, 24 Mar 2020 16:50:11 +0000
+Message-ID: <83304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83303/commits/e045b83a6f7243df4b919878f348bd0d294c400f
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83304
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some apps tended to crash when using the clipboard (eg. firefox-wayland
-and evince).
+###### Motivation for this change
 
-https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/1528
+This makes it possible to use chromium headless with WebGL
+(e.g. for webdriver tests) without having to rebuild from source.
+
+Also fixes #41918.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gtk/3.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index 9f381c5ac708..ac5a944334e6 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -70,6 +70,11 @@ stdenv.mkDerivation rec {
-       url = "https://bug757142.bugzilla-attachments.gnome.org/attachment.cgi?id=344123";
-       sha256 = "0g6fhqcv8spfy3mfmxpyji93k8d4p4q4fz1v9a1c1cgcwkz41d7p";
-     })
-+    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/1528
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/3c28751dee115e969a58a733f2f19e71062b9d2d.patch";
-+      sha256 = "1rqrmymwd22dsiy7agjw13mcyic3by6020rxyaw7zslnmyzfiwc3";
-+    })
-     # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1002
-     ./patches/01-build-Fix-path-handling-in-pkgconfig.patch
-   ] ++ optionals stdenv.isDarwin [
+CC @bendlas from relevant issues/PRs/commits:
+
+* https://github.com/NixOS/nixpkgs/issues/41918#issuecomment-396938961
+* https://github.com/NixOS/nixpkgs/pull/29335#issuecomment-396750813
+* https://github.com/NixOS/nixpkgs/pull/29335/commits/209b9e88df6c9802185cfe004d821dfcaf1992ad#r139208909
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83304
+base-commit: b3c2908825233ffe5381f91d5f6733316c8ce1be
