@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pjsip:_2.9_=E2=86=92_2.10?=
-Date: Tue, 24 Mar 2020 07:03:53 +0000
-Message-ID: <83225.c603064411@nixpkgs.nixlore.dev>
-In-Reply-To: <83225@nixpkgs.nixlore.dev>
-References: <83225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix wingpanel and switchboard
+Date: Tue, 24 Mar 2020 07:13:31 +0000
+Message-ID: <83265.merged.1585034011@nixpkgs.nixlore.dev>
+In-Reply-To: <83265@nixpkgs.nixlore.dev>
+References: <83265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83225#issuecomment-603064411
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83265
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mumsi
+Merged into master as 5a10c51acec7c5f188584da3e789a8a32ac5704e.
