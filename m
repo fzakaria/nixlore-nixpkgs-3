@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
-Date: Tue, 24 Mar 2020 00:03:13 +0000
-Message-ID: <83245.rc396830504@nixpkgs.nixlore.dev>
-In-Reply-To: <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
-References: <83245@nixpkgs.nixlore.dev> <83245.patch.0ea686647faf@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2020 00:06:00 +0000
+Message-ID: <83245.rc396831261@nixpkgs.nixlore.dev>
+In-Reply-To: <83245.rc396830504@nixpkgs.nixlore.dev>
+References: <83245@nixpkgs.nixlore.dev> <83245.rc396830504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#discussion_r396830504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#discussion_r396831261
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++    , m_settingsSchema(g_settings_schema_source_lookup(m_schema_source, "org.gnome.desktop.interface", false))
 > ++    , m_settings(g_settings_new_full(m_settingsSchema, NULL, NULL))
 
-The issue with this is that it does not free the schema source and schemas. That is too advanced for initializer lists so we need to move all of these into the body of the constructor (and then use [`g_autoptr`](https://developer.gnome.org/glib/stable/glib-Miscellaneous-Macros.html#g-autoptr) on those). Fortunately, we are only dealing with object’s own properties so it should be fine.
+Also, it looks like the original code is not correctly disposing of [`GSettings`](https://developer.gnome.org/gio/stable/GSettings.html) instances either. They should call [`g_object_unref`](https://developer.gnome.org/gobject/stable/gobject-The-Base-Object-Type.html#g-object-unref) in the [destructor](https://github.com/FedoraQt/QGnomePlatform/blob/a4a5788e754c0d55980454a60a04963a2ca31aa6/common/gnomehintssettings.cpp#L148).
