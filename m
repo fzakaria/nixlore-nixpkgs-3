@@ -1,32 +1,36 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
-Date: Tue, 24 Mar 2020 21:02:49 +0000
-Message-ID: <83314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
+Date: Tue, 24 Mar 2020 21:02:50 +0000
+Message-ID: <83314.patch.85ea2c1c91e1@nixpkgs.nixlore.dev>
+In-Reply-To: <83314@nixpkgs.nixlore.dev>
+References: <83314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314/commits/85ea2c1c91e1bc0bca861cba1e0f5f44af69a886
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While testing upgrading a separate package, saw there's a new version of ``flask-babel``.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83314
-base-commit: 35b2ad79ff6d2e392d1f47b28e1782b0acfdfe14
+ pkgs/development/python-modules/flask-babel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-babel/default.nix b/pkgs/development/python-modules/flask-babel/default.nix
+index caaf0a61152b..307b670fa7f1 100644
+--- a/pkgs/development/python-modules/flask-babel/default.nix
++++ b/pkgs/development/python-modules/flask-babel/default.nix
+@@ -11,11 +11,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "Flask-Babel";
+-  version = "0.12.2";
++  version = "1.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "11jwp8vvq1gnm31qh6ihy2h393hy18yn9yjp569g60r0wj1x2sii";
++    sha256 = "0gmb165vkwv5v7dxsxa2i3zhafns0fh938m2zdcrv4d8z5l099yn";
+   };
+ 
+   propagatedBuildInputs = [
