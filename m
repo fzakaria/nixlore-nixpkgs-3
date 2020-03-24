@@ -1,27 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Tue, 24 Mar 2020 10:17:35 +0000
-Message-ID: <83234.rc397041317@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wire-desktop: Fix StartupWMClass
+Date: Tue, 24 Mar 2020 10:22:17 +0000
+Message-ID: <83274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397041317
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83274
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -110,10 +138,40 @@ in buildFHSUserEnv {
-> [...]
-> +    quartusExecutables = (map (c: "quartus/bin/quartus_${c}") [
-> +      "asm" "cdb" "cpf" "drc" "eda" "fit" "jbcc" "jli" "map" "pgm" "pow"
-> +      "sh" "si" "sim" "sta" "stp" "tan"
-> +    ]) ++ [ "quartus/bin/quartus" ];
-> +
-> +    qsysExecutables = (map (c: "quartus/sopc_builder/bin/qsys-${c}") [
-> +      "generate" "edit" "script"
-> +    ]);
+With quotes it doesn't match the Wire's window name, causing the window to not be grouped under its icon in Gnome.
 
-Just out of curiosity, why not merge this list to `quartusExecutables`? It will ease on you in the shell script following this line.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83274
+base-commit: b3412865ce1db90fca65274024395ca00cf13e6d
