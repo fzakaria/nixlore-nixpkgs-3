@@ -1,15 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Tue, 24 Mar 2020 19:16:57 +0000
-Message-ID: <82342.c603454695@nixpkgs.nixlore.dev>
-In-Reply-To: <82342@nixpkgs.nixlore.dev>
-References: <82342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
+Date: Tue, 24 Mar 2020 19:19:47 +0000
+Message-ID: <82346.rc397402862@nixpkgs.nixlore.dev>
+In-Reply-To: <82346.patch.4bd096a61953@nixpkgs.nixlore.dev>
+References: <82346@nixpkgs.nixlore.dev> <82346.patch.4bd096a61953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#issuecomment-603454695
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r397402862
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto latest staging to fix the merge-conflict.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3349,6 +3349,12 @@
+> [...]
+>      name = "Jens Binkert";
+>    };
+> +  jerengie = {
+> +    email = "me@jerengie.de";
+> +    github = "jerengie";
+> +    githubID = 1221065;
+> +    name = "Jens-Rene Giesen";
+> +  };
+
+this should be a separate commit as well:
+```
+maintainers: add jerengie
+```
