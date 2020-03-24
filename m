@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "akirakyle" <akirakyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: 1.15.8.2 -> 1.15.8.3
-Date: Tue, 24 Mar 2020 16:37:45 +0000
-Message-ID: <83043.merged.1585067865@nixpkgs.nixlore.dev>
-In-Reply-To: <83043@nixpkgs.nixlore.dev>
-References: <83043@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: add an aarch64 channel
+Date: Tue, 24 Mar 2020 17:12:25 +0000
+Message-ID: <83049.c603378906@nixpkgs.nixlore.dev>
+In-Reply-To: <83049@nixpkgs.nixlore.dev>
+References: <83049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83043
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-603378906
+X-GitHub-Login: akirakyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7be86f3b3c2699fc437f2e4808ce38abff8cca74.
+As I mentioned, I managed to get the latest firefox by pinning to the last building version on hydra, which is still the current firefox version. I'm not sure why the firefox build is failing now on hydra but as "just a user" on a release channel I shouldn't have to really care since the channel should wait to update until hydra successfully builds critical packages such as firefox. At least this is the way it works on x86_64 but on aarch64 there seems to be no equivalent of a stable nixos-19.09 channel that will wait to update until such critical packages are successfully built.
