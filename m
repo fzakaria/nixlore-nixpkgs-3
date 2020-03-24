@@ -1,37 +1,36 @@
-From: "Serval" <servalcat@pm.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/v2ray: check v2ray config during the build time
-Date: Tue, 24 Mar 2020 18:03:18 +0000
-Message-ID: <83307.patch.75afd2fc344e@nixpkgs.nixlore.dev>
-In-Reply-To: <83307@nixpkgs.nixlore.dev>
-References: <83307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss_wrapper: 1.1.8 -> 1.1.10
+Date: Tue, 24 Mar 2020 18:05:35 +0000
+Message-ID: <83167.r380570032@nixpkgs.nixlore.dev>
+In-Reply-To: <83167@nixpkgs.nixlore.dev>
+References: <83167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83307/commits/75afd2fc344ec506f12476c26a23d55192c5075d
-X-GitHub-Login: servalcatty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83167#pullrequestreview-380570032
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/v2ray.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
-index a1774cdffbb9..6a924a16449a 100644
---- a/nixos/modules/services/networking/v2ray.nix
-+++ b/nixos/modules/services/networking/v2ray.nix
-@@ -58,7 +58,13 @@ with lib;
-     cfg = config.services.v2ray;
-     configFile = if cfg.configFile != null
-       then cfg.configFile
--      else (pkgs.writeText "v2ray.json" (builtins.toJSON cfg.config));
-+      else pkgs.writeTextFile {
-+        name = "v2ray.json";
-+        text = builtins.toJSON cfg.config;
-+        checkPhase = ''
-+          ${pkgs.v2ray}/bin/v2ray -test -config $out
-+        '';
-+      };
- 
-   in mkIf cfg.enable {
-     assertions = [
+LGTM
+
+sssd broken on master
+```
+  ERROR: System library pytalloc-util of version 2.1.13 not found, and bundling disabled
+cannot build derivation '/nix/store/9da0mb2xny9qg69p4hqy6z8p1xffhafq-ldb-1.3.3.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v9hha5i4ci27z0q6pvfg9mkwsyznmfg8-sssd-1.16.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/pc2fzhx1qa8h2c9wgmimjbc8rxbvrd3l-autofs-5.1.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/hxpcqp1fszyxils4vb2j9j8qx6b6cgyl-env.drv': 2 dependencies couldn't be built
+[2 built (1 failed), 51 copied (116.1 MiB), 26.0 MiB DL]
+error: build of '/nix/store/hxpcqp1fszyxils4vb2j9j8qx6b6cgyl-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/83167
+2 package failed to build:
+autofs5 sssd
+
+1 package built:
+nss_wrapper
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
