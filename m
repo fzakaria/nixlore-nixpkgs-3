@@ -1,27 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pytest-html: init at 2.1.0
-Date: Tue, 24 Mar 2020 19:24:44 +0000
-Message-ID: <82363.r380628711@nixpkgs.nixlore.dev>
-In-Reply-To: <82363@nixpkgs.nixlore.dev>
-References: <82363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upgrade vscode extension versions for Scala
+Date: Tue, 24 Mar 2020 19:28:52 +0000
+Message-ID: <82440.r380631462@nixpkgs.nixlore.dev>
+In-Reply-To: <82440@nixpkgs.nixlore.dev>
+References: <82440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82363#pullrequestreview-380628711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82440#pullrequestreview-380631462
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
 
-diff LGTM
-commits LGTM
-
-```
-[8 built, 27 copied (16.2 MiB), 2.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/82363
-5 package built:
-python27Packages.pytest-metadata python37Packages.pytest-html python37Packages.pytest-metadata python38Packages.pytest-html python38Packages.pytest-metadata
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+should be 2 commits, one for each extensions
