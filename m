@@ -1,25 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Tue, 24 Mar 2020 10:13:49 +0000
-Message-ID: <83234.rc397039123@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
+Date: Tue, 24 Mar 2020 10:14:15 +0000
+Message-ID: <83241.rc397039379@nixpkgs.nixlore.dev>
+In-Reply-To: <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
+References: <83241@nixpkgs.nixlore.dev> <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397039123
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#discussion_r397039379
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -78,8 +106,8 @@ let
->    };
->  
->  # I think modelsim_ase/linux/vlm checksums itself, so use FHSUserEnv instead of `patchelf`
-> -in buildFHSUserEnv {
-> -  name = "quartus-prime-lite";
-> +in buildFHSUserEnv rec {
-> +  name = "quartus-wrapper";
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -678,4 +678,36 @@ rec {
+> [...]
+> +       sanitizeDerivationName "../hello.bar # foo"
+> +       => "-hello.bar-foo"
+> +       sanitizeDerivationName ""
+> +       => "unknown"
+> +       sanitizeDerivationName pkgs.hello
+> +       => "-nix-store-2g75chlbpxlrqn15zlby2dfh8hr9qwbk-hello-2.10"
+> +  */
+> +  sanitizeDerivationName = lib.flip lib.pipe [
 
-Maybe the directory where this nix file resides should change along this change? My opinion is not strong, but I tend to think it's not that important and it will introduce un-updated user installed derivations - because `nix-env` uses the `name` attribute to check for updates, not the attribute path (sigh).
+How much overhead do these compose function actually add?
