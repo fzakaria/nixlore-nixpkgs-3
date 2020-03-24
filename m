@@ -1,27 +1,37 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix service so it works with mysql80 package [20.03 backport]
-Date: Tue, 24 Mar 2020 01:10:28 +0000
-Message-ID: <83254.rc396849130@nixpkgs.nixlore.dev>
-In-Reply-To: <83254.rc396848429@nixpkgs.nixlore.dev>
-References: <83254@nixpkgs.nixlore.dev> <83254.rc396848429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymumble: init at 0.3.1
+Date: Tue, 24 Mar 2020 01:11:02 +0000
+Message-ID: <83237.rc396849284@nixpkgs.nixlore.dev>
+In-Reply-To: <83237.patch.594506761997@nixpkgs.nixlore.dev>
+References: <83237@nixpkgs.nixlore.dev> <83237.patch.594506761997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83254#discussion_r396849130
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83237#discussion_r396849284
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -307,9 +299,14 @@ in
+> diff --git a/pkgs/development/python-modules/pymumble/default.nix b/pkgs/development/python-modules/pymumble/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +            touch /tmp/mysql_init
-> +          fi
-> +        '' else ''
->            if ! test -e ${cfg.dataDir}/mysql; then
-> -            ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
-> +            ${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} --initialize-insecure
->              touch /tmp/mysql_init
->            fi
+> +  propagatedBuildInputs = [ opuslib protobuf ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "azlux";
+> +    repo = "pymumble";
+> +    rev = "1dd6d6d4df2fdef33202f17e2acf3ba9678a5737";
+> +    sha256 = "1r1sch8xrpbzffsb72lhp5xjr3ac3xb599n44vsfmaam3xklz6vz";
+> +  };
 
-As time goes by `mariadb` and `mysql` drift further apart so I figured in this case maybe just keep it separate in case there is more divergence... but yeah maybe it was a bit much and a bit premature.
+reorder please
+```suggestion
+  src = fetchFromGitHub {
+    owner = "azlux";
+    repo = "pymumble";
+    rev = "1dd6d6d4df2fdef33202f17e2acf3ba9678a5737";
+    sha256 = "1r1sch8xrpbzffsb72lhp5xjr3ac3xb599n44vsfmaam3xklz6vz";
+  };
+ 
+  propagatedBuildInputs = [ opuslib protobuf ];
+```
