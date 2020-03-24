@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cinnamon-session: init at 4.4.0
-Date: Mon, 23 Mar 2020 19:58:08 +0000
-Message-ID: <78445.rc396720844@nixpkgs.nixlore.dev>
-In-Reply-To: <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
-References: <78445@nixpkgs.nixlore.dev> <78445.patch.90931eaa398c@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit 10.2 is broken
+Date: Tue, 24 Mar 2020 06:23:33 +0000
+Message-ID: <78431.c603041270@nixpkgs.nixlore.dev>
+In-Reply-To: <78431@nixpkgs.nixlore.dev>
+References: <78431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78445#discussion_r396720844
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78431#issuecomment-603041270
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    # other (not meson.build)
-> +
-> +    cinnamon-desktop
-> +    cinnamon-settings-daemon
-> +    dbus-glib
-> +    glib
-> +    gsettings-desktop-schemas
-> +    libxslt
-
-also native since it's for transforming xsl
+Unable to reproduce with recent nixpkgs versions. Is this still causing issues?
