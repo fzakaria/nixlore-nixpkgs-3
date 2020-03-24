@@ -1,17 +1,26 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: allow unsetting the --buildtype flag
-Date: Tue, 24 Mar 2020 09:47:28 +0000
-Message-ID: <82264.c603136840@nixpkgs.nixlore.dev>
-In-Reply-To: <82264@nixpkgs.nixlore.dev>
-References: <82264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: init at 2020.Q2.5
+Date: Tue, 24 Mar 2020 10:03:21 +0000
+Message-ID: <82305.c603144584@nixpkgs.nixlore.dev>
+In-Reply-To: <82305@nixpkgs.nixlore.dev>
+References: <82305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82264#issuecomment-603136840
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82305#issuecomment-603144584
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`@Q` escapes a string for safe interpolation into a bash command.
+`vkcube` and `vulkaninfo` both work with amdvlk and there is nothing particularly wrong with your setup but there are a few weird errors.
 
-I'm confused by the ‘not a best practice’ comment.  Surely it's actually a sensible default to respect the options the project specifies it should be built with, and only override them if explicitly requested?  Maybe I'm missing something philosophical here.
+If `$DISPLAY` is **not** set, `vulkaninfo` works fine with amdvlk and radv.
+If `$DISPLAY` is set, `vulkaninfo` only works with amdvlk if the following packages are in `$LD_LIBRARY_PATH`: `xorg.libX11`.
+If `$DISPLAY` is set, `vkcube` only works with amdvlk if the following packages are in `$LD_LIBRARY_PATH`: `xorg.libX11`, `xorg.libxcb`, `xorg.libxshmfence`.
+`$WAYLAND_DISPLAY` is ignored by both, they only work with xwayland.
+
+I also tested the code of a simple Vulkan tutorial with SDL (with Wayland support).
+If `$WAYLAND_DISPLAY` is set, works out-of-the-box with amdvlk and radv.
+If only `$DISPLAY` is set on xwayland, it hangs somewhere when presenting the swapchain, happens for amdvlk and radv.
+
+I added these libraries to the rpath, so `vkcube` and `vulkaninfo` should now work without any extra configuration.
