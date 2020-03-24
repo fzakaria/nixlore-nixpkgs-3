@@ -1,36 +1,38 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarn: 1.22.2 -> 1.22.4
-Date: Tue, 24 Mar 2020 12:54:59 +0000
-Message-ID: <83286.patch.d61847a36593@nixpkgs.nixlore.dev>
-In-Reply-To: <83286@nixpkgs.nixlore.dev>
-References: <83286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rtorrent: add service
+Date: Tue, 24 Mar 2020 13:07:39 +0000
+Message-ID: <83287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83286/commits/d61847a365930b00862f778c32fe364dc6328a9a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83287
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/yarn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/yarn/default.nix b/pkgs/development/tools/yarn/default.nix
-index 9db4472f6720..dfdd921fd03d 100644
---- a/pkgs/development/tools/yarn/default.nix
-+++ b/pkgs/development/tools/yarn/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yarn";
--  version = "1.22.2";
-+  version = "1.22.4";
- 
-   src = fetchzip {
-     url = "https://github.com/yarnpkg/yarn/releases/download/v${version}/yarn-v${version}.tar.gz";
--    sha256 = "1av52k5hl7xylxz5c0h64akz6ccd1vm64v0pzmny1661pbihiwp5";
-+    sha256 = "1s054c9cmlmzy6cfkawhaxvaxhqcq0a17n4sb12p0bp2lzkax9lm";
-   };
- 
-   buildInputs = [ nodejs ];
+Resuming #30850 using rtorrent new daemon mode rakshasa/rtorrent#446.
+
+###### Things done
+
+I removed the user part to simplify, I can add it back but it should probably go in home-manager.
+I can also add more configurable settings but `extraConfig` should be enough for now.
+
+Thanks to @csingley for the work on the original PR.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83287
+base-commit: 56ddb0a32acb6a93704384e5de93645eb1e66800
