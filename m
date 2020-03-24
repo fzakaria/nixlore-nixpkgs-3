@@ -1,47 +1,17 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] reformat to minimize diff with 8.8.3.nix
-Date: Tue, 24 Mar 2020 21:15:56 +0000
-Message-ID: <83316.patch.0bab6bec98cc@nixpkgs.nixlore.dev>
-In-Reply-To: <83316@nixpkgs.nixlore.dev>
-References: <83316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtorrent: add service
+Date: Tue, 24 Mar 2020 21:15:58 +0000
+Message-ID: <83287.r380695975@nixpkgs.nixlore.dev>
+In-Reply-To: <83287@nixpkgs.nixlore.dev>
+References: <83287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83316/commits/0bab6bec98ccda2a1e7800ec517552779746510b
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83287#pullrequestreview-380695975
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.10.1.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index dba715285b1e..9198d08cef45 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -149,15 +149,21 @@ stdenv.mkDerivation (rec {
-   # TODO(@Ericson2314): Always pass "--target" and always prefix.
-   configurePlatforms = [ "build" "host" ]
-     ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
-+
-   # `--with` flags for libraries needed for RTS linker
-   configureFlags = [
-     "--datadir=$doc/share/doc/ghc"
-     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
--  ] ++ stdenv.lib.optionals (libffi != null) ["--with-system-libffi" "--with-ffi-includes=${targetPackages.libffi.dev}/include" "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
-+  ] ++ stdenv.lib.optionals (libffi != null) [
-+    "--with-system-libffi"
-+    "--with-ffi-includes=${targetPackages.libffi.dev}/include"
-+    "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && !enableIntegerSimple) [
--    "--with-gmp-includes=${targetPackages.gmp.dev}/include" "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-+    "--with-gmp-includes=${targetPackages.gmp.dev}/include"
-+    "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
-   ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
--    "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
-+    "--with-iconv-includes=${libiconv}/include"
-+    "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
-     "--enable-bootstrap-with-devel-snapshot"
-   ] ++ stdenv.lib.optionals useLdGold [
+I have left some feedback I hope you will find useful! Don't hesitate to ask any questions.
