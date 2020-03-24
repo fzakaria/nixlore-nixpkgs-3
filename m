@@ -1,34 +1,86 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.py-multibase: init at 1.0.1
-Date: Tue, 24 Mar 2020 11:11:59 +0000
-Message-ID: <83276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.py-multibase: init at 1.0.1
+Date: Tue, 24 Mar 2020 11:12:00 +0000
+Message-ID: <83276.patch.33508e7ee5c2@nixpkgs.nixlore.dev>
+In-Reply-To: <83276@nixpkgs.nixlore.dev>
+References: <83276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83276/commits/33508e7ee5c2911f17e001276610fc24c03f0052
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pythonPackages.py-multibase: init at 1.0.1
-**DependsOn :**: https://github.com/NixOS/nixpkgs/pull/83275
-https://github.com/NixOS/nixpkgs/pull/83202
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83276
-base-commit: ef8ea1e55629e65b2ab3609b332b221075e1aab1
+ .../python-modules/py-multibase/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-multibase/default.nix
+
+diff --git a/pkgs/development/python-modules/py-multibase/default.nix b/pkgs/development/python-modules/py-multibase/default.nix
+new file mode 100644
+index 000000000000..59876b473a91
+--- /dev/null
++++ b/pkgs/development/python-modules/py-multibase/default.nix
+@@ -0,0 +1,46 @@
++{ buildPythonPackage
++, fetchPypi
++, isPy27
++, lib
++, morphys
++, pytest
++, pytestrunner
++, python-baseconv
++, six
++}:
++buildPythonPackage rec {
++  pname = "py-multibase";
++  version = "1.0.1";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version ;
++    sha256 = "6ed706ea321b487ba82e4172a9c82d61dacd675c865f576a937a94bca1a23443";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.cfg --replace "[pytest]" ""
++    substituteInPlace setup.cfg --replace "python_classes = *TestCase" ""
++  '';
++
++  nativeBuildInputs = [
++    pytestrunner
++  ];
++
++  propagatedBuildInputs = [
++    morphys
++    six
++    python-baseconv
++  ];
++
++  checkInputs = [
++    pytest
++  ];
++
++  meta = with lib; {
++    description = "Multibase is a protocol for distinguishing base encodings and other simple string encodings";
++    homepage = "https://github.com/multiformats/py-multibase";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rakesh4g ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a706d420e7b4..ad22e5dbcd16 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1129,6 +1129,8 @@ in {
+ 
+   py-lru-cache = callPackage ../development/python-modules/py-lru-cache { };
+ 
++  py-multibase = callPackage ../development/python-modules/py-multibase { };
++
+   py-multihash = callPackage ../development/python-modules/py-multihash { };
+ 
+   py-radix = callPackage ../development/python-modules/py-radix { };
