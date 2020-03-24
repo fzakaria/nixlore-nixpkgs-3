@@ -1,33 +1,61 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-baseconv: init at 1.2.2
-Date: Tue, 24 Mar 2020 10:55:38 +0000
-Message-ID: <83275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-baseconv: init at 1.2.2
+Date: Tue, 24 Mar 2020 10:55:39 +0000
+Message-ID: <83275.patch.380b2ef65e66@nixpkgs.nixlore.dev>
+In-Reply-To: <83275@nixpkgs.nixlore.dev>
+References: <83275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83275/commits/380b2ef65e66a8180e93d297fd271745ab20aa16
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pythonPackages.python-baseconv: init at 1.2.2
-needed by py-multibase https://github.com/NixOS/nixpkgs/pull/83276
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83275
-base-commit: afb035a32b18e0d128949a5f10c9fb0a304863a7
+ .../python-baseconv/default.nix               | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-baseconv/default.nix
+
+diff --git a/pkgs/development/python-modules/python-baseconv/default.nix b/pkgs/development/python-modules/python-baseconv/default.nix
+new file mode 100644
+index 000000000000..f9ac014919c2
+--- /dev/null
++++ b/pkgs/development/python-modules/python-baseconv/default.nix
+@@ -0,0 +1,22 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++}:
++buildPythonPackage rec {
++  pname = "python-baseconv";
++  version = "1.2.2";
++
++  src = fetchPypi {
++    inherit pname version ;
++    sha256 = "0539f8bd0464013b05ad62e0a1673f0ac9086c76b43ebf9f833053527cd9931b";
++  };
++
++  pythonImportsCheck = [ "baseconv" ];
++
++  meta = with lib; {
++    description = "Python module to convert numbers from base 10 integers to base X strings and back again";
++    homepage = "https://github.com/semente/python-baseconv";
++    license = licenses.psfl;
++    maintainers = with maintainers; [ rakesh4g ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3e58f0719e3a..0fe0a990dc84 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -904,6 +904,8 @@ in {
+     mpi = pkgs.openmpi;
+   };
+ 
++  python-baseconv = callPackage ../development/python-modules/python-baseconv { };
++
+   pycognito = callPackage ../development/python-modules/pycognito { };
+ 
+   python-mpv-jsonipc = callPackage ../development/python-modules/python-mpv-jsonipc { };
