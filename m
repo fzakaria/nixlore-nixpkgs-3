@@ -1,24 +1,25 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSUserEnv: use -a "$0" in almost last exec
-Date: Tue, 24 Mar 2020 17:21:12 +0000
-Message-ID: <83296.c603385020@nixpkgs.nixlore.dev>
-In-Reply-To: <83296@nixpkgs.nixlore.dev>
-References: <83296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] pythonPackages.flake8-future-import: 0.4.5 -> 0.4.6 and fix build
+Date: Tue, 24 Mar 2020 17:23:44 +0000
+Message-ID: <83255.r380535650@nixpkgs.nixlore.dev>
+In-Reply-To: <83255@nixpkgs.nixlore.dev>
+References: <83255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83296#issuecomment-603385020
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83255#pullrequestreview-380535650
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went back and forth on this design when working on the quartus package, and I'm not sure I like using `$0`. If a user linked to `$out/bin/$executable` (where `$executable` is not the wrapper script, but one of the links) using a different name, this would mangle `$0`, in a way that it wouldn't if the output was an actual real script that set the command (which is the design I went for in the end).
+Approved.
 
-I would suggest a slightly more invasive change, something along the line of
+LGTM
 
 ```
-runScript = {
-  'path/inside/out' = myScript;
-};
+https://github.com/NixOS/nixpkgs/pull/83255
+5 package built:
+esphome esptool python27Packages.flake8-future-import python37Packages.flake8-future-import python38Packages.flake8-future-import
 ```
-Then, if `runScript` is a string, `buildFHSUserEnv` can go on as it does now. If it is an attrset, it can link and wrap each of the individual values. This seems more robust to me, but I'd appreciate comments.
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
