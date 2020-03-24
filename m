@@ -1,32 +1,27 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: Fix StartupWMClass
-Date: Tue, 24 Mar 2020 10:22:18 +0000
-Message-ID: <83274.patch.da587daae5fe@nixpkgs.nixlore.dev>
-In-Reply-To: <83274@nixpkgs.nixlore.dev>
-References: <83274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
+Date: Tue, 24 Mar 2020 10:33:49 +0000
+Message-ID: <83234.rc397051039@nixpkgs.nixlore.dev>
+In-Reply-To: <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
+References: <83234@nixpkgs.nixlore.dev> <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83274/commits/da587daae5feae652cd7ee6e8799ccd5021561a3
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397051039
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With quotes it doesn't match the Wire's screen, causing the window to not be grouped under its icon in Gnome.
----
- .../networking/instant-messengers/wire-desktop/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
+> @@ -110,10 +138,40 @@ in buildFHSUserEnv {
+> [...]
+> +    for executable in $EXECUTABLES; do
+> +        echo "#!${stdenv.shell}" >> $out/$executable
+> +        echo "$WRAPPER ${quartus}/$executable \$@" >> $out/$executable
+> +    done
+> +
+> +    cd $out
+> +    chmod +x $EXECUTABLES
+> +    ln --symbolic --relative --target-directory ./bin $EXECUTABLES
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index c04851d586b4..b6ed6ae9b228 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -75,7 +75,7 @@ let
-       icon = "wire-desktop";
-       name = "wire-desktop";
-       extraEntries = ''
--        StartupWMClass="Wire"
-+        StartupWMClass=Wire
-       '';
-     };
- 
+I haven't tested this due to issues in adding the Quartus files I've downloaded to my store. I'm not sure I've managed to figure out what happens here eventually. Could you add some comments please?
