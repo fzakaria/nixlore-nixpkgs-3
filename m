@@ -1,32 +1,57 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mysql: fix service so it works with mysql80 package [20.03 backport]
-Date: Tue, 24 Mar 2020 00:17:38 +0000
-Message-ID: <83254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mysql: fix service so it works with mysql80 package
+Date: Tue, 24 Mar 2020 00:17:39 +0000
+Message-ID: <83254.patch.e4067514ffae@nixpkgs.nixlore.dev>
+In-Reply-To: <83254@nixpkgs.nixlore.dev>
+References: <83254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83254/commits/e4067514ffaebdf360c59b64b0fd9421cbfc3b2d
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I found out that the `mysql80` package is broken with the `mysql` module :scream: I think this deserves a `20.03` backport.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3474b55614775de1ddfa99368ef1c75ec8d7797f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83254
-base-commit: 017f050351e6a65fc93c9a1a716678b41ce3ecb6
+ nixos/modules/services/databases/mysql.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 8d520b82fb55..d479f4367954 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -10,16 +10,8 @@ let
+ 
+   isMariaDB = lib.getName mysql == lib.getName pkgs.mariadb;
+ 
+-  isMysqlAtLeast57 =
+-    (lib.getName mysql == lib.getName pkgs.mysql57)
+-     && (builtins.compareVersions mysql.version "5.7" >= 0);
+-
+   mysqldOptions =
+     "--user=${cfg.user} --datadir=${cfg.dataDir} --basedir=${mysql}";
+-  # For MySQL 5.7+, --insecure creates the root user without password
+-  # (earlier versions and MariaDB do this by default).
+-  installOptions =
+-    "${mysqldOptions} ${lib.optionalString isMysqlAtLeast57 "--insecure"}";
+ 
+ in
+ 
+@@ -307,9 +299,14 @@ in
+           pkgs.nettools
+         ];
+ 
+-        preStart = ''
++        preStart = if isMariaDB then ''
++          if ! test -e ${cfg.dataDir}/mysql; then
++            ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${mysqldOptions}
++            touch /tmp/mysql_init
++          fi
++        '' else ''
+           if ! test -e ${cfg.dataDir}/mysql; then
+-            ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
++            ${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} --initialize-insecure
+             touch /tmp/mysql_init
+           fi
+         '';
