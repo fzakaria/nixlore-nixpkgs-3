@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zasm: Init at 4.2.6
-Date: Tue, 24 Mar 2020 17:34:55 +0000
-Message-ID: <78478.merged.1585071295@nixpkgs.nixlore.dev>
-In-Reply-To: <78478@nixpkgs.nixlore.dev>
-References: <78478@nixpkgs.nixlore.dev>
+Subject: Re: cudatoolkit 10.2 is broken
+Date: Tue, 24 Mar 2020 17:56:01 +0000
+Message-ID: <78431.c603409298@nixpkgs.nixlore.dev>
+In-Reply-To: <78431@nixpkgs.nixlore.dev>
+References: <78431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78478
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78431#issuecomment-603409298
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 033c65289c36bf7d166225abb716cc328569655b.
+I think then GUI applications might still be broken.
