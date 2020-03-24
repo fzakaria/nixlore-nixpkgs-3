@@ -1,15 +1,19 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudatoolkit 10.2 is broken
-Date: Tue, 24 Mar 2020 17:17:16 +0000
-Message-ID: <78431.closed.1585070236@nixpkgs.nixlore.dev>
-In-Reply-To: <78431@nixpkgs.nixlore.dev>
-References: <78431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zasm: Init at 4.2.6
+Date: Tue, 24 Mar 2020 17:34:38 +0000
+Message-ID: <78478.r380544771@nixpkgs.nixlore.dev>
+In-Reply-To: <78478@nixpkgs.nixlore.dev>
+References: <78478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78431
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78478#pullrequestreview-380544771
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Rebased to fix conflict, built and tested, works well :)
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
