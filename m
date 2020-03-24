@@ -1,22 +1,27 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "thelegy" <thelegy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.varint: init at 1.0.2
-Date: Tue, 24 Mar 2020 20:25:27 +0000
-Message-ID: <83197.c603486249@nixpkgs.nixlore.dev>
-In-Reply-To: <83197@nixpkgs.nixlore.dev>
-References: <83197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymumble: init at 0.3.1
+Date: Tue, 24 Mar 2020 20:30:19 +0000
+Message-ID: <83237.rc397441095@nixpkgs.nixlore.dev>
+In-Reply-To: <83237.rc397415285@nixpkgs.nixlore.dev>
+References: <83237@nixpkgs.nixlore.dev> <83237.rc397415285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83197#issuecomment-603486249
-X-GitHub-Login: wd15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83237#discussion_r397441095
+X-GitHub-Login: thelegy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does this package have any tests?
+> diff --git a/pkgs/development/python-modules/pymumble/default.nix b/pkgs/development/python-modules/pymumble/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "azlux";
+> +    repo = "pymumble";
+> +    rev = "1dd6d6d4df2fdef33202f17e2acf3ba9678a5737";
+> +    sha256 = "1r1sch8xrpbzffsb72lhp5xjr3ac3xb599n44vsfmaam3xklz6vz";
+> +  };
+> +
+> +  propagatedBuildInputs = [ opuslib protobuf ];
+> +
 
-Result of `nixpkgs-review pr 83197` [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 package built:
-- python27Packages.varint
-  - python37Packages.varint
-  - python38Packages.varint
+done
