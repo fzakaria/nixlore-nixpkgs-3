@@ -1,57 +1,61 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] Update scaleway-cli to not be pinned to go1.12
-Date: Tue, 24 Mar 2020 00:02:21 +0000
-Message-ID: <83253.patch.a9191189cb8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] Update prometheus-varnish-exporter to not depend on go1.12
+Date: Tue, 24 Mar 2020 00:02:22 +0000
+Message-ID: <83253.patch.bdbf8a175ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <83253@nixpkgs.nixlore.dev>
 References: <83253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/a9191189cb8ec446dd5e72c12cb1b9618ca3afce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/bdbf8a175ae2c28eee008d3c67209cfbe88229eb
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched the version to 1.20
 ---
- pkgs/tools/admin/scaleway-cli/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix           | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/servers/monitoring/prometheus/varnish-exporter.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                         | 6 +-----
+ 2 files changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/admin/scaleway-cli/default.nix b/pkgs/tools/admin/scaleway-cli/default.nix
-index 68c20493d195..f9b608ebc4c6 100644
---- a/pkgs/tools/admin/scaleway-cli/default.nix
-+++ b/pkgs/tools/admin/scaleway-cli/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/servers/monitoring/prometheus/varnish-exporter.nix b/pkgs/servers/monitoring/prometheus/varnish-exporter.nix
+index d77675671950..03656470b92e 100644
+--- a/pkgs/servers/monitoring/prometheus/varnish-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/varnish-exporter.nix
+@@ -2,16 +2,16 @@
  
- buildGoPackage rec{
-   pname = "scaleway-cli";
--  version = "1.17";
-+  version = "1.20";
+ buildGoModule rec {
+   pname = "prometheus_varnish_exporter";
+-  version = "1.5.2";
++  version = "unstable-2020-03-26";
  
-   goPackagePath = "github.com/scaleway/scaleway-cli";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec{
-     owner = "scaleway";
-     repo = "scaleway-cli";
-     rev = "v${version}";
--    sha256 = "0v50wk6q8537880whi6w83dia9y934v0s2xr1z52cn3mrsjghsnd";
-+    sha256 = "14likzp3hl04nq9nmpmh9m5zqjyspy5cyk20dkh03c1nhkd4vcnx";
+   src = fetchFromGitHub {
+     owner = "jonnenauha";
+     repo = "prometheus_varnish_exporter";
+-    rev = version;
+-    sha256 = "0rpabw6a6paavv62f0gzhax9brzcgkly27rhkf0ihw8736gkw8ar";
++    rev = "f0f90fc69723de8b716cda16cb419e8a025130ff";
++    sha256 = "1viiiyvhpr7cnf8ykaaq4fzgg9xvn4hnlhv7cagy3jkjlmz60947";
    };
  
-   meta = with stdenv.lib; {
+-  modSha256 = "0w1zg9jc2466srx9pdckw7rzn7ma4pbd0617b1h98v364wjzgj72";
++  modSha256 = "1vb720axjziiqcba4bdi528r6mc97ci0pfsk0ny50isrkh0s3jzz";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc7d5a2e1a40..c3d6901aa6ff 100644
+index c3d6901aa6ff..0e5e3d66ce8c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -23763,9 +23763,7 @@ in
- 
-   sauerbraten = callPackage ../games/sauerbraten {};
- 
--  scaleway-cli = callPackage ../tools/admin/scaleway-cli {
--    buildGoPackage = buildGo112Package;
+@@ -15973,11 +15973,7 @@ in
+   prometheus-statsd-exporter = callPackage ../servers/monitoring/prometheus/statsd-exporter.nix { };
+   prometheus-surfboard-exporter = callPackage ../servers/monitoring/prometheus/surfboard-exporter.nix { };
+   prometheus-unifi-exporter = callPackage ../servers/monitoring/prometheus/unifi-exporter { };
+-  prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix {
+-    # Version 1.5.1 fails to build with go 1.13 due to test failure
+-    #  FAIL       github.com/jonnenauha/prometheus_varnish_exporter       0.041s
+-    buildGoModule = buildGo112Module;
 -  };
-+  scaleway-cli = callPackage ../tools/admin/scaleway-cli { };
- 
-   scid = callPackage ../games/scid {
-     tcl = tcl-8_5;
++  prometheus-varnish-exporter = callPackage ../servers/monitoring/prometheus/varnish-exporter.nix { };
+   prometheus-jmx-httpserver = callPackage ../servers/monitoring/prometheus/jmx-httpserver.nix {  };
+   prometheus-wireguard-exporter = callPackage ../servers/monitoring/prometheus/wireguard-exporter.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
