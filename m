@@ -1,40 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qgis: 3.10.1 -> 3.10.4
-Date: Tue, 24 Mar 2020 21:19:05 +0000
-Message-ID: <83317.patch.03c63542b16c@nixpkgs.nixlore.dev>
-In-Reply-To: <83317@nixpkgs.nixlore.dev>
-References: <83317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc-8.10.1: rc1 -> final
+Date: Tue, 24 Mar 2020 21:19:16 +0000
+Message-ID: <83316.c603510443@nixpkgs.nixlore.dev>
+In-Reply-To: <83316@nixpkgs.nixlore.dev>
+References: <83316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83317/commits/03c63542b16c12d6e19d8fd7a4608f2d537a0e62
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83316#issuecomment-603510443
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index de436088fa76..80115ab8243e 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -10,7 +10,7 @@ let
-     [ qscintilla-qt5 gdal jinja2 numpy psycopg2
-       chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip owslib six ];
- in mkDerivation rec {
--  version = "3.10.1";
-+  version = "3.10.4";
-   pname = "qgis";
-   name = "${pname}-unwrapped-${version}";
- 
-@@ -18,7 +18,7 @@ in mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "0xq0nnp7zdqaihqvh5rsi1129g23vnk5ijkpxfzaggafgmhf5hgz";
-+    sha256 = "0d1rsgjgnnq6jgms5bgppz8lkh4518nf90fk0qvxajdfi9j4jn12";
-   };
- 
-   passthru = {
+@GrahamcOfBorg build haskell.compiler.ghc8101
