@@ -1,58 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Tue, 24 Mar 2020 19:07:22 +0000
-Message-ID: <83234.rc397395798@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uget: 2.2.2 -> 2.2.3-1
+Date: Tue, 24 Mar 2020 19:08:21 +0000
+Message-ID: <83311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397395798
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83311
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -138,10 +138,43 @@ in buildFHSUserEnv {
-> [...]
-> +      "vsim" "vlog" "vlib"
-> +    ];
-> +  in ''
-> +    mkdir -p $out/share/applications $out/share/icons/128x128
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
-> +    ln -s ${quartus}/licenses/images/dc_quartus_panel_logo.png $out/share/icons/128x128/quartus.png
-> +
-> +    mkdir -p $out/quartus/bin $out/quartus/sopc_builder/bin $out/modelsim_ase/bin
+###### Motivation for this change
 
-Thank you @kwohlfahrt for accepting some of my changes. Personally, what I don't like most in the current way the executables are "installed" is that you create these directories. I can imagine myself a better way to integrate some the executables' names in a nix data type which will integrate nicely to the shell script, but I'm not experienced enough in nix to do it myself. Do you think you could write a shell script that would use something like this:
+Update to version [2.2.3-1](https://sourceforge.net/projects/urlget/files/uget%20%28stable%29/2.2.3/)
 
-```nix
-let
-  executables = {
-    quartus = {
-      sharedPath = "quartus/bin";
-      commands = (map (c: "quartus_${c}") [
-        "asm" "cdb" "cpf" "drc" "eda" "fit" "jbcc" "jli" "map" "pgm" "pow"
-        "sh" "si" "sim" "sta" "stp" "tan"
-      ]) ++ [ "quartus/bin/quartus" ];
-    };
-    qsys = {
-      sharedPath = "quartus/sopc_builder/bin";
-	  commands = map (c: "qsys-${c}") [
-	    "generate" "edit" "script"
-      ];
-	};
-	modelsim = {
-      sharedPath = "modelsim_ase/bin";
-      commands = map (c: "${c}") [
-        "vsim" "vlog" "vlib"
-      ];
-    };
-  };
-in
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-Perhaps?
-
-This will also remove the need to link the directory at the end as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83311
+base-commit: d0cb0cc7c99cdd34426fedb7c354321ebae86505
