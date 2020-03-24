@@ -2,14 +2,14 @@ From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] upgrade vscode extension versions for Scala
 Date: Tue, 24 Mar 2020 19:47:33 +0000
-Message-ID: <82440.c603469049@nixpkgs.nixlore.dev>
+Message-ID: <82440.closed.1585079253@nixpkgs.nixlore.dev>
 In-Reply-To: <82440@nixpkgs.nixlore.dev>
 References: <82440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82440#issuecomment-603469049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82440
 X-GitHub-Login: Zhen-hao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer thanks for your feedback. I will create new PR later.
+Closed without merging.
