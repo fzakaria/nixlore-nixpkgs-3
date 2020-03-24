@@ -1,19 +1,23 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-jira: 8.7.1 - 8.8.0
-Date: Tue, 24 Mar 2020 06:08:32 +0000
-Message-ID: <83218.r380021129@nixpkgs.nixlore.dev>
-In-Reply-To: <83218@nixpkgs.nixlore.dev>
-References: <83218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
+Date: Tue, 24 Mar 2020 06:14:50 +0000
+Message-ID: <83253.rc396921920@nixpkgs.nixlore.dev>
+In-Reply-To: <83253.patch.1f1d99260ff3@nixpkgs.nixlore.dev>
+References: <83253@nixpkgs.nixlore.dev> <83253.patch.1f1d99260ff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83218#pullrequestreview-380021129
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#discussion_r396921920
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+> @@ -9,12 +9,12 @@
+>  with lib;
+>  
+>  let
+> -  version = "3.11.0";
+> +  version = "4.1.0";
 
-I have tested this update with openjdk 11 and everything seems to work correctly.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+:heart_eyes:
