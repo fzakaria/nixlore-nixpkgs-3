@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
-Date: Tue, 24 Mar 2020 21:40:00 +0000
-Message-ID: <83314.c603519170@nixpkgs.nixlore.dev>
-In-Reply-To: <83314@nixpkgs.nixlore.dev>
-References: <83314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qgis: 3.10.1 -> 3.10.4 (+ libs)
+Date: Tue, 24 Mar 2020 21:40:21 +0000
+Message-ID: <83317.rc397478134@nixpkgs.nixlore.dev>
+In-Reply-To: <83317.patch.da164cbba598@nixpkgs.nixlore.dev>
+References: <83317@nixpkgs.nixlore.dev> <83317.patch.da164cbba598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314#issuecomment-603519170
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83317#discussion_r397478134
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you actually run `nix-review`? I tried to verify, but the build of `python38.pkgs.flask_sqlalchemy` failed because of this update.
+> diff --git a/pkgs/development/python-modules/pyproj/001.proj.patch b/pkgs/development/python-modules/pyproj/001.proj.patch
+> @@ -1,47 +1,64 @@
+> [...]
+> ++                fpath = os.path.join(r, f)
+> ++                stat_info = os.stat(fpath)
+> ++                os.chmod(fpath, stat_info.st_mode | stat.S_IWUSR)
+> ++
+> +         try:
+> +             os.remove(os.path.join(str(tmp_data_dir), "ntv2_0.gsb"))
+> +         except OSError:
+> +Seulement dans b/test: .conftest.py.swp
+
+That last line refers to a file which is a `vim` artefact and probably doesn't belong into this patch. (Probably was `git add`ed by mistake.)
