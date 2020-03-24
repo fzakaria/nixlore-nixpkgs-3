@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: keybase-gui 5.3 broken
-Date: Tue, 24 Mar 2020 11:32:05 +0000
-Message-ID: <82930.closed.1585049525@nixpkgs.nixlore.dev>
-In-Reply-To: <82930@nixpkgs.nixlore.dev>
-References: <82930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate.mate-power-manager: 1.24.0 -> 1.24.1
+Date: Tue, 24 Mar 2020 12:39:35 +0000
+Message-ID: <82994.merged.1585053575@nixpkgs.nixlore.dev>
+In-Reply-To: <82994@nixpkgs.nixlore.dev>
+References: <82994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82930
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82994
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 44518a74cc80713f04491df116275bf30f9ae0fb.
