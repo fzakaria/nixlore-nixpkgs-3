@@ -1,36 +1,27 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
-Date: Tue, 24 Mar 2020 21:02:50 +0000
-Message-ID: <83314.patch.85ea2c1c91e1@nixpkgs.nixlore.dev>
-In-Reply-To: <83314@nixpkgs.nixlore.dev>
-References: <83314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rtorrent: add service
+Date: Tue, 24 Mar 2020 21:05:29 +0000
+Message-ID: <83287.rc397460493@nixpkgs.nixlore.dev>
+In-Reply-To: <83287.patch.67178ebe23aa@nixpkgs.nixlore.dev>
+References: <83287@nixpkgs.nixlore.dev> <83287.patch.67178ebe23aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314/commits/85ea2c1c91e1bc0bca861cba1e0f5f44af69a886
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83287#discussion_r397460493
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-babel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +            Restart = "on-failure";
+> +            WorkingDirectory = cfg.dataDir;
+> +            ExecStart="${cfg.package}/bin/rtorrent -n -o system.daemon.set=true -o import=${rtorrentConfigFile}";
+> +          };
+> +        };
+> +      };
+> +
+> +      tmpfiles.rules = [ "d /run/rtorrent 0750 ${cfg.user} ${cfg.group} -" ];
 
-diff --git a/pkgs/development/python-modules/flask-babel/default.nix b/pkgs/development/python-modules/flask-babel/default.nix
-index caaf0a61152b..307b670fa7f1 100644
---- a/pkgs/development/python-modules/flask-babel/default.nix
-+++ b/pkgs/development/python-modules/flask-babel/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "Flask-Babel";
--  version = "0.12.2";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11jwp8vvq1gnm31qh6ihy2h393hy18yn9yjp569g60r0wj1x2sii";
-+    sha256 = "0gmb165vkwv5v7dxsxa2i3zhafns0fh938m2zdcrv4d8z5l099yn";
-   };
- 
-   propagatedBuildInputs = [
+Use `systemd` `RuntimeDirectory` and `RuntimeDirectoryMode` instead please.
