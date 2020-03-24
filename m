@@ -1,30 +1,33 @@
-From: "Aneesh Agrawal" <aneeshusa@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] radicale 1.x: remove aneeshusa as maintainer
-Date: Tue, 24 Mar 2020 05:24:25 +0000
-Message-ID: <83264.patch.e6ffd4c8d19b@nixpkgs.nixlore.dev>
-In-Reply-To: <83264@nixpkgs.nixlore.dev>
-References: <83264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix wingpanel and switchboard
+Date: Tue, 24 Mar 2020 05:29:01 +0000
+Message-ID: <83265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83264/commits/e6ffd4c8d19b2f2775d949debf74073d0af1594d
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83265
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radicale/1.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+See https://hydra.nixos.org/build/115171133/download/1/screen.png and commit messages.
+I'm going to fix my test that should be checking if wingpanel is running (and it's also weird that it doesn't kill the session when wingpanel crashes, perhaps when they replace cerbere completely this will go away)
 
-diff --git a/pkgs/servers/radicale/1.x.nix b/pkgs/servers/radicale/1.x.nix
-index bfc681c921b9..83fa2506800f 100644
---- a/pkgs/servers/radicale/1.x.nix
-+++ b/pkgs/servers/radicale/1.x.nix
-@@ -29,6 +29,6 @@ pythonPackages.buildPythonApplication rec {
-     '';
-     license = licenses.gpl3Plus;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ edwtjo pSub aneeshusa ];
-+    maintainers = with maintainers; [ edwtjo pSub ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83265
+base-commit: 83c0498f70066868fb2db2d839a48a30c58aceb8
