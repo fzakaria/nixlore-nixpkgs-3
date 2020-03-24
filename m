@@ -1,48 +1,34 @@
 From: "unya" <unya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Zoneminder has unpatched absolute paths
-Date: Tue, 24 Mar 2020 03:51:21 +0000
-Message-ID: <83260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zoneminder: Path Fix
+Date: Tue, 24 Mar 2020 03:54:52 +0000
+Message-ID: <83261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83261
 X-GitHub-Login: unya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Zoneminder has unpatched absolute path to `/bin/rm` in the Event handling module. This results in Event files not being deleted
+Event.pm calls /bin/rm by absolute path which was not patched by nixpkgs, due to that zoneminder installs using nixos would not delete events, whether from server or zmaudit.pl
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install zoneminder
-2. Generate few events
-3. Attempt to delete those events
-4. Verify that the files are still on disk
-5. Can be extra-checked by running `zmaudit.pl` under `strace -f -e execve`
+###### Motivation for this change
+Fix for #83260 
 
-**Expected behavior**
-Event files are deleted when requested by ZoneMinder UI or Filters
+###### Things done
 
-**Metadata**
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.17, NixOS, 20.03pre212208.8130f3c1c2b (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03pre212208.8130f3c1c2b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nixpgs.zoneminder
-# a list of nixos modules affected by the problem
-module: services.zoneminder
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83260
+GitHub: https://github.com/NixOS/nixpkgs/pull/83261
+base-commit: 0bfd0187dafe3f597355e6be16b7b9a5f4b90376
