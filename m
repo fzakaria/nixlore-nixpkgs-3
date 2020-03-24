@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] specialisation: replace nesting with named configurations
-Date: Mon, 23 Mar 2020 22:57:32 +0000
-Message-ID: <81848.c602901957@nixpkgs.nixlore.dev>
-In-Reply-To: <81848@nixpkgs.nixlore.dev>
-References: <81848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Gnome 3.36
+Date: Tue, 24 Mar 2020 05:33:48 +0000
+Message-ID: <81626.c603025918@nixpkgs.nixlore.dev>
+In-Reply-To: <81626@nixpkgs.nixlore.dev>
+References: <81626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81848#issuecomment-602901957
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-603025918
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-conflict is this https://github.com/NixOS/nixpkgs/pull/81241
+Since GNOME and Pantheon work, and Hydra is swamped at the moment, I would just merge this into staging and cancel our jobsets.
