@@ -1,45 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdvdread: 6.0.2 -> 6.1.0
-Date: Tue, 24 Mar 2020 15:33:00 +0000
-Message-ID: <83297.patch.0b5a7a2fd4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <83297@nixpkgs.nixlore.dev>
-References: <83297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wofi: 1.1 -> 1.1.2 + fix
+Date: Tue, 24 Mar 2020 15:54:24 +0000
+Message-ID: <83283.r380450583@nixpkgs.nixlore.dev>
+In-Reply-To: <83283@nixpkgs.nixlore.dev>
+References: <83283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83297/commits/0b5a7a2fd4f9750a76593cc30cfebb74b74169fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83283#pullrequestreview-380450583
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdvdread/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libdvdread/default.nix b/pkgs/development/libraries/libdvdread/default.nix
-index 8266e0f0b6d0..c28ca339a65e 100644
---- a/pkgs/development/libraries/libdvdread/default.nix
-+++ b/pkgs/development/libraries/libdvdread/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdvdread";
--  version = "6.0.2";
-+  version = "6.1.0";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/libdvdread/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "1c7yqqn67m3y3n7nfrgrnzz034zjaw5caijbwbfrq89v46ph257r";
-+    sha256 = "033mnhq3mx0qz3z85vw01rz5wzmx5ynadl7q1wm2spvx3ryvs6sh";
-   };
- 
-   buildInputs = [libdvdcss];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://dvdnav.mplayerhq.hu/;
-+    homepage = "http://dvdnav.mplayerhq.hu/";
-     description = "A library for reading DVDs";
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [ stdenv.lib.maintainers.wmertens ];
+Thanks!
+There is a `fetchpatch` function, that normalizes downloaded patches. But I think this is fine for now.
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
