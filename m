@@ -1,34 +1,27 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
-Date: Sun, 22 Mar 2020 00:45:12 +0000
-Message-ID: <76723.c602128260@nixpkgs.nixlore.dev>
-In-Reply-To: <76723@nixpkgs.nixlore.dev>
-References: <76723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grandorgue: init at 0.3.1-r2333
+Date: Tue, 24 Mar 2020 13:08:17 +0000
+Message-ID: <76824.rc397137609@nixpkgs.nixlore.dev>
+In-Reply-To: <76824.patch.5016a7612abd@nixpkgs.nixlore.dev>
+References: <76824@nixpkgs.nixlore.dev> <76824.patch.5016a7612abd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723#issuecomment-602128260
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76824#discussion_r397137609
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the module to use attrsOf instead of lazyAttrsOf as a test on 19.09
+> diff --git a/pkgs/applications/audio/grandorgue/default.nix b/pkgs/applications/audio/grandorgue/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    "-DRTAUDIO_USE_JACK=OFF"
+> +    "-DRTMIDI_USE_JACK=OFF"
+> +  ] ++ lib.optional (!includeDemo) "-DINSTALL_DEMO=OFF";
+> +
+> +  meta = {
+> +    description = "Virtual Pipe Organ Software";
+> +    homepage = "https://sourceforge.net/projects/ourorgan";
+> +    license = stdenv.lib.licenses.gpl2Plus;
 
-```
-hash mismatch in fixed-output derivation '/nix/store/hb3xrk6vzszz87vz6z0sk1zdcjssf0r3-traefik-2.1.6-go-modules':
-  wanted: sha256:1mdzjc9v54b0gc8f97gpdgym1dxhyc1p1qivgfvjraj3vgfc7i5g                          
-  got:    sha256:1chd174wplr0sqyij4z05kpnhs81sd3xc7jjlb2jlxmbnsf9kay5
-```
-
-changing the hash:
-
-```
-build github.com/containous/traefik/v2/internal: cannot load crypto/ed25519: cannot find module providing package crypto/ed25519
-generate.go:5: running "go": exit status 1
-```
-
-~~I dont actually know the difference between lazyAttrsOf and attrsOf semantically, so that could be the reason its failing like it is, in that case disregard this comment.~~
-
-**EDIT:** Package should build anyways, but it doesnt
-
-20.03 should be out soon, Ill try build it ontop of that if (it doesnt get merged into it) when that happens.
+It looks like it is licensed gpl2 only, not gpl2Plus?
