@@ -1,34 +1,38 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghc-8.10.1: rc1 -> final
-Date: Tue, 24 Mar 2020 21:15:54 +0000
-Message-ID: <83316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc-8.10.1: rc1 -> final
+Date: Tue, 24 Mar 2020 21:15:55 +0000
+Message-ID: <83316.patch.56c69014125e@nixpkgs.nixlore.dev>
+In-Reply-To: <83316@nixpkgs.nixlore.dev>
+References: <83316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83316/commits/56c69014125e1151d99a5336f8a57e6a59120c77
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://mail.haskell.org/pipermail/ghc-devs/2020-March/018729.html
-https://mail.haskell.org/pipermail/ghc-devs/2020-March/018730.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83316
-base-commit: 0078c2289e6d1f2e8009c9114b7e50e7c82525ba
+ pkgs/development/compilers/ghc/8.10.1.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
+index bd67fae158af..dba715285b1e 100644
+--- a/pkgs/development/compilers/ghc/8.10.1.nix
++++ b/pkgs/development/compilers/ghc/8.10.1.nix
+@@ -88,12 +88,12 @@ let
+ 
+ in
+ stdenv.mkDerivation (rec {
+-  version = "8.10.0.20200123";
++  version = "8.10.1";
+   name = "${targetPrefix}ghc-${version}";
+ 
+   src = fetchurl {
+-    url = "https://downloads.haskell.org/ghc/8.10.1-rc1/ghc-${version}-src.tar.xz";
+-    sha256 = "162s5g33s918i12qfcqdj5wanc10xg07g5lq3gpm5j7c1v0y1zrf";
++    url = "https://downloads.haskell.org/ghc/8.10.1/ghc-${version}-src.tar.xz";
++    sha256 = "1xgdl6ig5jzli3bg054vfryfkg0y6wggf68g66c32sr67bw0ffsf";
+   };
+ 
+   enableParallelBuilding = true;
