@@ -1,38 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "unya" <unya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earlyoom: 1.3 -> 1.5
-Date: Tue, 24 Mar 2020 03:39:07 +0000
-Message-ID: <83259.patch.1ddbe776c604@nixpkgs.nixlore.dev>
-In-Reply-To: <83259@nixpkgs.nixlore.dev>
-References: <83259@nixpkgs.nixlore.dev>
+Subject: Zoneminder has unpatched absolute paths
+Date: Tue, 24 Mar 2020 03:51:21 +0000
+Message-ID: <83260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83259/commits/1ddbe776c604486a36c6c64b2a4aaeffcc986578
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83260
+X-GitHub-Login: unya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/earlyoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Zoneminder has unpatched absolute path to `/bin/rm` in the Event handling module. This results in Event files not being deleted
 
-diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-index 9725ea66dd43..96283af40d05 100644
---- a/pkgs/os-specific/linux/earlyoom/default.nix
-+++ b/pkgs/os-specific/linux/earlyoom/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "earlyoom-${VERSION}";
-   # This environment variable is read by make to set the build version.
--  VERSION = "1.3";
-+  VERSION = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = "earlyoom";
-     rev = "v${VERSION}";
--    sha256 = "0fwbx0y80nqgkxrc9kf9j3iwa0wbps2jmqir3pgqbc2cj0wjh0lr";
-+    sha256 = "1wcw2lfd9ajachbrjqywkzj9x6zv32gij2r6yap26x1wdd5x7i93";
-   };
- 
-   installPhase = ''
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install zoneminder
+2. Generate few events
+3. Attempt to delete those events
+4. Verify that the files are still on disk
+5. Can be extra-checked by running `zmaudit.pl` under `strace -f -e execve`
+
+**Expected behavior**
+Event files are deleted when requested by ZoneMinder UI or Filters
+
+**Metadata**
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.17, NixOS, 20.03pre212208.8130f3c1c2b (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03pre212208.8130f3c1c2b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: nixpgs.zoneminder
+# a list of nixos modules affected by the problem
+module: services.zoneminder
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83260
