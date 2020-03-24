@@ -1,15 +1,15 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
-Date: Tue, 24 Mar 2020 04:31:26 +0000
-Message-ID: <83253.c603008546@nixpkgs.nixlore.dev>
-In-Reply-To: <83253@nixpkgs.nixlore.dev>
-References: <83253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: move .dll.a* outputs to $lib
+Date: Tue, 24 Mar 2020 04:48:49 +0000
+Message-ID: <83181.c603013057@nixpkgs.nixlore.dev>
+In-Reply-To: <83181@nixpkgs.nixlore.dev>
+References: <83181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#issuecomment-603008546
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83181#issuecomment-603013057
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I got excited, so this PR now completely removes go 1.12 (and almost go1.13)
+This should go to staging, right?
