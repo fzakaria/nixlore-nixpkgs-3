@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Disown some packages
-Date: Tue, 24 Mar 2020 05:43:49 +0000
-Message-ID: <83264.merged.1585028629@nixpkgs.nixlore.dev>
-In-Reply-To: <83264@nixpkgs.nixlore.dev>
-References: <83264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
+Date: Tue, 24 Mar 2020 06:00:21 +0000
+Message-ID: <83241.r380018414@nixpkgs.nixlore.dev>
+In-Reply-To: <83241@nixpkgs.nixlore.dev>
+References: <83241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83264
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#pullrequestreview-380018414
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c0498f70066868fb2db2d839a48a30c58aceb8.
+Approved.
+
+Reviewed-by: danbst <danbst@users.noreply.github.com>
