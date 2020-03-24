@@ -1,25 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airwave: fix VST SDK and Qt plugins
-Date: Tue, 24 Mar 2020 07:43:31 +0000
-Message-ID: <82380.rc396952765@nixpkgs.nixlore.dev>
-In-Reply-To: <82380.rc396952427@nixpkgs.nixlore.dev>
-References: <82380@nixpkgs.nixlore.dev> <82380.rc396952427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: allow unsetting the --buildtype flag
+Date: Tue, 24 Mar 2020 09:47:28 +0000
+Message-ID: <82264.c603136840@nixpkgs.nixlore.dev>
+In-Reply-To: <82264@nixpkgs.nixlore.dev>
+References: <82264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82380#discussion_r396952765
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82264#issuecomment-603136840
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
-> @@ -42,7 +41,7 @@ multiStdenv.mkDerivation {
->  
->    src = airwave-src;
->  
-> -  nativeBuildInputs = [ cmake makeWrapper ];
-> +  nativeBuildInputs = [ cmake makeWrapper qt5.wrapQtAppsHook ];
->  
->    buildInputs = [ file libX11 qt5.qtbase wine-xembed ];
+`@Q` escapes a string for safe interpolation into a bash command.
 
-see https://nixos.org/nixpkgs/manual/#sec-language-qt
+I'm confused by the ‘not a best practice’ comment.  Surely it's actually a sensible default to respect the options the project specifies it should be built with, and only override them if explicitly requested?  Maybe I'm missing something philosophical here.
