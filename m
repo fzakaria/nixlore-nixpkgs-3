@@ -1,19 +1,22 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: Fix StartupWMClass
-Date: Tue, 24 Mar 2020 12:06:35 +0000
-Message-ID: <83274.r380245195@nixpkgs.nixlore.dev>
-In-Reply-To: <83274@nixpkgs.nixlore.dev>
-References: <83274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bump terraform providers
+Date: Tue, 24 Mar 2020 12:06:52 +0000
+Message-ID: <83279.rc397102521@nixpkgs.nixlore.dev>
+In-Reply-To: <83279.patch.9f270c6491db@nixpkgs.nixlore.dev>
+References: <83279@nixpkgs.nixlore.dev> <83279.patch.9f270c6491db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83274#pullrequestreview-380245195
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279#discussion_r397102521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
+> @@ -600,13 +744,13 @@
+>        version = "1.5.0";
+>        sha256  = "0yhv9ahj6ajspgnl2f77gpyd6klq44dyl74lvl10bx6yy56abi2m";
+>      };
+> -  random =
 
-I can't test this change because of the platform. But some searching around does seem to indicate the string should not be quoted. This is not explicitly called out in the [freedesktop specification](https://specifications.freedesktop.org/desktop-entry-spec/1.1/ar01s03.html) but can be read between the lines, all ASCII characters allowed, no info about escaping quotes.
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+it looks like a bunch of providers are missing, mostly the old ones
