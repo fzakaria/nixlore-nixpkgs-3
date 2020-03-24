@@ -1,31 +1,19 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beets: Quote homepage url
-Date: Tue, 24 Mar 2020 22:23:33 +0000
-Message-ID: <83322.patch.9c3be05166c3@nixpkgs.nixlore.dev>
-In-Reply-To: <83322@nixpkgs.nixlore.dev>
-References: <83322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qgis: 3.10.1 -> 3.10.4 (+ libs)
+Date: Tue, 24 Mar 2020 22:29:08 +0000
+Message-ID: <83317.r380742473@nixpkgs.nixlore.dev>
+In-Reply-To: <83317@nixpkgs.nixlore.dev>
+References: <83317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83322/commits/9c3be05166c36aeed3d762941e2f7159b498ace5
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83317#pullrequestreview-380742473
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+:heavy_check_mark: Diff LGTM. :+1:
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index 4234889ac4d0..71ebe7ceb81d 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -264,7 +264,7 @@ in pythonPackages.buildPythonApplication rec {
- 
-   meta = {
-     description = "Music tagger and library organizer";
--    homepage = http://beets.io;
-+    homepage = "http://beets.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ aszlig domenkozar pjones ];
-     platforms = platforms.linux;
+:thinking: I wonder whether `proj: 6.1.1 -> 6.3.1` (currently cbb385a) and `pythonPackages.pyproj: 2.2.2 -> 2.6.0` (currently da164cb) should instead be done in a **single** commit, as one AFAIK cannot bump one without breaking the other.
+
+:hourglass_flowing_sand: I didn't test it, yet.
