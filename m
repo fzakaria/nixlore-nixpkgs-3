@@ -1,33 +1,45 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uget: 2.2.2 -> 2.2.3-1
-Date: Tue, 24 Mar 2020 19:08:21 +0000
-Message-ID: <83311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uget: 2.2.2 -> 2.2.3-1
+Date: Tue, 24 Mar 2020 19:08:22 +0000
+Message-ID: <83311.patch.911acc42f28c@nixpkgs.nixlore.dev>
+In-Reply-To: <83311@nixpkgs.nixlore.dev>
+References: <83311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83311/commits/911acc42f28c261146fd05a800a4762aee6e5cae
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2.2.3-1](https://sourceforge.net/projects/urlget/files/uget%20%28stable%29/2.2.3/)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83311
-base-commit: d0cb0cc7c99cdd34426fedb7c354321ebae86505
+ pkgs/tools/networking/uget/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/uget/default.nix b/pkgs/tools/networking/uget/default.nix
+index b2da1384557d..f8c585c3b252 100644
+--- a/pkgs/tools/networking/uget/default.nix
++++ b/pkgs/tools/networking/uget/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "uget";
+-  version = "2.2.2";
++  version = "2.2.3-1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/urlget/${pname}-${version}.tar.gz";
+-    sha256 = "1hmzk907blgzc1z6wv4zbzqrwad06zfm1rqc3svh5garxw8z7xsw";
++    sha256 = "0jchvgkkphhwp2z7vd4axxr9ns8b6vqc22b2z8a906qm8916wd8i";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+       thinking that it "might be too powerful" because remember power is good
+       and lightweight power is uGet!
+     '';
+-    homepage = http://www.ugetdm.com;
++    homepage = "http://www.ugetdm.com";
+     license = licenses.lgpl21;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ romildo ];
