@@ -1,29 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymumble: init at 0.3.1
-Date: Tue, 24 Mar 2020 01:12:41 +0000
-Message-ID: <83237.rc396849715@nixpkgs.nixlore.dev>
-In-Reply-To: <83237.patch.594506761997@nixpkgs.nixlore.dev>
-References: <83237@nixpkgs.nixlore.dev> <83237.patch.594506761997@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion in Haskell overlays for some packages
+Date: Tue, 24 Mar 2020 01:14:30 +0000
+Message-ID: <83098.c602946932@nixpkgs.nixlore.dev>
+In-Reply-To: <83098@nixpkgs.nixlore.dev>
+References: <83098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83237#discussion_r396849715
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83098#issuecomment-602946932
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymumble/default.nix b/pkgs/development/python-modules/pymumble/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = "pymumble";
-> +    rev = "1dd6d6d4df2fdef33202f17e2acf3ba9678a5737";
-> +    sha256 = "1r1sch8xrpbzffsb72lhp5xjr3ac3xb599n44vsfmaam3xklz6vz";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  meta = with stdenv.lib; {
+@madjar 
 
-```suggestion
-  meta = with lib; {
-```
+> using a different package set doesn't really solve the problem, it just moves it to a different package set (which is less used, so the problem is less likely to trigger)
+
+That is correct.
+
+> An actual solution (that has the benefit of not bringing another ghc) would be to have cabal2nix come from the non-overriden package set. Is such a thing possible?
+
+This is also correct.  And it should be possible, but I don't believe we have any code currently doing something like this.
+
+---------------------------------------
+
+Could you first send a PR just changing `cabal2nix` to come from a different package set (basically anything other than `haskellPackages`)?  I'd like to merge this in as soon as possible so that the chance people run into these infinite recursion issues is lowered.  You could use something like my diff from above.
+
+After we merge that in, if you'd like to come up with a cleaner solution that creates a separate package set specifically for cabal2nix, we could evaluate whether we want to use that here in nixpkgs.
