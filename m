@@ -1,27 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
-Date: Tue, 24 Mar 2020 17:44:41 +0000
-Message-ID: <82342.rc397345174@nixpkgs.nixlore.dev>
-In-Reply-To: <82342.patch.6b23cfe6894a@nixpkgs.nixlore.dev>
-References: <82342@nixpkgs.nixlore.dev> <82342.patch.6b23cfe6894a@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2020 17:45:32 +0000
+Message-ID: <82342.r380553060@nixpkgs.nixlore.dev>
+In-Reply-To: <82342@nixpkgs.nixlore.dev>
+References: <82342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r397345174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#pullrequestreview-380553060
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
-> @@ -173,36 +173,42 @@ stdenv.mkDerivation (filteredArgs // {
-> [...]
-> -    done
-> -
->      runHook postBuild
-> +
-> +    # This needs to be done after postBuild: packages like `cargo` do a pushd/popd in
-> +    # the pre/postBuild-hooks that need to be taken into account before gathering
-> +    # all binaries to install.
-> +    bins=$(find $releaseDir \
+> In general I see nix tests as a quick check to ensure that you didn't compile things terribly wrong. In this case I think that integer overflow checks should be caught by the application developers. Debug assertions are more difficult to categorize as catching build/configuration issues but I think that in general it is worth the time savings to turn them off. The job of nix isn't to check that the code is perfect, but mostly to ensure that we built it correctly.
 
-I see a few issues here: if someone has their own buildPhase, this variable will be undefined (we could check though if it's declared and if not, rerun the `find ...` command). Any further ideas?
+Agreed. See also my comment in discourse: https://discourse.nixos.org/t/speeding-up-rust-app-packaging/6384/8?u=ma27
