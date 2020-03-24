@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Tue, 24 Mar 2020 16:31:40 +0000
-Message-ID: <82920.c603349868@nixpkgs.nixlore.dev>
-In-Reply-To: <82920@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openresty: 1.15.8.2 -> 1.15.8.3
+Date: Tue, 24 Mar 2020 16:37:33 +0000
+Message-ID: <83043.r380493442@nixpkgs.nixlore.dev>
+In-Reply-To: <83043@nixpkgs.nixlore.dev>
+References: <83043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-603349868
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83043#pullrequestreview-380493442
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/package-services-for-schools-covidsupport/6335/1
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
