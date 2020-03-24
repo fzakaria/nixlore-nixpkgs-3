@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fontconfig: 2.12.6 -> 2.13.92
-Date: Mon, 23 Mar 2020 20:03:52 +0000
-Message-ID: <73795.c602826434@nixpkgs.nixlore.dev>
-In-Reply-To: <73795@nixpkgs.nixlore.dev>
-References: <73795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Pantheon use mutter334
+Date: Tue, 24 Mar 2020 07:17:19 +0000
+Message-ID: <73906.c603069390@nixpkgs.nixlore.dev>
+In-Reply-To: <73906@nixpkgs.nixlore.dev>
+References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73795#issuecomment-602826434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#issuecomment-603069390
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will circle back to resyncing this and seeing what we can do with compatibility. In the meantime anyone is free to re-PR the changes.
+Yay, everything seems to be fixed upstream and we just need to port over https://github.com/elementary/gala/pull/754 for https://github.com/elementary/greeter/issues/382. I probably can keep it a 3.34 because in 3.36 there's likely missing components.
