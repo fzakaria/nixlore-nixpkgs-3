@@ -1,21 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: change default keyType to ec256
-Date: Tue, 24 Mar 2020 10:48:09 +0000
-Message-ID: <83121.c603166867@nixpkgs.nixlore.dev>
-In-Reply-To: <83121@nixpkgs.nixlore.dev>
-References: <83121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
+Date: Tue, 24 Mar 2020 10:49:56 +0000
+Message-ID: <83234.r380166255@nixpkgs.nixlore.dev>
+In-Reply-To: <83234@nixpkgs.nixlore.dev>
+References: <83234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83121#issuecomment-603166867
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#pullrequestreview-380166255
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, iOS apps definitely supports TLS ECDSA: [ssllabs.com/ssltest/viewClient.html?name=Apple%20ATS&version=9&platform=iOS%209&key=112](https://www.ssllabs.com/ssltest/viewClient.html?name=Apple%20ATS&version=9&platform=iOS%209&key=112) ([ATS docs](https://developer.apple.com/documentation/bundleresources/information_property_list/nsapptransportsecurity))
-> 
-> Same with Android, going as far back as Android 5: [ssllabs.com/ssltest/viewClient.html?name=Android&version=5.0.0&key=88](https://www.ssllabs.com/ssltest/viewClient.html?name=Android&version=5.0.0&key=88)
-> 
-> @Mic92 I can help look into why it's happening (but would be a better fit for a new issue).
+@kwohlfahrt I'm having trouble adding the downloaded Quartus files to my store:
 
-I think this is just the web browser. In example can you confirm you can connect to a web server using a non-browser application. For me okhttp on Android broke with ec384 ceritificates. Okhttp uses Android's builtin TLS stack for connection. My girlfriends IPhone also failed to connect after upgrading the certificate. The webview of the application itself worked but not the internal http client that connected to the API. I don't think this should be moved to a new issue because the whole point of this PR is finding a default that works reasonable well with current platforms.
+```
+$ nix-prefetch-url --type sha256 file:///home/doron/downloads/quartus/components/cyclone10lp-19.1.0.670.qdz
+warning: dumping very large path (> 256 MiB); this may run out of memory
+[265.7 MiB DL]
+path is '/nix/store/03g98vrzc23nyicb105qj4ml2gvjv5hq-cyclone10lp-19.1.0.670.qdz'
+1ccxq8n20y40y47zddkijcv41w3cddvydddr3m4844q31in3nxha
+```
+
+```
+$ nix-prefetch-url --type sha256 file:///home/doron/downloads/quartus/QuartusLiteSetup-19.1.0.670-linux.run && nix-prefetch-url --type sha256 file:///home/doron/downloads/quartus/ModelSimSetup-19.1.0.670-linux.run
+warning: dumping very large path (> 256 MiB); this may run out of memory
+[2576.5 MiB DL]
+path is '/nix/store/svq7aag9lc5mmbp0rr00qfqwk38hmf3k-QuartusLiteSetup-19.1.0.670-linux.run'
+0wjsrcg3n3wn5i74xdjdcpxzjm92pril2r046ls2n8bjy9gxiy4s
+warning: dumping very large path (> 256 MiB); this may run out of memory
+[998.7 MiB DL]
+path is '/nix/store/0bi68pph1sn7c1dgfg4d4dyvfglds1lv-ModelSimSetup-19.1.0.670-linux.run'
+0j1vfr91jclv88nam2plx68arxmz4g50sqb840i60wqd5b0l3y6r
+```
+
+I also tried `nix-store --add-fixed sha256` for the same files and it didn't work either.
