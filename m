@@ -1,32 +1,65 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkl: 2019.5.281 -> 2020.0.166 (Linux only)
-Date: Tue, 24 Mar 2020 11:30:22 +0000
-Message-ID: <83277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkl: 2019.5.281 -> 2020.0.166 (Linux only)
+Date: Tue, 24 Mar 2020 11:30:23 +0000
+Message-ID: <83277.patch.335e09735236@nixpkgs.nixlore.dev>
+In-Reply-To: <83277@nixpkgs.nixlore.dev>
+References: <83277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83277/commits/335e0973523641cb779667aa2609191b4a273737
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update MKL to its latest version for Linux
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83277
-base-commit: 5f372b12411305a2bdab81a0ede0fa2e938cd85a
+ .../libraries/science/math/mkl/default.nix        | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index 604413c96d8a..82109b4ba342 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -7,17 +7,18 @@ let
+   # Release notes and download URLs are here:
+   # https://registrationcenter.intel.com/en/products/
+   version = "${year}.${spot}.${rel}";
+-  year = "2019";
+ 
+   # Darwin is pinned to 2019.3 because the DMG does not unpack; see here for details:
+   # https://github.com/matthewbauer/undmg/issues/4
+-  spot = if stdenvNoCC.isDarwin then "3" else "5";
+-  rel = if stdenvNoCC.isDarwin then "199" else "281";
++  year = if stdenvNoCC.isDarwin then "2019" else "2020";
++  spot = if stdenvNoCC.isDarwin then "3" else "0";
++  rel = if stdenvNoCC.isDarwin then "199" else "166";
+ 
+   rpm-ver = "${year}.${spot}-${rel}-${year}.${spot}-${rel}";
+ 
+   # Intel openmp uses its own versioning, but shares the spot release patch.
+-  openmp-ver = "19.0.${spot}-${rel}-19.0.${spot}-${rel}";
++  openmp = if stdenvNoCC.isDarwin then "19.0" else "19.1";
++  openmp-ver = "${openmp}.${spot}-${rel}-${openmp}.${spot}-${rel}";
+ 
+ in stdenvNoCC.mkDerivation {
+   pname = "mkl";
+@@ -31,8 +32,8 @@ in stdenvNoCC.mkDerivation {
+       })
+     else
+       (fetchurl {
+-        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/15816/l_mkl_${version}.tgz";
+-        sha256 = "0zkk4rrq7g44acxaxhpd2053r66w169mww6917an0lxhd52fm5cr";
++        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16318/l_mkl_${version}.tgz";
++        sha256 = "1q4ab87qzraksn8mm4117vj7l3sgpdi2qszj7nx122zi7zmjvngn";
+       });
+ 
+   nativeBuildInputs = if stdenvNoCC.isDarwin
+@@ -136,7 +137,7 @@ in stdenvNoCC.mkDerivation {
+       choice of compilers, languages, operating systems, and linking and
+       threading models.
+     '';
+-    homepage = https://software.intel.com/en-us/mkl;
++    homepage = "https://software.intel.com/en-us/mkl";
+     license = licenses.issl;
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = with maintainers; [ bhipple ];
