@@ -1,27 +1,31 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.variants: init at 0.2.0
-Date: Tue, 24 Mar 2020 04:16:40 +0000
-Message-ID: <83200.rc396893961@nixpkgs.nixlore.dev>
-In-Reply-To: <83200.rc396605909@nixpkgs.nixlore.dev>
-References: <83200@nixpkgs.nixlore.dev> <83200.rc396605909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray: 4.22.1 -> 4.23.0
+Date: Tue, 24 Mar 2020 04:22:01 +0000
+Message-ID: <83262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200#discussion_r396893961
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83262
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/variants/default.nix b/pkgs/development/python-modules/variants/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version ;
-> +    sha256 = "511f75b4cf7483c27e4d86d9accf2b5317267900c166d17636beeed118929b90";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    pytestrunner
-> +    setuptools_scm
+###### Motivation for this change
 
-done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83262
+base-commit: 0bfd0187dafe3f597355e6be16b7b9a5f4b90376
