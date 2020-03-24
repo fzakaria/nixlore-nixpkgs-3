@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.03.08 -> 2020.03.24
-Date: Tue, 24 Mar 2020 12:50:01 +0000
-Message-ID: <83244.c603219388@nixpkgs.nixlore.dev>
-In-Reply-To: <83244@nixpkgs.nixlore.dev>
-References: <83244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.22.2 -> 1.22.4
+Date: Tue, 24 Mar 2020 12:54:58 +0000
+Message-ID: <83286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83244#issuecomment-603219388
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83286
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo should we backport this? IIRC youtube-dl releases usually contain fixes for several sites that would be broken otherwise on 20.03 :)
+###### Motivation for this change
+
+I think there are no functional changes, but this will stop it from complaining about an outdated version number.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83286
+base-commit: b79a474044233fca2178e97aeb22bafb4b56ef61
