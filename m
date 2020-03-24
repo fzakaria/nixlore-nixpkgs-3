@@ -1,88 +1,58 @@
 From: "Colin L Rice" <colin@daedrum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] Remove consul dependency on go1.12
-Date: Tue, 24 Mar 2020 00:02:19 +0000
-Message-ID: <83253.patch.f3c7f2facf04@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] Remove go1.12 from perkeep.
+Date: Tue, 24 Mar 2020 00:02:20 +0000
+Message-ID: <83253.patch.ffef281e0463@nixpkgs.nixlore.dev>
 In-Reply-To: <83253@nixpkgs.nixlore.dev>
 References: <83253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/f3c7f2facf0464fb8f954899f1320434e029f605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253/commits/ffef281e04633407f27b912fa959d4d65c215b67
 X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the consul version to 1.7.2 and flipped it to building using
-modules.
+Update the version to the latest unstable on master.
 ---
- pkgs/servers/consul/default.nix | 30 +++++++++++++++++-------------
- pkgs/top-level/all-packages.nix |  6 +-----
- 2 files changed, 18 insertions(+), 18 deletions(-)
+ pkgs/applications/misc/perkeep/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix            | 6 +-----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 8703e76cb713..299ad0bdbcb7 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -1,19 +1,17 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/applications/misc/perkeep/default.nix b/pkgs/applications/misc/perkeep/default.nix
+index 87a6bdf5e53d..5a1e5ba65ded 100644
+--- a/pkgs/applications/misc/perkeep/default.nix
++++ b/pkgs/applications/misc/perkeep/default.nix
+@@ -13,13 +13,13 @@ let
  
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "consul";
-   version = "1.7.2";
-   rev = "v${version}";
+ in buildGoPackage rec {
+   name = "perkeep-${version}";
+-  version = "unstable-2019-07-29";
++  version = "unstable-2020-03-23";
  
--  goPackagePath = "github.com/hashicorp/consul";
--
--  # Note: Currently only release tags are supported, because they have the Consul UI
--  # vendored. See
--  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
--  # If you want to use a non-release commit as `src`, you probably want to improve
--  # this derivation so that it can build the UI's JavaScript from source.
--  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
--  # Or, if you want to patch something that doesn't touch the UI, you may want
-+  # Note: Currently only release tags are supported, because they have the Consul UI	
-+  # vendored. See	
-+  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834	
-+  # If you want to use a non-release commit as `src`, you probably want to improve	
-+  # this derivation so that it can build the UI's JavaScript from source.	
-+  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.	
-+  # Or, if you want to patch something that doesn't touch the UI, you may want	
-   # to apply your changes as patches on top of a release commit.
    src = fetchFromGitHub {
-     owner = "hashicorp";
-@@ -22,8 +20,14 @@ buildGoPackage rec {
-     sha256 = "1q587d8aqfkwg4fymr56fnf038vkxbdqz5yilz96dzny27dhspj4";
+     owner = "perkeep";
+     repo = "perkeep";
+-    rev = "c9f78d02adf9740f3b8d403a1418554293cc9f41";
+-    sha256 = "11rin94pjzg0kvizrq9ss42fjw7wfwx3g1pk8zdlhyfkiwwh2rmg";
++    rev = "c2e31370ddefd86b6112a5d891100ea3382a4254";
++    sha256 = "0jf02k20ms7h60wglcq6dj3vqi9rlfww7db5iplgwznbij70c1i4";
    };
  
--  preBuild = ''
--    buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")
-+  # This corresponds to paths with package main - normally unneeded but consul
-+  # has a split module structure in one repo
-+  subPackages = ["." "connect/certgen"];
-+
-+  modSha256 = "164834gr8a7qvp72ccjpkbbg4h8idrcxvcp1fl7yi59iqsswfr7b";
-+
-+  preBuild = ''	
-+  buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")	
-   '';
- 
-   meta = with stdenv.lib; {
+   goPackagePath = "perkeep.org";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 685fbd626e0f..8aa60de18695 100644
+index 8aa60de18695..cc7d5a2e1a40 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1493,11 +1493,7 @@ in
+@@ -18712,11 +18712,7 @@ in
+     poppler = poppler_0_61;
+   };
  
-   compactor = callPackage ../applications/networking/compactor { };
- 
--  consul = callPackage ../servers/consul {
--    # Version 1.6.0 fails to build with go 1.13 due to broken dependency:
--    #   go/src/github.com/hashicorp/consul/vendor/github.com/envoyproxy/go-control-plane/envoy/type/http_status.pb.go:11:2: code in directory /build/go/src/github.com/hashicorp/consul/vendor/github.com/envoyproxy/protoc-gen-validate/validate expects import "github.com/lyft/protoc-gen-validate/validate"
+-  perkeep = callPackage ../applications/misc/perkeep {
+-    # Revision c9f78d02adf9740f3b8d403a1418554293cc9f41 fails to build with go 1.13 due to a dependency:
+-    #   go: bazil.org/fuse@v0.0.0-20160811212531-371fbbdaa898: Get https://proxy.golang.org/bazil.org/fuse/@v/v0.0.0-20160811212531-371fbbdaa898.mod: dial tcp: lookup proxy.golang.org on [::1]:53: read udp [::1]:36526->[::1]:53: read: connection refused
 -    buildGoPackage = buildGo112Package;
 -  };
-+  consul = callPackage ../servers/consul { };
++  perkeep = callPackage ../applications/misc/perkeep { };
  
-   consul-alerts = callPackage ../servers/monitoring/consul-alerts { };
+   canto-curses = callPackage ../applications/networking/feedreaders/canto-curses { };
  
