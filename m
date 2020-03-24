@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Gnome 3.36
-Date: Tue, 24 Mar 2020 16:11:53 +0000
-Message-ID: <81626.merged.1585066313@nixpkgs.nixlore.dev>
-In-Reply-To: <81626@nixpkgs.nixlore.dev>
-References: <81626@nixpkgs.nixlore.dev>
+Subject: Re: qgnomeplatform requires gsettings-desktop-schemas
+Date: Tue, 24 Mar 2020 17:33:09 +0000
+Message-ID: <81866.c603393641@nixpkgs.nixlore.dev>
+In-Reply-To: <81866@nixpkgs.nixlore.dev>
+References: <81866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81626
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81866#issuecomment-603393641
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 487bd1a0dc6332a91f7e82c394bd1e194a74156d.
+Same issue for me under i3+dmenu
