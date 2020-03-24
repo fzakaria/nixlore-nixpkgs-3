@@ -1,15 +1,19 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Tue, 24 Mar 2020 17:35:31 +0000
-Message-ID: <83234.c603395375@nixpkgs.nixlore.dev>
-In-Reply-To: <83234@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.13 -> 2.4.0
+Date: Tue, 24 Mar 2020 17:53:03 +0000
+Message-ID: <83280.c603407186@nixpkgs.nixlore.dev>
+In-Reply-To: <83280@nixpkgs.nixlore.dev>
+References: <83280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#issuecomment-603395375
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83280#issuecomment-603407186
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed some of the changes, mostly adding the ModelSim executables. I think I explained above why I didn't merge any of the others, but let me know what you think.
+> we can start a convention to put some keyword to commit message, which can warrant users about incoming breaking changes. Candidate words: `BREAKING`, `CAVEAT`, `!!!`, `(breaking)`. Commit message should also describe details.
+> 
+> cc @worldofpeace about idea to add such keyword to commit message, for future benefit of unstable users.
+
+Doesn't Rust do this and have tooling on top of it?
