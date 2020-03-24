@@ -1,15 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
-Date: Tue, 24 Mar 2020 10:52:56 +0000
-Message-ID: <83253.r380193891@nixpkgs.nixlore.dev>
-In-Reply-To: <83253@nixpkgs.nixlore.dev>
-References: <83253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.python-baseconv: init at 1.2.2
+Date: Tue, 24 Mar 2020 10:55:38 +0000
+Message-ID: <83275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#pullrequestreview-380193891
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83275
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I've put in some small requests/comments on Consul.
+###### Motivation for this change
+pythonPackages.python-baseconv: init at 1.2.2
+needed by py-multibase https://github.com/NixOS/nixpkgs/pull/83276
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83275
+base-commit: afb035a32b18e0d128949a5f10c9fb0a304863a7
