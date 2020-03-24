@@ -1,22 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump terraform providers
-Date: Tue, 24 Mar 2020 12:25:46 +0000
-Message-ID: <83279.rc397112882@nixpkgs.nixlore.dev>
-In-Reply-To: <83279.rc397102521@nixpkgs.nixlore.dev>
-References: <83279@nixpkgs.nixlore.dev> <83279.rc397102521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.variants: init at 0.2.0
+Date: Tue, 24 Mar 2020 12:30:23 +0000
+Message-ID: <83200.rc397115354@nixpkgs.nixlore.dev>
+In-Reply-To: <83200.rc396605909@nixpkgs.nixlore.dev>
+References: <83200@nixpkgs.nixlore.dev> <83200.rc396605909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279#discussion_r397112882
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200#discussion_r397115354
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-> @@ -600,13 +744,13 @@
->        version = "1.5.0";
->        sha256  = "0yhv9ahj6ajspgnl2f77gpyd6klq44dyl74lvl10bx6yy56abi2m";
->      };
-> -  random =
+> diff --git a/pkgs/development/python-modules/variants/default.nix b/pkgs/development/python-modules/variants/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version ;
+> +    sha256 = "511f75b4cf7483c27e4d86d9accf2b5317267900c166d17636beeed118929b90";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    pytestrunner
+> +    setuptools_scm
 
-I invoked `hub api --paginate https://api.github.com/orgs/terraform-providers/repos | jq`, and couldn't find `random` etc in there. Is the GitHub API not showing some repos for some reason?
+Is that always true, or just for this package @jonringer?
