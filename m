@@ -1,19 +1,37 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildRustPackage: found duplicate version of package
-Date: Mon, 23 Mar 2020 00:47:28 +0000
-Message-ID: <30742.c602308905@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2020 11:04:21 +0000
+Message-ID: <30742.c603174246@nixpkgs.nixlore.dev>
 In-Reply-To: <30742@nixpkgs.nixlore.dev>
 References: <30742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-602308905
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-603174246
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I posted a shell script a month ago, assuming you didn't try it (the link is now dead). Here is the exact same expression fleshed out to a self-contained default.nix and gisted. It reliably reproduces the error:
+here is a minimally-reproducible version:
+```nix
+{ pkgs ?
+  import <nixpkgs> {
+    config = {};
+    overlays = [];
+  }
+}:
 
-https://gist.github.com/bqv/3209cb2115075797631b8cd33775a40a
+pkgs.rustPlatform.buildRustPackage {
+  pname = "weechat-discord";
+  version = "test";
 
-Suffice to say, trying to buildRustPackage any of the three projects we've mentioned will result in this failure.
+  src = pkgs.fetchFromGitHub {
+    owner = "terminal-discord";
+    repo = "weechat-discord";
+    rev = "e09bac671b14c389f9909d8393ab76a575c5df73";
+    sha256 = "0n1681vn0w2a4zjfmaimbbjsfpc5aflp9rr5w7j3zh1mp87wnxdj";
+  };
+
+  cargoSha256 = "0000000000000000000000000000000000000000000000000000";
+}
+```
