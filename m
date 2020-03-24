@@ -1,30 +1,56 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Tue, 24 Mar 2020 21:48:25 +0000
-Message-ID: <83119.c603522402@nixpkgs.nixlore.dev>
-In-Reply-To: <83119@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Enable swiftshader by default.
+Date: Tue, 24 Mar 2020 21:50:20 +0000
+Message-ID: <83304.c603523166@nixpkgs.nixlore.dev>
+In-Reply-To: <83304@nixpkgs.nixlore.dev>
+References: <83304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-603522402
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83304#issuecomment-603523166
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personal feelings
+Building just completed. The `.so` files are installed as expected:
 
-> Should update.py automatically perform a `vimPlugins: Update` commit if it detects no modification in `vim-plugin-names`? This would simplify this process and the process of adding new plugins for contributors. We'd probably want the script to check if the git status is clean and exit immediately with a warning if it's not. Then the question is whether to hack it with subprocess or add a git python library to the shebang environment. (I would definitely think this is out of scope.)
+```
+Swiftshader files found; installing
+'out/Release/swiftshader/libEGL.so' -> '/nix/store/f5jn1ks26absxldpzz571xbvqbvk77w6-chromium-unwrapped-80.0.3987.132/libexec/chromium/swiftshader/libEGL.so'
+'out/Release/swiftshader/libGLESv2.so' -> '/nix/store/f5jn1ks26absxldpzz571xbvqbvk77w6-chromium-unwrapped-80.0.3987.132/libexec/chromium/swiftshader/libGLESv2.so'
+```
 
-If we had it as part of some CI, then I think it would be important to create a git commit, however, I think it's less surprising to an individual if the changes are put into unstaged instead of a commit. If we did want a git commit, then I think it should be opted-in, such as `update.py --commit`
+As expected, the package is slightly larger (5 MB):
 
-> Should I give up on separating plugin updates from redirection updates? Without this we could reduce the process to one `update.py` invocation without automating git commits.
+```
+$ nix path-info --human-readable -S /nix/store/4fzd30p6mfcmknns20q9qnmgc83psmdx-chromium-80.0.3987.132 /nix/store/b3b9xa5m33800c3hmkn4r9qj2z6j78h7-chromium-80.0.3987.132/bin/chromium
+/nix/store/4fzd30p6mfcmknns20q9qnmgc83psmdx-chromium-80.0.3987.132	 635.8M
+/nix/store/b3b9xa5m33800c3hmkn4r9qj2z6j78h7-chromium-80.0.3987.132	 640.8M
 
-We could do this as another PR
+# ls -lh /nix/store/f5jn1ks26absxldpzz571xbvqbvk77w6-chromium-unwrapped-80.0.3987.132/libexec/chromium/swiftshader/
+total 5.1M
+-r-xr-xr-x 1 root root 414K Jan  1  1970 libEGL.so
+-r-xr-xr-x 1 root root 4.6M Jan  1  1970 libGLESv2.so
+```
 
-> @timokau Can we hold off on deprecation automation and git automation for a separate PR?
+> Could you also test if it works as expected?
 
-Agreed
+@primeos Yes.
 
+It works:
 
-I think it's a big improvement to have the updated repos, I'm fine with merging just those changes, and tackling the automation/git history in another PR
+Launching with `/nix/store/b3b9xa5m33800c3hmkn4r9qj2z6j78h7-chromium-80.0.3987.132/bin/chromium --user-data-dir=$HOME/tmp/chromium-testdir --disable-gpu`, I get
+
+![image](https://user-images.githubusercontent.com/399535/77480100-5b1fac80-6e21-11ea-9335-0dd410ea9acc.png)
+
+![image](https://user-images.githubusercontent.com/399535/77480194-8f936880-6e21-11ea-8114-20ee587d6248.png)
+
+and webgl works but is slow (as Swiftshader software rendering is now in effect).
+
+That is in contrast to current NixOS, where `--disable-gpu` gets us no webgl support at all:
+
+![image](https://user-images.githubusercontent.com/399535/77480298-b8b3f900-6e21-11ea-8475-fe9fa14d44cb.png)
+
+---
+
+I've also checked that it works with full hardware acceleration as usual when `--disable-gpu` is not given.
