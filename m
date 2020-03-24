@@ -1,24 +1,31 @@
-From: "jerengie" <jerengie@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
-Date: Tue, 24 Mar 2020 22:26:17 +0000
-Message-ID: <82346.rc397499180@nixpkgs.nixlore.dev>
-In-Reply-To: <82346.rc397424142@nixpkgs.nixlore.dev>
-References: <82346@nixpkgs.nixlore.dev> <82346.rc397424142@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2020 22:39:27 +0000
+Message-ID: <82346.rc397504464@nixpkgs.nixlore.dev>
+In-Reply-To: <82346.rc391427576@nixpkgs.nixlore.dev>
+References: <82346@nixpkgs.nixlore.dev> <82346.rc391427576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r397499180
-X-GitHub-Login: jerengie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r397504464
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1552,6 +1552,8 @@ in
->  
->    crudini = callPackage ../tools/misc/crudini { };
->  
-> +  crytic-compile = with python3Packages; toPythonApplication crytic-compile;
+> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  propagatedBuildInputs = [ pysha3 setuptools ];
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/crytic-compile \
+> +      --prefix PATH : "${lib.makeBinPath [ solc ]}"
+> +  '';
 
-Thanks for this suggestion.
-To be honest, I have no idea if users would like to install `crytic-compile` in a standalone way.
-But if desired, it is nice to have the opportunity to do so, isn't it?
+because you only wrap the executable, and the python package package has no knowledge of it.
+
+If i had another package which has `propagatedBuildInputs = [ cryptic-compile ];` as a dependenccy, then when I call `$ my_package_exe` and it eventually calls cryptic-compile, which will do something to the effect of `subprocess.check_call("solc" ...)`, then solc won't be present.
+
+If you want the package to do the right thing, you need to patch the call sights inside of only wrapping the entry_points.
