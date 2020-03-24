@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: enable building on aarch64
-Date: Tue, 24 Mar 2020 11:00:57 +0000
-Message-ID: <82728.merged.1585047657@nixpkgs.nixlore.dev>
-In-Reply-To: <82728@nixpkgs.nixlore.dev>
-References: <82728@nixpkgs.nixlore.dev>
+Subject: Re: keybase-gui 5.3 broken
+Date: Tue, 24 Mar 2020 11:26:34 +0000
+Message-ID: <82930.c603184252@nixpkgs.nixlore.dev>
+In-Reply-To: <82930@nixpkgs.nixlore.dev>
+References: <82930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82728
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82930#issuecomment-603184252
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a533068c3e3899361598e9a804487961a91b8747.
+> I can confirm that [v5.3.1](https://github.com/keybase/client/releases/tag/v5.3.1) is working for me again.
+
+PR with that: #83011
