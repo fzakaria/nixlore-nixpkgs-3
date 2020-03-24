@@ -1,33 +1,36 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: 1.3.00.958 -> 1.3.00.5153
-Date: Tue, 24 Mar 2020 09:29:06 +0000
-Message-ID: <83271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: 1.3.00.958 -> 1.3.00.5153
+Date: Tue, 24 Mar 2020 09:29:07 +0000
+Message-ID: <83271.patch.898a3bf00633@nixpkgs.nixlore.dev>
+In-Reply-To: <83271@nixpkgs.nixlore.dev>
+References: <83271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83271/commits/898a3bf0063323d7ce682cd8cae6a74f5adec36d
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release. I have no idea if/where these are announced, but the download link at the [distribution site](https://teams.microsoft.com/downloads) points to this version now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83271
-base-commit: 1484e1acfeee4c5ec039df93282e78ffc0be2236
+ .../networking/instant-messengers/teams/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index ef7e3717f728..63d922ab2994 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+-  version = "1.3.00.958";
++  version = "1.3.00.5153";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
+-    sha256 = "015awxgbwk4j973jnxj7q3i8csx7wnwpwp5g4jlmn7z8fxwy83d5";
++    sha256 = "13c7fmij0gcg6mrjjj2mhs21q7fzdssscwhihzyrmbmj64cd0a69";
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
