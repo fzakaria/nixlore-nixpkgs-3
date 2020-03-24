@@ -1,30 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Tue, 24 Mar 2020 15:04:30 +0000
-Message-ID: <83234.rc397223966@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.patch.088b7d4a7ab6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: Fix StartupWMClass
+Date: Tue, 24 Mar 2020 15:06:03 +0000
+Message-ID: <83274.c603293024@nixpkgs.nixlore.dev>
+In-Reply-To: <83274@nixpkgs.nixlore.dev>
+References: <83274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397223966
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83274#issuecomment-603293024
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -110,10 +138,41 @@ in buildFHSUserEnv {
->      xorg.libXrender
->    ];
->  
-> -  extraInstallCommands = ''
-> +  passthru = {
-> +    inherit quartus;
-
-Usually this is what's done:
-
-```suggestion
-    unwrapped = quartus;
-```
-
-See Neovim's derivation for reference.
+Yeah, quotes are valid characters to use within string values. They are useful for example when passing arguments containing space as part of [`Exec` key](unhttps://specifications.freedesktop.org/desktop-entry-spec/1.1/ar01s06.html).
