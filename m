@@ -1,27 +1,26 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Mon, 23 Mar 2020 22:02:04 +0000
-Message-ID: <65231.rc396783292@nixpkgs.nixlore.dev>
-In-Reply-To: <65231.rc379479187@nixpkgs.nixlore.dev>
-References: <65231@nixpkgs.nixlore.dev> <65231.rc379479187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installShellFiles: init
+Date: Tue, 24 Mar 2020 07:04:18 +0000
+Message-ID: <65211.c603064560@nixpkgs.nixlore.dev>
+In-Reply-To: <65211@nixpkgs.nixlore.dev>
+References: <65211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#discussion_r396783292
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65211#issuecomment-603064560
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -137,6 +138,67 @@ in
-> [...]
-> +              type = with types; uniq (nullOr str);
-> +              description = ''
-> +                Specifies the password hash for the account,
-> +                generated with grub-mkpasswd-pbkdf2.
-> +                This hash will be copied to the Nix store, and will be visible to all local users.
-> +              '';
-> +            };
-> +            password_plaintext_file = mkOption {
+I just ran into this same scenario myself. My thought was to do something like
 
-Changes added. When I get a chance to spin up an VM I'll test everything.
+```
+installShellCompletion \
+  --zsh --exec “$out/bin/kitty + complete setup zsh” \
+  --fish --exec “$out/bin/kitty + complete setup fish” \
+  --bash --exec “$out/bin/kitty + complete setup bash”
+```
+
+but perhaps the stdin approach is better. Note that in both cases we actually need to throw in `--name` flags as well or it won’t know what to actually name the file.
+
+In any case, this should go in a separate issue. If you want to file it that would be great, and please tag me on it.
