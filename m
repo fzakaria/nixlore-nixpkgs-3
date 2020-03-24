@@ -1,32 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: add crypto options
-Date: Mon, 23 Mar 2020 12:37:44 +0000
-Message-ID: <41798.c602564691@nixpkgs.nixlore.dev>
-In-Reply-To: <41798@nixpkgs.nixlore.dev>
-References: <41798@nixpkgs.nixlore.dev>
+Subject: Re: chromium: swiftshader broken, enable_swiftshader has no effect
+Date: Tue, 24 Mar 2020 16:50:48 +0000
+Message-ID: <41918.c603362854@nixpkgs.nixlore.dev>
+In-Reply-To: <41918@nixpkgs.nixlore.dev>
+References: <41918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41798#issuecomment-602564691
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41918#issuecomment-603362854
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Example ssh config after this PR:
-```
-  programs.ssh = {
-    ...
-    macs = [ "hmac-sha2-512-etm@openssh.com" "hmac-sha2-512" ];
-    ciphers = [ "chacha20-poly1305@openssh.com" ];
-    kexAlgorithms = [ "curve25519-sha256@libssh.org" ];
-    ...
-  };
-  
-  services.openssh = {
-    ...
-    macs = [ "hmac-sha2-512-etm@openssh.com" ];
-    ciphers = [ "chacha20-poly1305@openssh.com" ];
-    kexAlgorithms = [ "curve25519-sha256@libssh.org" ];
-    ...
-  };
-```
+> Sounds good to me. Do you want to prepare the PR?
+
+@bendlas Yes. By now I also think that it's a good idea to enable swiftshader by default:
+
+PR #83304
