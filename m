@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Tue, 24 Mar 2020 21:22:11 +0000
-Message-ID: <83301.rc397469020@nixpkgs.nixlore.dev>
-In-Reply-To: <83301.rc397378230@nixpkgs.nixlore.dev>
-References: <83301@nixpkgs.nixlore.dev> <83301.rc397378230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
+Date: Tue, 24 Mar 2020 21:27:39 +0000
+Message-ID: <83314.c603514087@nixpkgs.nixlore.dev>
+In-Reply-To: <83314@nixpkgs.nixlore.dev>
+References: <83314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r397469020
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314#issuecomment-603514087
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +      services = {
-> +
-> +        tuptime = {
-> +          description = "the total uptime service";
-> +          documentation = [ "man:tuptime(1)" ];
-> +          wants = [ "time-sync.target" ];
-> +          wantedBy = [ "multi-user.target" ];
-> +          preStart = "chmod 755 /var/lib/tuptime";
-
-You're looking for `serviceConfig.StateDirectory`.
+@GrahamcOfBorg build python27Packages.flask-babel python37Packages.flask-babel python38Packages.flask-babel
