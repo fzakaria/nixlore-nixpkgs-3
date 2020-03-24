@@ -1,38 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] pythonPackages.azure-mgmt-kusto: 0.5.0 -> 0.7.0
-Date: Tue, 24 Mar 2020 23:10:30 +0000
-Message-ID: <83323.patch.c0cd38e05aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] pythonPackages.azure-mgmt-network: 9.0.0 -> 10.0.0
+Date: Tue, 24 Mar 2020 23:10:31 +0000
+Message-ID: <83323.patch.2b8501d49b8d@nixpkgs.nixlore.dev>
 In-Reply-To: <83323@nixpkgs.nixlore.dev>
 References: <83323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83323/commits/c0cd38e05acaa2f41dddc962f3f3b62c53962433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83323/commits/2b8501d49b8d455ac39aecae2f1d4a3e6cc19a82
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-mgmt-kusto/default.nix | 4 ++--
+ .../development/python-modules/azure-mgmt-network/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-index 53aeff46c585..08a9b6b507ef 100644
---- a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
+index ac99b98f0e5e..00480ac38bc2 100644
+--- a/pkgs/development/python-modules/azure-mgmt-network/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
+@@ -7,13 +7,13 @@
  }:
  
  buildPythonPackage rec {
--  version = "0.5.0";
-+  version = "0.7.0";
-   pname = "azure-mgmt-kusto";
-   disabled = isPy27;
+-  version = "9.0.0";
++  version = "10.0.0";
+   pname = "azure-mgmt-network";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0r6j3yp7ys0zgszqdjm6y90nigsapni4xhfpfgyk5c5qbgdpl93w";
-+    sha256 = "40f8e62db145d31731018b83baf2d1a78b585514c373dd3c095f1f6835d17d23";
      extension = "zip";
+-    sha256 = "12bsdbh37xiz42hvrp8ghszyqkiali3pk50x44f3aip12pgx6kix";
++    sha256 = "3978da4641b3396d4a00c7ddd53d87ece7e7d45b5bc41a157639bdd2f2c5b9b3";
    };
  
+   postInstall = if isPy3k then "" else ''
