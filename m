@@ -1,27 +1,27 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katago: init at 1.3.5
-Date: Tue, 24 Mar 2020 17:29:51 +0000
-Message-ID: <82082.rc397335281@nixpkgs.nixlore.dev>
-In-Reply-To: <82082.rc397315051@nixpkgs.nixlore.dev>
-References: <82082@nixpkgs.nixlore.dev> <82082.rc397315051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] rustPlatform: increase build-speed of `checkPhase` for rust-packages
+Date: Tue, 24 Mar 2020 17:44:41 +0000
+Message-ID: <82342.rc397345174@nixpkgs.nixlore.dev>
+In-Reply-To: <82342.patch.6b23cfe6894a@nixpkgs.nixlore.dev>
+References: <82342@nixpkgs.nixlore.dev> <82342.patch.6b23cfe6894a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#discussion_r397335281
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82342#discussion_r397345174
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/katago/default.nix b/pkgs/games/katago/default.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+> @@ -173,36 +173,42 @@ stdenv.mkDerivation (filteredArgs // {
 > [...]
-> +    export EXTRA_LDFLAGS="-L${linuxPackages.nvidia_x11}/lib"
-> +  '';
+> -    done
+> -
+>      runHook postBuild
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/bin; cp katago $out/bin;
-> +  '' + lib.optionalString cudaSupport ''
-> +    wrapProgram $out/bin/katago \
-> +      --prefix LD_LIBRARY_PATH : "${linuxPackages.nvidia_x11}/lib"
+> +    # This needs to be done after postBuild: packages like `cargo` do a pushd/popd in
+> +    # the pre/postBuild-hooks that need to be taken into account before gathering
+> +    # all binaries to install.
+> +    bins=$(find $releaseDir \
 
-I don't know, I'm also on default. Also the package won't get rebuilt if the drivers are upgraded, so I'm not sure. Maybe this is the recommended way.
+I see a few issues here: if someone has their own buildPhase, this variable will be undefined (we could check though if it's declared and if not, rerun the `find ...` command). Any further ideas?
