@@ -1,29 +1,27 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: 2.3.13 -> 2.4.0
-Date: Tue, 24 Mar 2020 19:31:50 +0000
-Message-ID: <83280.rc397409539@nixpkgs.nixlore.dev>
-In-Reply-To: <83280.patch.14efd6e99978@nixpkgs.nixlore.dev>
-References: <83280@nixpkgs.nixlore.dev> <83280.patch.14efd6e99978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
+Date: Tue, 24 Mar 2020 19:32:11 +0000
+Message-ID: <83119.rc397409722@nixpkgs.nixlore.dev>
+In-Reply-To: <83119.rc396705841@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev> <83119.rc396705841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83280#discussion_r397409539
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r397409722
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -108,6 +108,11 @@
->        <link linkend="opt-security.duosec.integrationKey">security.duosec.integrationKey</link>.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +      The package <package>onedrive</package> needs the end user to reauthorize the client for all the accounts. Details <link xlink:href="https://github.com/abraunegg/onedrive/issues/835">here</link>.
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -386,6 +416,31 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]], outfile: str):
+> [...]
+> +following steps:
+> +    1. Go ahead and commit just the updated expressions as you intended to do:
+> +            git add {output_file}
+> +            git commit -m "vimPlugins: Update"
+> +    2. If any of the plugin names were changed, add the old names as aliases in
+> +    aliases.nix
+> +    3. Make sure the updated {input_file} is still correctly sorted:
+> +            sort -udf ./vim-plugin-names > sorted && mv sorted vim-plugin-names
 
-"here" isn't great context for links.
-
-Can we use something like the following instead?
-```
-Details can be found in onedrive's <link xlink:href="https://github.com/abraunegg/onedrive/issues/835">GitHub issue #835</link>.
-```
+Now that the `--update-rewrite` flag is gone and we're modifying the input file without user input we might as well sort it while we're at it. As @timokau points out it is basically free.
