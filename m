@@ -1,38 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.13.1 -> 0.13.2
-Date: Tue, 24 Mar 2020 23:34:46 +0000
-Message-ID: <83247.c603558957@nixpkgs.nixlore.dev>
-In-Reply-To: <83247@nixpkgs.nixlore.dev>
-References: <83247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] croc: 8.0.3 -> 8.0.4
+Date: Tue, 24 Mar 2020 23:34:47 +0000
+Message-ID: <83324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83247#issuecomment-603558957
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83324
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 11:00 24.03.20, Jon wrote:
-> ```
-> [5 built (2 failed), 43 copied (2027.9 MiB), 1152.9 MiB DL]
-> error: build of '/nix/store/8p4299inv57nma311vyw4b9jf8jy8pxa-env.drv' failed
-> https://github.com/NixOS/nixpkgs/pull/83247
-> 5 package failed to build:
-> adoptopenjdk-icedtea-web firefox-esr-68-unwrapped xulrunner mozplugger slimerjs
-> 
-> 2 package built:
-> rust-cbindgen thunderbird
-> ```
+https://github.com/schollz/croc/releases/tag/v8.0.4
 
-That firefox package actually compiled for me. Do you have a build log?
-Maybe you did run out of space in the temporary build dir?
+###### Motivation for this change
 
-Also I managed to build all these 5 that failed for you:
+###### Things done
 
-> /nix/store/lvk8g3488pamv7zmfd0d00hmncrwx9vy-adoptopenjdk-icedtea-web-1.8.3
-> /nix/store/ad3v1cjhbxdwzncak8g62z4cy2glm7m2-firefox-esr-unwrapped-68.6.0esr
-> /nix/store/n5bncnlq8m7qf5j6r9a7064k2fkxd89c-firefox-unwrapped-74.0
-> /nix/store/pim6v44qr10y0xvcadf7ygxbxhpw4ppw-mozplugger-2.1.6
-> /nix/store/88japdinxfqasm06p7358xjk43g32sjb-slimerjs-1.0.0
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(xulrunner builds firefox 74)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83324
+base-commit: b3c2908825233ffe5381f91d5f6733316c8ce1be
