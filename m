@@ -1,27 +1,33 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Tue, 24 Mar 2020 18:37:19 +0000
-Message-ID: <83301.rc397378230@nixpkgs.nixlore.dev>
-In-Reply-To: <83301.patch.b29d48acfb9d@nixpkgs.nixlore.dev>
-References: <83301@nixpkgs.nixlore.dev> <83301.patch.b29d48acfb9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/quorum: init
+Date: Tue, 24 Mar 2020 18:39:31 +0000
+Message-ID: <83309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r397378230
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +      services = {
-> +
-> +        tuptime = {
-> +          description = "the total uptime service";
-> +          documentation = [ "man:tuptime(1)" ];
-> +          wants = [ "time-sync.target" ];
-> +          wantedBy = [ "multi-user.target" ];
-> +          preStart = "chmod 755 /var/lib/tuptime";
+###### Motivation for this change
 
-Perhaps this (`preStart`) should be a `mkdir -p -m 755` in a wrapper for the executable instead?
+Service for the ```quorum``` private blockchain.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83309
+base-commit: 728188794e6ce021948697c967318934907d67fa
