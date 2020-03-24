@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/mysql: fix service so it works with mysql80 package [20.03 backport]
-Date: Tue, 24 Mar 2020 01:08:34 +0000
-Message-ID: <83254.c602944016@nixpkgs.nixlore.dev>
-In-Reply-To: <83254@nixpkgs.nixlore.dev>
-References: <83254@nixpkgs.nixlore.dev>
+Date: Tue, 24 Mar 2020 01:10:28 +0000
+Message-ID: <83254.rc396849130@nixpkgs.nixlore.dev>
+In-Reply-To: <83254.rc396848429@nixpkgs.nixlore.dev>
+References: <83254@nixpkgs.nixlore.dev> <83254.rc396848429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83254#issuecomment-602944016
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83254#discussion_r396849130
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol, this is a cherry-pick. Didn't realize this right away (probably should read closer).
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -307,9 +299,14 @@ in
+> [...]
+> +            touch /tmp/mysql_init
+> +          fi
+> +        '' else ''
+>            if ! test -e ${cfg.dataDir}/mysql; then
+> -            ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
+> +            ${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} --initialize-insecure
+>              touch /tmp/mysql_init
+>            fi
+
+As time goes by `mariadb` and `mysql` drift further apart so I figured in this case maybe just keep it separate in case there is more divergence... but yeah maybe it was a bit much and a bit premature.
