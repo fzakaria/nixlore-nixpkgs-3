@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigbluebutton: init at 2.2.2
-Date: Tue, 24 Mar 2020 16:31:41 +0000
-Message-ID: <83072.c603349882@nixpkgs.nixlore.dev>
-In-Reply-To: <83072@nixpkgs.nixlore.dev>
-References: <83072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.6 -> 9.0.7
+Date: Tue, 24 Mar 2020 16:32:30 +0000
+Message-ID: <83300.c603350426@nixpkgs.nixlore.dev>
+In-Reply-To: <83300@nixpkgs.nixlore.dev>
+References: <83300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83072#issuecomment-603349882
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83300#issuecomment-603350426
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/package-services-for-schools-covidsupport/6335/1
+Oh, it seems I accidentally named the branch `torbrowser-1.0.7`, not `torbrowser-9.0.7`, my bad.
+Maybe the merging commit can correct this mistake.
