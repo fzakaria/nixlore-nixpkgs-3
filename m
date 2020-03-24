@@ -1,27 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Tue, 24 Mar 2020 20:01:21 +0000
-Message-ID: <83119.rc397425637@nixpkgs.nixlore.dev>
-In-Reply-To: <83119.rc396702881@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev> <83119.rc396702881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.3.13 -> 2.4.0
+Date: Tue, 24 Mar 2020 20:02:11 +0000
+Message-ID: <83280.r380633540@nixpkgs.nixlore.dev>
+In-Reply-To: <83280@nixpkgs.nixlore.dev>
+References: <83280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#discussion_r397425637
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83280#pullrequestreview-380633540
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -111,6 +118,22 @@ def latest_commit(self) -> Tuple[str, datetime]:
-> [...]
-> +    def check_for_redirect(self, url: str, req: http.client.HTTPResponse):
-> +        response_url = req.geturl()
-> +        if url != response_url:
-> +            new_owner, new_name = (
-> +                urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
-> +            )
-> +            end_line = f" as {self.alias}\n" if self.alias else "\n"
-> +            plugin_line = "{owner}/{name}" + end_line
-
-Done
+Builds and runs fine for me, reported same data to sync as previous version after successful `--logout` and re-auth.
