@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.wingpanel-with-indicators: fix wrapping
-Date: Tue, 24 Mar 2020 05:29:02 +0000
-Message-ID: <83265.patch.db41c787f4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.switchboard-with-plugs: fix wrapping
+Date: Tue, 24 Mar 2020 05:29:03 +0000
+Message-ID: <83265.patch.a9e7e9331152@nixpkgs.nixlore.dev>
 In-Reply-To: <83265@nixpkgs.nixlore.dev>
 References: <83265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83265/commits/db41c787f4ad85a29b291c544a843c829f123131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83265/commits/a9e7e9331152c7528155038c634201a5e1c5fc67
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,60 +19,61 @@ of just running that in postBuild it's more future proof to make this
 use stdenv.mkDerivation because we want to mess around with the
 generic builder.
 ---
- .../pantheon/desktop/wingpanel/wrapper.nix    | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+ .../pantheon/apps/switchboard/wrapper.nix     | 38 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix b/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
-index 596ee816f891..ca887d45dc39 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel/wrapper.nix
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+index cc6b37095fdb..67f4105ff3d1 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
 @@ -1,7 +1,8 @@
- { lib
- , wrapGAppsHook
+ { wrapGAppsHook
  , glib
+ , lib
 -, symlinkJoin
 +, stdenv
 +, xorg
- , wingpanel
- , wingpanelIndicators
- , switchboard-with-plugs
-@@ -15,30 +16,44 @@ let
-     if indicators == null then wingpanelIndicators
-     else indicators ++ (lib.optionals useDefaultIndicators wingpanelIndicators);
+ , switchboard
+ , switchboardPlugs
+ , plugs
+@@ -14,26 +15,45 @@ let
+     if plugs == null then switchboardPlugs
+     else plugs ++ (lib.optionals useDefaultPlugs switchboardPlugs);
  in
 -symlinkJoin {
 +stdenv.mkDerivation rec {
-   name = "${wingpanel.name}-with-indicators";
+   name = "${switchboard.name}-with-plugs";
  
 +  src = null;
 +
    paths = [
-     wingpanel
-   ] ++ selectedIndicators;
+     switchboard
+   ] ++ selectedPlugs;
  
 -  buildInputs = [
+-    wrapGAppsHook
 +  passAsFile = [ "paths" ];
 +
 +  nativeBuildInputs = [
      glib
-     wrapGAppsHook
--  ] ++ (lib.forEach selectedIndicators (x: x.buildInputs))
+-  ] ++ (lib.forEach selectedPlugs (x: x.buildInputs))
++    wrapGAppsHook
 +  ];
 +
-+  buildInputs = lib.forEach selectedIndicators (x: x.buildInputs)
-     ++ selectedIndicators;
++  buildInputs = lib.forEach selectedPlugs (x: x.buildInputs)
+     ++ selectedPlugs;
  
--  # We have to set SWITCHBOARD_PLUGS_PATH because wingpanel-applications-menu
--  # has a plugin to search switchboard settings
 -  postBuild = ''
 -    make_glib_find_gsettings_schemas
 +  dontUnpack = true;
 +  dontConfigure = true;
 +  dontBuild = true;
-+
+ 
+-    gappsWrapperArgs+=(--set SWITCHBOARD_PLUGS_PATH "$out/lib/switchboard")
 +  preferLocalBuild = true;
 +  allowSubstitutes = false;
  
+-    wrapGAppsHook
 +  installPhase = ''
 +    mkdir -p $out
 +    for i in $(cat $pathsPath); do
@@ -81,12 +82,11 @@ index 596ee816f891..ca887d45dc39 100644
 +  '';
 +
 +  preFixup = ''
-     gappsWrapperArgs+=(
-       --set WINGPANEL_INDICATORS_PATH "$out/lib/wingpanel"
-       --set SWITCHBOARD_PLUGS_PATH "${switchboard-with-plugs}/lib/switchboard"
-     )
--
--    wrapGAppsHook
++    gappsWrapperArgs+=(
++      --set SWITCHBOARD_PLUGS_PATH "$out/lib/switchboard"
++    )
    '';
  
-   inherit (wingpanel) meta;
+   inherit (switchboard) meta;
+ }
++
