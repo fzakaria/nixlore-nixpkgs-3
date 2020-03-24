@@ -1,45 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libbluray: 1.1.2 -> 1.2.0
-Date: Tue, 24 Mar 2020 13:31:54 +0000
-Message-ID: <83289.patch.22cc93c7e1f1@nixpkgs.nixlore.dev>
-In-Reply-To: <83289@nixpkgs.nixlore.dev>
-References: <83289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
+Date: Tue, 24 Mar 2020 13:33:04 +0000
+Message-ID: <83234.c603241026@nixpkgs.nixlore.dev>
+In-Reply-To: <83234@nixpkgs.nixlore.dev>
+References: <83234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83289/commits/22cc93c7e1f1b6eda5c5531c6374a9bea56677e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#issuecomment-603241026
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbluray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Unfortunately, I don't think it is possible to just add extra things to the end of the standard message, you have to replace it entirely, and copy/pasting the bulk of the message from trivial-builders.nix strikes me as a bit of a smell.
 
-diff --git a/pkgs/development/libraries/libbluray/default.nix b/pkgs/development/libraries/libbluray/default.nix
-index daa349ca6309..b66e3fd28e73 100644
---- a/pkgs/development/libraries/libbluray/default.nix
-+++ b/pkgs/development/libraries/libbluray/default.nix
-@@ -19,11 +19,11 @@ assert withFonts -> freetype != null;
- 
- stdenv.mkDerivation rec {
-   pname = "libbluray";
--  version  = "1.1.2";
-+  version  = "1.2.0";
- 
-   src = fetchurl {
-     url = "http://get.videolan.org/libbluray/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0hhbgkm11fw4pwbrklm76aiy54r6d7hk06yhl2fxq05i74i4bpd3";
-+    sha256 = "04bcd53ml0zn8b4f9r1grs0yy20rcirji1v3pxzaf4i5zl3flhfd";
-   };
- 
-   patches = optional withJava ./BDJ-JARFILE-path.patch;
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-                  ;
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.videolan.org/developers/libbluray.html;
-+    homepage = "http://www.videolan.org/developers/libbluray.html";
-     description = "Library to access Blu-Ray disks for video playback";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ abbradar ];
+I see. Perhaps then it'd be nice to document that in the packages' notes, as in here: https://nixos.org/nixpkgs/manual/#sec-weechat and here: https://github.com/NixOS/nixpkgs/pull/77347/files#diff-f03a8f501d730eba83102a6be17115cb .. But don't feel I'm pressing you on this @kwohlfahrt - Nixpkgs has never been the best distro in terms of documentation :).
+
+As for the rest of the improvements here @kwohlfahrt, I have some comments but overall, it seems you've done spectacular job :clap:. I have 1 question though before I'll give a full review:
+
+~~Where does the file `$out/bin/quartus-prime-lite` which has this content:~~
+```
+#! /nix/store/8gy2bmpz3qawxr3g8hqhfgkf32wb0wfl-bash-4.4-p23/bin/bash
+exec /nix/store/aj1k6hxh2pkcp785kaa088a5sf2j4i42-chrootenv/bin/chrootenv /nix/store/d8444db34caddd5vw93z4rm306bkrlvy-quartus-prime-lite-init "$(pwd)" "$@"
+```
+~~Comes from?~~  I think got it - it's what comes out of whatever's in `runScript`.
+
+On a different topic, as for the modelsim executables, there are many:
+```
+drill           mc2_util        qhmake          sccom           vcom            verror          vmap            wlf2vcd
+dumplog64       qhcvt           qhmap           scgenmod        vcover          vgencomp        vopt            wlfman
+hm_entity       qhdel           qhsim           sdfcom          vdbg            vhencrypt       vovl            wlfrecover
+jobspy          qhdir           qverilog        sm_entity       vdel            vlib            vrun            xml2ucdb
+mc2com          qhgencomp       qvhcom          triage          vdir            vlog            vsim
+mc2perfanalyze  qhlib           qvlcom          vcd2wlf         vencrypt        vmake           wlf2log
+```
+There are so many of them... Anyway, I've managed to find only this reference documenting them: https://www.intel.com/content/www/us/en/programmable/documentation/jeb1529967983176.html#mwh1410471006061 .
