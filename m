@@ -1,17 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Protonvpn ng update 2.2.0 to 2.2.2
-Date: Wed, 25 Mar 2020 00:43:20 +0000
-Message-ID: <81735.r380791444@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 00:44:56 +0000
+Message-ID: <81735.c603578292@nixpkgs.nixlore.dev>
 In-Reply-To: <81735@nixpkgs.nixlore.dev>
 References: <81735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81735#pullrequestreview-380791444
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81735#issuecomment-603578292
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bhipple Done! I will backport the commit to the 20.03 and 19.09! :D
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Thank you
