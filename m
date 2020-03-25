@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 12.8.6 -> 12.8.7
-Date: Wed, 25 Mar 2020 10:26:56 +0000
-Message-ID: <82838.c603762019@nixpkgs.nixlore.dev>
-In-Reply-To: <82838@nixpkgs.nixlore.dev>
-References: <82838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailscale: init at 0.97-0 [backport 19.09]
+Date: Wed, 25 Mar 2020 11:37:48 +0000
+Message-ID: <82831.c603792174@nixpkgs.nixlore.dev>
+In-Reply-To: <82831@nixpkgs.nixlore.dev>
+References: <82831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82838#issuecomment-603762019
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82831#issuecomment-603792174
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure!
+Are you afraid that some packages might break because of the binary metadata change? Sounds like a reasonably small chance to me.
+
+Can code actually use / branch on that metadata?
