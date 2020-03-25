@@ -1,19 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwyddion: 2.48 -> 2.55 (and add options)
-Date: Wed, 25 Mar 2020 09:21:01 +0000
-Message-ID: <83114.c603732697@nixpkgs.nixlore.dev>
-In-Reply-To: <83114@nixpkgs.nixlore.dev>
-References: <83114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainloop: 1.13.0 -> 1.14.0
+Date: Wed, 25 Mar 2020 09:21:41 +0000
+Message-ID: <83344.merged.1585128101@nixpkgs.nixlore.dev>
+In-Reply-To: <83344@nixpkgs.nixlore.dev>
+References: <83344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83114#issuecomment-603732697
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83344
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I does work, and TIL it's actually how Python packages are meant to be used:
-
-https://nixos.org/nixpkgs/manual/#installing-python-and-packages
-
-About OSX, I don't know how pygtk works there.
+Merged into master as 997a6295fc4044723fb4877f5e367871da336993.
