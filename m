@@ -1,15 +1,17 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo edit: 0.5.0 -> 0.6.0
-Date: Wed, 25 Mar 2020 11:39:04 +0000
-Message-ID: <83070.c603792692@nixpkgs.nixlore.dev>
-In-Reply-To: <83070@nixpkgs.nixlore.dev>
-References: <83070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] gitlab: 12.8.6 -> 12.8.7 (#82838)
+Date: Wed, 25 Mar 2020 11:48:41 +0000
+Message-ID: <83353.r381074875@nixpkgs.nixlore.dev>
+In-Reply-To: <83353@nixpkgs.nixlore.dev>
+References: <83353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83070#issuecomment-603792692
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83353#pullrequestreview-381074875
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @bhipple should be good to merge
+Approved.
+
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
