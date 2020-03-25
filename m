@@ -1,27 +1,31 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Wed, 25 Mar 2020 08:49:51 +0000
-Message-ID: <83234.rc397689918@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.rc397395798@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.rc397395798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechatScripts.wee-slack: 2.4.0 -> 2.5.0
+Date: Wed, 25 Mar 2020 08:55:54 +0000
+Message-ID: <83347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397689918
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83347
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -138,10 +138,43 @@ in buildFHSUserEnv {
-> [...]
-> +      "vsim" "vlog" "vlib"
-> +    ];
-> +  in ''
-> +    mkdir -p $out/share/applications $out/share/icons/128x128
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
-> +    ln -s ${quartus}/licenses/images/dc_quartus_panel_logo.png $out/share/icons/128x128/quartus.png
-> +
-> +    mkdir -p $out/quartus/bin $out/quartus/sopc_builder/bin $out/modelsim_ase/bin
+###### Motivation for this change
 
-They still need to go through `runScript`, because that sets up the environment with `/lib` & friends mounted in the expected place if that's what you meant?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83347
+base-commit: 01914e619f466d93d91ab6e563b17b9357f4a63a
