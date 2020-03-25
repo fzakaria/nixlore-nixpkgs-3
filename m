@@ -1,27 +1,23 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quorum: init
-Date: Wed, 25 Mar 2020 20:41:14 +0000
-Message-ID: <83309.rc398155157@nixpkgs.nixlore.dev>
-In-Reply-To: <83309.rc398082192@nixpkgs.nixlore.dev>
-References: <83309@nixpkgs.nixlore.dev> <83309.rc398082192@nixpkgs.nixlore.dev>
+Subject: Package request: cwtch.im
+Date: Wed, 25 Mar 2020 20:52:08 +0000
+Message-ID: <83376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r398155157
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83376
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/quorum.nix b/nixos/modules/services/networking/quorum.nix
-> @@ -0,0 +1,202 @@
-> [...]
-> +    services.quorum = {
-> +      enable = mkEnableOption "Bitcoin daemon";
-> +
-> +      dataDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/lib/quorum";
-> +        description = "The data directory for quorum.";
-> +      };
+**Project description**
+Cwtch is a private messenger originally based on [Ricochet](https://github.com/ricochet-im/ricochet) but now featuring group chats, offline messages, and many other improvements. 
 
-I will look into it tomorrow, but probably will leave it as up to the end user to bind mount if needed.
+**Metadata**
+* homepage URL: https://cwtch.im/
+* source URL: https://git.openprivacy.ca/cwtch.im/ui (client); https://git.openprivacy.ca/cwtch.im/cwtch (server)
+* license: mit
+* platforms: linux, android, windows ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83376
