@@ -1,22 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
-Date: Wed, 25 Mar 2020 21:42:11 +0000
-Message-ID: <82353.rc398188063@nixpkgs.nixlore.dev>
-In-Reply-To: <82353.rc398171077@nixpkgs.nixlore.dev>
-References: <82353@nixpkgs.nixlore.dev> <82353.rc398171077@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 21:42:37 +0000
+Message-ID: <82353.r381558510@nixpkgs.nixlore.dev>
+In-Reply-To: <82353@nixpkgs.nixlore.dev>
+References: <82353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#discussion_r398188063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353#pullrequestreview-381558510
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5356,7 +5356,8 @@ in
->  
->    grocy = callPackage ../servers/grocy { };
->  
-> -  nextcloud = callPackage ../servers/nextcloud { };
+Approved.
 
-Awesome
+I approve of the backport to 20.03
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
