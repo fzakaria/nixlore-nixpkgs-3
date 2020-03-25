@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
-Date: Wed, 25 Mar 2020 14:52:30 +0000
-Message-ID: <83359.c603884985@nixpkgs.nixlore.dev>
-In-Reply-To: <83359@nixpkgs.nixlore.dev>
-References: <83359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: 2.15.4 -> 2.16.2
+Date: Wed, 25 Mar 2020 14:56:06 +0000
+Message-ID: <83356.merged.1585148166@nixpkgs.nixlore.dev>
+In-Reply-To: <83356@nixpkgs.nixlore.dev>
+References: <83356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#issuecomment-603884985
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83356
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just if you had any comments about how `cvxpy` is integrated here.
+Merged into master as 25acc530682e9882838dbdf6346d0ea9c0aedb50.
