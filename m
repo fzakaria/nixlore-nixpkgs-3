@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
-Date: Wed, 25 Mar 2020 01:54:09 +0000
-Message-ID: <83245.rc397565531@nixpkgs.nixlore.dev>
-In-Reply-To: <83245.rc396830504@nixpkgs.nixlore.dev>
-References: <83245@nixpkgs.nixlore.dev> <83245.rc396830504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rage: 0.3.0 -> 0.4.0
+Date: Wed, 25 Mar 2020 01:55:53 +0000
+Message-ID: <83335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#discussion_r397565531
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83335
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch b/pkgs/development/libraries/qgnomeplatform/hardcode-gsettings.patch
-> @@ -0,0 +1,33 @@
-> [...]
-> +     , m_usePortal(checkUsePortalSupport())
-> +-    , m_gnomeDesktopSettings(g_settings_new("org.gnome.desktop.wm.preferences"))
-> +-    , m_settings(g_settings_new("org.gnome.desktop.interface"))
-> ++    , m_schema_source(g_settings_schema_source_new_from_directory("@gds_gsettings_path@", g_settings_schema_source_get_default(), true, NULL))
-> ++    , m_gnomeDesktopSchema(g_settings_schema_source_lookup(m_schema_source, "org.gnome.desktop.wm.preferences", false))
-> ++    , m_gnomeDesktopSettings(g_settings_new_full(m_gnomeDesktopSchema, NULL, NULL))
-> ++    , m_settingsSchema(g_settings_schema_source_lookup(m_schema_source, "org.gnome.desktop.interface", false))
-> ++    , m_settings(g_settings_new_full(m_settingsSchema, NULL, NULL))
 
-Opened https://github.com/FedoraQt/QGnomePlatform/pull/57
+###### Motivation for this change
+Changelog: https://github.com/str4d/rage/releases/tag/v0.4.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83335
+base-commit: b0de374f6aa60ad110371f35958fd39c22f82387
