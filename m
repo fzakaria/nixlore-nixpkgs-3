@@ -1,23 +1,17 @@
 From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
-Date: Wed, 25 Mar 2020 19:47:30 +0000
-Message-ID: <83219.rc398125076@nixpkgs.nixlore.dev>
-In-Reply-To: <83219.patch.9adb9f65950c@nixpkgs.nixlore.dev>
-References: <83219@nixpkgs.nixlore.dev> <83219.patch.9adb9f65950c@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 19:50:29 +0000
+Message-ID: <83219.r381480031@nixpkgs.nixlore.dev>
+In-Reply-To: <83219@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#discussion_r398125076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#pullrequestreview-381480031
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm2/default.nix b/pkgs/applications/networking/cluster/helm2/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles, Security }:
-> +
-> +buildGoModule rec {
-> +  pname = "helm";
-> +  version = "2.16.3";
+Changes requested.
 
-Could you please update it to 2.16.4 as it was released few days ago - https://github.com/helm/helm/releases/tag/v2.16.4
+IMO it makes sense to have helm2 supported in addition to helm3 as helm2 is still looks more popular and many people using it.
