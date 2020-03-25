@@ -1,87 +1,34 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildRustCrateTests: add regression test for link order
-Date: Wed, 25 Mar 2020 21:41:25 +0000
-Message-ID: <83379.patch.2f7fb1c49732@nixpkgs.nixlore.dev>
-In-Reply-To: <83379@nixpkgs.nixlore.dev>
-References: <83379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: add blp linking to bloop
+Date: Wed, 25 Mar 2020 21:41:50 +0000
+Message-ID: <83361.c604102978@nixpkgs.nixlore.dev>
+In-Reply-To: <83361@nixpkgs.nixlore.dev>
+References: <83361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83379/commits/2f7fb1c49732105c8937b66b7d92402c04546073
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83361#issuecomment-604102978
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rust/build-rust-crate/test/default.nix    | 54 ++++++++++++++++++-
- 1 file changed, 53 insertions(+), 1 deletion(-)
+So the weird thing here is that bloop, when using the default install method, does not seem to create a blp executable file.
 
-diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
-index f24583c41fcb..2251a1b40f2e 100644
---- a/pkgs/build-support/rust/build-rust-crate/test/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildRustCrate, runCommand, writeTextFile, symlinkJoin, callPackage, releaseTools }:
-+{ lib, buildRustCrate, runCommand, runCommandCC, writeTextFile, symlinkJoin, callPackage, releaseTools }:
- let
-   mkCrate = args: let
-     p = {
-@@ -258,6 +258,58 @@ let
-           ];
-         };
-       };
-+      # Regression test for https://github.com/NixOS/nixpkgs/pull/83379
-+      # link flag order should be preserved
-+      linkOrder = {
-+        src = symlinkJoin {
-+          name = "buildrs-out-dir-overlay";
-+          paths = [
-+            (mkFile "build.rs" ''
-+              fn main() {
-+                // in the other order, linkage will fail
-+                println!("cargo:rustc-link-lib=b");
-+                println!("cargo:rustc-link-lib=a");
-+              }
-+            '')
-+            (mkFile "src/main.rs" ''
-+              extern "C" {
-+                fn hello_world();
-+              }
-+              fn main() {
-+                unsafe {
-+                  hello_world();
-+                }
-+              }
-+            '')
-+          ];
-+        };
-+        buildInputs = let
-+          compile = name: text: runCommandCC name {} ''
-+            mkdir -p $out/lib
-+            $CC -shared -o $out/lib/${name}.so ${writeTextFile {
-+              name = "${name}-src.c";
-+              inherit text;
-+            }}
-+          '';
-+          b = compile "libb" ''
-+            #include <stdio.h>
-+
-+            void hello();
-+
-+            void hello_world() {
-+              hello();
-+              printf(" world!\n");
-+            }
-+          '';
-+          a = compile "liba" ''
-+            #include <stdio.h>
-+
-+            void hello() {
-+              printf("hello");
-+            }
-+          '';
-+        in [ a b ];
-+      };
-       rustCargoTomlInSubDir = {
-         # The "workspace_member" can be set to the sub directory with the crate to build.
-         # By default ".", meaning the top level directory is assumed.
+❯ tree .bloop                                                                                                                                                                                                                                                                  ~
+.bloop
+├── bash
+│   └── bloop
+├── bloop
+├── blp-coursier
+├── blp-server
+├── fish
+│   └── bloop.fish
+├── systemd
+│   └── bloop.service
+├── xdg
+│   ├── bloop.desktop
+│   └── bloop.png
+└── zsh
+    └── _bloop
+
+It is probably not a big deal add a symlink. I'll just look try to look into where IntelliJ gets this path first.
