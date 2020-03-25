@@ -1,27 +1,31 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
-Date: Wed, 25 Mar 2020 00:07:59 +0000
-Message-ID: <83253.rc397535750@nixpkgs.nixlore.dev>
-In-Reply-To: <83253.rc397061726@nixpkgs.nixlore.dev>
-References: <83253@nixpkgs.nixlore.dev> <83253.rc397061726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
+Date: Wed, 25 Mar 2020 00:13:18 +0000
+Message-ID: <83301.rc397537461@nixpkgs.nixlore.dev>
+In-Reply-To: <83301.patch.b29d48acfb9d@nixpkgs.nixlore.dev>
+References: <83301@nixpkgs.nixlore.dev> <83301.patch.b29d48acfb9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#discussion_r397535750
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r397537461
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-> @@ -1,30 +1,20 @@
+> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
+> @@ -0,0 +1,81 @@
 > [...]
->      inherit rev;
-> -    sha256 = "0r9wqxhgspgypvp9xdv931r8g28gjg9njdignp84rrbxljix25my";
-> +    sha256 = "1q587d8aqfkwg4fymr56fnf038vkxbdqz5yilz96dzny27dhspj4";
->    };
->  
-> -  preBuild = ''
-> -    buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")
-> -  '';
+> +          };
+> +        };
+> +      };
+> +
+> +      timers.tuptime = mkIf cfg.timer.enable {
+> +        description = "the tuptime scheduled execution timer";
+> +        wantedBy = [ "timers.target" ];
+> +        partOf = [ "tuptime.service" ];
 
-It builds without it - I just deleted all customizations and produced the minimum building version.
+while this stops the timer if the service is stopped
+it does not start when the service is started
+
+it's a bit annoying but i don't think that's a merge blocking issue
+unless a fix is suggested...
