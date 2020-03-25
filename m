@@ -1,15 +1,27 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
-Date: Wed, 25 Mar 2020 14:17:55 +0000
-Message-ID: <82603.c603864870@nixpkgs.nixlore.dev>
-In-Reply-To: <82603@nixpkgs.nixlore.dev>
-References: <82603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
+Date: Wed, 25 Mar 2020 14:33:25 +0000
+Message-ID: <82939.rc397901696@nixpkgs.nixlore.dev>
+In-Reply-To: <82939.patch.8b2abbbcb53e@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev> <82939.patch.8b2abbbcb53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#issuecomment-603864870
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#discussion_r397901696
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. I'd like to merge this on Mar 27 unless anyone objects. cc @Mic92 @adisbladis @cole-h @andrew-d @misuzu
+> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+> @@ -1,61 +1,142 @@
+> [...]
+>    '';
+>  
+> -  meta = with stdenv.lib; {
+> +  meta = with lib; {
+>      homepage = https://www.linphone.org/;
+>      description = "Open source SIP phone for voice/video calls and instant messaging";
+> -    license = licenses.gpl2Plus;
+> +    license = licenses.gpl3;
+
+Is it GPLv3 or GPLv3+?
