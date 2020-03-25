@@ -1,33 +1,84 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "Savanni D'Gerinel" <savanni@luminescent-dreams.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Wed, 25 Mar 2020 02:07:13 +0000
-Message-ID: <83336@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Add a derivation for Fitnesstrax
+Date: Wed, 25 Mar 2020 02:07:14 +0000
+Message-ID: <83336.patch.866bc0602066@nixpkgs.nixlore.dev>
+In-Reply-To: <83336@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336/commits/866bc0602066d6c9df8424798dc689ed49dc5d7d
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a fitness tracking application that I am developing.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is a fitness tracking application that I am developing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83336
-base-commit: d25b5580385f7a7e234d6adef3b697ca555b4f09
+ .../applications/misc/fitnesstrax/default.nix | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/applications/misc/fitnesstrax/default.nix
+
+diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+new file mode 100644
+index 000000000000..a17b69a337d1
+--- /dev/null
++++ b/pkgs/applications/misc/fitnesstrax/default.nix
+@@ -0,0 +1,44 @@
++{ pkgs,
++  fetchFromGitHub ? pkgs.fetchFromGitHub,
++  stdenv ? pkgs.stdenv,
++  rustPlatform ? pkgs.rustPlatform,
++  wrapGAppsHook ? pkgs.wrapGAppsHook,
++}:
++rustPlatform.buildRustPackage rec {
++  name = "fitnesstrax-${version}";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "luminescent-dreams";
++    repo = "fitnesstrax";
++    rev = "516a9e48978ac0f90bbbeade34d626211ccb78a3";
++    sha256 = "1k6zhnbs0ggx7q0ig2abcnzprsgrychlpvsh6d36dw6mr8zpfkp7";
++  };
++
++  nativeBuildInputs = [
++    pkgs.glib
++    pkgs.atk
++    pkgs.gnome2.pango
++    pkgs.cairo
++    pkgs.glib
++    pkgs.gdk_pixbuf
++    pkgs.gtkd
++    pkgs.gtk3
++    wrapGAppsHook
++    ];
++
++  cargoSha256 = "0p0d72njx5m2v6x94sxc2ldjipl4j3cw876shbdq7ghkjjkxv93m";
++
++  postInstall = ''
++    mkdir -p $out/share/glib-2.0/schemas
++    cp -r $src/share/* $out/share/
++    glib-compile-schemas $out/share/glib-2.0/schemas
++    '';
++
++  meta = with stdenv.lib; {
++    description = "Privacy-first fitness tracking. Your health, your data, your machine.";
++    homepage = "https://github.com/luminescent-dreams/fitnesstrax";
++    license = licenses.bsd3;
++    maintainers = [ "savanni@luminescent-dreams.com" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb99a1aa2b40..a97e7ca8756e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -947,6 +947,8 @@ in
+ 
+   libfx2 = with python3Packages; toPythonApplication fx2;
+ 
++  fitnesstrax = callPackage ../applications/misc/fitnesstrax/default.nix { pkgs = pkgs; };
++
+   fxlinuxprintutil = callPackage ../tools/misc/fxlinuxprintutil { };
+ 
+   genymotion = callPackage ../development/mobile/genymotion { };
