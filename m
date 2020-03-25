@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linkFarmFromDrvs: Add a trivial builder to create a linkFarm from a list of derivations
-Date: Thu, 19 Mar 2020 15:26:46 +0000
-Message-ID: <70154.c601242743@nixpkgs.nixlore.dev>
-In-Reply-To: <70154@nixpkgs.nixlore.dev>
-References: <70154@nixpkgs.nixlore.dev>
+Subject: Re: How to add further targets to rustc?
+Date: Wed, 25 Mar 2020 09:57:19 +0000
+Message-ID: <70238.c603748509@nixpkgs.nixlore.dev>
+In-Reply-To: <70238@nixpkgs.nixlore.dev>
+References: <70238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70154#issuecomment-601242743
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70238#issuecomment-603748509
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/comment-doc-praise-thread/6325/2
+I am experimenting with an overlay like
+```
+        (self: super: {
+          rustc = super.rustc.overrideAttrs (old: {
+	    configureFlags = self.lib.lists.forEach old.configureFlags (flag:
+              if self.lib.strings.hasPrefix "--target=" flag
+              then flag + ",wasm32-unknown-unknown"
+              else flag
+            );
+          });
+        })
+```
+but direct support in `nixpkgs` would indeed be neat.
