@@ -1,31 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
-Date: Tue, 24 Mar 2020 22:39:27 +0000
-Message-ID: <82346.rc397504464@nixpkgs.nixlore.dev>
-In-Reply-To: <82346.rc391427576@nixpkgs.nixlore.dev>
-References: <82346@nixpkgs.nixlore.dev> <82346.rc391427576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: init at 1.3.5
+Date: Wed, 25 Mar 2020 00:46:10 +0000
+Message-ID: <82082.c603578698@nixpkgs.nixlore.dev>
+In-Reply-To: <82082@nixpkgs.nixlore.dev>
+References: <82082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r397504464
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#issuecomment-603578698
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  propagatedBuildInputs = [ pysha3 setuptools ];
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/crytic-compile \
-> +      --prefix PATH : "${lib.makeBinPath [ solc ]}"
-> +  '';
+Ugh, I need to be more careful about screwing around with files locally when they still might change later. This should work now.
 
-because you only wrap the executable, and the python package package has no knowledge of it.
-
-If i had another package which has `propagatedBuildInputs = [ cryptic-compile ];` as a dependenccy, then when I call `$ my_package_exe` and it eventually calls cryptic-compile, which will do something to the effect of `subprocess.check_call("solc" ...)`, then solc won't be present.
-
-If you want the package to do the right thing, you need to patch the call sights inside of only wrapping the entry_points.
+@GrahamcOfBorg build katago katagoWithCuda
