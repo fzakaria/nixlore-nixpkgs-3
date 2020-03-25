@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] protonvpn ng 2.2.0 to 2.2.2
-Date: Wed, 25 Mar 2020 01:01:17 +0000
-Message-ID: <83328.c603582342@nixpkgs.nixlore.dev>
-In-Reply-To: <83328@nixpkgs.nixlore.dev>
-References: <83328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached: 1.5.22 -> 1.6.2
+Date: Wed, 25 Mar 2020 01:02:28 +0000
+Message-ID: <83235.merged.1585098148@nixpkgs.nixlore.dev>
+In-Reply-To: <83235@nixpkgs.nixlore.dev>
+References: <83235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83328#issuecomment-603582342
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83235
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pr-approved-needs-merging-protonvpn-cli-ng/6406/3
+Merged into master as 4c94930554a5c206001ae2b04d38b98d46e79a54.
