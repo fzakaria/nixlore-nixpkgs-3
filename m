@@ -1,27 +1,23 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
-Date: Wed, 25 Mar 2020 18:28:15 +0000
-Message-ID: <83359.rc398078369@nixpkgs.nixlore.dev>
-In-Reply-To: <83359.rc398063701@nixpkgs.nixlore.dev>
-References: <83359@nixpkgs.nixlore.dev> <83359.rc398063701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.wee-slack: 2.4.0 -> 2.5.0
+Date: Wed, 25 Mar 2020 18:30:01 +0000
+Message-ID: <83339.rc398079550@nixpkgs.nixlore.dev>
+In-Reply-To: <83339.patch.a2d9581ac8fb@nixpkgs.nixlore.dev>
+References: <83339@nixpkgs.nixlore.dev> <83339.patch.a2d9581ac8fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#discussion_r398078369
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83339#discussion_r398079550
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dipy/default.nix b/pkgs/development/python-modules/dipy/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    owner  = "nipy";
-> +    repo   = pname;
-> +    rev    = version;  # "1fb90ab8bbec66bdf26c59cc04a90df3cfc88510";
-> +    #sha256 = "08sfxb45fvf8g165skwq1ziig98h562jiqp49855yhgv2m5l3icg";
-> +    sha256 = "08abx0f4li6ya62ilc59miw4mk6wndizahyylxhgcrpacb6ydw28";
-> +  };
-> +
-> +  buildInputs = [ cython ];
+> diff --git a/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix b/pkgs/applications/networking/irc/weechat/scripts/wee-slack/default.nix
+> @@ -21,11 +21,18 @@ stdenv.mkDerivation rec {
+>      })
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace wee_slack.py --replace \
 
-Done.
+Could you make this a patch instead? This way we will not silently break it, when upgrading wee slack in future. Thanks!
