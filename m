@@ -1,50 +1,33 @@
-From: "ajs124" <git@ajs124.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.5.16 -> 1.6.2
-Date: Wed, 25 Mar 2020 01:37:38 +0000
-Message-ID: <83332.patch.5a0e5daa426d@nixpkgs.nixlore.dev>
-In-Reply-To: <83332@nixpkgs.nixlore.dev>
-References: <83332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wal-g: 0.2.14 -> 0.2.15
+Date: Wed, 25 Mar 2020 01:43:06 +0000
+Message-ID: <83333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83332/commits/5a0e5daa426d4d9c4ffa06c1924042974f36c244
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83333
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes remote DoS/possibly code execution, as described in
-https://github.com/memcached/memcached/issues/629
 
-backport of 58a491aa801aab83ed8eed28fce211a185689236
+###### Motivation for this change
+Changelog: https://github.com/wal-g/wal-g/releases/tag/v0.2.15
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/memcached/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index a9873261d78e..0449144b07a2 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, cyrus_sasl, libevent}:
- 
- stdenv.mkDerivation rec {
--  version = "1.5.16";
-+  version = "1.6.2";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "0nnccb697jhdn5gqrh3phibzs6xr4nf4ryv7nmyv5vf11n4jr8j5";
-+    sha256 = "12qn8m0jdvdckz53m2akrvixbrn64g5kv6r4hl5vx286qhc02wh6";
-   };
- 
-   configureFlags = [
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "A distributed memory object caching system";
-     repositories.git = https://github.com/memcached/memcached.git;
--    homepage = http://memcached.org/;
-+    homepage = "http://memcached.org/";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.coconnor ];
-     platforms = platforms.linux ++ platforms.darwin;
+GitHub: https://github.com/NixOS/nixpkgs/pull/83333
+base-commit: 08616dbcc34623062213807bff32ae8d88e05b89
