@@ -1,24 +1,29 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: rc5 -> release
-Date: Wed, 25 Mar 2020 10:53:09 +0000
-Message-ID: <83350.rc397764130@nixpkgs.nixlore.dev>
-In-Reply-To: <83350.rc397762050@nixpkgs.nixlore.dev>
-References: <83350@nixpkgs.nixlore.dev> <83350.rc397762050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages.elm-instrument: remove patch
+Date: Wed, 25 Mar 2020 10:55:35 +0000
+Message-ID: <83352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83350#discussion_r397764130
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83352
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
-> @@ -6,15 +6,14 @@
->  
->  let
->    release_version = "10.0.0";
-> -  candidate = "rc5";
-> -  version = "10.0.0${candidate}"; # differentiating these is important for rc's
-> +  version = release_version; # differentiating these is important for rc's
+PR is merged to master so patch is no longer needed (provided we use commit from master)
 
-How would you write it? We need a comment to make clear, why we have two variables with the same value. I just kept it this way, because this is consistent with the other llvm versions.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83352
+base-commit: fb5379723445b4f8cce437cb3b503fcc98a10d9d
