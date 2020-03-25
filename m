@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Introduce nix.buildLocation option
-Date: Wed, 25 Mar 2020 11:04:50 +0000
-Message-ID: <83166.c603778555@nixpkgs.nixlore.dev>
-In-Reply-To: <83166@nixpkgs.nixlore.dev>
-References: <83166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_10: rc5 -> release
+Date: Wed, 25 Mar 2020 11:09:26 +0000
+Message-ID: <83350.c603780409@nixpkgs.nixlore.dev>
+In-Reply-To: <83350@nixpkgs.nixlore.dev>
+References: <83350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83166#issuecomment-603778555
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83350#issuecomment-603780409
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth I see, but anyway it not solve  memory vs swap usage here.  Ideally would be nice to have ability to "annotate" derivation by some labels, (which should not  affect purity/cache), but suggest nix to pick better builder (or builder options -- like spool dir/cpu cores/memory/time limits, etc)
+@DieGoldeneEnte can you link to http://lists.llvm.org/pipermail/llvm-dev/2020-March/140233.html  from the description?
