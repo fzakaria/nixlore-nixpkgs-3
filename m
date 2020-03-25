@@ -1,45 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aiohttp-socks: 0.3.4 -> 0.3.6
+Subject: [PATCH 0/1] [20.03] protonvpn-cli-ng: 2.2.0 -> 2.2.2
 Date: Wed, 25 Mar 2020 01:06:25 +0000
-Message-ID: <83329.patch.cdea58bc41d8@nixpkgs.nixlore.dev>
-In-Reply-To: <83329@nixpkgs.nixlore.dev>
-References: <83329@nixpkgs.nixlore.dev>
+Message-ID: <83330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83329/commits/cdea58bc41d8f4dced2746f7d2514ef311fd4a7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83330
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiohttp-socks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Some changes were made after final review of the package. There was a
+missing runtime dependency that was discovered after merge of the
+backport
 
-diff --git a/pkgs/development/python-modules/aiohttp-socks/default.nix b/pkgs/development/python-modules/aiohttp-socks/default.nix
-index 782238c3f832..792db7091d07 100644
---- a/pkgs/development/python-modules/aiohttp-socks/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-socks/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp-socks";
--  version = "0.3.4";
-+  version = "0.3.6";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "aiohttp_socks";
--    sha256 = "1gc74a0i0slq3gn9kv3scn7c9x444z5nwjm3d14qilsgq6civsnd";
-+    sha256 = "0js7p9qj5x6k8i2cby4c6mw6xrp4dy4m82f3n1l8rz00qibmj37j";
-   };
- 
-   propagatedBuildInputs = [ aiohttp attrs ];
-@@ -20,6 +20,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "SOCKS proxy connector for aiohttp";
-     license = lib.licenses.asl20;
--    homepage = https://github.com/romis2012/aiohttp-socks;
-+    homepage = "https://github.com/romis2012/aiohttp-socks";
-   };
- }
+(cherry picked from commit 9fe4a634c1f3171b356d2fe986deab1b2d5ceda4)
+Reason: The dependency can make the package work or not
+
+###### Motivation for this change
+
+Make sure the package works for everybody
+
+###### Things done
+
+Backport from PR #81735
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83330
+base-commit: b898371cfac6b8ad7a6c79aadc7ffb04b30e729a
