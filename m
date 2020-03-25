@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: support --upgrade-all and document --upgrade
-Date: Wed, 25 Mar 2020 01:32:54 +0000
-Message-ID: <83327.rc397559904@nixpkgs.nixlore.dev>
-In-Reply-To: <83327.patch.83e24697be62@nixpkgs.nixlore.dev>
-References: <83327@nixpkgs.nixlore.dev> <83327.patch.83e24697be62@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 01:34:28 +0000
+Message-ID: <83327.rc397560400@nixpkgs.nixlore.dev>
+In-Reply-To: <83327.rc397559904@nixpkgs.nixlore.dev>
+References: <83327@nixpkgs.nixlore.dev> <83327.rc397559904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83327#discussion_r397559904
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83327#discussion_r397560400
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          fi
 > -    done
 
-:thinking:
+![](http://bungalower.com/wp-content/uploads/2016/12/Shame.gif)
