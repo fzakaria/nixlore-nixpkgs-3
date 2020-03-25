@@ -1,33 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uefitool: update
-Date: Wed, 25 Mar 2020 00:47:03 +0000
-Message-ID: <83326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uefitool.new-engine: A56 -> A57
+Date: Wed, 25 Mar 2020 00:47:04 +0000
+Message-ID: <83326.patch.0cf2b462d61d@nixpkgs.nixlore.dev>
+In-Reply-To: <83326@nixpkgs.nixlore.dev>
+References: <83326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83326/commits/0cf2b462d61d8a79758dd061d04b6fd97137cbe2
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream releases:
-- https://github.com/LongSoft/UEFITool/releases/tag/A57
-- https://github.com/LongSoft/UEFITool/releases/tag/0.28.0
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83326
-base-commit: ba1bf8404d47b480b34b147ba39b490c051ec134
+ pkgs/tools/system/uefitool/variants.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/uefitool/variants.nix b/pkgs/tools/system/uefitool/variants.nix
+index cced17e6ddd4..cb029fbc5bbe 100644
+--- a/pkgs/tools/system/uefitool/variants.nix
++++ b/pkgs/tools/system/uefitool/variants.nix
+@@ -3,8 +3,8 @@ let
+   common = opts: libsForQt5.callPackage (import ./common.nix opts) {};
+ in rec {
+   new-engine = common rec {
+-    version = "A56";
+-    sha256 = "0sxmjkrwcchxg2qmcjsw2vr42s7cdcg2fxkwb8axq2r2z23465gp";
++    version = "A57";
++    sha256 = "0algfdlxfjs582hsqmagbcmw06p8qlh0k5xczfkscs3prdn2vm7n";
+     installFiles = [ "UEFITool/UEFITool" "UEFIFind/UEFIFind" "UEFIExtract/UEFIExtract" ];
+   };
+   old-engine = common rec {
