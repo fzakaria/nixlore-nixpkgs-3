@@ -1,19 +1,29 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Tue, 24 Mar 2020 23:45:56 +0000
-Message-ID: <83119.c603562061@nixpkgs.nixlore.dev>
-In-Reply-To: <83119@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
+Date: Wed, 25 Mar 2020 00:05:40 +0000
+Message-ID: <83253.rc397535017@nixpkgs.nixlore.dev>
+In-Reply-To: <83253.rc397061124@nixpkgs.nixlore.dev>
+References: <83253@nixpkgs.nixlore.dev> <83253.rc397061124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-603562061
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#discussion_r397535017
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you commit to making those changes in a separate PR? Otherwise I fear that it'll never get done and we end up with an update process that is slightly worse than it is now (since it requires manual intervention). The result is better, but the process is more cumbersome.
+> diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+> @@ -1,30 +1,20 @@
+> [...]
+> -  # Note: Currently only release tags are supported, because they have the Consul UI
+> -  # vendored. See
+> -  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
+> -  # If you want to use a non-release commit as `src`, you probably want to improve
+> -  # this derivation so that it can build the UI's JavaScript from source.
+> -  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
+> -  # Or, if you want to patch something that doesn't touch the UI, you may want
+> -  # to apply your changes as patches on top of a release commit.
 
-I was planning on working on it but I wouldn't say I'm committed.
+No idea, but in general this is universally true for all software. If you try and build at a broken commit it won't work - if consul fails to check in js assets and it fails, then the commit was bad. I don't see why we need to call this out for advanced users who are modifying nix expressions to change which revision something builds at.
 
-I'm not sure how this update process is any worse or more cumbersome -- the manual intervention it suggests is only to do something that wasn't done at all before. If you don't do the manual intervention you'll either not commit the changes to `vim-plugin-names` and it will be the same as before, or you will commit them and they'll be updated eventually though it might escape notice.
+Also the linked PR doesn't have anything to do w/ consul - that's vault (which is by the same people), but is definitely a different piece of software.
