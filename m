@@ -1,122 +1,50 @@
-From: "Servilio Afre Puentes" <servilio@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs-modes: build MELPA package sets without null packages
-Date: Wed, 25 Mar 2020 21:41:00 +0000
-Message-ID: <83378.patch.b2c8626d618a@nixpkgs.nixlore.dev>
-In-Reply-To: <83378@nixpkgs.nixlore.dev>
-References: <83378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildRustCrate: don't sort link flags
+Date: Wed, 25 Mar 2020 21:41:23 +0000
+Message-ID: <83379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83378/commits/b2c8626d618a8204ff6a5959653daec033e7362f
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83379
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current algorithm creates attributes with null values for packages
-with no source in a variant of MELPA. Though will satify dependencies
-they produce no files, and though a build that transitively depends on
-one them will be successful, Emacs won't find them and any code
-depending on them won't work.
+Linkage order is significant and sorting can result in link errors.
 
-The solution with minimal code change would have been filtering the
-list of results from melpaDerivation by comparing the value against
-null, but that leads to an infinite recursion.
+This was tested (and the corresponding issue was discovered) by building nix-du with crate2nix.
 
-This commit also moves legacy renames from the shared to the unstable
-set, as the corresponding null value elements won't exist in the
-stable set anymore.
+nix-review reports only one compilation failure which seems unrelated (it's not a linker error)
+```
+builder for '/nix/store/ap83imyisrrq33caq1l86hf6ldsxbfy3-rust_url-1.6.0.drv' failed with exit code 1; last 10 log lines:
+      |      -- lifetime `'a` defined here
+  260 |     fn as_mut_string(&mut self) -> &mut String { &mut self.url.serialization }
+  261 |     fn finish(self) -> &'a mut ::Url { self.url }
+      |                                        ^^^^^^^^ - here, drop of `self` needs exclusive access to `*self.url`, because the type `UrlQuery<'_>` implements the `Drop` trait
+      |                                        |
+      |                                        returning this value requires that `*self.url` is borrowed for `'a`
+  
+  error: aborting due to previous error
+  
+  For more information about this error, try `rustc --explain E0713`.
+cannot build derivation '/nix/store/xklj28hy7fx8rhrdx8dqyyzqg7g323hf-rust_serde_urlencoded-0.5.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/zl4qhhdm4ndwgjjdlh5x9fcgdz7yvx8z-rust_reqwest-0.9.5.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/dnywhrwcwjisfs16ns49sk23naq8wvnz-rust_cargo-download-0.1.2.drv': 3 dependencies couldn't be built
+```
+###### Things done
 
-The test used for the problem was:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  $ nix-build --show-trace ./default.nix -A emacs26Packages.melpaStablePackages.findr
-  error: expression does not evaluate to a derivation (or a set or list of those)
-
-The expected output, obtained with this commit is:
-
-  $ nix-build --show-trace ./default.nix -A emacs26Packages.melpaStablePackages.findr
-  error: attribute 'findr' in selection path 'emacs26Packages.melpaStablePackages.findr' not found
 ---
- .../editors/emacs-modes/libgenerated.nix      |  9 +++++---
- .../editors/emacs-modes/melpa-packages.nix    | 22 +++++++++++--------
- 2 files changed, 19 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs-modes/libgenerated.nix b/pkgs/applications/editors/emacs-modes/libgenerated.nix
-index 57bccc608183..d0c8b4565f57 100644
---- a/pkgs/applications/editors/emacs-modes/libgenerated.nix
-+++ b/pkgs/applications/editors/emacs-modes/libgenerated.nix
-@@ -61,8 +61,9 @@ in {
-         pname = builtins.replaceStrings [ "@" ] [ "at" ] ename;
-         broken = ! isNull error;
-       in
--      lib.nameValuePair ename (if hasSource then (
--        self.callPackage ({ melpaBuild, fetchurl, ... }@pkgargs:
-+      if hasSource then
-+        lib.nameValuePair ename (
-+          self.callPackage ({ melpaBuild, fetchurl, ... }@pkgargs:
-           melpaBuild {
-             inherit pname;
-             ename = ename;
-@@ -85,6 +86,8 @@ in {
-             };
-           }
-         ) {}
--      ) else null);
-+      )
-+    else
-+      null;
- 
- }
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-index 5c9456b76a63..0dacb3173182 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
-@@ -42,7 +42,9 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
-   }: let
- 
-     inherit (import ./libgenerated.nix lib self) melpaDerivation;
--    super = lib.listToAttrs (map (melpaDerivation variant) (lib.importJSON archiveJson));
-+    super = lib.listToAttrs (builtins.filter (s: s != null)
-+                                             (map (melpaDerivation variant)
-+                                                  (lib.importJSON archiveJson)));
- 
-     overrides = rec {
-       shared = rec {
-@@ -268,10 +270,6 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
- 
-         # Map legacy renames from emacs2nix since code generation was ported to emacs lisp
-         _0blayout = super."0blayout";
--        _0xc = super."0xc";
--        _2048-game = super."2048-game";
--        _4clojure = super."4clojure";
--        at = super."@";
-         desktop-plus = super."desktop+";
-         ghub-plus = super."ghub+";
-         git-gutter-plus = super."git-gutter+";
-@@ -282,10 +280,6 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
-         markdown-mode-plus = super."markdown-mode+";
-         package-plus = super."package+";
-         rect-plus = super."rect+";
--        term-plus = super."term+";
--        term-plus-key-intercept = super."term+key-intercept";
--        term-plus-mux = super."term+mux";
--        xml-plus = super."xml+";
-       };
- 
-       stable = shared // {
-@@ -414,6 +408,16 @@ env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../ -A emacsPac
-         # Legacy alias
-         emacs-libvterm = unstable.vterm;
- 
-+        # Map legacy renames from emacs2nix since code generation was ported to emacs lisp
-+        _0xc = super."0xc";
-+        _2048-game = super."2048-game";
-+        _4clojure = super."4clojure";
-+        at = super."@";
-+        term-plus = super."term+";
-+        term-plus-key-intercept = super."term+key-intercept";
-+        term-plus-mux = super."term+mux";
-+        xml-plus = super."xml+";
-+
-         w3m = super.w3m.override (args: {
-           melpaBuild = drv: args.melpaBuild (drv // {
-             prePatch =
+GitHub: https://github.com/NixOS/nixpkgs/pull/83379
+base-commit: ce1695ace7787af537189384acd025cf160e2832
