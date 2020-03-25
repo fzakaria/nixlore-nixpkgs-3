@@ -1,22 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Wed, 25 Mar 2020 10:08:05 +0000
-Message-ID: <83321.rc397737286@nixpkgs.nixlore.dev>
-In-Reply-To: <83321.rc397652024@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev> <83321.rc397652024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_10: rc5 -> release
+Date: Wed, 25 Mar 2020 10:27:51 +0000
+Message-ID: <83350.c603762437@nixpkgs.nixlore.dev>
+In-Reply-To: <83350@nixpkgs.nixlore.dev>
+References: <83350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r397737286
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83350#issuecomment-603762437
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -157,6 +157,19 @@ let
->    ] ++ checkInputs;
->  
->    postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
-> +    # Propagate wrapper arguments up to the python
-
-If the various hook were to export their arguments in a common array, be it `makeWrapperArgs` or something else it would be great.
+@volth This doesn't build for me, because the commit is not found ("reference is not a tree"). How can I regenerate the vendor file (./pkgs/applications/networking/browsers/chromium-git/vendor-82.0.4082.1.nix in this case)?
