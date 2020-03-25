@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.mint-y-icons: init at unstable-2020-03-21
-Date: Wed, 25 Mar 2020 21:47:32 +0000
-Message-ID: <83126.r381561302@nixpkgs.nixlore.dev>
-In-Reply-To: <83126@nixpkgs.nixlore.dev>
-References: <83126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: don't sort link flags
+Date: Wed, 25 Mar 2020 21:52:17 +0000
+Message-ID: <83379.c604107036@nixpkgs.nixlore.dev>
+In-Reply-To: <83379@nixpkgs.nixlore.dev>
+References: <83379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83126#pullrequestreview-381561302
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83379#issuecomment-604107036
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, please fix the date in your commit have to dashes.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+@symphorien thanks! That looks very good. Can you craft a case where we can simulate the error so we can add it to the `buildRustCrateTests`?
