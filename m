@@ -1,39 +1,65 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixiecore: init at 2020-03-25
-Date: Wed, 25 Mar 2020 19:58:01 +0000
-Message-ID: <83373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixiecore: init at 2020-03-25
+Date: Wed, 25 Mar 2020 19:58:02 +0000
+Message-ID: <83373.patch.78fbe7dba6c8@nixpkgs.nixlore.dev>
+In-Reply-To: <83373@nixpkgs.nixlore.dev>
+References: <83373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83373/commits/78fbe7dba6c8946c22a517f2c1b8fc994447f3b7
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a rebase of #62113 (without the module, I'll do that next). I added the other contributor as a `Co-authored-by`.
-
-package and module requested in #49740
-
-Note that according to https://github.com/danderson/netboot the project is "no longer actively developed". But it still works fine and it's a really useful tool. See https://nixos.wiki/wiki/Netboot
-
-@Lassulus @aanderse @Ekleog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: raunovv <rauno@oyenetwork.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83373
-base-commit: 33f0805fe086ab309f9d3bebc31522fc13881825
+ pkgs/tools/networking/pixiecore/default.nix | 25 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/pixiecore/default.nix
+
+diff --git a/pkgs/tools/networking/pixiecore/default.nix b/pkgs/tools/networking/pixiecore/default.nix
+new file mode 100644
+index 000000000000..bc8ec7da1698
+--- /dev/null
++++ b/pkgs/tools/networking/pixiecore/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "pixiecore";
++  version = "2020-03-25";
++  rev = "68743c67a60c18c06cd21fd75143e3e069ca3cfc";
++
++  src = fetchFromGitHub {
++    owner = "danderson";
++    repo = "netboot";
++    inherit rev;
++    sha256 = "14dslmx3gk08h9gqfjw5y27x7d2c6r8ir7mjd7l9ybysagpzr02a";
++  };
++
++  modSha256 = "1waqaglm6f9zy5296z309ppkck2vmydhk9gjnxrgzmhqld5lcq4f";
++  subPackages = [ "cmd/pixiecore" ];
++
++  meta = {
++    description = "A tool to manage network booting of machines";
++    homepage = "https://github.com/danderson/netboot/tree/master/pixiecore";
++    license =  stdenv.lib.licenses.asl20;
++    maintainers = with stdenv.lib.maintainers; [ bbigras danderson ];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30bc0af360ec..2078ad610ea5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2150,6 +2150,8 @@ in
+ 
+   pueue = callPackage ../applications/misc/pueue { };
+ 
++  pixiecore = callPackage ../tools/networking/pixiecore {};
++
+   pyCA = python3Packages.callPackage ../applications/video/pyca {};
+ 
+   pyznap = python3Packages.callPackage ../tools/backup/pyznap {};
