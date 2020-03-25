@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvls: init at 0.20
-Date: Wed, 25 Mar 2020 23:06:59 +0000
-Message-ID: <83386.rc398224405@nixpkgs.nixlore.dev>
-In-Reply-To: <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
-References: <83386@nixpkgs.nixlore.dev> <83386.patch.f191c19761d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iconpack-obsidian: 4.10 -> 4.11
+Date: Wed, 25 Mar 2020 23:14:20 +0000
+Message-ID: <83251.merged.1585178060@nixpkgs.nixlore.dev>
+In-Reply-To: <83251@nixpkgs.nixlore.dev>
+References: <83251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83386#discussion_r398224405
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83251
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gvls/default.nix b/pkgs/development/tools/gvls/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    vala
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Language Server Provider for Vala";
-> +    homepage = "https://gitlab.gnome.org/esodan/gvls";
-> +    license = licenses.lgpl3;
-> +    maintainers = with maintainers; [ worldofpeace ];
-
-hmm, maybe this should be the gnome team
+Merged into master as f4a9d8b30de069f181538ef46d4ae417bb985931.
