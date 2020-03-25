@@ -1,23 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] locate: Clarify mlocate warning message
-Date: Wed, 25 Mar 2020 20:33:10 +0000
-Message-ID: <79239.rc398150554@nixpkgs.nixlore.dev>
-In-Reply-To: <79239.rc398136841@nixpkgs.nixlore.dev>
-References: <79239@nixpkgs.nixlore.dev> <79239.rc398136841@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 20:59:15 +0000
+Message-ID: <79239.r381531769@nixpkgs.nixlore.dev>
+In-Reply-To: <79239@nixpkgs.nixlore.dev>
+References: <79239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79239#discussion_r398150554
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79239#pullrequestreview-381531769
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
-> @@ -127,7 +127,7 @@ in {
->        { LOCATE_PATH = cfg.output;
->        };
->  
-> -    warnings = optional (isMLocate && cfg.localuser != null) "mlocate does not support searching as user other than root"
-> +    warnings = optional (isMLocate && cfg.localuser != null) "mlocate updatedb will run as root (silence with services.locate.localuser = null)"
+Approved.
 
-Updated.
+Reviewed-by: Valodim <Valodim@users.noreply.github.com>
