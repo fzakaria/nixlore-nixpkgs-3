@@ -1,36 +1,27 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus: 2.16.0 -> 2.17.1
-Date: Wed, 25 Mar 2020 19:37:34 +0000
-Message-ID: <83371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: 2.16.0 -> 2.17.1
+Date: Wed, 25 Mar 2020 19:37:35 +0000
+Message-ID: <83371.patch.f5f98920f78e@nixpkgs.nixlore.dev>
+In-Reply-To: <83371@nixpkgs.nixlore.dev>
+References: <83371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83371/commits/f5f98920f78eff8df6e8efb7b09255d8b9cb0b1d
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/prometheus/releases/tag/v2.17.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/83371)
+ .../servers/monitoring/prometheus/default.nix |    4 +-
+ .../monitoring/prometheus/webui-package.json  |    3 +-
+ .../monitoring/prometheus/webui-yarndeps.nix  | 3896 +++++++++--------
+ 3 files changed, 2088 insertions(+), 1815 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/83371
-base-commit: c77af3740bf3e380268653eacb2d69b782f4c7f9
+[nixlore: this patch is 291266 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+diff --git a/pkgs/servers/monitoring/prometheus/webui-package.json b/pkgs/servers/monitoring/prometheus/webui-package.json
+diff --git a/pkgs/servers/monitoring/prometheus/webui-yarndeps.nix b/pkgs/servers/monitoring/prometheus/webui-yarndeps.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f5f98920f78eff8df6e8efb7b09255d8b9cb0b1d.patch
