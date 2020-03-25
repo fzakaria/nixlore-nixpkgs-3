@@ -1,27 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Wed, 25 Mar 2020 14:53:00 +0000
-Message-ID: <82939.rc397917591@nixpkgs.nixlore.dev>
-In-Reply-To: <82939.rc397901696@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev> <82939.rc397901696@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 14:56:57 +0000
+Message-ID: <82939.c603887668@nixpkgs.nixlore.dev>
+In-Reply-To: <82939@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#discussion_r397917591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-603887668
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
-> @@ -1,61 +1,142 @@
-> [...]
->    '';
->  
-> -  meta = with stdenv.lib; {
-> +  meta = with lib; {
->      homepage = https://www.linphone.org/;
->      description = "Open source SIP phone for voice/video calls and instant messaging";
-> -    license = licenses.gpl2Plus;
-> +    license = licenses.gpl3;
-
-I wonder if this is worth an upstream issue…
+I would hope Linphone-QT and dependencies do not often occur installed into profile at once — and there is the option of allowing collisions only if the content is the same. With symlinking it is the same file so one could optimise the check if it becomes too slow…
