@@ -1,27 +1,29 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quorum: init
-Date: Wed, 25 Mar 2020 18:14:28 +0000
-Message-ID: <83309.rc398069338@nixpkgs.nixlore.dev>
-In-Reply-To: <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
-References: <83309@nixpkgs.nixlore.dev> <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
+Date: Wed, 25 Mar 2020 18:15:02 +0000
+Message-ID: <83359.rc398069734@nixpkgs.nixlore.dev>
+In-Reply-To: <83359.patch.42cf629738e8@nixpkgs.nixlore.dev>
+References: <83359@nixpkgs.nixlore.dev> <83359.patch.42cf629738e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r398069338
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#discussion_r398069734
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/quorum.nix b/nixos/modules/services/networking/quorum.nix
-> @@ -0,0 +1,202 @@
+> diff --git a/pkgs/development/python-modules/dipy/default.nix b/pkgs/development/python-modules/dipy/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +      privateconfig = mkOption {
-> +        type = types.str;
-> +        default = "ignore";
-> +        description = "Configuration of privacy transaction manager.";
-> +      };
+> +    rev    = version;  # "1fb90ab8bbec66bdf26c59cc04a90df3cfc88510";
+> +    #sha256 = "08sfxb45fvf8g165skwq1ziig98h562jiqp49855yhgv2m5l3icg";
+> +    sha256 = "08abx0f4li6ya62ilc59miw4mk6wndizahyylxhgcrpacb6ydw28";
+> +  };
 > +
-> +      syncmode = mkOption {
-> +        type = types.str;
+> +  buildInputs = [ cython ];
+> +  propagatedBuildInputs = [
+> +    packaging
 
-Would it make sense to use `types.enum`?
+should go in nativeBuildInputs
+```suggestion
+```
