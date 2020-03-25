@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthingtray: 0.10.6 -> 0.10.7
-Date: Wed, 25 Mar 2020 22:00:57 +0000
-Message-ID: <83051.merged.1585173657@nixpkgs.nixlore.dev>
-In-Reply-To: <83051@nixpkgs.nixlore.dev>
-References: <83051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: support app indicator
+Date: Wed, 25 Mar 2020 23:00:55 +0000
+Message-ID: <82828.r381598300@nixpkgs.nixlore.dev>
+In-Reply-To: <82828@nixpkgs.nixlore.dev>
+References: <82828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83051
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82828#pullrequestreview-381598300
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf035ab2f47d01f8393e07b6e08512486e6491c9.
+Approved.
+
+looks good to me
+
+Reviewed-by: puzzlewolf <puzzlewolf@users.noreply.github.com>
