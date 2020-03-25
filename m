@@ -1,31 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quartus: expose CLI executables + increase device support
-Date: Wed, 25 Mar 2020 07:45:28 +0000
-Message-ID: <83234.rc397658388@nixpkgs.nixlore.dev>
-In-Reply-To: <83234.rc397395798@nixpkgs.nixlore.dev>
-References: <83234@nixpkgs.nixlore.dev> <83234.rc397395798@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.coqhammer:_1.1_=E2=86=92_1.1.1?=
+Date: Wed, 25 Mar 2020 07:49:02 +0000
+Message-ID: <83343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83234#discussion_r397658388
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83343
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-> @@ -138,10 +138,43 @@ in buildFHSUserEnv {
-> [...]
-> +      "vsim" "vlog" "vlib"
-> +    ];
-> +  in ''
-> +    mkdir -p $out/share/applications $out/share/icons/128x128
-> +    ln -s ${desktopItem}/share/applications/* $out/share/applications
-> +    ln -s ${quartus}/licenses/images/dc_quartus_panel_logo.png $out/share/icons/128x128/quartus.png
-> +
-> +    mkdir -p $out/quartus/bin $out/quartus/sopc_builder/bin $out/modelsim_ase/bin
+###### Motivation for this change
 
-> Normally, quartus binaries get installed as $QUARTUS_INSTALL_DIR/quartus/bin/... (ans similarly for modelsim_ase and quartus/sopc_builder) ...
-> ...
-> Does that seem a compelling enough use-case to keep both?
+Support for Coq 8.10
 
-I guess so. Just for the record, it's not possible to run these executables without the wrapper right?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83343
+base-commit: 01914e619f466d93d91ab6e563b17b9357f4a63a
