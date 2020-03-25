@@ -1,29 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtorrent: add service
-Date: Wed, 25 Mar 2020 22:23:23 +0000
-Message-ID: <83287.rc398206808@nixpkgs.nixlore.dev>
-In-Reply-To: <83287.rc397464399@nixpkgs.nixlore.dev>
-References: <83287@nixpkgs.nixlore.dev> <83287.rc397464399@nixpkgs.nixlore.dev>
+Subject: Re: Rygel module needs to link /etc/rygel.conf
+Date: Wed, 25 Mar 2020 22:36:11 +0000
+Message-ID: <83108.c604123232@nixpkgs.nixlore.dev>
+In-Reply-To: <83108@nixpkgs.nixlore.dev>
+References: <83108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83287#discussion_r398206808
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83108#issuecomment-604123232
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +      type = types.str;
-> +      default = "/run/rtorrent/rpc.sock";
-> +      description = ''
-> +        RPC socket path.
-> +      '';
-> +    };
-> +
-> +    extraConfig = mkOption {
-
-From taking a look the configuration file I agree, it does look quite complex! One thing you could do is add a `configFile` option, which can be used to provide the customization you are looking for.
-
-What do you think @Infinisil?
+We do have a module https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/desktops/gnome3/rygel.nix. Do you mean it should be configurable too?
