@@ -1,15 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.flask-babel: 0.12.2 -> 1.0.0
-Date: Wed, 25 Mar 2020 20:32:56 +0000
-Message-ID: <83314.c604071876@nixpkgs.nixlore.dev>
-In-Reply-To: <83314@nixpkgs.nixlore.dev>
-References: <83314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quorum: init
+Date: Wed, 25 Mar 2020 20:41:14 +0000
+Message-ID: <83309.rc398155157@nixpkgs.nixlore.dev>
+In-Reply-To: <83309.rc398082192@nixpkgs.nixlore.dev>
+References: <83309@nixpkgs.nixlore.dev> <83309.rc398082192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83314#issuecomment-604071876
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r398155157
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the tip. I'll keep that in mind in future.
+> diff --git a/nixos/modules/services/networking/quorum.nix b/nixos/modules/services/networking/quorum.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +    services.quorum = {
+> +      enable = mkEnableOption "Bitcoin daemon";
+> +
+> +      dataDir = mkOption {
+> +        type = types.path;
+> +        default = "/var/lib/quorum";
+> +        description = "The data directory for quorum.";
+> +      };
+
+I will look into it tomorrow, but probably will leave it as up to the end user to bind mount if needed.
