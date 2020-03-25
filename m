@@ -1,15 +1,23 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.quandl: 3.4.8 -> 3.5.0
-Date: Wed, 25 Mar 2020 19:46:28 +0000
-Message-ID: <83372.c604048566@nixpkgs.nixlore.dev>
-In-Reply-To: <83372@nixpkgs.nixlore.dev>
-References: <83372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Wed, 25 Mar 2020 19:47:30 +0000
+Message-ID: <83219.rc398125076@nixpkgs.nixlore.dev>
+In-Reply-To: <83219.patch.9adb9f65950c@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev> <83219.patch.9adb9f65950c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83372#issuecomment-604048566
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#discussion_r398125076
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.quandl python37Packages.quandl python38Packages.quandl
+> diff --git a/pkgs/applications/networking/cluster/helm2/default.nix b/pkgs/applications/networking/cluster/helm2/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles, Security }:
+> +
+> +buildGoModule rec {
+> +  pname = "helm";
+> +  version = "2.16.3";
+
+Could you please update it to 2.16.4 as it was released few days ago - https://github.com/helm/helm/releases/tag/v2.16.4
