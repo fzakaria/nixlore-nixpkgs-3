@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
-Date: Wed, 25 Mar 2020 18:27:53 +0000
-Message-ID: <83359.rc398078130@nixpkgs.nixlore.dev>
-In-Reply-To: <83359.rc398069208@nixpkgs.nixlore.dev>
-References: <83359@nixpkgs.nixlore.dev> <83359.rc398069208@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 18:28:01 +0000
+Message-ID: <83359.rc398078219@nixpkgs.nixlore.dev>
+In-Reply-To: <83359.rc398069734@nixpkgs.nixlore.dev>
+References: <83359@nixpkgs.nixlore.dev> <83359.rc398069734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#discussion_r398078130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#discussion_r398078219
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/dipy/default.nix b/pkgs/development/python-modules/dipy/default.nix
 > @@ -0,0 +1,83 @@
 > [...]
-> +    scipy
-> +    pandas
-> +    h5py
-> +    nibabel
-> +    tables
-> +    matplotlib
-> +    scikitlearn
-> +    statsmodels
+> +    rev    = version;  # "1fb90ab8bbec66bdf26c59cc04a90df3cfc88510";
+> +    #sha256 = "08sfxb45fvf8g165skwq1ziig98h562jiqp49855yhgv2m5l3icg";
+> +    sha256 = "08abx0f4li6ya62ilc59miw4mk6wndizahyylxhgcrpacb6ydw28";
+> +  };
+> +
+> +  buildInputs = [ cython ];
+> +  propagatedBuildInputs = [
+> +    packaging
 
-Extras mostly, now removed.
+Done.
