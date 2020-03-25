@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
-Date: Tue, 24 Mar 2020 18:09:26 +0000
-Message-ID: <78648.c603418420@nixpkgs.nixlore.dev>
-In-Reply-To: <78648@nixpkgs.nixlore.dev>
-References: <78648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
+Date: Wed, 25 Mar 2020 01:20:30 +0000
+Message-ID: <78827.c603587781@nixpkgs.nixlore.dev>
+In-Reply-To: <78827@nixpkgs.nixlore.dev>
+References: <78827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-603418420
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#issuecomment-603587781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I believe the scope of your request is to make it more declarative, but still just for **initialization** of a user's home directory with `createHome`? I'm mentioning this because I remembered home-manager's `home.file` https://github.com/rycee/home-manager/blob/master/modules/files.nix.
+how can i test this? hard to find documentation for building images
