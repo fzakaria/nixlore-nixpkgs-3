@@ -1,30 +1,29 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "brcha" <brcha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.graph-tool: 2.29 -> 2.30
-Date: Wed, 25 Mar 2020 23:49:58 +0000
-Message-ID: <83342.r381616489@nixpkgs.nixlore.dev>
-In-Reply-To: <83342@nixpkgs.nixlore.dev>
-References: <83342@nixpkgs.nixlore.dev>
+Subject: Enable GoogleDrive support in LibreOffice
+Date: Wed, 25 Mar 2020 23:57:06 +0000
+Message-ID: <83388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83342#pullrequestreview-381616489
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83388
+X-GitHub-Login: brcha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Built and tested (takes ages, but done).
+LibreOffice has support for accessing Google Drive (since 5.2 or 5.3). But, one must setup a Google API key (see http://www.chromium.org/developers/how-tos/api-keys) and add them as parameters to the configure through --with-gdrive-client-{id,secret}= options.
 
-```bash
-$ nix-review pr 83342
-[…]
-https://github.com/NixOS/nixpkgs/pull/83342
-3 package built:
-python27Packages.graph-tool python37Packages.graph-tool python38Packages.graph-tool
-[…]
-```
+For reference, here's how that is solved on Arch: https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/libreoffice-fresh and Gentoo: https://gitweb.gentoo.org/repo/gentoo.git/tree/app-office/libreoffice/libreoffice-6.3.4.2-r1.ebuild
 
-`meta.homepage` could be quoted.
+**Metadata**
 
-Reviewed-by: lsix <lsix@users.noreply.github.com>
+* homepage URL: https://www.libreoffice.org/
+* source URL: https://donate.libreoffice.org/home/dl/src/6.3.3/all/libreoffice-6.3.3.2.tar.xz?idx=1
+* license: MPLv2.0 (secondary license GPL, LGPLv3+ or Apache License 2.0)[9]
+* platforms: all
+
+cc @7c6f434c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83388
