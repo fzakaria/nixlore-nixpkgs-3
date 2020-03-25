@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] x11idle: update version, repository
-Date: Sun, 22 Mar 2020 22:12:54 +0000
-Message-ID: <35676.c602284608@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 14:31:07 +0000
+Message-ID: <35676.merged.1585146667@nixpkgs.nixlore.dev>
 In-Reply-To: <35676@nixpkgs.nixlore.dev>
 References: <35676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35676#issuecomment-602284608
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35676
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/125
+Merged into master as 3fe9ff525a0ba2079ff8de710654fa29ef0f4ed0.
