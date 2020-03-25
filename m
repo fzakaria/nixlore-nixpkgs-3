@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Wed, 25 Mar 2020 15:05:06 +0000
-Message-ID: <82939.rc397927346@nixpkgs.nixlore.dev>
+Date: Wed, 25 Mar 2020 15:05:47 +0000
+Message-ID: <82939.rc397927894@nixpkgs.nixlore.dev>
 In-Reply-To: <82939.rc397915873@nixpkgs.nixlore.dev>
 References: <82939@nixpkgs.nixlore.dev> <82939.rc397915873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#discussion_r397927346
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#discussion_r397927894
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/linphone
 > +    cp -r ${liblinphone}/share/linphone/* $out/share/linphone/
 
-Well, the number of symlinks needed is low and symlinks are reasonably cheap — I think it is pretty hard to actually have a problem because of that.
+Hmm.. Or does the symlinking actually work? belcard and liblinphone are build inputs so maybe they are installed only when building but not if you download binary from nix cache? Then, symlinking wouldn't work because those packages aren't in nix store..
