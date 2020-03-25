@@ -1,29 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Wed, 25 Mar 2020 00:07:44 +0000
-Message-ID: <83301.rc397535652@nixpkgs.nixlore.dev>
-In-Reply-To: <83301.rc397378230@nixpkgs.nixlore.dev>
-References: <83301@nixpkgs.nixlore.dev> <83301.rc397378230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
+Date: Wed, 25 Mar 2020 00:07:59 +0000
+Message-ID: <83253.rc397535750@nixpkgs.nixlore.dev>
+In-Reply-To: <83253.rc397061726@nixpkgs.nixlore.dev>
+References: <83253@nixpkgs.nixlore.dev> <83253.rc397061726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r397535652
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#discussion_r397535750
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+> @@ -1,30 +1,20 @@
 > [...]
-> +      services = {
-> +
-> +        tuptime = {
-> +          description = "the total uptime service";
-> +          documentation = [ "man:tuptime(1)" ];
-> +          wants = [ "time-sync.target" ];
-> +          wantedBy = [ "multi-user.target" ];
-> +          preStart = "chmod 755 /var/lib/tuptime";
+>      inherit rev;
+> -    sha256 = "0r9wqxhgspgypvp9xdv931r8g28gjg9njdignp84rrbxljix25my";
+> +    sha256 = "1q587d8aqfkwg4fymr56fnf038vkxbdqz5yilz96dzny27dhspj4";
+>    };
+>  
+> -  preBuild = ''
+> -    buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")
+> -  '';
 
-you're a godsend!
-
-(for future reference to self and others, this is documented in the `systemd.exec` man page)
+It builds without it - I just deleted all customizations and produced the minimum building version.
