@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.python-stdnum: 1.12 -> 1.13
-Date: Wed, 25 Mar 2020 13:56:17 +0000
-Message-ID: <83358.patch.37dd87a3be40@nixpkgs.nixlore.dev>
-In-Reply-To: <83358@nixpkgs.nixlore.dev>
-References: <83358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
+Date: Wed, 25 Mar 2020 13:59:29 +0000
+Message-ID: <83359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83358/commits/37dd87a3be4079d3e529a7b1dbc18815a291750d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-stdnum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-stdnum/default.nix b/pkgs/development/python-modules/python-stdnum/default.nix
-index 556be12872b5..39153f4a4daa 100644
---- a/pkgs/development/python-modules/python-stdnum/default.nix
-+++ b/pkgs/development/python-modules/python-stdnum/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchPypi, buildPythonPackage, nose }:
- 
- buildPythonPackage rec {
--  version = "1.12";
-+  version = "1.13";
-   pname = "python-stdnum";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "19fb5asv0ngnbpiz1bqzq2jhgn845kv9hjcjajsgzgfp2k24f4sc";
-+    sha256 = "0q4128rjdgavywhzlm2gz2n5ybc9b9sxs81g50dvxf5q7z9q63qj";
-   };
- 
-   checkInputs = [ nose ];
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
--    homepage = https://arthurdejong.org/python-stdnum/;
-+    homepage = "https://arthurdejong.org/python-stdnum/";
-     description = "Python module to handle standardized numbers and codes";
-     maintainers = with lib.maintainers; [ johbo ];
-     license = lib.licenses.lgpl2Plus;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @lheckemann @drewrisinger
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83359
+base-commit: 76587ae31cd9c8375c33fd34dd66b187db243cbe
