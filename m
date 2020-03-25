@@ -1,25 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: Add option to enable ozone (for Wayland)
-Date: Wed, 25 Mar 2020 19:07:02 +0000
-Message-ID: <82919.rc398102197@nixpkgs.nixlore.dev>
-In-Reply-To: <82919.patch.b3e1a1bbbb5b@nixpkgs.nixlore.dev>
-References: <82919@nixpkgs.nixlore.dev> <82919.patch.b3e1a1bbbb5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tailscale: init at 0.97-0 [backport 19.09]
+Date: Wed, 25 Mar 2020 19:07:28 +0000
+Message-ID: <82831.c604030137@nixpkgs.nixlore.dev>
+In-Reply-To: <82831@nixpkgs.nixlore.dev>
+References: <82831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82919#discussion_r398102197
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82831#issuecomment-604030137
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -216,6 +219,10 @@ let
->        ln -s ${stdenv.cc}/bin/clang              third_party/llvm-build/Release+Asserts/bin/clang
->        ln -s ${stdenv.cc}/bin/clang++            third_party/llvm-build/Release+Asserts/bin/clang++
->        ln -s ${llvmPackages.llvm}/bin/llvm-ar    third_party/llvm-build/Release+Asserts/bin/llvm-ar
-> +    '' + optionalString useOzone ''
-> +       #substituteInPlace third_party/wayland/features.gni \
-> +       # --replace 'system_wayland_scanner_path = "/usr/bin/wayland-scanner"' \
-> +       # 'system_wayland_scanner_path = "${wayland}/bin/wayland-scanner"'
+Technically, Go code can read the build ID, and could branch on it. I can't think of any reasonable justification for doing that though.
 
-And please don't forget to remove this, if `system_wayland_scanner_path = "${wayland}/bin/wayland-scanner";` works as expected - thanks :)
+This is mostly a curiosity investigation, yes. Unfortunately it's stalled because all my Go team experts are overloaded due to \*waves generally at everything\*, so I'm not going to pursue this further right now. I've made a note in my nix contrib todo that I want to investigate making `buildGoModule` more strictly deterministic, even in the face of changing build roots (which is the current suspect cause).
+
+But if you're okay with the rebuild resulting in different build IDs being burned into the binaries, I'm good with merging this as-is.
