@@ -1,27 +1,33 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hplip: 3.19.12 -> 3.20.3
-Date: Wed, 25 Mar 2020 03:34:33 +0000
-Message-ID: <83318.r380839346@nixpkgs.nixlore.dev>
-In-Reply-To: <83318@nixpkgs.nixlore.dev>
-References: <83318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] atom: 1.42.0 -> 1.45.0; atom-beta: 1.43.0 -> 1.46.0
+Date: Wed, 25 Mar 2020 06:30:06 +0000
+Message-ID: <83340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83318#pullrequestreview-380839346
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83340
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Version bump for atom and atom-beta.
 
-LGTM
+###### Things done
+Changed version numbers and hashes.
 
-```bash
-[6 built, 54 copied (195.8 MiB), 36.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83318
-2 package built:
-hplip hplipWithPlugin
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83340
+base-commit: 8e8efc7ace2c120f5ad17e4c62787bcba103b4df
