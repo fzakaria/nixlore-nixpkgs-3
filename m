@@ -1,61 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.graph-tool: 2.29 -> 2.30
-Date: Wed, 25 Mar 2020 07:16:11 +0000
-Message-ID: <83342.patch.9c5f4d973c57@nixpkgs.nixlore.dev>
-In-Reply-To: <83342@nixpkgs.nixlore.dev>
-References: <83342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
+Date: Wed, 25 Mar 2020 07:29:20 +0000
+Message-ID: <83321.rc397652024@nixpkgs.nixlore.dev>
+In-Reply-To: <83321.patch.af1c62d52aa7@nixpkgs.nixlore.dev>
+References: <83321@nixpkgs.nixlore.dev> <83321.patch.af1c62d52aa7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83342/commits/9c5f4d973c57d62e93bc31be394092469f870260
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r397652024
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/graph-tool/2.x.x.nix       | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -157,6 +157,19 @@ let
+>    ] ++ checkInputs;
+>  
+>    postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
+> +    # Propagate wrapper arguments up to the python
 
-diff --git a/pkgs/development/python-modules/graph-tool/2.x.x.nix b/pkgs/development/python-modules/graph-tool/2.x.x.nix
-index e069c8f8c7b6..88e0902529c0 100644
---- a/pkgs/development/python-modules/graph-tool/2.x.x.nix
-+++ b/pkgs/development/python-modules/graph-tool/2.x.x.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python, cairomm, sparsehash, pycairo, autoreconfHook
-+{ fetchurl, python, cairomm, sparsehash, pycairo, autoreconfHook
- , pkg-config, boost, expat, scipy, cgal, gmp, mpfr
- , gobject-introspection, pygobject3, gtk3, matplotlib, ncurses
- , buildPythonPackage
-@@ -10,18 +10,11 @@
- buildPythonPackage rec {
-   pname = "graph-tool";
-   format = "other";
--  version = "2.29";
--
--  meta = with stdenv.lib; {
--    description = "Python module for manipulation and statistical analysis of graphs";
--    homepage    = https://graph-tool.skewed.de/;
--    license     = licenses.gpl3;
--    maintainers = [ stdenv.lib.maintainers.joelmo ];
--  };
-+  version = "2.30";
- 
-   src = fetchurl {
-     url = "https://downloads.skewed.de/graph-tool/graph-tool-${version}.tar.bz2";
--    sha256 = "0ykzcnqc5bhqb4xlf9ahpp807vj5868xdrmcj6fggqnnpqv4633c";
-+    sha256 = "1gy8xhwfms0psdji7vzqjbzj3l0k743aw20db27zxyq89cvz6g42";
-   };
- 
-   configureFlags = [
-@@ -55,4 +48,11 @@ buildPythonPackage rec {
-   ];
- 
-   enableParallelBuilding = false;
-+
-+  meta = with lib; {
-+    description = "Python module for manipulation and statistical analysis of graphs";
-+    homepage    = "https://graph-tool.skewed.de/";
-+    license     = licenses.gpl3;
-+    maintainers = [ maintainers.joelmo ];
-+  };
- }
+In `mk-python-derivation` a hook needs to do this; the function itself should remain small.
+
+@worldofpeace @jtojnar any common approach that can be taken here? I want declarative wrappers in JSON with structured attributes, but we're not there. Let's discuss this in the main thread.
