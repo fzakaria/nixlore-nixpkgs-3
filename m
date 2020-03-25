@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtcoolen" <jtcoolen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyroute2: 0.5.9 -> 0.5.10
-Date: Wed, 25 Mar 2020 15:29:05 +0000
-Message-ID: <83363.c603906744@nixpkgs.nixlore.dev>
-In-Reply-To: <83363@nixpkgs.nixlore.dev>
-References: <83363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] protonvpn-cli-ng: 2.2.0 -> 2.2.2
+Date: Wed, 25 Mar 2020 15:29:49 +0000
+Message-ID: <83330.r381263811@nixpkgs.nixlore.dev>
+In-Reply-To: <83330@nixpkgs.nixlore.dev>
+References: <83330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83363#issuecomment-603906744
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83330#pullrequestreview-381263811
+X-GitHub-Login: jtcoolen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is 83363 no 83364
+Approved.
+
+Reviewed-by: jtcoolen <jtcoolen@users.noreply.github.com>
