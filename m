@@ -1,16 +1,17 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "leifmetcalf" <leifmetcalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atom: 1.42.0 -> 1.45.0; atom-beta: 1.43.0 -> 1.46.0
-Date: Wed, 25 Mar 2020 06:32:48 +0000
-Message-ID: <83340.c603666240@nixpkgs.nixlore.dev>
-In-Reply-To: <83340@nixpkgs.nixlore.dev>
-References: <83340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Tiny doc fix: Update git clone command example
+Date: Wed, 25 Mar 2020 06:57:02 +0000
+Message-ID: <83341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83340#issuecomment-603666240
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83341
+X-GitHub-Login: leifmetcalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a regular update of the atom packages... but wouldn't it be better if we based them on source instead of compiled .deb?
-@offlinehacker  @NeQuissimus  @ysndr
+`--recursive` has been replaced by `--recurse-submodules`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83341
+base-commit: 8e8efc7ace2c120f5ad17e4c62787bcba103b4df
