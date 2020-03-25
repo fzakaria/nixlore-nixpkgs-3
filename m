@@ -1,27 +1,27 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quorum: init
-Date: Wed, 25 Mar 2020 18:34:18 +0000
-Message-ID: <83309.rc398082192@nixpkgs.nixlore.dev>
-In-Reply-To: <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
-References: <83309@nixpkgs.nixlore.dev> <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
+Date: Wed, 25 Mar 2020 18:35:12 +0000
+Message-ID: <83359.rc398082753@nixpkgs.nixlore.dev>
+In-Reply-To: <83359.rc398071412@nixpkgs.nixlore.dev>
+References: <83359@nixpkgs.nixlore.dev> <83359.rc398071412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r398082192
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#discussion_r398082753
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/quorum.nix b/nixos/modules/services/networking/quorum.nix
-> @@ -0,0 +1,202 @@
+> diff --git a/pkgs/development/python-modules/dipy/default.nix b/pkgs/development/python-modules/dipy/default.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +    services.quorum = {
-> +      enable = mkEnableOption "Bitcoin daemon";
 > +
-> +      dataDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/lib/quorum";
-> +        description = "The data directory for quorum.";
-> +      };
+> +  checkInputs = [ pytest ];
+> +
+> +  # disable tests for now due to:
+> +  #   - some tests require data download (see dipy/dipy/issues/2092);
+> +  #   - running the tests manually causes a multiprocessing hang;
+> +  #   - import weirdness when running the tests
+> +  doCheck = false;
 
-I was advised to not have `dataDir` configurable unless it's usual to changet, maybe it's also the case here?
+It looks like part of the problem might be that `nose` is propagated by `matplotlib` which I had as a dependency, and this was causing `pytest --ignore=...` to do nothing.  So it might still be possible to enable with some more work ...
