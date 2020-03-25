@@ -1,44 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rainloop: 1.13.0 -> 1.14.0
-Date: Wed, 25 Mar 2020 08:26:20 +0000
-Message-ID: <83344.patch.74bf0135e051@nixpkgs.nixlore.dev>
-In-Reply-To: <83344@nixpkgs.nixlore.dev>
-References: <83344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cheat: 3.0.7 -> 3.8.0
+Date: Wed, 25 Mar 2020 08:26:37 +0000
+Message-ID: <83345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83344/commits/74bf0135e051c1dea909d405b6742d0ddd414050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83345
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rainloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/rainloop/default.nix b/pkgs/servers/rainloop/default.nix
-index ff6cb8c98ebf..6d5016961e98 100644
---- a/pkgs/servers/rainloop/default.nix
-+++ b/pkgs/servers/rainloop/default.nix
-@@ -2,7 +2,7 @@
-   common = { edition, sha256 }:
-     stdenv.mkDerivation (rec {
-       pname = "rainloop${stdenv.lib.optionalString (edition != "") "-${edition}"}";
--      version = "1.13.0";
-+      version = "1.14.0";
- 
-       buildInputs = [ unzip ];
- 
-@@ -35,10 +35,10 @@
-   in {
-     rainloop-community = common {
-       edition = "community";
--      sha256 = "1skwq6bn98142xf8r77b818fy00nb4x0s1ii3mw5849ih94spx40";
-+      sha256 = "0a8qafm4khwj8cnaiaxvjb9073w6fr63vk1b89nks4hmfv10jn6y";
-     };
-     rainloop-standard = common {
-       edition = "";
--      sha256 = "e3ec8209cb3b9f092938a89094e645ef27659763432bedbe7fad4fa650554222";
-+      sha256 = "0961g4mci080f7y98zx9r4qw620l4z3na1ivvlyhhr1v4dywqvch";
-     };
-   }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83345
+base-commit: 01914e619f466d93d91ab6e563b17b9357f4a63a
