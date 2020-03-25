@@ -1,15 +1,17 @@
-From: "LinArcX" <LinArcX@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manpages for clang/gcc
-Date: Sun, 16 Feb 2020 21:05:19 +0000
-Message-ID: <44531.c586752582@nixpkgs.nixlore.dev>
-In-Reply-To: <44531@nixpkgs.nixlore.dev>
-References: <44531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restic fixes: pruning, process substitution
+Date: Wed, 25 Mar 2020 14:01:50 +0000
+Message-ID: <44203.c603856403@nixpkgs.nixlore.dev>
+In-Reply-To: <44203@nixpkgs.nixlore.dev>
+References: <44203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44531#issuecomment-586752582
-X-GitHub-Login: LinArcX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44203#issuecomment-603856403
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p stdenv.cc.man` works for gcc, but what about cmake and clang? (And other tools that normally doesn't have man pages)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/126
