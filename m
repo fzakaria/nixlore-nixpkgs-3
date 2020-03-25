@@ -1,22 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules: init at 3.13 (attempt 2)
-Date: Wed, 25 Mar 2020 17:12:52 +0000
-Message-ID: <79069.rc398026827@nixpkgs.nixlore.dev>
-In-Reply-To: <79069.patch.64cafe89e6b9@nixpkgs.nixlore.dev>
-References: <79069@nixpkgs.nixlore.dev> <79069.patch.64cafe89e6b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] locate: Clarify mlocate warning message
+Date: Wed, 25 Mar 2020 20:08:42 +0000
+Message-ID: <79239.rc398136841@nixpkgs.nixlore.dev>
+In-Reply-To: <79239.patch.db28ce35357c@nixpkgs.nixlore.dev>
+References: <79239@nixpkgs.nixlore.dev> <79239.patch.db28ce35357c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79069#discussion_r398026827
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79239#discussion_r398136841
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/hercules/default.nix b/pkgs/applications/virtualization/hercules/default.nix
-> @@ -0,0 +1,18 @@
-> +{ stdenv, fetchurl, zlib, bzip2, pcre }:
+> diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+> @@ -127,7 +127,7 @@ in {
+>        { LOCATE_PATH = cfg.output;
+>        };
+>  
+> -    warnings = optional (isMLocate && cfg.localuser != null) "mlocate does not support searching as user other than root"
+> +    warnings = optional (isMLocate && cfg.localuser != null) "mlocate updatedb will run as root (silence with services.locate.localuser = null)"
 
-These aren't being used 
 ```suggestion
-{ stdenv, fetchurl }:
+    warnings = optional (isMLocate && cfg.localuser != null) "mlocate does not support the services.locate.localuser option, updatedb will run as root. (silence with services.locate.localuser = null)"
 ```
