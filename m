@@ -1,22 +1,24 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.quandl: 3.4.8 -> 3.5.0
-Date: Thu, 26 Mar 2020 19:40:53 +0000
-Message-ID: <83372.c604644361@nixpkgs.nixlore.dev>
-In-Reply-To: <83372@nixpkgs.nixlore.dev>
-References: <83372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
+Date: Thu, 26 Mar 2020 19:54:58 +0000
+Message-ID: <83119.c604651452@nixpkgs.nixlore.dev>
+In-Reply-To: <83119@nixpkgs.nixlore.dev>
+References: <83119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83372#issuecomment-604644361
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-604651452
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of ``nixpkgs-review pr 83372``:
+This actually works perfectly for me with `gist-vim`
 
 ```
-[2 built, 14 copied (8.8 MiB), 1.8 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83372
-2 package built:
-python37Packages.Quandl python38Packages.Quandl
+$ nix-build -E 'with import ./default.nix {}; neovim.override { configure = { packages.myVimPackage = with vimPlugins; { start = [ gist-vim ]; }; }; }'
+
+error: gist-vim was renamed to vim-gist. Please update to vim-gist.
+(use '--show-trace' to show detailed location information)
 ```
+
+Which plugin where you trying to add? The error occurs because the plugin mechanism expects vim plugins to have an `rtp` attribute. That would happen if you add some non-plugin thing to your vim plugins. But since the deprecations `throw` (which immediately terminates) it shouldn't come so far.
