@@ -1,44 +1,21 @@
-From: "ertw" <ertw@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Thu, 26 Mar 2020 19:22:46 +0000
-Message-ID: <82462.c604634627@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/opendkim: Deprecate configFile in favor of settings option
+Date: Thu, 26 Mar 2020 19:58:35 +0000
+Message-ID: <82379.c604653332@nixpkgs.nixlore.dev>
+In-Reply-To: <82379@nixpkgs.nixlore.dev>
+References: <82379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-604634627
-X-GitHub-Login: ertw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#issuecomment-604653332
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, `systemd.services.iwd.serviceConfig.Restart = "always";` does seem to solve my problem-  the device is now connecting reliably to wifi and I can SSH into it without needing a display.
+Now tested this successfully, would like to merge soon.
 
-I'd like to leave this issue open for now though, as there is something causing both `iwd` and `wpa_supplicant` to crash on initial startup. Ideally we could discover what this is, and correctly solve for it rather than just restarting the service.
+@aanderse What do you think about having `configFile` options in addition to `settings` options? Because if both of them exist, there's the problems:
+- Assigning to `settings` doesn't guarantee that it ends up in the `configFile` (if the user overrides the generated one)
+- Modules can't read settings reliably at evaluation time, because if `configFile` is specified, all the `settings` ones won't apply.
 
-Here is what I believe to be the minimal config for working WLAN on the Raspberry Pi 3 B+:
-
-```
-{ config, pkgs, lib, ... }:
-{
-  systemd.services.iwd.serviceConfig.Restart = "always";
-  hardware = {
-    enableRedistributableFirmware = true;
-    firmware = [ pkgs.wireless-regdb ];
-  };
-  networking = {
-    useDHCP = false;
-    interfaces.wlan0.useDHCP = true;
-    networkmanager.wifi.backend = "iwd";
-    wireless.iwd.enable = true;
-  };
-  boot = {
-    extraModprobeConfig = ''
-      options cfg80211 ieee80211_regdom="US"
-    '';
-  };
-  system = {
-    stateVersion = "19.09";
-  };
-}
-```
+Previously I argued that it makes sense to allow `configFile` because sometimes you just want to set this directly, or to an impure path. But now I'm thinking this would better be done by overriding `ExecStart` or so directly (with a `mkForce`, indicating that something (above things) break).
