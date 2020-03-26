@@ -1,15 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-workbench:_8.0.15_=E2=86=92_8.0.19?=
-Date: Thu, 26 Mar 2020 15:17:39 +0000
-Message-ID: <82362.c604489943@nixpkgs.nixlore.dev>
-In-Reply-To: <82362@nixpkgs.nixlore.dev>
-References: <82362@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
+Date: Thu, 26 Mar 2020 15:58:29 +0000
+Message-ID: <82462.c604513763@nixpkgs.nixlore.dev>
+In-Reply-To: <82462@nixpkgs.nixlore.dev>
+References: <82462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82362#issuecomment-604489943
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-604513763
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar looks like `mysql-workbench` is broke on `20.03`. Would you be willing to backport please?
+I think you can do:
+
+```
+systemd.services.iwd.serviceConfig.Restart = "always";
+```
+
+I also have this in my settings, but can't remember if it made a difference:
+
+```
+networking.dhcpcd.extraConfig = "timeout 0";
+```
