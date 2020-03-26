@@ -1,46 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] malcontent: Fix installed tests
-Date: Thu, 26 Mar 2020 02:34:29 +0000
-Message-ID: <83400.patch.4e68e0a5a266@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/malcontent: enable accounts-daemon, tweak description
+Date: Thu, 26 Mar 2020 02:34:30 +0000
+Message-ID: <83400.patch.309fed2b2f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <83400@nixpkgs.nixlore.dev>
 References: <83400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83400/commits/4e68e0a5a266600ea755f8829b0acf3630318841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83400/commits/309fed2b2f3b6967f63c008b0c6cc81fc2e97e84
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installed tests tried to load the PAM module from installed tests prefix instead of the configured pamlibdir.
-
-Forgot to do this in 0.5.0 bump.
 ---
- pkgs/development/libraries/malcontent/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/desktops/malcontent.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/malcontent/default.nix b/pkgs/development/libraries/malcontent/default.nix
-index b7413c6dedee..bf2ec7725072 100644
---- a/pkgs/development/libraries/malcontent/default.nix
-+++ b/pkgs/development/libraries/malcontent/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitLab
-+, fetchpatch
- , meson
- , ninja
- , pkgconfig
-@@ -36,6 +37,13 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/modules/services/desktops/malcontent.nix b/nixos/modules/services/desktops/malcontent.nix
+index 57f19458f782..5d6912595b52 100644
+--- a/nixos/modules/services/desktops/malcontent.nix
++++ b/nixos/modules/services/desktops/malcontent.nix
+@@ -12,7 +12,7 @@ with lib;
  
-     # Do not build things that are part of malcontent-ui package
-     ./better-separation.patch
+     services.malcontent = {
+ 
+-      enable = mkEnableOption "Malcontent";
++      enable = mkEnableOption "Malcontent, parental control support for applications";
+ 
+     };
+ 
+@@ -30,6 +30,8 @@ with lib;
+ 
+     services.dbus.packages = [ pkgs.malcontent ];
+ 
++    services.accounts-daemon.enable = true;
 +
-+    # Fix pam installed test
-+    # https://gitlab.freedesktop.org/pwithnall/malcontent/merge_requests/50
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/pwithnall/malcontent/commit/5d102eeb0604e65fc977ca77d4b249e986e634cc.patch";
-+      sha256 = "5PD/eJBw/8Uqcia7ena9mu45DgREBFj0zUJpcd0vQ+8=";
-+    })
-   ];
+   };
  
-   nativeBuildInputs = [
+ }
