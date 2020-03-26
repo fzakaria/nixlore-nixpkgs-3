@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: Add Genode platform definitions
-Date: Thu, 26 Mar 2020 01:37:07 +0000
-Message-ID: <83292.merged.1585186627@nixpkgs.nixlore.dev>
-In-Reply-To: <83292@nixpkgs.nixlore.dev>
-References: <83292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshlab: 20190129-beta -> 2020.03
+Date: Thu, 26 Mar 2020 01:39:25 +0000
+Message-ID: <83302.rc398269092@nixpkgs.nixlore.dev>
+In-Reply-To: <83302.patch.f1e4b3aefb37@nixpkgs.nixlore.dev>
+References: <83302@nixpkgs.nixlore.dev> <83302.patch.f1e4b3aefb37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83292
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83302#discussion_r398269092
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3150fc9ba6a7fbecda188ac504a247a899f75b8f.
+> diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
+> @@ -7,112 +7,26 @@
+> [...]
+> -    url = "https://aur.archlinux.org/cgit/aur.git/plain/import_bundle_out.patch?h=meshlab-git&id=f7250ea818470f07dc9b86726407091d39c0be6f";
+> -    sha256 = "1g6nli15i3fjd6jsgkxvb33kzbcv67xjkc3jv9r51lrwlm1ifzxi";
+> +  src = fetchFromGitHub {
+> +    owner = "cnr-isti-vclab";
+> +    repo = "meshlab";
+> +    rev = "f3568e75c9aed6da8bb105a1c8ac7ebbe00e4536";
+> +    sha256 = "17g9icgy1w67afxiljzxk94dyhj4f336gjxn0bhppd58xfqh8w4g";
+> +    fetchSubmodules = true;
+
+```suggestion
+    fetchSubmodules = true; # for vcglib
+```
