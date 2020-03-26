@@ -1,24 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Thu, 26 Mar 2020 19:54:58 +0000
-Message-ID: <83119.c604651452@nixpkgs.nixlore.dev>
-In-Reply-To: <83119@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
+Date: Thu, 26 Mar 2020 20:02:49 +0000
+Message-ID: <83359.r382371869@nixpkgs.nixlore.dev>
+In-Reply-To: <83359@nixpkgs.nixlore.dev>
+References: <83359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#issuecomment-604651452
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#pullrequestreview-382371869
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually works perfectly for me with `gist-vim`
-
+Would still like to see tests run, but builds as is currently.
 ```
-$ nix-build -E 'with import ./default.nix {}; neovim.override { configure = { packages.myVimPackage = with vimPlugins; { start = [ gist-vim ]; }; }; }'
-
-error: gist-vim was renamed to vim-gist. Please update to vim-gist.
-(use '--show-trace' to show detailed location information)
+[4 built, 6 copied (277.2 MiB), 62.9 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83359
+2 package built:
+python37Packages.dipy python38Packages.dipy
 ```
-
-Which plugin where you trying to add? The error occurs because the plugin mechanism expects vim plugins to have an `rtp` attribute. That would happen if you add some non-plugin thing to your vim plugins. But since the deprecations `throw` (which immediately terminates) it shouldn't come so far.
