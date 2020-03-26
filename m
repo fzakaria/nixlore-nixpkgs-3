@@ -1,23 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geonkick: init at 2.3.3
-Date: Thu, 26 Mar 2020 06:18:39 +0000
-Message-ID: <82442.rc398339104@nixpkgs.nixlore.dev>
-In-Reply-To: <82442.rc397477620@nixpkgs.nixlore.dev>
-References: <82442@nixpkgs.nixlore.dev> <82442.rc397477620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: fix upgrade path from 19.09 to 20.03
+Date: Thu, 26 Mar 2020 10:00:23 +0000
+Message-ID: <82353.merged.1585216823@nixpkgs.nixlore.dev>
+In-Reply-To: <82353@nixpkgs.nixlore.dev>
+References: <82353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82442#discussion_r398339104
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82353
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3589,6 +3589,8 @@ in
->  
->    genimage = callPackage ../tools/filesystems/genimage { };
->  
-> +  geonkick = callPackage ../applications/audio/geonkick {};
-
-NM, I split them up anyway.
-Thanks for the review!
+Merged into master as 89bcf4b7e23f52af03acd81f70cd13deb9b033fd.
