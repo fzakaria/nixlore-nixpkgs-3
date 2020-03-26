@@ -1,33 +1,31 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: switch download from FTP to HTTPS
-Date: Thu, 26 Mar 2020 04:08:52 +0000
-Message-ID: <83407.patch.f389acf7d235@nixpkgs.nixlore.dev>
-In-Reply-To: <83407@nixpkgs.nixlore.dev>
-References: <83407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixiecore: init
+Date: Thu, 26 Mar 2020 04:10:23 +0000
+Message-ID: <83406.rc398307257@nixpkgs.nixlore.dev>
+In-Reply-To: <83406.patch.a98b99d22bad@nixpkgs.nixlore.dev>
+References: <83406@nixpkgs.nixlore.dev> <83406.patch.a98b99d22bad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83407/commits/f389acf7d235292afaa4b838af7383f58ad9bd8d
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#discussion_r398307257
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many firewalls don't allow FTP traffic through; HTTPS should be preferred when
-possible for both availability and performance.
----
- pkgs/tools/security/sudo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +{
+> +  options = {
+> +    services.pixiecore = {
+> +      enable = mkEnableOption "Pixiecore";
+> +
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 30f45d100ada..e92ce05ad1a9 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-   version = "1.8.31p1";
- 
-   src = fetchurl {
--    url = "ftp://ftp.sudo.ws/pub/sudo/${pname}-${version}.tar.gz";
-+    url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
-     sha256 = "1n0mdmgcs92af34xxsnsh1arrngymhdmwd9srjgjbk65q7xzsg67";
-   };
- 
+```suggestion
+        default = false;
+```
+
+Except for ssh, no port should be opened by enabling a service. (If another module does, it should be fixed.)
