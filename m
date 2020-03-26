@@ -1,89 +1,72 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencl-headers: 2.2 -> 2020.03.13
-Date: Thu, 26 Mar 2020 18:45:00 +0000
-Message-ID: <83441.patch.8bbea171d9b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] khronos-ocl-icd-loader: 6c03f8b -> 2020.03.13
+Date: Thu, 26 Mar 2020 18:45:01 +0000
+Message-ID: <83441.patch.e13278f1ba72@nixpkgs.nixlore.dev>
 In-Reply-To: <83441@nixpkgs.nixlore.dev>
 References: <83441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83441/commits/8bbea171d9b28c3dc607c654fdc0209bff7e0358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83441/commits/e13278f1ba72c22bbfc68d2b4a8838a928640a74
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The KhronosGroup released a first tag in the reference repository for
-headers.
-
-See
-https://github.com/KhronosGroup/OpenCL-Headers/releases/tag/v2020.03.13
 ---
- .../libraries/opencl-headers/default.nix           | 14 +++++++-------
- pkgs/top-level/all-packages.nix                    | 10 ++--------
- 2 files changed, 9 insertions(+), 15 deletions(-)
+ .../libraries/khronos-ocl-icd-loader/default.nix     | 12 ++++++------
+ .../libraries/khronos-ocl-icd-loader/tracing.patch   |  6 +++---
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencl-headers/default.nix b/pkgs/development/libraries/opencl-headers/default.nix
-index d0cc6396b8d8..682a547d8f33 100644
---- a/pkgs/development/libraries/opencl-headers/default.nix
-+++ b/pkgs/development/libraries/opencl-headers/default.nix
-@@ -1,25 +1,25 @@
- { stdenv, fetchFromGitHub
--, version # "12" for "1.2", "22" for "2.2" and so on
- }:
+diff --git a/pkgs/development/libraries/khronos-ocl-icd-loader/default.nix b/pkgs/development/libraries/khronos-ocl-icd-loader/default.nix
+index a57b103b0d91..3704cbb7794c 100644
+--- a/pkgs/development/libraries/khronos-ocl-icd-loader/default.nix
++++ b/pkgs/development/libraries/khronos-ocl-icd-loader/default.nix
+@@ -1,24 +1,24 @@
+-{ stdenv, fetchFromGitHub, opencl-clhpp, cmake, withTracing ? false }:
++{ stdenv, fetchFromGitHub, opencl-headers, cmake, withTracing ? false }:
  
--stdenv.mkDerivation {
--  name = "opencl-headers-${version}-2017-07-18";
-+stdenv.mkDerivation rec {
-+  name = "opencl-headers-${version}";
+ stdenv.mkDerivation rec {
+   name = "khronos-ocl-icd-loader-${version}";
+-  version = "6c03f8b";
 +  version = "2020.03.13";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "OpenCL-Headers";
--    rev = "f039db6764d52388658ef15c30b2237bbda49803";
--    sha256 = "0z04i330zr8czak2624q71aajdcq7ly8mb5bgala5m235qjpsrh7";
+     repo = "OpenCL-ICD-Loader";
+-    rev = "6c03f8b58fafd9dd693eaac826749a5cfad515f8";
+-    sha256 = "00icrlc00dpc87prbd2j1350igi9pbgkz27hc3rf73s5994yn86a";
 +    rev = "v${version}";
-+    sha256 = "1d9ibiwicaj17757h9yyjc9i2hny8d8npn4spbjscins8972z3hw";
++    sha256 = "0zk6fyfrklx8a848613rfcx0y4yn0dsxkxzzl9pgdh9i6qdfjj9k";
    };
  
-   installPhase = ''
-     mkdir -p $out/include/CL
--    cp opencl${version}/CL/* $out/include/CL
-+    cp CL/* $out/include/CL
-   '';
+   patches = stdenv.lib.lists.optional withTracing ./tracing.patch;
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ opencl-clhpp ];
++  buildInputs = [ opencl-headers ];
  
    meta = with stdenv.lib; {
-     description = "Khronos OpenCL headers version ${version}";
--    homepage = https://www.khronos.org/registry/cl/;
-+    homepage = "https://www.khronos.org/registry/cl/";
-     license = licenses.mit;
-     platforms = platforms.unix;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bed301ede54a..84e7df927b62 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13820,10 +13820,7 @@ in
-     nvidia_x11 = linuxPackages.nvidia_x11.override { libsOnly = true; };
-   };
- 
--  ocl-icd-oclhGen = oclh: callPackage ../development/libraries/ocl-icd { opencl-headers = oclh; };
--  ocl-icd-oclh_1_2 = ocl-icd-oclhGen opencl-headers_1_2;
--  ocl-icd-oclh_2_2 = ocl-icd-oclhGen opencl-headers_2_2;
--  ocl-icd = ocl-icd-oclh_2_2;
-+  ocl-icd = callPackage ../development/libraries/ocl-icd { };
- 
-   ode = callPackage ../development/libraries/ode { };
- 
-@@ -13855,10 +13852,7 @@ in
-   opencascade = callPackage ../development/libraries/opencascade { };
-   opencascade-occt = callPackage ../development/libraries/opencascade-occt { };
- 
--  opencl-headersGen = v: callPackage ../development/libraries/opencl-headers { version = v; };
--  opencl-headers_1_2 = opencl-headersGen "12";
--  opencl-headers_2_2 = opencl-headersGen "22";
--  opencl-headers = opencl-headers_2_2;
-+  opencl-headers = callPackage ../development/libraries/opencl-headers { };
- 
-   opencl-clhpp = callPackage ../development/libraries/opencl-clhpp { };
- 
+     description = "Offical Khronos OpenCL ICD Loader";
+-    homepage = https://github.com/KhronosGroup/OpenCL-ICD-Loader;
++    homepage = "https://github.com/KhronosGroup/OpenCL-ICD-Loader";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ davidtwco ];
+diff --git a/pkgs/development/libraries/khronos-ocl-icd-loader/tracing.patch b/pkgs/development/libraries/khronos-ocl-icd-loader/tracing.patch
+index 415a1b1dfe49..cef22457e5a1 100644
+--- a/pkgs/development/libraries/khronos-ocl-icd-loader/tracing.patch
++++ b/pkgs/development/libraries/khronos-ocl-icd-loader/tracing.patch
+@@ -1,10 +1,10 @@
+ diff --git a/loader/icd.h b/loader/icd.h
+-index a1b6969..cf4e272 100644
++index 34751e9..01a33fd 100644
+ --- a/loader/icd.h
+ +++ b/loader/icd.h
+-@@ -122,7 +122,7 @@ void khrIcdContextPropertiesGetPlatform(
++@@ -123,7 +123,7 @@ void khrIcdContextPropertiesGetPlatform(
+      cl_platform_id *outPlatform);
+-
++ 
+  // internal tracing macros
+ -#if 0
+ +#if 1
