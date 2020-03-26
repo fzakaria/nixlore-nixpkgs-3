@@ -1,43 +1,50 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: fix cocoa backend
-Date: Thu, 26 Mar 2020 18:01:26 +0000
-Message-ID: <83437.patch.9fa6557a7118@nixpkgs.nixlore.dev>
-In-Reply-To: <83437@nixpkgs.nixlore.dev>
-References: <83437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] discourse: init at 2.4.1
+Date: Thu, 26 Mar 2020 18:04:42 +0000
+Message-ID: <83438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83437/commits/9fa6557a7118a2b4fb3373a980f12cd423505a18
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index f1713fe29d4b..c24d25634a1b 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, fetchurl, fetchFromGitHub, makeWrapper
-+{ config, stdenv, fetchurl, fetchFromGitHub, makeWrapper, fetchpatch
- , addOpenGLRunpath, docutils, perl, pkgconfig, python3, wafHook, which
- , ffmpeg_4, freefont_ttf, freetype, libass, libpthreadstubs, mujs
- , nv-codec-headers, lua, libuchardet, libiconv ? null
-@@ -191,6 +191,14 @@ in stdenv.mkDerivation rec {
-       --prefix PYTHONPATH : "${vapoursynth}/lib/${python3.libPrefix}/site-packages:$PYTHONPATH"
-   '';
- 
-+  patches = stdenv.lib.optionals stdenv.isDarwin [
-+    # Fix cocoa backend. Remove with the next release
-+    (fetchpatch {
-+      url = "https://github.com/mpv-player/mpv/commit/188169854313b99d01da8f69fe129f0a487eb7c4.patch";
-+      sha256 = "062sz4666prb2wg1rn5q8brqkzlq6lxn8sxic78a8lb0125c01f7";
-+    })
-+  ];
-+
-   postInstall = ''
-     # Use a standard font
-     mkdir -p $out/share/mpv
+Discourse NixOS support.
+
+###### Things done
+
+Packaged two main components - rails application and mail forwarding utility.
+Rail application has one major problem - it cannot compile javascript assets - `assets:recompile` fails on `SIGTERM` when trying to use `mini_racer`. Ping @zimbatm according to IRC logs.
+Assets compilation is now restricted to `css` only. (Btw asset compilation needs database access which is why it is running in `preStart`).
+
+The application also doesn't quite  like running from other places than its root directory so we "abuse" `tmpfiles` to create `/var/lib/discourse` with all the files. I've tried to do this selectively but hit weird errors with rails loader.
+
+Only basic vhost locations are configured and might need improvements according to https://github.com/discourse/discourse/blob/master/config/nginx.sample.conf#L90
+
+###### Things to do
+
+- [ ] Fix javascript asset compilation (`mini_racer SIGTERM`)
+- [ ] Improve `nginx` locations
+- [ ] Find co-maintainers
+- [ ] Consider adding option to enable performance tweaks for pg/redis
+
+###### Formalities
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83438
+base-commit: 86af0de55298d36e1d1cdc048ece41d0cfdd172a
