@@ -1,35 +1,43 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "Ying Kanyang (Harry Ying)" <lexuge3yky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libupnp: 1.8.4 -> 1.12.0
-Date: Thu, 26 Mar 2020 14:07:23 +0000
-Message-ID: <83427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libupnp: 1.8.4 -> 1.12.0
+Date: Thu, 26 Mar 2020 14:07:24 +0000
+Message-ID: <83427.patch.727bc70e77e2@nixpkgs.nixlore.dev>
+In-Reply-To: <83427@nixpkgs.nixlore.dev>
+References: <83427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83427/commits/727bc70e77e267731947a9959092745970b74ead
 X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There has been new pupnp library released. Simply update it to the latest version.
-
-###### Things done
-
-Bump version from `1.8.4` to `1.12.0`
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83427
-base-commit: 3e81254caed63b3783f61c61c384ac2676632c08
+ pkgs/development/libraries/pupnp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
+index 66a395801b27..b62202109194 100644
+--- a/pkgs/development/libraries/pupnp/default.nix
++++ b/pkgs/development/libraries/pupnp/default.nix
+@@ -2,17 +2,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libupnp";
+-  version = "1.8.4";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mrjimenez";
+     repo = "pupnp";
+     rev = "release-${version}";
+-    sha256 = "1daml02z4rs9cxls95p2v24jvwcsp43a0gqv06s84ay5yn6r47wx";
++    sha256 = "17jhbzx8khz5vbl0lhcipjzgg897p1k2lp5wcc3hiddcfyh05pdj";
+   };
+   outputs = [ "dev" "out" ];
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   hardeningDisable = [ "fortify" ];
+ 
