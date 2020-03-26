@@ -1,34 +1,68 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtorrent-raster: 1.1.11 -> 1.2.5; qbittorrent: 4.2.1 -> 4.2.2
-Date: Thu, 26 Mar 2020 10:31:38 +0000
-Message-ID: <83414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtorrent-raster: 1.1.11 -> 1.2.5; qbittorrent: 4.2.1 -> 4.2.2
+Date: Thu, 26 Mar 2020 10:31:39 +0000
+Message-ID: <83414.patch.cc03fb4210c4@nixpkgs.nixlore.dev>
+In-Reply-To: <83414@nixpkgs.nixlore.dev>
+References: <83414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83414/commits/cc03fb4210c472e7ed172079af0a4016228bbee1
 X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updated qbittorrent and its dependency. libtorrent-raster to their latest versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-CC @Phreedom
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83414
-base-commit: 92dcd5c2bbfeb16b60993574c1e41a2396624928
+ pkgs/applications/networking/p2p/qbittorrent/default.nix    | 4 ++--
+ pkgs/development/libraries/libtorrent-rasterbar/default.nix | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 8ab83c8a4ba4..3dd55f3c5b85 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -10,13 +10,13 @@ with lib;
+ 
+ mkDerivation rec {
+   pname = "qbittorrent";
+-  version = "4.2.1";
++  version = "4.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "qbittorrent";
+     repo = "qbittorrent";
+     rev = "release-${version}";
+-    sha256 = "0bz4l7awkx4qf3gh9c8gj8fab989439zj8qy4x9r36wxdjg5cxil";
++    sha256 = "1iqgwhgwa2kx85zj1rwfnnclr1433a7m2gbs3j7w6rx39vxnzhcc";
+   };
+ 
+   # NOTE: 2018-05-31: CMake is working but it is not officially supported
+diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+index 26605eb41dbd..f910964a2cac 100644
+--- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
++++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "1.1.11";
++  version = "1.2.5";
+   formattedVersion = lib.replaceChars ["."] ["_"] version;
+ 
+   # Make sure we override python, so the correct version is chosen
+@@ -17,13 +17,14 @@ in stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "arvidn";
+     repo = "libtorrent";
+-    rev = "libtorrent_${formattedVersion}";
++    rev = "libtorrent-${formattedVersion}";
+     sha256 = "0nwdsv6d2gkdsh7l5a46g6cqx27xwh3msify5paf02l1qzjy4s5l";
+   };
+ 
+   enableParallelBuilding = true;
+   nativeBuildInputs = [ automake autoconf libtool pkgconfig ];
+   buildInputs = [ boostPython openssl zlib python libiconv geoip ncurses ];
++
+   preConfigure = "./autotool.sh";
+ 
+   postInstall = ''
