@@ -1,35 +1,27 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.qiskit-aer: only enable on x86_64
-Date: Thu, 26 Mar 2020 20:47:23 +0000
-Message-ID: <83447.patch.ab4336f7b76b@nixpkgs.nixlore.dev>
-In-Reply-To: <83447@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
+Date: Thu, 26 Mar 2020 20:47:37 +0000
+Message-ID: <83336.rc398881617@nixpkgs.nixlore.dev>
+In-Reply-To: <83336.rc398835587@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev> <83336.rc398835587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447/commits/ab4336f7b76bdf6b300c6063259cd64c40b63c58
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r398881617
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build was failing on ofborg on platforms.aarch64 due to
-missing muparserx library built for aarch64. Added notes about
-this issue & when build could be expanded.
----
- pkgs/development/python-modules/qiskit-aer/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  name = "fitnesstrax-${version}";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "luminescent-dreams";
+> +    repo = "fitnesstrax";
+> +    rev = "516a9e48978ac0f90bbbeade34d626211ccb78a3";
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index e4b4d87c11b2..7c36328f557b 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -95,5 +95,9 @@ buildPythonPackage rec {
-     homepage = "https://github.com/QISKit/qiskit-aer";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ drewrisinger ];
-+    # Doesn't build on aarch64 (libmuparserx issue).
-+    # Can fix by building muparserx from source (https://github.com/beltoforion/muparserx)
-+    # or in future updates (e.g. Raspberry Pi enabled via https://github.com/Qiskit/qiskit-aer/pull/651 & https://github.com/Qiskit/qiskit-aer/pull/660)
-+    platforms = platforms.x86_64;
-   };
- }
+Tagged at fitnesstrax-0.1.0!
