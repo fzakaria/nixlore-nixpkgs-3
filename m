@@ -1,19 +1,27 @@
 From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Thu, 26 Mar 2020 19:32:15 +0000
-Message-ID: <83336.c604639763@nixpkgs.nixlore.dev>
-In-Reply-To: <83336@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 19:32:32 +0000
+Message-ID: <83336.rc398839054@nixpkgs.nixlore.dev>
+In-Reply-To: <83336.rc398835587@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev> <83336.rc398835587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#issuecomment-604639763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r398839054
 X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why doesn't your makefile do what is done in `postInstall`? I could see if I could find a project that does exactly this as an example.
+> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  name = "fitnesstrax-${version}";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "luminescent-dreams";
+> +    repo = "fitnesstrax";
+> +    rev = "516a9e48978ac0f90bbbeade34d626211ccb78a3";
 
-I haven't seen makefiles in Rust projects before, but I've also not seen much in the way of Rust-based executables. Perhaps this is just a place where the ecosystem doesn't have sufficient known standards?
-
-If you have an example, I would definitely follow it. Otherwise, I thought I had seen in my experiments that the shared/ folder just doesn't get copied into the destination.
+Sweet. I did not know that was possible.
