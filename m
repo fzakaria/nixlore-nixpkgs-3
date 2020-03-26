@@ -1,18 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Thu, 26 Mar 2020 06:42:07 +0000
-Message-ID: <82939.c604258261@nixpkgs.nixlore.dev>
-In-Reply-To: <82939@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust2: 2.20.2 -> unstable-2020-03-20
+Date: Thu, 26 Mar 2020 07:32:01 +0000
+Message-ID: <82650.merged.1585207921@nixpkgs.nixlore.dev>
+In-Reply-To: <82650@nixpkgs.nixlore.dev>
+References: <82650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-604258261
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82650
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made a few fixes:
-- Use symlinks instead of copying.
-- Fix exec path in linphone.desktop file.
-- Remove doxygen build input.
+Merged into master as bbe762417591541bc1dcd30c1eab41dfebfb9359.
