@@ -1,15 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.argcomplete: 1.10.3 -> 1.11.1
-Date: Thu, 26 Mar 2020 11:43:59 +0000
-Message-ID: <83413.r381927480@nixpkgs.nixlore.dev>
-In-Reply-To: <83413@nixpkgs.nixlore.dev>
-References: <83413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost17x: 1.7.1 -> 1.7.2
+Date: Thu, 26 Mar 2020 11:44:47 +0000
+Message-ID: <83419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83413#pullrequestreview-381927480
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83419
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a 1.11.1 version available, any particular reason not to use it?
+###### Motivation for this change
+Updated boost libraries to its latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+@peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83419
+base-commit: 7f5400c34470413460d34cb117b4c14f10bb5208
