@@ -1,47 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump terraform providers
-Date: Thu, 26 Mar 2020 12:06:27 +0000
-Message-ID: <83279.c604392618@nixpkgs.nixlore.dev>
-In-Reply-To: <83279@nixpkgs.nixlore.dev>
-References: <83279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.xdg: init at 4.0.1
+Date: Thu, 26 Mar 2020 12:12:41 +0000
+Message-ID: <83389.rc398523977@nixpkgs.nixlore.dev>
+In-Reply-To: <83389.patch.c9f09584bc2f@nixpkgs.nixlore.dev>
+References: <83389@nixpkgs.nixlore.dev> <83389.patch.c9f09584bc2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279#issuecomment-604392618
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83389#discussion_r398523977
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a support ticket at GitHub about the fact that some repositories are missing from the API:
+> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
+> @@ -36,7 +36,7 @@ in buildPythonPackage rec {
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "0y528095njf28isbcp5iwbf12j67xhxnrkac93pws0zy133v7kc1";
+> +    sha256 = "02h387k0xssvv78yy82pcpknpq4w5ym2in1zl8cg9r5wljl5w6cf";
 
-to reproduce, look for `terraform-provider-{dns,external,template}` in
-
-```
-hub api --paginate https://api.github.com/orgs/terraform-providers/repos | jq | vim -
-```
-
-
-Or if you want to go fancy, GraphQL:
-```
-$ hub api --paginate graphql -f query='
-  query($endCursor: String) {
-    repositoryOwner(login: "terraform-providers") {
-      repositories(first: 100, after: $endCursor) {
-        nodes {
-          nameWithOwner
-          name
-          refs(first: 1, refPrefix: "refs/tags/", orderBy: {field: TAG_COMMIT_DATE, direction: DESC}) {
-            nodes {
-              name                                                                                                                                                                                                                                 
-            }                                                                                                                                                                                                                                      
-          }                                                                                                                                                                                                                                        
-        }                                                                                                                                                                                                                                          
-        pageInfo {                                                                                                                                                                                                                                 
-          hasNextPage                                                                                                                                                                                                                              
-          endCursor                                                                                                                                                                                                                                
-        }                                                                                                                                                                                                                                          
-      }                                                                                                                                                                                                                                            
-    }                                                                                                                                                                                                                                              
-  }                                                                                                                                                                                                                                                
-' | jq | vim -
-```
+why this change ?
