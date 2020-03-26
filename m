@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drumkv1: 0.9.12 -> 0.9.13
-Date: Thu, 26 Mar 2020 21:18:36 +0000
-Message-ID: <83449.patch.5861d74759f5@nixpkgs.nixlore.dev>
-In-Reply-To: <83449@nixpkgs.nixlore.dev>
-References: <83449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] signal-desktop: 1.32.2 -> 1.32.3 (backport)
+Date: Thu, 26 Mar 2020 21:19:03 +0000
+Message-ID: <83450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83449/commits/5861d74759f548ee4c37e8f4830741d4e0297a8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83450
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/drumkv1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit 38aa1cad7f5825f7c0968d15b251541da60718fb)
 
-diff --git a/pkgs/applications/audio/drumkv1/default.nix b/pkgs/applications/audio/drumkv1/default.nix
-index d3399315376f..ae32a5f41a3e 100644
---- a/pkgs/applications/audio/drumkv1/default.nix
-+++ b/pkgs/applications/audio/drumkv1/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "drumkv1";
--  version = "0.9.12";
-+  version = "0.9.13";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/drumkv1/${pname}-${version}.tar.gz";
--    sha256 = "0hmnmk9vvi43wl6say0dg7j088h7mmwmfdwjhsq89c7i7cpg78da";
-+    sha256 = "1h88sakxs0b20k8v2sh14y05fin1zqmhnid6h9mk9c37ixxg58ia";
-   };
- 
-   buildInputs = [ libjack2 alsaLib libsndfile liblo lv2 qt5.qtbase qt5.qttools ];
-@@ -15,7 +15,7 @@ mkDerivation rec {
- 
-   meta = with lib; {
-     description = "An old-school drum-kit sampler synthesizer with stereo fx";
--    homepage = http://drumkv1.sourceforge.net/;
-+    homepage = "http://drumkv1.sourceforge.net/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.goibhniu ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83450
+base-commit: df07596d206e4735d54820103cf78cb81a7af537
