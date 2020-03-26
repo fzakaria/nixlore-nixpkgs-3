@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installer: Don't wait for the nixos-manual service
-Date: Thu, 26 Mar 2020 01:23:09 +0000
-Message-ID: <83391.merged.1585185789@nixpkgs.nixlore.dev>
-In-Reply-To: <83391@nixpkgs.nixlore.dev>
-References: <83391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo edit: 0.5.0 -> 0.6.0
+Date: Thu, 26 Mar 2020 01:23:29 +0000
+Message-ID: <83070.r381644743@nixpkgs.nixlore.dev>
+In-Reply-To: <83070@nixpkgs.nixlore.dev>
+References: <83070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83391
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83070#pullrequestreview-381644743
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97ed0f131a7400d09d0bf22c82117bf4892678ba.
+Approved.
+
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
