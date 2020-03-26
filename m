@@ -1,32 +1,47 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] GNOME fixes
-Date: Thu, 26 Mar 2020 03:14:53 +0000
-Message-ID: <83403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome3.gnome-initial-setup: disable parental controls
+Date: Thu, 26 Mar 2020 03:14:54 +0000
+Message-ID: <83403.patch.3ead7c781336@nixpkgs.nixlore.dev>
+In-Reply-To: <83403@nixpkgs.nixlore.dev>
+References: <83403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83403/commits/3ead7c781336cf0a48292e5dcc878b8644778240
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixing few issues I noticed while using GNOME 3.36.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is not tested yet.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83403
-base-commit: 69a8835157ef7fe42c365781a766d929b302fa47
+ pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
+index b19acb0b9120..521845a8a8ac 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
+@@ -32,7 +32,6 @@
+ , tzdata
+ , yelp
+ , libgnomekbd
+-, malcontent
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -75,7 +74,6 @@ stdenv.mkDerivation rec {
+     polkit
+     webkitgtk
+     libnma
+-    malcontent
+   ];
+ 
+   patches = [
+@@ -89,6 +87,7 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dcheese=disabled"
+     "-Dibus=disabled"
++    "-Dparental_controls=disabled"
+     "-Dvendor-conf-file=${./vendor.conf}"
+   ];
+ 
