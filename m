@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hercules: init at 3.13 (attempt 2)
-Date: Thu, 26 Mar 2020 00:40:34 +0000
-Message-ID: <79069.c604162795@nixpkgs.nixlore.dev>
-In-Reply-To: <79069@nixpkgs.nixlore.dev>
-References: <79069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer fix missing dependency
+Date: Thu, 26 Mar 2020 01:59:37 +0000
+Message-ID: <79088.c604184063@nixpkgs.nixlore.dev>
+In-Reply-To: <79088@nixpkgs.nixlore.dev>
+References: <79088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79069#issuecomment-604162795
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79088#issuecomment-604184063
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hercules
+@doronbehar you have tested this ensuring it works?
