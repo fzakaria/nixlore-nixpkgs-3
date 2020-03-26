@@ -1,17 +1,33 @@
-From: "i077" <i077@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ptpython: 2.0.6 -> 3.0.1
+Subject: [PATCH 0/1] buildah: 1.14.3 -> 1.14.4
 Date: Thu, 26 Mar 2020 22:56:44 +0000
-Message-ID: <83401.c604729063@nixpkgs.nixlore.dev>
-In-Reply-To: <83401@nixpkgs.nixlore.dev>
-References: <83401@nixpkgs.nixlore.dev>
+Message-ID: <83453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83401#issuecomment-604729063
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83453
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so the command is still running on my machine, but it has 2 remaining packages to evaluate: `python37Packages.optuna` (which has been running this one test for an hour) and presumably something else that depends on it since it's not being built alongside. It looks like (comparing with the [latest eval](https://hydra.nixos.org/eval/1577840) of nixpkgs:trunk) the former is going to fail to build anyways (so thus the latter will as well), so I'm just going to stop it there.
+https://github.com/containers/buildah/releases/tag/v1.14.4
 
-The only thing that would be newly failing is `papis` simply because it asks for `prompt_toolkit<3,>=2.0.5`. The other packages that fail are failing the same way they did on the latest Hydra eval.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83453
+base-commit: 5bfc1d5110a14e6ef44a51b08c7bd5b81fed3f4d
