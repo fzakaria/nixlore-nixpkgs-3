@@ -1,19 +1,23 @@
-From: "ertw" <ertw@users.noreply.github.com>
+From: "pio2398" <pio2398@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Thu, 26 Mar 2020 13:56:08 +0000
-Message-ID: <82462.c604445101@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak SSL Certificate problem
+Date: Thu, 26 Mar 2020 14:50:22 +0000
+Message-ID: <82422.c604474592@nixpkgs.nixlore.dev>
+In-Reply-To: <82422@nixpkgs.nixlore.dev>
+References: <82422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-604445101
-X-GitHub-Login: ertw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422#issuecomment-604474592
+X-GitHub-Login: pio2398
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: I did try @matthewbauer's suggestion, and I'm not sure whether it helped or not. Now I am sometimes getting connected to wifi, and sometimes not. In the case where it fails to connect to wifi, I see the same ` NEW_INTERFACE failed: Device or resource busy` in systemctl status.
+I have workaround of this problem (NOT A SOLUTION). It's pretty simple, in log there is info about missing file "~/.pki/nssdb/libnssckbi.so". Copying this file to real home directory doesn't change anything (probably because it is error from inside of flatpak sandbox) so I copied this file to ~/.var/app/com.valvesoftware.Steam/.pki/nssdb/ and it's working.
+I used version from steam runtime but maybe nix version also work. In my case I used command:
+`cp ~/.var/app/com.valvesoftware.Steam/.local/share/Steam/ubuntu12_32/steam-runtime/usr/lib/x86_64-linux-gnu/nss/libnssckbi.so ~/.var/app/com.valvesoftware.Steam/.pki/nssdb/`
+It also may work for other apps.
+Maybe related or usefule:
+https://wiki.gentoo.org/wiki/Certificates (NSS)
+https://github.com/NixOS/nixpkgs/issues/8247
 
-I am also still unable to boot into the latest 5.4 kernel (I reported a separate bug for this), so maybe this is an issue that is been fixed, and is only affecting 4.19?
-
-Is there some way I can configure the systemd unit to always restart? Something like, attempt to start every 5 seconds forever seems like what I'd want regardless in an embedded device where connectivity is critical.
+EDIT: Version from Nix also work.
