@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 2020-02-06 -> 2020-03-04
-Date: Thu, 26 Mar 2020 00:42:18 +0000
-Message-ID: <82176.closed.1585183338@nixpkgs.nixlore.dev>
-In-Reply-To: <82176@nixpkgs.nixlore.dev>
-References: <82176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] surge: init at 1.7.1
+Date: Thu, 26 Mar 2020 05:51:35 +0000
+Message-ID: <82308.c604243622@nixpkgs.nixlore.dev>
+In-Reply-To: <82308@nixpkgs.nixlore.dev>
+References: <82308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82176
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82308#issuecomment-604243622
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the review. All done.
