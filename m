@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
-Date: Thu, 26 Mar 2020 17:02:21 +0000
-Message-ID: <78827.rc398737912@nixpkgs.nixlore.dev>
-In-Reply-To: <78827.patch.7cf76d924554@nixpkgs.nixlore.dev>
-References: <78827@nixpkgs.nixlore.dev> <78827.patch.7cf76d924554@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 20:37:19 +0000
+Message-ID: <78827.rc398875963@nixpkgs.nixlore.dev>
+In-Reply-To: <78827.rc398737912@nixpkgs.nixlore.dev>
+References: <78827@nixpkgs.nixlore.dev> <78827.rc398737912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#discussion_r398737912
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#discussion_r398875963
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      postVM = ''
 > +        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
 
-```suggestion
-        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
-        rm $diskImage
-```
-```
-$ ls ./result
-disk.vhd  nixos.img
-```
+Knew I was forgetting something. Thanks; applied!
