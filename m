@@ -1,27 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
-Date: Thu, 26 Mar 2020 18:19:01 +0000
-Message-ID: <83438.rc398792666@nixpkgs.nixlore.dev>
-In-Reply-To: <83438.patch.79c0cb5daf9c@nixpkgs.nixlore.dev>
-References: <83438@nixpkgs.nixlore.dev> <83438.patch.79c0cb5daf9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.68.1 -> 0.68.3
+Date: Thu, 26 Mar 2020 18:19:25 +0000
+Message-ID: <83440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r398792666
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83440
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/discourse/mail-receiver.nix b/pkgs/servers/web-apps/discourse/mail-receiver.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "discourse";
-> +    repo = "${pname}";
-> +    rev = "v${version}";
-> +    sha256 = "17rqvj0z5fy928wx0pmdnay89f24y0gjrj215bjpfy2lnf5n5h67";
-> +  };
-> +
-> +  buildInputs = [ makeWrapper ];
+###### Motivation for this change
 
-nativeBuildInputs
+https://github.com/gohugoio/hugo/releases/tag/v0.68.3
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/83440)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83440
+base-commit: 9d46dea6c5a0092c7c75ffac3c5b12fb43359ee0
