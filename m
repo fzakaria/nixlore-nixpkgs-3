@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
-Date: Thu, 26 Mar 2020 06:40:24 +0000
-Message-ID: <78827.rc398345791@nixpkgs.nixlore.dev>
-In-Reply-To: <78827.rc398322027@nixpkgs.nixlore.dev>
-References: <78827@nixpkgs.nixlore.dev> <78827.rc398322027@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 06:44:52 +0000
+Message-ID: <78827.c604259057@nixpkgs.nixlore.dev>
+In-Reply-To: <78827@nixpkgs.nixlore.dev>
+References: <78827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#discussion_r398345791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#issuecomment-604259057
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
-> @@ -2,27 +2,37 @@
-> [...]
-> +    };
-> +  };
-> +  config = {
-> +    system.build.azureImage = import ../../lib/make-disk-image.nix {
-> +      name = "azure-image";
-> +      postVM = ''
-> +        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
-> +      '';
-
-ah, sorry
+We may want to update this page as well, but that can be done outside of this PR https://nixos.org/nixos/download.html#microsoft-azure
