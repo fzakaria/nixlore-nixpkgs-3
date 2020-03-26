@@ -1,17 +1,19 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "killercup" <killercup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.graph-tool: 2.29 -> 2.30
-Date: Thu, 26 Mar 2020 08:23:03 +0000
-Message-ID: <83342.c604293778@nixpkgs.nixlore.dev>
-In-Reply-To: <83342@nixpkgs.nixlore.dev>
-References: <83342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.3.1 -> 2.3.8
+Date: Thu, 26 Mar 2020 08:37:10 +0000
+Message-ID: <83412.r381793172@nixpkgs.nixlore.dev>
+In-Reply-To: <83412@nixpkgs.nixlore.dev>
+References: <83412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83342#issuecomment-604293778
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83412#pullrequestreview-381793172
+X-GitHub-Login: killercup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple could you change your commit message from "Cleaned up meta" to something more like "pythonPackages.graph-tool: cleanup meta" ?
+Approved.
 
-Thanks
+Builds and works on NixOS
+
+Reviewed-by: killercup <killercup@users.noreply.github.com>
