@@ -1,21 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos-container: use systemd-run instead of nsenter"
-Date: Thu, 26 Mar 2020 00:37:20 +0000
-Message-ID: <83392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos-container: use systemd-run instead of nsenter"
+Date: Thu, 26 Mar 2020 00:37:21 +0000
+Message-ID: <83392.patch.7f1ba606ac63@nixpkgs.nixlore.dev>
+In-Reply-To: <83392@nixpkgs.nixlore.dev>
+References: <83392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83392/commits/7f1ba606ac632c50efd33c435aa59e69d4f58acc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
-
-:warning: Please note that I'll only revert this on `release-20.03` for now to get rid of the regression within the `container`-backend of `nixops`. After merging this, an issue should be opened to track further changes (to use the original commit without further regressions on 20.09).
-
-----
 
 This reverts commit 7cb100b6833e020d4a4b25c3766cfde507e763e6.
 
@@ -27,21 +22,33 @@ running `systemd`-instance gets reloaded which appears to kill the
 The full issue is reported in the original PR[1].
 
 [1] https://github.com/NixOS/nixpkgs/pull/67332#issuecomment-604145869
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83392
-base-commit: 3a009bd5daf9e70546dcd5dc4b49450a15c5f34d
+ .../virtualization/nixos-container/nixos-container.pl     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index df4c8fee21b4..8b57a7b0e683 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -9,6 +9,7 @@ use Getopt::Long qw(:config gnu_getopt);
+ use Cwd 'abs_path';
+ use Time::HiRes;
+ 
++my $nsenter = "@utillinux@/bin/nsenter";
+ my $su = "@su@";
+ 
+ # Ensure a consistent umask.
+@@ -319,10 +320,9 @@ sub restartContainer {
+ # Run a command in the container.
+ sub runInContainer {
+     my @args = @_;
+-
+-    exec("systemd-run", "--machine", $containerName, "--pty", "--quiet", "--", @args);
+-
+-    die "cannot run ‘systemd-run’: $!\n";
++    my $leader = getLeader;
++    exec($nsenter, "-t", $leader, "-m", "-u", "-i", "-n", "-p", "--", @args);
++    die "cannot run ‘nsenter’: $!\n";
+ }
+ 
+ # Remove a directory while recursively unmounting all mounted filesystems within
