@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.8.31 -> 1.8.31p1
-Date: Thu, 26 Mar 2020 01:07:15 +0000
-Message-ID: <83394.patch.eb554b490a29@nixpkgs.nixlore.dev>
-In-Reply-To: <83394@nixpkgs.nixlore.dev>
-References: <83394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pueue: 0.1.6 -> 0.2.1
+Date: Thu, 26 Mar 2020 01:18:55 +0000
+Message-ID: <83395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83394/commits/eb554b490a29abe6896fea0353fc2d50caf538b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83395
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sudo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 842509888b41..30f45d100ada 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.8.31";
-+  version = "1.8.31p1";
- 
-   src = fetchurl {
-     url = "ftp://ftp.sudo.ws/pub/sudo/${pname}-${version}.tar.gz";
--    sha256 = "0ks5mm9hda5idivncyfpiz4lrd8fv0dpmsl711788k7f7ixdka3y";
-+    sha256 = "1n0mdmgcs92af34xxsnsh1arrngymhdmwd9srjgjbk65q7xzsg67";
-   };
- 
-   prePatch = ''
-@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
-       providing an audit trail of the commands and their arguments.
-       '';
- 
--    homepage = https://www.sudo.ws/;
-+    homepage = "https://www.sudo.ws/";
- 
-     license = https://www.sudo.ws/sudo/license.html;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83395
+base-commit: e882dfe91f324ce39477f5276e3a7c27c31d4aa9
