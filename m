@@ -1,17 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove manual service
-Date: Thu, 26 Mar 2020 01:26:32 +0000
-Message-ID: <83199.c604175283@nixpkgs.nixlore.dev>
-In-Reply-To: <83199@nixpkgs.nixlore.dev>
-References: <83199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xonsh: 0.9.14 -> 0.9.15
+Date: Thu, 26 Mar 2020 01:28:40 +0000
+Message-ID: <83397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83199#issuecomment-604175283
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83397
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/83199#issuecomment-602484826
 
-This needs to use `mkRemovedOptionModule`, that's actually in the checklist for reviewing contributions in the nixpkgs manual.
+###### Motivation for this change
+Changelog: https://github.com/xonsh/xonsh/releases/tag/0.9.15
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83397
+base-commit: 3150fc9ba6a7fbecda188ac504a247a899f75b8f
