@@ -1,16 +1,15 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Retroshare not installing on nixos 20.03
-Date: Mon, 23 Mar 2020 19:54:42 +0000
-Message-ID: <75481.c602822118@nixpkgs.nixlore.dev>
-In-Reply-To: <75481@nixpkgs.nixlore.dev>
-References: <75481@nixpkgs.nixlore.dev>
+Subject: Re: python-modules/decorator doesn't build
+Date: Thu, 26 Mar 2020 18:13:40 +0000
+Message-ID: <75554.c604592080@nixpkgs.nixlore.dev>
+In-Reply-To: <75554@nixpkgs.nixlore.dev>
+References: <75554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75481#issuecomment-602822118
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75554#issuecomment-604592080
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Retroshare is now marked as broken: https://github.com/NixOS/nixpkgs/pull/47350
-A pull request is in progress https://github.com/NixOS/nixpkgs/pull/54213
+This is no longer the case, package builds fine
