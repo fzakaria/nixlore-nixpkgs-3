@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos-container: use systemd-run instead of nsenter"
-Date: Thu, 26 Mar 2020 00:38:07 +0000
-Message-ID: <83392.c604162147@nixpkgs.nixlore.dev>
-In-Reply-To: <83392@nixpkgs.nixlore.dev>
-References: <83392@nixpkgs.nixlore.dev>
+Subject: Re: Rygel module needs to link /etc/rygel.conf
+Date: Thu, 26 Mar 2020 00:42:32 +0000
+Message-ID: <83108.c604163306@nixpkgs.nixlore.dev>
+In-Reply-To: <83108@nixpkgs.nixlore.dev>
+References: <83108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83392#issuecomment-604162147
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83108#issuecomment-604163306
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<del>Please note that I didn't test it sufficiently as I need to build a fresh kernel on latest `release-20.03` to run the tests :sweat_smile: </del>
+We need at least `environment.etc."rygel.conf" = "${pkgs.gnome3.rygel}/etc/rygel.conf"`.
 
-Tests are passing locally as well :tada:
+Having it configurable would be even better.
 
-@GrahamcOfBorg test containers-imperative
+We would need to research what good defaults are.
