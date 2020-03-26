@@ -1,25 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Thu, 26 Mar 2020 15:58:29 +0000
-Message-ID: <82462.c604513763@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mysql-workbench:_8.0.15_=E2=86=92_8.0.19?=
+Date: Thu, 26 Mar 2020 16:20:09 +0000
+Message-ID: <82362.c604526089@nixpkgs.nixlore.dev>
+In-Reply-To: <82362@nixpkgs.nixlore.dev>
+References: <82362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-604513763
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82362#issuecomment-604526089
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you can do:
+Backported:
 
 ```
-systemd.services.iwd.serviceConfig.Restart = "always";
-```
-
-I also have this in my settings, but can't remember if it made a difference:
-
-```
-networking.dhcpcd.extraConfig = "timeout 0";
+[release-20.03 4c122542ceb] mysql-workbench: format with nixpkgs-fmt
+ Date: Wed Mar 11 21:24:13 2020 +0100
+ 1 file changed, 82 insertions(+), 18 deletions(-)
+Auto-merging pkgs/top-level/all-packages.nix
+[release-20.03 f5e8ef656fe] libmysqlconnectorcpp: 1.1.9 → 8.0.19
+ Date: Wed Mar 11 21:39:12 2020 +0100
+ 2 files changed, 27 insertions(+), 10 deletions(-)
+[release-20.03 f6ab55b31c0] mysql-workbench: 8.0.15 → 8.0.19
+ Date: Thu Mar 12 01:08:10 2020 +0100
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/mysql-workbench/fix-swig-build.patch
 ```
