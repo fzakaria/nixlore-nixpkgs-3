@@ -1,17 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump terraform providers
-Date: Thu, 26 Mar 2020 12:23:51 +0000
-Message-ID: <83279.c604400029@nixpkgs.nixlore.dev>
-In-Reply-To: <83279@nixpkgs.nixlore.dev>
-References: <83279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gns3-{gui,server}: 2.2.5 -> 2.2.6
+Date: Thu, 26 Mar 2020 12:25:16 +0000
+Message-ID: <83422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279#issuecomment-604400029
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83422
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, already heard back. That was quick! :-)
+###### Motivation for this change
 
-Turns out, these repos have been moved to the `hashicorp` organization, and we were fooled by the redirect - so we might want to look at the `hashicorp` organization too, and filter for `terraform-provider-*` repos to include these…
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83422
+base-commit: 9ee46bfb230226118ea70c9ed364021834965d0b
