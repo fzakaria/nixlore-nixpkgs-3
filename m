@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha: 2020-03-15 -> 2020-03-24
-Date: Thu, 26 Mar 2020 05:01:40 +0000
-Message-ID: <83278.merged.1585198900@nixpkgs.nixlore.dev>
-In-Reply-To: <83278@nixpkgs.nixlore.dev>
-References: <83278@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_malcontent:_0.6.0_=E2=86=92_0.7.0?=
+Date: Thu, 26 Mar 2020 05:26:42 +0000
+Message-ID: <83400.c604236950@nixpkgs.nixlore.dev>
+In-Reply-To: <83400@nixpkgs.nixlore.dev>
+References: <83400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83278
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83400#issuecomment-604236950
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9467f27f78994e3e0465e037d535ee881f5428e.
+On staging gnome-initial-setup depends on `malcontent-ui` so we will need to disable it first. See  #83403.
