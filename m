@@ -1,28 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/opendkim: Deprecate configFile in favor of settings option
-Date: Thu, 26 Mar 2020 21:56:34 +0000
-Message-ID: <82379.c604707287@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 23:22:05 +0000
+Message-ID: <82379.c604736513@nixpkgs.nixlore.dev>
 In-Reply-To: <82379@nixpkgs.nixlore.dev>
 References: <82379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#issuecomment-604707287
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82379#issuecomment-604736513
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You raise some valid points. Currently some modules already have a `configFile` (or equivalent) option and they document that using that option will nullify certain other options. I don't see any material difference between a `configFile` nullifying module options or `settings` values - it just needs to be documented. I worry removing the `configFile` mostly just makes the escape hatch harder.
+@aanderse The problem with that is: If `settings` or `configFile` are set by third-party modules (which the user can't control directly), then this assertion prevents the user from using `configFile` or `settings` respectively.
 
-Just a quick idea off the top of my head, but for bonus points modules could add `assertions` if users have set the `configFile` option as well as setting options which are ignored in that case.
-```
-assertions = [
-  { assertion = cfg.settings != defaultSettings -> cfg.configFile == configFile;
-    message = ''
-      You specified both a custom config so `settings` will be ignored.
-    '';
-  }
-];
-```
+Okay how about this: There *is* a `configFile` option, but the default is specified as `configFile = generatedConfigFile`, *without* `mkDefault`, meaning for users to change it, they have to `mkForce` it (which I'm again taking to mean that one is leaving intended territory, and things may not work because of it). The description could point this out, saying
 
-Or something like that. Maybe that is overboard, though.
+> If you override this option, `settings` won't apply and can contain incorrect values, which third-party modules may rely on. This is outside of supported territory, prefer using the `settings` option.
