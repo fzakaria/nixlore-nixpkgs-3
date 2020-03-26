@@ -1,45 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.2.6 -> 0.4.2.7
-Date: Thu, 26 Mar 2020 03:32:28 +0000
-Message-ID: <83405.patch.21900acf6d20@nixpkgs.nixlore.dev>
-In-Reply-To: <83405@nixpkgs.nixlore.dev>
-References: <83405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pixiecore: init
+Date: Thu, 26 Mar 2020 03:50:50 +0000
+Message-ID: <83406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83405/commits/21900acf6d20ba59da908ae494e3bd40029b1437
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/tor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index 78d5b4441d53..0ef45bd5337e 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.2.6";
-+  version = "0.4.2.7";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "1i766s211nrbjvwvkd2375mjsbbc28yrg46564rbx6w46cj10005";
-+    sha256 = "0v82ngwwmmcb7i9563bgsmrjy6xp83xyhqhaljygd0pkvlsxi886";
-   };
- 
-   outputs = [ "out" "geoip" ];
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.torproject.org/;
-+    homepage = "https://www.torproject.org/";
-     repositories.git = https://git.torproject.org/git/tor;
-     description = "Anonymizing overlay network";
- 
+This should only be merged after https://github.com/NixOS/nixpkgs/pull/83373 . You can use that PR to review the package part. This is one is for the module.
+
+This is a rebase of #62113 (the module part).
+
+I also added support for the "api" mode and added openFirewall and extraArguments options.
+
+I tried to address all the reviews from the old abandoned PR.
+
+The module was requested in #49740
+
+@Lassulus @aanderse @Ekleog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83406
+base-commit: c392d705181cf3677d1326351bf361354a65e52f
