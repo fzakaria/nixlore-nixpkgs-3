@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.xdg: init at 4.0.1
-Date: Thu, 26 Mar 2020 17:07:37 +0000
-Message-ID: <83389.rc398741625@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 17:08:19 +0000
+Message-ID: <83389.rc398742121@nixpkgs.nixlore.dev>
 In-Reply-To: <83389.rc398523977@nixpkgs.nixlore.dev>
 References: <83389@nixpkgs.nixlore.dev> <83389.rc398523977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83389#discussion_r398741625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83389#discussion_r398742121
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0y528095njf28isbcp5iwbf12j67xhxnrkac93pws0zy133v7kc1";
 > +    sha256 = "02h387k0xssvv78yy82pcpknpq4w5ym2in1zl8cg9r5wljl5w6cf";
 
-hydra also agrees https://hydra.nixos.org/eval/1577793?filter=poetry&compare=1577743&full=
+https://hydra.nixos.org/build/115163885/nixlog/1
