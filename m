@@ -1,15 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: linux 3.12.2916 -> 3.15.2922, mac 3.12.3490 -> 3.15.3621
-Date: Thu, 26 Mar 2020 11:52:44 +0000
-Message-ID: <82664.c604387064@nixpkgs.nixlore.dev>
-In-Reply-To: <82664@nixpkgs.nixlore.dev>
-References: <82664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
+Date: Thu, 26 Mar 2020 13:13:04 +0000
+Message-ID: <82939.r381993008@nixpkgs.nixlore.dev>
+In-Reply-To: <82939@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664#issuecomment-604387064
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#pullrequestreview-381993008
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well that means that now we're in same situation as with my original Linux update PR where we decided to wait for update for both platforms.
+Approved.
+
+@GrahamcOfBorg build linphone
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
