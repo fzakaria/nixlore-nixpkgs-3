@@ -1,37 +1,84 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mediawiki: allow using default extensions
-Date: Thu, 26 Mar 2020 17:41:07 +0000
-Message-ID: <83436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mediawiki: allow using default extensions
+Date: Thu, 26 Mar 2020 17:41:08 +0000
+Message-ID: <83436.patch.9bbd1037eca9@nixpkgs.nixlore.dev>
+In-Reply-To: <83436@nixpkgs.nixlore.dev>
+References: <83436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83436/commits/9bbd1037eca930b7ee9ed397c2f390a85a0dd7c3
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears the MediaWiki module "hides" the extensions that are shipped in the package. Please consider whether this PR improves the module by allowing them to be easily used, or whether it just makes it confusing.
-
-cc @aanderse @redvers
-
-###### Motivation for this change
-
-Mostly convenience - MediaWiki ships with bunch of extensions and these often [require particular MediaWiki version](https://www.mediawiki.org/wiki/Special:ExtensionDistributor). Using the ones bundled with the wiki source, one does not have to manually update them whenever the wiki is updated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83436
-base-commit: 1dc44ccd866b82b6c84e49cce6be7ae816c6fff8
+ nixos/modules/services/web-apps/mediawiki.nix | 23 ++++++++++++++-----
+ nixos/tests/mediawiki.nix                     |  7 ++++++
+ 2 files changed, 24 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index e9ed53857d81..0a5b6047bb58 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -29,7 +29,7 @@ let
+       '') cfg.skins)}
+ 
+       ${concatStringsSep "\n" (mapAttrsToList (k: v: ''
+-        ln -s ${v} $out/share/mediawiki/extensions/${k}
++        ln -s ${if v != null then v else "$src/share/mediawiki/extensions/${k}"} $out/share/mediawiki/extensions/${k}
+       '') cfg.extensions)}
+     '';
+   };
+@@ -204,17 +204,28 @@ in
+         default = {};
+         type = types.attrsOf types.path;
+         description = ''
+-          List of paths whose content is copied to the 'skins'
+-          subdirectory of the MediaWiki installation.
++          Attribute set of paths whose content is copied to the <filename>skins</filename>
++          subdirectory of the MediaWiki installation in addition to the default skins.
+         '';
+       };
+ 
+       extensions = mkOption {
+         default = {};
+-        type = types.attrsOf types.path;
++        type = types.attrsOf (types.nullOr types.path);
+         description = ''
+-          List of paths whose content is copied to the 'extensions'
+-          subdirectory of the MediaWiki installation.
++          Attribute set of paths whose content is copied to the <filename>extensions</filename>
++          subdirectory of the MediaWiki installation and enabled in configuration.
++
++          Use <literal>null</literal> instead of path to enable extensions that are part of MediaWiki.
++        '';
++        example = literalExample ''
++          {
++            Matomo = pkgs.fetchzip {
++              url = "https://github.com/DaSchTour/matomo-mediawiki-extension/archive/v4.0.1.tar.gz";
++              sha256 = "0g5rd3zp0avwlmqagc59cg9bbkn3r7wx7p6yr80s644mj6dlvs1b";
++            };
++            ParserFunctions = null;
++          }
+         '';
+       };
+ 
+diff --git a/nixos/tests/mediawiki.nix b/nixos/tests/mediawiki.nix
+index 9468c1de8ccb..008682310cf6 100644
+--- a/nixos/tests/mediawiki.nix
++++ b/nixos/tests/mediawiki.nix
+@@ -8,6 +8,13 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+       services.mediawiki.virtualHost.hostName = "localhost";
+       services.mediawiki.virtualHost.adminAddr = "root@example.com";
+       services.mediawiki.passwordFile = pkgs.writeText "password" "correcthorsebatterystaple";
++      services.mediawiki.extensions = {
++        Matomo = pkgs.fetchzip {
++          url = "https://github.com/DaSchTour/matomo-mediawiki-extension/archive/v4.0.1.tar.gz";
++          sha256 = "0g5rd3zp0avwlmqagc59cg9bbkn3r7wx7p6yr80s644mj6dlvs1b";
++        };
++        ParserFunctions = null;
++      };
+     };
+ 
+   testScript = ''
