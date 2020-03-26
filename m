@@ -1,31 +1,33 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document new staging workflow
-Date: Thu, 26 Mar 2020 14:31:42 +0000
-Message-ID: <83381.c604464315@nixpkgs.nixlore.dev>
-In-Reply-To: <83381@nixpkgs.nixlore.dev>
-References: <83381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rygel: link rygel.conf
+Date: Thu, 26 Mar 2020 14:38:23 +0000
+Message-ID: <83428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83381#issuecomment-604464315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83428
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait, 19.09 already has (some) docs for all this: https://nixos.org/nixpkgs/manual/#submitting-changes-staging-next-branch ... so can you (anyone) be more specific about what seems missing?
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/83108.
+In the future we should make this configurable.
 
-Woah, wonder how I missed that. Added in https://github.com/NixOS/nixpkgs/commit/62193ec416a770925eb3bbe389a7480f76af92eb. Though I do think some things are missing because if both of you were to be unavailable the workflow to do the thing is unclear.
-Like, from what I see there how are all the merges done?
-I've figured out from observation that you
-* merge staging into staging-next (begins staging-next process)
-* pr to master
-* avoid conflicts
-  * merge master into staging-next
-  * merge staging-next into staging
-* merge staging-next into master (promote staging-next to master)
+###### Things done
 
-We could also document the details of the jobsets like it is in the RFC, and how is someone supposed to determine staging-next is of sufficient quality? I do understand this involves looking at hydra.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It's documented how to submit changes, but I think the workflow around it isn't.
-
-I'm raising this because I'm getting the impression that maybe more people would like to help out getting staging-next PRs merged, so there is this concept in nixpkgs of the "regular staging-next PR".
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83428
+base-commit: 5f51c52660e1e333234ee169505585338784852d
