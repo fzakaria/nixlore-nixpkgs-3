@@ -1,23 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.xdg: init at 4.0.1
-Date: Thu, 26 Mar 2020 17:09:15 +0000
-Message-ID: <83389.rc398742858@nixpkgs.nixlore.dev>
-In-Reply-To: <83389.rc398523977@nixpkgs.nixlore.dev>
-References: <83389@nixpkgs.nixlore.dev> <83389.rc398523977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.argcomplete: 1.10.3 -> 1.11.1
+Date: Thu, 26 Mar 2020 17:10:51 +0000
+Message-ID: <83413.rc398744076@nixpkgs.nixlore.dev>
+In-Reply-To: <83413.rc398507152@nixpkgs.nixlore.dev>
+References: <83413@nixpkgs.nixlore.dev> <83413.rc398507152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83389#discussion_r398742858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83413#discussion_r398744076
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-> @@ -36,7 +36,7 @@ in buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
+> @@ -1,25 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "argcomplete" ];
 >  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "0y528095njf28isbcp5iwbf12j67xhxnrkac93pws0zy133v7kc1";
-> +    sha256 = "02h387k0xssvv78yy82pcpknpq4w5ym2in1zl8cg9r5wljl5w6cf";
+>    meta = with lib; {
+>      description = "Bash tab completion for argparse";
+> -    homepage = https://argcomplete.readthedocs.io;
+> +    homepage = "https://argcomplete.readthedocs.io";
 
-likely, poetry re-uploaded the poetry package with different contents. I don't think pypi is immutable (at least I've seen removals before)
+not sure, must of typo'd
