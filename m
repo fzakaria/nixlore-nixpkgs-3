@@ -1,12 +1,12 @@
 From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
-Date: Thu, 26 Mar 2020 18:26:19 +0000
-Message-ID: <83438.rc398797634@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 18:28:25 +0000
+Message-ID: <83438.rc398799069@nixpkgs.nixlore.dev>
 In-Reply-To: <83438.patch.301dc05d07fc@nixpkgs.nixlore.dev>
 References: <83438@nixpkgs.nixlore.dev> <83438.patch.301dc05d07fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r398797634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r398799069
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,471 @@
 > [...]
 > +
-> +    User = user;
-> +    Group = group;
+> +    hostName = mkOption {
+> +      type = str;
+> +      description = "Hostname running this forum.";
+> +      example = "forum.example.org";
+> +    };
 > +
-> +    StateDirectory = "discourse";
-> +    WorkingDirectory = dataDir;
-> +    ProtectHome = true;
-> +    ProtectSystem = "full";
+> +    package = mkOption {
 
-Does it work with `"strict"`?
+Do you expect users to choose between packages? If not I'd drop the option, you can always use overlay.
