@@ -1,45 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.quandl: 3.4.8 -> 3.5.0
-Date: Thu, 26 Mar 2020 17:33:10 +0000
-Message-ID: <83372.rc398760617@nixpkgs.nixlore.dev>
-In-Reply-To: <83372.patch.80f27264ae05@nixpkgs.nixlore.dev>
-References: <83372@nixpkgs.nixlore.dev> <83372.patch.80f27264ae05@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-5,kde,kde-frameworks: update
+Date: Thu, 26 Mar 2020 17:36:59 +0000
+Message-ID: <83435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83372#discussion_r398760617
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83435
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
-> @@ -10,12 +10,12 @@
->  
->  buildPythonPackage rec {
->    pname = "quandl";
-> -  version = "3.4.8";
-> +  version = "3.5.0";
+###### Motivation for this change
 
-```suggestion
-  version = "3.5.0";
-  disabled = isPy27;
-```
-```
-warning: ignoring the user-specified setting 'sandbox', because it is a restricted setting and you are not a trusted user
-builder for '/nix/store/mb5iwvg1pvg3azmb52x6485psgkagrhy-python2.7-quandl-3.5.0.drv' failed with exit code 1; last 10 log lines:
-      This version of quandl no longer supports python versions less than 3.5.0. If you're
-      reading this message your pip and/or setuptools are outdated. Please run the following to
-      update them:
+This is still work in progress in case somebody else is interested in helping out.
 
-      pip install pip setuptools --upgrade
+Update Plasma, KDE frameworks and KDE Applications to the newest versions:
 
-      Then try to reinstall quandl:
+- Plasma: 5.18.3
+- KDE Framworks: 5.68
+- KDE Applications: 19.12.3
 
-      pip install quandl
-cannot build derivation '/nix/store/jwwvq1whm9921vv87jf77d481hp425hg-env.drv': 1 dependencies couldn't be built
-[3 built (1 failed), 39 copied (109.9 MiB), 18.2 MiB DL]
-error: build of '/nix/store/jwwvq1whm9921vv87jf77d481hp425hg-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/83372
-1 package failed to build:
-python27Packages.Quandl
-```
+This is the first time I'm working with KDE packaging in NixOS so I'm not sure I did it right.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83435
+base-commit: 90dcc3360327e250536eeeca7fe9d887c9f7a817
