@@ -1,15 +1,17 @@
 From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firejail: local profile handling fixed
-Date: Thu, 26 Mar 2020 11:50:36 +0000
-Message-ID: <77524.c604386257@nixpkgs.nixlore.dev>
+Date: Thu, 26 Mar 2020 12:56:29 +0000
+Message-ID: <77524.c604415385@nixpkgs.nixlore.dev>
 In-Reply-To: <77524@nixpkgs.nixlore.dev>
 References: <77524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77524#issuecomment-604386257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77524#issuecomment-604415385
 X-GitHub-Login: thatsmydoing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this fix, was configuration in `/etc/firejail` not being picked up? I'm not really sure with how firejail handles includes like these, but this actually broke local profile handling for me from 19.09 to nixos-unstable. I put my customization files in `~/.config/firejail` and that used to work, but now with includes hardcoded to `/etc/firejail`, they don't anymore and I have to move my configuration there instead.
+Looking at the firejail code, https://github.com/netblue30/firejail/blob/e4cb6b42743ad18bd11d07fd32b51e8576239318/src/firejail/profile.c#L68-L83
+
+It only looks in either `SYSCONFDIR`, which in this case is the nix store, and the user configuration `~/.config/firejail` directories. So to preserve the original behavior of supporting both `/etc/firejail` and `~/.config/firejail`, it would be necessary to either patch the code or symlink the main files into `/etc`
