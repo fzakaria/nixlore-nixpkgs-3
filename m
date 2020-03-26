@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.python-stdnum: 1.12 -> 1.13
-Date: Thu, 26 Mar 2020 01:30:05 +0000
-Message-ID: <83358.merged.1585186205@nixpkgs.nixlore.dev>
-In-Reply-To: <83358@nixpkgs.nixlore.dev>
-References: <83358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo edit: 0.5.0 -> 0.6.0
+Date: Thu, 26 Mar 2020 01:31:21 +0000
+Message-ID: <83070.c604176511@nixpkgs.nixlore.dev>
+In-Reply-To: <83070@nixpkgs.nixlore.dev>
+References: <83070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83358
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83070#issuecomment-604176511
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9645dfb388575039313c0f31875593f7e69f8890.
+```
+[4 built, 0.0 MiB DL]
+1 package built:
+cargo-edit
+```
