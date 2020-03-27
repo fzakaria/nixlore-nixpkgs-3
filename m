@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecs-cli: 1.18.0 -> 1.18.1
-Date: Fri, 27 Mar 2020 16:10:34 +0000
-Message-ID: <83506.c605086149@nixpkgs.nixlore.dev>
-In-Reply-To: <83506@nixpkgs.nixlore.dev>
-References: <83506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Propragate darwin go
+Date: Fri, 27 Mar 2020 16:11:45 +0000
+Message-ID: <83472.r383000951@nixpkgs.nixlore.dev>
+In-Reply-To: <83472@nixpkgs.nixlore.dev>
+References: <83472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83506#issuecomment-605086149
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83472#pullrequestreview-383000951
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/md5-deprecated/6447/1
+Great!!
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
