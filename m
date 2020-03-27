@@ -1,24 +1,38 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python.pkgs.{tensorflow,tensorflow-estimator,tensorflow-tensorboard}-2: Init at 2.0.0
-Date: Fri, 27 Mar 2020 19:56:12 +0000
-Message-ID: <83518.rc399506928@nixpkgs.nixlore.dev>
-In-Reply-To: <83518.rc399471649@nixpkgs.nixlore.dev>
-References: <83518@nixpkgs.nixlore.dev> <83518.rc399471649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: 1.1.2 -> 1.2.0
+Date: Fri, 27 Mar 2020 19:59:27 +0000
+Message-ID: <83523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83518#discussion_r399506928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83523
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6732,7 +6752,9 @@ in {
->      inherit (pkgs.darwin.apple_sdk.frameworks) Foundation Security;
->    };
->  
-> -  tensorflow = self.tensorflow-build;
-> +  tensorflow = self.tensorflow-1;
-> +  tensorflow-1 = self.tensorflow-build-1;
+###### Motivation for this change
+routine bump
 
-I would go with `tensorflow = self.tensorflow_1`, as it doesn't break people who are still on 1
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+[1 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83523
+1 package built:
+onnxruntime
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83523
+base-commit: c4f97342ba8ac84def72328616dd05d005bb4715
