@@ -1,15 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dipy: init at 1.1.1
-Date: Fri, 27 Mar 2020 21:17:25 +0000
-Message-ID: <83359.c605318974@nixpkgs.nixlore.dev>
-In-Reply-To: <83359@nixpkgs.nixlore.dev>
-References: <83359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: Add "-r" to cp to make it work under Mac OS
+Date: Fri, 27 Mar 2020 21:21:00 +0000
+Message-ID: <83488.c605320242@nixpkgs.nixlore.dev>
+In-Reply-To: <83488@nixpkgs.nixlore.dev>
+References: <83488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83359#issuecomment-605318974
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83488#issuecomment-605320242
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.dipy python38Packages.dipy
+Mhm, I can't really test anything regarding MacOS since I do not own a
+single apple device. I guess we either use this or we keep it in a
+broken state :/
+
+Is there someone that could provide SSH access into a box for nixpkgs
+development on Macs? Not looking for a paid service.
