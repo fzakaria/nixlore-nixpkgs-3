@@ -1,33 +1,72 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.paramcoq:_1.1.1_=E2=86=92_1.1.2?=
-Date: Fri, 27 Mar 2020 17:27:44 +0000
-Message-ID: <83512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.paramcoq:_1.1.1_=E2=86=92_1.1.2?=
+Date: Fri, 27 Mar 2020 17:27:45 +0000
+Message-ID: <83512.patch.2773498fc031@nixpkgs.nixlore.dev>
+In-Reply-To: <83512@nixpkgs.nixlore.dev>
+References: <83512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83512/commits/2773498fc0315ce63559c833524616fdab000484
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for Coq 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83512
-base-commit: 749028e92bef8773bb84db62eee024c4026f2f5a
+ .../coq-modules/paramcoq/default.nix          | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/paramcoq/default.nix b/pkgs/development/coq-modules/paramcoq/default.nix
+index a57d1bc9088d..67e420b4e89e 100644
+--- a/pkgs/development/coq-modules/paramcoq/default.nix
++++ b/pkgs/development/coq-modules/paramcoq/default.nix
+@@ -3,33 +3,40 @@
+ let params =
+   {
+     "8.7" = {
+-      version = "1.1.1+coq8.7";
+-      sha256 = "1i7b5pkx46zf9il2xikbp3rhpnh3wdfbhw5yxcf9yk28ky9s0a0l";
++      sha256 = "09n0ky7ldb24by7yf5j3hv410h85x50ksilf7qacl7xglj4gy5hj";
++      buildInputs = [ coq.ocamlPackages.camlp5 ];
+     };
+     "8.8" = {
+-      version = "1.1.1";
+-      sha256 = "0b07zvgm9cx6j2d9631zmqjs6sf30kiqg6k15xk3km7n80d53wfh";
++      sha256 = "0rc4lshqvnfdsph98gnscvpmlirs9wx91qcvffggg73xw0p1g9s0";
++      buildInputs = [ coq.ocamlPackages.camlp5 ];
+     };
+     "8.9" = {
+-      version = "1.1.1+coq8.9";
+-      sha256 = "002xabhjlph394vydw3dx8ipv5ry2nq3py4440bk9a18ljx0w6ll";
++      sha256 = "1jjzgpff09xjn9kgp7w69r096jkj0x2ksng3pawrmhmn7clwivbk";
++      buildInputs = [ coq.ocamlPackages.camlp5 ];
++    };
++    "8.10" = {
++      sha256 = "1lq1mw15w4yky79qg3rm0mpzqi2ir51b6ak04ismrdr7ixky49y8";
++    };
++    "8.11" = {
++      sha256 = "09c6813988nvq4fpa45s33k70plnhxsblhm7cxxkg0i37mhvigsa";
+     };
+   };
+   param = params.${coq.coq-version};
+ in
+ 
+ stdenv.mkDerivation rec {
+-  inherit (param) version;
++  version = "1.1.2";
+   name = "coq${coq.coq-version}-paramcoq-${version}";
+   src = fetchFromGitHub {
+     owner = "coq-community";
+     repo = "paramcoq";
+-    rev = "v${version}";
++    rev = "v${version}+coq${coq.coq-version}";
+     inherit (param) sha256;
+   };
+ 
+   buildInputs = [ coq ]
+-  ++ (with coq.ocamlPackages; [ ocaml findlib camlp5 ])
++  ++ (with coq.ocamlPackages; [ ocaml findlib ])
++  ++ (param.buildInputs or [])
+   ;
+ 
+   installFlags = [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
