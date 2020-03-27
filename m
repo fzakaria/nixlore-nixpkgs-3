@@ -1,47 +1,34 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: riot-desktop crashes when attempting to attach a file on KDE system
-Date: Fri, 27 Mar 2020 23:30:41 +0000
-Message-ID: <83544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gscan2pdf: 2.6.3 -> 2.6.5
+Date: Fri, 27 Mar 2020 23:31:49 +0000
+Message-ID: <83545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83544
-X-GitHub-Login: hjones2199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83545
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The riot-desktop package crashes on NixOS systems where KDE is the only explicitly installed
-desktop environment.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install KDE and riot-desktop
-2. launch riot-desktop, sign in and join a room
-3. click the paperclip to attach a file
+This updates gscan2pdf to the latest available version.
+Tests are passing and I could successfully scan and save a PDF.
 
-**Expected behavior**
-The KDE file chooser should pop up allowing you to select a file
+###### Things done
 
-**Additional context**
-My best guess based on the terminal output is that Matrix is trying to use some kind of GTK library to determine the file chooser and does not list it as a dependency.
-
-Terminal output of the crashing program:
-> Seshat isn't installed, event indexing is disabled.
-> xdg-mime: application argument missing
-> Try 'xdg-mime --help' for more information.
-> Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-> No update_base_url is defined: auto update is disabled
-> (node:20600) ProtocolDeprecateCallback: The callback argument of protocol module APIs is no
-> longer needed.
-> (node:20600) ProtocolDeprecateCallback: The callback argument of protocol module APIs is no
-> longer needed.
-> [20661:0327/182117.679930:ERROR:buffer_manager.cc(488)] [.DisplayCompositor]GL ERROR
-> :GL_INVALID_OPERATION : glBufferData: <- error from previous GL command
-
-> (electron:20600): GLib-GIO-ERROR **: 18:21:28.629: No GSettings schemas are installed on the
-> system
-> [1]    20600 trace trap (core dumped)  riot-desktop
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83544
+GitHub: https://github.com/NixOS/nixpkgs/pull/83545
+base-commit: b101527140022a9761f6f0b4816641a4e413fa66
