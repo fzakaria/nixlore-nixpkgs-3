@@ -1,39 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.minidb: 2.0.2 -> 2.0.3
-Date: Fri, 27 Mar 2020 22:56:55 +0000
-Message-ID: <83539.patch.181ab9ec0e22@nixpkgs.nixlore.dev>
-In-Reply-To: <83539@nixpkgs.nixlore.dev>
-References: <83539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cadical: init at 1.2.1
+Date: Fri, 27 Mar 2020 22:56:58 +0000
+Message-ID: <83224.rc399574244@nixpkgs.nixlore.dev>
+In-Reply-To: <83224.patch.c5a12e33d29e@nixpkgs.nixlore.dev>
+References: <83224@nixpkgs.nixlore.dev> <83224.patch.c5a12e33d29e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83539/commits/181ab9ec0e22d5291eebef3fd8b2a0717a9e566c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224#discussion_r399574244
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minidb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "cadical";
+> +  version = "1.2.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "arminbiere";
+> +    repo = pname;
+> +    rev = "92d72896c49b30ad2d50c8e1061ca0681cd23e60";
+> +    sha256 = "sha256:1a66xkw42ad330fvw8i0sawrmg913m8wrq5c85lw5qandkwvxdi6";
 
-diff --git a/pkgs/development/python-modules/minidb/default.nix b/pkgs/development/python-modules/minidb/default.nix
-index 3a65ef1028af..a324c8d7d08f 100644
---- a/pkgs/development/python-modules/minidb/default.nix
-+++ b/pkgs/development/python-modules/minidb/default.nix
-@@ -5,14 +5,14 @@
- 
- buildPythonPackage rec {
-   pname = "minidb";
--  version = "2.0.2";
-+  version = "2.0.3";
-   disabled = !isPy3k;
- 
-   src = fetchFromGitHub {
-     owner = "thp";
-     repo = "minidb";
-     rev = version;
--    sha256 = "14y5vf8vhgviczhzy9h3xv99fjvrg975nz4w1fj5c1jv37da1lq3";
-+    sha256 = "0c6y3x957pc5sxkl34lymhkwpn4nlsfw07fcv4y9p2zdb7kjd1gc";
-   };
- 
-   # module imports are incompatible with python2
+```suggestion
+    hash = "sha256:1a66xkw42ad330fvw8i0sawrmg913m8wrq5c85lw5qandkwvxdi6";
+```
