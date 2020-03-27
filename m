@@ -1,42 +1,228 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "Peter Kolloch" <info@eigenvalue.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrate: Add "-r" to cp to make it work under Mac OS
-Date: Fri, 27 Mar 2020 12:13:31 +0000
-Message-ID: <83488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrate: Add tests for checking files in outputs.
+Date: Fri, 27 Mar 2020 12:13:32 +0000
+Message-ID: <83488.patch.782b304dba90@nixpkgs.nixlore.dev>
+In-Reply-To: <83488@nixpkgs.nixlore.dev>
+References: <83488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83488/commits/782b304dba903ca82763b152e0727187628a32b0
 X-GitHub-Login: kolloch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes errors such as these on Mac OS:
-```
-Building src/lib.rs (hello_world_lib_and_bin)
-Running rustc --crate-name hello_world_lib_and_bin src/lib.rs --out-dir target/lib --emit=dep-info,link -L dependency=target/deps --cap-lints allow -C debuginfo=2 -C codegen-units=1 --remap-path-prefix=/private/var/folders/vj/wn31skn95g9fz4l9wdm5l5kh0000gn/T/nix-build-rust_hello_world_lib_and_bin-0.1.0.drv-0=/ --cfg feature="default" --edition 2018 -C metadata=06b67cb1f9 -C extra-filename=-06b67cb1f9 --crate-type lib --color always
-unpacking sources
-unpacking source archive /nix/store/bfrhy6p2dzb8qnixqzhgp2sa3770a69z-ansi_term-0.11.0.tar.gz
-unpacking sources
-unpacking source archive /nix/store/s8x3gwl0y2a5j4ihxpnnzzpl1v0c9vvi-bitflags-1.2.1.tar.gz
-Running rustc --crate-name cfg_test src/main.rs --crate-type bin -C debuginfo=2 -C codegen-units=1 --remap-path-prefix=/private/var/folders/vj/wn31skn95g9fz4l9wdm5l5kh0000gn/T/nix-build-rust_cfg-test-0.1.0.drv-0=/ --cfg feature="default" --edition 2018 --out-dir target/bin --emit=dep-info,link -L dependency=target/deps --extern cfg_test=target/lib/libcfg_test-5198681f4a.rlib --cap-lints allow --color always
-cp: -r not specified; omitting directory 'target/bin/hello_world_bin.dSYM'
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Ran crate2nix tests on
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+...and remove superfluous dependency files (*.d).
+...and copy dSYM directories on Mac OS when in release=false mode.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83488
-base-commit: 036abcf58d1655d46a3f8a4209b9821754bbc1c4
+ .../rust/build-rust-crate/install-crate.nix   |   4 +-
+ .../rust/build-rust-crate/lib.sh              |   2 -
+ .../rust/build-rust-crate/test/default.nix    | 136 +++++++++++++++++-
+ 3 files changed, 133 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/install-crate.nix b/pkgs/build-support/rust/build-rust-crate/install-crate.nix
+index 5ba7b69bedc5..f4a4dcdb0d94 100644
+--- a/pkgs/build-support/rust/build-rust-crate/install-crate.nix
++++ b/pkgs/build-support/rust/build-rust-crate/install-crate.nix
+@@ -14,7 +14,7 @@ if !buildTests then ''
+   fi
+   if [[ "$(ls -A target/lib)" ]]; then
+     mkdir -p $lib/lib
+-    cp target/lib/* $lib/lib #*/
++    cp -r target/lib/* $lib/lib #*/
+     for library in $lib/lib/*.so $lib/lib/*.dylib; do #*/
+       ln -s $library $(echo $library | sed -e "s/-${metadata}//")
+     done
+@@ -26,7 +26,7 @@ if !buildTests then ''
+   if [[ -d target/bin ]]; then
+     if [[ "$(ls -A target/bin)" ]]; then
+       mkdir -p $out/bin
+-      cp -P target/bin/* $out/bin # */
++      cp -rP target/bin/* $out/bin # */
+     fi
+   fi
+   runHook postInstall
+diff --git a/pkgs/build-support/rust/build-rust-crate/lib.sh b/pkgs/build-support/rust/build-rust-crate/lib.sh
+index 6cf3481754b2..3bf1992cecd8 100644
+--- a/pkgs/build-support/rust/build-rust-crate/lib.sh
++++ b/pkgs/build-support/rust/build-rust-crate/lib.sh
+@@ -14,7 +14,6 @@ build_lib() {
+     --crate-name $CRATE_NAME \
+     $lib_src \
+     --out-dir target/lib \
+-    --emit=dep-info,link \
+     -L dependency=target/deps \
+     --cap-lints allow \
+     $LIB_RUSTC_OPTS \
+@@ -45,7 +44,6 @@ build_bin() {
+     --crate-type bin \
+     $BIN_RUSTC_OPTS \
+     --out-dir target/bin \
+-    --emit=dep-info,link \
+     -L dependency=target/deps \
+     $LINK \
+     $EXTRA_LIB \
+diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+index 598b5daed1be..fba938f62372 100644
+--- a/pkgs/build-support/rust/build-rust-crate/test/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+@@ -1,13 +1,14 @@
+ { lib
+-, stdenv
+ , buildRustCrate
++, callPackage
++, releaseTools
+ , runCommand
+ , runCommandCC
+-, writeTextFile
++, stdenv
+ , symlinkJoin
+-, callPackage
+-, releaseTools
++, writeTextFile
+ }:
++
+ let
+   mkCrate = args: let
+     p = {
+@@ -103,6 +104,58 @@ let
+         ''
+       );
+ 
++    /* Returns a derivation that asserts that the crate specified by `crateArgs`
++       has the specified files as output.
++
++       `name` is used as part of the derivation name that performs the checking.
++
++       `crateArgs` is passed to `mkCrate` to build the crate with `buildRustCrate`.
++
++       `expectedFiles` contains a list of expected file paths in the output. E.g.
++       `[ "./bin/my_binary" ]`.
++
++       `output` specifies the name of the output to use. By default, the default
++       output is used but e.g. `output = "lib";` will cause the lib output
++       to be checked instead. You do not need to specify any directories.
++     */
++    assertOutputs = { name, crateArgs, expectedFiles, output? null }:
++      assert (builtins.isString name);
++      assert (builtins.isAttrs crateArgs);
++      assert (builtins.isList expectedFiles);
++
++      let
++        crate = mkCrate (builtins.removeAttrs crateArgs ["expectedTestOutput"]);
++        crateOutput = if output == null then crate else crate."${output}";
++        expectedFilesFile = writeTextFile {
++          name = "expected-files-${name}";
++          text =
++            let sorted = builtins.sort (a: b: a<b) expectedFiles;
++                concatenated = builtins.concatStringsSep "\n" sorted;
++            in "${concatenated}\n";
++        };
++      in
++      runCommand "assert-outputs-${name}" {
++      } ''
++      local actualFiles=$(mktemp)
++
++      cd "${crateOutput}"
++      find . -type f | sort >$actualFiles
++      diff -q ${expectedFilesFile} $actualFiles >/dev/null || {
++        echo -e "\033[0;1;31mERROR: Difference in expected output files in ${crateOutput} \033[0m" >&2
++        echo === Got:
++        sed -e 's/^/  /' $actualFiles
++        echo === Expected:
++        sed -e 's/^/  /' ${expectedFilesFile}
++        echo === Diff:
++        diff -u ${expectedFilesFile} $actualFiles |\
++          tail -n +3 |\
++          sed -e 's/^/  /'
++        exit 1
++      }
++      touch $out
++      ''
++      ;
++
+   in rec {
+ 
+   tests = let
+@@ -361,7 +414,80 @@ let
+           };
+     };
+     brotliCrates = (callPackage ./brotli-crates.nix {});
+-  in lib.mapAttrs (key: value: mkTest (value // lib.optionalAttrs (!value?crateName) { crateName = key; })) cases // {
++    tests = lib.mapAttrs (key: value: mkTest (value // lib.optionalAttrs (!value?crateName) { crateName = key; })) cases;
++  in tests // rec {
++
++    crateBinWithPathOutputs = assertOutputs {
++      name="crateBinWithPath";
++      crateArgs = {
++        crateBin = [{ name = "test_binary1"; path = "src/foobar.rs"; }];
++        src = mkBin "src/foobar.rs";
++      };
++      expectedFiles = [
++        "./bin/test_binary1"
++      ];
++    };
++
++    crateBinWithPathOutputsDebug = assertOutputs {
++      name="crateBinWithPath";
++      crateArgs = {
++        release = false;
++        crateBin = [{ name = "test_binary1"; path = "src/foobar.rs"; }];
++        src = mkBin "src/foobar.rs";
++      };
++      expectedFiles = [
++        "./bin/test_binary1"
++      ] ++ lib.optionals stdenv.isDarwin [
++        # On Darwin, the debug symbols are in a seperate directory.
++        "./bin/test_binary1.dSYM/Contents/Info.plist"
++        "./bin/test_binary1.dSYM/Contents/Resources/DWARF/test_binary1"
++      ];
++    };
++
++    crateBinNoPath1Outputs = assertOutputs {
++      name="crateBinNoPath1";
++      crateArgs = {
++        crateBin = [{ name = "my-binary2"; }];
++        src = mkBin "src/my_binary2.rs";
++      };
++      expectedFiles = [
++        "./bin/my-binary2"
++      ];
++    };
++
++    crateLibOutputs = assertOutputs {
++      name="crateLib";
++      output="lib";
++      crateArgs = {
++        libName = "test_lib";
++        type = [ "rlib" ];
++        libPath = "src/lib.rs";
++        src = mkLib "src/lib.rs";
++      };
++      expectedFiles = [
++        "./nix-support/propagated-build-inputs"
++        "./lib/libtest_lib-042a1fdbef.rlib"
++        "./lib/link"
++      ];
++    };
++
++    crateLibOutputsDebug = assertOutputs {
++      name="crateLib";
++      output="lib";
++      crateArgs = {
++        release = false;
++        libName = "test_lib";
++        type = [ "rlib" ];
++        libPath = "src/lib.rs";
++        src = mkLib "src/lib.rs";
++      };
++      expectedFiles = [
++        "./nix-support/propagated-build-inputs"
++        "./lib/libtest_lib-042a1fdbef.rlib"
++        "./lib/link"
++      ];
++    };
++
+     brotliTest = let
+       pkg = brotliCrates.brotli_2_5_0 {};
+     in runCommand "run-brotli-test-cmd" {
