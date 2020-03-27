@@ -1,96 +1,94 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] doc/php: Add initial documentation for PHP
-Date: Fri, 27 Mar 2020 17:36:16 +0000
-Message-ID: <83514.patch.3584651ddf71@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] docs/rl: Add release log entry for the php changes
+Date: Fri, 27 Mar 2020 17:36:17 +0000
+Message-ID: <83514.patch.b889e0bd5cce@nixpkgs.nixlore.dev>
 In-Reply-To: <83514@nixpkgs.nixlore.dev>
 References: <83514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/3584651ddf71e76576a1edf589663b8526002420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/b889e0bd5cce7181760c4c7a1c9b0fa72db070a8
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/php.section.md | 71 +++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 doc/languages-frameworks/php.section.md
+ nixos/doc/manual/release-notes/rl-2009.xml | 65 ++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-new file mode 100644
-index 000000000000..a1097d5d52d9
---- /dev/null
-+++ b/doc/languages-frameworks/php.section.md
-@@ -0,0 +1,71 @@
-+# PHP
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 85a7f9c9871f..a75df80d935f 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -125,6 +125,71 @@
+      documentation for instructions.
+     </para>
+    </listitem>
++   <listitem>
++     <para>
++       Since this release we have an easy way to customize your PHP install to get a much smaller
++       base PHP with only wanted extensions enabled. See following snippet to install a smaller PHP
++       with <literal>imagick</literal>, <literal>opcache</literal> and <literal>pdo_mysql</literal>:
 +
-+## User Guide
++       <programlisting>
++environment.systemPackages = [
++(pkgs.php.buildEnv { exts = pp: with pp; [
++    imagick
++    exts.opcache
++    exts.pdo_mysql
++  ]; })
++];</programlisting>
 +
-+### Using PHP
++       The default <literal>php</literal> attribute haven't lost any extensions by default though. It
++       has added the <literal>opcache</literal> extension as an additional extension.
 +
-+#### Overview
++       All native PHP extensions are available under <package><![CDATA[phpPackages.exts.<name?>]]></package>.
++     </para>
++     <para>
++       Since we have a smaller base package that we base the main <literal>php</literal> on a
++       smaller base package we've decided to remove a big bunch of options to make the main
++       PHP derivation much easier to work with.
 +
-+Several versions of PHP is available on Nix, as well as a bunch of extensions
-+and libraries available for each version of PHP.
-+
-+The attribute `php` refers to the latest version of PHP that has undergone
-+sufficient testing in nixpkgs. This may not be the latest and we tend to upgrade
-+to the latest after branch-off for a new NixOS release so we get more testing
-+before the next release.
-+
-+We keep releases as long as they are supported for the entirety of the next
-+NixOS release life cycle. See [PHP Supported Versions](https://www.php.net/supported-versions.php).
-+
-+As for packages we have `phpPackages` that contains a bunch of attributes where
-+some are suitable as extensions (notable example: `phpPackages.imagick`). And some
-+are more suitable for command line use (notable example: `phpPackages.composer`).
-+
-+We have a special section within `phpPackages` called `phpPackages.exts` that
-+contain certain PHP modules that may not be part of the default PHP derivation
-+(example: `phpPackages.exts.opcache`).
-+
-+The `phpPackages.exts.*` attributes are official extensions that originates from
-+the mainline PHP project while other extensions within the `phpPackages.*`
-+attribute is a mix of sources (such as `pecl` and other places).
-+
-+The different versions of PHP that nixpkgs fetch is located under attributes
-+named based on major and minor version number (example: `php74` is PHP 7.4).
-+
-+The same pattern with the versioning applies to the packages attribute set and
-+to the base attributes.
-+
-+The packages attribute set for PHP 7.4 is named `php74Packages`.
-+
-+#### Installing PHP with packages
-+
-+There's two different kinds of things you could install:
-+ - A command line utility. Simply refer to it via `php*Packages.*`, and it
-+   automatically comes with the necessary PHP environment, certain extensions
-+   and libraries around it.
-+ - A PHP interpreter with certain extensions available.
-+   The `php` attribute provides `php.buildEnv` that allows you to wrap
-+   the PHP derivation with an additional config file that makes PHP import
-+   additional libraries or dependencies.
-+
-+##### Example setup for `phpfpm`
-+
-+Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
-+the "foo" `phpfpm` pool:
-+
-+```nix
-+let
-+  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
-+in {
-+  services.phpfpm.pools."foo".phpPackage = myPhp;
-+};
-+```
-+
-+##### Example usage with `nix-shell`
-+
-+This brings up a temporary environment that contains a PHP interpreter with
-+`imagick` and `opcache` enabled.
-+
-+```sh
-+nix-shell -p 'php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; }'
-+```
++       <itemizedlist>
++         <title>PHP <literal>config</literal> flags that we don't read anymore:</title>
++         <listitem><para><literal>config.php.argon2</literal></para></listitem>
++         <listitem><para><literal>config.php.bcmath</literal></para></listitem>
++         <listitem><para><literal>config.php.bz2</literal></para></listitem>
++         <listitem><para><literal>config.php.calendar</literal></para></listitem>
++         <listitem><para><literal>config.php.curl</literal></para></listitem>
++         <listitem><para><literal>config.php.exif</literal></para></listitem>
++         <listitem><para><literal>config.php.ftp</literal></para></listitem>
++         <listitem><para><literal>config.php.gd</literal></para></listitem>
++         <listitem><para><literal>config.php.gettext</literal></para></listitem>
++         <listitem><para><literal>config.php.gmp</literal></para></listitem>
++         <listitem><para><literal>config.php.imap</literal></para></listitem>
++         <listitem><para><literal>config.php.intl</literal></para></listitem>
++         <listitem><para><literal>config.php.ldap</literal></para></listitem>
++         <listitem><para><literal>config.php.libxml2</literal></para></listitem>
++         <listitem><para><literal>config.php.libzip</literal></para></listitem>
++         <listitem><para><literal>config.php.mbstring</literal></para></listitem>
++         <listitem><para><literal>config.php.mysqli</literal></para></listitem>
++         <listitem><para><literal>config.php.mysqlnd</literal></para></listitem>
++         <listitem><para><literal>config.php.openssl</literal></para></listitem>
++         <listitem><para><literal>config.php.pcntl</literal></para></listitem>
++         <listitem><para><literal>config.php.pdo_mysql</literal></para></listitem>
++         <listitem><para><literal>config.php.pdo_odbc</literal></para></listitem>
++         <listitem><para><literal>config.php.pdo_pgsql</literal></para></listitem>
++         <listitem><para><literal>config.php.phpdbg</literal></para></listitem>
++         <listitem><para><literal>config.php.postgresql</literal></para></listitem>
++         <listitem><para><literal>config.php.readline</literal></para></listitem>
++         <listitem><para><literal>config.php.soap</literal></para></listitem>
++         <listitem><para><literal>config.php.sockets</literal></para></listitem>
++         <listitem><para><literal>config.php.sodium</literal></para></listitem>
++         <listitem><para><literal>config.php.sqlite</literal></para></listitem>
++         <listitem><para><literal>config.php.tidy</literal></para></listitem>
++         <listitem><para><literal>config.php.xmlrpc</literal></para></listitem>
++         <listitem><para><literal>config.php.xsl</literal></para></listitem>
++         <listitem><para><literal>config.php.zip</literal></para></listitem>
++         <listitem><para><literal>config.php.zlib</literal></para></listitem>
++       </itemizedlist>
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
