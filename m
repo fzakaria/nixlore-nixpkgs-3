@@ -1,23 +1,19 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "sjfloat" <sjfloat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
-Date: Fri, 27 Mar 2020 15:43:13 +0000
-Message-ID: <83008.rc399358373@nixpkgs.nixlore.dev>
-In-Reply-To: <83008.rc399209175@nixpkgs.nixlore.dev>
-References: <83008@nixpkgs.nixlore.dev> <83008.rc399209175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidiarp: init at 0.6.5
+Date: Fri, 27 Mar 2020 16:50:31 +0000
+Message-ID: <82795.c605106093@nixpkgs.nixlore.dev>
+In-Reply-To: <82795@nixpkgs.nixlore.dev>
+References: <82795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#discussion_r399358373
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82795#issuecomment-605106093
+X-GitHub-Login: sjfloat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -407,6 +407,12 @@ def parse_args():
->          default=DEFAULT_OUT,
->          help="Filename to save generated nix code",
->      )
-> +    parser.add_argument(
-> +        "--debug",
+> no, I was just busy, sorry
 
-Done.
+No apologies! You're doing a great job!
+
+Thanks
