@@ -1,29 +1,36 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scikit-build: fix test bug on python3.8
-Date: Fri, 27 Mar 2020 21:03:04 +0000
-Message-ID: <83526.rc399536452@nixpkgs.nixlore.dev>
-In-Reply-To: <83526.patch.c8dd83418949@nixpkgs.nixlore.dev>
-References: <83526@nixpkgs.nixlore.dev> <83526.patch.c8dd83418949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qiskit-ignis: init at 0.2.0
+Date: Fri, 27 Mar 2020 21:06:27 +0000
+Message-ID: <83306.rc399537871@nixpkgs.nixlore.dev>
+In-Reply-To: <83306.patch.1f18c5a79b3d@nixpkgs.nixlore.dev>
+References: <83306@nixpkgs.nixlore.dev> <83306.patch.1f18c5a79b3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83526#discussion_r399536452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83306#discussion_r399537871
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-> @@ -56,6 +59,15 @@ buildPythonPackage rec {
->  
->    dontUseCmakeConfigure = true;
->  
-> +  # scikit-build PR #458. Remove in version > 0.10.0
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "python38-platform_linux_distribution-fix-458";
-> +      url = "https://patch-diff.githubusercontent.com/raw/scikit-build/scikit-build/pull/458.patch";
+> diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    numpy
+> +    qiskit-terra
+> +    scipy
+> +  ];
+> +
+> +  # Tests
+> +  pythonImportsCheck = [ "qiskit.ignis" ];
+> +  dontUseSetuptoolsCheck = true;
 
-the pull url is not stable, as someone could still push to it
 ```suggestion
-      url = "https://github.com/scikit-build/scikit-build/commit/faa7284e5bc4c72bc8744987acdf3297b5d2e7e4.patch";
+  dontUseSetuptoolsCheck = true;
+  preCheck = ''export HOME=$TMPDIR'';
+```
+```
+>           mkdir(name, mode)
+E           PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
+
+/nix/store/xb1mp0f16lv23rwhfdc1665v5r20jfmm-python3-3.7.6/lib/python3.7/os.py:221: PermissionError
 ```
