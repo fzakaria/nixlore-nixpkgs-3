@@ -1,33 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] minijail: support compiling policies to BPF
-Date: Fri, 27 Mar 2020 09:24:15 +0000
-Message-ID: <83477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] minijail: add myself as a maintainer
+Date: Fri, 27 Mar 2020 09:24:16 +0000
+Message-ID: <83477.patch.70fca41939f3@nixpkgs.nixlore.dev>
+In-Reply-To: <83477@nixpkgs.nixlore.dev>
+References: <83477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83477/commits/70fca41939f3c6e3f243f4b157bd3d4953d352e2
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I plan to use this in crosvm. This is required for build crosvm HEAD, but fails on the crosvm in the current Chromium OS release. So I’ll wait until a new crosvm is released to integrate it there. But it’s good to have support in minijail anyway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83477
-base-commit: 28bce0c7ddd38df7f8d19df11028d19412e9f2a9
+ pkgs/tools/system/minijail/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/minijail/default.nix b/pkgs/tools/system/minijail/default.nix
+index 2b4d1deb9f9b..32858051caba 100644
+--- a/pkgs/tools/system/minijail/default.nix
++++ b/pkgs/tools/system/minijail/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     homepage = https://android.googlesource.com/platform/external/minijail/;
+     description = "Sandboxing library and application using Linux namespaces and capabilities";
+     license = stdenv.lib.licenses.bsd3;
+-    maintainers = with stdenv.lib.maintainers; [pcarrier];
++    maintainers = with stdenv.lib.maintainers; [ pcarrier qyliss ];
+     platforms = stdenv.lib.platforms.linux;
+   };
+ }
