@@ -1,35 +1,31 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.matplotlib: remove propagated nose dep
-Date: Fri, 27 Mar 2020 15:45:02 +0000
-Message-ID: <83505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.matplotlib: remove nose from propagatedBuildInputs
+Date: Fri, 27 Mar 2020 15:45:03 +0000
+Message-ID: <83505.patch.eaaeae594c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <83505@nixpkgs.nixlore.dev>
+References: <83505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83505/commits/eaaeae594c4d180117714c4818427bafffa14861
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`Matplotlib` doesn't even use `nose` anymore, so there is no reason for `nose` to be in the `matplotlib` closure, much less `propagatedBuildInputs`.
-
-Restored `matplotlib` to `checkInputs` for some packages which failed to build as a result.  It's possible that other currently non-building packages also require this modification.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83505
-base-commit: 7401afc428799acb19f72028d0914092a978c909
+ pkgs/development/python-modules/matplotlib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index beca4fed17db..658388eabae4 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     ++ stdenv.lib.optional stdenv.isDarwin [ Cocoa ];
+ 
+   propagatedBuildInputs =
+-    [ cycler dateutil nose numpy pyparsing tornado freetype kiwisolver
++    [ cycler dateutil numpy pyparsing tornado freetype kiwisolver
+       libpng mock pytz ]
+     ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
+     ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
