@@ -1,12 +1,12 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
-Date: Fri, 27 Mar 2020 10:15:35 +0000
-Message-ID: <83438.rc399161180@nixpkgs.nixlore.dev>
-In-Reply-To: <83438.rc398799069@nixpkgs.nixlore.dev>
-References: <83438@nixpkgs.nixlore.dev> <83438.rc398799069@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2020 10:15:46 +0000
+Message-ID: <83438.rc399161275@nixpkgs.nixlore.dev>
+In-Reply-To: <83438.rc398797634@nixpkgs.nixlore.dev>
+References: <83438@nixpkgs.nixlore.dev> <83438.rc398797634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r399161180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r399161275
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,471 @@
 > [...]
 > +
-> +    hostName = mkOption {
-> +      type = str;
-> +      description = "Hostname running this forum.";
-> +      example = "forum.example.org";
-> +    };
+> +    User = user;
+> +    Group = group;
 > +
-> +    package = mkOption {
+> +    StateDirectory = "discourse";
+> +    WorkingDirectory = dataDir;
+> +    ProtectHome = true;
+> +    ProtectSystem = "full";
 
-I think this could be handy to set a package with plugins at some point.
+It does! Fixed
