@@ -1,17 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wire-desktop: linux 3.12.2916 -> 3.15.2922, mac 3.12.3490 -> 3.15.3621
-Date: Fri, 27 Mar 2020 14:09:17 +0000
-Message-ID: <82664.c605020708@nixpkgs.nixlore.dev>
-In-Reply-To: <82664@nixpkgs.nixlore.dev>
-References: <82664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
+Date: Fri, 27 Mar 2020 15:03:23 +0000
+Message-ID: <83008.c605049221@nixpkgs.nixlore.dev>
+In-Reply-To: <83008@nixpkgs.nixlore.dev>
+References: <83008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82664#issuecomment-605020708
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#issuecomment-605049221
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't find it on github yet.
+> I am surprised that you are getting blocked. 30 requests is not really excessive. Most browsers open up to 30 requests in parallel.
 
-Not that these bumps are usually trivial to automate indeed but the current bump for macOS required changing the source URL. Just something to keep in mind.
+Seems like most major services only trigger rate-banning if javascript is not being executed. I've been rate-banned from github for navigating too quickly in the browser with javascript disabled.
