@@ -1,38 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onnxruntime: 1.1.2 -> 1.2.0
-Date: Fri, 27 Mar 2020 19:59:27 +0000
-Message-ID: <83523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onnxruntime: 1.1.2 -> 1.2.0
+Date: Fri, 27 Mar 2020 19:59:28 +0000
+Message-ID: <83523.patch.275cf3ece824@nixpkgs.nixlore.dev>
+In-Reply-To: <83523@nixpkgs.nixlore.dev>
+References: <83523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83523/commits/275cf3ece8245d4b35b8beaf662da158640b5bd8
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83523
-1 package built:
-onnxruntime
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83523
-base-commit: c4f97342ba8ac84def72328616dd05d005bb4715
+ pkgs/development/libraries/onnxruntime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+index ace08ef018a3..7d0a9342aa7b 100644
+--- a/pkgs/development/libraries/onnxruntime/default.nix
++++ b/pkgs/development/libraries/onnxruntime/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "onnxruntime";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "onnxruntime";
+     rev = "v${version}";
+-    sha256 = "0chbn2wkl1w3msw0zscajinzlaaahg4w3lrpb2l8xgqdwbln0ckj";
++    sha256 = "1alhb7nvlxrr9yf757gs4hkzksbk3mxyv5zcmmpl82ibl65vh55k";
+     # TODO: use nix-versions of grpc, onnx, eigen, googletest, etc.
+     # submodules increase src size and compile times significantly
+     # not currently feasible due to how integrated cmake build is with git
