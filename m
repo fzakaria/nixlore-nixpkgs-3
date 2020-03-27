@@ -1,44 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.flaskbabel: 0.12.2 -> 1.0.0
-Date: Fri, 27 Mar 2020 23:29:59 +0000
-Message-ID: <83543.patch.9190465614ef@nixpkgs.nixlore.dev>
-In-Reply-To: <83543@nixpkgs.nixlore.dev>
-References: <83543@nixpkgs.nixlore.dev>
+Subject: riot-desktop crashes when attempting to attach a file on KDE system
+Date: Fri, 27 Mar 2020 23:30:41 +0000
+Message-ID: <83544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83543/commits/9190465614ef32bafbba95f58996cbc906058ec8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83544
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flaskbabel/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+The riot-desktop package crashes on NixOS systems where KDE is the only explicitly installed
+desktop environment.
 
-diff --git a/pkgs/development/python-modules/flaskbabel/default.nix b/pkgs/development/python-modules/flaskbabel/default.nix
-index d3a46143e6e5..db0a4377947e 100644
---- a/pkgs/development/python-modules/flaskbabel/default.nix
-+++ b/pkgs/development/python-modules/flaskbabel/default.nix
-@@ -10,18 +10,18 @@
- 
- buildPythonPackage rec {
-   pname = "Flask-Babel";
--  version = "0.12.2";
-+  version = "1.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "316ad183e42003f3922957fa643d0a1e8e34a0f0301a88c3a8f605bc37ba5c86";
-+    sha256 = "0gmb165vkwv5v7dxsxa2i3zhafns0fh938m2zdcrv4d8z5l099yn";
-   };
- 
-   propagatedBuildInputs = [ flask jinja2 speaklater Babel pytz ];
- 
-   meta = with stdenv.lib; {
-     description = "Adds i18n/l10n support to Flask applications";
--    homepage = https://github.com/mitsuhiko/flask-babel;
-+    homepage = "https://github.com/mitsuhiko/flask-babel";
-     license = licenses.bsd0;
-     maintainers = with maintainers; [ matejc ];
-   };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install KDE and riot-desktop
+2. launch riot-desktop, sign in and join a room
+3. click the paperclip to attach a file
+
+**Expected behavior**
+The KDE file chooser should pop up allowing you to select a file
+
+**Additional context**
+My best guess based on the terminal output is that Matrix is trying to use some kind of GTK library to determine the file chooser and does not list it as a dependency.
+
+Terminal output of the crashing program:
+> Seshat isn't installed, event indexing is disabled.
+> xdg-mime: application argument missing
+> Try 'xdg-mime --help' for more information.
+> Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
+> No update_base_url is defined: auto update is disabled
+> (node:20600) ProtocolDeprecateCallback: The callback argument of protocol module APIs is no
+> longer needed.
+> (node:20600) ProtocolDeprecateCallback: The callback argument of protocol module APIs is no
+> longer needed.
+> [20661:0327/182117.679930:ERROR:buffer_manager.cc(488)] [.DisplayCompositor]GL ERROR
+> :GL_INVALID_OPERATION : glBufferData: <- error from previous GL command
+
+> (electron:20600): GLib-GIO-ERROR **: 18:21:28.629: No GSettings schemas are installed on the
+> system
+> [1]    20600 trace trap (core dumped)  riot-desktop
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83544
