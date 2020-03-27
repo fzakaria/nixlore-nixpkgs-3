@@ -1,37 +1,38 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.nilearn: add nose to checkInputs
-Date: Fri, 27 Mar 2020 15:45:04 +0000
-Message-ID: <83505.patch.86a1170d9c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.bayespy: add nose to checkInputs
+Date: Fri, 27 Mar 2020 15:45:05 +0000
+Message-ID: <83505.patch.6fcbb64ec212@nixpkgs.nixlore.dev>
 In-Reply-To: <83505@nixpkgs.nixlore.dev>
 References: <83505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83505/commits/86a1170d9c05bae03f4f99789efdaca9bd924d48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83505/commits/6fcbb64ec2127d4b7a5a3615c6d798bd539b5ed1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nilearn/default.nix | 4 ++--
+ pkgs/development/python-modules/bayespy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index a379f236f3f0..4a92ec7109d1 100644
---- a/pkgs/development/python-modules/nilearn/default.nix
-+++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, pytest
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, nose
- , nibabel, numpy, pandas, scikitlearn, scipy, matplotlib, joblib }:
+diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
+index 210fbbe2176e..b1cf34959342 100644
+--- a/pkgs/development/python-modules/bayespy/default.nix
++++ b/pkgs/development/python-modules/bayespy/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi, pythonOlder
+-, pytest, glibcLocales
++, pytest, nose, glibcLocales
+ , numpy, scipy, matplotlib, h5py }:
  
  buildPythonPackage rec {
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     pytest nilearn/tests -k 'not test_cache_mixin_with_expand_user'  # accesses ~/
-   '';
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     sha256 = "24e1327ce241a0113abf217fbaf41ac25e04f5a01f9ed606610f2f1f2d82d34f";
+   };
  
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytest nose ];
+-  checkInputs = [ pytest glibcLocales ];
++  checkInputs = [ pytest nose glibcLocales ];
+   propagatedBuildInputs = [ numpy scipy matplotlib h5py ];
  
-   propagatedBuildInputs = [
-     joblib
+   checkPhase = ''
