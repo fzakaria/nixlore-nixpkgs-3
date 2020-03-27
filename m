@@ -1,15 +1,33 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 12.8.7 -> 12.8.8
-Date: Fri, 27 Mar 2020 12:19:46 +0000
-Message-ID: <83476.c604969350@nixpkgs.nixlore.dev>
-In-Reply-To: <83476@nixpkgs.nixlore.dev>
-References: <83476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.BufOnly-vim: init at 2010-10-18
+Date: Fri, 27 Mar 2020 12:20:09 +0000
+Message-ID: <83489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83476#issuecomment-604969350
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83489
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitlab
+###### Motivation for this change
+
+[BufOnly](https://www.vim.org/scripts/script.php?script_id=1071) is missing.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83489
+base-commit: 1cfd2436e01c347fec26fce0937364ebb51c1e2f
