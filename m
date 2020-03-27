@@ -1,37 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: use node2nix from git
-Date: Fri, 27 Mar 2020 09:10:09 +0000
-Message-ID: <83475.patch.b2cfb3131d14@nixpkgs.nixlore.dev>
-In-Reply-To: <83475@nixpkgs.nixlore.dev>
-References: <83475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 12.8.7 -> 12.8.8
+Date: Fri, 27 Mar 2020 09:10:50 +0000
+Message-ID: <83476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83475/commits/b2cfb3131d141137944495e3cf05e359e009f517
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83476
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/generate.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://about.gitlab.com/releases/2020/03/26/security-release-12-dot-9-dot-1-released/
 
-diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
-index 66a51721ac81..d25671b1a6df 100755
---- a/pkgs/development/node-packages/generate.sh
-+++ b/pkgs/development/node-packages/generate.sh
-@@ -1,11 +1,11 @@
--#!/usr/bin/env nix-shell
--#! nix-shell -p nodePackages.node2nix -i bash
-+#!/usr/bin/env bash
- set -eu -o pipefail
- 
- DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-+node2nix=$(nix-build ../../.. --no-out-link -A nodePackages.node2nix)
- 
- cd ${DIR}
- rm -f ./node-env.nix
- for version in 10 12 13; do
--  node2nix --nodejs-$version -i node-packages-v$version.json -o node-packages-v$version.nix -c composition-v$version.nix
-+  "${node2nix}/bin/node2nix" --nodejs-$version -i node-packages-v$version.json -o node-packages-v$version.nix -c composition-v$version.nix
- done
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83476
+base-commit: 62831e10237d580a5142d8bc172e88d5ec2029ac
