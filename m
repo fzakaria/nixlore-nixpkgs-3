@@ -1,27 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssb-patchwork: fix GTK file selection dialog
-Date: Fri, 27 Mar 2020 06:38:53 +0000
-Message-ID: <83410.rc399061407@nixpkgs.nixlore.dev>
-In-Reply-To: <83410.rc398945595@nixpkgs.nixlore.dev>
-References: <83410@nixpkgs.nixlore.dev> <83410.rc398945595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mame: add darwin support
+Date: Fri, 27 Mar 2020 07:00:17 +0000
+Message-ID: <83469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83410#discussion_r399061407
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83469
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ssb/patchwork/default.nix b/pkgs/applications/networking/ssb/patchwork/default.nix
-> @@ -29,16 +30,20 @@ let
-> [...]
-> -      cp ${desktopItem}/share/applications/* $out/share/applications/
-> -    '';
-> +  nativeBuildInputs = [ wrapGAppsHook ];
-> +
-> +  buildCommand = ''
-> +    makeWrapper "${binary}/bin/ssb-patchwork" "$out/bin/ssb-patchwork" \
-> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
-> +      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}" \
+###### Motivation for this change
 
-I would prefer an automatic solution but it doesn't work here.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83469
+base-commit: 728188794e6ce021948697c967318934907d67fa
