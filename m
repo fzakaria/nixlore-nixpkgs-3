@@ -1,28 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdfonts: expand capabilities
-Date: Fri, 27 Mar 2020 14:16:58 +0000
-Message-ID: <83174.rc399296194@nixpkgs.nixlore.dev>
-In-Reply-To: <83174.patch.c2d0e30e8c67@nixpkgs.nixlore.dev>
-References: <83174@nixpkgs.nixlore.dev> <83174.patch.c2d0e30e8c67@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msmtp: adding texinfo to buildInputs
+Date: Fri, 27 Mar 2020 14:19:48 +0000
+Message-ID: <83497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83174#discussion_r399296194
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83497
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
-> @@ -1,26 +1,50 @@
-> [...]
-> +      find ${drv.out}/share/fonts -name '*.ttf' \
-> +        -exec $ffPatcher --outputdir $out/share/fonts/truetype --extension ttf "{}" \;
-> +    '') patchFontDrvs}
-> +
-> +    ${lib.optionalString (fonts != null) ''
-> +      ./install.sh ${lib.concatStringsSep " " fonts}
-> +
-> +      find $out/share/fonts -name '*.otf' -exec mv "{}" $out/share/fonts/opentype \;
+###### Motivation for this change
 
-Is it not possible to do `install -D *.otf -t $out/share/fonts/opentype`?
-This would also shave off the `mkdir -p`
+When trying to build the `msmtp` derivation locally nix failed to build the documentation bundled in the project because of a missing `texinfo` binary. This PR fixes this issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83497
+base-commit: f076eced648f0fc034746e28ec63c31634fb600a
