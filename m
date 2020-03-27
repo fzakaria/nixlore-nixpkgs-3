@@ -1,45 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] languagetool: 4.8 -> 4.9
-Date: Fri, 27 Mar 2020 04:20:27 +0000
-Message-ID: <83465.patch.250b9c68bb32@nixpkgs.nixlore.dev>
-In-Reply-To: <83465@nixpkgs.nixlore.dev>
-References: <83465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python2Packages.faulthandler: 3.1 -> 3.2 and fix build; python2Packages.pytest-faulthandler: remove
+Date: Fri, 27 Mar 2020 04:26:20 +0000
+Message-ID: <83466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83465/commits/250b9c68bb3286755bfeccf9096736b434a84009
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83466
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/languagetool/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It is currently failing on master and 20.03. I spent some time reading the src
+code but was not able to figure out why the env var activation is not working.
+Since this is currently failing, and since it's dying alongside python 2 anyways
+I propose we just disable the 1 failing test.
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 8d9e44f1b860..154e099d3dd2 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "LanguageTool";
--  version = "4.8";
-+  version = "4.9";
- 
-   src = fetchzip {
-     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
--    sha256 = "0xhzrrw52mqsv3n1rr98p8zi84i63gpcd104ahkkhhyzwvy9kprc";
-+    sha256 = "05jqqamdvi5x35yy9bqw6wf7qagrm1r9488f7cfbbv764zfirz17";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ jre ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://languagetool.org;
-+    homepage = "https://languagetool.org";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [
-       edwtjo
+There's some more information inline in the comment if someone wants to fix this
+or dig further.
+
+ZHF: #80379
+
+CC @FRidh @singron I tried the obvious stuff, like unsetting the windows argument or the pip flags, but it didn't seem to make a difference.  Perhaps this makes more sense to you?
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83466
+base-commit: db4bbfff665fbf778ce65c8f561627c27ec5565e
