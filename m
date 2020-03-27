@@ -1,124 +1,71 @@
-From: "talyz" <kim.lindberger@gmail.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] php: Make buildEnv recursive + take extension deps into account
-Date: Fri, 27 Mar 2020 17:36:12 +0000
-Message-ID: <83514.patch.afbe6fc0381a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] unit: Make unit use phpbase packages
+Date: Fri, 27 Mar 2020 17:36:13 +0000
+Message-ID: <83514.patch.9511894e1e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <83514@nixpkgs.nixlore.dev>
 References: <83514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/afbe6fc0381a37868b14e2db1dd68f17ba5eafd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/9511894e1e1c749a7c9e2787a8ced0652414f5cc
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A slight rewrite of buildEnv which:
-
-1. Makes buildEnv recursively add itself to its output, so that it can
-   be accessed from any php derivation.
-
-2. Orders the extension text strings according to their internalDeps
-   attribute - dependencies have to be put before dependants in the
-   php.ini or they will fail to load due to missing symbols.
 ---
- pkgs/development/interpreters/php/default.nix | 73 +++++++++++++------
- pkgs/top-level/php-packages.nix               |  2 +-
- 2 files changed, 51 insertions(+), 24 deletions(-)
+ pkgs/servers/http/unit/default.nix | 18 +++++++++++++++---
+ pkgs/top-level/all-packages.nix    |  5 +----
+ 2 files changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index e697d2771440..58253835baaa 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -144,29 +144,56 @@ let
-     };
-   };
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index c56e994ed54e..01879f2e3b25 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchFromGitHub, which
+ , withPython2 ? false, python2
+ , withPython3 ? true, python3, ncurses
+-, withPHP72 ? false, php72
+-, withPHP73 ? true, php73
++, withPHP72 ? false, php72base
++, withPHP73 ? true, php73base
+ , withPerl528 ? false, perl528
+ , withPerl530 ? true, perl530
+ , withPerldevel ? false, perldevel
+@@ -16,7 +16,19 @@
  
--  generic' = { version, sha256, ... }@args: let php = generic args; in php.overrideAttrs (_: {
--    passthru.buildEnv = { exts ? (_: []), extraConfig ? "" }: let
--      extraInit = writeText "custom-php.ini" ''
--        ${extraConfig}
--        ${lib.concatMapStringsSep "\n" (ext: let
--          extName = lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
--          type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
--        in ''
--          ${type}=${ext}/lib/php/extensions/${extName}.so
--        '') (exts (callPackage ../../../top-level/php-packages.nix { inherit php; }))}
--      '';
--    in symlinkJoin {
--      name = "php-custom-${version}";
--      nativeBuildInputs = [ makeWrapper ];
--      paths = [ php ];
--      postBuild = ''
--        wrapProgram $out/bin/php \
--          --add-flags "-c ${extraInit}"
--        wrapProgram $out/bin/php-fpm \
--          --add-flags "-c ${extraInit}"
--      '';
--    };
--  });
-+  generic' = { version, sha256, ... }@args:
-+    let
-+      php = generic args;
-+      buildEnv = { exts ? (_: []), extraConfig ? "" }:
-+        let
-+          getExtName = ext: lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
-+          extList = exts (callPackage ../../../top-level/php-packages.nix { inherit php; });
+ with stdenv.lib;
+ 
+-stdenv.mkDerivation rec {
++let
++  phpConfig = {
++    config.php.embed = true;
++    config.php.apxs2 = false;
++    config.php.systemd = false;
++    config.php.phpdbg = false;
++    config.php.cgi = false;
++    config.php.fpm = false;
++  };
 +
-+          # Generate extension load configuration snippets from
-+          # exts. This is an attrset suitable for use with
-+          # textClosureList, which is used to put the strings in the
-+          # right order - if a plugin which is dependent on another
-+          # plugin is placed before its dependency, it will fail to
-+          # load.
-+          extensionTexts =
-+            lib.listToAttrs
-+              (map (ext:
-+                let
-+                  extName = getExtName ext;
-+                  type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
-+                in
-+                  lib.nameValuePair extName {
-+                    text = "${type}=${ext}/lib/php/extensions/${extName}.so";
-+                    deps = lib.optionals (ext ? internalDeps) ext.internalDeps;
-+                  })
-+                extList);
-+
-+          extNames = map getExtName extList;
-+          extraInit = writeText "custom-php.ini" ''
-+            ${extraConfig}
-+            ${lib.concatStringsSep "\n"
-+              (lib.textClosureList extensionTexts extNames)}
-+          '';
-+        in
-+          symlinkJoin {
-+            name = "php-with-extensions-${version}";
-+            nativeBuildInputs = [ makeWrapper ];
-+            passthru.buildEnv = buildEnv;
-+            paths = [ php ];
-+            postBuild = ''
-+              wrapProgram $out/bin/php \
-+                --add-flags "-c ${extraInit}"
-+              wrapProgram $out/bin/php-fpm \
-+                --add-flags "-c ${extraInit}"
-+            '';
-+          };
-+    in
-+      php.overrideAttrs (_: {
-+        passthru.buildEnv = buildEnv;
-+      });
++  php72 = php72base.override phpConfig;
++  php73 = php73base.override phpConfig;
++in stdenv.mkDerivation rec {
+   version = "1.16.0";
+   pname = "unit";
  
-   php72base = generic' {
-     version = "7.2.28";
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 2002dfc3fa93..2893775b00bb 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -747,7 +747,7 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c705082a7cc0..347ddb21ba60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15597,10 +15597,7 @@ in
  
-       installPhase = ''
-         mkdir -p $out/lib/php/extensions
--        cp modules/${name}.so $out/lib/php/extensions/ext-${name}.so
-+        cp modules/${name}.so $out/lib/php/extensions/${name}.so
-       '';
-     });
+   neard = callPackage ../servers/neard { };
+ 
+-  unit = callPackage ../servers/http/unit {
+-    php72 = php72-unit;
+-    php73 = php73-unit;
+-  };
++  unit = callPackage ../servers/http/unit { };
+ 
+   nginx = nginxStable;
  
