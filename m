@@ -1,44 +1,27 @@
-From: "Stig Otnes Kolstad" <stig@stigok.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: don't implicitly enable local resolver in resolvconf
-Date: Fri, 27 Mar 2020 23:08:37 +0000
-Message-ID: <83540.patch.e404951fe58b@nixpkgs.nixlore.dev>
-In-Reply-To: <83540@nixpkgs.nixlore.dev>
-References: <83540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cadical: init at 1.2.1
+Date: Fri, 27 Mar 2020 23:11:15 +0000
+Message-ID: <83224.rc399577693@nixpkgs.nixlore.dev>
+In-Reply-To: <83224.patch.c5a12e33d29e@nixpkgs.nixlore.dev>
+References: <83224@nixpkgs.nixlore.dev> <83224.patch.c5a12e33d29e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83540/commits/e404951fe58b64da2f33126d52b47c0c28373ae1
-X-GitHub-Login: stigok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224#discussion_r399577693
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't implicitly enable local resolving (resulting in `nameserver 127.0.0.1`
-in */etc/resolv.conf*) when enabling unbound. Unbound may have been configured
-to not even listen on the loopback device, or the system may have otherwise
-been configured in a way which make local resolving undesired.
+> diff --git a/pkgs/applications/science/logic/cadical/default.nix b/pkgs/applications/science/logic/cadical/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    mkdir -p "$out/share/doc/${pname}-${version}/"
+> +    install -Dm0755 {LICEN?E,README*,VERSION} "$out/share/doc/${pname}-${version}/"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Simplified Satisfiability Solver";
+> +    maintainers = with maintainers; [ shnarazk ];
+> +    # platforms = platforms.unix;
 
-The user can instead explicitly enable local resolving using one of the two
-following methods:
-
-    networking.nameservers = [ "127.0.0.1" "::1" ];
-
-    networking.resolvconf.useLocalResolver = true;
-
-The implicit functionality was introduced in 01b90dc.
----
- nixos/modules/services/networking/unbound.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index baed83591e1e..738dac0e21d0 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -108,8 +108,6 @@ in
-       isSystemUser = true;
-     };
- 
--    networking.resolvconf.useLocalResolver = mkDefault true;
--
-     systemd.services.unbound = {
-       description = "Unbound recursive Domain Name Server";
-       after = [ "network.target" ];
+https://nixos.org/nixpkgs/manual/#reviewing-contributions-new-packages asks for `meta.platforms` to be set.
