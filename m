@@ -1,45 +1,44 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 9.0.6 -> 9.0.7
-Date: Fri, 27 Mar 2020 20:40:25 +0000
-Message-ID: <83524.patch.239d6c89be44@nixpkgs.nixlore.dev>
-In-Reply-To: <83524@nixpkgs.nixlore.dev>
-References: <83524@nixpkgs.nixlore.dev>
+Subject: borgbackup: Improve documentation
+Date: Fri, 27 Mar 2020 20:42:02 +0000
+Message-ID: <83525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83524/commits/239d6c89be447627384021eb38a12add4d466c14
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83525
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Missing example for backing up to a remote server**
+I am a late newcomer to NixOS and it took me too long to get a backup to my borgbase.com account working. Therefore I decided to try to improve the documentation and will push a pull request soon.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index a8a426b61626..62ad9e2cd891 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -90,19 +90,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "9.0.6";
-+  version = "9.0.7";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "1vk1pww8zmpjd5snyfz0if9v17g140ymlp6navxp28snzlffahss";
-+      sha256 = "11pgafa2lgj35s6kacy1b7pnzjg3ckqjxg0pf0aywxvc2qr3syv1";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "0bhikdilfz31iilgb48mayy9f4lilycq24pqsrq7w3dqdjg4v55v";
-+      sha256 = "1mjz41n53gxpaxx7jdxk226f085v23kwr31m20vv4ar4vxfa42d8";
-     };
-   };
- in
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Do not know much about NixOS
+2. Know how to backup via the command line to borgbase.com
+3. Try to follow the example given in https://nixos.org/nixos/options.html#borgbackup
+
+**Expected behavior**
+It should be easy to follow the steps in the example to get the backup working
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+- system: `"x86_64-linux"`
+- host os: `Linux 5.5.7, NixOS, 20.09pre215947.82b54d49066 (Nightingale)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.3`
+- channels(niklaus): `""`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+borgb:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83525
