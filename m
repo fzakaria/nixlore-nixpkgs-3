@@ -1,42 +1,91 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] WIP: xrdesktop packages & gnome-shell xrdesktop
-Date: Fri, 27 Mar 2020 20:48:50 +0000
-Message-ID: <83527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gulkan: init at 0.14.0
+Date: Fri, 27 Mar 2020 20:48:51 +0000
+Message-ID: <83527.patch.9f1702608242@nixpkgs.nixlore.dev>
+In-Reply-To: <83527@nixpkgs.nixlore.dev>
+References: <83527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83527/commits/9f1702608242954fbf1b46b597fdf6f00e94f2ee
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Let's have some XR in nixOS
-
-Todo:
-- [x] gxr
-- [x] gulkan
-- [x] xrdesktop
-- [x] gnome-shell patches for xrdesktop + script to make them
-- [x] libinputsynth
-- [x] gnome-shell-extension xrdesktop
-- [ ] testing on HP reverb
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83527
-base-commit: ea5c800175f3bec015ff04a68649bc1aa422c2e8
+ pkgs/development/libraries/gulkan/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/libraries/gulkan/default.nix
+
+diff --git a/pkgs/development/libraries/gulkan/default.nix b/pkgs/development/libraries/gulkan/default.nix
+new file mode 100644
+index 000000000000..6cfa41181955
+--- /dev/null
++++ b/pkgs/development/libraries/gulkan/default.nix
+@@ -0,0 +1,52 @@
++{ fetchgit
++, stdenv
++, meson
++, ninja
++, cmake
++, pkgconfig
++, gobject-introspection
++, xrdesktop
++, gtk3
++, gdk-pixbuf
++, cairo
++, graphene
++, vulkan-headers
++, vulkan-loader
++, glew
++, glfw3
++, shaderc
++, json-glib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gulkan";
++  version = xrdesktop.version;
++  
++  src = fetchgit {
++    url = "https://gitlab.freedesktop.org/xrdesktop/gulkan.git";
++    rev = version;
++    sha256 = "12n5d259mh5h58yi26g2jq0dhybw2gwx7ha75jmlrnq3ccrkfb00";
++  };
++  
++  propagatedBuildInputs = [
++    gtk3
++    gdk-pixbuf
++    cairo
++    graphene
++    vulkan-headers
++    vulkan-loader
++    glew
++    glfw3
++    shaderc
++    json-glib
++    gobject-introspection
++  ];
++  
++  nativeBuildInputs = [
++    meson
++    ninja
++    cmake
++    pkgconfig
++    gobject-introspection
++  ];
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f75fb2cf1818..1a496d53803b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15176,6 +15176,8 @@ in
+     mail = callPackage ../development/libraries/gsignond/plugins/mail.nix { };
+   };
+ 
++  gulkan = callPackage ../development/libraries/gulkan { };
++
+   ### DEVELOPMENT / LIBRARIES / AGDA
+ 
+   agda = callPackage ../build-support/agda {
