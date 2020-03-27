@@ -1,42 +1,27 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antibody: 4.3.1 -> 6.0.0
-Date: Fri, 27 Mar 2020 14:25:28 +0000
-Message-ID: <83498.patch.929aab4892be@nixpkgs.nixlore.dev>
-In-Reply-To: <83498@nixpkgs.nixlore.dev>
-References: <83498@nixpkgs.nixlore.dev>
+Subject: [discussion] shared yarnPackages.nix to reduce evaluation overhead
+Date: Fri, 27 Mar 2020 14:25:58 +0000
+Message-ID: <83499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83498/commits/929aab4892beeffb34c14d7e9994da62e6bee914
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83499
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/antibody/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+As @Mic92 described in #78810, the current approach of generating a yarn.nix file for every application is not scalable. We should try to make yarn2nix work with a shared yarnPackages.nix file, while preserving the exact result.
+We currently have the following `yarn.nix` files in nixpkgs:
 
-diff --git a/pkgs/shells/zsh/antibody/default.nix b/pkgs/shells/zsh/antibody/default.nix
-index c0ae5e03e6c3..cc4726a3cb41 100644
---- a/pkgs/shells/zsh/antibody/default.nix
-+++ b/pkgs/shells/zsh/antibody/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "antibody";
--  version = "4.3.1";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "getantibody";
-     repo = "antibody";
-     rev = "v${version}";
--    sha256 = "1cxg0173d3xnpyzbisj926vh3qql9rw3q4j1z900m34gw7cvsdpf";
-+    sha256 = "0m7c879b3f402av20jsybq2dhhckbknlvn2n1csp7xmcz4zcyn1n";
-   };
- 
--  modSha256 = "08k4mzqcva7yq1zmfxhlqnd8kk70zry6cfghxl1bgmhnfjqh61qr";
-+  modSha256 = "0yny1p8vll1wdqdlwyxf9m4kd5njdm7nq527blqqa680zf2k4h8b";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+140473 ./pkgs/development/tools/yarn2nix-moretea/yarn2nix/yarn.nix
+444016 ./pkgs/servers/web-apps/codimd/yarn.nix
+36480 ./pkgs/applications/networking/instant-messengers/riot/riot-desktop-yarndeps.nix
+
+I will also take into account the mastodon package which is yet to be merged:
+
+445678 pkgs/servers/mastodon/yarn.nix
+
+Now I did some further analysis. All yarn.nix files have a total of 3534 entries, of which 1093 could be saved by merging the files (these are not unique). Assuming all entries are about equal in size, this would shrink the definitions from 1066647 bytes to 736753 bytes, which is a decrease of 31%.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83499
