@@ -1,67 +1,27 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin: init at 0.0.6
-Date: Fri, 27 Mar 2020 18:08:23 +0000
-Message-ID: <83519.patch.b3a9dad7c46b@nixpkgs.nixlore.dev>
-In-Reply-To: <83519@nixpkgs.nixlore.dev>
-References: <83519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quorum: init
+Date: Fri, 27 Mar 2020 18:08:32 +0000
+Message-ID: <83309.rc399451067@nixpkgs.nixlore.dev>
+In-Reply-To: <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
+References: <83309@nixpkgs.nixlore.dev> <83309.patch.870a6e262d33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83519/commits/b3a9dad7c46bc0f979f8a89cdd72abbaeac462ed
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r399451067
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubelogin/default.nix  | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/kubelogin/default.nix
+> diff --git a/nixos/tests/quorum.nix b/nixos/tests/quorum.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +        'echo \{\\"address\\":\\"9377bc3936de934c497e22917b81aa8774ac3bb0\\",\\"crypto\\":\{\\"cipher\\":\\"aes-128-ctr\\",\\"ciphertext\\":\\"ad8341d8ef225650403fd366c955f41095e438dd966a3c84b3d406818c1e366c\\",\\"cipherparams\\":\{\\"iv\\":\\"2a09f7a72fd6dff7c43150ff437e6ac2\\"\},\\"kdf\\":\\"scrypt\\",\\"kdfparams\\":\{\\"dklen\\":32,\\"n\\":262144,\\"p\\":1,\\"r\\":8,\\"salt\\":\\"d1a153845bb80cd6274c87c5bac8ac09fdfac5ff131a6f41b5ed319667f12027\\"\},\\"mac\\":\\"a9621ad88fa1d042acca6fc2fcd711f7e05bfbadea3f30f379235570c8e270d3\\"\},\\"id\\":\\"89e847a3-1527-42f6-a321-77de0a14ce02\\",\\"version\\":3\}\\" > /var/lib/quorum/keystore/UTC--2020-03-23T11-08-34.144812212Z--9377bc3936de934c497e22917b81aa8774ac3bb0'
+> +    )
+> +    machine.wait_until_succeeds(
+> +        "echo fe2725c4e8f7617764b845e8d939a65c664e7956eb47ed7d934573f16488efc1 > /var/lib/quorum/nodekey"
+> +    )
+> +    machine.wait_until_succeeds("systemctl restart quorum")
+> +    machine.wait_for_unit("quorum.service")
+> +    machine.sleep(15)
 
-diff --git a/pkgs/applications/networking/cluster/kubelogin/default.nix b/pkgs/applications/networking/cluster/kubelogin/default.nix
-new file mode 100644
-index 000000000000..4d883553bc30
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/kubelogin/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchFromGitHub, buildGoModule, go }:
-+
-+buildGoModule rec {
-+  pname = "kubelogin";
-+  version = "0.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "18rkjdl8asr5c1kgdm2iqb5qwkfcrv2sk3nns3hhfqzs2v9mxmha";
-+  };
-+
-+  vendorSha256 = "0al8y65xvnwl34jkpqyf6zwr21xn30zswknlym9nnn1n47fyayxb";
-+
-+  buildFlagsArray = ''
-+    -ldflags=
-+        -X main.version=${version}
-+        -X main.goVersion=${stdenv.lib.getVersion go}
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A Kubernetes credential plugin implementing Azure authentication";
-+    inherit (src.meta) homepage;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ yurrriq ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c425032583b8..b719ad30af39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20590,6 +20590,8 @@ in
- 
-   kubeless = callPackage ../applications/networking/cluster/kubeless { };
- 
-+  kubelogin = callPackage ../applications/networking/cluster/kubelogin { };
-+
-   k9s = callPackage ../applications/networking/cluster/k9s { };
- 
-   fluxctl = callPackage ../applications/networking/cluster/fluxctl { };
+Better to wait for port or something, probably redundant due to `wait_until_succeeds` bellow.
