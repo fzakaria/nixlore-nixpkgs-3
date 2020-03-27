@@ -1,15 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
-Date: Fri, 27 Mar 2020 19:33:10 +0000
-Message-ID: <78648.c605275242@nixpkgs.nixlore.dev>
-In-Reply-To: <78648@nixpkgs.nixlore.dev>
-References: <78648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
+Date: Fri, 27 Mar 2020 20:00:28 +0000
+Message-ID: <78827.rc399508947@nixpkgs.nixlore.dev>
+In-Reply-To: <78827.rc399395971@nixpkgs.nixlore.dev>
+References: <78827@nixpkgs.nixlore.dev> <78827.rc399395971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-605275242
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#discussion_r399508947
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, #41858 (or home-manager) seems like a better fit. The issue with `/etc/skel` is that it's the sort of standard that we *don't* really want to follow in NixOS because it's not very declarative (e.g. if users modify it outside of their NixOS configuration). Having said that, any option specifying the initial contents of a stateful entity is inherently a non-congruent form of configuration management, so it doesn't really matter that much...
+> diff --git a/nixos/maintainers/scripts/azure-new/upload-image.sh b/nixos/maintainers/scripts/azure-new/upload-image.sh
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +attr="${1:-"azbasic"}"
+> +
+> +nix-build ./examples/basic/image.nix --out-link "azure"
+> +
+> +group="nixos-images"
+> +location="westus2"
+> +img_name="azure-image-todo-makethisbetter" # TODO: clean this up
+
+Going to go with "nixos-image". This name only has meaning in the context of Azure, so it seems redundant.
