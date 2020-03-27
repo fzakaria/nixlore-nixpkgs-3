@@ -1,27 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Fri, 27 Mar 2020 06:36:31 +0000
-Message-ID: <82939.c604839624@nixpkgs.nixlore.dev>
-In-Reply-To: <82939@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml:_4.09.0_=E2=86=92_4.09.1?=
+Date: Fri, 27 Mar 2020 07:06:16 +0000
+Message-ID: <82981.merged.1585292776@nixpkgs.nixlore.dev>
+In-Reply-To: <82981@nixpkgs.nixlore.dev>
+References: <82981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-604839624
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82981
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on master to fix a merge conflict.
-
-I ran nixpkgs review and got the following result:
-
-```
-2 package failed to build:
-mediastreamer-openh264 trx
-
-13 package built:
-bctoolbox bcunit belcard belle-sip belr bzrtp liblinphone lime linphone mediastreamer msilbc ortp soci
-```
-
-I'll have a look later today or the weekend. My guess is those will be fixed once I just update them (or at least that mediastreamer-openh264 package).
+Merged into master as 4a3edb4bd75265dcc12d61e84441210586c9b60e.
