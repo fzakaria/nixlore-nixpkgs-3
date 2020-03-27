@@ -1,37 +1,21 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin: 10.5.0 -> 10.5.2
-Date: Fri, 27 Mar 2020 13:34:48 +0000
-Message-ID: <83494.patch.cc07994a0c73@nixpkgs.nixlore.dev>
-In-Reply-To: <83494@nixpkgs.nixlore.dev>
-References: <83494@nixpkgs.nixlore.dev>
+Subject: Re: Use `systemd-run` for `nixos-container run` again
+Date: Fri, 27 Mar 2020 13:35:51 +0000
+Message-ID: <83432.c605004409@nixpkgs.nixlore.dev>
+In-Reply-To: <83432@nixpkgs.nixlore.dev>
+References: <83432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83494/commits/cc07994a0c7357da6c5b46a4a01e144137c5f7e0
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-605004409
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jellyfin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also from the `systemd-run` docs on `systemd-run --pty`:
 
-diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
-index 6cac79bdd4e2..3540db55d9a4 100644
---- a/pkgs/servers/jellyfin/default.nix
-+++ b/pkgs/servers/jellyfin/default.nix
-@@ -18,12 +18,12 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "jellyfin";
--  version = "10.5.0";
-+  version = "10.5.2";
- 
-   # Impossible to build anything offline with dotnet
-   src = fetchurl {
-     url = "https://github.com/jellyfin/jellyfin/releases/download/v${version}/jellyfin_${version}_portable.tar.gz";
--    sha256 = "1r6ljl535f8jchm5zvrwfl4aqjk5bg7sqbwr03yyjxgriqgf36lp";
-+    sha256 = "0qfllpvaa0br5nqpsxyfij0xh0z9zwijaa521r7wg4636pkllyjr";
-   };
- 
-   buildInputs = [
+```
+  Note that machinectl(1)'s shell command is usually a better alternative for requesting a new, interactive login
+           session on the local host or a local container.
+
+```
