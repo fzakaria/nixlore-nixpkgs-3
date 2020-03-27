@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 4.4.0.r1 -> 5.6.1
-Date: Fri, 27 Mar 2020 22:01:14 +0000
-Message-ID: <81207.merged.1585346474@nixpkgs.nixlore.dev>
-In-Reply-To: <81207@nixpkgs.nixlore.dev>
-References: <81207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: use tcl/tk from nixpkgs on darwin
+Date: Fri, 27 Mar 2020 23:57:01 +0000
+Message-ID: <81521.c605361200@nixpkgs.nixlore.dev>
+In-Reply-To: <81521@nixpkgs.nixlore.dev>
+References: <81521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81207
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81521#issuecomment-605361200
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee6c1a445a622d02dcf3eff2b81e660e23d2bf4.
+Yup, this built just fine and worked on each of my different macos versions!  Much better, merge it!
+
+@LnL7 @worldofpeace
