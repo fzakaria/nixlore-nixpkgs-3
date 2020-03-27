@@ -1,49 +1,31 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.distributed: remove bad check dependency on pytest-faulthandler
-Date: Fri, 27 Mar 2020 17:08:08 +0000
-Message-ID: <83508.patch.56ba57fe500d@nixpkgs.nixlore.dev>
-In-Reply-To: <83508@nixpkgs.nixlore.dev>
-References: <83508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 281.0.0 -> 286.0.0
+Date: Fri, 27 Mar 2020 17:10:49 +0000
+Message-ID: <83509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83508/commits/56ba57fe500dab698343c84a78e0910935591417
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83509
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acfe7e0dbce1a1fab9dc040026e7720e955dd956)
----
- pkgs/development/python-modules/distributed/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/distributed/default.nix b/pkgs/development/python-modules/distributed/default.nix
-index 951593bac972..d85b4496e22a 100644
---- a/pkgs/development/python-modules/distributed/default.nix
-+++ b/pkgs/development/python-modules/distributed/default.nix
-@@ -3,7 +3,6 @@
- , fetchPypi
- , pytest
- , pytest-repeat
--, pytest-faulthandler
- , pytest-timeout
- , mock
- , joblib
-@@ -36,7 +35,7 @@ buildPythonPackage rec {
-     sha256 = "d37a5c5be992f3b16db24b54d2801cbe370990fbc63089c6e7ef40d6f03cf5dd";
-   };
- 
--  checkInputs = [ pytest pytest-repeat pytest-faulthandler pytest-timeout mock joblib ];
-+  checkInputs = [ pytest pytest-repeat pytest-timeout mock joblib ];
-   propagatedBuildInputs = [
-       click cloudpickle dask msgpack psutil six
-       sortedcontainers tblib toolz tornado zict pyyaml mpi4py bokeh
-@@ -54,7 +53,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Distributed computation in Python.";
--    homepage = https://distributed.readthedocs.io/en/latest/;
-+    homepage = "https://distributed.readthedocs.io/en/latest/";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.x86; # fails on aarch64
-     maintainers = with lib.maintainers; [ teh costrouc ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83509
+base-commit: 749028e92bef8773bb84db62eee024c4026f2f5a
