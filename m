@@ -1,20 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Fri, 27 Mar 2020 18:19:28 +0000
-Message-ID: <83447.c605194403@nixpkgs.nixlore.dev>
-In-Reply-To: <83447@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev>
+Subject: Re: earlyoom service: Cannot configure second part of -m/-s parameters
+Date: Fri, 27 Mar 2020 18:20:22 +0000
+Message-ID: <83504.c605195917@nixpkgs.nixlore.dev>
+In-Reply-To: <83504@nixpkgs.nixlore.dev>
+References: <83504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-605194403
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83504#issuecomment-605195917
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer @FRidh at this point it's just #83306 & #80662 left to finish #78772. I could wrap up the rest of the qiskit fixes in one PR, there's no new packages at this point. That way I could also demonstrate via bot that they all build. 
-
-Summary of remaining qiskit fixes (all done, just didn't want to keep spamming PRs):
-* Add ``pythonPackages.qiskit-[aer, ignis, aqua]``. See #83306, #80662 
-* Delete ``pythonPackages.IBMQuantumExperience`` (superseded by ``pythonPackages.qiskit-ibmq-provider`` in merged #83320 )
-* bump ``pythonPackages.qiskit`` -> 0.16.2, remove broken tag, make it a superset of the ``qiskit-[terra,aer,ignis,aqua]`` packages. #78772
+It seems they changed the behavior of the flag: https://github.com/rfjakob/earlyoom/commit/bcd1ad483733522fdc52b6ddb513b766e3c4f43f.
+Previously it only accepted one value and always SIGKILL'd, now it still uses the limit in case one value is passed but tries SIGTERM instead of SIGKILL.
+Personally I would like `freeMemThreshold` and `freeSwapThreshold` to be used in both tuple components to restore the original behavior.
+The new flag behavior could be covered with new options `freeMemThreshold{SigKill,SigTerm}` respective `freeSwapThreshold{SigKill,SigTerm}` that would be mutually exclusive with `freeMemThreshold` respective `freeSwapThreshold`.
+On the other hand the changed behavior was introduced some time ago in e5508a4f2817885fde9289593ceee5058060410d, so theoretical someone could rely on the new behavior.
