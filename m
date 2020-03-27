@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mame: 0.218 -> 0.219
-Date: Fri, 27 Mar 2020 06:34:31 +0000
-Message-ID: <81421.c604839075@nixpkgs.nixlore.dev>
-In-Reply-To: <81421@nixpkgs.nixlore.dev>
-References: <81421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vk-messenger: 4.5.2 -> 5.0.1
+Date: Fri, 27 Mar 2020 07:31:00 +0000
+Message-ID: <81127.merged.1585294260@nixpkgs.nixlore.dev>
+In-Reply-To: <81127@nixpkgs.nixlore.dev>
+References: <81127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81421#issuecomment-604839075
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81127
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Thank you!
+Merged into master as 5f372b12411305a2bdab81a0ede0fa2e938cd85a.
