@@ -1,27 +1,24 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mypy update broke the python test infrastructure
-Date: Fri, 27 Mar 2020 00:45:39 +0000
-Message-ID: <83458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.graph-tool: 2.29 -> 2.30
+Date: Fri, 27 Mar 2020 00:47:27 +0000
+Message-ID: <83342.c604758591@nixpkgs.nixlore.dev>
+In-Reply-To: <83342@nixpkgs.nixlore.dev>
+References: <83342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83458
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83342#issuecomment-604758591
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noted in #83074, the goal post got moved, we have new errors to deal with.
-
 ```
-/nix/store/zdqc0fsmcx3ihgjmykf2pdd98wmn79np-test-driver.py:118: error:(B Item (B"None"(B of (B"Optional[IO[bytes]]"(B has no attribute (B"readline"(B(B
-/nix/store/zdqc0fsmcx3ihgjmykf2pdd98wmn79np-test-driver.py:143: error:(B Argument 1 to (B"XMLGenerator"(B has incompatible type (B"BinaryIO"(B; expected (B"Union[TextIOBase, RawIOBase, StreamWriter, StreamReaderWriter, _Writable, None]"(B(B
-/nix/store/zdqc0fsmcx3ihgjmykf2pdd98wmn79np-test-driver.py:742: error:(B Item (B"None"(B of (B"Optional[IO[bytes]]"(B has no attribute (B"__iter__"(B (not iterable)(B
-Found 3 errors in 1 file (checked 1 source file)(B
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/bhipple/.cache/nixpkgs-review/pr-83342-1/build.nix
+https://github.com/NixOS/nixpkgs/pull/83342
+3 package built:
+python27Packages.graph-tool python37Packages.graph-tool python38Packages.graph-tool
 ```
 
-I am not working on fixing this, I am not a python developer.
+> Built and tested (takes ages, but done).
 
-cc @flokli @tfc who recently worked on the testing infra. Don't hesitate to ping other likely saviors.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/83458
+Yeah no kidding.  I wonder if it still needs `enableParallelBuilding = false;`.  Could be explored as a follow-up.  At any rate, build passes and LGTM, merging.
