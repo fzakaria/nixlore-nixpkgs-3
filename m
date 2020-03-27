@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdfonts: expand capabilities
-Date: Fri, 27 Mar 2020 14:32:27 +0000
-Message-ID: <83174.r382894178@nixpkgs.nixlore.dev>
-In-Reply-To: <83174@nixpkgs.nixlore.dev>
-References: <83174@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] shared yarnPackages.nix to reduce evaluation overhead
+Date: Fri, 27 Mar 2020 14:33:39 +0000
+Message-ID: <83499.c605033559@nixpkgs.nixlore.dev>
+In-Reply-To: <83499@nixpkgs.nixlore.dev>
+References: <83499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83174#pullrequestreview-382894178
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83499#issuecomment-605033559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Adding yarn support to node2nix would be one solution: https://github.com/svanderburg/node2nix/pull/28
+Than we can also share the information with npm packages as well, while preserving the correct dependency tree that yarn provides.
+cc @svanderburg what do you think about that?
