@@ -1,27 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Fri, 27 Mar 2020 18:17:50 +0000
-Message-ID: <83336.rc399456304@nixpkgs.nixlore.dev>
-In-Reply-To: <83336.rc398943451@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev> <83336.rc398943451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picard: add optional qtmultimedia dependency
+Date: Fri, 27 Mar 2020 18:18:19 +0000
+Message-ID: <83482.rc399456544@nixpkgs.nixlore.dev>
+In-Reply-To: <83482.patch.babd73454a13@nixpkgs.nixlore.dev>
+References: <83482@nixpkgs.nixlore.dev> <83482.patch.babd73454a13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r399456304
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83482#discussion_r399456544
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    atk
-> +    gnome2.pango
-> +    cairo
-> +    glib
-> +    gdk_pixbuf
-> +    gtkd
+> diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+> @@ -13,7 +22,17 @@ in pythonPackages.buildPythonApplication rec {
+>      sha256 = "0xalg4dvaqb396h4s6gzxnplgv1lcvsczmmrlhyrj0kfj10amhsj";
+>    };
+>  
+> -  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ];
+> +  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
 
-gtdk is `D binding and OO wrapper for GTK` https://dlang.org/. Isn't this all in rust?
+```suggestion
+  nativeBuildInputs = [ gettext qt5.qtbase ]
+```
