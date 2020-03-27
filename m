@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antibody: 4.3.1 -> 6.0.0
-Date: Fri, 27 Mar 2020 20:06:45 +0000
-Message-ID: <83498.r383166763@nixpkgs.nixlore.dev>
-In-Reply-To: <83498@nixpkgs.nixlore.dev>
-References: <83498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPlugins.vfs-libarchive: 1.0.5 -> 1.0.6
+Date: Fri, 27 Mar 2020 20:08:08 +0000
+Message-ID: <83496.r383167447@nixpkgs.nixlore.dev>
+In-Reply-To: <83496@nixpkgs.nixlore.dev>
+References: <83496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83498#pullrequestreview-383166763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83496#pullrequestreview-383167447
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,10 @@ Approved.
 
 LGTM
 
-shows usage and correct version
 ```
-[4 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83498
+https://github.com/NixOS/nixpkgs/pull/83496
 1 package built:
-antibody
+kodiPlugins.vfs-libarchive
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
