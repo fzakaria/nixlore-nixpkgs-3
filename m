@@ -1,34 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wire-desktop: bump versions
-Date: Fri, 27 Mar 2020 18:06:17 +0000
-Message-ID: <83517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wire-desktop: 3.12.2916 -> 3.16.2923 (linux)
+Date: Fri, 27 Mar 2020 18:06:18 +0000
+Message-ID: <83517.patch.e88f4c344f1b@nixpkgs.nixlore.dev>
+In-Reply-To: <83517@nixpkgs.nixlore.dev>
+References: <83517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83517/commits/e88f4c344f1bb5b880cda2feeef6e006506384e0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This bumps `wire-desktop` to the latest releases available (they have different versions per architecture).
-
-Built and run the linux version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83517
-base-commit: d6c1901e8a4247c22490a7727e48ee040ce78dc3
+ .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index b6ed6ae9b228..6a293ae7636e 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -21,12 +21,12 @@ let
+ 
+   version = {
+     x86_64-darwin = "3.12.3490";
+-    x86_64-linux = "3.12.2916";
++    x86_64-linux = "3.16.2923";
+   }.${system} or throwSystem;
+ 
+   sha256 = {
+     x86_64-darwin = "0xvhx3r99fl1v1cdqj6sk46kzxv9qi7j754amkhv7knrpmgyp55z";
+-    x86_64-linux = "0xx03cpy6kapbjpygwranxjg1a0p8s1xq3cpapvi55rnkbk0qvjw";
++    x86_64-linux = "0c8jmlsg2gnxsvly04xj1al80nj52rg4czfdha58sg14x14lyspz";
+   }.${system} or throwSystem;
+ 
+   meta = with stdenv.lib; {
