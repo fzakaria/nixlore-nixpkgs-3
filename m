@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Fri, 27 Mar 2020 17:00:15 +0000
-Message-ID: <82939.c605113412@nixpkgs.nixlore.dev>
-In-Reply-To: <82939@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [WIP] PHP: Make the default package more sane
+Date: Fri, 27 Mar 2020 17:37:33 +0000
+Message-ID: <82794.c605145794@nixpkgs.nixlore.dev>
+In-Reply-To: <82794@nixpkgs.nixlore.dev>
+References: <82794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-605113412
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82794#issuecomment-605145794
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If disabling H.264 requires a rebuild of the main package, what is the benefit in comparison to just overriding `h264 = null`?
+This PR has grown, not because of bad reasons. And things have gone quite back and forth a few times and I don't like that. But I still want to do this. So I made #83514 where I've cherry-picked out the things we need and resolved all the conflicts and made the history cleaner and nicer.
