@@ -1,29 +1,30 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.libfdt: fix python build
-Date: Fri, 27 Mar 2020 11:25:14 +0000
-Message-ID: <83484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libfdt: fix python build
+Date: Fri, 27 Mar 2020 11:25:15 +0000
+Message-ID: <83484.patch.90e4e7a8e35a@nixpkgs.nixlore.dev>
+In-Reply-To: <83484@nixpkgs.nixlore.dev>
+References: <83484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83484/commits/90e4e7a8e35a87543c94f82be1354c675d3316fb
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83484
-base-commit: 4a3f9aced7ff35ff8cd7e021a542121a66396586
+ pkgs/top-level/python-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f9f12c1c092..9fd35e4abaa7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2521,6 +2521,7 @@ in {
+ 
+   libfdt = toPythonModule (pkgs.dtc.override {
+     inherit python;
++    pythonSupport = true;
+   });
+ 
+   libtmux = callPackage ../development/python-modules/libtmux { };
