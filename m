@@ -1,15 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python38Packages.scikit-build: tests fail on python 3.8
-Date: Fri, 27 Mar 2020 20:00:50 +0000
-Message-ID: <83305.c605290560@nixpkgs.nixlore.dev>
-In-Reply-To: <83305@nixpkgs.nixlore.dev>
-References: <83305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: Add "-r" to cp to make it work under Mac OS
+Date: Fri, 27 Mar 2020 20:01:33 +0000
+Message-ID: <83488.c605290830@nixpkgs.nixlore.dev>
+In-Reply-To: <83488@nixpkgs.nixlore.dev>
+References: <83488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83305#issuecomment-605290560
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83488#issuecomment-605290830
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @FlorianFranzen (maintainer)
+It's not really clear to me what the actual "error" is here.
+
+Packages in nixpkgs (should) run release builds and are striped by default. If you want this for debugging purposes, handling this with a debug output, similar to what `seprateDebugInfo = true;` does on linux for dwarf symbols would be the way to go.
