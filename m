@@ -1,101 +1,124 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] php: init phpXYbase packages and make the default php extended by default
-Date: Fri, 27 Mar 2020 17:36:11 +0000
-Message-ID: <83514.patch.ffd817f0b509@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] php: Make buildEnv recursive + take extension deps into account
+Date: Fri, 27 Mar 2020 17:36:12 +0000
+Message-ID: <83514.patch.afbe6fc0381a@nixpkgs.nixlore.dev>
 In-Reply-To: <83514@nixpkgs.nixlore.dev>
 References: <83514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/ffd817f0b5099cb215d014dca32f44fbc9c7bd0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83514/commits/afbe6fc0381a37868b14e2db1dd68f17ba5eafd6
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A slight rewrite of buildEnv which:
+
+1. Makes buildEnv recursively add itself to its output, so that it can
+   be accessed from any php derivation.
+
+2. Orders the extension text strings according to their internalDeps
+   attribute - dependencies have to be put before dependants in the
+   php.ini or they will fail to load due to missing symbols.
 ---
- pkgs/development/interpreters/php/default.nix | 21 +++++++++++++++----
- pkgs/top-level/all-packages.nix               | 11 ++++------
- 2 files changed, 21 insertions(+), 11 deletions(-)
+ pkgs/development/interpreters/php/default.nix | 73 +++++++++++++------
+ pkgs/top-level/php-packages.nix               |  2 +-
+ 2 files changed, 51 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index 8b0ef8581eab..e697d2771440 100644
+index e697d2771440..58253835baaa 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -168,8 +168,7 @@ let
+@@ -144,29 +144,56 @@ let
      };
-   });
+   };
  
--in {
--  php72 = generic' {
-+  php72base = generic' {
+-  generic' = { version, sha256, ... }@args: let php = generic args; in php.overrideAttrs (_: {
+-    passthru.buildEnv = { exts ? (_: []), extraConfig ? "" }: let
+-      extraInit = writeText "custom-php.ini" ''
+-        ${extraConfig}
+-        ${lib.concatMapStringsSep "\n" (ext: let
+-          extName = lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
+-          type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
+-        in ''
+-          ${type}=${ext}/lib/php/extensions/${extName}.so
+-        '') (exts (callPackage ../../../top-level/php-packages.nix { inherit php; }))}
+-      '';
+-    in symlinkJoin {
+-      name = "php-custom-${version}";
+-      nativeBuildInputs = [ makeWrapper ];
+-      paths = [ php ];
+-      postBuild = ''
+-        wrapProgram $out/bin/php \
+-          --add-flags "-c ${extraInit}"
+-        wrapProgram $out/bin/php-fpm \
+-          --add-flags "-c ${extraInit}"
+-      '';
+-    };
+-  });
++  generic' = { version, sha256, ... }@args:
++    let
++      php = generic args;
++      buildEnv = { exts ? (_: []), extraConfig ? "" }:
++        let
++          getExtName = ext: lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
++          extList = exts (callPackage ../../../top-level/php-packages.nix { inherit php; });
++
++          # Generate extension load configuration snippets from
++          # exts. This is an attrset suitable for use with
++          # textClosureList, which is used to put the strings in the
++          # right order - if a plugin which is dependent on another
++          # plugin is placed before its dependency, it will fail to
++          # load.
++          extensionTexts =
++            lib.listToAttrs
++              (map (ext:
++                let
++                  extName = getExtName ext;
++                  type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
++                in
++                  lib.nameValuePair extName {
++                    text = "${type}=${ext}/lib/php/extensions/${extName}.so";
++                    deps = lib.optionals (ext ? internalDeps) ext.internalDeps;
++                  })
++                extList);
++
++          extNames = map getExtName extList;
++          extraInit = writeText "custom-php.ini" ''
++            ${extraConfig}
++            ${lib.concatStringsSep "\n"
++              (lib.textClosureList extensionTexts extNames)}
++          '';
++        in
++          symlinkJoin {
++            name = "php-with-extensions-${version}";
++            nativeBuildInputs = [ makeWrapper ];
++            passthru.buildEnv = buildEnv;
++            paths = [ php ];
++            postBuild = ''
++              wrapProgram $out/bin/php \
++                --add-flags "-c ${extraInit}"
++              wrapProgram $out/bin/php-fpm \
++                --add-flags "-c ${extraInit}"
++            '';
++          };
++    in
++      php.overrideAttrs (_: {
++        passthru.buildEnv = buildEnv;
++      });
+ 
+   php72base = generic' {
      version = "7.2.28";
-     sha256 = "18sjvl67z5a2x5s2a36g6ls1r3m4hbrsw52hqr2qsgfvg5dkm5bw";
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 2002dfc3fa93..2893775b00bb 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -747,7 +747,7 @@ let
  
-@@ -177,7 +176,7 @@ in {
-     extraPatches = lib.optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
-   };
- 
--  php73 = generic' {
-+  php73base = generic' {
-     version = "7.3.15";
-     sha256 = "0g84hws15s8gh8iq4h6q747dyfazx47vh3da3whz8d80x83ibgld";
- 
-@@ -185,8 +184,22 @@ in {
-     extraPatches = lib.optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
-   };
- 
--  php74 = generic' {
-+  php74base = generic' {
-     version = "7.4.3";
-     sha256 = "wVF7pJV4+y3MZMc6Ptx21PxQfEp6xjmYFYTMfTtMbRQ=";
-   };
-+
-+  defaultPhpExtensions = {
-+    exts = pp: with pp.exts; ([
-+      bcmath calendar curl exif ftp gd gettext gmp intl json ldap mysqli
-+      mysqlnd opcache openssl pcntl pdo pdo_mysql pdo_odbc pdo_pgsql
-+      pgsql posix readline session soap sodium sqlite3 zip zlib
-+    ] ++ lib.optionals (!stdenv.isDarwin) [ imap ]);
-+  };
-+in {
-+  inherit php72base php73base php74base;
-+
-+  php74 = php74base.buildEnv defaultPhpExtensions;
-+  php73 = php73base.buildEnv defaultPhpExtensions;
-+  php72 = php72base.buildEnv defaultPhpExtensions;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dddf5f59612f..c705082a7cc0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9364,15 +9364,15 @@ in
-   phpPackages = php74Packages;
- 
-   php72Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php72;
-+    php = php72base;
-   });
- 
-   php73Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php73;
-+    php = php73base;
-   });
- 
-   php74Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
--    php = php74;
-+    php = php74base;
-   });
- 
-   phpPackages-unit = php74Packages-unit;
-@@ -9391,10 +9391,7 @@ in
- 
-   inherit (callPackages ../development/interpreters/php {
-     stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
--  })
--    php74
--    php73
--    php72;
-+  }) php74 php73 php72 php74base php73base php72base;
- 
-   php-embed = php74-embed;
+       installPhase = ''
+         mkdir -p $out/lib/php/extensions
+-        cp modules/${name}.so $out/lib/php/extensions/ext-${name}.so
++        cp modules/${name}.so $out/lib/php/extensions/${name}.so
+       '';
+     });
  
