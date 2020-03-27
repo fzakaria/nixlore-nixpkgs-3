@@ -1,16 +1,15 @@
-From: "savoisn" <savoisn@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sam-cli: update cookiecutter version to 1.7.0 since 1.6.0 doesn't exists anymore
-Date: Fri, 27 Mar 2020 10:18:36 +0000
-Message-ID: <83308.c604922105@nixpkgs.nixlore.dev>
-In-Reply-To: <83308@nixpkgs.nixlore.dev>
-References: <83308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
+Date: Fri, 27 Mar 2020 10:21:47 +0000
+Message-ID: <83438.c604923448@nixpkgs.nixlore.dev>
+In-Reply-To: <83438@nixpkgs.nixlore.dev>
+References: <83438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83308#issuecomment-604922105
-X-GitHub-Login: savoisn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#issuecomment-604923448
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-but cookiecutter 1.6.0 is not available anymore on nixpkgs unstable / master...
-so I don't know what to do... should I push a PR also on the awslabs repo?
+@GrahamcOfBorg eval
