@@ -1,15 +1,30 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cadence doesn't see jack
-Date: Sat, 14 Mar 2020 21:30:58 +0000
-Message-ID: <55574.closed.1584221458@nixpkgs.nixlore.dev>
-In-Reply-To: <55574@nixpkgs.nixlore.dev>
-References: <55574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.pantable: init at 0.12.2
+Date: Fri, 27 Mar 2020 20:51:12 +0000
+Message-ID: <55797.rc399531398@nixpkgs.nixlore.dev>
+In-Reply-To: <55797.patch.563fe319aea2@nixpkgs.nixlore.dev>
+References: <55797@nixpkgs.nixlore.dev> <55797.patch.563fe319aea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/55574
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/55797#discussion_r399531398
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/shutilwhich/default.nix b/pkgs/development/python-modules/shutilwhich/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1ijdnvn101ixwhayd4x4khf73xwhj33vhyv1z8qgchhy8v33j7yv";
+> +  };
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/mbr/shutilwhich;
+
+Quote URL
+```suggestion
+    homepage = "https://github.com/mbr/shutilwhich";
+```
