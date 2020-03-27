@@ -1,35 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] picard: add optional qtmultimedia dependency
-Date: Fri, 27 Mar 2020 11:35:57 +0000
-Message-ID: <83482.rc399203063@nixpkgs.nixlore.dev>
-In-Reply-To: <83482.rc399158537@nixpkgs.nixlore.dev>
-References: <83482@nixpkgs.nixlore.dev> <83482.rc399158537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Steamrt update
+Date: Fri, 27 Mar 2020 11:57:41 +0000
+Message-ID: <83486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83482#discussion_r399203063
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83486
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-> @@ -1,7 +1,12 @@
-> -{ stdenv, python3Packages, fetchFromGitHub, gettext, chromaprint, qt5 }:
-> +{ stdenv, python3Packages, fetchFromGitHub, gettext, chromaprint, qt5, enablePlayback ? false }:
+###### Motivation for this change
 
-TBH, now I notice this feature doesn't seem to work yet, but it does exist:
+Update the Steam runtime and add dependencies for Prison Architect
 
-![NUX-selection:2020 03 27-13:54:15](https://user-images.githubusercontent.com/10998835/77749871-b36dce80-701a-11ea-9247-5eaf4867b51e.png)
+###### Things done
 
-See the player at the bottom.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also, launching `picard` with `--debug` gives:
-
-```
-...
-D: 14:05:23,792 /nix/store/fgfg1gy5mwigm7a4h67vqv3plhax11q1-picard-2.3.1/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:91: Internal player: QtMultimedia available, initializing QMediaPlayer
-D: 14:05:23,800 /nix/store/fgfg1gy5mwigm7a4h67vqv3plhax11q1-picard-2.3.1/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:98: Internal player: available, QMediaPlayer set up
-...
-```
-
-I tested both latest version and `master` and I opened upstream bug report: https://tickets.metabrainz.org/browse/PICARD-1794 .
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83486
+base-commit: 4a3f9aced7ff35ff8cd7e021a542121a66396586
