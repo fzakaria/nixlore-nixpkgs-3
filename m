@@ -1,29 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/azure: improve azure module, add new maintainer scripts/examples/demo
-Date: Fri, 27 Mar 2020 16:38:34 +0000
-Message-ID: <78827.rc399395971@nixpkgs.nixlore.dev>
-In-Reply-To: <78827.patch.8c1d507a14b9@nixpkgs.nixlore.dev>
-References: <78827@nixpkgs.nixlore.dev> <78827.patch.8c1d507a14b9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] users-groups: add skel support via environment.etc.skel
+Date: Fri, 27 Mar 2020 17:53:22 +0000
+Message-ID: <78648.c605159333@nixpkgs.nixlore.dev>
+In-Reply-To: <78648@nixpkgs.nixlore.dev>
+References: <78648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78827#discussion_r399395971
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78648#issuecomment-605159333
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/azure-new/upload-image.sh b/nixos/maintainers/scripts/azure-new/upload-image.sh
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +attr="${1:-"azbasic"}"
-> +
-> +nix-build ./examples/basic/image.nix --out-link "azure"
-> +
-> +group="nixos-images"
-> +location="westus2"
-> +img_name="azure-image-todo-makethisbetter" # TODO: clean this up
+@edolstra After a talk with @worldofpeace we realized https://github.com/NixOS/nixpkgs/pull/41858 seems more like you want this PR to be. But there's already home-manager's `home.file` and /etc/skel is just a simple standard, if users need more I feel like they're really better off just switching to home-manager.
 
-```suggestion
-img_name="nixos-azure-image"
-```
+What do you think?
