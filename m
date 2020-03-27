@@ -1,29 +1,29 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
-Date: Fri, 27 Mar 2020 11:18:54 +0000
-Message-ID: <83241.rc399194585@nixpkgs.nixlore.dev>
-In-Reply-To: <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
-References: <83241@nixpkgs.nixlore.dev> <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.libfdt: fix python build
+Date: Fri, 27 Mar 2020 11:25:14 +0000
+Message-ID: <83484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#discussion_r399194585
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83484
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -678,4 +678,36 @@ rec {
-> [...]
-> +       sanitizeDerivationName "../hello.bar # foo"
-> +       => "-hello.bar-foo"
-> +       sanitizeDerivationName ""
-> +       => "unknown"
-> +       sanitizeDerivationName pkgs.hello
-> +       => "-nix-store-2g75chlbpxlrqn15zlby2dfh8hr9qwbk-hello-2.10"
-> +  */
-> +  sanitizeDerivationName = lib.flip lib.pipe [
+###### Things done
 
-```suggestion
-  sanitizeDerivationName = string: lib.pipe string [
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83484
+base-commit: 4a3f9aced7ff35ff8cd7e021a542121a66396586
