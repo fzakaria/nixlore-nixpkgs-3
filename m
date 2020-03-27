@@ -1,38 +1,46 @@
-From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jellyfin-mpv-shim: 1.4.1 -> 1.4.2
-Date: Fri, 27 Mar 2020 12:40:55 +0000
-Message-ID: <83490.patch.eb00bb2c8853@nixpkgs.nixlore.dev>
-In-Reply-To: <83490@nixpkgs.nixlore.dev>
-References: <83490@nixpkgs.nixlore.dev>
+Subject: vim: markdown syntax highlighting broken
+Date: Fri, 27 Mar 2020 12:52:18 +0000
+Message-ID: <83491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83490/commits/eb00bb2c88536829bb70ddfd963e0072c217dfda
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83491
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/jellyfin-mpv-shim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-index 7842c48a78a6..de9310740912 100644
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-+++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
-@@ -4,13 +4,13 @@
- 
- buildPythonApplication rec {
-   pname = "jellyfin-mpv-shim";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "iwalton3";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "195vplq4182pq62sn6ci0a8p57k6zv8pk1gmifmwdv69wzaph043";
-+    sha256 = "1cnii5wj0pgqg3dqk5cm6slpbs3730x8ippps4cjbsxcsrmqjpx6";
-     fetchSubmodules = true; # needed for display_mirror css file
-   };
- 
+The syntax-highlighting for vim is broken in the current stable version (nixos-19.09, vim-8.2.0013),
+especially terminating asterisks do not work.
+See also: https://bugzilla.redhat.com/show_bug.cgi?id=1785978
+
+## Steps to reproduce
+
+Open vim, set filetype=markdown, enter `This is **bold**, but this should be normal.`
+The syntax-highlighting now renders `**, but this should be normal.` as italics.
+
+## Solution/Workaround
+
+vim from unstable (vim-8.2.343) works again.
+So please fix in stable or update stable.
+
+## Technical details
+
+broken version:
+```
+$ vim --version
+VIM - Vi IMproved 8.2 (2019 Dec 12, compiled Jan  1 1970 00:00:01)
+Included patches: 1-13
+```
+
+working version from unstable:
+```
+$ vim --version
+VIM - Vi IMproved 8.2 (2019 Dec 12, compiled Jan  1 1970 00:00:01)
+Included patches: 1-343
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83491
