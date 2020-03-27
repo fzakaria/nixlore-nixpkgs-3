@@ -1,15 +1,15 @@
-From: "pschuprikov" <pschuprikov@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] haskellPackages.hoggl: fix build
-Date: Fri, 27 Mar 2020 20:17:17 +0000
-Message-ID: <82984.c605296621@nixpkgs.nixlore.dev>
-In-Reply-To: <82984@nixpkgs.nixlore.dev>
-References: <82984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
+Date: Fri, 27 Mar 2020 21:13:33 +0000
+Message-ID: <83008.c605317653@nixpkgs.nixlore.dev>
+In-Reply-To: <83008@nixpkgs.nixlore.dev>
+References: <83008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82984#issuecomment-605296621
-X-GitHub-Login: pschuprikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#issuecomment-605317653
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, will do today.
+@teto Yes, that would be more adaptable to this particular use case, but there is already a use case for updating synchronously, it was just commented out rather than exposed via flag.
