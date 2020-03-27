@@ -1,29 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] VimPlugins: update redirected repos
-Date: Fri, 27 Mar 2020 17:24:30 +0000
-Message-ID: <83119.r383059780@nixpkgs.nixlore.dev>
-In-Reply-To: <83119@nixpkgs.nixlore.dev>
-References: <83119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: add darwin support
+Date: Fri, 27 Mar 2020 17:24:33 +0000
+Message-ID: <83469.rc399424966@nixpkgs.nixlore.dev>
+In-Reply-To: <83469.patch.39921bd43ba6@nixpkgs.nixlore.dev>
+References: <83469@nixpkgs.nixlore.dev> <83469.patch.39921bd43ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83119#pullrequestreview-383059780
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83469#discussion_r399424966
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
+> @@ -58,16 +70,16 @@ in mkDerivation {
+> [...]
+>  
+> -  meta = with stdenv.lib; {
+> +  meta = with lib; {
+>      description = "Is a multi-purpose emulation framework";
+>      homepage = https://www.mamedev.org/;
+>      license = with licenses; [ bsd3 gpl2Plus ];
+> -    platforms = [ "x86_64-linux" "i686-linux" ];
+> +    platforms = platforms.unix;
 
-diff LGTM
-
-let's users know what the new attr is
+```suggestion
+    platforms = platforms.unix;
+    # makefile needs fixes for install target
+    badPlatforms = [ "aarch64-linux" ];
 ```
-[1 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83119
-17 package built:
-vimPlugins.Vundle-vim vimPlugins.YouCompleteMe vimPlugins.denite-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-khard vimPlugins.deoplete-nvim vimPlugins.neoformat vimPlugins.nvim-lsp vimPlugins.vim-codefmt vimPlugins.vim-fugitive vimPlugins.vim-gist vimPlugins.vim-go vimPlugins.vim-lsc vimPlugins.vim-pug vimPlugins.vim-test vimPlugins.vimtex vimPlugins.yats-vim
-```
-
-I'll let @timokau click merge as he has more context on this PR
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
