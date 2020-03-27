@@ -1,31 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] grub: add support for passwords
-Date: Wed, 25 Mar 2020 17:27:15 +0000
-Message-ID: <65231.c603976856@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2020 10:19:26 +0000
+Message-ID: <65231.c604922453@nixpkgs.nixlore.dev>
 In-Reply-To: <65231@nixpkgs.nixlore.dev>
 References: <65231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#issuecomment-603976856
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65231#issuecomment-604922453
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just tested with the following config. Of the 5 "boot.loader" lines, I tested them one at a time with the others commented out.
-```
-{ config, pkgs, ... }:
-let
-  pw = "zzz";
-  pwh = "grub.pbkdf2.sha512.10000.BA1BE1 ...[snip]... D10FBBF04CF4";
-in {
+I tested every options and it's working as expected. The only issue I've found is that `nixos-rebuild build-vm-with-bootloader` fails with no meaningful if the hash or the password file is invalid.
 
-  boot.loader.grub.users.root.password = pw;
-  boot.loader.grub.users.root.passwordFile = "${pkgs.writeText "pw" pw}";
-  boot.loader.grub.users.root.hashedPassword = pwh;
-  boot.loader.grub.users.root.hashedPasswordFile = "${pkgs.writeText "pwh" pwh}";
-  boot.loader.grub.users.root.hashedPassword = "not a valid hash";
-
-  ...[snip]...
-}
-```
+I guess if you `nixos-rebuild switch` your system the error will be explicit but I have yet to test it.
