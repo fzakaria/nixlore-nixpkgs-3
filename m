@@ -1,19 +1,15 @@
-From: "sjfloat" <sjfloat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidiarp: init at 0.6.5
-Date: Fri, 27 Mar 2020 16:50:31 +0000
-Message-ID: <82795.c605106093@nixpkgs.nixlore.dev>
-In-Reply-To: <82795@nixpkgs.nixlore.dev>
-References: <82795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
+Date: Fri, 27 Mar 2020 17:00:15 +0000
+Message-ID: <82939.c605113412@nixpkgs.nixlore.dev>
+In-Reply-To: <82939@nixpkgs.nixlore.dev>
+References: <82939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82795#issuecomment-605106093
-X-GitHub-Login: sjfloat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-605113412
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no, I was just busy, sorry
-
-No apologies! You're doing a great job!
-
-Thanks
+If disabling H.264 requires a rebuild of the main package, what is the benefit in comparison to just overriding `h264 = null`?
