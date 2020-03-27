@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos gerrit module
-Date: Fri, 27 Mar 2020 05:42:34 +0000
-Message-ID: <82929.rc399046304@nixpkgs.nixlore.dev>
-In-Reply-To: <82929.patch.d37a0dca1322@nixpkgs.nixlore.dev>
-References: <82929@nixpkgs.nixlore.dev> <82929.patch.d37a0dca1322@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2020 05:44:04 +0000
+Message-ID: <82929.rc399046696@nixpkgs.nixlore.dev>
+In-Reply-To: <82929.rc399046304@nixpkgs.nixlore.dev>
+References: <82929@nixpkgs.nixlore.dev> <82929.rc399046304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82929#discussion_r399046304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82929#discussion_r399046696
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      supersectionType = lazyAttrsOf (either multipleType sectionType);
 > +    in lazyAttrsOf supersectionType;
 
-`lazyAttrsOf` should ideally only be used if either `mkIf false` definitions don't make sense (which isn't the case here), or if such definitions are handled with an `emptyValue` that then gets filtered out (e.g. by using `lazyAttrsOf (nullOr ...)`, then filtering out `null`'s before generating the file). Because this isn't done here, the following will error:
-```nix
-{
-  services.gerrit.settings.foo.bar = mkIf false 10;
-}
-```
-```
-error: The option `services.gerrit.settings.foo.bar' is used but not defined.
-```
+Or alternatively just using `attrsOf` instead (which then doesn't support values to depend on other values, which is probably fine here)
