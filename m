@@ -1,15 +1,29 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] GNOME fixes
-Date: Fri, 27 Mar 2020 11:05:09 +0000
-Message-ID: <83403.c604940987@nixpkgs.nixlore.dev>
-In-Reply-To: <83403@nixpkgs.nixlore.dev>
-References: <83403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
+Date: Fri, 27 Mar 2020 11:18:54 +0000
+Message-ID: <83241.rc399194585@nixpkgs.nixlore.dev>
+In-Reply-To: <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
+References: <83241@nixpkgs.nixlore.dev> <83241.patch.4b206ac83ba2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83403#issuecomment-604940987
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#discussion_r399194585
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looks like «good» doesn't propagate «base», which I guess it probably should. So it looks like we simply lost «base» when removing clutter.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -678,4 +678,36 @@ rec {
+> [...]
+> +       sanitizeDerivationName "../hello.bar # foo"
+> +       => "-hello.bar-foo"
+> +       sanitizeDerivationName ""
+> +       => "unknown"
+> +       sanitizeDerivationName pkgs.hello
+> +       => "-nix-store-2g75chlbpxlrqn15zlby2dfh8hr9qwbk-hello-2.10"
+> +  */
+> +  sanitizeDerivationName = lib.flip lib.pipe [
+
+```suggestion
+  sanitizeDerivationName = string: lib.pipe string [
+```
