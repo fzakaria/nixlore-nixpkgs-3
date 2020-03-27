@@ -1,19 +1,17 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin-mpv-shim: 1.4.1 -> 1.4.2
-Date: Fri, 27 Mar 2020 14:45:24 +0000
-Message-ID: <83490.r382923308@nixpkgs.nixlore.dev>
-In-Reply-To: <83490@nixpkgs.nixlore.dev>
-References: <83490@nixpkgs.nixlore.dev>
+Subject: Re: [discussion] shared yarnPackages.nix to reduce evaluation overhead
+Date: Fri, 27 Mar 2020 14:47:07 +0000
+Message-ID: <83499.c605040390@nixpkgs.nixlore.dev>
+In-Reply-To: <83499@nixpkgs.nixlore.dev>
+References: <83499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83490#pullrequestreview-382923308
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83499#issuecomment-605040390
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+One doubt I have is the time it would take to regenerate this shared file. yarn2nix can take the yarn.lock file and extract most information from it, including the hashes, so it does _not_ have to fetch everything. When trying to add things to nodePackages, it took a very long time to fetch all packages.
 
-Looks good, it builds and runs for me. It can't actually connect to my server but I suspect that's unrelated :wink:
-
-Reviewed-by: spacekookie <spacekookie@users.noreply.github.com>
+Would it be possible to write a utility that can use package-lock.json and yarn.lock files to generate this combined file in a small amount of time?
