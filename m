@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] samba: build with profiling enabled
-Date: Wed, 25 Mar 2020 14:51:49 +0000
-Message-ID: <82509.rc397916583@nixpkgs.nixlore.dev>
-In-Reply-To: <82509.rc397902691@nixpkgs.nixlore.dev>
-References: <82509@nixpkgs.nixlore.dev> <82509.rc397902691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tools/security/b3sum: fix cargo hash
+Date: Fri, 27 Mar 2020 01:04:02 +0000
+Message-ID: <82515.c604762235@nixpkgs.nixlore.dev>
+In-Reply-To: <82515@nixpkgs.nixlore.dev>
+References: <82515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82509#discussion_r397916583
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82515#issuecomment-604762235
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-> @@ -66,16 +106,20 @@ stdenv.mkDerivation rec {
-> [...]
->      "--disable-rpath"
->    ] ++ singleton (if enableDomainController
->           then "--with-experimental-mit-ad-dc"
->           else "--without-ad-dc")
-> -    ++ optionals (!enableLDAP) [ "--without-ldap" "--without-ads" ]
-> +    ++ optionals enableKerberos [
-> +    "--with-system-mitkrb5"
-> +    "--with-system-mitkdc ${krb5Full}"
-
-Fixed
+It'd be nice if someone could get the old FOD off a binary cache somewhere and `diff` it to see what actually happened, but in the meantime it's correct on master and this backport fixes the bad build on 20.03 for ZHF, so worth merging.
