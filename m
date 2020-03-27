@@ -1,33 +1,37 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "Katharina Fey" <kookie@spacekookie.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msmtp: adding texinfo to buildInputs
-Date: Fri, 27 Mar 2020 14:19:48 +0000
-Message-ID: <83497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: adding texinfo to buildInputs
+Date: Fri, 27 Mar 2020 14:19:49 +0000
+Message-ID: <83497.patch.181f1bb2e195@nixpkgs.nixlore.dev>
+In-Reply-To: <83497@nixpkgs.nixlore.dev>
+References: <83497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83497/commits/181f1bb2e19565c532d687b65ee269cc47860a1f
 X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When trying to build the `msmtp` derivation locally nix failed to build the documentation bundled in the project because of a missing `texinfo` binary. This PR fixes this issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83497
-base-commit: f076eced648f0fc034746e28ec63c31634fb600a
+ pkgs/applications/networking/msmtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 940e2d74be49..52bcd207093c 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig
++{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, texinfo
+ , netcat-gnu, gnutls, gsasl, libidn2, Security
+ , withKeyring ? true, libsecret ? null
+ , systemd ? null }:
+@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
+     ++ stdenv.lib.optional stdenv.isDarwin Security
+     ++ stdenv.lib.optional withKeyring libsecret;
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig texinfo ];
+ 
+   configureFlags =
+     [ "--sysconfdir=/etc" ] ++ stdenv.lib.optional stdenv.isDarwin [ "--with-macosx-keyring" ];
