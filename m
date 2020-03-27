@@ -1,38 +1,33 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libosinfo: fix disabled tests
-Date: Fri, 27 Mar 2020 21:44:52 +0000
-Message-ID: <83534.patch.1d89fa4b231a@nixpkgs.nixlore.dev>
-In-Reply-To: <83534@nixpkgs.nixlore.dev>
-References: <83534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wofi: fixes bad patch hash
+Date: Fri, 27 Mar 2020 21:45:28 +0000
+Message-ID: <83535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83534/commits/1d89fa4b231ac800884024b8f6b240bf86c241a4
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83535
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libosinfo/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/libraries/libosinfo/default.nix b/pkgs/development/libraries/libosinfo/default.nix
-index 79bd53ab03b3..39a3bf6b2c55 100644
---- a/pkgs/development/libraries/libosinfo/default.nix
-+++ b/pkgs/development/libraries/libosinfo/default.nix
-@@ -68,10 +68,11 @@ stdenv.mkDerivation rec {
-     "-Denable-gtk-doc=true"
-   ];
- 
--  # FIXME: fails two new tests added in 1.7.1:
--  # libosinfo:symbols / check-symfile
--  # 3/24 libosinfo:symbols / check-symsorting
--  doCheck = false;
-+  preCheck = ''
-+    patchShebangs ../osinfo/check-symfile.pl ../osinfo/check-symsorting.pl
-+  '';
-+
-+  doCheck = true;
- 
-   meta = with stdenv.lib; {
-     description = "GObject based library API for managing information about operating systems, hypervisors and the (virtual) hardware devices they can support";
+Fixes hash inconsistency reported by @wkral : I'm really surprised that files on `paste.sr.ht` have changed, if anybody knows how works SouceHut, I would be glad to be enlighten :).
+
+Related to changes in #83283.
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83535
+base-commit: 596b601dfa8e8412fbc6db7748f6e4fb359a7731
