@@ -1,15 +1,18 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.19 -> 2.2.20
-Date: Fri, 27 Mar 2020 19:22:42 +0000
-Message-ID: <83039.merged.1585336962@nixpkgs.nixlore.dev>
-In-Reply-To: <83039@nixpkgs.nixlore.dev>
-References: <83039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Fri, 27 Mar 2020 19:43:30 +0000
+Message-ID: <82920.c605284114@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83039
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-605284114
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a89c564dc0175bf9e347621824b6472f3a125802.
+Pushed:
+* do not `enableACME` by default
+* rename `hostname` to `hostName` (`networking.hostName` seems authoritative enough)
+* add `nginx.enable` and `prosody.enable` options to allow turning off nginx/prosody integration & for the sake of documentation
