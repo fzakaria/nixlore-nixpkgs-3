@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Legacy nvidia driver 340 fails to compile with recent linux kernel 5.4
-Date: Fri, 27 Mar 2020 13:32:14 +0000
-Message-ID: <83492.c605002658@nixpkgs.nixlore.dev>
-In-Reply-To: <83492@nixpkgs.nixlore.dev>
-References: <83492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
+Date: Fri, 27 Mar 2020 13:33:31 +0000
+Message-ID: <83336.rc399266755@nixpkgs.nixlore.dev>
+In-Reply-To: <83336.rc398943451@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev> <83336.rc398943451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83492#issuecomment-605002658
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r399266755
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case, with 4.19 it builds for me, so for now you can configure
-```nix
-{ # in configuration.nix
-  boot.kernelPackages = pkgs.linuxPackages_4_19;
-}
-```
+> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    atk
+> +    gnome2.pango
+> +    cairo
+> +    glib
+> +    gdk_pixbuf
+> +    gtkd
+
+Sorry, I don't understand the question. What do you mean?
