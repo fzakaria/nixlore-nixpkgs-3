@@ -1,59 +1,42 @@
-From: "ZerataX" <mail@zera.tax>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xaver.clang-format init at 1.9.0
-Date: Fri, 27 Mar 2020 23:09:21 +0000
-Message-ID: <83541.patch.23accc52305f@nixpkgs.nixlore.dev>
-In-Reply-To: <83541@nixpkgs.nixlore.dev>
-References: <83541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ion: 1.0.5 -> unstable-2020-03-22 and fix build
+Date: Fri, 27 Mar 2020 23:20:41 +0000
+Message-ID: <83542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83541/commits/23accc52305fe5d2108078ddca8fa70cdcb978aa
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83542
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix         |  6 ++++++
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 2 files changed, 18 insertions(+)
+The app is still maintained upstream, but they aren't cutting releases on
+crates.io anymore:
+https://crates.io/crates/ion-shell
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 241646310191..d3688df592e3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8285,6 +8285,12 @@
-     githubId = 474343;
-     name = "Xavier Zwirtz";
-   };
-+  zeratax = {
-+    email = "mail@zera.tax";
-+    github = "ZerataX";
-+    githubId = 5024958;
-+    name = "Jona Abdinghoff";
-+  };
- }
- 
-   
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index b4ec1d2d6968..0d7a258afc74 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -188,6 +188,18 @@ in
-     };
-   };
- 
-+  xaver.clang-format = buildVscodeMarketplaceExtension {
-+    mktplcRef = {
-+      name = "clang-format";
-+      publisher = "xaver";
-+      version = "1.9.0";
-+      sha256 = "abd0ef9176eff864f278c548c944032b8f4d8ec97d9ac6e7383d60c92e258c2f";
-+    };
-+    meta = with stdenv.lib; {
-+      license = licenses.mit;
-+      maintainers = [ maintainers.zeratax ];
-+    };
-+  };
-   llvm-org.lldb-vscode = llvmPackages_8.lldb;
- 
-   WakaTime.vscode-wakatime = callPackage ./wakatime {};
+This fixes the build with the latest Rust toolchain by upgrading to the current
+commit off the project's `master`.
+
+ZHF: #80379
+
+CC @NixOS/nixos-release-managers
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83542
+base-commit: b101527140022a9761f6f0b4816641a4e413fa66
