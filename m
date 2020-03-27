@@ -1,27 +1,15 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Fri, 27 Mar 2020 13:31:04 +0000
-Message-ID: <83336.rc399265015@nixpkgs.nixlore.dev>
-In-Reply-To: <83336.rc398943516@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev> <83336.rc398943516@nixpkgs.nixlore.dev>
+Subject: Re: Use `systemd-run` for `nixos-container run` again
+Date: Fri, 27 Mar 2020 13:31:29 +0000
+Message-ID: <83432.c605002301@nixpkgs.nixlore.dev>
+In-Reply-To: <83432@nixpkgs.nixlore.dev>
+References: <83432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r399265015
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-605002301
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    repo = "fitnesstrax";
-> +    rev = "fitnesstrax-0.1.0";
-> +    sha256 = "1k6zhnbs0ggx7q0ig2abcnzprsgrychlpvsh6d36dw6mr8zpfkp7";
-> +  };
-> +
-> +  buildInputs = [
-> +    atk
-> +    gnome2.pango
-
-Yeah, doesn't appear that there's a new derivation. But since I don't use it directly, I don't so much notice.
+I think `systemd-run` might be the  wrong command here to be honest!  Stupid oversight on my side. `systemd-run` starts a new transient unit inside the container; which probably gets confused as it gets reloaded (Sounds like a systemd bug too to me? not sure) We should be running `machinectl shell <container-name> switch-to-configuration` that will probably just work
