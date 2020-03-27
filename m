@@ -1,16 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
-Date: Fri, 27 Mar 2020 21:53:01 +0000
-Message-ID: <83008.c605330790@nixpkgs.nixlore.dev>
-In-Reply-To: <83008@nixpkgs.nixlore.dev>
-References: <83008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psc-package: Stop using haskellPackages to build
+Date: Fri, 27 Mar 2020 22:13:18 +0000
+Message-ID: <82964.c605336966@nixpkgs.nixlore.dev>
+In-Reply-To: <82964@nixpkgs.nixlore.dev>
+References: <82964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#issuecomment-605330790
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82964#issuecomment-605336966
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't you achieve the same behavior when setting processes to 1 ? this is less code.
-The flag could just change the default of 30 to 1, though I think it might be safer to globally default to 1 (better have it working and let people look into how to speedup).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/135
