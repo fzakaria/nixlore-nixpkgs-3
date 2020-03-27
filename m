@@ -1,15 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "virusdave" <virusdave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 4.4.0.r1 -> 5.6.1
-Date: Fri, 27 Mar 2020 20:49:03 +0000
-Message-ID: <81207.c605308721@nixpkgs.nixlore.dev>
-In-Reply-To: <81207@nixpkgs.nixlore.dev>
-References: <81207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: use tcl/tk from nixpkgs on darwin
+Date: Fri, 27 Mar 2020 21:42:29 +0000
+Message-ID: <81521.c605327542@nixpkgs.nixlore.dev>
+In-Reply-To: <81521@nixpkgs.nixlore.dev>
+References: <81521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81207#issuecomment-605308721
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81521#issuecomment-605327542
+X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The git history has been cleaned :+1:
+This is a much better fix than mine, thanks for finding and porting it!  I'm building it now, will report results.
