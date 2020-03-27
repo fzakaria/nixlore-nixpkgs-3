@@ -1,27 +1,27 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/quorum: init
-Date: Fri, 27 Mar 2020 18:29:37 +0000
-Message-ID: <83309.rc399462798@nixpkgs.nixlore.dev>
-In-Reply-To: <83309.rc399450100@nixpkgs.nixlore.dev>
-References: <83309@nixpkgs.nixlore.dev> <83309.rc399450100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python.pkgs.{tensorflow,tensorflow-estimator,tensorflow-tensorboard}-2: Init at 2.0.0
+Date: Fri, 27 Mar 2020 18:30:00 +0000
+Message-ID: <83518.rc399462992@nixpkgs.nixlore.dev>
+In-Reply-To: <83518.patch.a730888ce0c6@nixpkgs.nixlore.dev>
+References: <83518@nixpkgs.nixlore.dev> <83518.patch.a730888ce0c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83309#discussion_r399462798
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83518#discussion_r399462992
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/quorum.nix b/nixos/modules/services/networking/quorum.nix
-> @@ -0,0 +1,231 @@
+> diff --git a/pkgs/development/python-modules/tensorflow/2/default.nix b/pkgs/development/python-modules/tensorflow/2/default.nix
+> @@ -0,0 +1,427 @@
 > [...]
-> +            --emitcheckpoints \
-> +            --datadir ${dataDir} \
-> +            --port ${toString cfg.port}'';
-> +        Restart = "on-failure";
 > +
-> +        # Hardening measures
-> +        PrivateTmp = "true";
-> +        ProtectSystem = "full";
+> +      # To avoid mixing Python 2 and Python 3
+> +      unset PYTHONPATH
+> +    '';
+> +
+> +    configurePhase = ''
+> +      runHook preConfigure
+> +      ./configure
 
-Sadly, with ```strict``` I won't be able to symlink the ```static-nodes.json``` file.
+Might be better to use the builtin configurePhase, and just set the flags (dontAddPrefix, ...) to disable the incorrect arguments
