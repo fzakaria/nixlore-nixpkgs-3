@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tesserocr: 2.5.0 -> 2.5.1
-Date: Fri, 27 Mar 2020 04:43:39 +0000
-Message-ID: <82991.c604812098@nixpkgs.nixlore.dev>
-In-Reply-To: <82991@nixpkgs.nixlore.dev>
-References: <82991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyexiv2: 0.3.2 -> 2.1.0
+Date: Fri, 27 Mar 2020 04:45:51 +0000
+Message-ID: <82771.c604812603@nixpkgs.nixlore.dev>
+In-Reply-To: <82771@nixpkgs.nixlore.dev>
+References: <82771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82991#issuecomment-604812098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82771#issuecomment-604812603
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.tesserocr
+@GrahamcOfBorg build pyexiv2
