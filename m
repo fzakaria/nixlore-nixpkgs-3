@@ -1,39 +1,35 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdg-desktop-portal-wlr: 2020-03-13 -> 0.1.0
-Date: Fri, 27 Mar 2020 11:28:50 +0000
-Message-ID: <83485.patch.b57e94e5b18d@nixpkgs.nixlore.dev>
-In-Reply-To: <83485@nixpkgs.nixlore.dev>
-References: <83485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picard: add optional qtmultimedia dependency
+Date: Fri, 27 Mar 2020 11:35:57 +0000
+Message-ID: <83482.rc399203063@nixpkgs.nixlore.dev>
+In-Reply-To: <83482.rc399158537@nixpkgs.nixlore.dev>
+References: <83482@nixpkgs.nixlore.dev> <83482.rc399158537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485/commits/b57e94e5b18d2fcc625001242a8e4ad6ab3f35b3
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83482#discussion_r399203063
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/xdg-desktop-portal-wlr/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+> @@ -1,7 +1,12 @@
+> -{ stdenv, python3Packages, fetchFromGitHub, gettext, chromaprint, qt5 }:
+> +{ stdenv, python3Packages, fetchFromGitHub, gettext, chromaprint, qt5, enablePlayback ? false }:
 
-diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-index 5ddbd3d5656d..c6faa4fc017a 100644
---- a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-+++ b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xdg-desktop-portal-wlr";
--  version = "2020-03-13";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
--    rev = "dfa0ac704064304824b6d4fea7870d33359dcd15";
--    sha256 = "0k73nyd9z25ph4pc4vpa3xsd49b783qfk1dxqk20bgyg1ln54b81";
-+    rev = "v${version}";
-+    sha256 = "12k92h9dmn1fyn8nzxk69cyv0gnb7g9gj7a66mw5dcl5zqnl07nc";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkgconfig wayland-protocols ];
+TBH, now I notice this feature doesn't seem to work yet, but it does exist:
+
+![NUX-selection:2020 03 27-13:54:15](https://user-images.githubusercontent.com/10998835/77749871-b36dce80-701a-11ea-9247-5eaf4867b51e.png)
+
+See the player at the bottom.
+
+Also, launching `picard` with `--debug` gives:
+
+```
+...
+D: 14:05:23,792 /nix/store/fgfg1gy5mwigm7a4h67vqv3plhax11q1-picard-2.3.1/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:91: Internal player: QtMultimedia available, initializing QMediaPlayer
+D: 14:05:23,800 /nix/store/fgfg1gy5mwigm7a4h67vqv3plhax11q1-picard-2.3.1/lib/python3.7/site-packages/picard/ui/playertoolbar.__init__:98: Internal player: available, QMediaPlayer set up
+...
+```
+
+I tested both latest version and `master` and I opened upstream bug report: https://tickets.metabrainz.org/browse/PICARD-1794 .
