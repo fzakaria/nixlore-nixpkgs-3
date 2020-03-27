@@ -1,12 +1,12 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] discourse: init at 2.4.1
-Date: Fri, 27 Mar 2020 10:14:52 +0000
-Message-ID: <83438.rc399160738@nixpkgs.nixlore.dev>
-In-Reply-To: <83438.rc398800744@nixpkgs.nixlore.dev>
-References: <83438@nixpkgs.nixlore.dev> <83438.rc398800744@nixpkgs.nixlore.dev>
+Date: Fri, 27 Mar 2020 10:15:35 +0000
+Message-ID: <83438.rc399161180@nixpkgs.nixlore.dev>
+In-Reply-To: <83438.rc398799069@nixpkgs.nixlore.dev>
+References: <83438@nixpkgs.nixlore.dev> <83438.rc398799069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r399160738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83438#discussion_r399161180
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/discourse.nix b/nixos/modules/services/web-apps/discourse.nix
 > @@ -0,0 +1,471 @@
 > [...]
-> +          here are used as defaults.
 > +
-> +          Use to override <link xlink:href="https://github.com/discourse/discourse/blob/master/config/site_settings.yml">front-end defaults</link>.
-> +        '';
-> +      };
+> +    hostName = mkOption {
+> +      type = str;
+> +      description = "Hostname running this forum.";
+> +      example = "forum.example.org";
+> +    };
 > +
-> +      workers = mkOption {
-> +        type = int;
+> +    package = mkOption {
 
-Fixed
+I think this could be handy to set a package with plugins at some point.
