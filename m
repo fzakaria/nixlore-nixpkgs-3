@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.03] qgis: 3.10.1 -> 3.10.4
-Date: Fri, 27 Mar 2020 17:43:56 +0000
-Message-ID: <83382.r383074055@nixpkgs.nixlore.dev>
-In-Reply-To: <83382@nixpkgs.nixlore.dev>
-References: <83382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.quandl: 3.4.8 -> 3.5.0
+Date: Fri, 27 Mar 2020 17:45:01 +0000
+Message-ID: <83372.r383074823@nixpkgs.nixlore.dev>
+In-Reply-To: <83372@nixpkgs.nixlore.dev>
+References: <83372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83382#pullrequestreview-383074055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83372#pullrequestreview-383074823
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,12 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+diff LGTM
 
 ```
-https://github.com/NixOS/nixpkgs/pull/83382
-8 package marked as broken and skipped:
-gazebo gazebo-headless gazeboSimulator.gazebo6 gazeboSimulator.gazebo6-headless gazeboSimulator.gazebo7 gazeboSimulator.gazebo7-headless gplates openspace
-
-56 package built:
-gdal gdal_1_11 gdal_2 grass libLAS libgeotiff libspatialite mapnik merkaartor mysql-workbench openorienteering-mapper osm2pgsql osm2xmap perl528Packages.Tirex perl530Packages.Tirex postgresqlPackages.postgis proj python27Packages.fiona python27Packages.labelbox python27Packages.python-mapnik python27Packages.rasterio python27Packages.tilestache python27Packages.worldengine python37Packages.basemap python37Packages.cartopy python37Packages.fiona python37Packages.gdal python37Packages.geopandas python37Packages.labelbox python37Packages.osmnx python37Packages.owslib python37Packages.pyproj python37Packages.python-mapnik python37Packages.rasterio worldengine-cli python38Packages.basemap python38Packages.cartopy python38Packages.fiona python38Packages.gdal python38Packages.geopandas python38Packages.labelbox python38Packages.osmnx python38Packages.owslib python38Packages.pyproj python38Packages.python-mapnik python38Packages.rasterio python38Packages.worldengine qgis qgis-unwrapped qlandkartegt qmapshack readosm saga spatialite_tools xastir xygrib
+https://github.com/NixOS/nixpkgs/pull/83372
+2 package built:
+python37Packages.Quandl python38Packages.Quandl
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
