@@ -1,27 +1,35 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Fri, 27 Mar 2020 13:45:00 +0000
-Message-ID: <83336.rc399274300@nixpkgs.nixlore.dev>
-In-Reply-To: <83336.rc398943233@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev> <83336.rc398943233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodiPlugins.vfs-libarchive: 1.0.5 -> 1.0.6
+Date: Fri, 27 Mar 2020 13:52:41 +0000
+Message-ID: <83496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r399274300
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83496
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -8297,6 +8297,12 @@
-> [...]
->      name = "Xavier Zwirtz";
->    };
-> +  savannidgerinel = {
-> +    email = "savanni@luminescent-dreams.com";
-> +    github = "savannidgerinel";
-> +    githubId = 8534888;
-> +    name = "Savanni D'Gerinel";
-> +  };
+###### Motivation for this change
 
-Done. That wasn't entirely clear, but it looks like the end of the file has just gotten out of order.
+Minor update: https://github.com/xbmc/vfs.libarchive/releases/tag/1.0.6-Leia
+
+Test done by successfully enabling the addon in Kodi.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83496
+base-commit: 27b8dcf1dd807e8679736cba80d60cfdf9b97ca3
