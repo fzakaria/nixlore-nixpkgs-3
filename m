@@ -1,36 +1,45 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] bluez: 5.53 -> 5.54
-Date: Sat, 28 Mar 2020 20:17:00 +0000
-Message-ID: <83618.patch.8c514e9e7ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] lzma: 5.2.4 -> 5.2.5
+Date: Sat, 28 Mar 2020 20:17:01 +0000
+Message-ID: <83618.patch.18482042bbda@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/8c514e9e7ba9883a48a91e0db08f08d44ca46036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/18482042bbda00419507c6f770786814cdb64f0e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/xz/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index 844a9faf739c..29b100a33c52 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index 0ff349e96e80..545384c396d2 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, enableStatic ? false }:
  
  stdenv.mkDerivation rec {
-   pname = "bluez";
--  version = "5.53";
-+  version = "5.54";
+-  name = "xz-5.2.4";
++  name = "xz-5.2.5";
  
    src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "1g1qg6dz6hl3csrmz75ixr12lwv836hq3ckb259svvrg62l2vaiq";
-+    sha256 = "1p2ncvjz6alr9n3l5wvq2arqgc7xjs6dqyar1l9jp0z8cfgapkb8";
+     url = "https://tukaani.org/xz/${name}.tar.bz2";
+-    sha256 = "1gxpayfagb4v7xfhs2w6h7k56c6hwwav1rk48bj8hggljlmgs4rk";
++    sha256 = "1ps2i8i212n0f4xpq6clp7h13q7m1y8slqvxha9i8d0bj0qgj5si";
    };
  
-   pythonPath = with python3.pkgs; [
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   postInstall = "rm -rf $out/share/doc";
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://tukaani.org/xz/;
++    homepage = "https://tukaani.org/xz/";
+     description = "XZ, general-purpose data compression software, successor of LZMA";
+ 
+     longDescription =
