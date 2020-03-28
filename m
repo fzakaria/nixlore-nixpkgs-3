@@ -1,19 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python.pkgs.{tensorflow,tensorflow-estimator,tensorflow-tensorboard}-2: Init at 2.0.0
-Date: Sat, 28 Mar 2020 14:35:24 +0000
-Message-ID: <83518.c605455581@nixpkgs.nixlore.dev>
-In-Reply-To: <83518@nixpkgs.nixlore.dev>
-References: <83518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: don't sort link flags
+Date: Sat, 28 Mar 2020 14:41:40 +0000
+Message-ID: <83379.c605456325@nixpkgs.nixlore.dev>
+In-Reply-To: <83379@nixpkgs.nixlore.dev>
+References: <83379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83518#issuecomment-605455581
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83379#issuecomment-605456325
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working locally to switch to 2.1, since master is already partly (!!) ungraded to 2.1.
+On 06:28 28.03.20, symphorien wrote:
+> Added a regression test.
 
-> If we decide to go straight to 2.1.0, I'd still like to preserve the 2.0.0 commit in history in case someone needs that particular version or we need to bisect an issue later.
+Nice! That looks good. I picked that test to master (locally) and
+verified that it does indeed fail there. When applied on this branch it
+works as advertised.
 
-That was my thought too, before I had realized it was too late for the clean transition.
+Thank you for puttin in the effort! I know it isn't straight forward. We
+lack documentation and comments on the test "framework".
+
+One last thing: can you retitle the last commit as below?
+
+> buildRustCrateTests: add regression test for link order
+
+(or similar)
+
+Otherwise it looks good and I am ready to merge that in :)
