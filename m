@@ -1,55 +1,55 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] vala_0_48: init at 0.48.1
-Date: Sat, 28 Mar 2020 20:18:21 +0000
-Message-ID: <83618.patch.9220264fbc48@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] gnome3.gpaste: 3.34.1 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:22 +0000
+Message-ID: <83618.patch.072e39410b38@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/9220264fbc48b83fb1d99eea676cef24dd91212f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/072e39410b38da3754534fc8f3808f774c27d1b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vala/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 8 insertions(+)
+ pkgs/desktops/gnome-3/misc/gpaste/default.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index d84503caa607..8395dfd8bf6d 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -36,6 +36,8 @@ let
+diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+index 00e21e30a29a..ba04af3ed857 100644
+--- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
+@@ -18,30 +18,17 @@
+ }:
  
-         "0.46" = ./disable-graphviz-0.46.1.patch;
+ stdenv.mkDerivation rec {
+-  version = "3.34.1";
++  version = "3.36.0";
+   pname = "gpaste";
  
-+        "0.48" = ./disable-graphviz-0.46.1.patch;
-+
-       }.${lib.versions.majorMinor version} or (throw "no graphviz patch for this version of vala");
- 
-     disableGraphviz = lib.versionAtLeast version "0.38" && !withGraphviz;
-@@ -120,5 +122,10 @@ in rec {
-     sha256 = "07fv895sp9wq74b20qig7hic0r4ynrr5pfaqba02r44xb794fy0s";
+   src = fetchFromGitHub {
+     owner = "Keruspe";
+     repo = "GPaste";
+     rev = "v${version}";
+-    sha256 = "1jcj0kgxhad8rblyqhwa2yhkf0010k80w9bm2rajanad2c3bqaxa";
++    sha256 = "1gsh52g0lhw8xwqbzbjp4dszan1sbf1jzwryxngzdi1hl0kj67rh";
    };
  
-+  vala_0_48 = generic {
-+    version = "0.48.1";
-+    sha256 = "61c5TAqQj/Y2I9F54J+h6dazjTHH61l9MCFInyl+cdQ=";
-+  };
-+
-   vala = vala_0_46;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ce99177573f8..d7cce5d835a5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9193,6 +9193,7 @@ in
-     vala_0_40
-     vala_0_44
-     vala_0_46
-+    vala_0_48
-     vala;
+   patches = [
+-    # Meson fixes
+-    # https://github.com/Keruspe/GPaste/pull/283
+-    # install systemd units
+-    (fetchpatch {
+-      url = "https://github.com/Keruspe/GPaste/commit/a474d8c1f2bd600476ba52dc19f517787845533b.patch";
+-      sha256 = "19m1ar61l2n0vb5a5qfhdny8giivqlyq04l3j9i8llv16vx80rg2";
+-    })
+-    # apply symbol versioning
+-    (fetchpatch {
+-      url = "https://github.com/Keruspe/GPaste/commit/08047752e8dba9363673ddefd422c43075f08006.patch";
+-      sha256 = "0jvcs1a17sijvb2wqyn3y8shdxrhv4kwzxs39kmh9y8nyx2dzhpf";
+-    })
+-
+     ./fix-paths.patch
+   ];
  
-   wcc = callPackage ../development/compilers/wcc { };
