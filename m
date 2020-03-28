@@ -1,19 +1,17 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] alsa-lib: 1.1.9 -> 1.2.2 and new alsa conf packages
-Date: Sat, 28 Mar 2020 18:05:56 +0000
-Message-ID: <83155.r383335560@nixpkgs.nixlore.dev>
-In-Reply-To: <83155@nixpkgs.nixlore.dev>
-References: <83155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixiecore: init
+Date: Sat, 28 Mar 2020 18:24:30 +0000
+Message-ID: <83406.c605499887@nixpkgs.nixlore.dev>
+In-Reply-To: <83406@nixpkgs.nixlore.dev>
+References: <83406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83155#pullrequestreview-383335560
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#issuecomment-605499887
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I made the changes. Thanks.
 
-Tested on my System, works as expected.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+Should `cap_net_raw` be added only when `dhcpNoBind` is used?
