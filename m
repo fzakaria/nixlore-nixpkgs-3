@@ -1,77 +1,51 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gobject-introspection: 1.62.0 -> 1.64.0
-Date: Sat, 28 Mar 2020 20:17:25 +0000
-Message-ID: <83618.patch.990b331734e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] librsvg: 2.46.4 -> 2.48.0
+Date: Sat, 28 Mar 2020 20:17:26 +0000
+Message-ID: <83618.patch.d7a41a055011@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/990b331734e69ae9833b38cc5579d965595760ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/d7a41a055011f00572cb2adf195502469a38d0a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- cairo and doctool is now auto features
-
-Disable broken test. It tries to look up libs in their installed
-location, which aren't accessible yet.
+librsvg no longer uses libcroco. CSS is now done using crates from the
+servo project.
 ---
- .../gobject-introspection/default.nix         | 26 ++++++++++++++-----
- 1 file changed, 19 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/librsvg/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 81df734a2ce3..3d13553cfd2e 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -7,17 +7,14 @@
- # it may be worth thinking about using multiple derivation outputs
- # In that case its about 6MB which could be separated
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 11c7f3fed84e..18f72df5862c 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -1,22 +1,22 @@
+ { lib, stdenv, fetchurl, pkgconfig, glib, gdk-pixbuf, pango, cairo, libxml2, libgsf
+-, bzip2, libcroco, libintl, darwin, rustc, cargo, gnome3
++, bzip2, libintl, darwin, rustc, cargo, gnome3
+ , vala, gobject-introspection }:
  
--let
--  pname = "gobject-introspection";
--  version = "1.62.0";
--in
- with stdenv.lib;
+ let
+   pname = "librsvg";
+-  version = "2.46.4";
++  version = "2.48.0";
+ in
  stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  pname = "gobject-introspection";
-+  version = "1.64.0";
+   name = "${pname}-${version}";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "18lhglg9v6y83lhqzyifc1z0wrlawzrhzzxx0a3h1g7xaz97xvmi";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "10pwykfnk7pw8k9k8iz3p72phxvyrh5q4d7gr3ysv08w15immh7a";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0afc82nsxc6kw136xid4vcq9kmq4rmgzzk8bh2pvln2cnvirwnxl";
++    sha256 = "19ndf9l99wcrmkwcrk20vd1ggrwgldksfz1kkj786ljcrxv8nd2a";
    };
  
-   outputs = [ "out" "dev" "man" ];
-@@ -32,6 +29,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "installedTests" ];
  
-   mesonFlags = [
-     "--datadir=${placeholder "dev"}/share"
-+    "-Ddoctool=disabled"
-+    "-Dcairo=disabled"
-   ];
+-  buildInputs = [ libxml2 libgsf bzip2 libcroco pango libintl ];
++  buildInputs = [ libxml2 libgsf bzip2 pango libintl ];
  
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-@@ -56,6 +55,19 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = [ glib gdk-pixbuf cairo ];
  
-   doCheck = !stdenv.isAarch64;
- 
-+  preBuild = ''
-+    # Our gobject-introspection patches make the shared library paths absolute
-+    # in the GIR files. When running tests, the library is not yet installed,
-+    # though, so we need to replace the absolute path with a local one during build.
-+    # We are using a symlink that we will delete before installation.
-+    mkdir -p $out/lib
-+    ln -s $PWD/tests/scanner/libregress-1.0.so $out/lib/libregress-1.0.so
-+    cleanLibregressSymlink() {
-+      rm $out/lib/libregress-1.0.so
-+    }
-+    preInstallPhases="$preInstallPhases cleanLibregressSymlink"
-+  '';
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
