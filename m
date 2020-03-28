@@ -1,15 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzma: 5.2.4 -> 5.2.5
-Date: Sat, 28 Mar 2020 17:51:44 +0000
-Message-ID: <83015.c605495745@nixpkgs.nixlore.dev>
-In-Reply-To: <83015@nixpkgs.nixlore.dev>
-References: <83015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
+Date: Sat, 28 Mar 2020 17:52:07 +0000
+Message-ID: <82711.rc399690094@nixpkgs.nixlore.dev>
+In-Reply-To: <82711.rc399683902@nixpkgs.nixlore.dev>
+References: <82711@nixpkgs.nixlore.dev> <82711.rc399683902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83015#issuecomment-605495745
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r399690094
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Can you merge this? it's a minor/inconsequential update as far as I can see.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15875,7 +15875,7 @@ in
+>    mariadb = callPackage ../servers/sql/mariadb {
+>      # As per mariadb's cmake, "static jemalloc_pic.a can only be used up to jemalloc 4".
+>      # https://jira.mariadb.org/browse/MDEV-15034
+> -    jemalloc = jemalloc450.override ({ disableInitExecTls = true; });
+> +    jemalloc = jemalloc450;
+
+If `jemalloc450` isn't used anywhere, I'd propose to do the `callPackage` to `jemalloc450.nix` entirely inside the `mysql` derivation.
