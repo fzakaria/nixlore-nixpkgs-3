@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-mpv-shim: v1.7.12 -> v1.7.14
-Date: Sat, 28 Mar 2020 23:14:32 +0000
-Message-ID: <83561.r383357781@nixpkgs.nixlore.dev>
-In-Reply-To: <83561@nixpkgs.nixlore.dev>
-References: <83561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2020-02-06 -> 2020-03-{24,27}
+Date: Sat, 28 Mar 2020 23:18:10 +0000
+Message-ID: <83600.merged.1585437490@nixpkgs.nixlore.dev>
+In-Reply-To: <83600@nixpkgs.nixlore.dev>
+References: <83600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83561#pullrequestreview-383357781
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83600
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/83561
-1 package built:
-plex-mpv-shim
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 4d226bad77f0fb91528426303c8ee2b3b205dc9a.
