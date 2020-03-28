@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osinfo-db-tools: 1.6.0 -> 1.7.0, osinfo-db: 20200214 -> 20200515, libosinfo: fix test
-Date: Sat, 28 Mar 2020 00:29:08 +0000
-Message-ID: <83534.c605367018@nixpkgs.nixlore.dev>
-In-Reply-To: <83534@nixpkgs.nixlore.dev>
-References: <83534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.scikit-build: fix test bug on python3.8
+Date: Sat, 28 Mar 2020 00:44:50 +0000
+Message-ID: <83526.c605369528@nixpkgs.nixlore.dev>
+In-Reply-To: <83526@nixpkgs.nixlore.dev>
+References: <83526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83534#issuecomment-605367018
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83526#issuecomment-605369528
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, osinfo-db & osinfo-db-tools still need a bump.
+Great, thanks!  Can you send the backport PR?  Just run `cherry-pick -x` branched off of `release-20.03`, then send a PR with `[20.03]` in the title, like this one for example:
+
+https://github.com/NixOS/nixpkgs/pull/83550
