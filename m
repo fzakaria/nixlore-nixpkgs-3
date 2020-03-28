@@ -1,40 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] atk: 2.34.1 -> 2.35.1
-Date: Sat, 28 Mar 2020 20:17:35 +0000
-Message-ID: <83618.patch.37e51f7c518c@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] at-spi2-core: 2.34.0 -> 2.36.0
+Date: Sat, 28 Mar 2020 20:17:36 +0000
+Message-ID: <83618.patch.46ce264b49ee@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/37e51f7c518c30d5502be666ea0b62c2e8e7fdb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/46ce264b49ee64051d648d6608f2430ec3d35d72
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/atk/default.nix | 4 ++--
+ pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
-index 5ac9f35d2353..10009c26d828 100644
---- a/pkgs/development/libraries/atk/default.nix
-+++ b/pkgs/development/libraries/atk/default.nix
-@@ -4,7 +4,7 @@
- 
- let
-   pname = "atk";
--  version = "2.34.1";
-+  version = "2.35.1";
- in
+diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
+index cdb172d0d21f..93e06e8be701 100644
+--- a/pkgs/development/libraries/at-spi2-core/default.nix
++++ b/pkgs/development/libraries/at-spi2-core/default.nix
+@@ -20,11 +20,11 @@
  
  stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   pname = "at-spi2-core";
+-  version = "2.34.0";
++  version = "2.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1jwp16r6p5z66k4b2v8zlzhyshhwlmyi27ippkrgqr8jsary7w6l";
-+    sha256 = "111qajn7kxwmh40drc8i6jc3hnril2rp63n207q92pl47zx614xy";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1ihixwhh3c16q6253qj9gf69741rb2pi51822a4rylsfcyywsafn";
++    sha256 = "0nn0lnf07ayysq8c8irmvc91c2dszn04m5qs6jy60g3y1bg5gnl8";
    };
  
    outputs = [ "out" "dev" ];
