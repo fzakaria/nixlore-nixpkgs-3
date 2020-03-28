@@ -1,17 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/etesync-dav: init module
-Date: Sat, 28 Mar 2020 12:36:16 +0000
-Message-ID: <83479.r383308129@nixpkgs.nixlore.dev>
-In-Reply-To: <83479@nixpkgs.nixlore.dev>
-References: <83479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustCrate: don't sort link flags
+Date: Sat, 28 Mar 2020 12:41:25 +0000
+Message-ID: <83379.c605442418@nixpkgs.nixlore.dev>
+In-Reply-To: <83379@nixpkgs.nixlore.dev>
+References: <83379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83479#pullrequestreview-383308129
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83379#issuecomment-605442418
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a great module :+1: Very clean and simple! A few points:
-- regarding the steps required I think that sounds fine, but is there a need to document/describe to the user what to do, or is that obvious for users of this software?
-- I'm not familiar with this software but it sounds like something that should be behind ssl if exposed outside of `localhost`. Is this correct?
+> Thanks!. I saw the example and it make somewhat sense. I am yet not
+entirely sure I understand the issue that is being constructed there. I
+guess it is the order in which they are registered during the build.rs
+execution? That order must match the order symbols are being looked up
+during runtime/linktime?
+
+It a crate which must be linked with `-l static=a -l b` and will fail if it is linked with `-l b -l static=a`.
+The order of linking is inherited from the order of the flags output by build.rs.
+
+> We have a bunch of buildRustCrate tests in
+`pkgs/build-support/rust/build-rust-crate/tests`. I tried to make it
+easy to construct these kinds of tests in there. I am happy to assist or
+take the first blow on it. I just don't want to postpone testing this as
+otherwise it will never happen :) (Speaking of experience).
+
+Should I copy my full example crate in nixpkgs or fetch it ?
