@@ -1,38 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] orca: 3.34.1 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:55 +0000
-Message-ID: <83618.patch.93f7d348710a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gnome3.file-roller: 3.32.4 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:56 +0000
+Message-ID: <83618.patch.8a6df67b8e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/93f7d348710a43b8b700752e06b3811e787e32dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/8a6df67b8e3c3d1efb2ce9aa97e9ffb40723081d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/orca/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/file-roller/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/orca/default.nix b/pkgs/applications/misc/orca/default.nix
-index 998d5d528e9e..8f30f31c105e 100644
---- a/pkgs/applications/misc/orca/default.nix
-+++ b/pkgs/applications/misc/orca/default.nix
-@@ -35,13 +35,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+index 57c7a93a5337..72365a4266e6 100644
+--- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+@@ -3,11 +3,11 @@
  
- buildPythonApplication rec {
-   pname = "orca";
--  version = "3.34.2";
+ stdenv.mkDerivation rec {
+   pname = "file-roller";
+-  version = "3.32.4";
 +  version = "3.36.0";
  
-   format = "other";
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0aaagz8mxvfigrsdbmg22q44vf5yhkbw4rh4cnizysbfvijk4dan";
-+    sha256 = "0yrkl0j1mm4fd5zib8jvbfgm2iyanlx05vhhnmjcmvpm464c7pf9";
+     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "05s046br4fcli1d3wngh4jmwi0aikpfkl1px1cahskj4rfzjqfqv";
++    sha256 = "0y04y58sbggsgqzmxkb6q7300bdzf30w40yp57n87x9nypl4s55r";
    };
  
-   patches = [
+   LANG = "en_US.UTF-8"; # postinstall.py
