@@ -1,62 +1,40 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] bepasty: use correct version of xstatic-bootstrap
-Date: Sat, 28 Mar 2020 01:13:12 +0000
-Message-ID: <83556.patch.165927458803@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gitaly: 12.8.5 -> 12.8.6
+Date: Sat, 28 Mar 2020 01:13:13 +0000
+Message-ID: <83556.patch.94767b4432ba@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/1659274588030f3e0016818761bbc64e7e05cfbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/94767b4432ba46cce11a9753216e71ac5a318143
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73fa45693c4aa1149c165edae603da3f2343f35a)
+(cherry picked from commit 281bd03242d5a07a68904a2e1a9498e513e5bd09)
 ---
- pkgs/tools/misc/bepasty/default.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ .../applications/version-management/gitlab/gitaly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/bepasty/default.nix b/pkgs/tools/misc/bepasty/default.nix
-index 532d1155fbe0..cc63dab9645a 100644
---- a/pkgs/tools/misc/bepasty/default.nix
-+++ b/pkgs/tools/misc/bepasty/default.nix
-@@ -1,13 +1,25 @@
--{ python3Packages
-+{ python3
- , lib
- }:
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 1f29f6479daa..810be4e8062c 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -19,14 +19,14 @@ let
+       };
+   };
+ in buildGoPackage rec {
+-  version = "12.8.5";
++  version = "12.8.6";
+   pname = "gitaly";
  
--with python3Packages;
-+let
-+  python = python3.override {
-+    self = python;
-+    packageOverrides = self: super : {
-+      xstatic-bootstrap = super.xstatic-bootstrap.overridePythonAttrs(oldAttrs: rec {
-+        version = "3.3.7.1";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "0cgihyjb9rg6r2ddpzbjm31y0901vyc8m9h3v0zrhxydx1w9x50c";
-+        };
-+      });
-+    };
-+  };
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitaly";
+     rev = "v${version}";
+-    sha256 = "19pwffncihhywfac7ybry38vyj3pmdz66g5nqrvwn4xxw7ypvd24";
++    sha256 = "1rf9qmyjllkwkyi7la1dzyjh0z9sw21zdzihd7v9ngwqssfk5zfk";
+   };
  
- #We need to use buildPythonPackage here to get the PYTHONPATH build correctly.
- #This is needed for services.bepasty
- #https://github.com/NixOS/nixpkgs/pull/38300
--buildPythonPackage rec {
-+in with python.pkgs; buildPythonPackage rec {
-   pname = "bepasty";
-   version = "0.5.0";
- 
-@@ -36,6 +48,9 @@ buildPythonPackage rec {
-     selenium
-   ];
- 
-+  # No tests in sdist
-+  doCheck = false;
-+
-   meta = {
-     homepage = https://github.com/bepasty/bepasty-server;
-     description = "Binary pastebin server";
+   # Fix a check which assumes that hook files are writeable by their
