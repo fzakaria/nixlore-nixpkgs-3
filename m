@@ -1,77 +1,357 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] matrix-synapse: 1.9.1 -> 1.11.1
-Date: Sat, 28 Mar 2020 01:14:01 +0000
-Message-ID: <83556.patch.ba6271a49c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/doc/matrix-synapse: refactor
+Date: Sat, 28 Mar 2020 01:14:02 +0000
+Message-ID: <83556.patch.23139ff62fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/ba6271a49c6079e0223ee9a166d6a65b0de05445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/23139ff62fb08f7bf7b3a4efc30e6e798d9f7e26
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.10.0
-https://github.com/matrix-org/synapse/releases/tag/v1.10.1
-https://github.com/matrix-org/synapse/releases/tag/v1.11.0
-https://github.com/matrix-org/synapse/releases/tag/v1.11.1
-(cherry picked from commit 8be61f7a36f403c15e1a242e129be7375aafaa85)
----
- nixos/doc/manual/release-notes/rl-2003.xml    | 60 +++++++++++++++++++
- .../modules/services/misc/matrix-synapse.nix  | 44 ++++++++------
- nixos/tests/matrix-synapse.nix                | 21 ++++++-
- pkgs/servers/matrix-synapse/default.nix       |  4 +-
- 4 files changed, 109 insertions(+), 20 deletions(-)
+* Linkify all service options used in the code-examples.
+* Demonstrated the use of `riot-web.override {}`.
+* Moved the example how to configure a postgresql-database for
+  `matrix-synapse` to this document from the 20.03 release-notes.
 
+(cherry picked from commit 849e16888f439d98ba99c6a67123033edaa56663)
+---
+ .../manual/configuration/configuration.xml    |   1 -
+ nixos/doc/manual/configuration/matrix.xml     | 203 ----------------
+ nixos/doc/manual/release-notes/rl-2003.xml    |  19 +-
+ .../modules/services/misc/matrix-synapse.nix  |   4 +-
+ .../modules/services/misc/matrix-synapse.xml  | 224 ++++++++++++++++++
+ 5 files changed, 231 insertions(+), 220 deletions(-)
+ delete mode 100644 nixos/doc/manual/configuration/matrix.xml
+ create mode 100644 nixos/modules/services/misc/matrix-synapse.xml
+
+diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
+index 5961209bc13a..507d28814ead 100644
+--- a/nixos/doc/manual/configuration/configuration.xml
++++ b/nixos/doc/manual/configuration/configuration.xml
+@@ -21,7 +21,6 @@
+  <xi:include href="xfce.xml" />
+  <xi:include href="networking.xml" />
+  <xi:include href="linux-kernel.xml" />
+- <xi:include href="matrix.xml" />
+  <xi:include href="../generated/modules.xml" xpointer="xpointer(//section[@id='modules']/*)" />
+  <xi:include href="profiles.xml" />
+  <xi:include href="kubernetes.xml" />
+diff --git a/nixos/doc/manual/configuration/matrix.xml b/nixos/doc/manual/configuration/matrix.xml
+deleted file mode 100644
+index ef8d5cbda889..000000000000
+--- a/nixos/doc/manual/configuration/matrix.xml
++++ /dev/null
+@@ -1,203 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/XInclude"
+-         version="5.0"
+-         xml:id="module-services-matrix">
+- <title>Matrix</title>
+- <para>
+-  <link xlink:href="https://matrix.org/">Matrix</link> is an open standard for
+-  interoperable, decentralised, real-time communication over IP. It can be used
+-  to power Instant Messaging, VoIP/WebRTC signalling, Internet of Things
+-  communication - or anywhere you need a standard HTTP API for publishing and
+-  subscribing to data whilst tracking the conversation history.
+- </para>
+- <para>
+-  This chapter will show you how to set up your own, self-hosted Matrix
+-  homeserver using the Synapse reference homeserver, and how to serve your own
+-  copy of the Riot web client. See the
+-  <link xlink:href="https://matrix.org/docs/projects/try-matrix-now.html">Try
+-  Matrix Now!</link> overview page for links to Riot Apps for Android and iOS,
+-  desktop clients, as well as bridges to other networks and other projects
+-  around Matrix.
+- </para>
+- <section xml:id="module-services-matrix-synapse">
+-  <title>Synapse Homeserver</title>
+-
+-  <para>
+-   <link xlink:href="https://github.com/matrix-org/synapse">Synapse</link> is
+-   the reference homeserver implementation of Matrix from the core development
+-   team at matrix.org. The following configuration example will set up a
+-   synapse server for the <literal>example.org</literal> domain, served from
+-   the host <literal>myhostname.example.org</literal>. For more information,
+-   please refer to the
+-   <link xlink:href="https://github.com/matrix-org/synapse#synapse-installation">
+-   installation instructions of Synapse </link>.
+-<programlisting>
+-let
+-  fqdn =
+-    let
+-      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
+-    in join config.networking.hostName config.networking.domain;
+-in {
+-  networking = {
+-    hostName = "myhostname";
+-    domain = "example.org";
+-  };
+-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+-
+-  services.nginx = {
+-    enable = true;
+-    # only recommendedProxySettings and recommendedGzipSettings are strictly required,
+-    # but the rest make sense as well
+-    recommendedTlsSettings = true;
+-    recommendedOptimisation = true;
+-    recommendedGzipSettings = true;
+-    recommendedProxySettings = true;
+-
+-    virtualHosts = {
+-      # This host section can be placed on a different host than the rest,
+-      # i.e. to delegate from the host being accessible as ${config.networking.domain}
+-      # to another host actually running the Matrix homeserver.
+-      "${config.networking.domain}" = {
+-        locations."= /.well-known/matrix/server".extraConfig =
+-          let
+-            # use 443 instead of the default 8448 port to unite
+-            # the client-server and server-server port for simplicity
+-            server = { "m.server" = "${fqdn}:443"; };
+-          in ''
+-            add_header Content-Type application/json;
+-            return 200 '${builtins.toJSON server}';
+-          '';
+-        locations."= /.well-known/matrix/client".extraConfig =
+-          let
+-            client = {
+-              "m.homeserver" =  { "base_url" = "https://${fqdn}"; };
+-              "m.identity_server" =  { "base_url" = "https://vector.im"; };
+-            };
+-          # ACAO required to allow riot-web on any URL to request this json file
+-          in ''
+-            add_header Content-Type application/json;
+-            add_header Access-Control-Allow-Origin *;
+-            return 200 '${builtins.toJSON client}';
+-          '';
+-      };
+-
+-      # Reverse proxy for Matrix client-server and server-server communication
+-      ${fqdn} = {
+-        enableACME = true;
+-        forceSSL = true;
+-
+-        # Or do a redirect instead of the 404, or whatever is appropriate for you.
+-        # But do not put a Matrix Web client here! See the Riot Web section below.
+-        locations."/".extraConfig = ''
+-          return 404;
+-        '';
+-
+-        # forward all Matrix API calls to the synapse Matrix homeserver
+-        locations."/_matrix" = {
+-          proxyPass = "http://[::1]:8008"; # without a trailing /
+-        };
+-      };
+-    };
+-  };
+-  services.matrix-synapse = {
+-    enable = true;
+-    server_name = config.networking.domain;
+-    listeners = [
+-      {
+-        port = 8008;
+-        bind_address = "::1";
+-        type = "http";
+-        tls = false;
+-        x_forwarded = true;
+-        resources = [
+-          { names = [ "client" "federation" ]; compress = false; }
+-        ];
+-      }
+-    ];
+-  };
+-};
+-</programlisting>
+-  </para>
+-
+-  <para>
+-   If the <code>A</code> and <code>AAAA</code> DNS records on
+-   <literal>example.org</literal> do not point on the same host as the records
+-   for <code>myhostname.example.org</code>, you can easily move the
+-   <code>/.well-known</code> virtualHost section of the code to the host that
+-   is serving <literal>example.org</literal>, while the rest stays on
+-   <literal>myhostname.example.org</literal> with no other changes required.
+-   This pattern also allows to seamlessly move the homeserver from
+-   <literal>myhostname.example.org</literal> to
+-   <literal>myotherhost.example.org</literal> by only changing the
+-   <code>/.well-known</code> redirection target.
+-  </para>
+-
+-  <para>
+-   If you want to run a server with public registration by anybody, you can
+-   then enable <option>services.matrix-synapse.enable_registration =
+-   true;</option>. Otherwise, or you can generate a registration secret with
+-   <command>pwgen -s 64 1</command> and set it with
+-   <option>services.matrix-synapse.registration_shared_secret</option>. To
+-   create a new user or admin, run the following after you have set the secret
+-   and have rebuilt NixOS:
+-<screen>
+-<prompt>$ </prompt>nix run nixpkgs.matrix-synapse
+-<prompt>$ </prompt>register_new_matrix_user -k <replaceable>your-registration-shared-secret</replaceable> http://localhost:8008
+-<prompt>New user localpart: </prompt><replaceable>your-username</replaceable>
+-<prompt>Password:</prompt>
+-<prompt>Confirm password:</prompt>
+-<prompt>Make admin [no]:</prompt>
+-Success!
+-</screen>
+-   In the example, this would create a user with the Matrix Identifier
+-   <literal>@your-username:example.org</literal>. Note that the registration
+-   secret ends up in the nix store and therefore is world-readable by any user
+-   on your machine, so it makes sense to only temporarily activate the
+-   <option>registration_shared_secret</option> option until a better solution
+-   for NixOS is in place.
+-  </para>
+- </section>
+- <section xml:id="module-services-matrix-riot-web">
+-  <title>Riot Web Client</title>
+-
+-  <para>
+-   <link xlink:href="https://github.com/vector-im/riot-web/">Riot Web</link> is
+-   the reference web client for Matrix and developed by the core team at
+-   matrix.org. The following snippet can be optionally added to the code before
+-   to complete the synapse installation with a web client served at
+-   <code>https://riot.myhostname.example.org</code> and
+-   <code>https://riot.example.org</code>. Alternatively, you can use the hosted
+-   copy at <link xlink:href="https://riot.im/app">https://riot.im/app</link>,
+-   or use other web clients or native client applications. Due to the
+-   <literal>/.well-known</literal> urls set up done above, many clients should
+-   fill in the required connection details automatically when you enter your
+-   Matrix Identifier. See
+-   <link xlink:href="https://matrix.org/docs/projects/try-matrix-now.html">Try
+-   Matrix Now!</link> for a list of existing clients and their supported
+-   featureset.
+-<programlisting>
+-services.nginx.virtualHosts."riot.${fqdn}" = {
+-  enableACME = true;
+-  forceSSL = true;
+-  serverAliases = [
+-    "riot.${config.networking.domain}"
+-  ];
+-
+-  root = pkgs.riot-web;
+-};
+-</programlisting>
+-  </para>
+-
+-  <para>
+-   Note that the Riot developers do not recommend running Riot and your Matrix
+-   homeserver on the same fully-qualified domain name for security reasons. In
+-   the example, this means that you should not reuse the
+-   <literal>myhostname.example.org</literal> virtualHost to also serve Riot,
+-   but instead serve it on a different subdomain, like
+-   <literal>riot.example.org</literal> in the example. See the
+-   <link xlink:href="https://github.com/vector-im/riot-web#important-security-note">Riot
+-   Important Security Notes</link> for more information on this subject.
+-  </para>
+- </section>
+-</chapter>
 diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 99f9372262e6..db49cbafbece 100644
+index db49cbafbece..7a54d9602ac2 100644
 --- a/nixos/doc/manual/release-notes/rl-2003.xml
 +++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -970,6 +970,66 @@ auth required pam_succeed_if.so uid >= 1000 quiet
-      not <command>systemd-networkd</command>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <package>matrix-synapse</package>-package has been updated to
-+     <link xlink:href="https://github.com/matrix-org/synapse/releases/tag/v1.11.1">v1.11.1</link>.
-+     Due to <link xlink:href="https://github.com/matrix-org/synapse/releases/tag/v1.10.0rc1">stricter requirements</link>
-+     for database configuration when using <package>postgresql</package>, the automated database setup
-+     of the module has been removed to avoid any further edge-cases.
-+    </para>
-+    <para>
-+     <package>matrix-synapse</package> expects <literal>postgresql</literal>-databases to have the options
-+     <literal>LC_COLLATE</literal> and <literal>LC_CTYPE</literal> set to
-+     <link xlink:href="https://www.postgresql.org/docs/12/locale.html"><literal>'C'</literal></link> which basically
-+     instructs <literal>postgresql</literal> to ignore any locale-based preferences.
-+    </para>
-+    <para>
-+     Depending on your setup, you need to incorporate one of the following changes in your setup to
-+     upgrade to 20.03:
-+     <itemizedlist>
-+      <listitem><para>If you use <literal>sqlite3</literal> you don't need to do anything.</para></listitem>
-+      <listitem><para>If you use <literal>postgresql</literal> on a different server, you don't need
-+       to change anything as well since this module was never designed to configure remote databases.
-+      </para></listitem>
-+      <listitem><para>If you use <literal>postgresql</literal> and configured your synapse initially on
-+       <literal>19.09</literal> or older, you simply need to enable <package>postgresql</package>-support
-+        explicitly:
-+<programlisting>{ ... }: {
-+  services.matrix-synapse = {
-+    <link linkend="opt-services.matrix-synapse.enable">enable</link> = true;
-+    /* and all the other config you've defined here */
+@@ -1004,21 +1004,10 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+ }</programlisting>
+       </para></listitem>
+       <listitem><para>If you deploy a fresh <package>matrix-synapse</package>, you need to configure
+-       the database yourself. An example for this can be found in <literal>&lt;nixpkgs/nixos/tests/matrix-synapse.nix&gt;</literal>:
+-<programlisting>{ ... }: {
+-  services.matrix-synapse = {
+-   <link linkend="opt-services.matrix-synapse.enable">enable</link> = true;
+-   /* and all the other config you've defined here */
+-  };
+-  <link linkend="opt-services.postgresql.enable">services.postgresql.enable</link> = true;
+-  <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link> = ''
+-    CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
+-    CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
+-      TEMPLATE template0
+-      LC_COLLATE = "C"
+-      LC_CTYPE = "C";
+-  '';
+-}</programlisting>
++       the database yourself (e.g. by using the
++       <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link>
++       option). An example for this can be found in the
++       <link linkend="module-services-matrix">documentation of the Matrix module</link>.
+       </para></listitem>
+       <listitem><para>If you initially deployed your <package>matrix-synapse</package> on
+        <literal>nixos-unstable</literal> <emphasis>after</emphasis> the <literal>19.09</literal>-release,
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 52b917a73a06..d02fa13bb99c 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -113,7 +113,7 @@ ${cfg.extraConfig}
+ '';
+ 
+   hasLocalPostgresDB = let args = cfg.database_args; in
+-    usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" ]));
++    usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" "::1" ]));
+ in {
+   options = {
+     services.matrix-synapse = {
+@@ -721,4 +721,6 @@ in {
+     '')
+   ];
+ 
++  meta.doc = ./matrix-synapse.xml;
++
+ }
+diff --git a/nixos/modules/services/misc/matrix-synapse.xml b/nixos/modules/services/misc/matrix-synapse.xml
+new file mode 100644
+index 000000000000..053a3b2a563f
+--- /dev/null
++++ b/nixos/modules/services/misc/matrix-synapse.xml
+@@ -0,0 +1,224 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="module-services-matrix">
++ <title>Matrix</title>
++ <para>
++  <link xlink:href="https://matrix.org/">Matrix</link> is an open standard for
++  interoperable, decentralised, real-time communication over IP. It can be used
++  to power Instant Messaging, VoIP/WebRTC signalling, Internet of Things
++  communication - or anywhere you need a standard HTTP API for publishing and
++  subscribing to data whilst tracking the conversation history.
++ </para>
++ <para>
++  This chapter will show you how to set up your own, self-hosted Matrix
++  homeserver using the Synapse reference homeserver, and how to serve your own
++  copy of the Riot web client. See the
++  <link xlink:href="https://matrix.org/docs/projects/try-matrix-now.html">Try
++  Matrix Now!</link> overview page for links to Riot Apps for Android and iOS,
++  desktop clients, as well as bridges to other networks and other projects
++  around Matrix.
++ </para>
++ <section xml:id="module-services-matrix-synapse">
++  <title>Synapse Homeserver</title>
++
++  <para>
++   <link xlink:href="https://github.com/matrix-org/synapse">Synapse</link> is
++   the reference homeserver implementation of Matrix from the core development
++   team at matrix.org. The following configuration example will set up a
++   synapse server for the <literal>example.org</literal> domain, served from
++   the host <literal>myhostname.example.org</literal>. For more information,
++   please refer to the
++   <link xlink:href="https://github.com/matrix-org/synapse#synapse-installation">
++   installation instructions of Synapse </link>.
++<programlisting>
++let
++  fqdn =
++    let
++      join = hostName: domain: hostName + optionalString (domain != null) ".${domain}";
++    in join config.networking.hostName config.networking.domain;
++in {
++  networking = {
++    <link linkend="opt-networking.hostName">hostName</link> = "myhostname";
++    <link linkend="opt-networking.domain">domain</link> = "example.org";
 +  };
-+  <link linkend="opt-services.postgresql.enable">services.postgresql.enable</link> = true;
-+}</programlisting>
-+      </para></listitem>
-+      <listitem><para>If you deploy a fresh <package>matrix-synapse</package>, you need to configure
-+       the database yourself. An example for this can be found in <literal>&lt;nixpkgs/nixos/tests/matrix-synapse.nix&gt;</literal>:
-+<programlisting>{ ... }: {
-+  services.matrix-synapse = {
-+   <link linkend="opt-services.matrix-synapse.enable">enable</link> = true;
-+   /* and all the other config you've defined here */
-+  };
++  <link linkend="opt-networking.firewall.allowedTCPPorts">networking.firewall.allowedTCPPorts</link> = [ 80 443 ];
++
 +  <link linkend="opt-services.postgresql.enable">services.postgresql.enable</link> = true;
 +  <link linkend="opt-services.postgresql.initialScript">services.postgresql.initialScript</link> = ''
 +    CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
@@ -80,158 +360,172 @@ index 99f9372262e6..db49cbafbece 100644
 +      LC_COLLATE = "C"
 +      LC_CTYPE = "C";
 +  '';
-+}</programlisting>
-+      </para></listitem>
-+      <listitem><para>If you initially deployed your <package>matrix-synapse</package> on
-+       <literal>nixos-unstable</literal> <emphasis>after</emphasis> the <literal>19.09</literal>-release,
-+       your database is misconfigured due to a regression in NixOS. For now, <package>matrix-synapse</package> will
-+       startup with a warning, but it's recommended to reconfigure the database to set the values
-+       <literal>LC_COLLATE</literal> and <literal>LC_CTYPE</literal> to
-+       <link xlink:href="https://www.postgresql.org/docs/12/locale.html"><literal>'C'</literal></link>.
-+      </para></listitem>
-+     </itemizedlist>
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
-diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-index 750f4a292fb4..52b917a73a06 100644
---- a/nixos/modules/services/misc/matrix-synapse.nix
-+++ b/nixos/modules/services/misc/matrix-synapse.nix
-@@ -111,6 +111,9 @@ app_service_config_files: ${builtins.toJSON cfg.app_service_config_files}
- 
- ${cfg.extraConfig}
- '';
 +
-+  hasLocalPostgresDB = let args = cfg.database_args; in
-+    usePostgresql && (!(args ? host) || (elem args.host [ "localhost" "127.0.0.1" ]));
- in {
-   options = {
-     services.matrix-synapse = {
-@@ -354,13 +357,6 @@ in {
-           The database engine name. Can be sqlite or psycopg2.
-         '';
-       };
--      create_local_database = mkOption {
--        type = types.bool;
--        default = true;
--        description = ''
--          Whether to create a local database automatically.
--        '';
--      };
-       database_name = mkOption {
-         type = types.str;
-         default = "matrix-synapse";
-@@ -657,6 +653,25 @@ in {
-   };
- 
-   config = mkIf cfg.enable {
-+    assertions = [
-+      { assertion = hasLocalPostgresDB -> config.services.postgresql.enable;
-+        message = ''
-+          Cannot deploy matrix-synapse with a configuration for a local postgresql database
-+            and a missing postgresql service. Since 20.03 it's mandatory to manually configure the
-+            database (please read the thread in https://github.com/NixOS/nixpkgs/pull/80447 for
-+            further reference).
++  services.nginx = {
++    <link linkend="opt-services.nginx.enable">enable</link> = true;
++    # only recommendedProxySettings and recommendedGzipSettings are strictly required,
++    # but the rest make sense as well
++    <link linkend="opt-services.nginx.recommendedTlsSettings">recommendedTlsSettings</link> = true;
++    <link linkend="opt-services.nginx.recommendedOptimisation">recommendedOptimisation</link> = true;
++    <link linkend="opt-services.nginx.recommendedGzipSettings">recommendedGzipSettings</link> = true;
++    <link linkend="opt-services.nginx.recommendedProxySettings">recommendedProxySettings</link> = true;
 +
-+            If you
-+            - try to deploy a fresh synapse, you need to configure the database yourself. An example
-+              for this can be found in <nixpkgs/nixos/tests/matrix-synapse.nix>
-+            - update your existing matrix-synapse instance, you simply need to add `services.postgresql.enable = true`
-+              to your configuration.
++    <link linkend="opt-services.nginx.virtualHosts">virtualHosts</link> = {
++      # This host section can be placed on a different host than the rest,
++      # i.e. to delegate from the host being accessible as ${config.networking.domain}
++      # to another host actually running the Matrix homeserver.
++      "${config.networking.domain}" = {
++        <link linkend="opt-services.nginx.virtualHosts._name_.locations._name_.extraConfig">locations."= /.well-known/matrix/server".extraConfig</link> =
++          let
++            # use 443 instead of the default 8448 port to unite
++            # the client-server and server-server port for simplicity
++            server = { "m.server" = "${fqdn}:443"; };
++          in ''
++            add_header Content-Type application/json;
++            return 200 '${builtins.toJSON server}';
++          '';
++        <link linkend="opt-services.nginx.virtualHosts._name_.locations._name_.extraConfig">locations."= /.well-known/matrix/client".extraConfig</link> =
++          let
++            client = {
++              "m.homeserver" =  { "base_url" = "https://${fqdn}"; };
++              "m.identity_server" =  { "base_url" = "https://vector.im"; };
++            };
++          # ACAO required to allow riot-web on any URL to request this json file
++          in ''
++            add_header Content-Type application/json;
++            add_header Access-Control-Allow-Origin *;
++            return 200 '${builtins.toJSON client}';
++          '';
++      };
 +
-+          For further information about this update, please read the release-notes of 20.03 carefully.
++      # Reverse proxy for Matrix client-server and server-server communication
++      ${fqdn} = {
++        <link linkend="opt-services.nginx.virtualHosts._name_.enableACME">enableACME</link> = true;
++        <link linkend="opt-services.nginx.virtualHosts._name_.forceSSL">forceSSL</link> = true;
++
++        # Or do a redirect instead of the 404, or whatever is appropriate for you.
++        # But do not put a Matrix Web client here! See the Riot Web section below.
++        <link linkend="opt-services.nginx.virtualHosts._name_.locations._name_.extraConfig">locations."/".extraConfig</link> = ''
++          return 404;
 +        '';
-+      }
-+    ];
 +
-     users.users.matrix-synapse = { 
-         group = "matrix-synapse";
-         home = cfg.dataDir;
-@@ -669,18 +684,9 @@ in {
-       gid = config.ids.gids.matrix-synapse;
-     };
- 
--    services.postgresql = mkIf (usePostgresql && cfg.create_local_database) {
--      enable = mkDefault true;
--      ensureDatabases = [ cfg.database_name ];
--      ensureUsers = [{
--        name = cfg.database_user;
--        ensurePermissions = { "DATABASE \"${cfg.database_name}\"" = "ALL PRIVILEGES"; };
--      }];
--    };
--
-     systemd.services.matrix-synapse = {
-       description = "Synapse Matrix homeserver";
--      after = [ "network.target" ] ++ lib.optional config.services.postgresql.enable "postgresql.service" ;
-+      after = [ "network.target" ] ++ optional hasLocalPostgresDB "postgresql.service";
-       wantedBy = [ "multi-user.target" ];
-       preStart = ''
-         ${cfg.package}/bin/homeserver \
-@@ -709,6 +715,10 @@ in {
-       The `trusted_third_party_id_servers` option as been removed in `matrix-synapse` v1.4.0
-       as the behavior is now obsolete.
-     '')
-+    (mkRemovedOptionModule [ "services" "matrix-synapse" "create_local_database" ] ''
-+      Database configuration must be done manually. An exemplary setup is demonstrated in
-+      <nixpkgs/nixos/tests/matrix-synapse.nix>
-+    '')
-   ];
- 
- }
-diff --git a/nixos/tests/matrix-synapse.nix b/nixos/tests/matrix-synapse.nix
-index fca53009083a..f3623aa3c094 100644
---- a/nixos/tests/matrix-synapse.nix
-+++ b/nixos/tests/matrix-synapse.nix
-@@ -35,12 +35,31 @@ in {
- 
-   nodes = {
-     # Since 0.33.0, matrix-synapse doesn't allow underscores in server names
--    serverpostgres = args: {
-+    serverpostgres = { pkgs, ... }: {
-       services.matrix-synapse = {
-         enable = true;
-         database_type = "psycopg2";
-         tls_certificate_path = "${cert}";
-         tls_private_key_path = "${key}";
-+        database_args = {
-+          password = "synapse";
++        # forward all Matrix API calls to the synapse Matrix homeserver
++        locations."/_matrix" = {
++          <link linkend="opt-services.nginx.virtualHosts._name_.locations._name_.proxyPass">proxyPass</link> = "http://[::1]:8008"; # without a trailing /
 +        };
 +      };
-+      services.postgresql = {
-+        enable = true;
++    };
++  };
++  services.matrix-synapse = {
++    <link linkend="opt-services.matrix-synapse.enable">enable</link> = true;
++    <link linkend="opt-services.matrix-synapse.server_name">server_name</link> = config.networking.domain;
++    <link linkend="opt-services.matrix-synapse.listeners">listeners</link> = [
++      {
++        <link linkend="opt-services.matrix-synapse.listeners._.port">port</link> = 8008;
++        <link linkend="opt-services.matrix-synapse.listeners._.bind_address">bind_address</link> = "::1";
++        <link linkend="opt-services.matrix-synapse.listeners._.type">type</link> = "http";
++        <link linkend="opt-services.matrix-synapse.listeners._.tls">tls</link> = false;
++        <link linkend="opt-services.matrix-synapse.listeners._.x_forwarded">x_forwarded</link> = true;
++        <link linkend="opt-services.matrix-synapse.listeners._.resources">resources</link> = [
++          {
++            <link linkend="opt-services.matrix-synapse.listeners._.resources._.names">names</link> = [ "client" "federation" ];
++            <link linkend="opt-services.matrix-synapse.listeners._.resources._.compress">compress</link> = false;
++          }
++        ];
++      }
++    ];
++  };
++};
++</programlisting>
++  </para>
 +
-+        # The database name and user are configured by the following options:
-+        #   - services.matrix-synapse.database_name
-+        #   - services.matrix-synapse.database_user
-+        #
-+        # The values used here represent the default values of the module.
-+        initialScript = pkgs.writeText "synapse-init.sql" ''
-+          CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
-+          CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
-+            TEMPLATE template0
-+            LC_COLLATE = "C"
-+            LC_CTYPE = "C";
-+        '';
-       };
-     };
- 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 295881b03a33..8da5d4676d68 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.9.1";
-+  version = "1.11.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "13csf18dchm75vw251a7h57diag94vw6rhg8kkkbpi35cibn0cz2";
-+    sha256 = "0xd4bxsmk67r6pfj5lh0hn36r8z51mxsl39fjfrfdidvl1qqbxnk";
-   };
- 
-   patches = [
++  <para>
++   If the <code>A</code> and <code>AAAA</code> DNS records on
++   <literal>example.org</literal> do not point on the same host as the records
++   for <code>myhostname.example.org</code>, you can easily move the
++   <code>/.well-known</code> virtualHost section of the code to the host that
++   is serving <literal>example.org</literal>, while the rest stays on
++   <literal>myhostname.example.org</literal> with no other changes required.
++   This pattern also allows to seamlessly move the homeserver from
++   <literal>myhostname.example.org</literal> to
++   <literal>myotherhost.example.org</literal> by only changing the
++   <code>/.well-known</code> redirection target.
++  </para>
++
++  <para>
++   If you want to run a server with public registration by anybody, you can
++   then enable <literal><link linkend="opt-services.matrix-synapse.enable_registration">services.matrix-synapse.enable_registration</link> =
++   true;</literal>. Otherwise, or you can generate a registration secret with
++   <command>pwgen -s 64 1</command> and set it with
++   <option><link linkend="opt-services.matrix-synapse.registration_shared_secret">services.matrix-synapse.registration_shared_secret</link></option>. To
++   create a new user or admin, run the following after you have set the secret
++   and have rebuilt NixOS:
++<screen>
++<prompt>$ </prompt>nix run nixpkgs.matrix-synapse
++<prompt>$ </prompt>register_new_matrix_user -k <replaceable>your-registration-shared-secret</replaceable> http://localhost:8008
++<prompt>New user localpart: </prompt><replaceable>your-username</replaceable>
++<prompt>Password:</prompt>
++<prompt>Confirm password:</prompt>
++<prompt>Make admin [no]:</prompt>
++Success!
++</screen>
++   In the example, this would create a user with the Matrix Identifier
++   <literal>@your-username:example.org</literal>. Note that the registration
++   secret ends up in the nix store and therefore is world-readable by any user
++   on your machine, so it makes sense to only temporarily activate the
++   <link linkend="opt-services.matrix-synapse.registration_shared_secret">registration_shared_secret</link>
++   option until a better solution for NixOS is in place.
++  </para>
++ </section>
++ <section xml:id="module-services-matrix-riot-web">
++  <title>Riot Web Client</title>
++
++  <para>
++   <link xlink:href="https://github.com/vector-im/riot-web/">Riot Web</link> is
++   the reference web client for Matrix and developed by the core team at
++   matrix.org. The following snippet can be optionally added to the code before
++   to complete the synapse installation with a web client served at
++   <code>https://riot.myhostname.example.org</code> and
++   <code>https://riot.example.org</code>. Alternatively, you can use the hosted
++   copy at <link xlink:href="https://riot.im/app">https://riot.im/app</link>,
++   or use other web clients or native client applications. Due to the
++   <literal>/.well-known</literal> urls set up done above, many clients should
++   fill in the required connection details automatically when you enter your
++   Matrix Identifier. See
++   <link xlink:href="https://matrix.org/docs/projects/try-matrix-now.html">Try
++   Matrix Now!</link> for a list of existing clients and their supported
++   featureset.
++<programlisting>
++{
++  services.nginx.virtualHosts."riot.${fqdn}" = {
++    <link linkend="opt-services.nginx.virtualHosts._name_.enableACME">enableACME</link> = true;
++    <link linkend="opt-services.nginx.virtualHosts._name_.forceSSL">forceSSL</link> = true;
++    <link linkend="opt-services.nginx.virtualHosts._name_.serverAliases">serverAliases</link> = [
++      "riot.${config.networking.domain}"
++    ];
++
++    <link linkend="opt-services.nginx.virtualHosts._name_.root">root</link> = pkgs.riot-web.override {
++      conf = {
++        default_server_config."m.homeserver" = {
++          "base_url" = "${config.networking.domain}";
++          "server_name" = "${fqdn}";
++        };
++      };
++    };
++  };
++}
++</programlisting>
++  </para>
++
++  <para>
++   Note that the Riot developers do not recommend running Riot and your Matrix
++   homeserver on the same fully-qualified domain name for security reasons. In
++   the example, this means that you should not reuse the
++   <literal>myhostname.example.org</literal> virtualHost to also serve Riot,
++   but instead serve it on a different subdomain, like
++   <literal>riot.example.org</literal> in the example. See the
++   <link xlink:href="https://github.com/vector-im/riot-web#important-security-note">Riot
++   Important Security Notes</link> for more information on this subject.
++  </para>
++ </section>
++</chapter>
