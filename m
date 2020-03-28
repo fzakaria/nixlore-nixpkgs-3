@@ -1,27 +1,69 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRustCrateTests: Fix link order test on darwin
-Date: Sat, 28 Mar 2020 19:52:18 +0000
-Message-ID: <83616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildRustCrateTests: Fix link order test on darwin
+Date: Sat, 28 Mar 2020 19:52:19 +0000
+Message-ID: <83616.patch.c8de31baa6d8@nixpkgs.nixlore.dev>
+In-Reply-To: <83616@nixpkgs.nixlore.dev>
+References: <83616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83616/commits/c8de31baa6d820c9275d4708c296c4af370cf63b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+As it turns out Darwin does most of the things differently then "normal"
+systems. They are using a different shared library extension and require
+an obscure commandline parameter that has to be added to every build
+system out there. That issue seems to be with clang on Darwin as on
+Linux that flag isn't required to build the very same tests (when using
+clang).
 
-Fixes the tests on Darwin that I broke by merging #83379
-cc @kolloch
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS (does that have a sandbox?)
-
+After adjusting these two details the tests are running fine on the
+darwin box that I was able to obtain.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83616
-base-commit: 1b5e196f3f4d119ee96e4842b4545b3b3c3f9db0
+ .../rust/build-rust-crate/test/default.nix    | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+index 2251a1b40f2e..598b5daed1be 100644
+--- a/pkgs/build-support/rust/build-rust-crate/test/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, buildRustCrate, runCommand, runCommandCC, writeTextFile, symlinkJoin, callPackage, releaseTools }:
++{ lib
++, stdenv
++, buildRustCrate
++, runCommand
++, runCommandCC
++, writeTextFile
++, symlinkJoin
++, callPackage
++, releaseTools
++}:
+ let
+   mkCrate = args: let
+     p = {
+@@ -284,12 +293,18 @@ let
+           ];
+         };
+         buildInputs = let
+-          compile = name: text: runCommandCC name {} ''
+-            mkdir -p $out/lib
+-            $CC -shared -o $out/lib/${name}.so ${writeTextFile {
++          compile = name: text: let
++            src = writeTextFile {
+               name = "${name}-src.c";
+               inherit text;
+-            }}
++            };
++          in runCommandCC name {} ''
++            mkdir -p $out/lib
++            # Note: On darwin (which defaults to clang) we have to add
++            # `-undefined dynamic_lookup` as otherwise the compilation fails.
++            cc -shared \
++              ${lib.optionalString stdenv.isDarwin "-undefined dynamic_lookup"} \
++              -o $out/lib/${name}${stdenv.hostPlatform.extensions.sharedLibrary} ${src}
+           '';
+           b = compile "libb" ''
+             #include <stdio.h>
