@@ -1,50 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] neomutt: 20191207 -> 20200313
-Date: Sat, 28 Mar 2020 01:13:23 +0000
-Message-ID: <83556.patch.295a1a03ca63@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] Nextcloud: 18.0.1 -> 18.0.2
+Date: Sat, 28 Mar 2020 01:13:24 +0000
+Message-ID: <83556.patch.3d0dcfebdf4a@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/295a1a03ca63bc9ecccb6801130dbd00bdd4bd4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/3d0dcfebdf4ab110c96e71ed585d21180d5aedb5
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neomutt/neomutt/releases/tag/20200313
-(cherry picked from commit dda6dfed2603035f4819013bb0005f570150b07f)
+(cherry picked from commit c4aadbca1417fc3d1d82b2a2db2beba258fd77c6)
 ---
- .../applications/networking/mailreaders/neomutt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-index 274d9d4718e2..dc473eaaadd7 100644
---- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
-@@ -4,14 +4,14 @@
- }:
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 22fc4ebf39e4..9b23e9ac501f 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
--  version = "20191207";
-+  version = "20200313";
-   pname = "neomutt";
+   pname = "nextcloud";
+-  version = "18.0.1";
++  version = "18.0.2";
  
-   src = fetchFromGitHub {
-     owner  = "neomutt";
-     repo   = "neomutt";
-     rev    = version;
--    sha256 = "147yjpqnsbfy01fhsflxlixk0985r91a6bjmqq3cwmf7gka3sihm";
-+    sha256 = "1k4k07l6h5krc3fx928qvdq3ssw9fxn95aj7k885xlckd2i1lnb5";
+   src = fetchurl {
+     url = "https://download.nextcloud.com/server/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "1h0rxpdssn1hc65k41zbvww9r4f79vbd9bixc9ri5n7hp0say3vp";
++    sha256 = "10fbdq0366iai2kpw6v6p78mnn9gz8x0xzsbqrp109yx4c4nccyh";
    };
  
-   buildInputs = [
-@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
-     description = "A small but very powerful text-based mail client";
-     homepage    = http://www.neomutt.org;
-     license     = licenses.gpl2Plus;
--    maintainers = with maintainers; [ cstrahan erikryb jfrankenau vrthra ];
-+    maintainers = with maintainers; [ cstrahan erikryb jfrankenau vrthra ma27 ];
-     platforms   = platforms.unix;
-   };
- }
+   installPhase = ''
