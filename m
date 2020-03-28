@@ -1,27 +1,19 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rtorrent: add service
-Date: Sat, 28 Mar 2020 10:10:30 +0000
-Message-ID: <83287.rc399644847@nixpkgs.nixlore.dev>
-In-Reply-To: <83287.rc397464399@nixpkgs.nixlore.dev>
-References: <83287@nixpkgs.nixlore.dev> <83287.rc397464399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox-cli: 2019.02.14 -> 2020.03.04
+Date: Sat, 28 Mar 2020 10:21:59 +0000
+Message-ID: <83075.r383301086@nixpkgs.nixlore.dev>
+In-Reply-To: <83075@nixpkgs.nixlore.dev>
+References: <83075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83287#discussion_r399644847
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83075#pullrequestreview-383301086
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +      type = types.str;
-> +      default = "/run/rtorrent/rpc.sock";
-> +      description = ''
-> +        RPC socket path.
-> +      '';
-> +    };
-> +
-> +    extraConfig = mkOption {
+Approved.
 
-Perfect, feel free to suggest a clearer description for `configText`.
+- [x] Tested on NixOS
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
