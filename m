@@ -1,17 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: don't leave vde1.ctl around
-Date: Sat, 28 Mar 2020 22:35:25 +0000
-Message-ID: <83598.r383355446@nixpkgs.nixlore.dev>
-In-Reply-To: <83598@nixpkgs.nixlore.dev>
-References: <83598@nixpkgs.nixlore.dev>
+Subject: Re: Hash-Mismatch for wofi
+Date: Sat, 28 Mar 2020 22:39:31 +0000
+Message-ID: <83627.c605529003@nixpkgs.nixlore.dev>
+In-Reply-To: <83627@nixpkgs.nixlore.dev>
+References: <83627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83598#pullrequestreview-383355446
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83627#issuecomment-605529003
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can you update nixos/lib/qemu-flags.nix:12 to set the permissions of the vde socket, so we can get rid of the directory? There's a `mode=octalmode` parameter:
+The file /nix/store/09zwrqy73k1dfwpprmp9w78hx45pq5wj-1cbddafac3806afb203940c029e78ce8390d8f49 misses the first line (`diff -r 309db3c88c9f src/wofi.c
+`) but apart from that is the same.
