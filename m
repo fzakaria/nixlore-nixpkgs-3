@@ -1,158 +1,111 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] Revert "tests/networking: remove pkgs.lib usages."
-Date: Sat, 28 Mar 2020 01:14:21 +0000
-Message-ID: <83556.patch.9cc7ab153cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] haskellPackages.binary-strict: 0.4.8.4 -> 0.4.8.5
+Date: Sat, 28 Mar 2020 01:14:22 +0000
+Message-ID: <83556.patch.8583ad142560@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/9cc7ab153cdf5e3ede2457aa10fa2cb26971b562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/8583ad1425603669e31953447296d0b01f6187bd
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit cde800dbd7432f9b87b69b0a4ecd23e56b471bcb.  See:
-https://github.com/NixOS/nixpkgs/pull/82310#issuecomment-598920297
----
- nixos/tests/networking.nix | 35 ++++++++++++++++++-----------------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+This fixes the build, also of
 
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 9e07db18a7bf..933a4451af92 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -5,10 +5,11 @@
- , networkd }:
+- eths-rlp
+- vorbiscomment
+- webify
+
+which depend on binary-strict. Everything else that depends on
+binary-strict remains broken, so this commit shouldn't break anything
+that wasn't broken yet.
+---
+ .../haskell-modules/configuration-hackage2nix.yaml   |  4 ----
+ .../development/haskell-modules/hackage-packages.nix | 12 ++----------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index f95b6efe1988..45c5fe9e7188 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -3238,7 +3238,6 @@ broken-packages:
+   - binary-protocol
+   - binary-protocol-zmq
+   - binary-streams
+-  - binary-strict
+   - binary-typed
+   - bind-marshal
+   - binding-gtk
+@@ -4562,7 +4561,6 @@ broken-packages:
+   - ethereum-analyzer-webui
+   - ethereum-client-haskell
+   - ethereum-merkle-patricia-db
+-  - eths-rlp
+   - euler-tour-tree
+   - euphoria
+   - eurofxref
+@@ -10105,7 +10103,6 @@ broken-packages:
+   - vk-aws-route53
+   - VKHS
+   - voicebase
+-  - vorbiscomment
+   - vowpal-utils
+   - voyeur
+   - vpq
+@@ -10208,7 +10205,6 @@ broken-packages:
+   - webdriver-w3c
+   - WeberLogic
+   - webfinger-client
+-  - webify
+   - webkit-javascriptcore
+   - Webrexp
+   - webserver
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 93f2790000cd..309fdd479e2c 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -38912,13 +38912,11 @@ self: {
+     ({ mkDerivation, array, base, bytestring, mtl }:
+      mkDerivation {
+        pname = "binary-strict";
+-       version = "0.4.8.4";
+-       sha256 = "07b62k4vqdxwaa8fp3zy2xgzc8j1wgzjh04jij2dabk0329flham";
++       version = "0.4.8.5";
++       sha256 = "1m1r6dnvnj5ghvhb2wsh5sczvqx500xyh2f8qs1j1ddzn70bb6wp";
+        libraryHaskellDepends = [ array base bytestring mtl ];
+        description = "Binary deserialisation using strict ByteStrings";
+        license = stdenv.lib.licenses.bsd3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
- with import ../lib/testing-python.nix { inherit system pkgs; };
-+with pkgs.lib;
+   "binary-tagged" = callPackage
+@@ -80804,8 +80802,6 @@ self: {
+        ];
+        description = "Ethereum Recursive Length Prefix Encoding";
+        license = stdenv.lib.licenses.mit;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
- let
--  router = { config, pkgs, lib, ... }:
--    with lib;
-+  router = { config, pkgs, ... }:
-+    with pkgs.lib;
-     let
-       vlanIfs = range 1 (length config.virtualisation.vlans);
-     in {
-@@ -84,7 +85,7 @@ let
-     static = {
-       name = "Static";
-       nodes.router = router;
--      nodes.client = { pkgs, lib, ... }: with lib; {
-+      nodes.client = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 2 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -136,7 +137,7 @@ let
-     dhcpSimple = {
-       name = "SimpleDHCP";
-       nodes.router = router;
--      nodes.client = { pkgs, lib, ... }: with lib; {
-+      nodes.client = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 2 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -192,7 +193,7 @@ let
-     dhcpOneIf = {
-       name = "OneInterfaceDHCP";
-       nodes.router = router;
--      nodes.client = { pkgs, lib, ... }: with lib; {
-+      nodes.client = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 2 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -231,7 +232,7 @@ let
-         '';
-     };
-     bond = let
--      node = address: { pkgs, lib, ... }: with lib; {
-+      node = address: { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 2 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -267,7 +268,7 @@ let
-         '';
-     };
-     bridge = let
--      node = { address, vlan }: { pkgs, lib, ... }: with lib; {
-+      node = { address, vlan }: { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ vlan ];
-         networking = {
-           useNetworkd = networkd;
-@@ -280,7 +281,7 @@ let
-       name = "Bridge";
-       nodes.client1 = node { address = "192.168.1.2"; vlan = 1; };
-       nodes.client2 = node { address = "192.168.1.3"; vlan = 2; };
--      nodes.router = { pkgs, lib, ... }: with lib; {
-+      nodes.router = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 2 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -317,7 +318,7 @@ let
-     macvlan = {
-       name = "MACVLAN";
-       nodes.router = router;
--      nodes.client = { pkgs, lib, ... }: with lib; {
-+      nodes.client = { pkgs, ... }: with pkgs.lib; {
-         environment.systemPackages = [ pkgs.iptables ]; # to debug firewall rules
-         virtualisation.vlans = [ 1 ];
-         networking = {
-@@ -371,7 +372,7 @@ let
-         '';
-     };
-     sit = let
--      node = { address4, remote, address6 }: { pkgs, lib, ... }: with lib; {
-+      node = { address4, remote, address6 }: { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -413,7 +414,7 @@ let
-         '';
-     };
-     vlan = let
--      node = address: { pkgs, lib, ... }: with lib; {
-+      node = address: { pkgs, ... }: with pkgs.lib; {
-         #virtualisation.vlans = [ 1 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -526,7 +527,7 @@ let
-           '';
-         };
-       };
--      nodes.client_with_privacy = { pkgs, lib, ... }: with lib; {
-+      nodes.client_with_privacy = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -539,7 +540,7 @@ let
-           };
-         };
-       };
--      nodes.client = { pkgs, lib, ... }: with lib; {
-+      nodes.client = { pkgs, ... }: with pkgs.lib; {
-         virtualisation.vlans = [ 1 ];
-         networking = {
-           useNetworkd = networkd;
-@@ -602,9 +603,9 @@ let
+   "ety" = callPackage
+@@ -257899,8 +257895,6 @@ self: {
+        ];
+        description = "Reading of Vorbis comments from Ogg Vorbis files";
+        license = stdenv.lib.licenses.mit;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
-       testScript = ''
-         targetIPv4Table = """
--        10.0.0.0/16 proto static scope link mtu 1500
--        192.168.1.0/24 proto kernel scope link src 192.168.1.2
--        192.168.2.0/24 via 192.168.1.1 proto static
-+        10.0.0.0/16 proto static scope link mtu 1500 
-+        192.168.1.0/24 proto kernel scope link src 192.168.1.2 
-+        192.168.2.0/24 via 192.168.1.1 proto static 
-         """.strip()
+   "vowpal-utils" = callPackage
+@@ -261508,8 +261502,6 @@ self: {
+        ];
+        description = "webfont generator";
+        license = stdenv.lib.licenses.mit;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
  
-         targetIPv6Table = """
-@@ -656,6 +657,6 @@ let
-     };
-   };
- 
--in pkgs.lib.mapAttrs (pkgs.lib.const (attrs: makeTest (attrs // {
-+in mapAttrs (const (attrs: makeTest (attrs // {
-   name = "${attrs.name}-Networking-${if networkd then "Networkd" else "Scripted"}";
- }))) testCases
+   "webkit" = callPackage
