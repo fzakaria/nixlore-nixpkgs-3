@@ -1,45 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] lzma: 5.2.4 -> 5.2.5
-Date: Sat, 28 Mar 2020 20:17:01 +0000
-Message-ID: <83618.patch.18482042bbda@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] gnupg: 2.2.19 -> 2.2.20
+Date: Sat, 28 Mar 2020 20:17:02 +0000
+Message-ID: <83618.patch.24e38aab9c17@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/18482042bbda00419507c6f770786814cdb64f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/24e38aab9c170de3c5d3a4f5726f6ab696be346d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://lists.gnu.org/archive/html/info-gnu/2020-03/msg00008.html
+for release information.
 ---
- pkgs/tools/compression/xz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index 0ff349e96e80..545384c396d2 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, enableStatic ? false }:
- 
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 203f50a9c0e9..f67e8bedcef1 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -16,11 +16,11 @@ assert guiSupport -> pinentry != null && enableMinimal == false;
  stdenv.mkDerivation rec {
--  name = "xz-5.2.4";
-+  name = "xz-5.2.5";
+   pname = "gnupg";
+ 
+-  version = "2.2.19";
++  version = "2.2.20";
  
    src = fetchurl {
-     url = "https://tukaani.org/xz/${name}.tar.bz2";
--    sha256 = "1gxpayfagb4v7xfhs2w6h7k56c6hwwav1rk48bj8hggljlmgs4rk";
-+    sha256 = "1ps2i8i212n0f4xpq6clp7h13q7m1y8slqvxha9i8d0bj0qgj5si";
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    sha256 = "1h6yx6sdpz3lf9gdppgxqcf73baynr8gflmh43286fkgw3058994";
++    sha256 = "0c6a4v9p6qzhsw1pfcwc459bxpc8hma0w9z8iqb9khvligack9q4";
    };
  
-   outputs = [ "bin" "dev" "out" "man" "doc" ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   postInstall = "rm -rf $out/share/doc";
- 
-   meta = with stdenv.lib; {
--    homepage = https://tukaani.org/xz/;
-+    homepage = "https://tukaani.org/xz/";
-     description = "XZ, general-purpose data compression software, successor of LZMA";
- 
-     longDescription =
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
