@@ -1,27 +1,27 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Sat, 28 Mar 2020 21:37:53 +0000
-Message-ID: <83111.rc399712579@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2020 21:51:02 +0000
+Message-ID: <83111.rc399713774@nixpkgs.nixlore.dev>
 In-Reply-To: <83111.patch.ccbd39103840@nixpkgs.nixlore.dev>
 References: <83111@nixpkgs.nixlore.dev> <83111.patch.ccbd39103840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#discussion_r399712579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#discussion_r399713774
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/h2o/nix-store-etag.patch b/pkgs/servers/http/h2o/nix-store-etag.patch
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/servers/http/h2o/default.nix b/pkgs/servers/http/h2o/default.nix
+> @@ -14,6 +14,15 @@ stdenv.mkDerivation rec {
 > [...]
-> ++++ b/include/h2o/filecache.h
-> +@@ -29,7 +29,8 @@
-> + #include "h2o/memory.h"
-> + #include "h2o/time_.h"
-> +
-> +-#define H2O_FILECACHE_ETAG_MAXLEN (sizeof("\"deadbeef-deadbeefdeadbeef\"") - 1)
-> ++/* + 2 to account for the surrounding quotes */
-> ++#define H2O_FILECACHE_ETAG_MAXLEN (@nixStoreHashLen@ + 2)
+>    };
+>  
+> +  patches = [
+> +    (substituteAll rec {
+> +      src = ./nix-store-etag.patch;
+> +      nixStoreDir = builtins.storeDir;
+> +      nixStoreHashLen = with stdenv.lib;
+> +        stringLength (head (builtins.split "-" (baseNameOf "${src}")));
 
-Is this the allocated size of `ref->_etag.buf` below and if yes: aren't you forgetting about `\0` here?
+Warning: This essentially is an import-from-derivation, so it won't build in read-only mode. Since this only constitutes an add operation, it shouldn't have that much overhead, but if it's avoidable (and I think it should be) I would probably remove it altogether.
