@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sat, 28 Mar 2020 16:55:19 +0000
-Message-ID: <82711.r383329422@nixpkgs.nixlore.dev>
-In-Reply-To: <82711@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
+Date: Sat, 28 Mar 2020 17:03:18 +0000
+Message-ID: <83008.c605489244@nixpkgs.nixlore.dev>
+In-Reply-To: <83008@nixpkgs.nixlore.dev>
+References: <83008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#pullrequestreview-383329422
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#issuecomment-605489244
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I don't understand what this PR is supposed to do.
-
-This moves the override of `jemalloc` that was passed into mariadb to a global override for every reference of `jemalloc450`. It also doesn't seem to be a no-op for the mariadb package itself.
+Unrelated probably but even after setting the number of processes to 1, I can't update from where I am (I never had these in the past):
+```
+HTTP Error 502: Bad Gateway, Retrying in 6 seconds...
+HTTP Error 502: Bad Gateway, Retrying in 12 seconds...
+```
