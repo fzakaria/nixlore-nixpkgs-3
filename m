@@ -1,58 +1,34 @@
-From: "TannerYoung" <TannerYoung@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add hunter (file manager) package
-Date: Sat, 28 Mar 2020 01:01:16 +0000
-Message-ID: <83554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.apache-airflow: no-op cleanups to drv file
+Date: Sat, 28 Mar 2020 01:07:07 +0000
+Message-ID: <83555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83554
-X-GitHub-Login: TannerYoung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83555
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-"The fastest file manager in the galaxy!" - aka the ranger file manager rewritten async in rust.
+Consistently indent with 2 spaces and cleanup the meta by quoting it for
+https://github.com/NixOS/rfcs/pull/45
 
-**Metadata**
+###### Motivation for this change
 
-* homepage URL: https://github.com/rabite0/hunter
-* source URL: https://github.com/rabite0/hunter
-* license: wtfpl
-* platforms: unix
+###### Things done
 
-
-**Possible Package Definition**
-```
-{ stdenv, rustPlatform, fetchFromGitHub, IOKit }:                                                                                             
-                                                                                                                                              
-assert stdenv.isDarwin -> IOKit != null;                                                                                                      
-                                                                                                                                              
-rustPlatform.buildRustPackage rec {                                                                                                           
-  pname = "hunter-filemanager";                                                                                                               
-  version = "1.3.5";                                                                                                                          
-                                                                                                                                              
-  src = fetchFromGitHub {                                                                                                                     
-    owner = "rabite0";                                                                                                                        
-    repo = "hunter";                                                                                                                          
-    rev = version;                                                                                                                            
-    sha256 = "7583e0a16e541a72cd87020414cdc53eddc958f6";                                                                                      
-  };                                                                                                                                          
-                                                                                                                                              
-  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ IOKit ];                                                                               
-                                                                                                                                              
-  cargoSha256 = "0wmlmkq4y2923i5kjhprw2hd2v5qls49ncs6h8g9rdlmwd7qdl86";                                                                       
-                                                                                                                                              
-  meta = with stdenv.lib; {                                                                                                                   
-    description = "The fastest file manager in the galaxy!";                                                                                  
-    homepage = https://github.com/rabite0/hunter;                                                                                             
-    license = licenses.wtfpl;                                                                                                                 
-    maintainers = ???                                                                                                                         
-    platforms = platforms.unix;                                                                                                               
-  };                                                                                                                                          
-}  
-```
-
-Sorry I can't create a PR myself - I do not have permission from my employer to contribute to open source code.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83554
+GitHub: https://github.com/NixOS/nixpkgs/pull/83555
+base-commit: ae6bdcc53584aaf20211ce1814bea97ece08a248
