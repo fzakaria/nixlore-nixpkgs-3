@@ -1,38 +1,47 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] gnome3.gnome-session: 3.34.2 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:09 +0000
-Message-ID: <83618.patch.bb2efb092030@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gnome3.gnome-software: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:10 +0000
+Message-ID: <83618.patch.59816457b622@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/bb2efb0920304805d5305c7b121220191b4209ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/59816457b6222ae4ed0ef3c41c5b32a026a2e60a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Parental controls is now enabled by default, turn it off for now as we
+haven't packaged `malcontent`.
 ---
- pkgs/desktops/gnome-3/core/gnome-session/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-software/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
-index 3df78b88090f..03a56db3ed94 100644
---- a/pkgs/desktops/gnome-3/core/gnome-session/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
+index 051f0e4b432f..26debc798f7c 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
+@@ -11,11 +11,11 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "gnome-session";
+   pname = "gnome-software";
 -  version = "3.34.2";
 +  version = "3.36.0";
  
-   outputs = ["out" "sessions"];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-session/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1qgqp97f8k2zi2ydvhds14zsjzfj7cv521r6wx5sw0qacn0p7dwb";
-+    sha256 = "0ymvf1bap35348rpjqp63qwnwnnawdwi4snch95zc4n832w3hjym";
+     url = "mirror://gnome/sources/gnome-software/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1zhi6zkphq0wfm9z2d1rp1ym8x52c7as4r8h2nrcd34mmv02xnm7";
++    sha256 = "0b5b1k0a531c2jyf4g59dw7lblga8xrba38mzfdl57dnknbvbafs";
    };
  
    patches = [
+@@ -42,6 +42,8 @@ stdenv.mkDerivation rec {
+   mesonFlags = [
+     "-Dubuntu_reviews=false"
+     "-Dgudev=false"
++    # FIXME: package malcontent parental controls
++    "-Dmalcontent=false"
+   ] ++ stdenv.lib.optionals (!withFwupd) [
+     "-Dfwupd=false"
+   ];
