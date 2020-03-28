@@ -1,38 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] gnome3.metacity: 3.34.1 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:18 +0000
-Message-ID: <83618.patch.cf4b9ee9c0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] gnome3.gnome-menus: 3.32.0 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:19 +0000
+Message-ID: <83618.patch.63776f5375d0@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/cf4b9ee9c0f90cee9e7ab9c40c68a974415a72bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/63776f5375d0de09319d012749715b26a187469f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/metacity/default.nix | 4 ++--
+ pkgs/development/libraries/gnome-menus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/metacity/default.nix b/pkgs/desktops/gnome-3/misc/metacity/default.nix
-index 8355051fa856..a619bc8902b6 100644
---- a/pkgs/desktops/gnome-3/misc/metacity/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/metacity/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/libraries/gnome-menus/default.nix b/pkgs/development/libraries/gnome-menus/default.nix
+index f6ff3a2ea4ad..f8e25640f29a 100644
+--- a/pkgs/development/libraries/gnome-menus/default.nix
++++ b/pkgs/development/libraries/gnome-menus/default.nix
+@@ -2,11 +2,11 @@
  
- let
-   pname = "metacity";
--  version = "3.34.1";
+ stdenv.mkDerivation rec {
+   pname = "gnome-menus";
+-  version = "3.32.0";
 +  version = "3.36.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0ga57b71i2gbd723gbs3pxy1jnf44q5mnwq5yhxzn2irbh2d3iri";
-+    sha256 = "1a06763x9hshymmq36w7c588q4rbzq0w5rkyam5l6yi8p75ic016";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0x2blzqrapmbsbfzxjcdcpa3vkw9hq5k96h9kvjmy9kl415wcl68";
++    sha256 = "07xvaf8s0fiv0035nk8zpzymn5www76w2a1vflrgqmp9plw8yd6r";
    };
  
-   patches = [
+   makeFlags = [
