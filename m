@@ -1,32 +1,27 @@
 From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Sat, 28 Mar 2020 14:43:03 +0000
-Message-ID: <61253.c605456497@nixpkgs.nixlore.dev>
-In-Reply-To: <61253@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2020 18:48:12 +0000
+Message-ID: <61253.rc399695840@nixpkgs.nixlore.dev>
+In-Reply-To: <61253.patch.5a5d24b2bd87@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev> <61253.patch.5a5d24b2bd87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#issuecomment-605456497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r399695840
 X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overriding enableFfmpeg for opencv3 doesnt seem to do anything, so it seems like that's not the issue? <-- Edit: I think I meant to say "so it seems like that's the issue?"
+> diff --git a/pkgs/development/python-modules/deeplabcut/default.nix b/pkgs/development/python-modules/deeplabcut/default.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +, wheel
+> +, wxPython_4_0
+> +, xvfb_run
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "deeplabcut";
+> +  version = "2.1.6";
 
-This seems to work:
-```
-nix-build -I nixpkgs=/bakery2/oven1/gitcache/nixpkgs -E 'with import (fetchTarball { url = "https://github.com/NixOS/nixpkgs/tarball/refs/pull/61253/head";}) { overlays = [ (self: super: { opencv3 = super.opencv3.override {enableFfmpeg = true;}; }) ]; }; python37Packages.deeplabcut' -v
-```
-but adding the override in the buildInputs doesnt work for me for some reason?
-
-I asked about running tests in https://github.com/AlexEMG/DeepLabCut/issues/639#issuecomment-605494051
-
-Unrelated, @tbenst see the thread I highlighted you / the upstream thread, devs say we should bump our version because theres some good updates.
-
-To conclude currently:
-- opencv3 with ffmpeg works.
-- Why does `(opencv3.override { enableFfmpeg = true; })` not work? - or at least whatever I did didn't work.
-- bump the version when it's fixed
-
-Edit: merged multiple posts
+Bump when upstream fixes the project creation bug where project creation fails without erroring.
