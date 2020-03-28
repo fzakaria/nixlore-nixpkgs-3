@@ -1,31 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.alarmdecoder: init at v1.13.9
-Date: Sat, 28 Mar 2020 23:38:55 +0000
-Message-ID: <83583.rc399722859@nixpkgs.nixlore.dev>
-In-Reply-To: <83583.rc399649075@nixpkgs.nixlore.dev>
-References: <83583@nixpkgs.nixlore.dev> <83583.rc399649075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] pythonPackages.pywinrm: missing dependency
+Date: Sat, 28 Mar 2020 23:39:09 +0000
+Message-ID: <83631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83583#discussion_r399722859
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83631
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyftdi/default.nix b/pkgs/development/python-modules/pyftdi/default.nix
-> @@ -1,26 +1,31 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "063kwvgw7g4nn09pyqwqy72vnhzw0aajg23bi32vr0k49g8fx27s";
->    };
->  
->    propagatedBuildInputs = [ pyusb pyserial ];
->  
-> +  doCheck = true;
+Fixes failing build: https://hydra.nixos.org/build/115537923
 
-from their testing docs:
-```
-Most unit tests are disabled, as they require specific slaves, with a dedicated HW wiring. Reproducing such test environments can be challenging, as it requires dedicated test benchs.
-```
-I think just importing is fine
+CC @NixOS/nixos-release-managers @nh2
+ZHF: #80379
+
+(cherry picked from commit 36a1d1023ac9f6f731cc1a6389870a567d206e05)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83631
+base-commit: e1d8a61431e11c00595e98df866cd35685d89289
