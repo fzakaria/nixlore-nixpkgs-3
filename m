@@ -1,75 +1,30 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dgedit: init at 0.10.0
-Date: Sat, 28 Mar 2020 14:31:30 +0000
-Message-ID: <83597.patch.edd795ce6f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <83597@nixpkgs.nixlore.dev>
-References: <83597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rework iso boot: Use only grub2 and make it easer to add boot menu items
+Date: Sat, 28 Mar 2020 14:33:59 +0000
+Message-ID: <83585.rc399668913@nixpkgs.nixlore.dev>
+In-Reply-To: <83585.patch.0d0cc1c2911a@nixpkgs.nixlore.dev>
+References: <83585@nixpkgs.nixlore.dev> <83585.patch.0d0cc1c2911a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83597/commits/edd795ce6f0c677cb03c0ebf2b6277d8a16beba5
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83585#discussion_r399668913
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/audio/dgedit/default.nix | 35 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/applications/audio/dgedit/default.nix
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -173,13 +107,24 @@ let
+> [...]
+>  
+> -    insmod gfxterm
+> -    insmod png
+> +    # insmod gfxterm
+> +    # insmod png
+> +
+> +    # TODO: fix this (re-load location where modules get pulled from)
+> +    insmod /boot/grub/i386-pc/font.mod
 
-diff --git a/pkgs/applications/audio/dgedit/default.nix b/pkgs/applications/audio/dgedit/default.nix
-new file mode 100644
-index 000000000000..0e3b3b7af7ff
---- /dev/null
-+++ b/pkgs/applications/audio/dgedit/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, lib
-+, fetchgit
-+, pkg-config
-+, autoreconfHook
-+, libao
-+, libsndfile
-+, qtbase
-+, qtx11extras
-+, qttools
-+, wrapQtAppsHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dgedit";
-+  version = "0.10.0";
-+
-+  src = fetchgit {
-+    url = "git://git.drumgizmo.org/dgedit.git/";
-+    rev = "v${version}";
-+    sha256 = "11mcfa6h61q0gk0ynfpqql4lnih0m3y2z9mdjq4p1219hrapxs5q";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ pkg-config autoreconfHook wrapQtAppsHook ];
-+  buildInputs = [ qtbase qtx11extras qttools libao libsndfile ];
-+
-+  meta = with lib; {
-+    description = "the DrumGizmo drumkit editor";
-+    homepage = "https://drumgizmo.org/";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.matthiasbeyer ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb49cde2e6bb..925fd4ee1a7c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17613,6 +17613,8 @@ in
-     python3Packages = python36Packages;
-   };
- 
-+  dgedit = libsForQt5.callPackage ../applications/audio/dgedit { };
-+
-   dgraph = callPackage ../servers/dgraph { };
- 
-   dico = callPackage ../servers/dico { };
+when doing for ex insmod font, it complains about /boot/grub/i386-pc/font.mod not being found
+If I give it the full path, it works
+
+This is because the modules are on the .iso not the geenrated standalone .img, though really they SHOULD be pulled from the current root, which is changed in grub.cfg with search --set=root...
