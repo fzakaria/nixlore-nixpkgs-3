@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: support --upgrade-all and document --upgrade
-Date: Sat, 28 Mar 2020 20:48:23 +0000
-Message-ID: <83327.r383348336@nixpkgs.nixlore.dev>
-In-Reply-To: <83327@nixpkgs.nixlore.dev>
-References: <83327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixiecore: init
+Date: Sat, 28 Mar 2020 21:04:16 +0000
+Message-ID: <83406.c605519334@nixpkgs.nixlore.dev>
+In-Reply-To: <83406@nixpkgs.nixlore.dev>
+References: <83406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83327#pullrequestreview-383348336
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#issuecomment-605519334
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I made the changes. Thanks.
+> 
+> Should `cap_net_raw` be added only when `dhcpNoBind` is used?
 
-LGTM :+1:
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+It is not needed otherwise. So it sounds like a good idea.
