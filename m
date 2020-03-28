@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] ion: 1.0.5 -> unstable-2020-03-22
-Date: Sat, 28 Mar 2020 00:30:29 +0000
-Message-ID: <83550.merged.1585355429@nixpkgs.nixlore.dev>
-In-Reply-To: <83550@nixpkgs.nixlore.dev>
-References: <83550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iso-image: normalize volumeID
+Date: Sat, 28 Mar 2020 00:34:58 +0000
+Message-ID: <83551.rc399594410@nixpkgs.nixlore.dev>
+In-Reply-To: <83551.r383263748@nixpkgs.nixlore.dev>
+References: <83551@nixpkgs.nixlore.dev> <83551.r383263748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83550
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83551#discussion_r399594410
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 348880312e4e7f7c82a75080edd78df53be4bbe6.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-plasma5-new-kernel.nix
+> @@ -3,5 +3,7 @@
+>  {
+>    imports = [ ./installation-cd-graphical-plasma5.nix ];
+>  
+> +  isoImage.edition = "plasma5-new-kernel";
+
+I think the whole volumeID is still limited to 32 characters, not sure what happens if we exceed this, either the ISO won't build or we lose (part of) the architecture.
