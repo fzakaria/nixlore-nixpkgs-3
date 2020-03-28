@@ -1,32 +1,34 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nuweb: fix after texlive update
-Date: Sat, 28 Mar 2020 01:14:13 +0000
-Message-ID: <83556.patch.ff2febd334ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] tomcat7: 7.0.92 -> 7.0.100
+Date: Sat, 28 Mar 2020 01:14:14 +0000
+Message-ID: <83556.patch.0dde8f4c5f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/ff2febd334ff63de38160959a98e62ccafd20333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/0dde8f4c5f7a8a8c51c31fc968b67e401dff9a65
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2217b1d77c550841867767ced2ba11466ef927e1)
+(cherry picked from commit 78b0222cb20c8d641433aded1b8408106e5b42e3)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59d8f715282e..1eee264e2c69 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10384,7 +10384,7 @@ in
-   # NOTE: Override and set icon-lang = null to use Awk instead of Icon.
-   noweb = callPackage ../development/tools/literate-programming/noweb { };
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 38b4974e1554..64843febdd6b 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -32,8 +32,8 @@ let
+ in {
+   tomcat7 = common {
+     versionMajor = "7";
+-    versionMinor = "0.92";
+-    sha256 = "0j015mf15drl92kvgyi1ppzjziw0k1rwvfnih8r20h92ylk8mznk";
++    versionMinor = "0.100";
++    sha256 = "0wjjnvxjz0xbnsfgyp0xc7nlij4z093v54hg59vww2nmkz5mg01v";
+   };
  
--  nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-small; };
-+  nuweb = callPackage ../development/tools/literate-programming/nuweb { tex = texlive.combined.scheme-medium; };
- 
-   nrfutil = callPackage ../development/tools/misc/nrfutil { };
- 
+   tomcat8 = common {
