@@ -1,52 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] dconf: 0.34.0 -> 0.36.0
-Date: Sat, 28 Mar 2020 20:17:30 +0000
-Message-ID: <83618.patch.374233c727de@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] libpeas: 1.24.1 -> 1.26.0
+Date: Sat, 28 Mar 2020 20:17:31 +0000
+Message-ID: <83618.patch.46908a3c5f98@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/374233c727dec92418031ba8d97ebb5366a48074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/46908a3c5f98fb08ec6f90a5967c122ff32b6520
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dconf/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/libpeas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-index 3df0088ee1e7..9949a64802e8 100644
---- a/pkgs/development/libraries/dconf/default.nix
-+++ b/pkgs/development/libraries/dconf/default.nix
-@@ -1,26 +1,18 @@
- { stdenv, fetchurl, meson, ninja, python3, vala, libxslt, pkgconfig, glib, bash-completion, dbus, gnome3
--, libxml2, gtk-doc, docbook_xsl, docbook_xml_dtd_42, fetchpatch }:
-+, libxml2, gtk-doc, docbook_xsl, docbook_xml_dtd_42 }:
+diff --git a/pkgs/development/libraries/libpeas/default.nix b/pkgs/development/libraries/libpeas/default.nix
+index e73f98cd21dc..96da8a165aea 100644
+--- a/pkgs/development/libraries/libpeas/default.nix
++++ b/pkgs/development/libraries/libpeas/default.nix
+@@ -4,13 +4,13 @@
  
- let
-   pname = "dconf";
- in
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
--  version = "0.34.0";
-+  version = "0.36.0";
+   pname = "libpeas";
+-  version = "1.24.1";
++  version = "1.26.0";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0lnsl85cp2vpzgp8pkf6l6yd2i3lp02jdvga1icfa78j2smr8fll";
-+    sha256 = "0bfs069pjv6lhp7xrzmrhz3876ay2ryqxzc6mlva1hhz34ibprlz";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1162dr7smmfb02czmhshr0f93hqj7w0nw29bys5lzfvwarxcyflw";
++    sha256 = "0xkk9zhkw8f2fm7g9nb4ry4xxig5n27s7rjmx6l7jr2941zdfxm9";
    };
  
--  patches = [
--    # Fix build with Meson 0.52
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/dconf/commit/cc32667c5d7d9ff95e65cc21f59905d8f9218394.patch";
--      sha256 = "02gfadn34bg818a7vb3crhsiahskiflcvx9l6iqwf1v269q93mr8";
--    })
--  ];
--
-   postPatch = ''
-     chmod +x meson_post_install.py tests/test-dconf.py
-     patchShebangs meson_post_install.py
+   nativeBuildInputs = [ pkgconfig meson ninja gettext gobject-introspection ];
