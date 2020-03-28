@@ -1,27 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 2020-02-06 -> 2020-03-{24,27}
-Date: Sat, 28 Mar 2020 22:33:51 +0000
-Message-ID: <83600.rc399717599@nixpkgs.nixlore.dev>
-In-Reply-To: <83600.rc399716872@nixpkgs.nixlore.dev>
-References: <83600@nixpkgs.nixlore.dev> <83600.rc399716872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: don't leave vde1.ctl around
+Date: Sat, 28 Mar 2020 22:33:59 +0000
+Message-ID: <83598.rc399717615@nixpkgs.nixlore.dev>
+In-Reply-To: <83598.patch.d4cbe042ef5c@nixpkgs.nixlore.dev>
+References: <83598@nixpkgs.nixlore.dev> <83598.patch.d4cbe042ef5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83600#discussion_r399717599
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83598#discussion_r399717615
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-> @@ -697,6 +697,66 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -938,8 +940,12 @@ def clean_up() -> None:
 > [...]
-> +        either <package>hydra-unstable</package> (latest <literal>master</literal> compiled
-> +        against <package>nixUnstable</package>) and <package>hydra-flakes</package> (latest
-> +        version with flake-support).
-> +        <warning>
-> +         <para>
-> +          If your <link linkend="opt-system.stateVersion">stateVersion</link> is set to
-> +          <literal>20.03</literal> or greater, <package>hydra-unstable</package> will be used
-> +          automatically! This will break your setup if you didn't to the migration.
+>  
+> -            for _, _, process, _ in vde_sockets:
+> +            for _, socket, process, _ in vde_sockets:
+>                  process.kill()
+> +                try:
+> +                    shutil.rmtree(os.path.dirname(socket))
+> +                except Exception as e:
+> +                    log.log("rmtree error: {}".format(str(e)))
 
-fixed, thanks!
+```suggestion
+                    log.log("unable to rmtree socket: {}".format(str(e)))
+```
