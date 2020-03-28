@@ -1,90 +1,88 @@
-From: "Cyril Cohen" <cohen@crans.org>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] coqPackages.hierarchy-builder: init at 0.9.0
-Date: Sat, 28 Mar 2020 01:12:46 +0000
-Message-ID: <83556.patch.c07561faec4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] lcov: Support gcc 9
+Date: Sat, 28 Mar 2020 01:12:47 +0000
+Message-ID: <83556.patch.4f721661b244@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/c07561faec4ce6f00879f1b31ea847441bf10483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/4f721661b2449607f8e5f416891857a4177fbc0a
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf210c082df58474913f1b371b96c0ba6a4df980)
+https://github.com/linux-test-project/lcov/issues/58
+https://github.com/Homebrew/homebrew-core/pull/50070
+(cherry picked from commit 74c82056c966b9e3cf39d427cd6ea99a887277ec)
 ---
- .../coq-modules/hierarchy-builder/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  3 +-
- 2 files changed, 45 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/coq-modules/hierarchy-builder/default.nix
+ .../tools/analysis/lcov/default.nix           | 19 +++++++++++++++++--
+ pkgs/top-level/perl-packages.nix              | 15 +++++++++++++++
+ 2 files changed, 32 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
-new file mode 100644
-index 000000000000..ee9c6cb75cff
---- /dev/null
-+++ b/pkgs/development/coq-modules/hierarchy-builder/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, which, coq, coq-elpi }:
-+
-+let
-+  versions = {
-+      "0.9.0" =  {
-+        rev = "v0.9.0";
-+        sha256 = "1yss9f732r7bjaswgn46vd1rr3688ir0vz37wxkmy598xhrnd2ak";
-+      };
-+  };
-+  version = x: versions.${x} // {version = x;};
-+  params = {
-+   "8.10" = version "0.9.0";
-+   "8.11" = version "0.9.0";
-+  };
-+  param = params.${coq.coq-version};
-+in
-+
-+stdenv.mkDerivation rec {
-+  name = "coq${coq.coq-version}-hierarchy-builder-${param.version}";
-+
-+  src = fetchFromGitHub {
-+    owner = "math-comp";
-+    repo = "hierarchy-builder";
-+    inherit (param) rev sha256;
-+  };
-+
-+  propagatedBuildInputs = [ coq-elpi ];
-+  buildInputs = [ coq coq.ocaml coq.ocamlPackages.elpi ];
-+
-+  installPhase = ''make -f Makefile.coq VFILES=structures.v COQLIB=$out/lib/coq/${coq.coq-version}/ install'';
-+
-+  meta = {
-+    description = "Coq plugin embedding ELPI.";
-+    maintainers = [ stdenv.lib.maintainers.cohencyril ];
-+    license = stdenv.lib.licenses.lgpl21;
-+    inherit (coq.meta) platforms;
-+    inherit (src.meta) homepage;
-+  };
-+
-+  passthru = {
-+    compatibleCoqVersions = stdenv.lib.flip builtins.hasAttr params;
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index 4faaf86040db..42233a6efb5c 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -31,13 +31,14 @@ let
-       flocq = callPackage ../development/coq-modules/flocq {};
-       gappalib = callPackage ../development/coq-modules/gappalib {};
-       heq = callPackage ../development/coq-modules/heq {};
-+      hierarchy-builder = callPackage ../development/coq-modules/hierarchy-builder {};
-       HoTT = callPackage ../development/coq-modules/HoTT {};
-       interval = callPackage ../development/coq-modules/interval {};
-       InfSeqExt = callPackage ../development/coq-modules/InfSeqExt {};
-       iris = callPackage ../development/coq-modules/iris {};
-       ltac2 = callPackage ../development/coq-modules/ltac2 {};
-       math-classes = callPackage ../development/coq-modules/math-classes { };
--      inherit (callPackage ../development/coq-modules/mathcomp { })
-+      inherit (callPackage ../development/coq-modules/mathcomp {})
-         mathcompGen mathcompGenSingle ssreflect
+diff --git a/pkgs/development/tools/analysis/lcov/default.nix b/pkgs/development/tools/analysis/lcov/default.nix
+index 06c712588f8f..a5e8c81e313a 100644
+--- a/pkgs/development/tools/analysis/lcov/default.nix
++++ b/pkgs/development/tools/analysis/lcov/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, perl}:
++ {stdenv, fetchurl, fetchpatch, perl, perlPackages, makeWrapper }:
  
-         mathcompCorePkgs mathcomp
+ stdenv.mkDerivation rec {
+   name = "lcov-1.14";
+@@ -8,13 +8,28 @@ stdenv.mkDerivation rec {
+     sha256 = "06h7ixyznf6vz1qvksjgy5f3q2nw9akf6zx59npf0h3l32cmd68l";
+   };
+ 
+-  buildInputs = [ perl ];
++  patches =
++    [ (fetchpatch {
++        url = https://github.com/linux-test-project/lcov/commit/ebfeb3e179e450c69c3532f98cd5ea1fbf6ccba7.patch;
++        sha256 = "1z9jfqpj34jnzdvmqr5fs8hl56bvbwd8xhlbg3chcswbjj97vk7l";
++      })
++      (fetchpatch {
++        url = https://github.com/linux-test-project/lcov/commit/75fbae1cfc5027f818a0bb865bf6f96fab3202da.patch;
++        sha256 = "1wgd4y7vhvfnxyhdd0z2pi9ys6l0z88f14i69a7prb296m1zwg5j";
++      })
++    ];
++
++  buildInputs = [ perl makeWrapper ];
+ 
+   preBuild = ''
+     patchShebangs bin/
+     makeFlagsArray=(PREFIX=$out LCOV_PERL_PATH=$(command -v perl))
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/lcov --set PERL5LIB ${perlPackages.makeFullPerlPath [ perlPackages.PerlIOgzip perlPackages.JSON ]}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Code coverage tool that enhances GNU gcov";
+ 
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 98ee77bc489b..10dc14e5b787 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14608,6 +14608,21 @@ let
+     };
+   };
+ 
++  PerlIOgzip = buildPerlPackage {
++    pname = "PerlIO-gzip";
++    version = "0.20";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/N/NW/NWCLARK/PerlIO-gzip-0.20.tar.gz";
++      sha256 = "4848679a3f201e3f3b0c5f6f9526e602af52923ffa471a2a3657db786bd3bdc5";
++    };
++    buildInputs = [ pkgs.zlib ];
++    NIX_CFLAGS_LINK = "-L${pkgs.zlib.out}/lib -lz";
++    meta = {
++      description = "Perl extension to provide a PerlIO layer to gzip/gunzip";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   PerlIOutf8_strict = buildPerlPackage {
+     pname = "PerlIO-utf8_strict";
+     version = "0.007";
