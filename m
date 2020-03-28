@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pixiecore: init
-Date: Sat, 28 Mar 2020 04:48:28 +0000
-Message-ID: <83406.rc399619281@nixpkgs.nixlore.dev>
-In-Reply-To: <83406.rc399618991@nixpkgs.nixlore.dev>
-References: <83406@nixpkgs.nixlore.dev> <83406.rc399618991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: xrdesktop packages & gnome-shell xrdesktop
+Date: Sat, 28 Mar 2020 05:18:03 +0000
+Message-ID: <83527.c605396793@nixpkgs.nixlore.dev>
+In-Reply-To: <83527@nixpkgs.nixlore.dev>
+References: <83527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#discussion_r399619281
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83527#issuecomment-605396793
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = "Log more things that aren't directly related to booting a recognized client";
-> +      };
-> +
-> +      dhcpNoBind = mkOption {
-> +        type = types.bool;
-> +        default = false;
-
-Maybe there is a capability we can add so listening without binding works.
+@mkg20001 What you could do is make a variant of those packages with XR. Or maybe nixpkgs isn't the best place for those things, will the patches be sent upstream to gnome-shell ever? I think that is the only questionable thing, the xrdesktop packages are fine for nixpkgs.
