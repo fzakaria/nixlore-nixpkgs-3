@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Propragate darwin go
-Date: Sat, 28 Mar 2020 06:58:00 +0000
-Message-ID: <83472.merged.1585378680@nixpkgs.nixlore.dev>
-In-Reply-To: <83472@nixpkgs.nixlore.dev>
-References: <83472@nixpkgs.nixlore.dev>
+Subject: Re: Legacy nvidia driver 340 fails to compile with recent linux kernel 5.4
+Date: Sat, 28 Mar 2020 07:03:03 +0000
+Message-ID: <83492.c605406297@nixpkgs.nixlore.dev>
+In-Reply-To: <83492@nixpkgs.nixlore.dev>
+References: <83492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83472
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83492#issuecomment-605406297
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 774ddebd87174173db00a9e8160325be4fc5d3e8.
+You're switching to 20.03 and not 18.03, I believe.  If the GPU isn't working well, I'd try to gather logs (journalctl and `/var/log/X.0.log`), but I'm afraid I won't be able to help much with it.  It also sounds independent of the original topic.
