@@ -1,36 +1,62 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gnome3.gsettings-desktop-schemas: 3.34.0 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:26 +0000
-Message-ID: <83618.patch.03974fb0429e@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] gmime3: 3.2.5 -> 3.2.6
+Date: Sat, 28 Mar 2020 20:18:27 +0000
+Message-ID: <83618.patch.c1052e92841f@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/03974fb0429e095704f04363c5350ea9c8343632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/c1052e92841f233dc8737bcb68227ca074cc5218
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also add vala support, as it's required by geary now.
 ---
- .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gmime/3.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-index 4ef923a24a0e..a23027946a49 100644
---- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-+++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
+index 754d5aa74114..80753823ff13 100644
+--- a/pkgs/development/libraries/gmime/3.nix
++++ b/pkgs/development/libraries/gmime/3.nix
+@@ -1,20 +1,24 @@
+-{ stdenv, fetchurl, pkgconfig, glib, zlib, gnupg, gpgme, libidn2, libunistring, gobject-introspection }:
++{ stdenv, fetchurl, pkgconfig, glib, zlib, gnupg, gpgme, libidn2, libunistring, gobject-introspection
++, vala }:
  
  stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "3.34.0";
-+  version = "3.36.0";
+-  version = "3.2.5";
++  version = "3.2.6";
+   pname = "gmime";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1bayr76aylawf2fhyjhv9zgk4kpv7ivrrmd80khb0h3h1wk092r8";
-+    sha256 = "19hfjqzddkmvxg80v23xpbd1my2pzjalx3d56d2k4dk5521vcjkn";
+     url = "mirror://gnome/sources/gmime/3.2/${pname}-${version}.tar.xz";
+-    sha256 = "0ndsg1z1kq4w4caascydvialpyn4rfbjdn7xclzbzhw53x85cxgv";
++    sha256 = "05s7qjrxbj010q016pmdqdq73gz8vl4hv29kwaign0j8gi61kzxb";
    };
  
-   passthru = {
+   outputs = [ "out" "dev" ];
+ 
+-  buildInputs = [ gobject-introspection zlib gpgme libidn2 libunistring ];
++  buildInputs = [ vala gobject-introspection zlib gpgme libidn2 libunistring ];
+   nativeBuildInputs = [ pkgconfig ];
+   propagatedBuildInputs = [ glib ];
+-  configureFlags = [ "--enable-introspection=yes" ];
++  configureFlags = [
++    "--enable-introspection=yes"
++    "--enable-vala=yes"
++  ];
+ 
+   postPatch = ''
+     substituteInPlace tests/testsuite.c \
+@@ -28,7 +32,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://github.com/jstedfast/gmime/;
++    homepage = "https://github.com/jstedfast/gmime/";
+     description = "A C/C++ library for creating, editing and parsing MIME messages and structures";
+     license = licenses.lgpl21Plus;
+     maintainers = with maintainers; [ ];
