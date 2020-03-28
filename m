@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Sat, 28 Mar 2020 10:35:48 +0000
-Message-ID: <82939.c605428757@nixpkgs.nixlore.dev>
-In-Reply-To: <82939@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: enable strictDeps
+Date: Sat, 28 Mar 2020 10:47:32 +0000
+Message-ID: <82786.rc399647974@nixpkgs.nixlore.dev>
+In-Reply-To: <82786.rc399633355@nixpkgs.nixlore.dev>
+References: <82786@nixpkgs.nixlore.dev> <82786.rc399633355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-605428757
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82786#discussion_r399647974
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea, well we can wait for some user from US submitting a patch, I guess.
+> diff --git a/pkgs/applications/version-management/git-and-tools/grv/default.nix b/pkgs/applications/version-management/git-and-tools/grv/default.nix
+> @@ -1,29 +1,44 @@
+> [...]
+> +{ stdenv, buildGoPackage, fetchFromGitHub, curl, ncurses, pkgconfig, readline
+> +, cmake }:
+>  let
+> -  version = "0.3.1";
+> +  version = "0.3.2";
+>  in
+>  buildGoPackage {
+>    pname = "grv";
+
+LGTM
