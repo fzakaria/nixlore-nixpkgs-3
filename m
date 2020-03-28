@@ -1,36 +1,40 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] at-spi2-core: 2.34.0 -> 2.36.0
-Date: Sat, 28 Mar 2020 20:17:36 +0000
-Message-ID: <83618.patch.46ce264b49ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] gnome-online-accounts: 3.34.1 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:37 +0000
+Message-ID: <83618.patch.440c1817e103@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/46ce264b49ee64051d648d6608f2430ec3d35d72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/440c1817e10382c8f9532cb5f81a3128f513179c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
+ pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index cdb172d0d21f..93e06e8be701 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index adbb714c7b29..4cf948c0bd3d 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -30,7 +30,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.34.0";
-+  version = "2.36.0";
+   pname = "gnome-online-accounts";
+-  version = "3.34.1";
++  version = "3.36.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1ihixwhh3c16q6253qj9gf69741rb2pi51822a4rylsfcyywsafn";
-+    sha256 = "0nn0lnf07ayysq8c8irmvc91c2dszn04m5qs6jy60g3y1bg5gnl8";
+   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
+   src = fetchFromGitLab {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "gnome-online-accounts";
+     rev = version;
+-    sha256 = "0ry06qw068rqn4y42953kwl6fkxpgfya58y87cd3zink6gj7q0fm";
++    sha256 = "15j3xh93rqjphjw56j00g40m684nr4zy3hs7dsngm6a21l87fkfd";
    };
  
-   outputs = [ "out" "dev" ];
+   outputs = [ "out" "man" "dev" "devdoc" ];
