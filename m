@@ -1,27 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
-Date: Sat, 28 Mar 2020 12:01:32 +0000
-Message-ID: <83579.rc399654523@nixpkgs.nixlore.dev>
-In-Reply-To: <83579.rc399647531@nixpkgs.nixlore.dev>
-References: <83579@nixpkgs.nixlore.dev> <83579.rc399647531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.alarmdecoder: init at v1.13.9
+Date: Sat, 28 Mar 2020 12:01:59 +0000
+Message-ID: <83583.rc399654574@nixpkgs.nixlore.dev>
+In-Reply-To: <83583.rc399651904@nixpkgs.nixlore.dev>
+References: <83583@nixpkgs.nixlore.dev> <83583.rc399651904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r399654523
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83583#discussion_r399654574
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/python-modules/alarmdecoder/default.nix b/pkgs/development/python-modules/alarmdecoder/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
-> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
-> +    cp -r bin/wolf-spectrum-vst.so $out/lib/vst/
-> +    cp -r bin/wolf-spectrum        $out/bin/
-> +  '';
+> +    repo = "alarmdecoder";
+> +    rev = version;
+> +    sha256 = "0plr2h1qn4ryawbaxf29cfna4wailghhaqy1jcm9kxq6q7b9xqqy";
+> +  };
 > +
-> +  meta = with pkgs.stdenv.lib; {
-> +    homepage = "https://pdesaulniers.github.io/wolf-shaper/";
+> +  buildInputs = [ pyserial pyftdi pyusb pyopenssl ];
+> +
+> +  doCheck = true;
 
-Whops, sorry 'bout that.
+Otherwise you an also skip the tests on python3 using `nosetests --exclude`.
