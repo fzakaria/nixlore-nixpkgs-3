@@ -1,69 +1,33 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.ntlm-auth: 1.0.3 -> 1.4.0 to fix build
-Date: Sat, 28 Mar 2020 01:56:13 +0000
-Message-ID: <83560.patch.97f09ff09fcc@nixpkgs.nixlore.dev>
-In-Reply-To: <83560@nixpkgs.nixlore.dev>
-References: <83560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-mpv-shim: v1.7.12 -> v1.7.14
+Date: Sat, 28 Mar 2020 01:57:00 +0000
+Message-ID: <83561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83560/commits/97f09ff09fcc0964d9a4c2b037c9340c8836ed74
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83561
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master and 20.03, this is failing to build on `python 3.8`.
+###### Motivation for this change
 
-https://hydra.nixos.org/build/115517329
-https://hydra.nixos.org/build/114714922
+This updates `plex-mpv-shim` to the latest stable build.
 
-CC @NixOS/nixos-release-managers
-ZHF: #80379
+###### Things done
 
-Co-Authored-By: Niklas Hambüchen <mail@nh2.me>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/ntlm-auth/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ntlm-auth/default.nix b/pkgs/development/python-modules/ntlm-auth/default.nix
-index e4bbe0fb4302..14900d5c55db 100644
---- a/pkgs/development/python-modules/ntlm-auth/default.nix
-+++ b/pkgs/development/python-modules/ntlm-auth/default.nix
-@@ -3,22 +3,23 @@
- , fetchFromGitHub
- , mock
- , pytest
-+, requests
- , unittest2
- , six
- }:
- 
- buildPythonPackage rec {
-   pname = "ntlm-auth";
--  version = "1.0.3";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jborean93";
-     repo = "ntlm-auth";
-     rev = "v${version}";
--    sha256 = "09f2g4ivfi9lh1kr30hlg0q4n2imnvmd79w83gza11q9nmhhiwpz";
-+    sha256 = "168k3ygwbvnfcwn7q1nv3vvy6b9jc4cnpix0xgg5j8av7v1x0grn";
-   };
- 
--  checkInputs = [ mock pytest unittest2 ];
-+  checkInputs = [ mock pytest requests unittest2 ];
-   propagatedBuildInputs = [ six ];
- 
-   # Functional tests require networking
-@@ -28,8 +29,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Calculates NTLM Authentication codes";
--    homepage = https://github.com/jborean93/ntlm-auth;
--    license = licenses.lgpl3;
-+    homepage = "https://github.com/jborean93/ntlm-auth";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ elasticdog ];
-     platforms = platforms.all;
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/83561
+base-commit: afb035a32b18e0d128949a5f10c9fb0a304863a7
