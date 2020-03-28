@@ -1,30 +1,29 @@
-From: "Constantine Glen Evans" <cevans@evanslabs.org>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-vpn: fix mullvad-problem-report link
-Date: Sat, 28 Mar 2020 20:59:39 +0000
-Message-ID: <83621.patch.1eacf626edcb@nixpkgs.nixlore.dev>
-In-Reply-To: <83621@nixpkgs.nixlore.dev>
-References: <83621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.13.4 -> 1.13.5
+Date: Sat, 28 Mar 2020 21:28:26 +0000
+Message-ID: <83622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83621/commits/1eacf626edcbdc241854f795875717de616b66a3
-X-GitHub-Login: cgevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83622
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Things done
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index fbefa871e7fa..2e4e4c732868 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -75,6 +75,7 @@ stdenv.mkDerivation rec {
- 
-     ln -s $out/share/mullvad/mullvad-{gui,vpn} $out/bin/
-     ln -s $out/share/mullvad/resources/mullvad-daemon $out/bin/mullvad-daemon
-+    ln -sf $out/share/mullvad/resources/mullvad-problem-report $out/bin/mullvad-problem-report
- 
-     runHook postInstall
-   '';
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83622
+base-commit: 74deced24da9a2b3fbf21b4c39531bd7ee3bc031
