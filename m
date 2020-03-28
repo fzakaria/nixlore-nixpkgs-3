@@ -1,38 +1,54 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] gnome3.gnome-maps: 3.34.3 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:00 +0000
-Message-ID: <83618.patch.8aff01865617@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] gnome3.gnome-music: 3.34.4 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:01 +0000
+Message-ID: <83618.patch.26f656772492@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/8aff018656171cb775d8149192d9bfdf07511e75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/26f6567724929f803b7b58449605810c77472718
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-maps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-music/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-index 784b0142f468..32b7fced4174 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-maps/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+index 26c46b1f7b9f..2b800ee7b145 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-music/default.nix
+@@ -16,6 +16,7 @@
+ , grilo-plugins
+ , pkgconfig
+ , gtk3
++, pango
+ , glib
+ , desktop-file-utils
+ , appstream-glib
+@@ -29,13 +30,13 @@
  
- let
-   pname = "gnome-maps";
--  version = "3.34.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
+-  version = "3.34.4";
 +  version = "3.36.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ 
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1p58il8dqj96nlv41gf926y8nw6ya15vmv9yr52025sizxaqzydw";
-+    sha256 = "0kyd4f15bj409mhs97i94ggzwqdj3r3yjdmvvkn80pym0vw1xik5";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1l2jaf5jfdkqqpjxwahsjslb3sa2vlhjgpi1ib51is04ln729xb6";
++    sha256 = "01vjcaabd5m8vmicax7vaybsaml3wik4r85g4q8avdkzs8h4gz9h";
    };
  
-   doCheck = true;
+   nativeBuildInputs = [
+@@ -53,6 +54,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   buildInputs = [
+     gtk3
++    pango
+     glib
+     libmediaart
+     gnome-online-accounts
