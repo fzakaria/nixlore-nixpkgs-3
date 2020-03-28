@@ -1,55 +1,37 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] gnome3.gpaste: 3.34.1 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:22 +0000
-Message-ID: <83618.patch.072e39410b38@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] gnome-builder: 3.34.1 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:23 +0000
+Message-ID: <83618.patch.3b1a1a5bf5c9@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/072e39410b38da3754534fc8f3808f774c27d1b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/3b1a1a5bf5c90bbe161ccce0e9c35dafcf118714
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Vala support now requires unpackaged gvls
 ---
- pkgs/desktops/gnome-3/misc/gpaste/default.nix | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ pkgs/applications/editors/gnome-builder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gpaste/default.nix b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-index 00e21e30a29a..ba04af3ed857 100644
---- a/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gpaste/default.nix
-@@ -18,30 +18,17 @@
- }:
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index bda0552e7529..6dd79fbf1176 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -39,11 +39,11 @@
  
  stdenv.mkDerivation rec {
+   pname = "gnome-builder";
 -  version = "3.34.1";
 +  version = "3.36.0";
-   pname = "gpaste";
  
-   src = fetchFromGitHub {
-     owner = "Keruspe";
-     repo = "GPaste";
-     rev = "v${version}";
--    sha256 = "1jcj0kgxhad8rblyqhwa2yhkf0010k80w9bm2rajanad2c3bqaxa";
-+    sha256 = "1gsh52g0lhw8xwqbzbjp4dszan1sbf1jzwryxngzdi1hl0kj67rh";
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19018pq94cxf6fywd7fsmy98x56by5zfmh140pl530gaaw84cvhb";
++    sha256 = "G0nl6DVzb3k6cN2guFIe/XNhFNhKbaq5e8wz62VA0Qo=";
    };
  
    patches = [
--    # Meson fixes
--    # https://github.com/Keruspe/GPaste/pull/283
--    # install systemd units
--    (fetchpatch {
--      url = "https://github.com/Keruspe/GPaste/commit/a474d8c1f2bd600476ba52dc19f517787845533b.patch";
--      sha256 = "19m1ar61l2n0vb5a5qfhdny8giivqlyq04l3j9i8llv16vx80rg2";
--    })
--    # apply symbol versioning
--    (fetchpatch {
--      url = "https://github.com/Keruspe/GPaste/commit/08047752e8dba9363673ddefd422c43075f08006.patch";
--      sha256 = "0jvcs1a17sijvb2wqyn3y8shdxrhv4kwzxs39kmh9y8nyx2dzhpf";
--    })
--
-     ./fix-paths.patch
-   ];
- 
