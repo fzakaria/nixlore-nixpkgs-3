@@ -1,194 +1,187 @@
-From: "Peter Kolloch" <info@eigenvalue.net>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] build-support/rust/buildRustCrate: Search for matching Cargo.toml in sub directories
-Date: Sat, 28 Mar 2020 15:21:41 +0000
-Message-ID: <83601.patch.096520620039@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] buildRustCrate: only link build deps into build script
+Date: Sat, 28 Mar 2020 15:21:42 +0000
+Message-ID: <83601.patch.ed3dc8716070@nixpkgs.nixlore.dev>
 In-Reply-To: <83601@nixpkgs.nixlore.dev>
 References: <83601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83601/commits/096520620039e17421963eb1b34cafe23c5f4853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83601/commits/ed3dc871607079765547d6a45f727e9e7064e00b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what cargo does for git repositories.
+According to the Cargo documentation:
 
-See related issues:
+> The build script does not have access to the dependencies listed in
+> the dependencies or dev-dependencies section (they’re not built
+> yet!). Also, build dependencies are not available to the package
+> itself unless also explicitly added in the [dependencies] table.
 
-* https://github.com/kolloch/crate2nix/issues/53
-* https://github.com/kolloch/crate2nix/issues/33
+https://doc.rust-lang.org/cargo/reference/build-scripts.html
 
-(cherry picked from commit 8a6638daa96318f0cf6d37a1d1d67f1f1c06bd05)
+This change separates linkage of regular dependencies and build
+dependencies.
+
+(cherry picked from commit ea6e048c37eff63e057f767410acd8fc911ba078)
 ---
- .../rust/build-rust-crate/configure-crate.nix | 15 ++++++-
- .../rust/build-rust-crate/default.nix         |  4 +-
- .../rust/build-rust-crate/lib.sh              | 34 ++++++++++++++
- .../rust/build-rust-crate/test/default.nix    | 44 ++++++++++++++++++-
- 4 files changed, 94 insertions(+), 3 deletions(-)
+ .../rust/build-rust-crate/configure-crate.nix | 63 ++++++++++++++-----
+ .../rust/build-rust-crate/lib.sh              |  1 +
+ .../rust/build-rust-crate/test/default.nix    | 30 +++++++++
+ 3 files changed, 79 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-index bbe7090aed3d..013b99a77b4b 100644
+index 013b99a77b4b..2f7d3b77f397 100644
 --- a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
 +++ b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-@@ -31,12 +31,25 @@ let version_ = lib.splitString "-" crateVersion;
-     completeDepsDir = lib.concatStringsSep " " completeDeps;
-     completeBuildDepsDir = lib.concatStringsSep " " completeBuildDeps;
- in ''
--  cd ${workspace_member}
-   ${echo_colored colors}
-   ${noisily colors verbose}
-   source ${./lib.sh}
+@@ -56,32 +56,66 @@ in ''
+     i=$1
+     ln -s -f $i/lib/*.rlib $2 #*/
+     ln -s -f $i/lib/*.so $i/lib/*.dylib $2 #*/
+-    if [ -e "$i/lib/link" ]; then
+-        cat $i/lib/link >> target/link
+-        cat $i/lib/link >> target/link.final
+-    fi
+     if [ -e $i/env ]; then
+         source $i/env
+     fi
+   }
  
-+  ${lib.optionalString (workspace_member != null) ''
-+  noisily cd "${workspace_member}"
-+''}
-+  ${lib.optionalString (workspace_member == null) ''
-+  echo_colored "Searching for matching Cargo.toml (${crateName})" 
-+  local cargo_toml_dir=$(matching_cargo_toml_dir "${crateName}")
-+  if [ -z "$cargo_toml_dir" ]; then
-+    echo_error "ERROR configuring ${crateName}: No matching Cargo.toml in $(pwd) found." >&2
-+    exit 23
-+  fi
-+  noisily cd "$cargo_toml_dir"
-+''}
++  # The following steps set up the dependencies of the crate. Two
++  # kinds of dependencies are distinguished: build dependencies
++  # (used by the build script) and crate dependencies. For each
++  # dependency we have to:
++  #
++  # - Make its Rust library available to rustc. This is done by
++  #   symlinking all library dependencies into a directory that
++  #   can be provided to rustc.
++  # - Accumulate linking flags. These flags are largely used for
++  #   linking native libraries.
++  #
++  # The crate link flags are added to the `link` and `link.final`
++  # files. The `link` file is used for linkage in the current
++  # crate. The `link.final` file will be copied to the output and can
++  # be used by downstream crates to get the linker flags of this
++  # crate.
 +
-   runHook preConfigure
-+ 
-   symlink_dependency() {
-     # $1 is the nix-store path of a dependency
-     # $2 is the target path
-diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
-index 35cb49293e84..70d48bef8c9b 100644
---- a/pkgs/build-support/rust/build-rust-crate/default.nix
-+++ b/pkgs/build-support/rust/build-rust-crate/default.nix
-@@ -88,7 +88,7 @@ stdenv.mkDerivation (rec {
- 
-     src = crate.src or (fetchCrate { inherit (crate) crateName version sha256; });
-     name = "rust_${crate.crateName}-${crate.version}${lib.optionalString buildTests_ "-test"}";
--    depsBuildBuild = [ rust stdenv.cc ];
-+    depsBuildBuild = [ rust stdenv.cc cargo jq ];
-     buildInputs = (crate.buildInputs or []) ++ buildInputs_;
-     dependencies = map lib.getLib dependencies_;
-     buildDependencies = map lib.getLib buildDependencies_;
-@@ -114,6 +114,8 @@ stdenv.mkDerivation (rec {
-       in lib.substring 0 10 hashedMetadata;
- 
-     build = crate.build or "";
-+    # Either set to a concrete sub path to the crate root
-+    # or use `null` for auto-detect.
-     workspace_member = crate.workspace_member or ".";
-     crateVersion = crate.version;
-     crateDescription = crate.description or "";
+   mkdir -p target/{deps,lib,build,buildDeps}
+   chmod uga+w target -R
+   echo ${extraLinkFlags} > target/link
+   echo ${extraLinkFlags} > target/link.final
++
++  # Prepare crate dependencies
+   for i in ${completeDepsDir}; do
+     symlink_dependency $i target/deps
++    if [ -e "$i/lib/link" ]; then
++      cat $i/lib/link >> target/link
++      cat $i/lib/link >> target/link.final
++    fi
+   done
++
++  # Prepare crate build dependencies that are used for the build script.
+   for i in ${completeBuildDepsDir}; do
+-     symlink_dependency $i target/buildDeps
++    symlink_dependency $i target/buildDeps
++    if [ -e "$i/lib/link" ]; then
++      cat $i/lib/link >> target/link.build
++    fi
+   done
+-  if [[ -e target/link ]]; then
+-    sort -u target/link > target/link.sorted
+-    mv target/link.sorted target/link
+-    sort -u target/link.final > target/link.final.sorted
+-    mv target/link.final.sorted target/link.final
+-    tr '\n' ' ' < target/link > target/link_
++
++  # Remove duplicate linker flags from the build dependencies.
++  if [[ -e target/link.build ]]; then
++    sort -u target/link.build > target/link.build.sorted
++    mv target/link.build.sorted target/link.build
+   fi
++
++  # Remove duplicate linker flags from the dependencies.
++  sort -u target/link > target/link.sorted
++  mv target/link.sorted target/link
++  tr '\n' ' ' < target/link > target/link_
++
++  # Remove duplicate linker flags from the that are written
++  # to the derivation's output.
++  sort -u target/link.final > target/link.final.sorted
++  mv target/link.final.sorted target/link.final
++
+   EXTRA_BUILD=""
+   BUILD_OUT_DIR=""
+   export CARGO_PKG_NAME=${crateName}
+@@ -120,15 +154,14 @@ in ''
+   elif [[ -e "build.rs" ]]; then
+      BUILD="build.rs"
+   fi
++
++  # Compile and run the build script, when available.
+   if [[ ! -z "$BUILD" ]] ; then
+      echo_build_heading "$BUILD" ${libName}
+      mkdir -p target/build/${crateName}
+      EXTRA_BUILD_FLAGS=""
+-     if [ -e target/link_ ]; then
+-       EXTRA_BUILD_FLAGS=$(cat target/link_)
+-     fi
+      if [ -e target/link.build ]; then
+-       EXTRA_BUILD_FLAGS="$EXTRA_BUILD_FLAGS $(cat target/link.build)"
++       EXTRA_BUILD_FLAGS="$EXTRA_BUILD_FLAGS $(tr '\n' ' ' < target/link.build)"
+      fi
+      noisily rustc --crate-name build_script_build $BUILD --crate-type bin ${rustcOpts} \
+        ${crateFeatures} --out-dir target/build/${crateName} --emit=dep-info,link \
 diff --git a/pkgs/build-support/rust/build-rust-crate/lib.sh b/pkgs/build-support/rust/build-rust-crate/lib.sh
-index 35e804aa1044..0f08c133e557 100644
+index 0f08c133e557..5843ee98b0d5 100644
 --- a/pkgs/build-support/rust/build-rust-crate/lib.sh
 +++ b/pkgs/build-support/rust/build-rust-crate/lib.sh
-@@ -144,3 +144,37 @@ search_for_bin_path() {
-     exit 1
-   fi
+@@ -79,6 +79,7 @@ build_bin_test_file() {
+     build_bin_test "$derived_crate_name" "$file"
  }
-+
-+# Extracts cargo_toml_path of the matching crate.
-+matching_cargo_toml_path() {
-+  local manifest_path="$1"
-+  local expected_crate_name="$2"
-+
-+  # If the Cargo.toml is not a workspace root,
-+  # it will only contain one package in ".packages"
-+  # because "--no-deps" suppressed dependency resolution.
-+  #
-+  # But to make it more general, we search for a matching
-+  # crate in all packages and use the manifest path that
-+  # is referenced there.
-+  cargo metadata --no-deps --format-version 1 \
-+    --manifest-path "$manifest_path" \
-+    | jq -r '.packages[] 
-+            | select( .name == "'$expected_crate_name'") 
-+            | .manifest_path'
-+}
-+
-+# Find a Cargo.toml in the current or any sub directory
-+# with a matching crate name.
-+matching_cargo_toml_dir() {
-+  local expected_crate_name="$1"
-+
-+  find -L -name Cargo.toml | sort | while read manifest_path; do
-+    echo "...checking manifest_path $manifest_path" >&2
-+    local matching_path="$(matching_cargo_toml_path "$manifest_path" "$expected_crate_name")"
-+    if [ -n "${matching_path}" ]; then
-+      echo "$(dirname $matching_path)"
-+      break
-+    fi
-+  done
-+}
-\ No newline at end of file
+ 
++# Add additional link options that were provided by the build script.
+ setup_link_paths() {
+   EXTRA_LIB=""
+   if [[ -e target/link_ ]]; then
 diff --git a/pkgs/build-support/rust/build-rust-crate/test/default.nix b/pkgs/build-support/rust/build-rust-crate/test/default.nix
-index 6aad02992c1b..710045664686 100644
+index 710045664686..f24583c41fcb 100644
 --- a/pkgs/build-support/rust/build-rust-crate/test/default.nix
 +++ b/pkgs/build-support/rust/build-rust-crate/test/default.nix
-@@ -8,6 +8,14 @@ let
-     } // args;
-   in buildRustCrate p;
- 
-+  mkCargoToml =
-+    { name, crateVersion ? "0.1.0", path ? "Cargo.toml" }:
-+      mkFile path ''
-+        [package]
-+        name = ${builtins.toJSON name}
-+        version = ${builtins.toJSON crateVersion}
-+      '';
-+
-   mkFile = destination: text: writeTextFile {
-     name = "src";
-     destination = "/${destination}";
-@@ -89,7 +97,7 @@ let
-   in rec {
- 
-   tests = let
--    cases = {
-+    cases = rec {
-       libPath =  { libPath = "src/my_lib.rs"; src = mkLib "src/my_lib.rs"; };
-       srcLib =  { src = mkLib "src/lib.rs"; };
- 
-@@ -220,6 +228,40 @@ let
-           ];
-         };
+@@ -207,6 +207,36 @@ let
+           })
+         ];
        };
-+      rustCargoTomlInSubDir = {
-+        # The "workspace_member" can be set to the sub directory with the crate to build.
-+        # By default ".", meaning the top level directory is assumed.
-+        # Using null will trigger a search.
-+        workspace_member = null;
-+        src = symlinkJoin rec {
-+          name = "find-cargo-toml";
++      buildScriptDeps = let
++        depCrate = boolVal: mkCrate {
++          crateName = "bar";
++          src = mkFile "src/lib.rs" ''
++            pub const baz: bool = ${boolVal};
++          '';
++        };
++      in {
++        crateName = "foo";
++        src = symlinkJoin {
++          name = "build-script-and-main";
 +          paths = [
-+            (mkCargoToml { name = "ignoreMe"; })
-+            (mkTestFileWithMain "src/main.rs" "ignore_main")
-+
-+            (mkCargoToml { name = "rustCargoTomlInSubDir"; path = "subdir/Cargo.toml"; })
-+            (mkTestFileWithMain "subdir/src/main.rs" "src_main")
-+            (mkTestFile "subdir/tests/foo/main.rs" "tests_foo")
-+            (mkTestFile "subdir/tests/bar/main.rs" "tests_bar")
++            (mkFile  "src/main.rs" ''
++              extern crate bar;
++              #[cfg(test)]
++              #[test]
++              fn baz_false() { assert!(!bar::baz); }
++              fn main() { }
++            '')
++            (mkFile  "build.rs" ''
++              extern crate bar;
++              fn main() { assert!(bar::baz); }
++            '')
 +          ];
 +        };
++        buildDependencies = [ (depCrate "true") ];
++        dependencies = [ (depCrate "false") ];
 +        buildTests = true;
-+        expectedTestOutputs = [
-+          "test src_main ... ok"
-+          "test tests_foo ... ok"
-+          "test tests_bar ... ok"
-+        ];
++        expectedTestOutputs = [ "test baz_false ... ok" ];
 +      };
-+
-+      rustCargoTomlInTopDir =
-+        let
-+          withoutCargoTomlSearch = builtins.removeAttrs rustCargoTomlInSubDir [ "workspace_member" ];
-+        in
-+          withoutCargoTomlSearch // {
-+            expectedTestOutputs = [
-+              "test ignore_main ... ok"
-+            ];
-+          };
-     };
-     brotliCrates = (callPackage ./brotli-crates.nix {});
-   in lib.mapAttrs (key: value: mkTest (value // lib.optionalAttrs (!value?crateName) { crateName = key; })) cases // {
+       # Regression test for https://github.com/NixOS/nixpkgs/issues/74071
+       # Whenevever a build.rs file is generating files those should not be overlayed onto the actual source dir
+       buildRsOutDirOverlay = {
