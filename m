@@ -1,31 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/gnome-keyring: add portals
-Date: Sat, 28 Mar 2020 20:17:52 +0000
-Message-ID: <83618.patch.7ec546bc25b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] gnome3.nautilus: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:53 +0000
+Message-ID: <83618.patch.6f11a9c0e032@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/7ec546bc25b0d564c69e9d6ec16c9d982c000bc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/6f11a9c0e0321bb057ad2245b44c287872513c6e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/gnome3/gnome-keyring.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/gnome-3/core/nautilus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-index db60445ef773..bf03a7aa78fc 100644
---- a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-+++ b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
-@@ -35,6 +35,8 @@ with lib;
+diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+index e55bf19f5288..e4eb8988c9f4 100644
+--- a/pkgs/desktops/gnome-3/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+@@ -32,11 +32,11 @@
  
-     services.dbus.packages = [ pkgs.gnome3.gnome-keyring pkgs.gcr ];
+ stdenv.mkDerivation rec {
+   pname = "nautilus";
+-  version = "3.34.2";
++  version = "3.36.0";
  
-+    xdg.portal.extraPortals = [ pkgs.gnome3.gnome-keyring ];
-+
-     security.pam.services.login.enableGnomeKeyring = true;
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19zqwq4qyyncc5wq3xls0f7rsavnw741k336p2h7kx35p4kf41mv";
++    sha256 = "1pynxxcpk4idp4fmsdgv5qwvaw0l93r68b5pks372fhjff4qcjr6";
+   };
  
-     security.wrappers.gnome-keyring-daemon = {
+   nativeBuildInputs = [
