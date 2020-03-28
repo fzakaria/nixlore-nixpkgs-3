@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
-Date: Sat, 28 Mar 2020 18:27:42 +0000
-Message-ID: <82711.rc399693727@nixpkgs.nixlore.dev>
-In-Reply-To: <82711.rc399683902@nixpkgs.nixlore.dev>
-References: <82711@nixpkgs.nixlore.dev> <82711.rc399683902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixx: Build with libshout 2.4.1
+Date: Sat, 28 Mar 2020 18:42:33 +0000
+Message-ID: <82624.c605502147@nixpkgs.nixlore.dev>
+In-Reply-To: <82624@nixpkgs.nixlore.dev>
+References: <82624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#discussion_r399693727
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82624#issuecomment-605502147
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15875,7 +15875,7 @@ in
->    mariadb = callPackage ../servers/sql/mariadb {
->      # As per mariadb's cmake, "static jemalloc_pic.a can only be used up to jemalloc 4".
->      # https://jira.mariadb.org/browse/MDEV-15034
-> -    jemalloc = jemalloc450.override ({ disableInitExecTls = true; });
-> +    jemalloc = jemalloc450;
-
-If you only `callPackage` of `jemalloc450.nix` inside the `mariadb`, you can call it with `disableInitExecTls = true;`, yes.
+@matthiasbeyer Looks good! Feel like squashing it?
