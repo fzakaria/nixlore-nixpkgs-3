@@ -1,46 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_019/100]_ocaml-ng.ocamlPackages=5F4=5F10.ocaml:_4.10.0+r?= =?utf-8?q?c2_=E2=86=92_4.10.0?=
-Date: Sat, 28 Mar 2020 01:13:04 +0000
-Message-ID: <83556.patch.5fe81d4a276c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge #82275: firefox-esr-68: 68.5.0esr -> 68.6.0esr
+Date: Sat, 28 Mar 2020 01:13:05 +0000
+Message-ID: <83556.patch.730453919bdc@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/5fe81d4a276cd86988200232aa9842e87d9a0457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/730453919bdc191496eb5dda04d69c4c99c724b9
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fe7a65e236e55dfb70ad722b174177426e5cecf)
----
- pkgs/development/compilers/ocaml/4.10.nix | 4 ++--
- pkgs/top-level/ocaml-packages.nix         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit fd04c3afbbd6dee3d2ac68c074ac58c9d62b2bb8)
+It contains some "high impact" security fixes; announcement:
+https://www.mozilla.org/en-US/firefox/68.6.0/releasenotes/
 
-diff --git a/pkgs/development/compilers/ocaml/4.10.nix b/pkgs/development/compilers/ocaml/4.10.nix
-index 234b2c446318..955cc3bebe2a 100644
---- a/pkgs/development/compilers/ocaml/4.10.nix
-+++ b/pkgs/development/compilers/ocaml/4.10.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "10";
--  patch_version = "0+rc2";
--  sha256 = "1iv8x9xr4k2s1x1p4rj4fqdh2iwzhgi56lyshvh6gg224i14rkbz";
-+  patch_version = "0";
-+  sha256 = "1dzy7lbdapcmwn1wg8k87419khi54f8hb6n314bdv7v0gfqlswrh";
- }
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index ac617d3c6a71..407dcd2a8863 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1227,7 +1227,7 @@ in let inherit (pkgs) callPackage; in rec
+Brief testing on 20.03 shows no issues for me.
+---
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index b94a33bfa871..d0d3f843152b 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -33,10 +33,10 @@ rec {
  
-   ocamlPackages_4_10 = mkOcamlPackages (callPackage ../development/compilers/ocaml/4.10.nix { });
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.5.0esr";
++    ffversion = "68.6.0esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "39i05r7r4rh2jvc8v4m2s2i6d33qaa075a1lc8m9gx7s3rw8yxja2c42cv5hq1imr9zc4dldbk88paz6lv1w8rhncm0dkxw8z6lxkqa";
++      sha512 = "2ipajk86s7hfz7qky9lh24i5fgzgpv9hl12invr1rr6jhpp0h6gbb44ffim0z9lmcj49cr01cgqis0swhb4vph8dl1jvgfq9rjmsml4";
+     };
  
--  ocamlPackages_latest = ocamlPackages_4_09;
-+  ocamlPackages_latest = ocamlPackages_4_10;
- 
-   ocamlPackages = ocamlPackages_4_07;
- }
+     patches = [
