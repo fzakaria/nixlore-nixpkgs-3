@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.globus-sdk: 1.8.0 -> 1.9.0
-Date: Sat, 28 Mar 2020 00:23:54 +0000
-Message-ID: <83552.patch.5e096970b25b@nixpkgs.nixlore.dev>
-In-Reply-To: <83552@nixpkgs.nixlore.dev>
-References: <83552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] ion: 1.0.5 -> unstable-2020-03-22
+Date: Sat, 28 Mar 2020 00:28:35 +0000
+Message-ID: <83550.r383262817@nixpkgs.nixlore.dev>
+In-Reply-To: <83550@nixpkgs.nixlore.dev>
+References: <83550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83552/commits/5e096970b25bd444d29bd8e039753115ae7640ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83550#pullrequestreview-383262817
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 45ae5fe00ded..348c32174a25 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0ggxa3av4rwva9h5idg1vfdybr7wkajw7g0sn42k04sxxa0cigwz";
-+    sha256 = "1fm0iqfbzd13m1lkd4h3ss4y9isp5cadd2w2k0qr3yqwfmrqqba2";
-   };
- 
-   checkPhase = ''
+I guess unstable is the way to go since it has been broken for a bit.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
