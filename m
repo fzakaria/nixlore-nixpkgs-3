@@ -1,27 +1,26 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-baseconv: init at 1.2.2
-Date: Sat, 28 Mar 2020 08:47:59 +0000
-Message-ID: <83275.rc399637953@nixpkgs.nixlore.dev>
-In-Reply-To: <83275.rc399502140@nixpkgs.nixlore.dev>
-References: <83275@nixpkgs.nixlore.dev> <83275.rc399502140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picard: add optional qtmultimedia dependency
+Date: Sat, 28 Mar 2020 09:15:40 +0000
+Message-ID: <83482.rc399640204@nixpkgs.nixlore.dev>
+In-Reply-To: <83482.rc399456611@nixpkgs.nixlore.dev>
+References: <83482@nixpkgs.nixlore.dev> <83482.rc399456611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83275#discussion_r399637953
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83482#discussion_r399640204
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-baseconv/default.nix b/pkgs/development/python-modules/python-baseconv/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  pname = "python-baseconv";
-> +  version = "1.2.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version ;
-> +    sha256 = "0539f8bd0464013b05ad62e0a1673f0ac9086c76b43ebf9f833053527cd9931b";
-> +  };
-> +
+> diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+> @@ -13,7 +22,17 @@ in pythonPackages.buildPythonApplication rec {
+>      sha256 = "0xalg4dvaqb396h4s6gzxnplgv1lcvsczmmrlhyrj0kfj10amhsj";
+>    };
+>  
+> -  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ];
+> +  nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+> +    ++ stdenv.lib.optionals (pyqt5.multimediaEnabled) [
+> +      qt5.qtmultimedia.bin
+> +      wrapGAppsHook
 
-Done.
+Thanks for catching that @jonringer , I had this left over from tests I made with other environmental variables. Only this one is unneeded and without it double wrapping doesn't occur - fixed in last push.
