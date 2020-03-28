@@ -1,48 +1,50 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] gnome3.gnome-system-monitor: 3.32.1 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:11 +0000
-Message-ID: <83618.patch.0f52daa0ea32@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] gnome3.gnome-terminal: 3.34.2 -> 3.36.0.1
+Date: Sat, 28 Mar 2020 20:18:12 +0000
+Message-ID: <83618.patch.b8b8e02d11f1@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/0f52daa0ea32939d30434be44a2443acf948f68d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/b8b8e02d11f1b45e0983be04c6ce453a52a72c1f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-polkit no longer required.
+Replace intltool with gettext
 ---
- .../desktops/gnome-3/core/gnome-system-monitor/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-terminal/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
-index a9f8367a5484..8b26a2a2d6d3 100644
---- a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
-@@ -1,21 +1,20 @@
--{ stdenv, gettext, fetchurl, pkgconfig, gtkmm3, libxml2, polkit
-+{ stdenv, gettext, fetchurl, pkgconfig, gtkmm3, libxml2
- , bash, gtk3, glib, wrapGAppsHook, meson, ninja, python3
- , gsettings-desktop-schemas, itstool, gnome3, librsvg, gdk-pixbuf, libgtop, systemd }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+index 31f125e9720e..4a1672576031 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchurl, pkgconfig, libxml2, gnome3, dconf, nautilus
+-, gtk3, gsettings-desktop-schemas, vte, intltool, which, libuuid, vala
++, gtk3, gsettings-desktop-schemas, vte, gettext, which, libuuid, vala
+ , desktop-file-utils, itstool, wrapGAppsHook, glib, pcre2 }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-system-monitor";
--  version = "3.32.1";
-+  version = "3.36.0";
+   pname = "gnome-terminal";
+-  version = "3.34.2";
++  version = "3.36.0.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-system-monitor/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1wd43qdgjav6xamq5z5cy8fri5zr01jga3plc9w95gcia0rk3ha8";
-+    sha256 = "1gipjaw708lv1zj1c9g09x4h4226kawam2kzdhdd6zjkzfghp9s0";
+     url = "mirror://gnome/sources/gnome-terminal/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0gc004f9b5k94gkdanmqjz3wqgnpny0l3nqm8zd19h4f0ps27mrv";
++    sha256 = "1qj0zggig6iwahjvj9wcqpf9xj6aw6ar5pgnmrhbhc90cb7c2ccb";
    };
  
-   doCheck = true;
+   buildInputs = [
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   ];
  
    nativeBuildInputs = [
-     pkgconfig gettext itstool wrapGAppsHook meson ninja python3
--    polkit # for ITS file
+-    pkgconfig intltool itstool which libxml2
++    pkgconfig gettext itstool which libxml2
+     vala desktop-file-utils wrapGAppsHook pcre2
    ];
-   buildInputs = [
-     bash gtk3 glib libxml2 gtkmm3 libgtop gdk-pixbuf gnome3.adwaita-icon-theme librsvg
+ 
