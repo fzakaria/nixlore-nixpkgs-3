@@ -1,38 +1,49 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixopsUnstable: Remove old unstable expression
-Date: Fri, 27 Mar 2020 23:57:03 +0000
-Message-ID: <83548.patch.c20042860068@nixpkgs.nixlore.dev>
-In-Reply-To: <83548@nixpkgs.nixlore.dev>
-References: <83548@nixpkgs.nixlore.dev>
+Subject: services.mysql.ensureUsers fails with No database selected
+Date: Sat, 28 Mar 2020 00:01:01 +0000
+Message-ID: <83549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83548/commits/c200428600683285d199974fe76f36460e9ccbca
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83549
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nixops/unstable.nix | 13 -------------
- 1 file changed, 13 deletions(-)
- delete mode 100644 pkgs/tools/package-management/nixops/unstable.nix
+I set 
 
-diff --git a/pkgs/tools/package-management/nixops/unstable.nix b/pkgs/tools/package-management/nixops/unstable.nix
-deleted file mode 100644
-index 94975807dea6..000000000000
---- a/pkgs/tools/package-management/nixops/unstable.nix
-+++ /dev/null
-@@ -1,13 +0,0 @@
--{ callPackage, fetchurl }:
--
--# To upgrade pick the hydra job of the nixops revision that you want to upgrade
--# to from: https://hydra.nixos.org/job/nixops/master/tarball
--# Then copy the URL to the tarball.
--
--callPackage ./generic.nix (rec {
--  version = "1.7pre2764_932bf43";
--  src = fetchurl {
--    url = "https://hydra.nixos.org/build/92372343/download/2/nixops-${version}.tar.bz2";
--    sha256 = "f35bf81bf2805473ea54248d0ee92d163d00a1992f3f75d17e8cf430db1f9919";
--  };
--})
+```nix
+{
+  services = {
+    mysql = {
+      enable = true;
+
+      ensureDatabases = [ "ostrov-tucnaku" ];
+      ensureUsers = [
+        { name = "ostrov-tucnaku"; ensurePermissions = { "`ostrov-tucnaku`.*" = "ALL PRIVILEGES"; }; }
+      ];
+    };
+  };
+}
+```
+
+but it causes the `mysql.service` to fail to start with:
+
+```
+Mar 28 00:48:43 azazel 1jay3f8bx2fir73rjb7rh3fgzdxca68a-mysql-setup[1001019]: ERROR 1046 (3D000) at line 2: No database selected
+Mar 28 00:48:43 azazel systemd[1]: mysql.service: Control process exited, code=exited, status=1/FAILURE
+```
+
+The relevant line in the generated script:
+
+```
+( echo "CREATE USER IF NOT EXISTS 'ostrov-tucnaku'@'localhost' IDENTIFIED WITH unix_socket;"
+  echo "GRANT ALL PRIVILEGES ON ostrov-tucnaku.* TO 'ostrov-tucnaku'@'localhost';"
+
+) | /nix/store/5fvrws00fc2mp6sgab8qqq4qwds67x8c-mariadb-server-10.3.22/bin/mysql -u root -N
+```
+
+I am running nixos-unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83549
