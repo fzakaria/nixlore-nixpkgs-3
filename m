@@ -1,61 +1,49 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] lz4: 1.9.1 -> 1.9.2 (PR #82437)
-Date: Sat, 28 Mar 2020 01:13:49 +0000
-Message-ID: <83556.patch.2dab4c10c426@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] retdec: fix build
+Date: Sat, 28 Mar 2020 01:13:50 +0000
+Message-ID: <83556.patch.13f4c4a0bfce@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/2dab4c10c426416c028f971a222b1169dcbf46c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/13f4c4a0bfce33964b797590af0f0b12fdb04fa3
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: https://nvd.nist.gov/vuln/detail/CVE-2019-17543
-Release notes: https://github.com/lz4/lz4/releases/tag/v1.9.2
+The build was broken by the gcc9 update. Pinning to gcc8 for now.
 
-(cherry picked from commit 18ac6ba903828b388c9cfb5bb80bd3fc8667c5ca)
+(cherry picked from commit e5642d405ee784d97ab031472e72824756b97bcc)
 ---
- pkgs/tools/compression/lz4/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ pkgs/development/tools/analysis/retdec/default.nix | 1 +
+ pkgs/top-level/all-packages.nix                    | 4 +++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 3ce0eac3fc5c..85f35bd3bfcc 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -4,23 +4,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lz4";
--  version = "1.9.1";
-+  version = "1.9.2";
+diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+index 475d1950bb2a..848dfca5ce6d 100644
+--- a/pkgs/development/tools/analysis/retdec/default.nix
++++ b/pkgs/development/tools/analysis/retdec/default.nix
+@@ -130,6 +130,7 @@ in stdenv.mkDerivation rec {
+   # itself and trying to build it. The build should fail and tell you which dependencies you have to upgrade to which versions.
+   # I've notified upstream about this problem here:
+   # https://github.com/avast-tl/retdec/issues/412
++  # gcc is pinned to gcc8 in all-packages.nix. That should probably be re-evaluated on update.
+   version = "3.2";
  
    src = fetchFromGitHub {
--    sha256 = "1l1caxrik1hqs40vj3bpv1pikw6b74cfazv5c0v6g48zpcbmshl0";
-+    sha256 = "0lpaypmk70ag2ks3kf2dl4ac3ba40n5kc1ainkp9wfjawz76mh61";
-     rev = "v${version}";
-     repo = pname;
-     owner = pname;
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 28053ce037d2..59d8f715282e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10505,7 +10505,9 @@ in
  
--  patches = [
--    # Fix detection of Darwin
--    (fetchpatch {
--      url = "https://github.com/lz4/lz4/commit/024216ef7394b6411eeaa5b52d0cec9953a44249.patch";
--      sha256 = "0j0j2pr6pkplxf083hlwl5q4cfp86q3wd8mc64bcfcr7ysc5pzl3";
--    })
--  ];
--
-   # TODO(@Ericson2314): Separate binaries and libraries
-   outputs = [ "out" "dev" ];
+   remake = callPackage ../development/tools/build-managers/remake { };
  
-@@ -65,7 +57,7 @@ stdenv.mkDerivation rec {
-       multiple GB/s per core, typically reaching RAM speed limits on
-       multi-core systems.
-     '';
--    homepage = https://lz4.github.io/lz4/;
-+    homepage = "https://lz4.github.io/lz4/";
-     license = with licenses; [ bsd2 gpl2Plus ];
-     platforms = platforms.all;
+-  retdec = callPackage ../development/tools/analysis/retdec { };
++  retdec = callPackage ../development/tools/analysis/retdec {
++    stdenv = gcc8Stdenv;
++  };
+   retdec-full = retdec.override {
+     withPEPatterns = true;
    };
