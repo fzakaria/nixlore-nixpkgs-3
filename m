@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.xfce: use 'XFCE' as the session name
-Date: Sat, 28 Mar 2020 22:29:41 +0000
-Message-ID: <83589.c605528091@nixpkgs.nixlore.dev>
-In-Reply-To: <83589@nixpkgs.nixlore.dev>
-References: <83589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2020-02-06 -> 2020-03-{24,27}
+Date: Sat, 28 Mar 2020 22:33:51 +0000
+Message-ID: <83600.rc399717599@nixpkgs.nixlore.dev>
+In-Reply-To: <83600.rc399716872@nixpkgs.nixlore.dev>
+References: <83600@nixpkgs.nixlore.dev> <83600.rc399716872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83589#issuecomment-605528091
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83600#discussion_r399717599
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wish I had more time to look into this issue, I believe it is particularly important.
+> diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+> @@ -697,6 +697,66 @@ auth required pam_succeed_if.so uid >= 1000 quiet
+> [...]
+> +        either <package>hydra-unstable</package> (latest <literal>master</literal> compiled
+> +        against <package>nixUnstable</package>) and <package>hydra-flakes</package> (latest
+> +        version with flake-support).
+> +        <warning>
+> +         <para>
+> +          If your <link linkend="opt-system.stateVersion">stateVersion</link> is set to
+> +          <literal>20.03</literal> or greater, <package>hydra-unstable</package> will be used
+> +          automatically! This will break your setup if you didn't to the migration.
 
-cc @hedning @jtojnar ?
+fixed, thanks!
