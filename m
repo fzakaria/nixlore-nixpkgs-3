@@ -1,60 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] gnome3.gnome-initial-setup: 3.34.3 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:08 +0000
-Message-ID: <83618.patch.517bef686464@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] gnome3.gnome-session: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:09 +0000
+Message-ID: <83618.patch.bb2efb092030@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/517bef68646411d4514967b0b23cef4437d76e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/bb2efb0920304805d5305c7b121220191b4209ec
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now depends on malcontent for initial parental control setup
 ---
- .../desktops/gnome-3/core/gnome-initial-setup/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-session/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-index 47d06ddac310..b19acb0b9120 100644
---- a/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-initial-setup/default.nix
-@@ -32,15 +32,16 @@
- , tzdata
- , yelp
- , libgnomekbd
-+, malcontent
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-session/default.nix b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+index 3df78b88090f..03a56db3ed94 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-session/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-session/default.nix
+@@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-initial-setup";
--  version = "3.34.3";
+   pname = "gnome-session";
+-  version = "3.34.2";
 +  version = "3.36.0";
  
+   outputs = ["out" "sessions"];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1dc87mcvr7vdhfx4q0c44q37lf7ls2qvnc34dm66802qssrcxy9k";
-+    sha256 = "08di7n26qhjfr0p1dvya2xfqwx37k8xbya97a8ccz3j0fzw0my4a";
+     url = "mirror://gnome/sources/gnome-session/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1qgqp97f8k2zi2ydvhds14zsjzfj7cv521r6wx5sw0qacn0p7dwb";
++    sha256 = "0ymvf1bap35348rpjqp63qwnwnnawdwi4snch95zc4n832w3hjym";
    };
  
-   nativeBuildInputs = [
-@@ -74,6 +75,7 @@ stdenv.mkDerivation rec {
-     polkit
-     webkitgtk
-     libnma
-+    malcontent
-   ];
- 
    patches = [
-@@ -85,9 +87,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   mesonFlags = [
--    "-Dregion-page=true"
-     "-Dcheese=disabled"
--    "-Dsoftware-sources=disabled"
-     "-Dibus=disabled"
-     "-Dvendor-conf-file=${./vendor.conf}"
-   ];
