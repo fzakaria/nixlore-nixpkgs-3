@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] connman: 1.37 -> 1.38
-Date: Sat, 28 Mar 2020 09:31:18 +0000
-Message-ID: <83473.c605419045@nixpkgs.nixlore.dev>
-In-Reply-To: <83473@nixpkgs.nixlore.dev>
-References: <83473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/release-combined.nix: fix tested/supportedSystems (master version of #82886)
+Date: Sat, 28 Mar 2020 09:36:14 +0000
+Message-ID: <83249.c605419758@nixpkgs.nixlore.dev>
+In-Reply-To: <83249@nixpkgs.nixlore.dev>
+References: <83249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83473#issuecomment-605419045
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83249#issuecomment-605419758
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's definitely a good idea @romildo . I created an option for the package and I think it works - tested with my own `nixos-config`. I've added some TODOs regarding network-manager+connman, see last commit. BTW This my first contribution to nixos' modules :).
+> My assumption was that @edolstra cut the dependency on other platforms intentionally in 2de3caf, but the commit doesn't explicitly comment on that point (say, some reasons)
+
+We can still do that if we want, I just wanted to get to a base version that is close to the original and allows to easily select tests that only run on aarch64. I decided to keep everything that could possibly work on aarch64 (BIOS tests definitely won't) since it was the easiest criteria.
