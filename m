@@ -1,23 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/hibernate: disable for platforms other than x86_64
-Date: Sat, 28 Mar 2020 05:37:22 +0000
-Message-ID: <83425.rc399623153@nixpkgs.nixlore.dev>
-In-Reply-To: <83425.patch.d85fb2841450@nixpkgs.nixlore.dev>
-References: <83425@nixpkgs.nixlore.dev> <83425.patch.d85fb2841450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixiecore: init
+Date: Sat, 28 Mar 2020 05:41:51 +0000
+Message-ID: <83406.rc399623542@nixpkgs.nixlore.dev>
+In-Reply-To: <83406.rc399618991@nixpkgs.nixlore.dev>
+References: <83406@nixpkgs.nixlore.dev> <83406.rc399618991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83425#discussion_r399623153
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#discussion_r399623542
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -120,7 +120,7 @@ in
->    handbrake = handleTestOn ["x86_64-linux"] ./handbrake.nix {};
->    haproxy = handleTest ./haproxy.nix {};
->    hardened = handleTest ./hardened.nix {};
-> -  hibernate = handleTest ./hibernate.nix {};
-> +  hibernate = handleTestOn ["x86_64-linux"] ./hibernate.nix {};
+> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Log more things that aren't directly related to booting a recognized client";
+> +      };
+> +
+> +      dhcpNoBind = mkOption {
+> +        type = types.bool;
+> +        default = false;
 
-could you comment with some sort of reference why it is only on x86_64-linux?
+I'm not familiar with listening without binding nor capabilities. Any ideas @danderson ?
