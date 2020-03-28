@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] gnome3.nautilus: 3.34.2 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:53 +0000
-Message-ID: <83618.patch.6f11a9c0e032@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] gnome3.evolution: 3.34.4 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:54 +0000
+Message-ID: <83618.patch.cfae7524e70c@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/6f11a9c0e0321bb057ad2245b44c287872513c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/cfae7524e70c2fd7e620c40f634161fb330ce1b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/nautilus/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/apps/evolution/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
-index e55bf19f5288..e4eb8988c9f4 100644
---- a/pkgs/desktops/gnome-3/core/nautilus/default.nix
-+++ b/pkgs/desktops/gnome-3/core/nautilus/default.nix
-@@ -32,11 +32,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/evolution/default.nix b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+index 60c7fc3872bf..4b4262a8f40e 100644
+--- a/pkgs/desktops/gnome-3/apps/evolution/default.nix
++++ b/pkgs/desktops/gnome-3/apps/evolution/default.nix
+@@ -43,11 +43,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "nautilus";
--  version = "3.34.2";
+   pname = "evolution";
+-  version = "3.34.4";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "19zqwq4qyyncc5wq3xls0f7rsavnw741k336p2h7kx35p4kf41mv";
-+    sha256 = "1pynxxcpk4idp4fmsdgv5qwvaw0l93r68b5pks372fhjff4qcjr6";
+     url = "mirror://gnome/sources/evolution/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "136vpaq94ymyn8pf3a3z1w45xlk1xbvwjdnzasq0d7iwbac0jwks";
++    sha256 = "0ylqvg52s6vc9xmyizcv3im66ra8xixzrfgn7hsmp12fg47na5vj";
    };
  
    nativeBuildInputs = [
