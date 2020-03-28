@@ -1,15 +1,24 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlassian-confluence: 7.2.1 -> 7.3.4
-Date: Sat, 28 Mar 2020 09:29:04 +0000
-Message-ID: <82499.merged.1585387744@nixpkgs.nixlore.dev>
-In-Reply-To: <82499@nixpkgs.nixlore.dev>
-References: <82499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/atlassian-jira: Drop postgres requirement and fix capitalization
+Date: Sat, 28 Mar 2020 10:05:07 +0000
+Message-ID: <82486.rc399644397@nixpkgs.nixlore.dev>
+In-Reply-To: <82486.patch.5f26f5cb0c43@nixpkgs.nixlore.dev>
+References: <82486@nixpkgs.nixlore.dev> <82486.patch.5f26f5cb0c43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82486#discussion_r399644397
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c273c38bad6ad9d7a5c1193a7b9a61ddcc4099d1.
+> diff --git a/nixos/modules/services/web-apps/atlassian/jira.nix b/nixos/modules/services/web-apps/atlassian/jira.nix
+> @@ -170,7 +170,6 @@ in
+>        description = "Atlassian Jira";
+>  
+>        wantedBy = [ "multi-user.target" ];
+> -      requires = [ "postgresql.service" ];
+
+```
+       requires = mkIf cfg.services.postgresql.enable [ "postgresql.service" ];
+```
