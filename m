@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resolv_wrapper: 1.1.5 -> 1.1.6
-Date: Sat, 28 Mar 2020 09:18:21 +0000
-Message-ID: <83578.patch.0ea9039b70ef@nixpkgs.nixlore.dev>
-In-Reply-To: <83578@nixpkgs.nixlore.dev>
-References: <83578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wolf-spectrum: init at 1.0.0
+Date: Sat, 28 Mar 2020 09:23:43 +0000
+Message-ID: <83579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83578/commits/0ea9039b70ef77fee0c0acce0d8980ef3faa2795
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/resolv_wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for @mrVanDalo as this is only copy-paste from here: https://git.ingolf-wagner.de/palo/nixos-config/src/master/pkgs/wolf-spectrum/default.nix
 
-diff --git a/pkgs/development/libraries/resolv_wrapper/default.nix b/pkgs/development/libraries/resolv_wrapper/default.nix
-index e221c82edeca..168b82eec160 100644
---- a/pkgs/development/libraries/resolv_wrapper/default.nix
-+++ b/pkgs/development/libraries/resolv_wrapper/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, cmake, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "resolv_wrapper-1.1.5";
-+  name = "resolv_wrapper-1.1.6";
- 
-   src = fetchurl {
-     url = "mirror://samba/cwrap/${name}.tar.gz";
--    sha256 = "0v5hw5ipq2rrpraf4ck4r9w9xihmgwzkpf5wgppz7gc52fmgv2g9";
-+    sha256 = "13k76l4s0v032xyyaf19qw6p4qc81ybx1wynkz2pzjhiljazsdpa";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83579
+base-commit: 26187c65b637c2ee2a27674a5585af8106878736
