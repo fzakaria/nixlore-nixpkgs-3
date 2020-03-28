@@ -1,38 +1,57 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] gnome3.eog: 3.34.2 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:50 +0000
-Message-ID: <83618.patch.8f65ef2d8a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] gnome3.gnome-desktop: 3.34.4 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:51 +0000
+Message-ID: <83618.patch.e979d5f7b9d6@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/8f65ef2d8a4409d811b79a3b74965f70e64ab071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/e979d5f7b9d6c99ef7be4489291d89b75356f848
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/eog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/core/gnome-desktop/default.nix         | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/eog/default.nix b/pkgs/desktops/gnome-3/core/eog/default.nix
-index 80ef1f4659f1..8e23c6ff1658 100644
---- a/pkgs/desktops/gnome-3/core/eog/default.nix
-+++ b/pkgs/desktops/gnome-3/core/eog/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index 1750f5a9eedd..148b550db19d 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -1,16 +1,16 @@
+-{ stdenv, fetchurl, fetchpatch, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
++{ stdenv, fetchurl, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
+ , gettext, libxml2, xkeyboard_config, isocodes, meson, wayland
+ , libseccomp, systemd, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
  
- let
-   pname = "eog";
--  version = "3.34.2";
+ stdenv.mkDerivation rec {
+   pname = "gnome-desktop";
+-  version = "3.34.4";
 +  version = "3.36.0";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1lx96nn8q61ajk2m5454s9b5v5wyn7jbz2sf3k1irv8waiq0aavg";
-+    sha256 = "0gnfpjp3ldvcij557dga4skj4ykb2idkyif7n1d758x42z2hh0s0";
+     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1g0cvsx0gk65kfa91knkqg7l2isrnlpvqwjbzpr3a5f2girp4gn5";
++    sha256 = "05awmswzd4qa0vg23np0s7z6qks73j3sfj71y8azpvyxricw612b";
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig gettext itstool wrapGAppsHook libxml2 gobject-introspection python3 ];
+   nativeBuildInputs = [
+@@ -30,14 +30,6 @@ stdenv.mkDerivation rec {
+       bubblewrap_bin = "${bubblewrap}/bin/bwrap";
+       inherit (builtins) storeDir;
+     })
+-
+-    # honor $XKB_CONFIG_ROOT
+-    # addresses #76590: services.xserver.extraLayouts aren't honored by GNOME3
+-    # NOTE: should be merged upstream in 3.36.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gnome-desktop/commit/450446b5353e8231edded4d5b5db90a67a9fa9b7.diff";
+-      sha256 = "07y989x7mbgn3rsm2qfdi8qkkc8i60k28hw87l744nlkydn78kq5";
+-    })
+   ];
+ 
+   mesonFlags = [
