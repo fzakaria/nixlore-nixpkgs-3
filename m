@@ -1,15 +1,15 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: check-meta.nix doesn't work with insecure packages
-Date: Sat, 28 Mar 2020 14:43:22 +0000
-Message-ID: <73737.c605456545@nixpkgs.nixlore.dev>
-In-Reply-To: <73737@nixpkgs.nixlore.dev>
-References: <73737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Pantheon use mutter334
+Date: Sat, 28 Mar 2020 23:55:51 +0000
+Message-ID: <73906.c605535266@nixpkgs.nixlore.dev>
+In-Reply-To: <73906@nixpkgs.nixlore.dev>
+References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73737#issuecomment-605456545
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#issuecomment-605535266
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Should this be closed? The commit message of e1e3df423ae9ad52520c681004f9045873ea55f4 seems like it, but doesn't use one of Githubs key words.
+Hmm, they've ported everything to 3.36 too. This is looking good.
