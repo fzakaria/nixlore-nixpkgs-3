@@ -1,36 +1,52 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] gnome3.gnome-boxes: 3.34.3 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:58 +0000
-Message-ID: <83618.patch.3fb38ff428b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] gnome3.gnome-calendar: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:59 +0000
+Message-ID: <83618.patch.a4871194415f@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/3fb38ff428b079f0ad725fc1ffe1bb9c6a53f879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/a4871194415fdfdb320dfab3ab6b6174a3e348d3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now supports libhandy
 ---
- pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-index 4b76679f9eee..c211687a637d 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
-@@ -51,11 +51,11 @@
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+index b00045cf9e9e..db32efc62ea4 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-calendar/default.nix
+@@ -1,16 +1,16 @@
+ { stdenv, fetchurl, meson, ninja, pkgconfig, wrapGAppsHook, libdazzle, libgweather, geoclue2, geocode-glib, python3
+ , gettext, libxml2, gnome3, gtk3, evolution-data-server, libsoup
+-, glib, gnome-online-accounts, gsettings-desktop-schemas }:
++, glib, gnome-online-accounts, gsettings-desktop-schemas, libhandy }:
  
- stdenv.mkDerivation rec {
-   pname = "gnome-boxes";
--  version = "3.34.4";
+ let
+   pname = "gnome-calendar";
+-  version = "3.34.2";
 +  version = "3.36.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-boxes/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1bqrl36nngbd8jpj31ipnywg2k0rg2j3bcgnyvn8r86ysh1gnm0f";
-+    sha256 = "0saxz2mwp7y348izzgp7mmp6vnv5zi57x5rbsyag8s7pd7yp211n";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1bnmd191044zn2kr6f5vg7sm5q59qf7z652awll1f7s6ahijr8rw";
++    sha256 = "1cxy4qf83s8w1ys94rcc4ksf7ywi0hkkpfs0szkkip2v8g3j6kq2";
    };
  
-   doCheck = true;
+   passthru = {
+@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson ninja pkgconfig gettext libxml2 wrapGAppsHook python3 ];
+   buildInputs = [
+     gtk3 evolution-data-server libsoup glib gnome-online-accounts libdazzle libgweather geoclue2 geocode-glib
+-    gsettings-desktop-schemas gnome3.adwaita-icon-theme
++    gsettings-desktop-schemas gnome3.adwaita-icon-theme libhandy
+   ];
+ 
+   postPatch = ''
