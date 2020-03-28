@@ -1,15 +1,23 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove torch and related packages
-Date: Sat, 28 Mar 2020 02:30:25 +0000
-Message-ID: <83568.c605382689@nixpkgs.nixlore.dev>
-In-Reply-To: <83568@nixpkgs.nixlore.dev>
-References: <83568@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2020 02:35:56 +0000
+Message-ID: <83568.rc399608616@nixpkgs.nixlore.dev>
+In-Reply-To: <83568.patch.698ec44e741e@nixpkgs.nixlore.dev>
+References: <83568@nixpkgs.nixlore.dev> <83568.patch.698ec44e741e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83568#issuecomment-605382689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83568#discussion_r399608616
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23714,7 +23699,7 @@ in
+>    multimc = libsForQt5.callPackage ../games/multimc { };
+>  
+>    inherit (callPackages ../games/minetest {
+> -	inherit (darwin) libiconv;
+> +    inherit (darwin) libiconv;
+
+Unrelated change, my `emacs` replaced the tab character someone inserted into this file with the correct number of spaces.
