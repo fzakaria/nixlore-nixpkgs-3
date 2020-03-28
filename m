@@ -1,25 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.qdarkstyle: 2.8 -> 2.8.1
-Date: Sat, 28 Mar 2020 23:23:24 +0000
-Message-ID: <83569.r383358250@nixpkgs.nixlore.dev>
-In-Reply-To: <83569@nixpkgs.nixlore.dev>
-References: <83569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.roku: init at v4.1
+Date: Sat, 28 Mar 2020 23:24:47 +0000
+Message-ID: <83582.rc399721735@nixpkgs.nixlore.dev>
+In-Reply-To: <83582.patch.53dc9d67513e@nixpkgs.nixlore.dev>
+References: <83582@nixpkgs.nixlore.dev> <83582.patch.53dc9d67513e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83569#pullrequestreview-383358250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83582#discussion_r399721735
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/roku/default.nix b/pkgs/development/python-modules/roku/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "python-roku";
+> +    rev = "v${version}";
+> +    sha256 = "09mq59kjll7gj1srw4qc921ncsm7cld95sbz5v3p2bwmgckpqza7";
+> +  };
+> +
+> +  buildInputs = [ requests ];
+> +
+> +  doCheck = true;
 
-LGTM
-
+default with buildPythonPAckage
+```suggestion
 ```
-https://github.com/NixOS/nixpkgs/pull/83569
-8 package built:
-electron-cash electrum python27Packages.qdarkstyle python37Packages.qdarkstyle spyder python37Packages.stytra python38Packages.qdarkstyle python38Packages.stytra
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
