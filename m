@@ -1,50 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] gnome3.gnome-terminal: 3.34.2 -> 3.36.0.1
-Date: Sat, 28 Mar 2020 20:18:12 +0000
-Message-ID: <83618.patch.b8b8e02d11f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] gnome3.simple-scan: 3.34.4 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:13 +0000
+Message-ID: <83618.patch.aa9906ae67c0@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/b8b8e02d11f1b45e0983be04c6ce453a52a72c1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/aa9906ae67c022acd34fa002a9d959f5a8a59ff8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace intltool with gettext
 ---
- pkgs/desktops/gnome-3/core/gnome-terminal/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/core/simple-scan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-index 31f125e9720e..4a1672576031 100644
---- a/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-terminal/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchurl, pkgconfig, libxml2, gnome3, dconf, nautilus
--, gtk3, gsettings-desktop-schemas, vte, intltool, which, libuuid, vala
-+, gtk3, gsettings-desktop-schemas, vte, gettext, which, libuuid, vala
- , desktop-file-utils, itstool, wrapGAppsHook, glib, pcre2 }:
+diff --git a/pkgs/desktops/gnome-3/core/simple-scan/default.nix b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+index 9b28ca7cf919..eb4b70552317 100644
+--- a/pkgs/desktops/gnome-3/core/simple-scan/default.nix
++++ b/pkgs/desktops/gnome-3/core/simple-scan/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-terminal";
--  version = "3.34.2";
-+  version = "3.36.0.1";
+   pname = "simple-scan";
+-  version = "3.34.4";
++  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-terminal/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0gc004f9b5k94gkdanmqjz3wqgnpny0l3nqm8zd19h4f0ps27mrv";
-+    sha256 = "1qj0zggig6iwahjvj9wcqpf9xj6aw6ar5pgnmrhbhc90cb7c2ccb";
+     url = "mirror://gnome/sources/simple-scan/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0xvy672zyl6jsdlnxma8nc2aqsx9k92jhp6wfxs0msj9ppp1nd3z";
++    sha256 = "198l3yhqhb2wzfdcgi8fzbwycr0njn44583dazz6wy1gqbiqnzgm";
    };
  
    buildInputs = [
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
--    pkgconfig intltool itstool which libxml2
-+    pkgconfig gettext itstool which libxml2
-     vala desktop-file-utils wrapGAppsHook pcre2
-   ];
- 
