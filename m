@@ -1,19 +1,21 @@
-From: "rossabaker" <rossabaker@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
-Date: Sat, 21 Mar 2020 15:55:29 +0000
-Message-ID: <73532.c602063926@nixpkgs.nixlore.dev>
-In-Reply-To: <73532@nixpkgs.nixlore.dev>
-References: <73532@nixpkgs.nixlore.dev>
+Subject: Re: passff-host: incorrect location for Firefox native messaging host manifest
+Date: Sat, 28 Mar 2020 09:29:25 +0000
+Message-ID: <73090.c605418869@nixpkgs.nixlore.dev>
+In-Reply-To: <73090@nixpkgs.nixlore.dev>
+References: <73090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-602063926
-X-GitHub-Login: rossabaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73090#issuecomment-605418869
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying again, on zoom 3.5.361976.0301 from nixpkgs a2e06fc3423c4be53181b15c28dfbe0bcf67dd73, I can set `embeddedBrowserForSSOLogin=false` in ~/.config/zoomus.conf and sign in through Chrome. The xdg-open dialog pops up in Chrome, but the Zoom window continues to spin on "Connecting..."
+I'm also running into this issue. Installing with `nix-env` did not appear to change anything. I don't understand how the wiring between firefox wrapper and passff-host works, and how Firefox is supposed to discover the manifest file by finding one of these paths:
 
-I can then kill zoom, and run `xdg-open $ZOOMMTG`, where $ZOOMMTG is the zoommtg:// URI from the "Launch Zoom" button in the browser.  
-
-xdg-open through the browser works when following calendar invites to join meetings, but not yet on this.  But I can successfully sign in now, with those workarounds.
+```
+/nix/store/[...]-passff-host-1.2.1/share/passff-host/passff.json
+/nix/store/[...]-passff-host-1.2.1/lib/mozilla/native-messaging-hosts/passff.json
+/nix/store/[...]-user-environment/lib/mozilla/native-messaging-hosts/passff.json
+```
