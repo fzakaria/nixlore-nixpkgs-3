@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psc-package: Stop using haskellPackages to build
-Date: Fri, 27 Mar 2020 22:13:18 +0000
-Message-ID: <82964.c605336966@nixpkgs.nixlore.dev>
-In-Reply-To: <82964@nixpkgs.nixlore.dev>
-References: <82964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim-plugins: Add --debug flag to update.py.
+Date: Sat, 28 Mar 2020 01:02:04 +0000
+Message-ID: <83008.c605371783@nixpkgs.nixlore.dev>
+In-Reply-To: <83008@nixpkgs.nixlore.dev>
+References: <83008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82964#issuecomment-605336966
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83008#issuecomment-605371783
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@teto You're right. I was under the impression that pdb wouldn't work but it does.
 
-https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/135
+I'd be fine with eliminating `--debug`/`--sync` altogether and just having a `--proc` option taking an integer. Any objections? @Mic92 @rvolosatovs
