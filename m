@@ -1,59 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] gnome3.gedit: 3.34.1 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:57 +0000
-Message-ID: <83618.patch.545e2891a71f@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] gnome3.gnome-boxes: 3.34.3 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:58 +0000
+Message-ID: <83618.patch.3fb38ff428b0@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/545e2891a71fedbf03a72cd0b0956b936e7e3e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/3fb38ff428b079f0ad725fc1ffe1bb9c6a53f879
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- No longer depends on libxml
-- tepl is a new dependency  (which should probably propagate amtk)
 ---
- pkgs/desktops/gnome-3/apps/gedit/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gedit/default.nix b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-index 6ea04910d230..206edb41224d 100644
---- a/pkgs/desktops/gnome-3/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gedit/default.nix
-@@ -1,20 +1,21 @@
- { stdenv, meson, fetchurl, python3
- , pkgconfig, gtk3, glib, adwaita-icon-theme
- , libpeas, gtksourceview4, gsettings-desktop-schemas
--, wrapGAppsHook, ninja, libsoup, libxml2
--, gnome3, gspell, perl, itstool, desktop-file-utils }:
-+, wrapGAppsHook, ninja, libsoup, tepl
-+, gnome3, gspell, perl, itstool, desktop-file-utils
-+}:
+diff --git a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+index 4b76679f9eee..c211687a637d 100644
+--- a/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome-3/apps/gnome-boxes/default.nix
+@@ -51,11 +51,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "3.34.1";
+   pname = "gnome-boxes";
+-  version = "3.34.4";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gedit/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1inm50sdfw63by1lf4f1swb59mpyxlly0g5rdg99j5l3357fzygb";
-+    sha256 = "0dclapyghbkg15cjcf6nljcyy4980ipjw1m3mbqpmnz9lh9dv0y9";
+     url = "mirror://gnome/sources/gnome-boxes/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1bqrl36nngbd8jpj31ipnywg2k0rg2j3bcgnyvn8r86ysh1gnm0f";
++    sha256 = "0saxz2mwp7y348izzgp7mmp6vnv5zi57x5rbsyag8s7pd7yp211n";
    };
  
-   nativeBuildInputs = [
--    pkgconfig wrapGAppsHook meson ninja libxml2
-+    pkgconfig wrapGAppsHook meson ninja
-     python3 perl itstool desktop-file-utils
-   ];
- 
-@@ -23,6 +24,7 @@ stdenv.mkDerivation rec {
-     adwaita-icon-theme libsoup
-     libpeas gtksourceview4
-     gsettings-desktop-schemas gspell
-+    tepl
-   ];
- 
-   postPatch = ''
+   doCheck = true;
