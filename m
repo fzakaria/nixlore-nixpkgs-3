@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synthv1: 0.9.12 -> 0.9.13
-Date: Sat, 28 Mar 2020 13:21:38 +0000
-Message-ID: <83591.patch.57381670c694@nixpkgs.nixlore.dev>
-In-Reply-To: <83591@nixpkgs.nixlore.dev>
-References: <83591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] OCaml: default to version 4.09
+Date: Sat, 28 Mar 2020 13:21:44 +0000
+Message-ID: <83592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83591/commits/57381670c694b22a0a3034e540e7f09afd7b01a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83592
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/synthv1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/synthv1/default.nix b/pkgs/applications/audio/synthv1/default.nix
-index f58166a59846..6339dad7f378 100644
---- a/pkgs/applications/audio/synthv1/default.nix
-+++ b/pkgs/applications/audio/synthv1/default.nix
-@@ -2,11 +2,11 @@
- 
- mkDerivation rec {
-   pname = "synthv1";
--  version = "0.9.12";
-+  version = "0.9.13";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/synthv1/${pname}-${version}.tar.gz";
--    sha256 = "1amxrl1cqwgncw5437r572frgf6xhss3cfpbgh178i8phlq1q731";
-+    sha256 = "0bb48myvgvqcibwm68qhd4852pjr2g19rasf059a799d1hzgfq3l";
-   };
- 
-   buildInputs = [ qtbase qttools libjack2 alsaLib liblo lv2 ];
-@@ -15,7 +15,7 @@ mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "An old-school 4-oscillator subtractive polyphonic synthesizer with stereo fx";
--    homepage = https://synthv1.sourceforge.io/;
-+    homepage = "https://synthv1.sourceforge.io/";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.goibhniu ];
+nixpkgs is ready for 4.09
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83592
+base-commit: 06313ad0c459da04e6b383865ee2f153c7fef249
