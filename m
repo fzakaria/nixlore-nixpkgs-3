@@ -1,36 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] gnome3.gnome-backgrounds: 3.34.0 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:25 +0000
-Message-ID: <83618.patch.db135b50026c@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] gnome3.gsettings-desktop-schemas: 3.34.0 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:26 +0000
+Message-ID: <83618.patch.03974fb0429e@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/db135b50026c83c5d6abb106ea2b6882a7cccd96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/03974fb0429e095704f04363c5350ea9c8343632
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix | 4 ++--
+ .../libraries/gsettings-desktop-schemas/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-index 4b91b3219bed..518b86adf7f9 100644
---- a/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-backgrounds/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+index 4ef923a24a0e..a23027946a49 100644
+--- a/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
++++ b/pkgs/development/libraries/gsettings-desktop-schemas/default.nix
+@@ -7,11 +7,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-backgrounds";
+   pname = "gsettings-desktop-schemas";
 -  version = "3.34.0";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-backgrounds/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0zxlwy55fz7i582hch2wnj8zy1kzikssgaix0l2y41ccp5nzpdy2";
-+    sha256 = "02xvfwfi3133mjljl731z2hj9hfmjas3a1jl4fxmy24xrzj83jxq";
+     url = "mirror://gnome/sources/gsettings-desktop-schemas/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1bayr76aylawf2fhyjhv9zgk4kpv7ivrrmd80khb0h3h1wk092r8";
++    sha256 = "19hfjqzddkmvxg80v23xpbd1my2pzjalx3d56d2k4dk5521vcjkn";
    };
  
    passthru = {
