@@ -1,47 +1,48 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] gnome3.gnome-software: 3.34.2 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:10 +0000
-Message-ID: <83618.patch.59816457b622@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] gnome3.gnome-system-monitor: 3.32.1 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:18:11 +0000
+Message-ID: <83618.patch.0f52daa0ea32@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/59816457b6222ae4ed0ef3c41c5b32a026a2e60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/0f52daa0ea32939d30434be44a2443acf948f68d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Parental controls is now enabled by default, turn it off for now as we
-haven't packaged `malcontent`.
+polkit no longer required.
 ---
- pkgs/desktops/gnome-3/core/gnome-software/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../desktops/gnome-3/core/gnome-system-monitor/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-index 051f0e4b432f..26debc798f7c 100644
---- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-@@ -11,11 +11,11 @@ in
+diff --git a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+index a9f8367a5484..8b26a2a2d6d3 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-system-monitor/default.nix
+@@ -1,21 +1,20 @@
+-{ stdenv, gettext, fetchurl, pkgconfig, gtkmm3, libxml2, polkit
++{ stdenv, gettext, fetchurl, pkgconfig, gtkmm3, libxml2
+ , bash, gtk3, glib, wrapGAppsHook, meson, ninja, python3
+ , gsettings-desktop-schemas, itstool, gnome3, librsvg, gdk-pixbuf, libgtop, systemd }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-software";
--  version = "3.34.2";
+   pname = "gnome-system-monitor";
+-  version = "3.32.1";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-software/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1zhi6zkphq0wfm9z2d1rp1ym8x52c7as4r8h2nrcd34mmv02xnm7";
-+    sha256 = "0b5b1k0a531c2jyf4g59dw7lblga8xrba38mzfdl57dnknbvbafs";
+     url = "mirror://gnome/sources/gnome-system-monitor/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1wd43qdgjav6xamq5z5cy8fri5zr01jga3plc9w95gcia0rk3ha8";
++    sha256 = "1gipjaw708lv1zj1c9g09x4h4226kawam2kzdhdd6zjkzfghp9s0";
    };
  
-   patches = [
-@@ -42,6 +42,8 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "-Dubuntu_reviews=false"
-     "-Dgudev=false"
-+    # FIXME: package malcontent parental controls
-+    "-Dmalcontent=false"
-   ] ++ stdenv.lib.optionals (!withFwupd) [
-     "-Dfwupd=false"
+   doCheck = true;
+ 
+   nativeBuildInputs = [
+     pkgconfig gettext itstool wrapGAppsHook meson ninja python3
+-    polkit # for ITS file
    ];
+   buildInputs = [
+     bash gtk3 glib libxml2 gtkmm3 libgtop gdk-pixbuf gnome3.adwaita-icon-theme librsvg
