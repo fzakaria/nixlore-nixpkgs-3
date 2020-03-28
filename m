@@ -1,57 +1,31 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] gnome3.gnome-desktop: 3.34.4 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:51 +0000
-Message-ID: <83618.patch.e979d5f7b9d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/gnome-keyring: add portals
+Date: Sat, 28 Mar 2020 20:17:52 +0000
+Message-ID: <83618.patch.7ec546bc25b0@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/e979d5f7b9d6c99ef7be4489291d89b75356f848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/7ec546bc25b0d564c69e9d6ec16c9d982c000bc3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/core/gnome-desktop/default.nix         | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ nixos/modules/services/desktops/gnome3/gnome-keyring.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-index 1750f5a9eedd..148b550db19d 100644
---- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
-@@ -1,16 +1,16 @@
--{ stdenv, fetchurl, fetchpatch, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
-+{ stdenv, fetchurl, substituteAll, pkgconfig, libxslt, ninja, libX11, gnome3, gtk3, glib
- , gettext, libxml2, xkeyboard_config, isocodes, meson, wayland
- , libseccomp, systemd, bubblewrap, gobject-introspection, gtk-doc, docbook_xsl, gsettings-desktop-schemas }:
+diff --git a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
+index db60445ef773..bf03a7aa78fc 100644
+--- a/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
++++ b/nixos/modules/services/desktops/gnome3/gnome-keyring.nix
+@@ -35,6 +35,8 @@ with lib;
  
- stdenv.mkDerivation rec {
-   pname = "gnome-desktop";
--  version = "3.34.4";
-+  version = "3.36.0";
+     services.dbus.packages = [ pkgs.gnome3.gnome-keyring pkgs.gcr ];
  
-   outputs = [ "out" "dev" "devdoc" ];
++    xdg.portal.extraPortals = [ pkgs.gnome3.gnome-keyring ];
++
+     security.pam.services.login.enableGnomeKeyring = true;
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1g0cvsx0gk65kfa91knkqg7l2isrnlpvqwjbzpr3a5f2girp4gn5";
-+    sha256 = "05awmswzd4qa0vg23np0s7z6qks73j3sfj71y8azpvyxricw612b";
-   };
- 
-   nativeBuildInputs = [
-@@ -30,14 +30,6 @@ stdenv.mkDerivation rec {
-       bubblewrap_bin = "${bubblewrap}/bin/bwrap";
-       inherit (builtins) storeDir;
-     })
--
--    # honor $XKB_CONFIG_ROOT
--    # addresses #76590: services.xserver.extraLayouts aren't honored by GNOME3
--    # NOTE: should be merged upstream in 3.36.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-desktop/commit/450446b5353e8231edded4d5b5db90a67a9fa9b7.diff";
--      sha256 = "07y989x7mbgn3rsm2qfdi8qkkc8i60k28hw87l744nlkydn78kq5";
--    })
-   ];
- 
-   mesonFlags = [
+     security.wrappers.gnome-keyring-daemon = {
