@@ -1,27 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.alarmdecoder: init at v1.13.9
-Date: Sat, 28 Mar 2020 12:01:59 +0000
-Message-ID: <83583.rc399654574@nixpkgs.nixlore.dev>
-In-Reply-To: <83583.rc399651904@nixpkgs.nixlore.dev>
-References: <83583@nixpkgs.nixlore.dev> <83583.rc399651904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron-cash: 4.0.11 -> 4.0.14
+Date: Sat, 28 Mar 2020 12:18:49 +0000
+Message-ID: <83587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83583#discussion_r399654574
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83587
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/alarmdecoder/default.nix b/pkgs/development/python-modules/alarmdecoder/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "alarmdecoder";
-> +    rev = version;
-> +    sha256 = "0plr2h1qn4ryawbaxf29cfna4wailghhaqy1jcm9kxq6q7b9xqqy";
-> +  };
-> +
-> +  buildInputs = [ pyserial pyftdi pyusb pyopenssl ];
-> +
-> +  doCheck = true;
+###### Motivation for this change
 
-Otherwise you an also skip the tests on python3 using `nosetests --exclude`.
+Upgrade Electron Cash wallet:
+
+- Bump the version number.
+- Add an optional library to path so that elliptic curve cryptography is more efficient.
+- Add a new dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83587
+base-commit: d4f08ee3835bb741018bd049bdc42888982066db
