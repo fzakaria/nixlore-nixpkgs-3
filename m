@@ -1,39 +1,33 @@
-From: "Lily Ballard" <lilyball@twitch.tv>
+From: "Lily Ballard" <lily@sb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] psc-package: Adopt new installShellCompletion syntax
-Date: Sat, 28 Mar 2020 22:57:31 +0000
-Message-ID: <83630.patch.722cc888654f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Fix doc comment for installManPage
+Date: Sat, 28 Mar 2020 22:57:32 +0000
+Message-ID: <83630.patch.866a7de409e4@nixpkgs.nixlore.dev>
 In-Reply-To: <83630@nixpkgs.nixlore.dev>
 References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630/commits/722cc888654fca532118f9cca6d05960bdeba5c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630/commits/866a7de409e43bf36eedb35f90d3144099514563
 X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/purescript/psc-package/default.nix       | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/build-support/setup-hooks/install-shell-files.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/purescript/psc-package/default.nix b/pkgs/development/compilers/purescript/psc-package/default.nix
-index 0bebd5d2f50d..88f7adce5a1a 100644
---- a/pkgs/development/compilers/purescript/psc-package/default.nix
-+++ b/pkgs/development/compilers/purescript/psc-package/default.nix
-@@ -44,12 +44,10 @@ stdenv.mkDerivation rec {
-   '' + ''
-     chmod u-w $PSC_PACKAGE
- 
--    $PSC_PACKAGE --bash-completion-script $PSC_PACKAGE > psc-package.bash
--    $PSC_PACKAGE --fish-completion-script $PSC_PACKAGE > psc-package.fish
--    $PSC_PACKAGE --zsh-completion-script $PSC_PACKAGE > _psc-package
--    installShellCompletion \
--      psc-package.{bash,fish} \
--      --zsh _psc-package
-+    installShellCompletion --cmd psc-package \
-+      --bash <($PSC_PACKAGE --bash-completion-script $PSC_PACKAGE) \
-+      --fish <($PSC_PACKAGE --fish-completion-script $PSC_PACKAGE) \
-+      --zsh <($PSC_PACKAGE --zsh-completion-script $PSC_PACKAGE)
-   '';
- 
-   meta = with lib; {
+diff --git a/pkgs/build-support/setup-hooks/install-shell-files.sh b/pkgs/build-support/setup-hooks/install-shell-files.sh
+index 434c07a59eb0..194b408b1050 100644
+--- a/pkgs/build-support/setup-hooks/install-shell-files.sh
++++ b/pkgs/build-support/setup-hooks/install-shell-files.sh
+@@ -19,8 +19,8 @@
+ # installManPage <path> [...<path>]
+ #
+ # Each argument is checked for its man section suffix and installed into the appropriate
+-# share/man<n>/ directory. The function returns an error if any paths don't have the man section
+-# suffix (with optional .gz compression).
++# share/man/man<n>/ directory. The function returns an error if any paths don't have the man
++# section suffix (with optional .gz compression).
+ installManPage() {
+     local path
+     for path in "$@"; do
