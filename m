@@ -1,39 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] gnome3.gnome-settings-daemon: remove mousetweaks
-Date: Sat, 28 Mar 2020 20:17:46 +0000
-Message-ID: <83618.patch.f5b1e361ee76@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] evince: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:47 +0000
+Message-ID: <83618.patch.917ccf0e2f68@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/f5b1e361ee7680d02da47b585cbe1ea3c0ae8742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/917ccf0e2f68246b444389826bf07fc5d3d82bf4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/evince/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-index 381a40157675..c4b1ab867c7d 100644
---- a/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-settings-daemon/default.nix
-@@ -13,7 +13,6 @@
- , libgnomekbd
- , lcms2
- , libpulseaudio
--, mousetweaks
- , alsaLib
- , libcanberra-gtk3
- , upower
-@@ -51,7 +50,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     (substituteAll {
-       src = ./fix-paths.patch;
--      inherit tzdata mousetweaks;
-+      inherit tzdata;
-     })
-   ];
+diff --git a/pkgs/desktops/gnome-3/core/evince/default.nix b/pkgs/desktops/gnome-3/core/evince/default.nix
+index bab84eeb78ce..60bef8834161 100644
+--- a/pkgs/desktops/gnome-3/core/evince/default.nix
++++ b/pkgs/desktops/gnome-3/core/evince/default.nix
+@@ -43,13 +43,13 @@
  
+ stdenv.mkDerivation rec {
+   pname = "evince";
+-  version = "3.34.2";
++  version = "3.36.0";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/evince/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "05q6v9lssd21623mnj2p49clj9v9csw9kay7n4nklki025grbh1w";
++    sha256 = "1a7v534sqbg7rlrvg9x1rffdf6p9n37blp3wix6anyfl6i99n7c5";
+   };
+ 
+   postPatch = ''
