@@ -1,27 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Sat, 28 Mar 2020 18:48:12 +0000
-Message-ID: <61253.rc399695840@nixpkgs.nixlore.dev>
-In-Reply-To: <61253.patch.5a5d24b2bd87@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev> <61253.patch.5a5d24b2bd87@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2020 22:19:19 +0000
+Message-ID: <61253.rc399716402@nixpkgs.nixlore.dev>
+In-Reply-To: <61253.rc396121324@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev> <61253.rc396121324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r399695840
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r399716402
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/deeplabcut/default.nix b/pkgs/development/python-modules/deeplabcut/default.nix
-> @@ -0,0 +1,131 @@
+> @@ -0,0 +1,126 @@
 > [...]
-> +, wheel
-> +, wxPython_4_0
-> +, xvfb_run
-> +}:
+> +    sha256 = "0n9k24ipgivvvd42h2bn26n4yjab0103ikjwhgcg668vbd5mv587";
+> + };
+> +  resnet101 = fetchzip {
+> +    url = "http://download.tensorflow.org/models/resnet_v1_101_2016_08_28.tar.gz";
+> +    sha256 = "0h7b963px3xma936zysj54c8l930h3jyss7jv0gzbxalvxzq459x";
+> + };
 > +
-> +buildPythonPackage rec {
-> +  pname = "deeplabcut";
-> +  version = "2.1.6";
+> +  nativeBuildInputs = [ setuptools_scm  gzip gnutar];
 
-Bump when upstream fixes the project creation bug where project creation fails without erroring.
+i don't thx
