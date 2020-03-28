@@ -1,16 +1,16 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.hardened: port to python
-Date: Fri, 27 Mar 2020 13:53:59 +0000
-Message-ID: <76708.c605013222@nixpkgs.nixlore.dev>
-In-Reply-To: <76708@nixpkgs.nixlore.dev>
-References: <76708@nixpkgs.nixlore.dev>
+Subject: Re: add shared-mime-info to pcmanfm-qt
+Date: Sat, 28 Mar 2020 20:39:17 +0000
+Message-ID: <76901.c605516671@nixpkgs.nixlore.dev>
+In-Reply-To: <76901@nixpkgs.nixlore.dev>
+References: <76901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76708#issuecomment-605013222
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76901#issuecomment-605516671
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't start on my machine (probably issue with KVM on my machine).
-@GrahamcOfBorg test hardened
+This partly seems to be an upstream issue: https://github.com/lxqt/lxqt/issues/652
+`.mp3`s opened with `xdg-open` from the terminal go to VLC, opened from gPodder, they open in Firefox (not permanently, but consistently between reboots). Funnily, all settings/mimeinfo-files I checked point to VLC.
