@@ -1,17 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3status-rust: Potentially missing optional dependencies
-Date: Sat, 28 Mar 2020 10:52:35 +0000
-Message-ID: <79140.c605430564@nixpkgs.nixlore.dev>
-In-Reply-To: <79140@nixpkgs.nixlore.dev>
-References: <79140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-kitty-navigator: init at 2019-11-04
+Date: Sat, 28 Mar 2020 11:38:09 +0000
+Message-ID: <79193.r383305603@nixpkgs.nixlore.dev>
+In-Reply-To: <79193@nixpkgs.nixlore.dev>
+References: <79193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79140#issuecomment-605430564
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79193#pullrequestreview-383305603
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd add `sysfsutils` by default, its closure size is ~32M, which won't matter much on a graphical system. For optional deps with larger closures we can always add a `withXSupport` flag.
+Approved.
 
-Fonts still have to be added to the system as for every other application, I don't think we have to mention that specifically.
+Thanks!
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
