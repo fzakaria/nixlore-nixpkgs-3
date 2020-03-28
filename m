@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/iwd: add `networks` and `interfaces` option
-Date: Fri, 27 Mar 2020 19:17:05 +0000
-Message-ID: <75800.c605232168@nixpkgs.nixlore.dev>
-In-Reply-To: <75800@nixpkgs.nixlore.dev>
-References: <75800@nixpkgs.nixlore.dev>
+Subject: Re: Enable tests for wxPython40
+Date: Sat, 28 Mar 2020 18:42:45 +0000
+Message-ID: <75759.c605502171@nixpkgs.nixlore.dev>
+In-Reply-To: <75759@nixpkgs.nixlore.dev>
+References: <75759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75800#issuecomment-605232168
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75759#issuecomment-605502171
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fine again with iwd 1.6 :)
+Consider this a "currently remaining TODO" for wxPython4 thread.
+cc @veprbl @lopsided98 @jonafato if you remember anything that would be good to look at from https://github.com/NixOS/nixpkgs/pull/64047 or otherwise.
+
+- I'm not sure what I was talking about in https://github.com/wxWidgets/Phoenix/issues/1314
+  - https://github.com/wxWidgets/Phoenix/pull/1584 pending
