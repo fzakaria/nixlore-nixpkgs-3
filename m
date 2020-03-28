@@ -1,43 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stacks: 2.41 -> 2.52
-Date: Sat, 28 Mar 2020 10:06:00 +0000
-Message-ID: <83581.patch.d571f91fd7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <83581@nixpkgs.nixlore.dev>
-References: <83581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
+Date: Sat, 28 Mar 2020 10:41:59 +0000
+Message-ID: <83579.rc399647531@nixpkgs.nixlore.dev>
+In-Reply-To: <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
+References: <83579@nixpkgs.nixlore.dev> <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83581/commits/d571f91fd7c9d9dc91d1e8b56e660b07875c9b7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r399647531
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/stacks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
+> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
+> +    cp -r bin/wolf-spectrum-vst.so $out/lib/vst/
+> +    cp -r bin/wolf-spectrum        $out/bin/
+> +  '';
+> +
+> +  meta = with pkgs.stdenv.lib; {
+> +    homepage = "https://pdesaulniers.github.io/wolf-shaper/";
 
-diff --git a/pkgs/applications/science/biology/stacks/default.nix b/pkgs/applications/science/biology/stacks/default.nix
-index e778c3bd52cc..93a02a46bd88 100644
---- a/pkgs/applications/science/biology/stacks/default.nix
-+++ b/pkgs/applications/science/biology/stacks/default.nix
-@@ -2,17 +2,17 @@
-     
- stdenv.mkDerivation rec {
-   pname = "stacks";
--  version = "2.41";
-+  version = "2.52";
-   src = fetchurl {
-     url = "http://catchenlab.life.illinois.edu/stacks/source/${pname}-${version}.tar.gz";
--    sha256 = "0q420rzjb05jfchcls3pysm4hxfgs6xj2jw246isx0il10g93gkq";
-+    sha256 = "0gq3kbj910jsq591wylzjmd23srjlsssmrckmf46m4ysjqdqd8vm";
-   };
- 
-   buildInputs = [ zlib ];
- 
-   meta = {
-     description = "Software pipeline for building loci from short-read sequences";
--    homepage = http://catchenlab.life.illinois.edu/stacks/;
-+    homepage = "http://catchenlab.life.illinois.edu/stacks/";
-     maintainers = [ stdenv.lib.maintainers.bzizou ];
-     license = stdenv.lib.licenses.gpl3;
-   };
+You might wanna check the homepage, description and maintainer.
