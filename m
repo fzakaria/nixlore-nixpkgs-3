@@ -1,27 +1,20 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pixiecore: init
-Date: Sat, 28 Mar 2020 05:41:51 +0000
-Message-ID: <83406.rc399623542@nixpkgs.nixlore.dev>
-In-Reply-To: <83406.rc399618991@nixpkgs.nixlore.dev>
-References: <83406@nixpkgs.nixlore.dev> <83406.rc399618991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_malcontent:_0.6.0_=E2=86=92_0.7.0?=
+Date: Sat, 28 Mar 2020 06:05:56 +0000
+Message-ID: <83400.r383287270@nixpkgs.nixlore.dev>
+In-Reply-To: <83400@nixpkgs.nixlore.dev>
+References: <83400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#discussion_r399623542
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83400#pullrequestreview-383287270
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +        type = types.bool;
-> +        default = false;
-> +        description = "Log more things that aren't directly related to booting a recognized client";
-> +      };
-> +
-> +      dhcpNoBind = mkOption {
-> +        type = types.bool;
-> +        default = false;
+Approved.
 
-I'm not familiar with listening without binding nor capabilities. Any ideas @danderson ?
+I made two minor changes, and I read over https://gitlab.freedesktop.org/pwithnall/malcontent/-/merge_requests/38 and the patches. It sucks we can't get perfect separation.
+Installed tests work for me also (though I got a weird unreproducible failure when I first built them).
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
