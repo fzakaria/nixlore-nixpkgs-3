@@ -1,23 +1,31 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumkv1: 0.9.12 -> 0.9.13
-Date: Sat, 28 Mar 2020 11:22:40 +0000
-Message-ID: <83449.r383304655@nixpkgs.nixlore.dev>
-In-Reply-To: <83449@nixpkgs.nixlore.dev>
-References: <83449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pixiecore: init
+Date: Sat, 28 Mar 2020 11:34:35 +0000
+Message-ID: <83406.rc399652075@nixpkgs.nixlore.dev>
+In-Reply-To: <83406.rc399618991@nixpkgs.nixlore.dev>
+References: <83406@nixpkgs.nixlore.dev> <83406.rc399618991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83449#pullrequestreview-383304655
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83406#discussion_r399652075
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = "Log more things that aren't directly related to booting a recognized client";
+> +      };
+> +
+> +      dhcpNoBind = mkOption {
+> +        type = types.bool;
+> +        default = false;
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64
-- [x] executables tested on x86_64
-- [x] all depending packages build
+I just tested it, if you add `cap_net_raw`, when `dhcpNoBind` is set, it works.
 
-Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>
+```
+  AmbientCapabilities = "cap_net_bind_service cap_net_raw";
+```
