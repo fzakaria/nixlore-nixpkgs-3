@@ -1,56 +1,35 @@
-From: "Junji Hashimoto" <junji.hashimoto@gmail.com>
+From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] Add makeDynamicLinks and its comments
-Date: Sat, 28 Mar 2020 16:03:42 +0000
-Message-ID: <83605.patch.e3fb3b0f6379@nixpkgs.nixlore.dev>
-In-Reply-To: <83605@nixpkgs.nixlore.dev>
-References: <83605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] tor-browser-bundle-bin: 9.0.6 -> 9.0.7
+Date: Sat, 28 Mar 2020 16:10:28 +0000
+Message-ID: <83606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83605/commits/e3fb3b0f63794147c42e686400f0a15a0568e385
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83606
+X-GitHub-Login: scaredmushroom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/generic-builder.nix       | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 48324b708111..60c6b7904460 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -383,19 +383,28 @@ stdenv.mkDerivation ({
-       mv tmp "$d"
-     done
- 
--    listDynamicLinks () {
-+    makeDynamicLinks () {
-       for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
-         for lib in "$d/"*.{dylib,so} ; do
-+          # When '*.{dylib,so}' does not match anything, '*.{dylib,so}' becomes '*.dylink or *.so' including '*'
-+          # [ -f "$lib" ] checks if the matched path is available.
-           if [ -f "$lib" ] ; then
--            echo "$lib"
-+            local linkPath="$dynamicLinksDir/$(basename "$lib")"
-+            if [ -e "$linkPath" ]; then
-+              # link already exists! but maybe that's OK
-+              if [ ! -l "$linkPath" ] || [ "$(readlink "$linkPath")" != "$lib" ]; then
-+                echo >&2 "error: failed to create symbolic link $linkPath: file exists"
-+                exit 1
-+              fi
-+            else
-+              ln -s "$lib" "$linkPath"
-+            fi
-           fi
-         done
-       done
-     }
- 
--    for lib in $(listDynamicLinks | sort | uniq) ; do
--      ln -s "$lib" "$dynamicLinksDir"
--    done
-+    makeDynamicLinks
- 
-     # Edit the local package DB to reference the links directory.
-     for f in "$packageConfDir/"*.conf; do
+[Security relevant updates](https://blog.torproject.org/new-release-tor-browser-907) to 20.03
+
+Related to #83300
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83606
+base-commit: af8edbf7c7a23d55a51ef5d4f5521451b03b1f4c
