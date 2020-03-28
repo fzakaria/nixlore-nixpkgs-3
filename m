@@ -1,59 +1,45 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] texlive: use versioned tarballs
-Date: Sat, 28 Mar 2020 01:13:56 +0000
-Message-ID: <83556.patch.3d1fdac2518a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] aircrack-ng: 1.5.2 -> 1.6
+Date: Sat, 28 Mar 2020 01:13:57 +0000
+Message-ID: <83556.patch.aa481358c6ca@nixpkgs.nixlore.dev>
 In-Reply-To: <83556@nixpkgs.nixlore.dev>
 References: <83556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/3d1fdac2518aa270ae1b61fe74c55828462e383e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83556/commits/aa481358c6caeb2aad0ebdbffb2a8626a3193a4a
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announced in [1], versioned tarballs allow to make sure that a
-specific version is fetched. This does not guarantee that all previous
-versions are retained on the main mirrors.
-
-Logically, we would want to first try to download versioned tarballs
-from any mirror and only then try the unversioned ones. But right now
-we only have two mirrors and only some of the tarballs are versioned
-in texlive-2019, so the order is changed to not hammer the weak
-tug.org mirror.
-
-[1] https://tug.org/pipermail/tex-live/2019-September/044086.html
-
-(cherry picked from commit 9f44a61f3915b70af023af3e7578c9a961a1e65f)
+(cherry picked from commit 9729f30667ccc471e5570d4d282cfeb226000220)
 ---
- pkgs/tools/typesetting/tex/texlive/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/aircrack-ng/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 7b208e05593a..278e33c383a4 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -89,7 +89,7 @@ let
-     };
+diff --git a/pkgs/tools/networking/aircrack-ng/default.nix b/pkgs/tools/networking/aircrack-ng/default.nix
+index 9d948eaf8221..e1b5f9827272 100644
+--- a/pkgs/tools/networking/aircrack-ng/default.nix
++++ b/pkgs/tools/networking/aircrack-ng/default.nix
+@@ -3,18 +3,18 @@
+ , autoreconfHook, usbutils }:
  
-   # create a derivation that contains an unpacked upstream TL package
--  mkPkg = { pname, tlType, version, sha512, postUnpack ? "", stripPrefix ? 1, ... }@args:
-+  mkPkg = { pname, tlType, revision, version, sha512, postUnpack ? "", stripPrefix ? 1, ... }@args:
-     let
-       # the basename used by upstream (without ".tar.xz" suffix)
-       urlName = pname + lib.optionalString (tlType != "run") ".${tlType}";
-@@ -97,8 +97,12 @@ let
-       fixedHash = fixedHashes.${tlName} or null; # be graceful about missing hashes
+ stdenv.mkDerivation rec {
+-  name = "aircrack-ng-1.5.2";
++  name = "aircrack-ng-1.6";
  
-       urls = args.urls or (if args ? url then [ args.url ] else
--              map (up: "${up}/${urlName}.tar.xz") urlPrefixes
--            );
-+        lib.concatMap
-+          (up: [
-+            "${up}/${urlName}.r${toString revision}.tar.xz"
-+            "${up}/${urlName}.tar.xz" # TODO To be removed for telive 2020
-+          ])
-+          urlPrefixes);
+   src = fetchurl {
+     url = "https://download.aircrack-ng.org/${name}.tar.gz";
+-    sha256 = "0hc2x17bxk2n00z8jj5jfwq3z41681fd19n018724il0cpkjyncy";
++    sha256 = "0ix2k64qg7x3w0bzdsbk1m50kcpq1ws59g3zkwiafvpwdr4gs2sg";
+   };
  
-       # The tarballs on CTAN mirrors for the current release are constantly
-       # receiving updates, so we can't use those directly. Stable snapshots
+   nativeBuildInputs = [ pkgconfig makeWrapper autoreconfHook ];
+   buildInputs = [ libpcap openssl zlib libnl iw ethtool pciutils ];
+ 
+   patchPhase = ''
+-    sed -e 's@/usr/local/bin@'${wirelesstools}@ -i src/aircrack-osdep/linux.c
++    sed -e 's@/usr/local/bin@'${wirelesstools}@ -i lib/osdep/linux.c
+   '';
+ 
+   postFixup = ''
