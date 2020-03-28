@@ -1,13 +1,13 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: wxPython: init at 4.0.6
-Date: Sat, 28 Mar 2020 18:28:37 +0000
-Message-ID: <64047.rc399693827@nixpkgs.nixlore.dev>
+Date: Sat, 28 Mar 2020 22:23:51 +0000
+Message-ID: <64047.rc399716777@nixpkgs.nixlore.dev>
 In-Reply-To: <64047.rc299278096@nixpkgs.nixlore.dev>
 References: <64047@nixpkgs.nixlore.dev> <64047.rc299278096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r399693827
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/64047#discussion_r399716777
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  nativeBuildInputs = [ pkgconfig which doxygen wxGTK libX11 ];
 
-Does this still matter? I'm going back to take another shot at enabling tests and I might look into this or add it as an open problem.
+It is probably okay now
+https://github.com/NixOS/nixpkgs/blob/b1bffdf67fd415fdae81c470271959830eba89f7/pkgs/development/python-modules/wxPython/4.0.nix#L40-L48
