@@ -1,36 +1,48 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] gnome3.gnome-keyring: 3.34.0 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:17:41 +0000
-Message-ID: <83618.patch.81c9021c7237@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] gnome3.gnome-shell-extensions: 3.34.2 -> 3.36.0
+Date: Sat, 28 Mar 2020 20:17:42 +0000
+Message-ID: <83618.patch.ca7c2fc07c13@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/81c9021c7237cf19a51a64fcb05cc5c01441d877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/ca7c2fc07c13b618ac117fb00175def91a122b42
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-keyring/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../gnome-3/core/gnome-shell-extensions/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-index fa960087f9bd..447a6bf654b8 100644
---- a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+index 44c9e3eff44f..ef7b0fee26b9 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+@@ -1,13 +1,13 @@
+-{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_60, glib
++{ stdenv, fetchurl, meson, ninja, gettext, pkgconfig, spidermonkey_68, glib
+ , gnome3, gnome-menus, substituteAll }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-keyring";
--  version = "3.34.0";
+   pname = "gnome-shell-extensions";
+-  version = "3.34.2";
 +  version = "3.36.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-keyring/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0hqrsh5g9q9lm190f0m85q4nki8k4ng7wphl6qbccdry59aakkg9";
-+    sha256 = "11sgffrrpss5cmv3b717pqlbhgq17l1xd33fsvqgsw8simxbar52";
+     url = "mirror://gnome/sources/gnome-shell-extensions/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1f5l35l3kdkzrv49xmg1sh11vwmgjbg7hx3gb91i39bfl1snxqd1";
++    sha256 = "1rmi6ccqfdisvmmzaiqr2r031r0f3h8qxgw5qwq62x859nbrzcmm";
    };
  
-   outputs = [ "out" "dev" ];
+   passthru = {
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   # 60 is required for tests
+   # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.34.0/meson.build#L23
+-  checkInputs = [ spidermonkey_60 ];
++  checkInputs = [ spidermonkey_68 ];
+ 
+   nativeBuildInputs = [ meson ninja pkgconfig gettext glib ];
+ 
