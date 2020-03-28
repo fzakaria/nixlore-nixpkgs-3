@@ -1,36 +1,41 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] gnome3.gnome-menus: 3.32.0 -> 3.36.0
-Date: Sat, 28 Mar 2020 20:18:19 +0000
-Message-ID: <83618.patch.63776f5375d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] udisks2: fix tests
+Date: Sat, 28 Mar 2020 20:18:20 +0000
+Message-ID: <83618.patch.1de8610ed214@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/63776f5375d0de09319d012749715b26a187469f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/1de8610ed2147bc545b42ac7c255a2872a40960d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gnome-menus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/udisks/2-default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gnome-menus/default.nix b/pkgs/development/libraries/gnome-menus/default.nix
-index f6ff3a2ea4ad..f8e25640f29a 100644
---- a/pkgs/development/libraries/gnome-menus/default.nix
-+++ b/pkgs/development/libraries/gnome-menus/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+index 1d967b38eb96..526def78bb2c 100644
+--- a/pkgs/os-specific/linux/udisks/2-default.nix
++++ b/pkgs/os-specific/linux/udisks/2-default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, substituteAll, libtool, pkgconfig, gettext, gnused
++{ stdenv, fetchFromGitHub, fetchpatch, substituteAll, libtool, pkgconfig, gettext, gnused
+ , gtk-doc, acl, systemd, glib, libatasmart, polkit, coreutils, bash, which
+ , expat, libxslt, docbook_xsl, utillinux, mdadm, libgudev, libblockdev, parted
+ , gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43, autoconf, automake
+@@ -37,6 +37,12 @@ stdenv.mkDerivation rec {
+         xfsprogs ntfs3g parted utillinux
+       ];
+     })
++
++    # Fix tests: https://github.com/storaged-project/udisks/issues/724
++    (fetchpatch {
++      url = "https://github.com/storaged-project/udisks/commit/60a0c1c967821d317046d9494e45b9a8e4e7a1c1.patch";
++      sha256 = "tWl49mSc1zDyB3kV6SKlhHFPi/Kg7mg6OWDlY7vGj2Y=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "gnome-menus";
--  version = "3.32.0";
-+  version = "3.36.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0x2blzqrapmbsbfzxjcdcpa3vkw9hq5k96h9kvjmy9kl415wcl68";
-+    sha256 = "07xvaf8s0fiv0035nk8zpzymn5www76w2a1vflrgqmp9plw8yd6r";
-   };
- 
-   makeFlags = [
+   nativeBuildInputs = [
