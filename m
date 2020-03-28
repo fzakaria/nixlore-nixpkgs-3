@@ -1,38 +1,40 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "petersjt014" <petersjt014@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-mpv-shim: v1.7.12 -> v1.7.14
-Date: Sat, 28 Mar 2020 07:28:21 +0000
-Message-ID: <83561.c605408251@nixpkgs.nixlore.dev>
-In-Reply-To: <83561@nixpkgs.nixlore.dev>
-References: <83561@nixpkgs.nixlore.dev>
+Subject: Re: dvtm doesn't build for aarch64
+Date: Sat, 28 Mar 2020 07:45:15 +0000
+Message-ID: <83575.c605409611@nixpkgs.nixlore.dev>
+In-Reply-To: <83575@nixpkgs.nixlore.dev>
+References: <83575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83561#issuecomment-605408251
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83575#issuecomment-605409611
+X-GitHub-Login: petersjt014
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> nix-review pr 83561
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/83561/head:refs/nixpkgs-review/1
-From https://github.com/NixOS/nixpkgs
- + e89a95b2d41...da155fe7511 refs/pull/83561/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /home/cole/.cache/nixpkgs-review/pr-83561-1/nixpkgs 774ddebd87174173db00a9e8160325be4fc5d3e8
-Preparing worktree (detached HEAD 774ddebd871)
-Updating files: 100% (21292/21292), done.
-HEAD is now at 774ddebd871 Merge pull request #83472 from Mic92/propragate-darwin-go
-$ nix-env -f /home/cole/.cache/nixpkgs-review/pr-83561-1/nixpkgs -qaP --xml --out-path --show-trace
-$ git merge --no-commit da155fe7511c82dc2167e596f92ac65e018b3b12
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /home/cole/.cache/nixpkgs-review/pr-83561-1/nixpkgs -qaP --xml --out-path --show-trace --meta
-1 package updated:
-plex-mpv-shim (1.7.12 → 1.7.14)
+Update: I also tried `nix-build nixpkgs.pkgsCross.aarch64-multiplatform.dvtm`, which needed an older version of gcc but resulted in the same error. That made me think that it was only the unstable branch's version that had the problem, but then I tried this:
 
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/cole/.cache/nixpkgs-review/pr-83561-1/build.nix
-[3 built, 18 copied (12.9 MiB), 3.6 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83561
-1 package built:
-plex-mpv-shim
+````
+[root@florp:~]# uname -a
+Linux florp 5.4.24 #1-NixOS SMP Thu Mar 5 15:43:52 UTC 2020 aarch64 GNU/Linux
 
-$ nix-shell /home/cole/.cache/nixpkgs-review/pr-83561-1/shell.nix
-```
+[root@florp:~]# nix-shell -p dvtm
+these paths will be fetched (0.35 MiB download, 1.65 MiB unpacked):
+  /nix/store/3jziflvg7fjsi8jky66k4zcwmiphxwy5-gnumake-4.2.1
+  /nix/store/k264gscm2sizks1nxkhh83crnk8vrl9b-hook
+  /nix/store/xfcixd8vxx2j4iyvqkhv13qzhap05y0h-gnu-config-2019-04-15
+  /nix/store/xvmk53zfxn4pc0s1s9y908320mkf0rqf-stdenv-linux
+  /nix/store/ycvn7bxzr2y52f9srwxy2l4228cv6s3m-patchelf-0.9
+  /nix/store/ykqn989l6yawb5bxd1dxibwcy444yp5a-bash-interactive-4.4-p23-dev
+copying path '/nix/store/ykqn989l6yawb5bxd1dxibwcy444yp5a-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/xfcixd8vxx2j4iyvqkhv13qzhap05y0h-gnu-config-2019-04-15' from 'https://cache.nixos.org'...
+# ...
+
+[nix-shell:~]# dvtm -v
+dvtm-0.15 © 2007-2016 Marc André Tanner
+````
+I already have dvtm installed on my baremetal aarch64 system, and it didn't use that store path (I wouldn't expect it to with nix-shell)--It still downloaded paths like when cross-compiling, yet it worked. I guess it's a problem with cross-compiling?
+
+I'm currently trying to x-compile for armv6l on my aarch machine just to see what happens. **e:** same error.
+
+Another note: the version called 'dvtm-unstable' has behaved exactly the same in every situation so far.
