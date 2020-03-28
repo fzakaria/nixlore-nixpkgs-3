@@ -1,25 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/fail2ban: Make default settings optional/changable
-Date: Tue, 17 Mar 2020 19:03:50 +0000
-Message-ID: <62734.c600245533@nixpkgs.nixlore.dev>
-In-Reply-To: <62734@nixpkgs.nixlore.dev>
-References: <62734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/azure: revamp, make it easy to do ongoing maintenance
+Date: Sat, 28 Mar 2020 02:00:42 +0000
+Message-ID: <62635.c605378738@nixpkgs.nixlore.dev>
+In-Reply-To: <62635@nixpkgs.nixlore.dev>
+References: <62635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62734#issuecomment-600245533
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62635#issuecomment-605378738
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 service fail2ban updated - #67931
-Example worked variant:
-```
-   ignoreIP = [ "192.168.0.0/16" ];
-    jails = {
-      sshd = ''
-        maxretry = 2
-        mode     = aggressive
-      '';
-    };
-```
+This is basically superseded by : https://github.com/NixOS/nixpkgs/pull/78827
