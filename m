@@ -1,51 +1,55 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] librsvg: 2.46.4 -> 2.48.0
-Date: Sat, 28 Mar 2020 20:17:26 +0000
-Message-ID: <83618.patch.d7a41a055011@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] vte: 0.58.3 -> 0.60.0
+Date: Sat, 28 Mar 2020 20:17:27 +0000
+Message-ID: <83618.patch.96586d4e4b95@nixpkgs.nixlore.dev>
 In-Reply-To: <83618@nixpkgs.nixlore.dev>
 References: <83618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/d7a41a055011f00572cb2adf195502469a38d0a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618/commits/96586d4e4b957ee8e88e3aff181e85dbaf942b27
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-librsvg no longer uses libcroco. CSS is now done using crates from the
-servo project.
+Now depends on icu and systemd. A bit annoying that vte doesn't have a
+proper changelog...
 ---
- pkgs/development/libraries/librsvg/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/vte/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 11c7f3fed84e..18f72df5862c 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -1,22 +1,22 @@
- { lib, stdenv, fetchurl, pkgconfig, glib, gdk-pixbuf, pango, cairo, libxml2, libgsf
--, bzip2, libcroco, libintl, darwin, rustc, cargo, gnome3
-+, bzip2, libintl, darwin, rustc, cargo, gnome3
- , vala, gobject-introspection }:
+diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+index d786bc271ccf..f62768727d3c 100644
+--- a/pkgs/development/libraries/vte/default.nix
++++ b/pkgs/development/libraries/vte/default.nix
+@@ -18,17 +18,19 @@
+ , pcre2
+ , fribidi
+ , zlib
++, icu
++, systemd
+ }:
  
- let
-   pname = "librsvg";
--  version = "2.46.4";
-+  version = "2.48.0";
- in
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   pname = "vte";
+-  version = "0.58.3";
++  version = "0.60.0";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0afc82nsxc6kw136xid4vcq9kmq4rmgzzk8bh2pvln2cnvirwnxl";
-+    sha256 = "19ndf9l99wcrmkwcrk20vd1ggrwgldksfz1kkj786ljcrxv8nd2a";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0xa9ipwic4jnhhbzlnqbhssz10xkzv61cpkl1ammc6mdq95bbp12";
++    sha256 = "06rs356lpyq60r3szhms152f7kj5jnki6a49b2w7ai0bnig9blbj";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
+   passthru = {
+@@ -51,6 +53,8 @@ stdenv.mkDerivation rec {
+     gnutls
+     pcre2
+     zlib
++    icu
++    systemd
+   ];
  
--  buildInputs = [ libxml2 libgsf bzip2 libcroco pango libintl ];
-+  buildInputs = [ libxml2 libgsf bzip2 pango libintl ];
- 
-   propagatedBuildInputs = [ glib gdk-pixbuf cairo ];
- 
+   propagatedBuildInputs = [
