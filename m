@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osinfo-db-tools: 1.6.0 -> 1.7.0, osinfo-db: 20200214 -> 20200515, libosinfo: fix test
-Date: Sat, 28 Mar 2020 13:36:21 +0000
-Message-ID: <83534.rc399663353@nixpkgs.nixlore.dev>
-In-Reply-To: <83534.patch.e9bb1d8a5a2e@nixpkgs.nixlore.dev>
-References: <83534@nixpkgs.nixlore.dev> <83534.patch.e9bb1d8a5a2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.14 -> 0.9.15
+Date: Sat, 28 Mar 2020 13:43:26 +0000
+Message-ID: <83397.merged.1585403006@nixpkgs.nixlore.dev>
+In-Reply-To: <83397@nixpkgs.nixlore.dev>
+References: <83397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83534#discussion_r399663353
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83397
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/osinfo-db-tools/default.nix b/pkgs/tools/misc/osinfo-db-tools/default.nix
-> @@ -1,22 +1,22 @@
-> [...]
-> -    url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.gz";
-> -    sha256 = "0x155d4hqz7mabgqvgydqjm9d8aabc78vr0v0pnsp9vkdlcv3mfh";
-> +    url = "https://releases.pagure.org/libosinfo/${pname}-${version}.tar.xz";
-> +    sha256 = "08x8mrafphyll0d35xdc143rip3ahrz6bmzhc85nwhq7yk2vxpab";
->    };
->  
-> -  nativeBuildInputs = [ pkgconfig gettext perl ];
-> +  nativeBuildInputs = [ meson ninja pkgconfig gettext perl python3 ];
-
-Python3 is only used at compile time, right?
+Merged into master as 3af756fce3b5690c8340f2cfb0a38fd20ad5a48b.
