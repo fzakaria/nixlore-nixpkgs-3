@@ -1,18 +1,27 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dfu-programmer is broken
-Date: Sun, 29 Mar 2020 14:58:16 +0000
-Message-ID: <83374.c605649662@nixpkgs.nixlore.dev>
-In-Reply-To: <83374@nixpkgs.nixlore.dev>
-References: <83374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-libre: added --force flag for deblobbing.
+Date: Sun, 29 Mar 2020 15:42:24 +0000
+Message-ID: <83220.c605656322@nixpkgs.nixlore.dev>
+In-Reply-To: <83220@nixpkgs.nixlore.dev>
+References: <83220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83374#issuecomment-605649662
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83220#issuecomment-605656322
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also try [this fix](https://github.com/mmilata/nixpkgs/commit/39cb19039fbae31657a1cb72f34626fe6f676949) which makes dfu-programmer use libusb-1.0 directly:
+Hi I was just about to perform a nixpkgs-review and I got the following results:
 ```
-nix-build https://github.com/mmilata/nixpkgs/archive/dfu-programmer-libusb1.tar.gz -A dfu-programmer
+18 package marked as broken and skipped:
+linuxPackages-libre.cryptodev linuxPackages-libre.ixgbevf linuxPackages-libre.lttng-modules linuxPackages-libre.nvidia_x11_legacy304 linuxPackages-libre.openafs linuxPackages-libre.phc-intel linuxPackages-libre.rtl8723bs linuxPackages-libre.sch_cake linuxPackages-libre.tbs linuxPackages_latest-libre.cryptodev linuxPackages_latest-libre.ixgbevf linuxPackages_latest-libre.lttng-modules linuxPackages_latest-libre.nvidia_x11_legacy304 linuxPackages_latest-libre.openafs linuxPackages_latest-libre.phc-intel linuxPackages_latest-libre.rtl8723bs linuxPackages_latest-libre.sch_cake linuxPackages_latest-libre.tbs
+
+25 package failed to build:
+linuxPackages-libre.amdgpu-pro linuxPackages-libre.can-isotp linuxPackages-libre.jool linuxPackages-libre.mwprocapture linuxPackages-libre.mxu11x0 linuxPackages-libre.ndiswrapper linuxPackages-libre.nvidia_x11_legacy340 linuxPackages-libre.r8168 linuxPackages-libre.rtl8814au linuxPackages-libre.rtl8821au linuxPackages-libre.rtl8821ce linuxPackages_latest-libre.amdgpu-pro linuxPackages_latest-libre.batman_adv linuxPackages_latest-libre.can-isotp linuxPackages_latest-libre.jool linuxPackages_latest-libre.mwprocapture linuxPackages_latest-libre.mxu11x0 linuxPackages_latest-libre.ndiswrapper linuxPackages_latest-libre.netatop linuxPackages_latest-libre.nvidia_x11_legacy340 linuxPackages_latest-libre.nvidia_x11_legacy390 linuxPackages_latest-libre.r8168 linuxPackages_latest-libre.rtl8814au linuxPackages_latest-libre.rtl8821au linuxPackages_latest-libre.rtl8821ce
+
+101 package built:
+linux-libre linuxPackages-libre.acpi_call linuxPackages-libre.anbox linuxPackages-libre.asus-wmi-sensors linuxPackages-libre.batman_adv linuxPackages-libre.bbswitch linuxPackages-libre.bcc linuxPackages-libre.bpftrace linuxPackages-libre.broadcom_sta linuxPackages-libre.chipsec linuxPackages-libre.cpupower linuxPackages-libre.ddcci-driver linuxPackages-libre.deepin-anything linuxPackages-libre.digimend linuxPackages-libre.dpdk linuxPackages-libre.ena linuxPackages-libre.evdi linuxPackages-libre.exfat-nofuse linuxPackages-libre.facetimehd linuxPackages-libre.fwts-efi-runtime linuxPackages-libre.hyperv-daemons linuxPackages-libre.intel-speed-select linuxPackages-libre.it87 linuxPackages-libre.mba6x_bl linuxPackages-libre.netatop linuxPackages-libre.nvidia_x11 linuxPackages-libre.nvidia_x11_legacy390 linuxPackages-libre.nvidiabl linuxPackages-libre.openafs_1_8 linuxPackages-libre.openrazer linuxPackages-libre.perf linuxPackages-libre.ply linuxPackages-libre.r8125 linuxPackages-libre.rtl8192eu linuxPackages-libre.rtl8812au linuxPackages-libre.rtlwifi_new linuxPackages-libre.sysdig linuxPackages-libre.systemtap linuxPackages-libre.tmon linuxPackages-libre.tp_smapi linuxPackages-libre.turbostat linuxPackages-libre.tuxedo-keyboard linuxPackages-libre.usbip linuxPackages-libre.v4l2loopback linuxPackages-libre.v86d linuxPackages-libre.vhba linuxPackages-libre.virtualbox linuxPackages-libre.virtualboxGuestAdditions linuxPackages-libre.wireguard linuxPackages-libre.x86_energy_perf_policy linuxPackages-libre.zenpower linuxPackages-libre.zfs linuxPackages_latest-libre.acpi_call linuxPackages_latest-libre.anbox linuxPackages_latest-libre.asus-wmi-sensors linuxPackages_latest-libre.bbswitch linuxPackages_latest-libre.bcc linuxPackages_latest-libre.bpftrace linuxPackages_latest-libre.broadcom_sta linuxPackages_latest-libre.chipsec linuxPackages_latest-libre.cpupower linuxPackages_latest-libre.ddcci-driver linuxPackages_latest-libre.deepin-anything linuxPackages_latest-libre.digimend linuxPackages_latest-libre.dpdk linuxPackages_latest-libre.ena linuxPackages_latest-libre.evdi linuxPackages_latest-libre.exfat-nofuse linuxPackages_latest-libre.facetimehd linuxPackages_latest-libre.fwts-efi-runtime linuxPackages_latest-libre.hyperv-daemons linuxPackages_latest-libre.intel-speed-select linuxPackages_latest-libre.it87 linux_latest-libre linuxPackages_latest-libre.mba6x_bl linuxPackages_latest-libre.nvidia_x11 linuxPackages_latest-libre.nvidiabl linuxPackages_latest-libre.openafs_1_8 linuxPackages_latest-libre.openrazer linuxPackages_latest-libre.perf linuxPackages_latest-libre.ply linuxPackages_latest-libre.r8125 linuxPackages_latest-libre.rtl8192eu linuxPackages_latest-libre.rtl8812au linuxPackages_latest-libre.rtlwifi_new linuxPackages_latest-libre.sysdig linuxPackages_latest-libre.systemtap linuxPackages_latest-libre.tmon linuxPackages_latest-libre.tp_smapi linuxPackages_latest-libre.turbostat linuxPackages_latest-libre.tuxedo-keyboard linuxPackages_latest-libre.usbip linuxPackages_latest-libre.v4l2loopback linuxPackages_latest-libre.v86d linuxPackages_latest-libre.vhba linuxPackages_latest-libre.virtualbox linuxPackages_latest-libre.virtualboxGuestAdditions linuxPackages_latest-libre.wireguard linuxPackages_latest-libre.x86_energy_perf_policy linuxPackages_latest-libre.zenpower linuxPackages_latest-libre.zfs
+
 ```
+I am a bit unclear why it tried to build broken packages...
