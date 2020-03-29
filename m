@@ -1,30 +1,45 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyarrow: fix test
-Date: Sun, 29 Mar 2020 16:09:40 +0000
-Message-ID: <83695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyarrow: fix test
+Date: Sun, 29 Mar 2020 16:09:41 +0000
+Message-ID: <83695.patch.6c11ee3cd1b3@nixpkgs.nixlore.dev>
+In-Reply-To: <83695@nixpkgs.nixlore.dev>
+References: <83695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83695/commits/6c11ee3cd1b3aef8af8606f2bc4d176c556e8a87
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A recent pandas update broke one of the pyarrow tests. We reuse the temporary upstream fix for 0.16.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83695
-base-commit: 9e7c54325e0ddfa4c630872c15749f47c12def96
+ pkgs/development/python-modules/pyarrow/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index ab05f49ac38f..6d51729e0c32 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, futures, hypothesis, numpy, pandas, pytest, pytest-lazy-fixture, pkgconfig, setuptools_scm, six }:
++{ lib, fetchpatch, buildPythonPackage, python, isPy3k, arrow-cpp, cmake, cython, futures, hypothesis, numpy, pandas, pytest, pytest-lazy-fixture, pkgconfig, setuptools_scm, six }:
+ 
+ let
+   _arrow-cpp = arrow-cpp.override { inherit python; };
+@@ -9,6 +9,16 @@ buildPythonPackage rec {
+ 
+   inherit (_arrow-cpp) version src;
+ 
++  patches = [
++    # Remove when updating pkgs.arrow-cpp to 0.17
++    (fetchpatch {
++      name = "ARROW-8106-fix-conversion-test";
++      url = "https://github.com/apache/arrow/commit/af20bbff30adc560d7e57dd921345d00cc8b870c.patch";
++      sha256 = "0ihpw589vh35va31ajzy5zpx3bqd9gdn3342rghi03r245kch9zd";
++      stripLen = 1;
++    })
++  ];
++
+   sourceRoot = "apache-arrow-${version}/python";
+ 
+   nativeBuildInputs = [ cmake cython pkgconfig setuptools_scm ];
