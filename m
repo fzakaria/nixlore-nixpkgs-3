@@ -1,15 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Sun, 29 Mar 2020 15:14:29 +0000
-Message-ID: <76420.c605652128@nixpkgs.nixlore.dev>
-In-Reply-To: <76420@nixpkgs.nixlore.dev>
-References: <76420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xow: init at 0.2
+Date: Sun, 29 Mar 2020 15:20:13 +0000
+Message-ID: <76185.c605652969@nixpkgs.nixlore.dev>
+In-Reply-To: <76185@nixpkgs.nixlore.dev>
+References: <76185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-605652128
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76185#issuecomment-605652969
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+@pmiddend Do you have time to update this PR so we can get it merged? If not and you don't mind, I can take over.
