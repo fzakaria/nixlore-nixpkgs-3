@@ -1,25 +1,23 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
-Date: Sun, 29 Mar 2020 22:37:06 +0000
-Message-ID: <83630.c605712860@nixpkgs.nixlore.dev>
-In-Reply-To: <83630@nixpkgs.nixlore.dev>
-References: <83630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python27Packages.application: 2.7.0 -> 2.8.0 and fix build; python27Packages.python-otr: mark as broken
+Date: Sun, 29 Mar 2020 22:46:55 +0000
+Message-ID: <83720.c605714009@nixpkgs.nixlore.dev>
+In-Reply-To: <83720@nixpkgs.nixlore.dev>
+References: <83720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-605712860
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83720#issuecomment-605714009
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, didn't know that macos would have problems with that. When I wrote the comment I tried using `install` on NixOS using the `<(…)` and since that worked I figured the `installShellCompletion` would work.
-
-Perhaps `<(…)` would work also on macOS if the `install` command was replaced by
-```sh
-mkdir -p "$outDir" \
-  && cat "$arg" > "$outPath"
-  && chmod 644 "$outPath"
 ```
-?
+1 package updated:
+python2.7-python-application (2.7.0 → 2.8.0)
 
-In any case, I'm not against the `-` implementation but figured this solution might be worth considering since it's quite simple. If it can't easily be made to work on macOS then it's a non-starter, though.
+[1 built, 0.0 MiB DL]
+1 package built:
+python27Packages.application
+```
+Looks "better" now.
