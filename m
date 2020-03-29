@@ -1,36 +1,37 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python37Packages.py_stringmatching: 0.4.1 -> 0.4.2
-Date: Sun, 29 Mar 2020 17:44:47 +0000
-Message-ID: <83702.patch.e2dbf1ee5f2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python37Packages.bids-validator: 1.5.6 -> 1.5.7
+Date: Sun, 29 Mar 2020 17:44:48 +0000
+Message-ID: <83702.patch.c1b0ffe325ec@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/e2dbf1ee5f2f6df7627c5a380b83eadf992134eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/c1b0ffe325ec770211b8e5aa414596c280f7e86d
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py_stringmatching/default.nix | 4 ++--
+ pkgs/development/python-modules/bids-validator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py_stringmatching/default.nix b/pkgs/development/python-modules/py_stringmatching/default.nix
-index fda497b7962b..79d09daba9cc 100644
---- a/pkgs/development/python-modules/py_stringmatching/default.nix
-+++ b/pkgs/development/python-modules/py_stringmatching/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
+index f97fffe93f05..b139a88820e6 100644
+--- a/pkgs/development/python-modules/bids-validator/default.nix
++++ b/pkgs/development/python-modules/bids-validator/default.nix
+@@ -4,12 +4,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "py_stringmatching";
--  version = "0.4.1";
-+  version = "0.4.2";
+-  version = "1.5.6";
++  version = "1.5.7";
+   pname = "bids-validator";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c46db1e855cef596dfbbe1bd48fcabb30736479eff602c2bf88af10f998f1532";
-+    sha256 = "c87f62698fba1612a18f8f44bd57f0c4e70aac2d7ca6dfb6ed46dabd2194453c";
+-    sha256 = "ef9476ded8226c86fe1d6e6b9f380666ada7a0f4ae39bd5afd7eabbbc6979ab7";
++    sha256 = "624fade609636c64e7829ff072bdf12f93512948a803059b059e5c90df894be2";
    };
  
-   checkInputs = [ nose ];
+   # needs packages which are not available in nixpkgs
