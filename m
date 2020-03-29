@@ -1,42 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] cargo-audit: 0.12.1 -> 0.13.1
-Date: Sun, 29 Mar 2020 17:45:46 +0000
-Message-ID: <83702.patch.b62111d73a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] attica: drop
+Date: Sun, 29 Mar 2020 17:45:47 +0000
+Message-ID: <83702.patch.0f1a83cf55eb@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/b62111d73a55efffa648f1c30ff1984e6b0839c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/0f1a83cf55ebc4109e569095d486ac67aa96c1fb
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-audit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+as far as I can tell, this file is completely unused.
 
-diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
-index 8fd5c38ed55a..df492863a142 100644
---- a/pkgs/tools/package-management/cargo-audit/default.nix
-+++ b/pkgs/tools/package-management/cargo-audit/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-audit";
--  version = "0.12.1";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "RustSec";
-     repo = "cargo-audit";
-     rev = "v${version}";
--    sha256 = "1rhwr2wp4rl2acx4is8aajxd12haph2mdarr8qiwaimsawndaxrw";
-+    sha256 = "1q8i2c3f8ir1pxkvla4dshz7n0cl97mjydc64xis5pph39f69yc1";
+Everything that uses attica uses it from pkgs/development/libraries/kde-frameworks/attica.nix
+---
+ pkgs/development/libraries/attica/default.nix | 20 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/attica/default.nix
+
+diff --git a/pkgs/development/libraries/attica/default.nix b/pkgs/development/libraries/attica/default.nix
+deleted file mode 100644
+index d883100fd3ce..000000000000
+--- a/pkgs/development/libraries/attica/default.nix
++++ /dev/null
+@@ -1,20 +0,0 @@
+-{ stdenv, fetchurl, cmake, qt4 }:
+-
+-stdenv.mkDerivation rec {
+-  name = "attica-0.4.2";
+-  
+-  src = fetchurl {
+-    url = "mirror://kde/stable/attica/${name}.tar.bz2";
+-    sha256 = "1y74gsyzi70dfr9d1f1b08k130rm3jaibsppg8dv5h3211vm771v";
+-  };
+-  
+-  buildInputs = [ qt4 ];
+-  nativeBuildInputs = [ cmake ];
+-  
+-  meta = with stdenv.lib; {
+-    description = "Library to access Open Collaboration Service providers";
+-    license = "LGPL";
+-    maintainers = [ maintainers.sander maintainers.phreedom ];
+-    inherit (qt4.meta) platforms;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a37fab7ec3db..d051824148c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12072,8 +12072,6 @@ in
+     aspell = aspell.override { searchNixProfiles = false; };
    };
  
--  cargoSha256 = "0m8za771b14vj5w3i906qwhcz43233fjsywlikfl0iv9n5m9k1ab";
-+  cargoSha256 = "1b62mcj4gjz2arjf3r30k9qcg81i5x0149a4bfj39xdrz55gg0wh";
+-  attica = callPackage ../development/libraries/attica { };
+-
+   attr = callPackage ../development/libraries/attr { };
  
-   buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   nativeBuildInputs = [ pkg-config ];
+   at-spi2-core = callPackage ../development/libraries/at-spi2-core { };
