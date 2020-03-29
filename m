@@ -1,47 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ephemeral: 6.3.0 -> 6.3.1
-Date: Sun, 29 Mar 2020 18:08:19 +0000
-Message-ID: <83703.patch.372cb65467fd@nixpkgs.nixlore.dev>
-In-Reply-To: <83703@nixpkgs.nixlore.dev>
-References: <83703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: don't depend on multi-user.target inside a container
+Date: Sun, 29 Mar 2020 18:12:30 +0000
+Message-ID: <83704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83703/commits/372cb65467fda773d22389ff9327bd25ee8fe107
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83704
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/ephemeral/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/ephemeral/default.nix b/pkgs/applications/networking/browsers/ephemeral/default.nix
-index ea840694bd31..dd0365760f94 100644
---- a/pkgs/applications/networking/browsers/ephemeral/default.nix
-+++ b/pkgs/applications/networking/browsers/ephemeral/default.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ephemeral";
--  version = "6.3.0";
-+  version = "6.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "cassidyjames";
-     repo = "ephemeral";
-     rev = version;
--    sha256 = "0h159szljvphs2hvagxwv6nncx46q0mvr4ylhl2nimap9jvss91n";
-+    sha256 = "13rl26lv5xgagiv21yp5pz69bkwh4nnz1lx9wryhsplki45xm1sq";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "The always-incognito web browser";
--    homepage = https://github.com/cassidyjames/ephemeral;
-+    homepage = "https://github.com/cassidyjames/ephemeral";
-     maintainers = with maintainers; [ kjuvi ] ++ pantheon.maintainers;
-     platforms = platforms.linux;
-     license = licenses.gpl3;
+On boot, a container doesn't have an uplink and would run into a timeout
+while waiting for cert renewal[1].
+
+[1] https://github.com/NixOS/nixpkgs/pull/81371#issuecomment-605526099
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83704
+base-commit: 0dd5ccc742eab4332b98065af328275a21bf8ea5
