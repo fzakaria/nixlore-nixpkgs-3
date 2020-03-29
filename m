@@ -1,72 +1,46 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_45/61]_coqPackages.paramcoq:_1.1.1_=E2=86=92_1.1.2?=
-Date: Sun, 29 Mar 2020 08:09:11 +0000
-Message-ID: <83657.patch.b95371bfc74c@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/61] python27Packages.mayavi: 4.7.0 -> 4.7.1
+Date: Sun, 29 Mar 2020 08:09:12 +0000
+Message-ID: <83657.patch.81f3017076c0@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/b95371bfc74c18294d30e162e80e6fa1198a19b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/81f3017076c0a7346e16f1c656441bf867100cd0
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/paramcoq/default.nix          | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/mayavi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/paramcoq/default.nix b/pkgs/development/coq-modules/paramcoq/default.nix
-index a57d1bc9088d..67e420b4e89e 100644
---- a/pkgs/development/coq-modules/paramcoq/default.nix
-+++ b/pkgs/development/coq-modules/paramcoq/default.nix
-@@ -3,33 +3,40 @@
- let params =
-   {
-     "8.7" = {
--      version = "1.1.1+coq8.7";
--      sha256 = "1i7b5pkx46zf9il2xikbp3rhpnh3wdfbhw5yxcf9yk28ky9s0a0l";
-+      sha256 = "09n0ky7ldb24by7yf5j3hv410h85x50ksilf7qacl7xglj4gy5hj";
-+      buildInputs = [ coq.ocamlPackages.camlp5 ];
-     };
-     "8.8" = {
--      version = "1.1.1";
--      sha256 = "0b07zvgm9cx6j2d9631zmqjs6sf30kiqg6k15xk3km7n80d53wfh";
-+      sha256 = "0rc4lshqvnfdsph98gnscvpmlirs9wx91qcvffggg73xw0p1g9s0";
-+      buildInputs = [ coq.ocamlPackages.camlp5 ];
-     };
-     "8.9" = {
--      version = "1.1.1+coq8.9";
--      sha256 = "002xabhjlph394vydw3dx8ipv5ry2nq3py4440bk9a18ljx0w6ll";
-+      sha256 = "1jjzgpff09xjn9kgp7w69r096jkj0x2ksng3pawrmhmn7clwivbk";
-+      buildInputs = [ coq.ocamlPackages.camlp5 ];
-+    };
-+    "8.10" = {
-+      sha256 = "1lq1mw15w4yky79qg3rm0mpzqi2ir51b6ak04ismrdr7ixky49y8";
-+    };
-+    "8.11" = {
-+      sha256 = "09c6813988nvq4fpa45s33k70plnhxsblhm7cxxkg0i37mhvigsa";
-     };
-   };
-   param = params.${coq.coq-version};
- in
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+index d7a821915f20..ffdf97475837 100644
+--- a/pkgs/development/python-modules/mayavi/default.nix
++++ b/pkgs/development/python-modules/mayavi/default.nix
+@@ -6,12 +6,12 @@
  
- stdenv.mkDerivation rec {
--  inherit (param) version;
-+  version = "1.1.2";
-   name = "coq${coq.coq-version}-paramcoq-${version}";
-   src = fetchFromGitHub {
-     owner = "coq-community";
-     repo = "paramcoq";
--    rev = "v${version}";
-+    rev = "v${version}+coq${coq.coq-version}";
-     inherit (param) sha256;
+ buildPythonPackage rec {
+   pname = "mayavi";
+-  version = "4.7.0";
++  version = "4.7.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "tar.bz2";
+-    sha256 = "02rg4j1vkny2piqn3f728kg34m54kgx396g6h5y7ykz2lk3f3h44";
++    sha256 = "095p7mds6kqqrp7xqv24iygr3mw85rm7x41wb5y4yc3gi1pznldy";
    };
  
-   buildInputs = [ coq ]
--  ++ (with coq.ocamlPackages; [ ocaml findlib camlp5 ])
-+  ++ (with coq.ocamlPackages; [ ocaml findlib ])
-+  ++ (param.buildInputs or [])
-   ;
+   # Discovery of 'vtk' in setuptools is not working properly, due to a missing
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
  
-   installFlags = [ "COQLIB=$(out)/lib/coq/${coq.coq-version}/" ];
+   meta = with stdenv.lib; {
+     description = "3D visualization of scientific data in Python";
+-    homepage = https://github.com/enthought/mayavi;
++    homepage = "https://github.com/enthought/mayavi";
+     maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
+     license = licenses.bsdOriginal;
+   };
