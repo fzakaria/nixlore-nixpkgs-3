@@ -1,18 +1,32 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "fnords" <fnords@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avldrums is packaged twice
-Date: Sun, 29 Mar 2020 09:13:25 +0000
-Message-ID: <83649.c605607404@nixpkgs.nixlore.dev>
-In-Reply-To: <83649@nixpkgs.nixlore.dev>
-References: <83649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.coc-spell-checker: Add override and node dependency
+Date: Sun, 29 Mar 2020 09:17:02 +0000
+Message-ID: <83661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83649#issuecomment-605607404
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83661
+X-GitHub-Login: fnords
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh 
-What do you mean by these kind of plugins?
-LV2 in general? Might make sense. Not sure what the advantages and disadvantages are.
-avldrums?  There is only one, but it's packaged twice. (just in case you missed that). :)
+###### Motivation for this change
+I made https://github.com/NixOS/nixpkgs/pull/82613 and found out through https://github.com/NixOS/nixpkgs/pull/72506 that I probably have to add an override in order to make the plugin actually work.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83661
+base-commit: 74b2eaea0c3c3eda60417bd2887ca4387443c5a7
