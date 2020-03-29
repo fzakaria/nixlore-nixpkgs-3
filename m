@@ -1,33 +1,30 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-dl: fix license
-Date: Sun, 29 Mar 2020 13:32:10 +0000
-Message-ID: <83686.patch.58a69bc9e358@nixpkgs.nixlore.dev>
-In-Reply-To: <83686@nixpkgs.nixlore.dev>
-References: <83686@nixpkgs.nixlore.dev>
+Subject: Re: starting multiple x sessions
+Date: Sun, 29 Mar 2020 13:33:30 +0000
+Message-ID: <83646.c605636326@nixpkgs.nixlore.dev>
+In-Reply-To: <83646@nixpkgs.nixlore.dev>
+References: <83646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83686/commits/58a69bc9e358bbe4c4bdbec2b794936f592b1e30
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-605636326
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I initially looked at the wrong places for this, where it's actually
-stated in setup.py.  I'm not quite a python guy.
----
- .../networking/instant-messengers/matrix-dl/default.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Just a quick FYI for debugging/testing: You can recover your control over the keyboard by pressing SysRq+R (see [Magic SysRq key](https://en.wikipedia.org/wiki/Magic_SysRq_key) - that helped me a lot while setting up `startx`).
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
-index 21d521872145..97f775220229 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
-@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Download backlogs from Matrix as raw text";
-     homepage = src.meta.homepage;
--    license = licenses.unfree;
-+    license = licenses.gpl1Plus;
-     maintainers = with maintainers; [ aw ];
-     platforms = platforms.unix;
-   };
+Currently I use the following basic configuration (but I only tested one session so far and don't use it much - only as a real X11 fallback (vs. XWayland)):
+```
+  services.xserver = {
+    enable = true;
+    autorun = false;
+    displayManager.startx.enable = true;
+    exportConfiguration = true;
+    libinput.enable = true;
+  };
+```
+
+Regarding the killing of previous sessions: Maybe something like `startx -- :1` works (it might default to the display `:0` and override the socket `/tmp/.X11-unix/X0`).
+
+IMO we should at least add some more documentation to `services.xserver.displayManager.startx.enable` (e.g. mention SysRq and the issues without a correct configuration, link to the wiki page, etc.).
