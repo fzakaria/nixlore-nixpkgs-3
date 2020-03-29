@@ -1,37 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsLang: 3.9 -> 3.10
-Date: Sun, 29 Mar 2020 11:12:25 +0000
-Message-ID: <83671.patch.225d0d26972e@nixpkgs.nixlore.dev>
-In-Reply-To: <83671@nixpkgs.nixlore.dev>
-References: <83671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ftputil: fix build
+Date: Sun, 29 Mar 2020 11:24:49 +0000
+Message-ID: <83672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83671/commits/225d0d26972e8898d02e158146e65e15e6a23a24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83672
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/java/commons/lang/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Some tests assume execution before 2020.
 
-diff --git a/pkgs/development/libraries/java/commons/lang/default.nix b/pkgs/development/libraries/java/commons/lang/default.nix
-index 675265ed4e32..96d2a76df018 100644
---- a/pkgs/development/libraries/java/commons/lang/default.nix
-+++ b/pkgs/development/libraries/java/commons/lang/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "3.9";
-+  version = "3.10";
-   pname = "commons-lang";
- 
-   src = fetchurl {
-     url    = "mirror://apache/commons/lang/binaries/commons-lang3-${version}-bin.tar.gz";
--    sha256 = "0l0q1hnicvpbjmxl81ig3rwc212x5sdfnlg3cniwbmnx8fxjgbki";
-+    sha256 = "144057jrx1jral6dnnb039h3k8rnrx0nj3ii428s725jfhazg68f";
-   };
- 
-   installPhase = ''
+@GrahamcOfBorg build python27Packages.ftputil python37Packages.ftputil python38Packages.ftputil
+
+(python39Packages.ftputil doesn't build because of pytest)
+
+###### Motivation for this change
+
+ZHF: #80379
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83672
+base-commit: 69e8d49f8329fac77926aa51d5d8a3930bf19c54
