@@ -1,15 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Mon, 09 Mar 2020 20:13:18 +0000
-Message-ID: <48762.c596756240@nixpkgs.nixlore.dev>
-In-Reply-To: <48762@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev>
+Subject: Re: Docker does not cooperate with Networkd
+Date: Sun, 29 Mar 2020 19:26:44 +0000
+Message-ID: <48981.closed.1585510004@nixpkgs.nixlore.dev>
+In-Reply-To: <48981@nixpkgs.nixlore.dev>
+References: <48981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#issuecomment-596756240
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48981
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been using it on my laptop without issues ever since I opened the PR.
+Closed.
