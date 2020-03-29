@@ -1,47 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Matthew Piziak" <matthew.piziak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] flyctl: 0.0.144 -> 0.0.145
-Date: Sun, 29 Mar 2020 17:44:40 +0000
-Message-ID: <83702.patch.0d9f7f2e5fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] tdlib: 1.6.0 -> 1.6.9
+Date: Sun, 29 Mar 2020 17:44:41 +0000
+Message-ID: <83702.patch.2a184865c54d@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/0d9f7f2e5fa2c9ab6d4f6ebe98b20a4e688b7b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/2a184865c54db013f6937fcedc99b23eb832495f
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fix hash
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 32be24f954af..dbc6bfb9a037 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
+version 1.6.9 is not released, so use revision hash
+
+add a comment to the rev about why we are not using `v${version}` anymore
+
+use unstable-2020-10-25
+
+update version, not revision
+---
+ pkgs/development/libraries/tdlib/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+index f430b10c64c0..165506f96472 100644
+--- a/pkgs/development/libraries/tdlib/default.nix
++++ b/pkgs/development/libraries/tdlib/default.nix
+@@ -1,18 +1,18 @@
+ { fetchFromGitHub, gperf, openssl, readline, zlib, cmake, stdenv }:
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.144";
-+  version = "0.0.145";
+ stdenv.mkDerivation rec {
+-  version = "1.6.9";
++  version = "unstable-2020-10-25";
+   pname = "tdlib";
  
    src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "1wg8dgz930hj3q448gg5kxri31q078w5nshvlfkga7vzn8pdg3bk";
-+    sha256 = "00by00jslj9nkq89iwvc5f0jcn4lv8i6xs9y9l2x044rq525q08q";
+     owner = "tdlib";
+     repo = "td";
+ 
+-    # At version 1.6.0, this line was `rev = "v${version}". Version 1.6.9 uses an explicit revision because 1.6.9 is not
+-    # a tdlib GitHub release, and is therefore not hosted at `https://github.com/tdlib/td/releases/tag/v1.6.9`. Please
+-    # return to the `rev = "v${version}"` style on the next version bump if you can, since that will allow
+-    # `nixpkgs-update` to update the package automatically.
+-    rev = "unstable-2020-10-25";
++    # At version 1.6.0, this line was `rev = "v${version}". Version 1.6.9 (here called `unstable-2020-10-25`) uses an
++    # explicit revision because 1.6.9 is not a tdlib GitHub release, and is therefore not hosted at
++    # `https://github.com/tdlib/td/releases/tag/v1.6.9`. Please return to the `rev = "v${version}"` style on the next
++    # version bump if you can, since that will allow `nixpkgs-update` to update the package automatically.
++    rev = "32f2338bd199dd06a1b4b5f1ad14f2d4f2868f01";
+ 
+     sha256 = "0wv03hlgzrsc04kcwnwz6dsmkdzvhb0i1wjs08gzivwxw06pkq4n";
    };
- 
-   preBuild = ''
-@@ -17,7 +17,7 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "0ryb97cwknxwhascz74filvx3wfwd0dhm6x36n4d7z2kiw7fgmh9";
-+  vendorSha256 = "018vffgi85aqzb93hbld2f3lrc01jxb9aj5j5ss5c0a689g83gmq";
- 
-   doCheck = false;
- 
