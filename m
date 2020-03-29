@@ -1,37 +1,64 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/61] linux config: enable Creative Soundblaster DSP loading
-Date: Sun, 29 Mar 2020 08:08:26 +0000
-Message-ID: <83657@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/61] matrix-dl: init at (unstable-)2019-09-22
+Date: Sun, 29 Mar 2020 08:08:27 +0000
+Message-ID: <83657.patch.ac8c80c8a602@nixpkgs.nixlore.dev>
+In-Reply-To: <83657@nixpkgs.nixlore.dev>
+References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/ac8c80c8a602082c02dedd096c94ec48f6daa205
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since we select everything as a module, snd_hda_codec_ca0132 is built as
-well. DSP loading is not enabled by default, but without it the
-soundcard produces timeouts within ALSA and does not emit sound.
-Explicitly enable the firmware loading to ensure Soundblaster
-Z/Zx/ZxR/Recon devices can be used with NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83657
-base-commit: ce9bec83dacb092b9da99732ed158878af98157e
+ .../instant-messengers/matrix-dl/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+new file mode 100644
+index 000000000000..21d521872145
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+@@ -0,0 +1,25 @@
++{ lib, python3Packages, fetchFromGitHub }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "matrix-dl-unstable";
++  version = "2019-09-22";
++
++  src = fetchFromGitHub {
++    owner = "rubo77";
++    repo = "matrix-dl";
++    rev = "e91610f45b7b3b0aca34923309fc83ba377f8a69";
++    sha256 = "036xfdd21pcfjlilknc67z5jqpk0vz07853wwcsiac32iypc6f2q";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    matrix-client
++  ];
++
++  meta = with lib; {
++    description = "Download backlogs from Matrix as raw text";
++    homepage = src.meta.homepage;
++    license = licenses.unfree;
++    maintainers = with maintainers; [ aw ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4781838d3e28..085adf06a611 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20472,6 +20472,8 @@ in
+       canonicaljson;
+   };
+ 
++  matrix-dl = callPackage ../applications/networking/instant-messengers/matrix-dl { };
++
+   matrix-recorder = callPackage ../applications/networking/instant-messengers/matrix-recorder {};
+ 
+   mblaze = callPackage ../applications/networking/mailreaders/mblaze { };
