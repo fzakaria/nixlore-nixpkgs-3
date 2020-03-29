@@ -1,23 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.application: 2.7.0 -> 2.8.0 and fix build; python27Packages.python-otr: mark as broken
-Date: Sun, 29 Mar 2020 22:46:55 +0000
-Message-ID: <83720.c605714009@nixpkgs.nixlore.dev>
-In-Reply-To: <83720@nixpkgs.nixlore.dev>
-References: <83720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Sun, 29 Mar 2020 22:53:33 +0000
+Message-ID: <83630.c605714743@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83720#issuecomment-605714009
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-605714743
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-1 package updated:
-python2.7-python-application (2.7.0 → 2.8.0)
-
-[1 built, 0.0 MiB DL]
-1 package built:
-python27Packages.application
-```
-Looks "better" now.
+I've updated this PR to remove the `--exec` flag in favor of `<(cmd)`. It now detects named pipes and used `cat` to read them, still using `install` for regular paths. I didn't bother adding the `chmod 644` since `-rw-r--r--` seems to be the default permissions anyway, it's just there on the `install` because it's easy to be specific there.
