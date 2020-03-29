@@ -1,33 +1,32 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud: 18.0.2 -> 18.0.3
-Date: Sun, 29 Mar 2020 21:56:18 +0000
-Message-ID: <83714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud: 18.0.2 -> 18.0.3
+Date: Sun, 29 Mar 2020 21:56:19 +0000
+Message-ID: <83714.patch.2496942c7ae3@nixpkgs.nixlore.dev>
+In-Reply-To: <83714@nixpkgs.nixlore.dev>
+References: <83714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83714/commits/2496942c7ae38b9dbd72d0e55367fb56edbad01c
 X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor version update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83714
-base-commit: 1992768157d7456748ec28e01c8952cf09b53fbf
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 008d6bbde398..29c5cb591111 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -31,7 +31,7 @@ in {
+   };
+ 
+   nextcloud18 = generic {
+-    version = "18.0.2";
+-    sha256 = "10fbdq0366iai2kpw6v6p78mnn9gz8x0xzsbqrp109yx4c4nccyh";
++    version = "18.0.3";
++    sha256 = "0wpxa35zj81i541j3cjq6klsjwwc5slryzvjjl7zjc32004yfrvv";
+   };
+ }
