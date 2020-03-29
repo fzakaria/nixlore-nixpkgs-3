@@ -1,47 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmapshack: 1.14.0 -> 1.14.1
-Date: Sun, 29 Mar 2020 07:35:18 +0000
-Message-ID: <83652.patch.99f39d0bc433@nixpkgs.nixlore.dev>
-In-Reply-To: <83652@nixpkgs.nixlore.dev>
-References: <83652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nextcloud: add bcmap, mp4 and webm in nginx configuration
+Date: Sun, 29 Mar 2020 07:37:05 +0000
+Message-ID: <83653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83652/commits/99f39d0bc4333442f92967fa72b8964d3233a325
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83653
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qmapshack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is used by the `firstrunwizard` and has been added in the nginx
+configuration documentation of the latest
+manual (https://github.com/nextcloud/documentation/blob/cda627b7c8896f3bac8bfde420c0c8b5d1806190/admin_manual/installation/nginx.rst).
 
-diff --git a/pkgs/applications/misc/qmapshack/default.nix b/pkgs/applications/misc/qmapshack/default.nix
-index 21fbbf3253f7..a3238f7cba47 100644
---- a/pkgs/applications/misc/qmapshack/default.nix
-+++ b/pkgs/applications/misc/qmapshack/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "qmapshack";
--  version = "1.14.0";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "Maproom";
-     repo = pname;
-     rev = "V_${version}";
--    sha256 = "07c2hrq9sn456w7l3gdr599rmjfv2k6mh159zza7p1py8r7ywksa";
-+    sha256 = "0hghynb4ac98fg1pwc645zriqkghxwp8mr3jhr87pa6fh0y848py";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -30,7 +30,7 @@ mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = https://github.com/Maproom/qmapshack;
-+    homepage = "https://github.com/Maproom/qmapshack";
-     description = "Consumer grade GIS software";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ dotlambda sikmir ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83653
+base-commit: 804477b8759ee1177ea730cc712f20b09d05ac01
