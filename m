@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] python3Packages.notebook: 5.7.8 -> 6.0.3
-Date: Sun, 29 Mar 2020 12:03:01 +0000
-Message-ID: <83676.patch.c206e54f5b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] python3Packages.numpy: 1.18.1 -> 1.18.2
+Date: Sun, 29 Mar 2020 12:03:02 +0000
+Message-ID: <83676.patch.ca6689cbe807@nixpkgs.nixlore.dev>
 In-Reply-To: <83676@nixpkgs.nixlore.dev>
 References: <83676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676/commits/c206e54f5b45b128fde4309a4521cc1e2745fcf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676/commits/ca6689cbe8079a985e8f244a3d092a56be4dfd67
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/notebook/2.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notebook/2.nix b/pkgs/development/python-modules/notebook/2.nix
-index 8b8cce2f8245..6b891353679c 100644
---- a/pkgs/development/python-modules/notebook/2.nix
-+++ b/pkgs/development/python-modules/notebook/2.nix
-@@ -25,11 +25,11 @@
- 
- buildPythonPackage rec {
-   pname = "notebook";
--  version = "5.7.8";
-+  version = "6.0.3";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 4a062ca7b97d..15d285e20fde 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -27,13 +27,13 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.18.1";
++  version = "1.18.2";
+   format = "pyproject.toml";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "573e0ae650c5d76b18b6e564ba6d21bf321d00847de1d215b418acb64f056eb8";
-+    sha256 = "47a9092975c9e7965ada00b9a20f0cf637d001db60d241d479f53c0be117ad48";
+     extension = "zip";
+-    sha256 = "b6ff59cee96b454516e47e7721098e6ceebef435e3e21ac2d6c3b8b02628eb77";
++    sha256 = "e7894793e6e8540dbeac77c87b489e331947813511108ae097f1715c018b8f3d";
    };
  
-   LC_ALL = "en_US.utf8";
+   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
