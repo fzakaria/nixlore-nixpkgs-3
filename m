@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pxe: init (WIP, do not merge)
-Date: Sun, 29 Mar 2020 18:49:58 +0000
-Message-ID: <83443.rc399837413@nixpkgs.nixlore.dev>
-In-Reply-To: <83443.rc399836908@nixpkgs.nixlore.dev>
-References: <83443@nixpkgs.nixlore.dev> <83443.rc399836908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [19.09] matrix-synapse: 1.11.1 -> 1.12.0
+Date: Sun, 29 Mar 2020 20:00:13 +0000
+Message-ID: <83516.rc399845659@nixpkgs.nixlore.dev>
+In-Reply-To: <83516.rc399704813@nixpkgs.nixlore.dev>
+References: <83516@nixpkgs.nixlore.dev> <83516.rc399704813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83443#discussion_r399837413
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83516#discussion_r399845659
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netboot.nix b/nixos/modules/services/networking/netboot.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  };
-> +
-> +  nixos = import (pkgs.path + "/nixos") {
-> +    inherit configuration;
-> +    # system = ...;
-> +  };
-> +in
-> +  pkgs.symlinkJoin {
+> diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
+> @@ -56,5 +56,6 @@ buildPythonPackage rec {
+>      '';
+>      license = licenses.mit;
+>      maintainers = [ ];
+> +    knownVulnerabilities = [ "CVE-2020-10108" "CVE-2020-10109" ];
 
-Also people want likely pass there own NixOS configuration to the netboot instance as well. You can have a look at `containers.<name>.config` in `nixpkgs/nixos/modules/virtualisation/containers.nix`
+Applied the suggestion of @worldofpeace now.
