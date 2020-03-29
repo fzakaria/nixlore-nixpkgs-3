@@ -1,15 +1,28 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.variants: init at 0.2.0
-Date: Sun, 29 Mar 2020 12:24:09 +0000
-Message-ID: <83200.merged.1585484649@nixpkgs.nixlore.dev>
-In-Reply-To: <83200@nixpkgs.nixlore.dev>
-References: <83200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.morphys: init at 1.0
+Date: Sun, 29 Mar 2020 12:25:36 +0000
+Message-ID: <83202.rc399790516@nixpkgs.nixlore.dev>
+In-Reply-To: <83202.patch.0a148d728da0@nixpkgs.nixlore.dev>
+References: <83202@nixpkgs.nixlore.dev> <83202.patch.0a148d728da0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83202#discussion_r399790516
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95e15a991ac93dafc9b4ac620086013c815bdcbd.
+> diff --git a/pkgs/development/python-modules/morphys/default.nix b/pkgs/development/python-modules/morphys/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +, lib
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "morphys";
+> +  version = "1.0";
+> +  format = "wheel";
+> +
+> +  src = fetchPypi {
+
+please fetch from github so we can avoid building from a wheel
+https://github.com/mkalinski/morphys
