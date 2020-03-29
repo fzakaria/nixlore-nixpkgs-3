@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce, mate: preferences not shown in menu
-Date: Sun, 29 Mar 2020 16:58:08 +0000
-Message-ID: <82571.closed.1585501088@nixpkgs.nixlore.dev>
-In-Reply-To: <82571@nixpkgs.nixlore.dev>
-References: <82571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wine update
+Date: Sun, 29 Mar 2020 17:10:19 +0000
+Message-ID: <82764.c605668253@nixpkgs.nixlore.dev>
+In-Reply-To: <82764@nixpkgs.nixlore.dev>
+References: <82764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82571
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82764#issuecomment-605668253
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ikervagyok for first glance 5.5 is brownbag, so stay with 5.4 if you need update fast
