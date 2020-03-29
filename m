@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_weechat:_v2.7.1_=E2=86=92_v2.8?=
-Date: Sun, 29 Mar 2020 14:15:51 +0000
-Message-ID: <83691@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_weechat:_v2.7.1_=E2=86=92_v2.8?=
+Date: Sun, 29 Mar 2020 14:15:52 +0000
+Message-ID: <83691.patch.f83d12d5542a@nixpkgs.nixlore.dev>
+In-Reply-To: <83691@nixpkgs.nixlore.dev>
+References: <83691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83691/commits/f83d12d5542a6e00e277706a1b109107d74d8f84
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -53,29 +55,26 @@ Build
     irc: fix build with GnuTLS < 3.1.0 (issue weechat/weechat#1431)
     php: add detection of PHP 7.4
     ruby: add detection of Ruby 2.7 (issue weechat/weechat#1455)
-
-###### Motivation for this change
-
-New upstream release
-
-https://github.com/weechat/weechat/releases/tag/v2.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@lovek323 @the-kenny @lheckemann @Ma27
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83691
-base-commit: ac45e96d2f651396756de0ca0f58a69a73368b42
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 96d7b3faaede..ee850ea0eba7 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -27,12 +27,12 @@ let
+   in
+     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
+     stdenv.mkDerivation rec {
+-      version = "2.7.1";
++      version = "2.8";
+       pname = "weechat";
+ 
+       src = fetchurl {
+         url = "https://weechat.org/files/src/weechat-${version}.tar.bz2";
+-        sha256 = "0acz41jg7lmipni9z2agfqw4dhmx5hf6k9w4pvr4zih1fhkldva2";
++        sha256 = "0xpzl7985j47rpmly4r833jxd448xpy7chqphaxmhlql2c0gc08z";
+       };
+ 
+       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
