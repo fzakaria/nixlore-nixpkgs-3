@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python27Packages.application: 2.7.0 -> 2.8.0 and fix build; python27Packages.python-otr: mark as broken
-Date: Sun, 29 Mar 2020 22:29:23 +0000
-Message-ID: <83720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python27Packages.application: 2.7.0 -> 2.8.0 and fix build
+Date: Sun, 29 Mar 2020 22:29:24 +0000
+Message-ID: <83720.patch.2c5fe63fbe31@nixpkgs.nixlore.dev>
+In-Reply-To: <83720@nixpkgs.nixlore.dev>
+References: <83720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83720/commits/2c5fe63fbe31470ebb7090cb22f47adc6753cdd1
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,23 +30,44 @@ intend to backport the fix.
 CC @NixOS/nixos-release-managers
 
 ZHF: #80379
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83720
-base-commit: 1992768157d7456748ec28e01c8952cf09b53fbf
+ .../python-modules/application/default.nix      | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/application/default.nix b/pkgs/development/python-modules/application/default.nix
+index 654567cc23fc..90b21baafdda 100644
+--- a/pkgs/development/python-modules/application/default.nix
++++ b/pkgs/development/python-modules/application/default.nix
+@@ -1,21 +1,26 @@
+-{ lib, buildPythonPackage, fetchdarcs, zope_interface, isPy3k }:
++{ lib, buildPythonPackage, fetchFromGitHub, zope_interface, isPy3k }:
+ 
+ buildPythonPackage rec {
+   pname = "python-application";
+-  version = "2.7.0";
++  version = "2.8.0";
+   disabled = isPy3k;
+ 
+-  src = fetchdarcs {
+-    url = "http://devel.ag-projects.com/repositories/${pname}";
++  src = fetchFromGitHub {
++    owner = "AGProjects";
++    repo = pname;
+     rev = "release-${version}";
+-    sha256 = "1xpyk2v3naxkjhpyris58dxg1lxbraxgjd6f7w1sah5j0sk7psla";
++    sha256 = "1xd2gbpmx2ghap9cnr1h6sxjai9419bdp3y9qp5lh67977m0qg30";
+   };
+ 
+   buildInputs = [ zope_interface ];
+ 
++  # No tests upstream to run
++  doCheck = false;
++
+   meta = with lib; {
+     description = "Basic building blocks for python applications";
+-    homepage = https://github.com/AGProjects/python-application;
++    homepage = "https://github.com/AGProjects/python-application";
++    changelog = "https://github.com/AGProjects/python-application/blob/master/ChangeLog";
+     license = licenses.lgpl2Plus;
+   };
+ }
