@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: add a debug-output to a few packages
-Date: Sun, 29 Mar 2020 20:22:06 +0000
-Message-ID: <80751.closed.1585513326@nixpkgs.nixlore.dev>
-In-Reply-To: <80751@nixpkgs.nixlore.dev>
-References: <80751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvisor: 2019-11-14 -> 2020-03-27
+Date: Sun, 29 Mar 2020 23:01:17 +0000
+Message-ID: <80875.c605715579@nixpkgs.nixlore.dev>
+In-Reply-To: <80875@nixpkgs.nixlore.dev>
+References: <80875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80751
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80875#issuecomment-605715579
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg test gvisor
