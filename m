@@ -1,20 +1,23 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-enable some SysRq-s disabled by pulling in systemd defaults
-Date: Sun, 29 Mar 2020 19:20:37 +0000
-Message-ID: <83694.c605685952@nixpkgs.nixlore.dev>
-In-Reply-To: <83694@nixpkgs.nixlore.dev>
-References: <83694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeef: 1.8.2 -> 1.8.3
+Date: Sun, 29 Mar 2020 19:21:47 +0000
+Message-ID: <83693.rc399841079@nixpkgs.nixlore.dev>
+In-Reply-To: <83693.rc399810740@nixpkgs.nixlore.dev>
+References: <83693@nixpkgs.nixlore.dev> <83693.rc399810740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83694#issuecomment-605685952
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83693#discussion_r399841079
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ubuntu sets its defaults to `176`, which disables `0x2` and `0x4`, as well as the nicing of all RT tasks.
-> I had to look up the shortcut for `256` (it's `n`), not sure if we want that. (I'm thinking about some industrial applications with hard rt requirements, and a keyboard standing around)
-> 
-> What do you think about `176`?
+> diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
+> @@ -108,7 +108,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      description = "Ultimate Music Player for GNU/Linux";
+> -    homepage = http://deadbeef.sourceforge.net/;
+> +    homepage = "http://deadbeef.sourceforge.net/";
 
-Without `0x4` you won't be able to get the keyboard back from i.e. the XServer, so sysrq wouldn't help much if the XServer hangs.
+Interesting. I'm sure I've been told to remove the quotes before.
