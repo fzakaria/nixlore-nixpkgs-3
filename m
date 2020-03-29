@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gerrit: stop setting jvmPackage
-Date: Sun, 29 Mar 2020 18:50:20 +0000
-Message-ID: <83696.merged.1585507820@nixpkgs.nixlore.dev>
-In-Reply-To: <83696@nixpkgs.nixlore.dev>
-References: <83696@nixpkgs.nixlore.dev>
+Subject: Re: Zotero cannot open file chooser dialog
+Date: Sun, 29 Mar 2020 18:50:39 +0000
+Message-ID: <83699.c605682157@nixpkgs.nixlore.dev>
+In-Reply-To: <83699@nixpkgs.nixlore.dev>
+References: <83699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83696
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83699#issuecomment-605682157
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f8921f97eefb1b5832f36f7b757bcb91b7cb24.
+@NickHu can you see if adding `wrapGAppsHook` to `nativeBuildInputs` fixes this, and file a PR if it does?
