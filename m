@@ -1,33 +1,24 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-hardware-monitor-plugin: fix url (unmaintained)
-Date: Sun, 29 Mar 2020 13:15:50 +0000
-Message-ID: <83684.patch.0dc23eaf61da@nixpkgs.nixlore.dev>
-In-Reply-To: <83684@nixpkgs.nixlore.dev>
-References: <83684@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic: do not propagate builds with `nix-support/propagated-build-inputs`
+Date: Sun, 29 Mar 2020 13:20:43 +0000
+Message-ID: <83667.c605634694@nixpkgs.nixlore.dev>
+In-Reply-To: <83667@nixpkgs.nixlore.dev>
+References: <83667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83684/commits/0dc23eaf61da573de344f6aeb52371c226229895
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83667#issuecomment-605634694
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Maybe. Imagine we go create Python packages with `pkgsStatic`. Both use `propagatedBuildInputs`, but for different purposes. How do you distinguish? 
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
-index 2782decf6c4c..94e1282954ae 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-hardware-monitor-plugin.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
-   version = "1.6.0";
- 
-   src = fetchurl {
--    url = "https://git.xfce.org/panel-plugins/${pname}/snapshot/${pname}-${version}.tar.bz2";
--    sha256 = "0xg5har11fk1wmdymydxlbk1z8aa39j8k0p4gzw2iqslv3n0zf7b";
-+    url = "https://git.xfce.org/archive/${pname}/snapshot/${pname}-${version}.tar.gz";
-+    sha256 = "11k7m41jxkaqmpp5njkixw60q517xnw923mz34dnm1llx9ilvfk8";
-   };
- 
-   nativeBuildInputs = [
+The whole file is not needed here in case of `pkgsStatic`, the `stdenv` recurses without it if I am correct. The file is used in case of e.g. interpreted languages but even there its a simplified solution.
+
+Possible solutions
+1. keep using propagation but put it in a separate output, `dev`
+2. remove the file with a hook
+3. new attribute that `propagateBuildInputs` sets, that we recurse in, as is partially done for Python with `requiredPythonModules`.
+
+1 and 2 will break other use case of `propagatedBuildInputs`, though likely they also shouldn't be using it.
