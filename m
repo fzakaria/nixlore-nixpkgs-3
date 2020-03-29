@@ -1,89 +1,140 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/61] connman: Fix comments after @erikarvstedt's comments
-Date: Sun, 29 Mar 2020 08:08:41 +0000
-Message-ID: <83657.patch.42cb539bde26@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/61] connman: Use global reference to lib.optionals
+Date: Sun, 29 Mar 2020 08:08:42 +0000
+Message-ID: <83657.patch.aa2de3d9a61c@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/42cb539bde26d9ffb695caa9250da6909ea34ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/aa2de3d9a61c8df1f76da30787dc29d51fb52912
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/connman/default.nix | 12 ++++++------
- pkgs/top-level/all-packages.nix           |  6 +++---
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/tools/networking/connman/default.nix | 70 ++++++++++++-----------
+ 1 file changed, 36 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
-index 9da12e158f94..a2338e4554f6 100644
+index a2338e4554f6..d0242e1e4610 100644
 --- a/pkgs/tools/networking/connman/default.nix
 +++ b/pkgs/tools/networking/connman/default.nix
-@@ -8,7 +8,7 @@
- , libmnl
- , gnutls
- , readline
--# Choices one has to decide
-+# configureable options
- , firewallType ? "iptables" # or "nftables"
- , iptables ? null
- , libnftnl ? null # for nftables
-@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optionals (firewallType == "nftables") [ libnftnl ]
+@@ -52,6 +52,8 @@
+ assert stdenv.lib.asserts.assertOneOf "firewallType" firewallType [ "iptables" "nftables" ];
+ assert stdenv.lib.asserts.assertOneOf "dnsType" dnsType [ "internal" "systemd-resolved" ];
+ 
++let inherit (stdenv.lib) optionals; 
++
+ stdenv.mkDerivation rec {
+   pname = "connman";
+   version = "1.38";
+@@ -72,13 +74,13 @@ stdenv.mkDerivation rec {
+     pkgconfig
+     file
+   ]
+-    ++ stdenv.lib.optionals (enableOpenvpn) [ openvpn ]
+-    ++ stdenv.lib.optionals (enableOpenconnect) [ openconnect ]
+-    ++ stdenv.lib.optionals (enableVpnc) [ vpnc ]
+-    ++ stdenv.lib.optionals (enablePolkit) [ polkit ]
+-    ++ stdenv.lib.optionals (enablePptp) [ pptp ppp ]
+-    ++ stdenv.lib.optionals (firewallType == "iptables") [ iptables ]
+-    ++ stdenv.lib.optionals (firewallType == "nftables") [ libnftnl ]
++    ++ optionals (enableOpenvpn) [ openvpn ]
++    ++ optionals (enableOpenconnect) [ openconnect ]
++    ++ optionals (enableVpnc) [ vpnc ]
++    ++ optionals (enablePolkit) [ polkit ]
++    ++ optionals (enablePptp) [ pptp ppp ]
++    ++ optionals (firewallType == "iptables") [ iptables ]
++    ++ optionals (firewallType == "nftables") [ libnftnl ]
    ;
  
--  # Fix file program not found
-+  # fix invalid path to 'file'
-   preConfigure = ''
-     sed -i "s/\/usr\/bin\/file/file/g" ./configure
-   '';
-@@ -99,8 +99,8 @@ stdenv.mkDerivation rec {
-     # production build flags
-     "--disable-maintainer-mode"
-     "--enable-session-policy-local=builtin"
--    # This is for building and running tests (probably enabled by default),
--    # --enable-tests installs the tests as well
-+    # for building and running tests
-+    # --enable-tests # installs the tests, we don't want that
+   # fix invalid path to 'file'
+@@ -103,60 +105,60 @@ stdenv.mkDerivation rec {
+     # --enable-tests # installs the tests, we don't want that
      "--enable-tools"
    ]
-     ++ stdenv.lib.optionals (!enableLoopback) [ "--disable-loopback" ]
-@@ -108,8 +108,8 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optionals (!enableWireguard) [ "--disable-wireguard" ]
-     ++ stdenv.lib.optionals (!enableGadget) [ "--disable-gadget" ]
-     ++ stdenv.lib.optionals (!enableWifi) [ "--disable-wifi" ]
--    # We (almost) always turn on IWD support as it doesn't require any new dependencies
--    # and it's easier for the NixOS module to use only 1 connmand package when
-+    # enable IWD support for wifi as it doesn't require any new dependencies
-+    # and it's easier for the NixOS module to use only one connman package when
+-    ++ stdenv.lib.optionals (!enableLoopback) [ "--disable-loopback" ]
+-    ++ stdenv.lib.optionals (!enableEthernet) [ "--disable-ethernet" ]
+-    ++ stdenv.lib.optionals (!enableWireguard) [ "--disable-wireguard" ]
+-    ++ stdenv.lib.optionals (!enableGadget) [ "--disable-gadget" ]
+-    ++ stdenv.lib.optionals (!enableWifi) [ "--disable-wifi" ]
++    ++ optionals (!enableLoopback) [ "--disable-loopback" ]
++    ++ optionals (!enableEthernet) [ "--disable-ethernet" ]
++    ++ optionals (!enableWireguard) [ "--disable-wireguard" ]
++    ++ optionals (!enableGadget) [ "--disable-gadget" ]
++    ++ optionals (!enableWifi) [ "--disable-wifi" ]
+     # enable IWD support for wifi as it doesn't require any new dependencies
+     # and it's easier for the NixOS module to use only one connman package when
      # IWD is requested
-     ++ stdenv.lib.optionals (enableWifi) [ "--enable-iwd" ]
-     ++ stdenv.lib.optionals (!enableBluetooth) [ "--disable-bluetooth" ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43005844e021..36695a108beb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2508,10 +2508,10 @@ in
-     enablePolkit = false;
-     enablePptp = false;
-     enableLoopback = false;
--    # enableEthernet = false;
-+    # enableEthernet = false; # If disabled no ethernet connection can be performed
-     enableWireguard = false;
-     enableGadget = false;
--    # enableWifi = false;
-+    # enableWifi = false; # If disabled no WiFi connection can be performed
-     enableBluetooth = false;
-     enableOfono = false;
-     enableDundee = false;
-@@ -2521,7 +2521,7 @@ in
-     enableTools = false;
-     enableStats = false;
-     enableClient = false;
--    # enableDatafiles = false;
-+    # enableDatafiles = false; # If disabled, configuration and data files are not installed
-   };
-   connmanFull = callPackage ../tools/networking/connman {
-     enableNetworkManager = true;
+-    ++ stdenv.lib.optionals (enableWifi) [ "--enable-iwd" ]
+-    ++ stdenv.lib.optionals (!enableBluetooth) [ "--disable-bluetooth" ]
+-    ++ stdenv.lib.optionals (!enableOfono) [ "--disable-ofono" ]
+-    ++ stdenv.lib.optionals (!enableDundee) [ "--disable-dundee" ]
+-    ++ stdenv.lib.optionals (!enablePacrunner) [ "--disable-pacrunner" ]
+-    ++ stdenv.lib.optionals (!enableNeard) [ "--disable-neard" ]
+-    ++ stdenv.lib.optionals (!enableWispr) [ "--disable-wispr" ]
+-    ++ stdenv.lib.optionals (!enableTools) [ "--disable-tools" ]
+-    ++ stdenv.lib.optionals (!enableStats) [ "--disable-stats" ]
+-    ++ stdenv.lib.optionals (!enableClient) [ "--disable-client" ]
+-    ++ stdenv.lib.optionals (!enableDatafiles) [ "--disable-datafiles" ]
+-    ++ stdenv.lib.optionals (enableOpenconnect) [
++    ++ optionals (enableWifi) [ "--enable-iwd" ]
++    ++ optionals (!enableBluetooth) [ "--disable-bluetooth" ]
++    ++ optionals (!enableOfono) [ "--disable-ofono" ]
++    ++ optionals (!enableDundee) [ "--disable-dundee" ]
++    ++ optionals (!enablePacrunner) [ "--disable-pacrunner" ]
++    ++ optionals (!enableNeard) [ "--disable-neard" ]
++    ++ optionals (!enableWispr) [ "--disable-wispr" ]
++    ++ optionals (!enableTools) [ "--disable-tools" ]
++    ++ optionals (!enableStats) [ "--disable-stats" ]
++    ++ optionals (!enableClient) [ "--disable-client" ]
++    ++ optionals (!enableDatafiles) [ "--disable-datafiles" ]
++    ++ optionals (enableOpenconnect) [
+       "--enable-openconnect=builtin"
+       "--with-openconnect=${openconnect}/sbin/openconnect"
+     ]
+-    ++ stdenv.lib.optionals (enableOpenvpn) [
++    ++ optionals (enableOpenvpn) [
+       "--enable-openvpn=builtin"
+       "--with-openvpn=${openvpn}/sbin/openvpn"
+     ]
+-    ++ stdenv.lib.optionals (enableVpnc) [
++    ++ optionals (enableVpnc) [
+       "--enable-vpnc=builtin"
+       "--with-vpnc=${vpnc}/sbin/vpnc"
+     ]
+-    ++ stdenv.lib.optionals (enablePolkit) [
++    ++ optionals (enablePolkit) [
+       "--enable-polkit"
+     ]
+-    ++ stdenv.lib.optionals (enablePptp) [
++    ++ optionals (enablePptp) [
+       "--enable-pptp"
+       "--with-pptp=${pptp}/sbin/pptp"
+     ]
+-    ++ stdenv.lib.optionals (!enableWireguard) [
++    ++ optionals (!enableWireguard) [
+       "--disable-wireguard"
+     ]
+-    ++ stdenv.lib.optionals (enableNetworkManager) [
++    ++ optionals (enableNetworkManager) [
+       "--enable-nmcompat"
+     ]
+-    ++ stdenv.lib.optionals (enableHh2serialGps) [
++    ++ optionals (enableHh2serialGps) [
+       "--enable-hh2serial-gps"
+     ]
+-    ++ stdenv.lib.optionals (enableL2tp) [
++    ++ optionals (enableL2tp) [
+       "--enable-l2tp"
+     ]
+-    ++ stdenv.lib.optionals (enableIospm) [
++    ++ optionals (enableIospm) [
+       "--enable-iospm"
+     ]
+-    ++ stdenv.lib.optionals (enableTist) [
++    ++ optionals (enableTist) [
+       "--enable-tist"
+     ]
+   ;
