@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbluray: 1.1.2 -> 1.2.0
-Date: Sun, 29 Mar 2020 18:31:41 +0000
-Message-ID: <83289.merged.1585506701@nixpkgs.nixlore.dev>
-In-Reply-To: <83289@nixpkgs.nixlore.dev>
-References: <83289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
+Date: Sun, 29 Mar 2020 18:34:04 +0000
+Message-ID: <83241.r383440855@nixpkgs.nixlore.dev>
+In-Reply-To: <83241@nixpkgs.nixlore.dev>
+References: <83241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83289
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#pullrequestreview-383440855
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 237bf9e7bc3cd2966e8e581dd41f17eacf4ce142.
+Changes requested.
