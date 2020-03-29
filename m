@@ -1,121 +1,77 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "georgewhewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 55/61] higan: fix darwin build
-Date: Sun, 29 Mar 2020 08:09:21 +0000
-Message-ID: <83657.patch.62fcc685149b@nixpkgs.nixlore.dev>
+Subject: [PATCH 56/61] kodi: add option for GBM backend
+Date: Sun, 29 Mar 2020 08:09:22 +0000
+Message-ID: <83657.patch.66f261dd755f@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/62fcc685149b908d04d9d885243525339717a94f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/66f261dd755f7656be5176a8d2fe3ec2ee8084e3
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/higan/default.nix | 51 +++++++++++++++++++--------
- pkgs/top-level/all-packages.nix       |  1 +
- 2 files changed, 38 insertions(+), 14 deletions(-)
+ pkgs/applications/video/kodi/default.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix          | 6 ++++++
+ 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/misc/emulators/higan/default.nix b/pkgs/misc/emulators/higan/default.nix
-index c1e64d26b476..63a7e1c43db3 100644
---- a/pkgs/misc/emulators/higan/default.nix
-+++ b/pkgs/misc/emulators/higan/default.nix
-@@ -1,8 +1,9 @@
- { stdenv, fetchurl
--, p7zip, pkgconfig
-+, p7zip, pkgconfig, libicns
- , libX11, libXv
- , udev
- , libGLU, libGL, SDL
-+, Carbon, Cocoa, OpenGL, OpenAL
- , libao, openal, libpulseaudio
- , gtk2, gtksourceview
- , runtimeShell }:
-@@ -21,11 +22,24 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
+index 875ef8d52ddb..fcb6ed4860ba 100644
+--- a/pkgs/applications/video/kodi/default.nix
++++ b/pkgs/applications/video/kodi/default.nix
+@@ -31,6 +31,7 @@
+ , vdpauSupport ? true, libvdpau ? null
+ , useWayland ? false, wayland ? null, wayland-protocols ? null
+ , waylandpp ?  null, libxkbcommon ? null
++, useGbm ? false, mesa ? null, libinput ? null
+ }:
  
-   patches = [ ./0001-change-flags.diff ];
--  postPatch = "sed '1i#include <cmath>' -i higan/fc/ppu/ppu.cpp";
-+  postPatch = ''
-+    sed '1i#include <cmath>' -i higan/fc/ppu/ppu.cpp
-+
-+    for file in icarus/GNUmakefile higan/target-tomoko/GNUmakefile; do
-+      substituteInPlace "$file" \
-+        --replace 'sips -s format icns data/$(name).png --out out/$(name).app/Contents/Resources/$(name).icns' \
-+                  'png2icns out/$(name).app/Contents/Resources/$(name).icns data/$(name).png'
-+    done
-+  '';
-+
-+  nativeBuildInputs = [ p7zip pkgconfig ]
-+    ++ optional stdenv.isDarwin [ libicns ];
+ assert dbusSupport  -> dbus != null;
+@@ -185,6 +186,11 @@ in stdenv.mkDerivation {
+       wayland waylandpp
+       # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
+       libxkbcommon.dev
++    ]
++    ++ lib.optional useGbm [
++      libxkbcommon.dev
++      mesa.dev
++      libinput.dev
+     ];
  
-   buildInputs =
--  [ p7zip pkgconfig libX11 libXv udev libGLU libGL
--    SDL libao openal libpulseaudio gtk2 gtksourceview ];
-+    [ SDL libao ]
-+    ++ optionals stdenv.isLinux [ openal libpulseaudio udev libX11 libXv libGLU libGL gtk2 gtksourceview ]
-+    ++ optionals stdenv.isDarwin [ Carbon Cocoa OpenGL OpenAL ]
-+    ;
+     nativeBuildInputs = [
+@@ -207,6 +213,9 @@ in stdenv.mkDerivation {
+     ] ++ lib.optional useWayland [
+       "-DCORE_PLATFORM_NAME=wayland"
+       "-DWAYLAND_RENDER_SYSTEM=gl"
++    ] ++ lib.optional useGbm [
++      "-DCORE_PLATFORM_NAME=gbm"
++      "-DGBM_RENDER_SYSTEM=gles"
+     ];
  
-   unpackPhase = ''
-     7z x $src
-@@ -38,27 +52,36 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Now the cheats file will be distributed separately
--  installPhase = ''
--    install -dm 755 $out/bin $out/share/applications $out/share/higan $out/share/pixmaps
--    install -m 755 icarus/out/icarus $out/bin/
--    install -m 755 higan/out/higan $out/bin/
--    install -m 644 higan/data/higan.desktop $out/share/applications/
--    install -m 644 higan/data/higan.png $out/share/pixmaps/higan-icon.png
--    install -m 644 higan/resource/logo/higan.png $out/share/pixmaps/higan-logo.png
-+  installPhase = (if !stdenv.isDarwin then ''
-+    mkdir -p "$out"/bin "$out"/share/applications "$out"/share/pixmaps
-+    install -m 755 icarus/out/icarus "$out"/bin/
-+    install -m 755 higan/out/higan "$out"/bin/
-+    install -m 644 higan/data/higan.desktop "$out"/share/applications/
-+    install -m 644 higan/data/higan.png "$out"/share/pixmaps/higan-icon.png
-+    install -m 644 higan/resource/logo/higan.png "$out"/share/pixmaps/higan-logo.png
-+  '' else ''
-+    mkdir "$out"
-+    mv higan/out/higan.app "$out"/
-+    mv icarus/out/icarus.app "$out"/
-+  '') + ''
-+    mkdir -p  "$out"/share/higan
-     cp --recursive --no-dereference --preserve='links' --no-preserve='ownership' \
--      higan/systems/* $out/share/higan/
-+      higan/systems/* "$out"/share/higan/
-   '';
- 
--  fixupPhase = ''
-+  fixupPhase = let
-+    dest = if !stdenv.isDarwin then "\\$HOME/.local/share/higan" else "\\$HOME/Library/Application Support/higan";
-+  in ''
-     # A dirty workaround, suggested by @cpages:
-     # we create a first-run script to populate
-     # the local $HOME with all the auxiliary
-     # stuff needed by higan at runtime
- 
-+    mkdir -p "$out"/bin
-     cat <<EOF > $out/bin/higan-init.sh
-     #!${runtimeShell}
- 
--    cp --recursive --update $out/share/higan/*.sys \$HOME/.local/share/higan/
-+    cp --recursive --update $out/share/higan/*.sys "${dest}"/
- 
-     EOF
- 
+     enableParallelBuilding = true;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6ee46f7d6d4..274445df94eb 100644
+index 274445df94eb..6d393f1af9ec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -26091,6 +26091,7 @@ in
+@@ -22675,6 +22675,8 @@ in
  
-   higan = callPackage ../misc/emulators/higan {
-     inherit (gnome2) gtksourceview;
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa OpenGL OpenAL;
+   kodiPlainWayland = callPackage ../applications/video/kodi { useWayland = true; };
+ 
++  kodiGBM = callPackage ../applications/video/kodi { useGbm = true; };
++
+   kodiPlugins = recurseIntoAttrs (callPackage ../applications/video/kodi/plugins.nix {});
+ 
+   kodi = wrapKodi {
+@@ -22685,6 +22687,10 @@ in
+     kodi = kodiPlainWayland;
    };
  
-   bullet = callPackage ../development/libraries/bullet {
++  kodi-gbm = wrapKodi {
++    kodi = kodiGBM;
++  };
++
+   kodi-cli = callPackage ../tools/misc/kodi-cli { };
+ 
+   kodi-retroarch-advanced-launchers =
