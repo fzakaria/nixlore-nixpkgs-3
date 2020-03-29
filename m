@@ -1,15 +1,22 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] surge: init at 1.7.1
-Date: Sun, 29 Mar 2020 10:11:25 +0000
-Message-ID: <82308.r383393731@nixpkgs.nixlore.dev>
-In-Reply-To: <82308@nixpkgs.nixlore.dev>
-References: <82308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
+Date: Sun, 29 Mar 2020 12:19:54 +0000
+Message-ID: <82346.rc399789848@nixpkgs.nixlore.dev>
+In-Reply-To: <82346.rc397424142@nixpkgs.nixlore.dev>
+References: <82346@nixpkgs.nixlore.dev> <82346.rc397424142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82308#pullrequestreview-383393731
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r399789848
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1552,6 +1552,8 @@ in
+>  
+>    crudini = callPackage ../tools/misc/crudini { };
+>  
+> +  crytic-compile = with python3Packages; toPythonApplication crytic-compile;
+
+No we shouldn't pollute the top-level unnecessarily.
