@@ -1,15 +1,18 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
-Date: Sun, 29 Mar 2020 17:50:52 +0000
-Message-ID: <82860.c605674132@nixpkgs.nixlore.dev>
-In-Reply-To: <82860@nixpkgs.nixlore.dev>
-References: <82860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Wine update
+Date: Sun, 29 Mar 2020 18:08:23 +0000
+Message-ID: <82764.c605676521@nixpkgs.nixlore.dev>
+In-Reply-To: <82764@nixpkgs.nixlore.dev>
+References: <82764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#issuecomment-605674132
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82764#issuecomment-605676521
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, accidentally requested a review. Oh well. Nothing did change as far build is concerned, the only changes since then were in `meta` section, so no rebuilds should be involved.
+Well 5.5 is here
+@ikervagyok  I withdraw my notice about brownbag
+
+Existing prefixes may need  to invoke `wine64 wineboot.exe -u` to upgrade properly.
