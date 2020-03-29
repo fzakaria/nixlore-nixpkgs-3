@@ -1,16 +1,23 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonotic: split glx, sdl, dedicated, data
-Date: Sun, 29 Mar 2020 10:58:59 +0000
-Message-ID: <83461.c605618493@nixpkgs.nixlore.dev>
-In-Reply-To: <83461@nixpkgs.nixlore.dev>
-References: <83461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: Add "-r" to cp to make it work under Mac OS
+Date: Sun, 29 Mar 2020 11:01:58 +0000
+Message-ID: <83488.r383398122@nixpkgs.nixlore.dev>
+In-Reply-To: <83488@nixpkgs.nixlore.dev>
+References: <83488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83461#issuecomment-605618493
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83488#pullrequestreview-383398122
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Like it, all binaries are working on my NixOS.
-I started building a server module, making use of the split of dedicated server binary
+Approved.
+
+Tested on Linux & MacOS.
+
+MacOS did pass after I rebased this onto master. :+1:
+
+Thank you for fixing this.
+
+Reviewed-by: andir <andir@users.noreply.github.com>
