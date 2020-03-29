@@ -1,36 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: don't depend on multi-user.target inside a container
-Date: Sun, 29 Mar 2020 18:12:30 +0000
-Message-ID: <83704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: don't depend on multi-user.target inside a container
+Date: Sun, 29 Mar 2020 18:12:31 +0000
+Message-ID: <83704.patch.1a5289f80367@nixpkgs.nixlore.dev>
+In-Reply-To: <83704@nixpkgs.nixlore.dev>
+References: <83704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83704/commits/1a5289f80367629e8bc784ef41d4c63c542316cf
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 On boot, a container doesn't have an uplink and would run into a timeout
 while waiting for cert renewal[1].
 
 [1] https://github.com/NixOS/nixpkgs/pull/81371#issuecomment-605526099
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83704
-base-commit: 0dd5ccc742eab4332b98065af328275a21bf8ea5
+ nixos/modules/security/acme.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index b787a7675390..87217f1e3b90 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -318,7 +318,7 @@ in
+                   description = "Renew ACME Certificate for ${cert}";
+                   after = [ "network.target" "network-online.target" ];
+                   wants = [ "network-online.target" ];
+-                  wantedBy = [ "multi-user.target" ];
++                  wantedBy = mkIf (!config.boot.isContainer) [ "multi-user.target" ];
+                   serviceConfig = {
+                     Type = "oneshot";
+                     # With RemainAfterExit the service is considered active even
