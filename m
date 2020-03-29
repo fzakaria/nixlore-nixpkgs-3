@@ -1,44 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] gosec: 2.4.0 -> 2.5.0
-Date: Sun, 29 Mar 2020 17:44:54 +0000
-Message-ID: <83702.patch.75ddf65fff78@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] samtools: 1.10 -> 1.11
+Date: Sun, 29 Mar 2020 17:44:55 +0000
+Message-ID: <83702.patch.a28e5b0a4f57@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/75ddf65fff7832f7231e00ec5898d8f032d71629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/a28e5b0a4f5799e14ed3079e10d481e5b5b4faa9
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/gosec/default.nix | 6 +++---
+ pkgs/applications/science/biology/samtools/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index ffbd98a45772..44862bb3311d 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
+index e750eea89ac9..27ed79a1f6ca 100644
+--- a/pkgs/applications/science/biology/samtools/default.nix
++++ b/pkgs/applications/science/biology/samtools/default.nix
+@@ -2,11 +2,11 @@
  
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.4.0";
-+  version = "2.5.0";
+ stdenv.mkDerivation rec {
+   pname = "samtools";
+-  version = "1.10";
++  version = "1.11";
  
-   subPackages = [ "cmd/gosec" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0mqijzr3vj4wycykqpjz9xw9fhpbnzz988z2q3nldb5ax0pyrxca";
-+    sha256 = "0hwa4sxw9sqzivg80nqsi9g1hz8apnnck73x5dvnn1zbwvycx3g9";
+   src = fetchurl {
+     url = "https://github.com/samtools/samtools/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "119ms0dpydw8dkh3zc4yyw9zhdzgv12px4l2kayigv31bpqcb7kv";
++    sha256 = "1dp5wknak4arnw5ghhif9mmljlfnw5bgm91wib7z0j8wdjywx0z2";
    };
  
--  vendorSha256 = "063dpq1k5lykp18gshlgg098yvppicv3cz8gjn1mvfhac2rl9yqr";
-+  vendorSha256 = "1lldi56kah689xf8n1hfpk9qy0gbci62xnjs5jrh54kbgka23gvw";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [ perl ];
+@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     homepage = "http://www.htslib.org/";
+     platforms = platforms.unix;
+-    maintainers = [ maintainers.mimame ];
++    maintainers = with maintainers; [ mimame unode ];
+   };
+ }
