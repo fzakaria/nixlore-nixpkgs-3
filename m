@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Sun, 29 Mar 2020 21:38:47 +0000
-Message-ID: <83111.rc399857552@nixpkgs.nixlore.dev>
-In-Reply-To: <83111@nixpkgs.nixlore.dev>
-References: <83111@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2020 22:34:05 +0000
+Message-ID: <83111.rc399863837@nixpkgs.nixlore.dev>
+In-Reply-To: <83111.rc399857552@nixpkgs.nixlore.dev>
+References: <83111@nixpkgs.nixlore.dev> <83111.rc399857552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#discussion_r399857552
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#discussion_r399863837
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  storeHashLength = builtins.stringLength fakeStoreHash;
 
-The definitions for `fakeDerivation`, `fakeStorePath` and `fakeStoreHash` are only used by this definition here, and are arguably not of much use for other parts of the code base. So I suggest to just defined them as a `let in` under `storeHashLength`.
+Okay, made them local for now.
