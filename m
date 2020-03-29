@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calcurse: 4.5.1 -> 4.6.0
-Date: Sun, 29 Mar 2020 12:46:27 +0000
-Message-ID: <83680.patch.7b7d786ed74e@nixpkgs.nixlore.dev>
-In-Reply-To: <83680@nixpkgs.nixlore.dev>
-References: <83680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cherrytree: 0.39.0 -> 0.39.1
+Date: Sun, 29 Mar 2020 12:59:47 +0000
+Message-ID: <83681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83680/commits/7b7d786ed74ec952b0ac67126ee039bcf9adde81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83681
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calcurse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/calcurse/default.nix b/pkgs/applications/misc/calcurse/default.nix
-index 8f8934cb084b..ce3a2c0a271f 100644
---- a/pkgs/applications/misc/calcurse/default.nix
-+++ b/pkgs/applications/misc/calcurse/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "calcurse";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchurl {
-     url = "https://calcurse.org/files/${pname}-${version}.tar.gz";
--    sha256 = "0cgkd285x5pk62lmdx9fjxl46c5lj8wj2cqbxq7d99yb4il5fdjk";
-+    sha256 = "0hzhdpkkn75jlymanwzl69hrrf1pw29hrchr11wlxqjpl43h62gs";
-   };
- 
-   buildInputs = [ ncurses gettext python3 python3Packages.wrapPython ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-       customized to suit user needs and a very powerful set of command line options can
-       be used to filter and format appointments, making it suitable for use in scripts.
-     '';
--    homepage = http://calcurse.org/;
-+    homepage = "http://calcurse.org/";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83681
+base-commit: cfb435732a6360a75b93dd9718d5b86ae6bf9f8c
