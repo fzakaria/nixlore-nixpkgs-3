@@ -2,14 +2,14 @@ From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos.xfce: use 'XFCE' as the session name
 Date: Sun, 29 Mar 2020 01:46:33 +0000
-Message-ID: <83589.c605544679@nixpkgs.nixlore.dev>
+Message-ID: <83589.closed.1585446393@nixpkgs.nixlore.dev>
 In-Reply-To: <83589@nixpkgs.nixlore.dev>
 References: <83589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83589#issuecomment-605544679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83589
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am closing this PR in favour of https://github.com/NixOS/nixpkgs/pull/83637 which implements option 2.
+Closed without merging.
