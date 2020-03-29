@@ -1,15 +1,26 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uberwriter: renamed to apostrophe
-Date: Sun, 29 Mar 2020 08:34:39 +0000
-Message-ID: <83503.c605603647@nixpkgs.nixlore.dev>
-In-Reply-To: <83503@nixpkgs.nixlore.dev>
-References: <83503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] connman: 1.37 -> 1.38
+Date: Sun, 29 Mar 2020 08:35:51 +0000
+Message-ID: <83473.rc399765288@nixpkgs.nixlore.dev>
+In-Reply-To: <83473.rc399716177@nixpkgs.nixlore.dev>
+References: <83473@nixpkgs.nixlore.dev> <83473.rc399716177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83503#issuecomment-605603647
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83473#discussion_r399765288
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is [pkgs/top-level/aliases.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/aliases.nix). I couldn't quickly find documentation, but it seems to be used for this (e.g. 9a43587, fd86712).
+> diff --git a/nixos/modules/services/networking/connman.nix b/nixos/modules/services/networking/connman.nix
+> @@ -89,11 +96,13 @@ in {
+>        assertion = !config.networking.useDHCP;
+>        message = "You can not use services.connman with networking.useDHCP";
+>      }{
+> +      # TODO: connman seemingly can be used along network manager and
+> +      # connmanFull supports this - so this should be worked out somehow
+>        assertion = !config.networking.networkmanager.enable;
+>        message = "You can not use services.connman with networking.networkmanager";
+>      }];
+
+@worldofpeace it's just that I personally never have used or tried to use network manager at all. It'll take me quiet an effort to write a good bug report so I think it'd be proper to wait for someone else to want that feature. Hopefully he'll encounter this comment indicating at least someone was aware of this..
