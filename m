@@ -1,31 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] leo-editor: fix makeDesktopItem categories
-Date: Sun, 29 Mar 2020 04:23:59 +0000
-Message-ID: <83644.patch.2065d63e6075@nixpkgs.nixlore.dev>
-In-Reply-To: <83644@nixpkgs.nixlore.dev>
-References: <83644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lutris: custom wine installations require libkrb5
+Date: Sun, 29 Mar 2020 05:36:57 +0000
+Message-ID: <83645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83644/commits/2065d63e6075b798ce5d441bba26bc7f140d4b93
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83645
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/leo-editor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
-index 971829ab31da..f7c6d80dbf1a 100644
---- a/pkgs/applications/editors/leo-editor/default.nix
-+++ b/pkgs/applications/editors/leo-editor/default.nix
-@@ -25,7 +25,7 @@ mkDerivation rec {
-     desktopName = "Leo";
-     genericName = "Text Editor";
-     categories = lib.concatStringsSep ";" [
--      "Application" "Development" "IDE" "QT"
-+      "Application" "Development" "IDE"
-     ];
-     startupNotify = "false";
-     mimeType = lib.concatStringsSep ";" [
+###### Motivation for this change
+Currently all custom wine runtimes installed by Lutris fail to start with the error: symbol k5_os_mutex_destroy version krb5support_0_MIT not defined in file libkrb5support.so.0
+
+###### Things done
+Add the libkrb5 dependency to the FHS environment
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83645
+base-commit: eda60c51a9e6553631f01053bc05d9c914936249
