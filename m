@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] linphone: 3.12.0 -> unstable-2020-03-06
-Date: Sun, 29 Mar 2020 09:03:58 +0000
-Message-ID: <82939.c605606501@nixpkgs.nixlore.dev>
-In-Reply-To: <82939@nixpkgs.nixlore.dev>
-References: <82939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
+Date: Sun, 29 Mar 2020 09:44:59 +0000
+Message-ID: <82860.rc399772447@nixpkgs.nixlore.dev>
+In-Reply-To: <82860.rc399722660@nixpkgs.nixlore.dev>
+References: <82860@nixpkgs.nixlore.dev> <82860.rc399722660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82939#issuecomment-605606501
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#discussion_r399772447
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not _do_ anything and spent no effort beyond proofreading a couple of times just in case, only shared the memories of someone who has touched this — and similar packages — some time ago. Thank _you_ for doing a lot of great (and documented in code comments with impressive attention to details) work here.
+> diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "24e6c77eb8d1ed6d0eb6da400c67ea229eca2278";
+> +    sha256 = "17b9mbpj59w6n5nin9g98rz4q9nz42m5wdir53jaw8cglz9xmsyp";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ gtk3 ];
+> +
+> +  installPhase = ''
+
+It does, but it doesn't exist in 1.31. I could consider using development versions however.
