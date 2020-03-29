@@ -1,31 +1,49 @@
-From: "Shawn Dooley" <shawn@shawndooley.net>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] fldigi: 4.1.14 -> 4.1.15 Corrected hash format
-Date: Sun, 29 Mar 2020 17:45:40 +0000
-Message-ID: <83702.patch.8975bd93b75c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] lumpy: 0.3.0 -> 0.3.1
+Date: Sun, 29 Mar 2020 17:45:41 +0000
+Message-ID: <83702.patch.6e19ed0a5265@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/8975bd93b75c865c525ede2bce3c39af9146fffb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/6e19ed0a526598087c08bd4ea389394115a6360f
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/fldigi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/biology/lumpy/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index 97a8369468da..3811c8fd6f26 100644
---- a/pkgs/applications/radio/fldigi/default.nix
-+++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/biology/lumpy/default.nix b/pkgs/applications/science/biology/lumpy/default.nix
+index 04512e8e372e..f6267a2e017f 100644
+--- a/pkgs/applications/science/biology/lumpy/default.nix
++++ b/pkgs/applications/science/biology/lumpy/default.nix
+@@ -7,13 +7,14 @@ let
  
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "260a61be714d9a7274adb78a822f210a589f4c344d5444c5f2cbbcd7c466ebbb";
-+    sha256 = "1fzbcv2dgg6byb2l8m2d6i69yn0a44pq52mpmms756jdf6z622i6";
+ in stdenv.mkDerivation rec {
+   pname = "lumpy";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "arq5x";
+     repo = "lumpy-sv";
+-    rev = version;
+-    sha256 = "0azhzvmh9az9jcq0xprlzdz6w16azgszv4kshb903bwbnqirmk18";
++    rev = "v${version}";
++    sha256 = "0r71sg7qch8r6p6dw995znrqdj6q49hjdylhzbib2qmv8nvglhs9";
++    fetchSubmodules = true;
    };
  
-   buildInputs = [ libXinerama gettext hamlib fltk14 libjpeg libpng portaudio
+   nativeBuildInputs = [ which ];
+@@ -26,6 +27,8 @@ in stdenv.mkDerivation rec {
+     # Use Nix htslib over bundled version
+     sed -i 's/lumpy_filter: htslib/lumpy_filter:/' Makefile
+     sed -i 's|../../lib/htslib/libhts.a|-lhts|' src/filter/Makefile
++    # Also make sure we use the includes from Nix's htslib
++    sed -i 's|../../lib/htslib/|${htslib}|' src/filter/Makefile
+   '';
+ 
+   # Upstream's makefile doesn't have an install target
