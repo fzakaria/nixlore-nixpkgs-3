@@ -1,85 +1,69 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/61] vorta: init at 0.6.24
-Date: Sun, 29 Mar 2020 08:08:28 +0000
-Message-ID: <83657.patch.60ea9ace3383@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/61] pythonPackages.ntlm-auth: 1.0.3 -> 1.4.0 to fix build
+Date: Sun, 29 Mar 2020 08:08:29 +0000
+Message-ID: <83657.patch.4932a14ee9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/60ea9ace33836ba264e48ead4c712cafb8f6a226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/4932a14ee9e937575c30c13828c942065c82b674
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple QT5-based desktop client[1] for `borgbackup`[2].
+On master and 20.03, this is failing to build on `python 3.8`.
 
-[1] https://vorta.borgbase.com/
-[2] https://borgbackup.readthedocs.io/en/stable/
+https://hydra.nixos.org/build/115517329
+https://hydra.nixos.org/build/114714922
+
+CC @NixOS/nixos-release-managers
+ZHF: #80379
+
+Co-Authored-By: Niklas Hambüchen <mail@nh2.me>
 ---
- pkgs/applications/backup/vorta/default.nix | 42 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/applications/backup/vorta/default.nix
+ pkgs/development/python-modules/ntlm-auth/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
-new file mode 100644
-index 000000000000..1a4d1832c7e1
---- /dev/null
-+++ b/pkgs/applications/backup/vorta/default.nix
-@@ -0,0 +1,42 @@
-+{ buildPythonApplication, fetchFromGitHub, lib, paramiko, peewee, pyqt5
-+, python-dateutil, APScheduler, psutil, qdarkstyle, secretstorage
-+, appdirs, setuptools, qt5
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "vorta";
-+  version = "0.6.24";
-+
-+  src = fetchFromGitHub {
-+    owner = "borgbase";
-+    repo = "vorta";
-+    rev = "v${version}";
-+    sha256 = "1xc4cng4npc7g739qd909a8wim6s6sn8h8bb1wpxzg4gcnfyin8z";
-+  };
-+
-+  postPatch = ''
-+    sed -i -e '/setuptools_git/d' -e '/pytest-runner/d' setup.cfg
-+  '';
-+
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+  propagatedBuildInputs = [
-+    paramiko peewee pyqt5 python-dateutil APScheduler psutil qdarkstyle
-+    secretstorage appdirs setuptools
-+  ];
-+
-+  # QT setup in tests broken.
-+  doCheck = false;
-+
-+  postFixup = ''
-+    wrapQtApp $out/bin/vorta
-+  '';
-+
-+  meta = with lib; {
-+    license = licenses.gpl3;
-+    homepage = "https://vorta.borgbase.com/";
-+    maintainers = with maintainers; [ ma27 ];
-+    description = "Desktop Backup Client for Borg";
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 085adf06a611..fcca73e3638b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3080,6 +3080,8 @@ in
+diff --git a/pkgs/development/python-modules/ntlm-auth/default.nix b/pkgs/development/python-modules/ntlm-auth/default.nix
+index e4bbe0fb4302..14900d5c55db 100644
+--- a/pkgs/development/python-modules/ntlm-auth/default.nix
++++ b/pkgs/development/python-modules/ntlm-auth/default.nix
+@@ -3,22 +3,23 @@
+ , fetchFromGitHub
+ , mock
+ , pytest
++, requests
+ , unittest2
+ , six
+ }:
  
-   volctl = callPackage ../tools/audio/volctl { };
+ buildPythonPackage rec {
+   pname = "ntlm-auth";
+-  version = "1.0.3";
++  version = "1.4.0";
  
-+  vorta = python3Packages.callPackage ../applications/backup/vorta { };
-+
-   wallutils = callPackage ../tools/graphics/wallutils { };
+   src = fetchFromGitHub {
+     owner = "jborean93";
+     repo = "ntlm-auth";
+     rev = "v${version}";
+-    sha256 = "09f2g4ivfi9lh1kr30hlg0q4n2imnvmd79w83gza11q9nmhhiwpz";
++    sha256 = "168k3ygwbvnfcwn7q1nv3vvy6b9jc4cnpix0xgg5j8av7v1x0grn";
+   };
  
-   wev = callPackage ../tools/misc/wev { };
+-  checkInputs = [ mock pytest unittest2 ];
++  checkInputs = [ mock pytest requests unittest2 ];
+   propagatedBuildInputs = [ six ];
+ 
+   # Functional tests require networking
+@@ -28,8 +29,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Calculates NTLM Authentication codes";
+-    homepage = https://github.com/jborean93/ntlm-auth;
+-    license = licenses.lgpl3;
++    homepage = "https://github.com/jborean93/ntlm-auth";
++    license = licenses.mit;
+     maintainers = with maintainers; [ elasticdog ];
+     platforms = platforms.all;
+   };
