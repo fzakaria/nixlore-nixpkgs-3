@@ -1,57 +1,34 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Zotero cannot open file chooser dialog
-Date: Sun, 29 Mar 2020 17:05:25 +0000
-Message-ID: <83699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifont: 12.1.03 -> 13.0.01
+Date: Sun, 29 Mar 2020 17:06:10 +0000
+Message-ID: <83700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83699
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83700
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Zotero crashes whenever it tries to open the file chooser (e.g. when you try to install addons, or add a file to a reference), complaining that no GSettings schemas are installed on the system:
+See https://lists.gnu.org/archive/html/info-gnu/2020-03/msg00013.html
+for release information
 
-```
-(zotero:17678): GLib-GIO-ERROR **: 17:57:10.802: No GSettings schemas are installed on the system
-/nix/store/r4b8x5x7v3cb40cnlg5zwi0kdc1cw2rm-zotero-5.0.83/bin/.zotero-wrapped: line 13: 17678 Trace/breakpoint trap   (core dumped) "$CALLDIR/zotero-bin" -app "$CALLDIR/application.ini" "$@"
-```
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Run Zotero
-2. Tools -> Add-ons
-3. In the new window, click the settings cog -> Install Add-on From File...
-4. Crash
+###### Things done
 
-**Expected behavior**
-Zotero opens the file chooser dialog (from Gtk3)
-
-**Additional context**
-I am only running xmonad with no desktop environment, which might explain why `$GSETTINGS_SCHEMA_DIR` is unset - the problem is that it's looking for `org.gtk.Settings.FileChooser`. As a workaround, one can set the value of `GSETTINGS_SCHEMA_DIR` to `${gtk3}/share/gsettings-schemas/gtk+3-3.24.14/glib-2.0/schemas/`.
-Glancing at the Zotero's nixexpr, it's using `wrapGAppsHook` and `gtk3` is listed as a build input, so I'm not sure why this is happening.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.25, NixOS, 20.09.git.1752a52e1ec (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre217537.d96bd3394b7"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: zotero
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83699
+GitHub: https://github.com/NixOS/nixpkgs/pull/83700
+base-commit: a4a0e4e04787017860a2aaa18e26d79ac5567de7
