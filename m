@@ -1,41 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/61] connman: remove unneeded hooks
-Date: Sun, 29 Mar 2020 08:08:34 +0000
-Message-ID: <83657.patch.c7a0dfb4603e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/61] connman: quote out in configure flag
+Date: Sun, 29 Mar 2020 08:08:35 +0000
+Message-ID: <83657.patch.a9cba5af6d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/c7a0dfb4603edb344a3895564c6e7dd7d3eff167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/a9cba5af6d3afa745aa9ecdcf00601bcb5638bc3
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/connman/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/tools/networking/connman/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
-index fde73fa9aa38..6c96c3448388 100644
+index 6c96c3448388..5f5bed3cbced 100644
 --- a/pkgs/tools/networking/connman/default.nix
 +++ b/pkgs/tools/networking/connman/default.nix
-@@ -43,7 +43,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   preConfigure = ''
--    export PPPD=${ppp}/sbin/pppd
-     sed -i "s/\/usr\/bin\/file/file/g" ./configure
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
    '';
  
-@@ -71,10 +70,6 @@ stdenv.mkDerivation rec {
-     "--enable-iwd"
-   ];
- 
--  postInstall = ''
--    cp ./client/connmanctl $out/sbin/connmanctl
--  '';
--
-   meta = with stdenv.lib; {
-     description = "A daemon for managing internet connections";
-     homepage = https://01.org/connman;
+   configureFlags = [
+-    "--sysconfdir=\${out}/etc"
++    "--sysconfdir=${placeholder "out"}/etc"
+     "--localstatedir=/var"
+     "--with-dbusconfdir=${placeholder "out"}/share"
+     "--with-dbusdatadir=${placeholder "out"}/share"
