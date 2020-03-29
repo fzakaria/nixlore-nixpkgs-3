@@ -1,36 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Re-enable some SysRq-s disabled by pulling in systemd defaults
-Date: Sun, 29 Mar 2020 15:50:02 +0000
-Message-ID: <83694.c605657381@nixpkgs.nixlore.dev>
-In-Reply-To: <83694@nixpkgs.nixlore.dev>
-References: <83694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaLulzbot: Fix build breakage around OpenMP compatibility
+Date: Sun, 29 Mar 2020 15:59:51 +0000
+Message-ID: <83604.c605658666@nixpkgs.nixlore.dev>
+In-Reply-To: <83604@nixpkgs.nixlore.dev>
+References: <83604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83694#issuecomment-605657381
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83604#issuecomment-605658666
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugs.launchpad.net/ubuntu/+source/linux/+bug/194676 has some references to other distros, and how they set these values.
+Looking for an upstream fix --
 
-I think if there's a more permissive, still secure and more useful value, we should just PR this to systemd, and downstream distros could decide whether they agree with the reasoning or not.
+The immediate cause: GCC 9, as documented in https://gcc.gnu.org/gcc-9/porting_to.html#ompdatasharing, is enforcing OpenMP 5.0 (vs 3.1) semantics. This confirms `firstprivate` (or, as an alternative, dropping `default(none)`) as equivalent to legacy behavior.
 
-`438` (Debian) breaks down to the following:
-```
-  +        2 =   0x2 - enable control of console logging level
-  +        4 =   0x4 - enable control of keyboard (SAK, unraw)
-           8 =   0x8 - enable debugging dumps of processes etc.
-  +       16 =  0x10 - enable sync command
-  +       32 =  0x20 - enable remount read-only
-          64 =  0x40 - enable signalling of processes (term, kill, oom-kill)
-  +      128 =  0x80 - allow reboot/poweroff
-  +      256 = 0x100 - allow nicing of all RT tasks
-```
-
-I'm not so sure if `0x2` and `0x4` could leak private things, or trick the user into typing passwords where they don't want to. Do they provide benefit? So far, I've only uses SysRq to reboot "a bit more safe than just powercycling", by using remount-ro, sync and reboot - which should be safe and most helpful in situations where you'd want to use SysRq keys.
-
-Ubuntu sets its defaults to `176`, which disables `0x2` and `0x4`, as well as the nicing of all RT tasks.
-I had to look up the shortcut for `256` (it's `n`), not sure if we want that. (I'm thinking about some industrial applications with hard rt requirements, and a keyboard standing around)
-
-What do you think about `176`?
+Upstream Cura filed this as https://github.com/Ultimaker/CuraEngine/issues/984. Their final fix is a bit more involved as it attempts to retain compatibility with older versions of gcc; not sure if that's a goal here.
