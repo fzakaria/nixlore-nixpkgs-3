@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.slither-analyzer: fixed dependencies (+1 package)
-Date: Sun, 29 Mar 2020 12:32:37 +0000
-Message-ID: <82346.rc399791311@nixpkgs.nixlore.dev>
+Date: Sun, 29 Mar 2020 12:33:48 +0000
+Message-ID: <82346.rc399791471@nixpkgs.nixlore.dev>
 In-Reply-To: <82346.rc397424142@nixpkgs.nixlore.dev>
 References: <82346@nixpkgs.nixlore.dev> <82346.rc397424142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r399791311
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82346#discussion_r399791471
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  crytic-compile = with python3Packages; toPythonApplication crytic-compile;
 
-@asymmetric yes but if the author of the PR isn't going to use it like that to begin with, should we then add it just for potential users?
+I guess not. Maybe the manual should mention that the package *may* be added to `all-packages.nix`.
