@@ -1,64 +1,85 @@
-From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/61] matrix-dl: init at (unstable-)2019-09-22
-Date: Sun, 29 Mar 2020 08:08:27 +0000
-Message-ID: <83657.patch.ac8c80c8a602@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/61] vorta: init at 0.6.24
+Date: Sun, 29 Mar 2020 08:08:28 +0000
+Message-ID: <83657.patch.60ea9ace3383@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/ac8c80c8a602082c02dedd096c94ec48f6daa205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/60ea9ace33836ba264e48ead4c712cafb8f6a226
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/matrix-dl/default.nix  | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+Simple QT5-based desktop client[1] for `borgbackup`[2].
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+[1] https://vorta.borgbase.com/
+[2] https://borgbackup.readthedocs.io/en/stable/
+---
+ pkgs/applications/backup/vorta/default.nix | 42 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/applications/backup/vorta/default.nix
+
+diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
 new file mode 100644
-index 000000000000..21d521872145
+index 000000000000..1a4d1832c7e1
 --- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, python3Packages, fetchFromGitHub }:
++++ b/pkgs/applications/backup/vorta/default.nix
+@@ -0,0 +1,42 @@
++{ buildPythonApplication, fetchFromGitHub, lib, paramiko, peewee, pyqt5
++, python-dateutil, APScheduler, psutil, qdarkstyle, secretstorage
++, appdirs, setuptools, qt5
++}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "matrix-dl-unstable";
-+  version = "2019-09-22";
++buildPythonApplication rec {
++  pname = "vorta";
++  version = "0.6.24";
 +
 +  src = fetchFromGitHub {
-+    owner = "rubo77";
-+    repo = "matrix-dl";
-+    rev = "e91610f45b7b3b0aca34923309fc83ba377f8a69";
-+    sha256 = "036xfdd21pcfjlilknc67z5jqpk0vz07853wwcsiac32iypc6f2q";
++    owner = "borgbase";
++    repo = "vorta";
++    rev = "v${version}";
++    sha256 = "1xc4cng4npc7g739qd909a8wim6s6sn8h8bb1wpxzg4gcnfyin8z";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    matrix-client
++  postPatch = ''
++    sed -i -e '/setuptools_git/d' -e '/pytest-runner/d' setup.cfg
++  '';
++
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++
++  propagatedBuildInputs = [
++    paramiko peewee pyqt5 python-dateutil APScheduler psutil qdarkstyle
++    secretstorage appdirs setuptools
 +  ];
 +
++  # QT setup in tests broken.
++  doCheck = false;
++
++  postFixup = ''
++    wrapQtApp $out/bin/vorta
++  '';
++
 +  meta = with lib; {
-+    description = "Download backlogs from Matrix as raw text";
-+    homepage = src.meta.homepage;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ aw ];
-+    platforms = platforms.unix;
++    license = licenses.gpl3;
++    homepage = "https://vorta.borgbase.com/";
++    maintainers = with maintainers; [ ma27 ];
++    description = "Desktop Backup Client for Borg";
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4781838d3e28..085adf06a611 100644
+index 085adf06a611..fcca73e3638b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20472,6 +20472,8 @@ in
-       canonicaljson;
-   };
+@@ -3080,6 +3080,8 @@ in
  
-+  matrix-dl = callPackage ../applications/networking/instant-messengers/matrix-dl { };
+   volctl = callPackage ../tools/audio/volctl { };
+ 
++  vorta = python3Packages.callPackage ../applications/backup/vorta { };
 +
-   matrix-recorder = callPackage ../applications/networking/instant-messengers/matrix-recorder {};
+   wallutils = callPackage ../tools/graphics/wallutils { };
  
-   mblaze = callPackage ../applications/networking/mailreaders/mblaze { };
+   wev = callPackage ../tools/misc/wev { };
