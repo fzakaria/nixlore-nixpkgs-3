@@ -1,18 +1,26 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: starting multiple x sessions
-Date: Sun, 29 Mar 2020 14:33:21 +0000
-Message-ID: <83646.c605645854@nixpkgs.nixlore.dev>
-In-Reply-To: <83646@nixpkgs.nixlore.dev>
-References: <83646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaLulzbot: Fix build breakage around OpenMP compatibility
+Date: Sun, 29 Mar 2020 14:51:14 +0000
+Message-ID: <83604.rc399808354@nixpkgs.nixlore.dev>
+In-Reply-To: <83604.patch.68d14b375662@nixpkgs.nixlore.dev>
+References: <83604@nixpkgs.nixlore.dev> <83604.patch.68d14b375662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-605645854
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83604#discussion_r399808354
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So...some pretty big user error involved here...
-I didn't know SysRq-s could be turned off individually, and I'd only been confirming with alt-sysrq-h that they are enabled. It turns out the -b sysrq is disabled by default, for example....
+> diff --git a/pkgs/applications/misc/cura/lulzbot/curaengine.nix b/pkgs/applications/misc/cura/lulzbot/curaengine.nix
+> @@ -10,6 +10,8 @@ gcc8Stdenv.mkDerivation rec {
+>      sha256 = "0wdkvg1hmqp1gaym804lw09x4ngf5ffasd861jhflpy7djbmkfn8";
+>    };
+>  
+> +  patches = [ ./curaengine-openmp-compat.patch ];
 
-Edit: this change was introduced in 19.09
+This patch and its content definitely need some comments.
+
+* Where is it from, who wrote it?
+* Is there any plan/issue about upstreaming?
+* Why are these openmp ptragmas more correct than what was there before?
