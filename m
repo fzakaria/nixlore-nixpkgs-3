@@ -1,36 +1,78 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/61] mutt: 1.13.4 -> 1.13.5
-Date: Sun, 29 Mar 2020 08:08:30 +0000
-Message-ID: <83657.patch.de580af9b0a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/61] connman: format argument lists and inputs
+Date: Sun, 29 Mar 2020 08:08:31 +0000
+Message-ID: <83657.patch.2344005f24c7@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/de580af9b0a7ba6af3625ed448eb5b275b3742f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/2344005f24c726e12d2aaf6960dc7138d4842dd0
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/connman/default.nix | 44 +++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
-index 143153d4d9ff..a53e1abc1861 100644
---- a/pkgs/applications/networking/mailreaders/mutt/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
-@@ -27,11 +27,11 @@ with stdenv.lib;
+diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
+index e58b8362f951..986bb16c9a30 100644
+--- a/pkgs/tools/networking/connman/default.nix
++++ b/pkgs/tools/networking/connman/default.nix
+@@ -1,6 +1,21 @@
+-{ stdenv, fetchurl, pkgconfig, openconnect, file, gawk,
+-  openvpn, vpnc, glib, dbus, iptables, gnutls, polkit,
+-  wpa_supplicant, readline6, pptp, ppp }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, openconnect
++, file
++, gawk,
++  openvpn
++, vpnc
++, glib
++, dbus
++, iptables
++, gnutls
++, polkit,
++  wpa_supplicant
++, readline6
++, pptp
++, ppp
++}:
  
  stdenv.mkDerivation rec {
-   pname = "mutt";
--  version = "1.13.4";
-+  version = "1.13.5";
- 
-   src = fetchurl {
-     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
--    sha256 = "016dzx2c0kr9xgnw4nfzpkn4nvpk56rdlcqhrwa820fq8083yzdm";
-+    sha256 = "0lx65a44b03rbvcrz0y9syrik67fx3hvblxyyvz5l9bb7rdipmvc";
+   pname = "connman";
+@@ -10,11 +25,26 @@ stdenv.mkDerivation rec {
+     sha256 = "05kfjiqhqfmbbwc4snnyvi5hc4zxanac62f6gcwaf5mvn0z9pqkc";
    };
  
-   patches = optional smimeSupport (fetchpatch {
+-  buildInputs = [ openconnect polkit
+-                  openvpn vpnc glib dbus iptables gnutls
+-                  wpa_supplicant readline6 pptp ppp ];
++  buildInputs = [
++    openconnect
++    polkit
++    openvpn
++    vpnc
++    glib
++    dbus
++    iptables
++    gnutls
++    wpa_supplicant
++    readline6
++    pptp
++    ppp
++  ];
+ 
+-  nativeBuildInputs = [ pkgconfig file gawk ];
++  nativeBuildInputs = [
++    pkgconfig
++    file
++    gawk
++  ];
+ 
+   preConfigure = ''
+     export WPASUPPLICANT=${wpa_supplicant}/sbin/wpa_supplicant
