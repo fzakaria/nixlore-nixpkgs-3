@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR22: 22.1.7 -> 22.3
-Date: Sun, 29 Mar 2020 07:35:00 +0000
-Message-ID: <75430.merged.1585467300@nixpkgs.nixlore.dev>
-In-Reply-To: <75430@nixpkgs.nixlore.dev>
-References: <75430@nixpkgs.nixlore.dev>
+Subject: Re: With ibus enabled, some programs take 25 seconds to start, waiting on dbus
+Date: Sun, 29 Mar 2020 10:40:50 +0000
+Message-ID: <75120.c605616524@nixpkgs.nixlore.dev>
+In-Reply-To: <75120@nixpkgs.nixlore.dev>
+References: <75120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75430
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75120#issuecomment-605616524
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 804477b8759ee1177ea730cc712f20b09d05ac01.
+Yes I'm using XFCE+i3.
+
+For some reason I didn't have to enable portals. Maybe ibus' one is dbus-activated ?
