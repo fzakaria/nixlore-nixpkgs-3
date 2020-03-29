@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra-unstable: Fix eval with allowAliases = false
-Date: Sun, 29 Mar 2020 01:00:31 +0000
-Message-ID: <83635.merged.1585443631@nixpkgs.nixlore.dev>
-In-Reply-To: <83635@nixpkgs.nixlore.dev>
-References: <83635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Ignore error of symlink
+Date: Sun, 29 Mar 2020 01:02:25 +0000
+Message-ID: <83605.c605541014@nixpkgs.nixlore.dev>
+In-Reply-To: <83605@nixpkgs.nixlore.dev>
+References: <83605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83635
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83605#issuecomment-605541014
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 604b4ddcb2938f7466625e69feb6a52063248b19.
+This code was last changed by @Infinisil in https://github.com/NixOS/nixpkgs/commit/8d4509e34d85501dca2eed1a2dfbd5c0611b0f5b.
+
+@Infinisil Is it possible that there was a bug introduced in https://github.com/NixOS/nixpkgs/commit/8d4509e34d85501dca2eed1a2dfbd5c0611b0f5b for when there are multiple `*.dylib` files that have the same name?
+
+Is the fix that @junjihashimoto is proposing here correct?
