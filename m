@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.py2to3: fix pname
-Date: Sun, 29 Mar 2020 07:41:39 +0000
-Message-ID: <83654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.py2to3: fix pname
+Date: Sun, 29 Mar 2020 07:41:40 +0000
+Message-ID: <83654.patch.38d1d0106f0e@nixpkgs.nixlore.dev>
+In-Reply-To: <83654@nixpkgs.nixlore.dev>
+References: <83654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83654/commits/38d1d0106f0e4267b533e9fa4c9d0e84de8942ce
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Applying parseDrvName results in incorrect name and version otherwise.
 https://github.com/NixOS/nixos-homepage/issues/306#issuecomment-531187598
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83654
-base-commit: 804477b8759ee1177ea730cc712f20b09d05ac01
+ pkgs/development/python-modules/3to2/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/3to2/default.nix b/pkgs/development/python-modules/3to2/default.nix
+index 4e6c0f9214c2..123cf3f4741a 100644
+--- a/pkgs/development/python-modules/3to2/default.nix
++++ b/pkgs/development/python-modules/3to2/default.nix
+@@ -5,11 +5,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "3to2";
++  pname = "py3to2";
+   version = "1.1.1";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit version;
++    pname = "3to2";
+     extension = "zip";
+     sha256 = "fef50b2b881ef743f269946e1090b77567b71bb9a9ce64b7f8e699b562ff685c";
+   };
