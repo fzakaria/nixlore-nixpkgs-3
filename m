@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc/fhs-environments: note that you don't need wrapGAppsHook
-Date: Sun, 29 Mar 2020 18:34:55 +0000
-Message-ID: <83705.patch.35faf0ae9cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <83705@nixpkgs.nixlore.dev>
-References: <83705@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic: do not propagate builds with `nix-support/propagated-build-inputs`
+Date: Sun, 29 Mar 2020 18:35:50 +0000
+Message-ID: <83667.c605680215@nixpkgs.nixlore.dev>
+In-Reply-To: <83667@nixpkgs.nixlore.dev>
+References: <83667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83705/commits/35faf0ae9cc60cffe32ec333e3b9bd4e5e4aa1be
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83667#issuecomment-605680215
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/builders/special/fhs-environments.xml | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/doc/builders/special/fhs-environments.xml b/doc/builders/special/fhs-environments.xml
-index e7b81e97a23f..6adb4b03302e 100644
---- a/doc/builders/special/fhs-environments.xml
-+++ b/doc/builders/special/fhs-environments.xml
-@@ -119,4 +119,8 @@
-  <para>
-   Running <literal>nix-shell</literal> would then drop you into a shell with these libraries and binaries available. You can use this to run closed-source applications which expect FHS structure without hassles: simply change <literal>runScript</literal> to the application path, e.g. <filename>./bin/start.sh</filename> -- relative paths are supported.
-  </para>
-+
-+ <para>
-+  Additonally, the FHS builder links all relocated gsettings-schemas (the glib setup-hook moves them to share/gsettings-schemas/${name}/glib-2.0/schemas) to their standard FHS location. This means you don't need to wrap binaries with <literal>wrapGAppsHook</literal>.
-+ </para>
- </section>
+Ah yes @Fridh beat me to it. The intension I always assumed was to have `dev` outputs everywhere, though I am not sure how well that works with all languages.
