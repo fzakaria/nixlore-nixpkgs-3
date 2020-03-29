@@ -1,77 +1,39 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iconpack-jade: init at 1.22
-Date: Sun, 29 Mar 2020 01:17:18 +0000
-Message-ID: <83636.patch.5ecb458e03a9@nixpkgs.nixlore.dev>
-In-Reply-To: <83636@nixpkgs.nixlore.dev>
-References: <83636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos.display-manager: set DesktopNames from a new attribute
+Date: Sun, 29 Mar 2020 01:42:40 +0000
+Message-ID: <83637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83636/commits/5ecb458e03a9a0d635af3dc3c8eed4b48ae4fc69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83637
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/iconpack-jade/default.nix | 38 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/data/icons/iconpack-jade/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/icons/iconpack-jade/default.nix b/pkgs/data/icons/iconpack-jade/default.nix
-new file mode 100644
-index 000000000000..1b42c1af6125
---- /dev/null
-+++ b/pkgs/data/icons/iconpack-jade/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, gtk3, hicolor-icon-theme }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "iconpack-jade";
-+  version = "1.22";
-+
-+  src = fetchFromGitHub {
-+    owner = "madmaxms";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1piypv8wdxnfiy6kgh7i3wi52m4fh4x874kh01qjmymssyirn17x";
-+  };
-+
-+  nativeBuildInputs = [ gtk3 ];
-+
-+  propagatedBuildInputs = [ hicolor-icon-theme ];
-+
-+  dontDropIconThemeCache = true;
-+
-+  installPhase = ''
-+     mkdir -p $out/share/icons
-+     cp -a Jade* $out/share/icons
-+  '';
-+
-+  postFixup = ''
-+    for theme in $out/share/icons/*; do
-+      gtk-update-icon-cache $theme
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Icon pack based upon Faenza and Mint-X";
-+    homepage = "https://github.com/madmaxms/iconpack-jade";
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e6e44e98f944..20db095b5729 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17800,6 +17800,8 @@ in
- 
-   ibm-plex = callPackage ../data/fonts/ibm-plex { };
- 
-+  iconpack-jade = callPackage ../data/icons/iconpack-jade { };
-+
-   iconpack-obsidian = callPackage ../data/icons/iconpack-obsidian { };
- 
-   inconsolata = callPackage ../data/fonts/inconsolata {};
+Currently some xsession desktop files are generated automatically in NixOS for some desktop environments. In those desktop files the session name is being used also as the value for the `DesktopNames` key, which does not always work.
+
+This PR adds a new attribute `services.xserver.desktopManager.session.desktopNames` and uses it for the value of the `DesktopNames` key in the xsession desktop file.
+
+Fixes #82571.
+
+See also https://github.com/NixOS/nixpkgs/pull/83589.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83637
+base-commit: 604b4ddcb2938f7466625e69feb6a52063248b19
