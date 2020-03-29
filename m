@@ -1,33 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra-unstable: Fix eval with allowAliases = false
-Date: Sun, 29 Mar 2020 00:42:05 +0000
-Message-ID: <83635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra-unstable: Fix eval with allowAliases = false
+Date: Sun, 29 Mar 2020 00:42:06 +0000
+Message-ID: <83635.patch.dc88e94ff1f4@nixpkgs.nixlore.dev>
+In-Reply-To: <83635@nixpkgs.nixlore.dev>
+References: <83635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83635/commits/dc88e94ff1f4bf74759ed49c14cc0bae2e160c34
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 * Catalyst::Plugin::Unicode::Encoding has been merged into Catalyst::Runtime
-* Test::More is apparently part of Perl core modules since 5.6.2? (cd5755845fe5a31711d223f5f7fc3f50f2f9212b)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* Test::More is apparently part of Perl core modules since 5.6.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83635
-base-commit: 2b8d1b64d5f778853aa401b8dcc7eebcf11e5c05
+ pkgs/development/tools/misc/hydra/common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/hydra/common.nix b/pkgs/development/tools/misc/hydra/common.nix
+index 7310ee949721..983f144efb66 100644
+--- a/pkgs/development/tools/misc/hydra/common.nix
++++ b/pkgs/development/tools/misc/hydra/common.nix
+@@ -28,7 +28,7 @@ let
+         CatalystPluginSessionStateCookie
+         CatalystPluginSessionStoreFastMmap
+         CatalystPluginStackTrace
+-        CatalystPluginUnicodeEncoding
++        CatalystRuntime
+         CatalystTraitForRequestProxyBase
+         CatalystViewDownload
+         CatalystViewJSON
+@@ -61,7 +61,6 @@ let
+         Starman
+         SysHostnameLong
+         TermSizeAny
+-        TestMore
+         TextDiff
+         TextTable
+         XMLSimple
