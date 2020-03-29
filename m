@@ -1,41 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go_1_14: 1.14 -> 1.14.1
-Date: Sun, 29 Mar 2020 13:50:58 +0000
-Message-ID: <83689.patch.da2146ddebf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: 1.14 -> 1.14.1
+Date: Sun, 29 Mar 2020 13:51:15 +0000
+Message-ID: <83689.c605639024@nixpkgs.nixlore.dev>
 In-Reply-To: <83689@nixpkgs.nixlore.dev>
 References: <83689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83689/commits/da2146ddebf0f2acbcca7e5af340ebd47b822045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83689#issuecomment-605639024
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This contains at least https://github.com/golang/go/issues/37807, which
-currently causes some of our go binaries to just fail when booted with
-older kernels.
-
-See https://github.com/golang/go/issues/37436 for context.
----
- pkgs/development/compilers/go/1.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index b8038a5d9dd0..28a680f8d76e 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -30,11 +30,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14";
-+  version = "1.14.1";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "12a3nzj4k4p5ica447sjfva9pvvj84a03b4xlg3mhl2nmm33wr3d";
-+    sha256 = "0xkna02clggcdgl5xxwani62krnf64x6p3hk9k5v9ldh2lhmglia";
-   };
- 
-   # perl is used for testing go vet
+This should be backported to 20.03 as well.
