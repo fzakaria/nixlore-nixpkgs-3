@@ -1,30 +1,35 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: starting multiple x sessions
-Date: Sun, 29 Mar 2020 13:33:30 +0000
-Message-ID: <83646.c605636326@nixpkgs.nixlore.dev>
-In-Reply-To: <83646@nixpkgs.nixlore.dev>
-References: <83646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wshowkeys: init at 2020-03-29
+Date: Sun, 29 Mar 2020 13:41:16 +0000
+Message-ID: <83687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83646#issuecomment-605636326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83687
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a quick FYI for debugging/testing: You can recover your control over the keyboard by pressing SysRq+R (see [Magic SysRq key](https://en.wikipedia.org/wiki/Magic_SysRq_key) - that helped me a lot while setting up `startx`).
+###### Motivation for this change
 
-Currently I use the following basic configuration (but I only tested one session so far and don't use it much - only as a real X11 fallback (vs. XWayland)):
-```
-  services.xserver = {
-    enable = true;
-    autorun = false;
-    displayManager.startx.enable = true;
-    exportConfiguration = true;
-    libinput.enable = true;
-  };
-```
+Only a draft for discoverability (not sure if that makes sense, but there where a few requests already and maybe someone would like to use it already).
 
-Regarding the killing of previous sessions: Maybe something like `startx -- :1` works (it might default to the display `:0` and override the socket `/tmp/.X11-unix/X0`).
+I've tested it and it works but the software itself seems still alpha/beta quality and I don't think it's ready for Nixpkgs yet (it doesn't crash, but there are some rendering issues, the overlay doesn't disappear automatically after a few secondes, etc. and we should wait for a tagged (pre-)release anyway).
 
-IMO we should at least add some more documentation to `services.xserver.displayManager.startx.enable` (e.g. mention SysRq and the issues without a correct configuration, link to the wiki page, etc.).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83687
+base-commit: 7c4305be84ae74499e1ddd9b8e97bcaaf6da0f7d
