@@ -1,15 +1,34 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [WIP] buildRustPackage: enable strictDeps
-Date: Sun, 29 Mar 2020 05:57:48 +0000
-Message-ID: <82852.c605585915@nixpkgs.nixlore.dev>
-In-Reply-To: <82852@nixpkgs.nixlore.dev>
-References: <82852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
+Date: Sun, 29 Mar 2020 06:41:59 +0000
+Message-ID: <82711.c605590913@nixpkgs.nixlore.dev>
+In-Reply-To: <82711@nixpkgs.nixlore.dev>
+References: <82711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82852#issuecomment-605585915
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#issuecomment-605590913
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 A lot of the rebuilds this triggers have spurious failures, I got to that list after re-running `nixpkgs-review` some 10 times :D
+> Can you explain why this was closed?
+
+I do not know how correct to loading malloc-lib.
+
+Added to my config this variant.
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      jemalloc-mariadb = pkgs.jemalloc450.override {
+        disableInitExecTls = true;
+      };
+    })
+  ];
+
+```
+```
+       ### TokuDB
+-      malloc-lib = ${pkgs.jemalloc450}/lib/libjemalloc.so
++      malloc-lib = ${pkgs.jemalloc-mariadb}/lib/libjemalloc.so
+```
