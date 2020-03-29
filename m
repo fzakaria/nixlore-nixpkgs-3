@@ -1,17 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Packages Versions Mismatches
-Date: Fri, 13 Mar 2020 08:31:12 +0000
-Message-ID: <41473.c598607974@nixpkgs.nixlore.dev>
-In-Reply-To: <41473@nixpkgs.nixlore.dev>
-References: <41473@nixpkgs.nixlore.dev>
+Subject: Re: [Question] How to enable a service from a different channel
+Date: Sun, 29 Mar 2020 17:07:09 +0000
+Message-ID: <41212.c605667838@nixpkgs.nixlore.dev>
+In-Reply-To: <41212@nixpkgs.nixlore.dev>
+References: <41212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41473#issuecomment-598607974
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41212#issuecomment-605667838
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixos.org/nixpkgs/manual/#how-to-build-with-profiling-enabled
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can do something like this, but with `jailbreak = true;` which will jailbreak all of your packages.
+https://discourse.nixos.org/t/add-unstable-options-to-stable-install/6482/4
