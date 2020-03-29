@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python3Packages.nbformat: 4.4.0 -> 5.0.4
-Date: Sun, 29 Mar 2020 12:03:00 +0000
-Message-ID: <83676.patch.20e4b976e711@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python3Packages.notebook: 5.7.8 -> 6.0.3
+Date: Sun, 29 Mar 2020 12:03:01 +0000
+Message-ID: <83676.patch.c206e54f5b45@nixpkgs.nixlore.dev>
 In-Reply-To: <83676@nixpkgs.nixlore.dev>
 References: <83676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676/commits/20e4b976e71167854399f2925427b92f0ec6fd25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676/commits/c206e54f5b45b128fde4309a4521cc1e2745fcf1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbformat/2.nix | 4 ++--
+ pkgs/development/python-modules/notebook/2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbformat/2.nix b/pkgs/development/python-modules/nbformat/2.nix
-index faf2cee2b008..35ee52b11ec6 100644
---- a/pkgs/development/python-modules/nbformat/2.nix
-+++ b/pkgs/development/python-modules/nbformat/2.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/notebook/2.nix b/pkgs/development/python-modules/notebook/2.nix
+index 8b8cce2f8245..6b891353679c 100644
+--- a/pkgs/development/python-modules/notebook/2.nix
++++ b/pkgs/development/python-modules/notebook/2.nix
+@@ -25,11 +25,11 @@
  
  buildPythonPackage rec {
-   pname = "nbformat";
--  version = "4.4.0";
-+  version = "5.0.4";
+   pname = "notebook";
+-  version = "5.7.8";
++  version = "6.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f7494ef0df60766b7cabe0a3651556345a963b74dbc16bc7c18479041170d402";
-+    sha256 = "562de41fc7f4f481b79ab5d683279bf3a168858268d4387b489b7b02be0b324a";
+-    sha256 = "573e0ae650c5d76b18b6e564ba6d21bf321d00847de1d215b418acb64f056eb8";
++    sha256 = "47a9092975c9e7965ada00b9a20f0cf637d001db60d241d479f53c0be117ad48";
    };
  
-   LC_ALL="en_US.utf8";
+   LC_ALL = "en_US.utf8";
