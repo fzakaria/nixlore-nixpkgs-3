@@ -1,45 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 12.6.5 -> 12.9.3
-Date: Sun, 29 Mar 2020 02:18:47 +0000
-Message-ID: <83639.patch.4c36e14386b2@nixpkgs.nixlore.dev>
-In-Reply-To: <83639@nixpkgs.nixlore.dev>
-References: <83639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 1.4.0 -> 1.6.0
+Date: Sun, 29 Mar 2020 02:44:59 +0000
+Message-ID: <83615.r383367431@nixpkgs.nixlore.dev>
+In-Reply-To: <83615@nixpkgs.nixlore.dev>
+References: <83615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83639/commits/4c36e14386b2019371b2eb3075730ee0b0e81365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83615#pullrequestreview-383367431
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 2a7efea52713..dcf162771799 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "12.6.5";
-+  version = "12.9.3";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "14x4h680q3w9wsdmivy2k1bggb09vdm3a3wrpfwd79dbaagjk4lc";
-+    sha256 = "1jhw3p5r9dgn7320ca9n6hzyv2x557a8m9mh80vgrccd6i2mgm5i";
-   };
- 
-   nativeBuildInputs = [
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A desktop application for creating diagrams";
--    homepage = https://about.draw.io/;
-+    homepage = "https://about.draw.io/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ danieldk ];
-     platforms = [ "x86_64-linux" ];
+Reviewed-by: bhipple <bhipple@users.noreply.github.com>
