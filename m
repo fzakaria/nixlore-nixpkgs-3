@@ -1,18 +1,27 @@
-From: "monkeyiq" <monkeyiq@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/filesender init
-Date: Sun, 29 Mar 2020 02:30:48 +0000
-Message-ID: <83077.c605548881@nixpkgs.nixlore.dev>
-In-Reply-To: <83077@nixpkgs.nixlore.dev>
-References: <83077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffado: 2.4.1 -> 2.4.2
+Date: Sun, 29 Mar 2020 02:32:01 +0000
+Message-ID: <83128.rc399735241@nixpkgs.nixlore.dev>
+In-Reply-To: <83128.patch.dd2e6d3d4a63@nixpkgs.nixlore.dev>
+References: <83128@nixpkgs.nixlore.dev> <83128.patch.dd2e6d3d4a63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83077#issuecomment-605548881
-X-GitHub-Login: monkeyiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83128#discussion_r399735241
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am making a move toward allowing simpler local authentication if desired
-https://github.com/filesender/filesender/pull/761
+> diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+> @@ -40,29 +60,41 @@ in stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> +  preFixup = ''
+> +    wrapQtApp $bin/bin/ffado-mixer
+> +  '';
+> +
+>    meta = with stdenv.lib; {
+>      homepage = http://www.ffado.org;
 
-This will still use SimpleSAMLphp but will authenticate against hashed passwords from the same database that filesender already needs. I don't have a web interface in FileSender for managing passwords yet, that should drop soon. This setup should become easier over time as I intend to upstream the SimpleSAMLphp module from the above PR.
+Nit-pick: should be quoted for https://github.com/NixOS/rfcs/pull/45
