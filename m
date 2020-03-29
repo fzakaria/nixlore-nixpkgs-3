@@ -1,37 +1,36 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux config: enable Creative Soundblaster DSP loading
-Date: Sun, 29 Mar 2020 08:17:58 +0000
-Message-ID: <83658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux config: enable SND CA0132 DSP loading
+Date: Sun, 29 Mar 2020 08:17:59 +0000
+Message-ID: <83658.patch.62cdbd678cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <83658@nixpkgs.nixlore.dev>
+References: <83658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83658/commits/62cdbd678cf2870267f230a412a8f44c6839dfe9
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Since we select everything as a module, snd_hda_codec_ca0132 is built as
 well. DSP loading is not enabled by default, but without it the
 soundcard produces timeouts within ALSA and does not emit sound.
 Explicitly enable the firmware loading to ensure Soundblaster
 Z/Zx/ZxR/Recon devices can be used with NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The patch to enable this by default in the kernel is staged for 5.8.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83658
-base-commit: 237bf9e7bc3cd2966e8e581dd41f17eacf4ce142
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2c8b8de65b31..efd49ab930d6 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -244,6 +244,7 @@ let
+       SND_HDA_RECONFIG    = yes; # Support reconfiguration of jack functions
+       # Support configuring jack functions via fw mechanism at boot
+       SND_HDA_PATCH_LOADER = yes;
++      SND_HDA_CODEC_CA0132_DSP = whenOlder "5.8" yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
+       SND_OSSEMUL         = yes;
+       SND_USB_CAIAQ_INPUT = yes;
+       # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
