@@ -1,10 +1,12 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustc: remove test-only git dependency
-Date: Sun, 29 Mar 2020 03:55:22 +0000
-Message-ID: <83642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: remove test-only git dependency
+Date: Sun, 29 Mar 2020 03:55:23 +0000
+Message-ID: <83642.patch.6afeea420f26@nixpkgs.nixlore.dev>
+In-Reply-To: <83642@nixpkgs.nixlore.dev>
+References: <83642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83642/commits/6afeea420f26419e3ec70d01448fe9db74a419b8
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 The tests have been disabled for over a year,
 and AFAIK `git` was added and is only used for the rustc tests.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83642
-base-commit: eda60c51a9e6553631f01053bc05d9c914936249
+ pkgs/development/compilers/rust/rustc.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 6498c34ce8bb..40de5f61e034 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -1,6 +1,6 @@
+ { stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget
+ , fetchurl, file, python3
+-, llvm_9, darwin, git, cmake, rust, rustPlatform
++, llvm_9, darwin, cmake, rust, rustPlatform
+ , pkgconfig, openssl
+ , which, libffi
+ , withBundledLLVM ? false
+@@ -125,7 +125,7 @@ in stdenv.mkDerivation rec {
+   dontUseCmakeConfigure = true;
+ 
+   nativeBuildInputs = [
+-    file python3 rustPlatform.rust.rustc git cmake
++    file python3 rustPlatform.rust.rustc cmake
+     which libffi removeReferencesTo pkgconfig
+   ];
+ 
