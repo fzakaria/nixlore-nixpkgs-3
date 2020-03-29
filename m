@@ -1,38 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] dstask: 0.22 -> 0.23
-Date: Sun, 29 Mar 2020 17:44:35 +0000
-Message-ID: <83702.patch.89507db3bc2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] emplace: 0.3.7 -> 0.3.8
+Date: Sun, 29 Mar 2020 17:44:36 +0000
+Message-ID: <83702.patch.e589cc0afcfa@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/89507db3bc2c607a6de5792f1399cf546f1a78a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/e589cc0afcfaf24ee5a25203c4847cfaee3ab385
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dstask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/emplace/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/dstask/default.nix b/pkgs/applications/misc/dstask/default.nix
-index c9b3e2dd8983..0eeb0d9cab6e 100644
---- a/pkgs/applications/misc/dstask/default.nix
-+++ b/pkgs/applications/misc/dstask/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/package-management/emplace/default.nix b/pkgs/tools/package-management/emplace/default.nix
+index c794566e19f1..3356e7cf1021 100644
+--- a/pkgs/tools/package-management/emplace/default.nix
++++ b/pkgs/tools/package-management/emplace/default.nix
+@@ -2,16 +2,16 @@
  
- buildGoModule rec {
-   pname = "dstask";
--  version = "0.22";
-+  version = "0.23";
+ rustPlatform.buildRustPackage rec {
+   pname = "emplace";
+-  version = "0.3.7";
++  version = "0.3.8";
  
    src = fetchFromGitHub {
-     owner = "naggie";
+     owner = "tversteeg";
      repo = pname;
      rev = "v${version}";
--    sha256 = "0vwkar827ncwmva091q37gq8fvs9jz1765zdxrcvhczlj5a0qdgi";
-+    sha256 = "15hr0ivwvm2lzpi8l5y5a3hya3i7r85pxna961m24gd4f8gs4cjl";
+-    sha256 = "0ihx6hrzs7wkdz9wzgarmm73dz1fb2bhssmxrgv5nzmkhygn4xfy";
++    sha256 = "1g7xrsw0ji3nbrj1a2hywxwy7f33fgbvzp7k4l9ls2icg0xsw9a3";
    };
  
-   # Set vendorSha256 to null because dstask vendors its dependencies (meaning
+-  cargoSha256 = "0yqg2hagsjaxvrj96qg6k1llkmqdqp792c2844h7fhnhlx6v2wd2";
++  cargoSha256 = "1phr0k05dxwdhj1i71v8lr91qanjvp2zgi9wjpppzixpnpcsrbrb";
+ 
+   meta = with lib; {
+     description = "Mirror installed software on multiple machines";
