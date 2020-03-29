@@ -1,184 +1,50 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: 0.4.1 -> 0.4.2
-Date: Sun, 29 Mar 2020 22:26:47 +0000
-Message-ID: <83719.patch.45f53ccd8bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <83719@nixpkgs.nixlore.dev>
-References: <83719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python27Packages.application: 2.7.0 -> 2.8.0 and fix build; python27Packages.python-otr: mark as broken
+Date: Sun, 29 Mar 2020 22:29:23 +0000
+Message-ID: <83720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83719/commits/45f53ccd8bc02282cc0db03bb271143c2d826d45
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83720
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* alacritty now has its own org, so I changed the URLs to point there
-* updated the description to match upstream's description
-* formatted with nixpkgs-format
----
- pkgs/applications/misc/alacritty/default.nix | 115 ++++++++++---------
- 1 file changed, 62 insertions(+), 53 deletions(-)
+The build is currently broken due to failure to build `darcs` to fetch the src
+package. The homepage is already their GitHub repo, and it appears to be the
+active src of development anyways. See #83718
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 78e7249a0873..b6248b8f6f13 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -1,40 +1,38 @@
--{ stdenv,
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--
--  cmake,
--  gzip,
--  installShellFiles,
--  makeWrapper,
--  ncurses,
--  pkgconfig,
--  python3,
--
--  expat,
--  fontconfig,
--  freetype,
--  libGL,
--  libX11,
--  libXcursor,
--  libXi,
--  libXrandr,
--  libXxf86vm,
--  libxcb,
--  libxkbcommon,
--  wayland,
--  xdg_utils,
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, rustPlatform
-+
-+, cmake
-+, gzip
-+, installShellFiles
-+, makeWrapper
-+, ncurses
-+, pkgconfig
-+, python3
-+
-+, expat
-+, fontconfig
-+, freetype
-+, libGL
-+, libX11
-+, libXcursor
-+, libXi
-+, libXrandr
-+, libXxf86vm
-+, libxcb
-+, libxkbcommon
-+, wayland
-+, xdg_utils
- 
-   # Darwin Frameworks
--  AppKit,
--  CoreGraphics,
--  CoreServices,
--  CoreText,
--  Foundation,
--  OpenGL }:
--
--with rustPlatform;
--
-+, AppKit
-+, CoreGraphics
-+, CoreServices
-+, CoreText
-+, Foundation
-+, OpenGL
-+}:
- let
-   rpathLibs = [
-     expat
-@@ -51,18 +49,19 @@ let
-     libxkbcommon
-     wayland
-   ];
--in buildRustPackage rec {
-+in
-+rustPlatform.buildRustPackage rec {
-   pname = "alacritty";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
--    owner = "jwilm";
-+    owner = "alacritty";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "05jcg33ifngpzw2hdhgb614j87ihhhlqgar0kky183rywg0dxikg";
-+    sha256 = "133d8vm7ihlvgw8n1jghhh35h664h0f52h6gci54f11vl6c1spws";
-   };
- 
--  cargoSha256 = "182j8ah67b2gw409vjfml3p41i00zh0klx9m8bwfkm64y2ki2bip";
-+  cargoSha256 = "07gq63qd11zz229b8jp9wqggz39qfpzd223z1zk1xch7rhqq0pn4";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -75,9 +74,17 @@ in buildRustPackage rec {
-   ];
- 
-   buildInputs = rpathLibs
--    ++ lib.optionals stdenv.isDarwin [ AppKit CoreGraphics CoreServices CoreText Foundation OpenGL ];
-+  ++ lib.optionals stdenv.isDarwin [
-+    AppKit
-+    CoreGraphics
-+    CoreServices
-+    CoreText
-+    Foundation
-+    OpenGL
-+  ];
- 
-   outputs = [ "out" "terminfo" ];
-+
-   postPatch = ''
-     substituteInPlace alacritty/src/config/mouse.rs \
-       --replace xdg-open ${xdg_utils}/bin/xdg-open
-@@ -90,14 +97,16 @@ in buildRustPackage rec {
- 
-     install -D target/release/alacritty $out/bin/alacritty
- 
--  '' + (if stdenv.isDarwin then ''
--    mkdir $out/Applications
--    cp -r target/release/osx/Alacritty.app $out/Applications/Alacritty.app
--  '' else ''
--    install -D extra/linux/alacritty.desktop -t $out/share/applications/
--    install -D extra/logo/alacritty-term.svg $out/share/icons/hicolor/scalable/apps/Alacritty.svg
--    patchelf --set-rpath "${stdenv.lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
--  '') + ''
-+  '' + (
-+    if stdenv.isDarwin then ''
-+      mkdir $out/Applications
-+      cp -r target/release/osx/Alacritty.app $out/Applications/Alacritty.app
-+    '' else ''
-+      install -D extra/linux/Alacritty.desktop -t $out/share/applications/
-+      install -D extra/logo/alacritty-term.svg $out/share/icons/hicolor/scalable/apps/Alacritty.svg
-+      patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/alacritty
-+    ''
-+  ) + ''
- 
-     installShellCompletion --zsh extra/completions/_alacritty
-     installShellCompletion --bash extra/completions/alacritty.bash
-@@ -116,11 +125,11 @@ in buildRustPackage rec {
- 
-   dontPatchELF = true;
- 
--  meta = with stdenv.lib; {
--    description = "GPU-accelerated terminal emulator";
--    homepage = "https://github.com/jwilm/alacritty";
-+  meta = with lib; {
-+    description = "A cross-platform, GPU-accelerated terminal emulator";
-+    homepage = "https://github.com/alacritty/alacritty";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ filalex77 mic92 ];
-+    maintainers = with maintainers; [ filalex77 mic92 cole-h ];
-     platforms = platforms.unix;
-   };
- }
+I came across this while debugging this failure:
+https://hydra.nixos.org/build/115510612
+
+Note that the `application` dependency *does* succeed on Hydra, because it's
+already on local disk in Hydra's store, but I cannot rebuild locally because it
+has prefer local builds.
+https://hydra.nixos.org/build/115512559
+
+This package is not reproducible on 20.03 or buildable outside of Hydra, so I
+intend to backport the fix.
+
+CC @NixOS/nixos-release-managers
+
+ZHF: #80379
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83720
+base-commit: 1992768157d7456748ec28e01c8952cf09b53fbf
