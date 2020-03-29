@@ -1,47 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ameba: 0.11.0 -> 0.12.0
-Date: Sun, 29 Mar 2020 00:34:18 +0000
-Message-ID: <83634.patch.9aba9a3e7419@nixpkgs.nixlore.dev>
-In-Reply-To: <83634@nixpkgs.nixlore.dev>
-References: <83634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra-unstable: Fix eval with allowAliases = false
+Date: Sun, 29 Mar 2020 00:42:05 +0000
+Message-ID: <83635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83634/commits/9aba9a3e74196ad9342396c4f0464dfb2dd4fcbf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83635
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ameba/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+* Catalyst::Plugin::Unicode::Encoding has been merged into Catalyst::Runtime
+* Test::More is apparently part of Perl core modules since 5.6.2? (cd5755845fe5a31711d223f5f7fc3f50f2f9212b)
 
-diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
-index 5ac6c5afa913..2f3ebcbed0a6 100644
---- a/pkgs/development/tools/ameba/default.nix
-+++ b/pkgs/development/tools/ameba/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ameba";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner  = "crystal-ameba";
-     repo   = "ameba";
-     rev    = "v${version}";
--    sha256 = "0zjv59f555q2w8ahrvmpdzasrifwjgr0mk6rly9yss4ab3rj8cy2";
-+    sha256 = "0g68yijbm2j4ig536fwq49d1z7x2iv9kp4g3gjklf5zn1sbqhm12";
-   };
- 
-   nativeBuildInputs = [ crystal shards ];
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A static code analysis tool for Crystal";
--    homepage = https://crystal-ameba.github.io;
-+    homepage = "https://crystal-ameba.github.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kimburgess ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83635
+base-commit: 2b8d1b64d5f778853aa401b8dcc7eebcf11e5c05
