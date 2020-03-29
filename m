@@ -1,23 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.python3: fix build
-Date: Sun, 29 Mar 2020 09:32:44 +0000
-Message-ID: <83663.rc399771117@nixpkgs.nixlore.dev>
-In-Reply-To: <83663.rc399770746@nixpkgs.nixlore.dev>
-References: <83663@nixpkgs.nixlore.dev> <83663.rc399770746@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation error is blocking jobsets
+Date: Sun, 29 Mar 2020 09:33:01 +0000
+Message-ID: <83647.c605609356@nixpkgs.nixlore.dev>
+In-Reply-To: <83647@nixpkgs.nixlore.dev>
+References: <83647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83663#discussion_r399771117
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-605609356
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-> @@ -262,7 +262,7 @@ in with passthru; stdenv.mkDerivation {
->    # Enforce that we don't have references to the OpenSSL -dev package, which we
->    # explicitly specify in our configure flags above.
->    disallowedReferences =
-> -    stdenv.lib.optionals (openssl != null) [ openssl.dev ]
-> +    stdenv.lib.optionals (openssl != null && !stdenv.hostPlatform.isMusl) [ openssl.dev ]
+I'm unable to reproduce any error locally (without hydra).  I did an experiment on unstable-small jobset: the last successful evaluation is on 05f0934, so I forced it to re-try with the same commit and it failed with
+```
+hydra-eval-jobs returned exit code 1:
+error: unexpected EOF reading a line
+```
 
-see https://github.com/NixOS/nixpkgs/issues/83664
+On the other hand, 19.09 seems unaffected :man_shrugging:  this seems just hard when the real errors get hidden.
