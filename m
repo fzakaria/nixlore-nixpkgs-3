@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim failing to build on Darwin and Darwin Hydra?
-Date: Sun, 29 Mar 2020 08:39:20 +0000
-Message-ID: <82727.closed.1585471160@nixpkgs.nixlore.dev>
-In-Reply-To: <82727@nixpkgs.nixlore.dev>
-References: <82727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixx: Build with libshout 2.4.1
+Date: Sun, 29 Mar 2020 08:53:48 +0000
+Message-ID: <82624.merged.1585472028@nixpkgs.nixlore.dev>
+In-Reply-To: <82624@nixpkgs.nixlore.dev>
+References: <82624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82727
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82624
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 74b2eaea0c3c3eda60417bd2887ca4387443c5a7.
