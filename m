@@ -1,45 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/61] drawio: 12.6.5 -> 12.9.3
-Date: Sun, 29 Mar 2020 08:09:26 +0000
-Message-ID: <83657.patch.3857aa8d3b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/61] linux config: enable Creative Soundblaster DSP loading
+Date: Sun, 29 Mar 2020 08:09:27 +0000
+Message-ID: <83657.patch.69fa57a31ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/3857aa8d3b7f6f1f47bc5452ffb0c22f21a710ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/69fa57a31ef2bf63b18c26cc52d0be114b83c828
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since we select everything as a module, snd_hda_codec_ca0132 is built as
+well. DSP loading is not enabled by default, but without it the
+soundcard produces timeouts within ALSA and does not emit sound.
+Explicitly enable the firmware loading to ensure Soundblaster
+Z/Zx/ZxR/Recon devices can be used with NixOS.
 ---
- pkgs/applications/graphics/drawio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 2a7efea52713..dcf162771799 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "12.6.5";
-+  version = "12.9.3";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "14x4h680q3w9wsdmivy2k1bggb09vdm3a3wrpfwd79dbaagjk4lc";
-+    sha256 = "1jhw3p5r9dgn7320ca9n6hzyv2x557a8m9mh80vgrccd6i2mgm5i";
-   };
- 
-   nativeBuildInputs = [
-@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "A desktop application for creating diagrams";
--    homepage = https://about.draw.io/;
-+    homepage = "https://about.draw.io/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ danieldk ];
-     platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 2c8b8de65b31..49c634de24d9 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -244,6 +244,7 @@ let
+       SND_HDA_RECONFIG    = yes; # Support reconfiguration of jack functions
+       # Support configuring jack functions via fw mechanism at boot
+       SND_HDA_PATCH_LOADER = yes;
++      SND_HDA_CODEC_CA0132_DSP = yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
+       SND_OSSEMUL         = yes;
+       SND_USB_CAIAQ_INPUT = yes;
+       # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
