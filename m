@@ -1,34 +1,32 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: remove one DefaultBlockIOAccounting
-Date: Sun, 29 Mar 2020 09:03:19 +0000
-Message-ID: <83660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: remove one DefaultBlockIOAccounting
+Date: Sun, 29 Mar 2020 09:03:20 +0000
+Message-ID: <83660.patch.d22373b2b14b@nixpkgs.nixlore.dev>
+In-Reply-To: <83660@nixpkgs.nixlore.dev>
+References: <83660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83660/commits/d22373b2b14b44e52858f2fa360f4f3974a3c67c
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 DefaultBlockIOAccounting=yes is set twice in the same file, remove one
 copy.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83660
-base-commit: 74b2eaea0c3c3eda60417bd2887ca4387443c5a7
+ nixos/modules/system/boot/systemd.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index cdc9d2379392..7f207e6c7ef4 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -842,7 +842,6 @@ in
+         [Manager]
+         ${optionalString config.systemd.enableCgroupAccounting ''
+           DefaultCPUAccounting=yes
+-          DefaultBlockIOAccounting=yes
+           DefaultIOAccounting=yes
+           DefaultBlockIOAccounting=yes
+           DefaultIPAccounting=yes
