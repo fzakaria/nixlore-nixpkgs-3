@@ -1,27 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildPythonPackage: add prefix to pname
-Date: Sun, 29 Mar 2020 10:46:49 +0000
-Message-ID: <83656.rc399779273@nixpkgs.nixlore.dev>
-In-Reply-To: <83656.patch.3b2d55b1ace7@nixpkgs.nixlore.dev>
-References: <83656@nixpkgs.nixlore.dev> <83656.patch.3b2d55b1ace7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgedit: init at 0.10.0
+Date: Sun, 29 Mar 2020 10:58:04 +0000
+Message-ID: <83597.c605618386@nixpkgs.nixlore.dev>
+In-Reply-To: <83597@nixpkgs.nixlore.dev>
+References: <83597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83656#discussion_r399779273
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83597#issuecomment-605618386
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -94,17 +93,17 @@
-> [...]
->  
->    self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
-> -    "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
-> +    "pname" "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format"
->    ]) // {
->  
-> -  name = namePrefix + name;
-> +  pname = namePrefix + attrs.pname;
+So, as far as I can see, this is built withg qt4. I still get the following error:
 
-maybe better to check for `pname` and then prefix. Same with `name`.
+```
+qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+```
+
+And a segfault afterwards. But I am not sure whether this is due that I run wayland and sway and whether it would work on x11...
