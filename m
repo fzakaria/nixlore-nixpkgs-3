@@ -1,22 +1,32 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: 4.1.1 -> 4.1.2
-Date: Sun, 29 Mar 2020 16:31:08 +0000
-Message-ID: <83648.r383429662@nixpkgs.nixlore.dev>
-In-Reply-To: <83648@nixpkgs.nixlore.dev>
-References: <83648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gerrit: stop setting jvmPackage
+Date: Sun, 29 Mar 2020 16:31:49 +0000
+Message-ID: <83696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83648#pullrequestreview-383429662
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83696
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+jdk12_headless disappeared in d00559ebb84af84b48a207a5a0a0762ce9d577eb,
+and just using the default in the VM test should be fine IMHO.
 
-* [x] reviewed the diff and commit messages
-* [x] made sure ofBorg build succeeded for all applicable platforms
-* [x] ran nix-review without any failures
-* [x] ran and tested the binaries
+###### Things done
 
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83696
+base-commit: 22ada10aed0c15dcf406e08ea821ea5094817ed5
