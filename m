@@ -1,46 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/61] python27Packages.mayavi: 4.7.0 -> 4.7.1
-Date: Sun, 29 Mar 2020 08:09:12 +0000
-Message-ID: <83657.patch.81f3017076c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/61] nixos/phpfpm: add example to socket
+Date: Sun, 29 Mar 2020 08:09:13 +0000
+Message-ID: <83657.patch.128356c5d454@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/81f3017076c0a7346e16f1c656441bf867100cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/128356c5d454af02764385b7c18a109b3c4e4d82
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mayavi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-servers/phpfpm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index d7a821915f20..ffdf97475837 100644
---- a/pkgs/development/python-modules/mayavi/default.nix
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 2c73da103946..3db19c781d03 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -47,6 +47,7 @@ let
+             Path to the unix socket file on which to accept FastCGI requests.
+             <note><para>This option is read-only and managed by NixOS.</para></note>
+           '';
++          example = "${runtimeDir}/<name>.sock";
+         };
  
- buildPythonPackage rec {
-   pname = "mayavi";
--  version = "4.7.0";
-+  version = "4.7.1";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "tar.bz2";
--    sha256 = "02rg4j1vkny2piqn3f728kg34m54kgx396g6h5y7ykz2lk3f3h44";
-+    sha256 = "095p7mds6kqqrp7xqv24iygr3mw85rm7x41wb5y4yc3gi1pznldy";
-   };
- 
-   # Discovery of 'vtk' in setuptools is not working properly, due to a missing
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "3D visualization of scientific data in Python";
--    homepage = https://github.com/enthought/mayavi;
-+    homepage = "https://github.com/enthought/mayavi";
-     maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-     license = licenses.bsdOriginal;
-   };
+         listen = mkOption {
