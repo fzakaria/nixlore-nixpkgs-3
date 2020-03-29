@@ -1,35 +1,15 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 61/61] linux config: enable Creative Soundblaster DSP loading
-Date: Sun, 29 Mar 2020 08:09:27 +0000
-Message-ID: <83657.patch.69fa57a31ef2@nixpkgs.nixlore.dev>
-In-Reply-To: <83657@nixpkgs.nixlore.dev>
-References: <83657@nixpkgs.nixlore.dev>
+Subject: Re: avldrums is packaged twice
+Date: Sun, 29 Mar 2020 08:10:42 +0000
+Message-ID: <83649.c605601401@nixpkgs.nixlore.dev>
+In-Reply-To: <83649@nixpkgs.nixlore.dev>
+References: <83649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/69fa57a31ef2bf63b18c26cc52d0be114b83c828
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83649#issuecomment-605601401
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we select everything as a module, snd_hda_codec_ca0132 is built as
-well. DSP loading is not enabled by default, but without it the
-soundcard produces timeouts within ALSA and does not emit sound.
-Explicitly enable the firmware loading to ensure Soundblaster
-Z/Zx/ZxR/Recon devices can be used with NixOS.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 2c8b8de65b31..49c634de24d9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -244,6 +244,7 @@ let
-       SND_HDA_RECONFIG    = yes; # Support reconfiguration of jack functions
-       # Support configuring jack functions via fw mechanism at boot
-       SND_HDA_PATCH_LOADER = yes;
-+      SND_HDA_CODEC_CA0132_DSP = yes; # Enable DSP firmware loading on Creative Soundblaster Z/Zx/ZxR/Recon
-       SND_OSSEMUL         = yes;
-       SND_USB_CAIAQ_INPUT = yes;
-       # Enable PSS mixer (Beethoven ADSP-16 and other compatible)
+cc @orivej
