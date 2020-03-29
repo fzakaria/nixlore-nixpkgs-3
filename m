@@ -1,32 +1,31 @@
 From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Doc: Fix typo
-Date: Sun, 29 Mar 2020 23:32:56 +0000
-Message-ID: <83726.patch.680d4ceaa226@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/phpfpm: add example to socket
+Date: Sun, 29 Mar 2020 23:32:57 +0000
+Message-ID: <83726.patch.9f99a89ee141@nixpkgs.nixlore.dev>
 In-Reply-To: <83726@nixpkgs.nixlore.dev>
 References: <83726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83726/commits/680d4ceaa2264fd442c86a7a9d8e1c5520c8742b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83726/commits/9f99a89ee141adb68280705a85dae632111b6696
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dc434b0704400d80fe4657a7be797418450b9430)
+(cherry picked from commit c7e4c3b5a31766a858a44553fb32990554b97f17)
 ---
- nixos/doc/manual/release-notes/rl-2003.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-servers/phpfpm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index d5317da1e88d..d9932fbfc904 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -485,7 +485,7 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
-    <listitem>
-     <para>
-       The <literal>buildRustCrate</literal> infrastructure now produces <literal>lib</literal> outputs in addition to the <literal>out</literal> output.
--      This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-+      This has led to drastically reduced closure sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
-     </para>
-     </listitem>
-    <listitem>
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+index 2c73da103946..3db19c781d03 100644
+--- a/nixos/modules/services/web-servers/phpfpm/default.nix
++++ b/nixos/modules/services/web-servers/phpfpm/default.nix
+@@ -47,6 +47,7 @@ let
+             Path to the unix socket file on which to accept FastCGI requests.
+             <note><para>This option is read-only and managed by NixOS.</para></note>
+           '';
++          example = "${runtimeDir}/<name>.sock";
+         };
+ 
+         listen = mkOption {
