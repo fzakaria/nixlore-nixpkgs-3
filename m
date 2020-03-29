@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 8.4.1 -> 8.5.0
-Date: Sat, 28 Mar 2020 23:26:37 +0000
-Message-ID: <83398.merged.1585437997@nixpkgs.nixlore.dev>
-In-Reply-To: <83398@nixpkgs.nixlore.dev>
-References: <83398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 9.0.6 -> 9.0.7
+Date: Sun, 29 Mar 2020 00:01:32 +0000
+Message-ID: <83300.merged.1585440092@nixpkgs.nixlore.dev>
+In-Reply-To: <83300@nixpkgs.nixlore.dev>
+References: <83300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83398
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83300
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 470d3c8bde7e61596e337979147c1af7487c8f1c.
+Merged into master as 3f0a792feb5a25a4579fd99ab07f14736a495ed7.
