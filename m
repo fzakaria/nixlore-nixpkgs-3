@@ -1,24 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic: do not propagate builds with `nix-support/propagated-build-inputs`
-Date: Sun, 29 Mar 2020 13:20:43 +0000
-Message-ID: <83667.c605634694@nixpkgs.nixlore.dev>
-In-Reply-To: <83667@nixpkgs.nixlore.dev>
-References: <83667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha: 2020-03-24 -> 2020-03-29
+Date: Sun, 29 Mar 2020 13:23:01 +0000
+Message-ID: <83685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83667#issuecomment-605634694
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83685
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe. Imagine we go create Python packages with `pkgsStatic`. Both use `propagatedBuildInputs`, but for different purposes. How do you distinguish? 
+###### Motivation for this change
 
-The whole file is not needed here in case of `pkgsStatic`, the `stdenv` recurses without it if I am correct. The file is used in case of e.g. interpreted languages but even there its a simplified solution.
+Update to version [2020-03-29](https://github.com/vinceliuice/Matcha-gtk-theme/releases/tag/2020-03-29)
 
-Possible solutions
-1. keep using propagation but put it in a separate output, `dev`
-2. remove the file with a hook
-3. new attribute that `propagateBuildInputs` sets, that we recurse in, as is partially done for Python with `requiredPythonModules`.
+###### Things done
 
-1 and 2 will break other use case of `propagatedBuildInputs`, though likely they also shouldn't be using it.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83685
+base-commit: 62aa36720c05958f9c40a9d5d124fa1fc081da54
