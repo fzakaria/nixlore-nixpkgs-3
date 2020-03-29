@@ -1,30 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris + Wine broken LoL
-Date: Sun, 29 Mar 2020 12:41:05 +0000
-Message-ID: <83629.c605629964@nixpkgs.nixlore.dev>
-In-Reply-To: <83629@nixpkgs.nixlore.dev>
-References: <83629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-whiskermenu-plugin: 2.3.3 -> 2.4.3
+Date: Sun, 29 Mar 2020 12:43:26 +0000
+Message-ID: <83679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83629#issuecomment-605629964
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83679
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated the runner for the game to use 5.0 instead of 4.2 and I get a different variation on the same error:
+###### Motivation for this change
 
-```
-ntlm_auth: /home/asthma/.local/share/lutris/runtime/lib64/libp11-kit.so.0: no version information available (required by /usr/lib/libgnutls.so.30)
-ntlm_auth: symbol lookup error: /nix/store/qjxas7v6m2hlvnmpaiy10jz6swdzwa4l-krb5-1.18/lib/libcom_err.so.3: undefined symbol: k5_os_mutex_destroy, version krb5support_0_MIT
-2020-03-29 14:40:10,073: Game still running (state: running)
-2020-03-29 14:40:10,074: Stopping League of Legends (wine)
-TypeError: refresh() takes 1 positional argument but 3 were given
-```
+Update to version [2.4.3](https://gottcode.org/xfce4-whiskermenu-plugin/)
 
-PS. After updating the runner I get a couple of different ones about missing symbols as well:
+###### Things done
 
-```
-/usr/bin/zenity: symbol lookup error: /nix/store/d9aj148cbmh2fkzqhi0ifz1b77nr6hfz-pango-1.44.7/lib/libpango-1.0.so.0: undefined symbol: fribidi_get_par_embedding_levels_ex
-/usr/bin/zenity: symbol lookup error: /nix/store/d9aj148cbmh2fkzqhi0ifz1b77nr6hfz-pango-1.44.7/lib/libpango-1.0.so.0: undefined symbol: fribidi_get_par_embedding_levels_ex
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83679
+base-commit: cfb435732a6360a75b93dd9718d5b86ae6bf9f8c
