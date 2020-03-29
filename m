@@ -1,32 +1,15 @@
-From: "Matthew Kenigsberg" <matthewkenigsberg@gmail.com>
+From: "gefla" <gefla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] alibuild: use python3
-Date: Sun, 29 Mar 2020 17:45:43 +0000
-Message-ID: <83702.patch.ffde641ac935@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge pull request #102055 from r-ryantm/auto-update/flow
+Date: Sun, 29 Mar 2020 17:45:44 +0000
+Message-ID: <83702.patch.27f705def232@nixpkgs.nixlore.dev>
 In-Reply-To: <83702@nixpkgs.nixlore.dev>
 References: <83702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/ffde641ac935580f504e1d163a32b769deee7927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83702/commits/27f705def2325f34544d3eb4eaf7c592af90aea9
 X-GitHub-Login: gefla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helps #101964
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff3444cd47b0..4f5c62ac0bd5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28271,7 +28271,7 @@ in
-   undervolt = callPackage ../os-specific/linux/undervolt { };
- 
-   alibuild = callPackage ../development/tools/build-managers/alibuild {
--    python = python27;
-+    python = python3;
-   };
- 
-   tsung = callPackage ../applications/networking/tsung {};
+[nixlore: commit 27f705def2325f34544d3eb4eaf7c592af90aea9 is a merge and has no patch of its own.]
