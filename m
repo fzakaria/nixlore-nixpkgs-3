@@ -1,29 +1,16 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Sun, 29 Mar 2020 00:40:14 +0000
-Message-ID: <83111.rc399727509@nixpkgs.nixlore.dev>
-In-Reply-To: <83111.rc399713774@nixpkgs.nixlore.dev>
-References: <83111@nixpkgs.nixlore.dev> <83111.rc399713774@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paramcoq:_1.1.1_=E2=86=92_1.1.2?=
+Date: Sun, 29 Mar 2020 02:05:19 +0000
+Message-ID: <83512.c605546403@nixpkgs.nixlore.dev>
+In-Reply-To: <83512@nixpkgs.nixlore.dev>
+References: <83512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#discussion_r399727509
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83512#issuecomment-605546403
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/h2o/default.nix b/pkgs/servers/http/h2o/default.nix
-> @@ -14,6 +14,15 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    (substituteAll rec {
-> +      src = ./nix-store-etag.patch;
-> +      nixStoreDir = builtins.storeDir;
-> +      nixStoreHashLen = with stdenv.lib;
-> +        stringLength (head (builtins.split "-" (baseNameOf "${src}")));
-
-@yegortimoshenko: Correct, I meant eval here.
-
-And yes, @emilazy also: I was wrong in regards to IFD: Since the store path doesn't actually *need* to exist for evaluation, it isn't an IFD (also, there is no `import` involved, duh!). Sorry for the noise.
+Result of nixpkgs-review pr 83512 [1](https://github.com/Mic92/nixpkgs-review)  2 package built:
+- coqPackages.coqeal (coqPackages.mathcomp-coqeal ,coqPackages.mathcomp_1_8-coqeal)  - coqPackages.paramcoq
