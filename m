@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pspg: 2.6.6 -> 2.7.1
-Date: Sun, 29 Mar 2020 07:27:50 +0000
-Message-ID: <83650.patch.301585178889@nixpkgs.nixlore.dev>
-In-Reply-To: <83650@nixpkgs.nixlore.dev>
-References: <83650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services.nixosManual fallout
+Date: Sun, 29 Mar 2020 07:30:55 +0000
+Message-ID: <83651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83650/commits/301585178889002413a3afc239c07717deaa4259
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83651
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pspg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
-index 4cf98ef8b485..1bd2fc259eea 100644
---- a/pkgs/tools/misc/pspg/default.nix
-+++ b/pkgs/tools/misc/pspg/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pspg";
--  version = "2.6.6";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = version;
--    sha256 = "0l20ysr61y99zxvm8cqsgj7arv4m7h7gqq8lrq65bmh9fxncfpsd";
-+    sha256 = "1fq8n5naicfv0lsyzfb52c84w40zrsks0x9rrvyyzih4vkhic4vm";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] N/A Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83651
+base-commit: 804477b8759ee1177ea730cc712f20b09d05ac01
