@@ -1,20 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/strings: Add `sanitizeDerivationName` function
-Date: Sun, 29 Mar 2020 16:34:40 +0000
-Message-ID: <83241.c605663515@nixpkgs.nixlore.dev>
-In-Reply-To: <83241@nixpkgs.nixlore.dev>
-References: <83241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost17x: 1.7.1 -> 1.7.2
+Date: Sun, 29 Mar 2020 16:35:20 +0000
+Message-ID: <83419.c605663613@nixpkgs.nixlore.dev>
+In-Reply-To: <83419@nixpkgs.nixlore.dev>
+References: <83419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83241#issuecomment-605663515
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83419#issuecomment-605663613
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Now did that, and found 2 bugs in the function while doing so :D
+Inside the package, it just specifies `boost`, but at the top-level in `all-packages.nix`, `rippled` is defined like this:
 
-- One bug was that I used a regex like "[^+-.]", thinking it would mean `exclude any of "+", "-" and "."`, but really it meant `exclude the ascii range from "+" to "."`. So now I moved the "-" to the end of the brackets, so it's interpreted not as a range.
-- The other bug was regarding the derivation length: Nix also counts the ".drv" as being part of the name, so the name itself needs to be trimmed to 207 instead of 211 characters
+```nix
+  rippled = callPackage ../servers/rippled {
+    boost = boost17x;
+  };
+```
 
-@Profpatsch Also applied your suggestion
+So it is getting updated here :) 
+
+Using the unversioned name inside the `default.nix` allows the caller (distribution / overlay) to easily override the `boost` that it builds with consistently across the distribution, so pins are generally specified there rather than scattered across the individual files.  I'd see if they have a patch upstream for support, and if not change it to `boost171` with a comment explaining the error on `boost 1.72`.
