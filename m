@@ -1,19 +1,15 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.194 -> 1.195
-Date: Sun, 29 Mar 2020 11:50:21 +0000
-Message-ID: <83669.r383402078@nixpkgs.nixlore.dev>
-In-Reply-To: <83669@nixpkgs.nixlore.dev>
-References: <83669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pytest: 5.3.5 -> 5.4.1
+Date: Sun, 29 Mar 2020 11:53:57 +0000
+Message-ID: <83675.c605624606@nixpkgs.nixlore.dev>
+In-Reply-To: <83675@nixpkgs.nixlore.dev>
+References: <83675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83669#pullrequestreview-383402078
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83675#issuecomment-605624606
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] Tested on NixOS
-
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+The Python packages set needs to be tested with this change.
