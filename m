@@ -1,33 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] Backport small doc improvements
-Date: Sun, 29 Mar 2020 23:32:55 +0000
-Message-ID: <83726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Doc: Fix typo
+Date: Sun, 29 Mar 2020 23:32:56 +0000
+Message-ID: <83726.patch.680d4ceaa226@nixpkgs.nixlore.dev>
+In-Reply-To: <83726@nixpkgs.nixlore.dev>
+References: <83726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83726/commits/680d4ceaa2264fd442c86a7a9d8e1c5520c8742b
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-backport https://github.com/NixOS/nixpkgs/pull/82776 and https://github.com/NixOS/nixpkgs/pull/82784
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit dc434b0704400d80fe4657a7be797418450b9430)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83726
-base-commit: 4b5e5fce5a0fdb70475d9d95b17a0ee2ef89ca7b
+ nixos/doc/manual/release-notes/rl-2003.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
+index d5317da1e88d..d9932fbfc904 100644
+--- a/nixos/doc/manual/release-notes/rl-2003.xml
++++ b/nixos/doc/manual/release-notes/rl-2003.xml
+@@ -485,7 +485,7 @@ services.xserver.displayManager.defaultSession = "xfce+icewm";
+    <listitem>
+     <para>
+       The <literal>buildRustCrate</literal> infrastructure now produces <literal>lib</literal> outputs in addition to the <literal>out</literal> output.
+-      This has led to drastically reduced closed sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
++      This has led to drastically reduced closure sizes for some rust crates since development dependencies are now in the <literal>lib</literal> output.
+     </para>
+     </listitem>
+    <listitem>
