@@ -1,31 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Python packages set updates
-Date: Sun, 29 Mar 2020 12:02:55 +0000
-Message-ID: <83676@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python3Packages.ipython: 7.12.0 -> 7.13.0
+Date: Sun, 29 Mar 2020 12:02:56 +0000
+Message-ID: <83676.patch.914fb13648cc@nixpkgs.nixlore.dev>
+In-Reply-To: <83676@nixpkgs.nixlore.dev>
+References: <83676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676/commits/914fb13648ccf8ddf308178d3cb6378334ac195e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83676
-base-commit: dabf3f8a0b8a37f2351a3317f22b3701c9fb4262
+ pkgs/development/python-modules/ipython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index fe89691431cb..9d6624a7df4f 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -22,12 +22,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "ipython";
+-  version = "7.12.0";
++  version = "7.13.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "d9459e7237e2e5858738ff9c3e26504b79899b58a6d49e574d352493d80684c6";
++    sha256 = "ca478e52ae1f88da0102360e57e528b92f3ae4316aabac80a2cd7f7ab2efb48a";
+   };
+ 
+   prePatch = lib.optionalString stdenv.isDarwin ''
