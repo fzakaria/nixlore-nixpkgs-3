@@ -1,77 +1,33 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "cw" <789@webuhu.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/61] kodi: add option for GBM backend
-Date: Sun, 29 Mar 2020 08:09:22 +0000
-Message-ID: <83657.patch.66f261dd755f@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/61] erlangR22: 22.1.7 -> 22.3
+Date: Sun, 29 Mar 2020 08:09:23 +0000
+Message-ID: <83657.patch.6785d34b9eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <83657@nixpkgs.nixlore.dev>
 References: <83657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/66f261dd755f7656be5176a8d2fe3ec2ee8084e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83657/commits/6785d34b9eb523e7effd27e93aa14c30e2b54806
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/default.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix          | 6 ++++++
- 2 files changed, 15 insertions(+)
+ pkgs/development/interpreters/erlang/R22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/default.nix b/pkgs/applications/video/kodi/default.nix
-index 875ef8d52ddb..fcb6ed4860ba 100644
---- a/pkgs/applications/video/kodi/default.nix
-+++ b/pkgs/applications/video/kodi/default.nix
-@@ -31,6 +31,7 @@
- , vdpauSupport ? true, libvdpau ? null
- , useWayland ? false, wayland ? null, wayland-protocols ? null
- , waylandpp ?  null, libxkbcommon ? null
-+, useGbm ? false, mesa ? null, libinput ? null
- }:
+diff --git a/pkgs/development/interpreters/erlang/R22.nix b/pkgs/development/interpreters/erlang/R22.nix
+index 88fe21453a82..7596ad9e2f10 100644
+--- a/pkgs/development/interpreters/erlang/R22.nix
++++ b/pkgs/development/interpreters/erlang/R22.nix
+@@ -3,8 +3,8 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
+ mkDerivation {
+-  version = "22.1.7";
+-  sha256 = "18aqy2s8nqd82v4lzzxknrwjva8mv1y2hvai9cakz5nkyd3vwq62";
++  version = "22.3";
++  sha256 = "0srbyncgnr1kp0rrviq14ia3h795b3gk0iws5ishv6rphcq1rs27";
  
- assert dbusSupport  -> dbus != null;
-@@ -185,6 +186,11 @@ in stdenv.mkDerivation {
-       wayland waylandpp
-       # Not sure why ".dev" is needed here, but CMake doesn't find libxkbcommon otherwise
-       libxkbcommon.dev
-+    ]
-+    ++ lib.optional useGbm [
-+      libxkbcommon.dev
-+      mesa.dev
-+      libinput.dev
-     ];
- 
-     nativeBuildInputs = [
-@@ -207,6 +213,9 @@ in stdenv.mkDerivation {
-     ] ++ lib.optional useWayland [
-       "-DCORE_PLATFORM_NAME=wayland"
-       "-DWAYLAND_RENDER_SYSTEM=gl"
-+    ] ++ lib.optional useGbm [
-+      "-DCORE_PLATFORM_NAME=gbm"
-+      "-DGBM_RENDER_SYSTEM=gles"
-     ];
- 
-     enableParallelBuilding = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 274445df94eb..6d393f1af9ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22675,6 +22675,8 @@ in
- 
-   kodiPlainWayland = callPackage ../applications/video/kodi { useWayland = true; };
- 
-+  kodiGBM = callPackage ../applications/video/kodi { useGbm = true; };
-+
-   kodiPlugins = recurseIntoAttrs (callPackage ../applications/video/kodi/plugins.nix {});
- 
-   kodi = wrapKodi {
-@@ -22685,6 +22687,10 @@ in
-     kodi = kodiPlainWayland;
-   };
- 
-+  kodi-gbm = wrapKodi {
-+    kodi = kodiGBM;
-+  };
-+
-   kodi-cli = callPackage ../tools/misc/kodi-cli { };
- 
-   kodi-retroarch-advanced-launchers =
+   prePatch = ''
+     substituteInPlace make/configure.in --replace '`sw_vers -productVersion`' "''${MACOSX_DEPLOYMENT_TARGET:-10.12}"
