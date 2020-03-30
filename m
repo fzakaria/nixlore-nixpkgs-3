@@ -1,19 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] futhark: build and install manpages
-Date: Mon, 30 Mar 2020 01:08:03 +0000
-Message-ID: <83716.r383481417@nixpkgs.nixlore.dev>
-In-Reply-To: <83716@nixpkgs.nixlore.dev>
-References: <83716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xow: init at 0.4
+Date: Mon, 30 Mar 2020 01:10:15 +0000
+Message-ID: <83732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83716#pullrequestreview-383481417
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83732
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I left a few comments above with small changes to make, although I haven't actually tested that they work.  If you merge them in, please test that they all actually do what they appear to do.
+Taking over from #76185 .
 
-Also, please rebase this on the `haskell-updates` branch and set the base branch to `haskell-updates` here on github.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83732
+base-commit: 3aa6dcf21e8e3a0eabe16e52522522a8b9f8bf0b
