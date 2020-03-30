@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
-Date: Mon, 30 Mar 2020 20:05:54 +0000
-Message-ID: <83793.c606217173@nixpkgs.nixlore.dev>
-In-Reply-To: <83793@nixpkgs.nixlore.dev>
-References: <83793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: make wrapGAppsHook work
+Date: Mon, 30 Mar 2020 20:09:59 +0000
+Message-ID: <83806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#issuecomment-606217173
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83806
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I am not sure that is a new problem: if you depend on an exe that link openssl, you shouldn't be getting that package's `dev` output anyways. If you really do depend on two libraries that use two different versions, that is already a potential problem---and a fundamental static linking headache all things Nixpkgs aside.
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/83699
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83806
+base-commit: 8b018a3fd4510a455b503debc3d4047ecb4779dd
