@@ -1,21 +1,17 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] babashka: 0.0.71 -> 0.0.78
-Date: Mon, 30 Mar 2020 19:56:38 +0000
-Message-ID: <83776.rc400455890@nixpkgs.nixlore.dev>
-In-Reply-To: <83776.patch.8d96da83da3c@nixpkgs.nixlore.dev>
-References: <83776@nixpkgs.nixlore.dev> <83776.patch.8d96da83da3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
+Date: Mon, 30 Mar 2020 20:03:12 +0000
+Message-ID: <83798.c606215597@nixpkgs.nixlore.dev>
+In-Reply-To: <83798@nixpkgs.nixlore.dev>
+References: <83798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83776#discussion_r400455890
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#issuecomment-606215597
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/babashka/default.nix b/pkgs/tools/misc/babashka/default.nix
-> @@ -0,0 +1,57 @@
-> +{ stdenv, fetchcurl, lib, graalvm8 }:
+After reading #83008 it looks like what we really need is rate-limiting (maybe that is also the reason why I had to implement the exponential backoff in the first place). But this can already help, so I think we can merge this now.
 
-```suggestion
-{ stdenv, fetchurl, lib, graalvm8 }:
-```
+Better to wait for ofBorg though. I'm not sure what the current issue is (seems like master is broken). Ping me again tomorrow if I haven't merged by then.
