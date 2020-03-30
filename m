@@ -1,31 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-script: 2015-09-22 -> 2020-03-23
-Date: Mon, 30 Mar 2020 21:18:29 +0000
-Message-ID: <83812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-script: 2015-09-22 -> 2020-03-23
+Date: Mon, 30 Mar 2020 21:18:30 +0000
+Message-ID: <83812.patch.566ace6698e3@nixpkgs.nixlore.dev>
+In-Reply-To: <83812@nixpkgs.nixlore.dev>
+References: <83812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83812/commits/566ace6698e31e6071685c794bf70f16e867feb8
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A long-waited update
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox))
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution of all binary files
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83812
-base-commit: 2f8795d32a95e0cb1f38959c87d265241772a3cd
+ pkgs/tools/nix/nix-script/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/nix/nix-script/default.nix b/pkgs/tools/nix/nix-script/default.nix
+index d69b5943123c..dec5993f1b27 100644
+--- a/pkgs/tools/nix/nix-script/default.nix
++++ b/pkgs/tools/nix/nix-script/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "nix-script";
+-  version = "2015-09-22";
++  version = "2020-03-23";
+ 
+   src  = fetchFromGitHub {
+     owner  = "bennofs";
+     repo   = "nix-script";
+-    rev    = "83064dc557b642f6748d4f2372b2c88b2a82c4e7";
+-    sha256 = "0iwclyd2zz8lv012yghfr4696kdnsq6xvc91wv00jpwk2c09xl7a";
++    rev    = "7706b45429ff22c35bab575734feb2926bf8840b";
++    sha256 = "0yiqljamcj9x8z801bwj7r30sskrwv4rm6sdf39j83jqql1fyq7y";
+   };
+ 
+   buildInputs  = [
