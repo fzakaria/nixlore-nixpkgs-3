@@ -1,33 +1,37 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: make wrapGAppsHook work
-Date: Mon, 30 Mar 2020 20:09:59 +0000
-Message-ID: <83806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: make wrapGAppsHook work
+Date: Mon, 30 Mar 2020 20:10:00 +0000
+Message-ID: <83806.patch.4665e31ffd98@nixpkgs.nixlore.dev>
+In-Reply-To: <83806@nixpkgs.nixlore.dev>
+References: <83806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83806/commits/4665e31ffd98d9e90dd58d2dd90beda02d6fa1b2
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/83699
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83806
-base-commit: 8b018a3fd4510a455b503debc3d4047ecb4779dd
+ pkgs/applications/office/zotero/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index 54530cb8dce0..8a27dcd3c9fc 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -42,10 +42,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1abkwxdi154hnry8nsvxbklvbsnvd7cs2as0041h2kbiz824pv31";
+   };
+ 
+-  buildInputs= [ wrapGAppsHook gsettings-desktop-schemas gtk3 gnome3.adwaita-icon-theme dconf ];
+-
+-  phases = [ "unpackPhase" "patchPhase" "installPhase" "fixupPhase" ];
++  nativeBuildInputs = [ wrapGAppsHook ];
++  buildInputs= [ gsettings-desktop-schemas glib gtk3 gnome3.adwaita-icon-theme dconf ];
+ 
++  dontConfigure = true;
++  dontBuild = true;
+   dontStrip = true;
+   dontPatchELF = true;
+ 
