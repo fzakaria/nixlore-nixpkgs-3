@@ -1,28 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subunit: fix build and add tests
-Date: Mon, 30 Mar 2020 23:29:13 +0000
-Message-ID: <83813.c606305320@nixpkgs.nixlore.dev>
-In-Reply-To: <83813@nixpkgs.nixlore.dev>
-References: <83813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Rework iso boot: Use only grub2 and make it easer to add boot menu items
+Date: Mon, 30 Mar 2020 23:29:20 +0000
+Message-ID: <83585.rc400554879@nixpkgs.nixlore.dev>
+In-Reply-To: <83585.patch.0d0cc1c2911a@nixpkgs.nixlore.dev>
+References: <83585@nixpkgs.nixlore.dev> <83585.patch.0d0cc1c2911a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83813#issuecomment-606305320
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83585#discussion_r400554879
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there were all previously broken:
-```
-https://github.com/NixOS/nixpkgs/pull/83813
-13 package marked as broken and skipped:
-python27Packages.jenkinsapi python27Packages.pyunbound python27Packages.suds python27Packages.zerobin python37Packages.jenkinsapi python37Packages.mozcrash python37Packages.mozdevice python37Packages.pyunbound python38Packages.jenkinsapi python38Packages.mozcrash python38Packages.mozdevice python38Packages.pyalgotrade python38Packages.pyunbound
+> diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
+> @@ -115,16 +193,17 @@ xorriso="xorriso
+> [...]
+> -    else
+> -        isohybrid $out/iso/$isoName
+> -    fi
+> -fi
+> +#if test -n "$usbBootable"; then
+> +#    echo "Making image hybrid..."
+> +#    if test -n "$efiBootable"; then
+> +#        isohybrid --uefi $out/iso/$isoName
 
-2 package failed to build:
-ape python37Packages.sunpy
-
-56 package built:
-buildbot buildbot-full buildbot-ui home-assistant home-assistant-cli jenkins-job-builder lexicon python27Packages.favicon python27Packages.fitbit python27Packages.geoip2 python27Packages.jenkins-job-builder python27Packages.mox3 python27Packages.packet-python python27Packages.python-jenkins python27Packages.requests-mock python27Packages.rxv python27Packages.sopel python27Packages.sqlalchemy_migrate python27Packages.subunit python27Packages.testrepository python27Packages.zeep python37Packages.denonavr python37Packages.favicon python37Packages.fitbit python37Packages.geoip2 python37Packages.mox3 python37Packages.packet-python python37Packages.pyairvisual python37Packages.python-jenkins python37Packages.requests-mock python37Packages.rxv python37Packages.sopel python37Packages.sqlalchemy_migrate python37Packages.subunit python37Packages.testrepository python37Packages.zeep python38Packages.buildbot python38Packages.buildbot-full python38Packages.buildbot-ui python38Packages.denonavr python38Packages.favicon python38Packages.fitbit python38Packages.geoip2 python38Packages.jenkins-job-builder python38Packages.mox3 python38Packages.packet-python python38Packages.pyairvisual python38Packages.python-jenkins python38Packages.requests-mock python38Packages.rxv python38Packages.sopel python38Packages.sqlalchemy_migrate python38Packages.subunit python38Packages.testrepository pytrainer streamlink
-```
-
-going to merge in 24hrs if there's no objections
+This may or may not be relevant
