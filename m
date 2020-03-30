@@ -1,64 +1,36 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hcxdumptool: init at 6.0.5
-Date: Mon, 30 Mar 2020 02:50:34 +0000
-Message-ID: <83738.patch.385939383cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <83738@nixpkgs.nixlore.dev>
-References: <83738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyrit: init at 2019-12-13
+Date: Mon, 30 Mar 2020 02:53:51 +0000
+Message-ID: <83739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83738/commits/385939383cdbd4c14dcfc3269898cadff34173a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83739
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/hcxdumptool/default.nix | 25 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/security/hcxdumptool/default.nix
+###### Motivation for this change
+This package is used by `wifite2`. I intend to update the `wifite2` package after this and `hcxdumptool` are included in nixpkgs.
 
-diff --git a/pkgs/tools/security/hcxdumptool/default.nix b/pkgs/tools/security/hcxdumptool/default.nix
-new file mode 100644
-index 000000000000..f1c2cee9f3a6
---- /dev/null
-+++ b/pkgs/tools/security/hcxdumptool/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, lib, fetchFromGitHub, openssl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "hxcdumptool";
-+  version = "6.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ZerBea";
-+    repo = "hcxdumptool";
-+    rev = version;
-+    sha256 = "0rh19lblz8wp8q2x123nlwvxq1pjq9zw12w18z83v2l2knjbc524";
-+  };
-+
-+  buildInputs = [ openssl ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/ZerBea/hcxdumptool";
-+    description = "Small tool to capture packets from wlan devices";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ danielfullmer ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 881fd257e5c9..00a9f9cd4c0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4029,6 +4029,8 @@ in
- 
-   hcxtools = callPackage ../tools/security/hcxtools { };
- 
-+  hcxdumptool = callPackage ../tools/security/hcxdumptool { };
-+
-   hdapsd = callPackage ../os-specific/linux/hdapsd { };
- 
-   hdaps-gl = callPackage ../tools/misc/hdaps-gl { };
+I've tested the opencl support works with nvidia by running `pyrit benchmark`, after setting `use_OpenCL = true` in `~/.pyrit/config`.
+
+CC @Lassulus
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83739
+base-commit: 570e3edc8519c666b74a5ca469e1dd286902691d
