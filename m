@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ejabberd: 20.01 -> 20.03
-Date: Mon, 30 Mar 2020 09:06:07 +0000
-Message-ID: <82922.merged.1585559167@nixpkgs.nixlore.dev>
-In-Reply-To: <82922@nixpkgs.nixlore.dev>
-References: <82922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
+Date: Mon, 30 Mar 2020 09:08:17 +0000
+Message-ID: <82634.rc400037070@nixpkgs.nixlore.dev>
+In-Reply-To: <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
+References: <82634@nixpkgs.nixlore.dev> <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r400037070
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b2290dc2c31883bd6e2d72260241231971fec6f.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -4,11 +4,12 @@
+> [...]
+>  , pname ? "kicad"
+> +, stable ? true
+>  , oceSupport ? false, opencascade
+>  , withOCCT ? true, opencascade-occt
+>  , ngspiceSupport ? true, libngspice
+>  , scriptingSupport ? true, swig, python3, python3Packages
+> -, debug ? false, valgrind
+> +, debug ? (!stable), valgrind
+
+We usually don't build debug symbols on hydra. One can do though in an override.
