@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml: 1.2020.2 -> 1.2020.5
-Date: Mon, 30 Mar 2020 10:37:31 +0000
-Message-ID: <83764.patch.0074ae743d79@nixpkgs.nixlore.dev>
-In-Reply-To: <83764@nixpkgs.nixlore.dev>
-References: <83764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/mysql: add test mariadb with tokudb plugin
+Date: Mon, 30 Mar 2020 10:40:40 +0000
+Message-ID: <83765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83764/commits/0074ae743d79a7e0a3057271b66e8ff7ed4ac363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83765
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add test mariadb with tokudb plugin
 
-diff --git a/pkgs/tools/misc/plantuml/default.nix b/pkgs/tools/misc/plantuml/default.nix
-index 0e9df5350f90..fec1bee160f9 100644
---- a/pkgs/tools/misc/plantuml/default.nix
-+++ b/pkgs/tools/misc/plantuml/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, makeWrapper, jre, graphviz }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2020.2";
-+  version = "1.2020.5";
-   pname = "plantuml";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/plantuml/${version}/plantuml.${version}.jar";
--    sha256 = "1wvlhy76h1bxwjj8r48ixypch1bj9m9721rbawayj8v0hpyr1an4";
-+    sha256 = "1cn1bjah9qvhh3hixa92v804crkgz69mg30k8229a551x3alykhd";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+cc @flokli @aanderse
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83765
+base-commit: d82ed8bfd7b1c80bd26dcb57ef8454c62aed272a
