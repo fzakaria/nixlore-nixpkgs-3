@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-kitty-navigator: init at 2019-11-04
-Date: Sat, 28 Mar 2020 11:38:17 +0000
-Message-ID: <79193.merged.1585395497@nixpkgs.nixlore.dev>
-In-Reply-To: <79193@nixpkgs.nixlore.dev>
-References: <79193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifmetric: init at 0.3
+Date: Mon, 30 Mar 2020 22:11:07 +0000
+Message-ID: <79186.c606278158@nixpkgs.nixlore.dev>
+In-Reply-To: <79186@nixpkgs.nixlore.dev>
+References: <79186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79193
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79186#issuecomment-606278158
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f076eced648f0fc034746e28ec63c31634fb600a.
+@GrahamcOfBorg eval
