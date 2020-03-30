@@ -1,95 +1,44 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantata: make qtmultimedia and vlc optional
-Date: Mon, 30 Mar 2020 18:23:57 +0000
-Message-ID: <83799.patch.23f4ac9150e0@nixpkgs.nixlore.dev>
-In-Reply-To: <83799@nixpkgs.nixlore.dev>
-References: <83799@nixpkgs.nixlore.dev>
+Subject: acme module does not renew certificates obtained from the staging server
+Date: Mon, 30 Mar 2020 18:36:11 +0000
+Message-ID: <83800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83799/commits/23f4ac9150e0810de4ace1d82bcd27cd3d13c635
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83800
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream defaults vlc to off. Its only purpose is as an alternative to
-QtMultimedia for "MPD HTTP stream playback" [1]. Similarly, provide a
-toggle for qtmultimedia, in case somebody wants to disable HTTP stream
-playback.
+**Describe the bug**
 
-[1] https://github.com/CDrummond/cantata/blob/efa907c8e03d052718f14834eb968da86d1c34d8/CMakeLists.txt#L51
+1. I prepared myself to add a vhost, so I set `security.acme.production=false`
+2. Well, it has been removed, so I set `security.acme.server= "https://acme-staging-v02.api.letsencrypt.org/directory"` as recommended in the error message.
+3. added my vhost, rebuilt
+4. removed the line added in 2
+5. rebuilt. All vhosts (even preexisting ones!) now serve invalid certificates obtained from the staging server.
+
+Expected: a new, valid certificate is requested for hosts where only an invalid staging certificated is available.
+
+I had already done a similar procedure at least once in the past, and I don't remember noticing this behavior at the time. So I think it may be a regression. Otherwise, one could classify this as a request for enhancement instead of a bug report.
+
+**Metadata**
+ - system: `"x86_64-linux"`                                                                      
+ - host os: `Linux 5.5.13, NixOS, 20.03beta874.b0c285807d6 (Markhor)`                            
+ - multi-user?: `yes`                                                                            
+ - sandbox: `yes`                                                                                
+ - version: `nix-env (Nix) 2.3.2`                                                                
+ - channels(root): `"nixos-20.03beta874.b0c285807d6, nixos-unstable-20.09pre217446.ddf87fb1baf"` 
+ - channels(symphorien): `"home-manager-19.09"`                                                  
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`                                 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: security.acme
+```
+
 ---
- pkgs/applications/audio/cantata/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/audio/cantata/default.nix b/pkgs/applications/audio/cantata/default.nix
-index cd1783ff6853..799cefc78193 100644
---- a/pkgs/applications/audio/cantata/default.nix
-+++ b/pkgs/applications/audio/cantata/default.nix
-@@ -1,5 +1,5 @@
--{ mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig, vlc
--, qtbase, qtmultimedia, qtsvg, qttools
-+{ mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
-+, qtbase, qtsvg, qttools
- 
- # Cantata doesn't build with cdparanoia enabled so we disable that
- # default for now until I (or someone else) figure it out.
-@@ -9,12 +9,14 @@
- , withMusicbrainz ? false, libmusicbrainz5
- 
- , withTaglib ? true, taglib, taglib_extras
-+, withHttpStream ? true, qtmultimedia
- , withReplaygain ? true, ffmpeg, speex, mpg123
- , withMtp ? true, libmtp
- , withOnlineServices ? true
- , withDevices ? true, udisks2
- , withDynamic ? true
- , withHttpServer ? true
-+, withLibVlc ? false, vlc
- , withStreams ? true
- }:
- 
-@@ -26,6 +28,7 @@ assert withMtp -> withTaglib;
- assert withMusicbrainz -> withCdda && withTaglib;
- assert withOnlineServices -> withTaglib;
- assert withReplaygain -> withTaglib;
-+assert withLibVlc -> withHttpStream;
- 
- let
-   version = "2.4.1";
-@@ -45,15 +48,17 @@ in mkDerivation {
-     sha256 = "0ix7xp352bziwz31mw79y7wxxmdn6060p8ry2px243ni1lz1qx1c";
-   };
- 
--  buildInputs = [ vlc qtbase qtmultimedia qtsvg ]
-+  buildInputs = [ qtbase qtsvg ]
-     ++ lib.optionals withTaglib [ taglib taglib_extras ]
-     ++ lib.optionals withReplaygain [ ffmpeg speex mpg123 ]
-+    ++ lib.optional  withHttpStream qtmultimedia
-     ++ lib.optional  withCdda cdparanoia
-     ++ lib.optional  withCddb libcddb
-     ++ lib.optional  withLame lame
-     ++ lib.optional  withMtp libmtp
-     ++ lib.optional  withMusicbrainz libmusicbrainz5
--    ++ lib.optional  withUdisks udisks2;
-+    ++ lib.optional  withUdisks udisks2
-+    ++ lib.optional  withLibVlc vlc;
- 
-   nativeBuildInputs = [ cmake pkgconfig qttools ];
- 
-@@ -62,6 +67,7 @@ in mkDerivation {
-   cmakeFlags = lib.flatten [
-     (fstats withTaglib        [ "TAGLIB" "TAGLIB_EXTRAS" ])
-     (fstats withReplaygain    [ "FFMPEG" "MPG123" "SPEEXDSP" ])
-+    (fstat withHttpStream     "HTTP_STREAM_PLAYBACK")
-     (fstat withCdda           "CDPARANOIA")
-     (fstat withCddb           "CDDB")
-     (fstat withLame           "LAME")
-@@ -71,6 +77,7 @@ in mkDerivation {
-     (fstat withDynamic        "DYNAMIC")
-     (fstat withDevices        "DEVICES_SUPPORT")
-     (fstat withHttpServer     "HTTP_SERVER")
-+    (fstat withLibVlc         "LIBVLC")
-     (fstat withStreams        "STREAMS")
-     (fstat withUdisks         "UDISKS2")
-     "-DENABLE_HTTPS_SUPPORT=ON"
+GitHub: https://github.com/NixOS/nixpkgs/issues/83800
