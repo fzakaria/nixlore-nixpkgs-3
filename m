@@ -1,34 +1,83 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.subunit: fix build and add tests
-Date: Mon, 30 Mar 2020 22:00:33 +0000
-Message-ID: <83813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.subunit: fix build and add tests
+Date: Mon, 30 Mar 2020 22:00:34 +0000
+Message-ID: <83813.patch.c178d41b86aa@nixpkgs.nixlore.dev>
+In-Reply-To: <83813@nixpkgs.nixlore.dev>
+References: <83813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83813/commits/c178d41b86aa670b5740297e8fcfff08543a7d18
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was broken
-
-did a fair amount of clean up as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83813
-base-commit: ec15aeb12f0304465ce8e69fc92ea609b70e89d6
+ .../python-modules/subunit/default.nix        | 33 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  4 ++-
+ 2 files changed, 25 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/subunit/default.nix b/pkgs/development/python-modules/subunit/default.nix
+index eeef94e6c765..f46226891877 100644
+--- a/pkgs/development/python-modules/subunit/default.nix
++++ b/pkgs/development/python-modules/subunit/default.nix
+@@ -1,22 +1,33 @@
+ { buildPythonPackage
+-, pkgs
+-, testtools
++# pkgs dependencies
++, check
++, cppunit
++, pkg-config
++, subunit
++
++# python dependencies
++, fixtures
++, hypothesis
++, pytest
+ , testscenarios
++, testtools
+ }:
+ 
+ buildPythonPackage {
+-  name = pkgs.subunit.name;
+-  src = pkgs.subunit.src;
++  inherit (subunit) name src meta;
+ 
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ check cppunit ];
+   propagatedBuildInputs = [ testtools ];
+-  checkInputs = [ testscenarios ];
+-  nativeBuildInputs = [ pkgs.pkgconfig ];
+-  buildInputs = [ pkgs.check pkgs.cppunit ];
+ 
+-  patchPhase = ''
+-    sed -i 's/version=VERSION/version="${pkgs.subunit.version}"/' setup.py
++  checkInputs = [ testscenarios hypothesis fixtures pytest ];
++  # ignore tests which call shell code, or call methods which haven't been implemented
++  checkPhase = ''
++    pytest python/subunit \
++      --ignore=python/subunit/tests/test_{output_filter,test_protocol{,2}}.py
+   '';
+ 
+-  meta = pkgs.subunit.meta;
+-
++  patchPhase = ''
++    sed -i 's/version=VERSION/version="${subunit.version}"/' setup.py
++  '';
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 74003cde6e5b..ef46edc70b4d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6158,7 +6158,9 @@ in {
+ 
+   subdownloader = callPackage ../development/python-modules/subdownloader { };
+ 
+-  subunit = callPackage ../development/python-modules/subunit { };
++  subunit = callPackage ../development/python-modules/subunit {
++    inherit (pkgs) subunit pkg-config cppunit check;
++  };
+ 
+   sure = callPackage ../development/python-modules/sure { };
+ 
