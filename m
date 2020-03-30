@@ -1,15 +1,15 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: teamviewer 14 shows black screen for incoming connections
-Date: Sun, 29 Mar 2020 18:12:05 +0000
-Message-ID: <61712.closed.1585505525@nixpkgs.nixlore.dev>
-In-Reply-To: <61712@nixpkgs.nixlore.dev>
-References: <61712@nixpkgs.nixlore.dev>
+Subject: Re: Firefox 67 prefers-color-scheme does not match chosen theme
+Date: Mon, 30 Mar 2020 20:39:55 +0000
+Message-ID: <61965.c606237006@nixpkgs.nixlore.dev>
+In-Reply-To: <61965@nixpkgs.nixlore.dev>
+References: <61965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61712
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61965#issuecomment-606237006
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@andrewrk Can this be closed?
