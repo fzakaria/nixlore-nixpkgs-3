@@ -1,32 +1,53 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Vim-plugins: add vim-rainbow
-Date: Mon, 30 Mar 2020 09:41:03 +0000
-Message-ID: <83762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim-plugins: add frazrepo/vim-rainbow
+Date: Mon, 30 Mar 2020 09:41:04 +0000
+Message-ID: <83762.patch.8af63fab6cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <83762@nixpkgs.nixlore.dev>
+References: <83762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83762/commits/8af63fab6cb42f08f52bbe360537f691d99380bf
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add widely used plugin
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83762
-base-commit: 19fb719cd52dba4d34042c7ba099478d1bde70ec
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index cc89e861b8a1..4b6d9e9a9ea9 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -5151,6 +5151,17 @@ let
+     };
+   };
+ 
++    vim-rainbow = buildVimPluginFrom2Nix {
++    pname = "vim-rainbow";
++    version = "2019-01-13";
++    src = fetchFromGitHub {
++      owner = "frazrepo";
++      repo = "vim-rainbow";
++      rev = "a6c7fd5a2b0193b5dbd03f62ad820b521dea3290";
++      sha256 = "1cwgmh7h3gy69ig5s39mwxipgv6p6bvz38acb022h9apsq2bf5nf";
++    };
++  };
++
+   vim-repeat = buildVimPluginFrom2Nix {
+     pname = "vim-repeat";
+     version = "2019-11-13";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 1d84a86f847f..239a49686195 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -103,6 +103,7 @@ fenetikm/falcon
+ fisadev/vim-isort
+ flazz/vim-colorschemes
+ floobits/floobits-neovim
++frazrepo/vim-rainbow
+ freitass/todo.txt-vim
+ frigoeu/psc-ide-vim
+ fsharp/vim-fsharp
