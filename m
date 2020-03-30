@@ -1,25 +1,20 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] pythonPackages.nevergrad: init at 0.3.2
-Date: Mon, 30 Mar 2020 13:19:14 +0000
-Message-ID: <80424.c605993837@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2020 13:47:24 +0000
+Message-ID: <80424.c606009724@nixpkgs.nixlore.dev>
 In-Reply-To: <80424@nixpkgs.nixlore.dev>
 References: <80424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80424#issuecomment-605993837
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80424#issuecomment-606009724
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is a new release of `nevergrad` (0.4.0) so I tried to package it but it now depends on a pre-built binary package (fcmaes) and I don't know how to package that correctly.
-> So I'm afraid I have to give up with this package.
+Thanks for the help.
+I tried `nix-build` too but that didn't reproduce the problem either (the tests passed).
 
-Re ``fcmaes``: I took a brief glance at it [GitHub link](https://github.com/dietmarwo/fast-cma-es). You could either package it straight from github (which is a bit harder with installation, see below), or pull it from pypi via ``fetchPypi`` (probably easier, looks like it has the pre-built C++ libraries included).
-
-If you choose to install from GitHub, I would just use a regular python package, with the following additions:
-* to ``buildInputs/nativeBuildInputs``: add ``cmake``.
-* to ``preBuild``: run the ``install.sh`` script in ``./_fcmaes``
-* set ``dontUseCmakeConfigure = true`` at top level of nix script.
-
-I think that should cover it from a quick glance.
+I tried to package fcmaes a few days ago and asked for help here : https://discourse.nixos.org/t/build-a-python-package-which-uses-a-c-library/6097/2
+It looks like the pre-built lib need to be patched for mkl but I'm not sure how to do that.
+Btw, I've just noticed the project seems to include the source code of the lib, so maybe we can build it ourself. I'll try to do that.
