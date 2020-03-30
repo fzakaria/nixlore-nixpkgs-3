@@ -1,29 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
-Date: Mon, 30 Mar 2020 17:55:37 +0000
-Message-ID: <83793.rc400384238@nixpkgs.nixlore.dev>
-In-Reply-To: <83793.patch.7aacf5f93aec@nixpkgs.nixlore.dev>
-References: <83793@nixpkgs.nixlore.dev> <83793.patch.7aacf5f93aec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Feature/xonotic module
+Date: Mon, 30 Mar 2020 17:55:40 +0000
+Message-ID: <83761.rc400384279@nixpkgs.nixlore.dev>
+In-Reply-To: <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
+References: <83761@nixpkgs.nixlore.dev> <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#discussion_r400384238
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83761#discussion_r400384279
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-> @@ -31,7 +31,19 @@ self: super: let
+> diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +    mkDerivation = args: stdenv.mkDerivation (args // {
-> +      outputs = if stdenv?outputs then
-> +        stdenv.outputs ++ optional (!(any (x: x=="dev") stdenv.outputs)) "dev"
-> +      else [ "out" "dev" ];
-> +    });
-> +  };
-> +
-> +  staticAdapters = [ makeStaticLibraries addDevOutput addDevOutput ]
+> +        default = "";
+> +      };
+> +    };
+> +  });
+> +in {
+> +  options = {
+> +    services.xonotic = {
+> +      enable = mkEnableOption "Xonotic servers";
 
-```suggestion
-  staticAdapters = [ makeStaticLibraries propagateBuildInputs addDevOutput ]
-```
+Can't you just check if cfg.servers != {}?
