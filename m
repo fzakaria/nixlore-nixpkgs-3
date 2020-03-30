@@ -1,32 +1,101 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "Skyfold" <Skyfold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krita: disable parallel building #35359
-Date: Mon, 30 Mar 2020 14:56:25 +0000
-Message-ID: <83782.patch.321bc323a2a2@nixpkgs.nixlore.dev>
-In-Reply-To: <83782@nixpkgs.nixlore.dev>
-References: <83782@nixpkgs.nixlore.dev>
+Subject: nixos-20.03 pkgs.haskellPackages.shellFor missing hoogle
+Date: Mon, 30 Mar 2020 14:58:27 +0000
+Message-ID: <83783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83782/commits/321bc323a2a278fab59fa24e7dbc5cc1f609482c
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83783
+X-GitHub-Login: Skyfold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+**Describe the bug**
 
-diff --git a/pkgs/applications/graphics/krita/default.nix b/pkgs/applications/graphics/krita/default.nix
-index 3cc4834d756e..9704476e73f7 100644
---- a/pkgs/applications/graphics/krita/default.nix
-+++ b/pkgs/applications/graphics/krita/default.nix
-@@ -17,6 +17,9 @@ mkDerivation rec {
-     sha256 = "1sx4j4brk71bas3cpqzk4bd8bknyl3x4fdg5pv4r7pcfd3vpq2vy";
-   };
- 
-+  # *somtimes* fails with can't find ui_manager.h, also see https://github.com/NixOS/nixpkgs/issues/35359
-+  enableParallelBuilding = false;
-+
-   nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip makeWrapper ];
- 
-   buildInputs = [
+The Haskell packages `shellFor` function should provide a `hoogle` executable with a database filled with the specified packages when `withHoogle = true;`. However, for the latest commit on `nixos-20.03` the `hoogle` executable is missing. For both `nixos-19.09` and `nixos-unstable` `shellFor` provides the `hoogle` executable.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+1. save this as `nixos-20.03.nix`, then call `nix-shell --pure nixos-20.03.nix`
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+
+  nixpkgs-src = pkgs.fetchFromGitHub {
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "b0c285807d6a9f1b7562ec417c24fa1a30ecc31a";
+    sha256 = "0waapr7aqz0h1fy1fqlx981ygllh91qx9sz1l2j2h59s46cdircl";
+  };
+  nixpkgs = import nixpkgs-src {};
+
+  shell = nixpkgs.haskellPackages.shellFor {
+    packages = ps: [ ps.rio ];
+    buildInputs = [ nixpkgs.haskellPackages.cabal-install ];
+    withHoogle = true;
+  };
+
+in
+  shell
+```
+2. Type `hoogle` in the resulting shell and see "command not found"
+
+**Expected behavior**
+
+I would expect `shellFor` to add `hoogle` to your path when `withHoogle = true;`. Here is the same setup as above, but using `nixos-19.09`. Load this in `nix-shell --pure` and you will get `hoogle`:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+
+  nixpkgs-src = pkgs.fetchFromGitHub {
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "c7363c2b97e0e4eb127e6a32b3207cc00eac3409";
+    sha256 = "1cn175ghzg5nzchxzcmdbwj6143q0q7am1gqdpypjdbcdkpghrqp";
+  };
+  nixpkgs = import nixpkgs-src {};
+
+  shell = nixpkgs.haskellPackages.shellFor {
+    packages = ps: [ ps.rio ];
+    buildInputs = [ nixpkgs.haskellPackages.cabal-install ];
+    withHoogle = true;
+  };
+
+in
+  shell
+```
+This one is for `nixos-unstable`:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+
+  nixpkgs-src = pkgs.fetchFromGitHub {
+    owner = "NixOS";
+    repo = "nixpkgs";
+    rev = "ae6bdcc53584aaf20211ce1814bea97ece08a248";
+    sha256 = "0hjhznns1cxgl3hww2d5si6vhy36pnm53hms9h338v6r633dcy77";
+  };
+  nixpkgs = import nixpkgs-src {};
+
+  shell = nixpkgs.haskellPackages.shellFor {
+    packages = ps: [ ps.rio ];
+    buildInputs = [ nixpkgs.haskellPackages.cabal-install ];
+    withHoogle = true;
+  };
+
+in
+  shell
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - haskellPackages.shellFor
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83783
