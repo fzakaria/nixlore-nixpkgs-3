@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Mon, 30 Mar 2020 19:29:03 +0000
-Message-ID: <83788.rc400441001@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.patch.0a2759483a69@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.patch.0a2759483a69@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2020 19:29:26 +0000
+Message-ID: <83788.rc400441222@nixpkgs.nixlore.dev>
+In-Reply-To: <83788.rc400441001@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev> <83788.rc400441001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400441001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400441222
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    def __init__(self, allow_dirty: bool):
 > +        self.allow_dirty: bool = allow_dirty
 
-Why do we need to store this? Wouldn't it be easier to just check it right here?
+In general I think the class is not really necessary here.
