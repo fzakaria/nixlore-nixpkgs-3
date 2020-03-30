@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klayout: init at 0.26.2
-Date: Mon, 30 Mar 2020 00:20:42 +0000
-Message-ID: <73941.merged.1585527642@nixpkgs.nixlore.dev>
-In-Reply-To: <73941@nixpkgs.nixlore.dev>
-References: <73941@nixpkgs.nixlore.dev>
+Subject: Re: tensorflow-bin build fails
+Date: Mon, 30 Mar 2020 03:18:35 +0000
+Message-ID: <73703.c605760661@nixpkgs.nixlore.dev>
+In-Reply-To: <73703@nixpkgs.nixlore.dev>
+References: <73703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73941
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73703#issuecomment-605760661
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99a310e56693d27e4d9b411ff1b7efed7c00aaca.
+This is still broken now in the 20.03 branch, and an update has other side effects:
+py2 support is gone in the latest 1.15, also the naming scheme of the packages changed.
+There are also incompatible dependencies (gast==0.2.2, opt-einsum, ...?).
+Maybe the easiest fix is a private bundled downgraded tensorboard.
