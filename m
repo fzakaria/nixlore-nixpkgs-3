@@ -1,17 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.datadog: 0.34.1 -> 0.35.0
-Date: Mon, 30 Mar 2020 12:52:27 +0000
-Message-ID: <83773.c605980355@nixpkgs.nixlore.dev>
-In-Reply-To: <83773@nixpkgs.nixlore.dev>
-References: <83773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tui: 0.17.0 -> 0.17.1
+Date: Mon, 30 Mar 2020 12:59:32 +0000
+Message-ID: <83766.merged.1585573172@nixpkgs.nixlore.dev>
+In-Reply-To: <83766@nixpkgs.nixlore.dev>
+References: <83766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83773#issuecomment-605980355
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83766
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-
-(testing)
+Merged into master as 5f5570b31d42b590373f3330f28906b8deba4b2b.
