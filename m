@@ -1,45 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netcdf: 4.7.3 -> 4.7.4
-Date: Mon, 30 Mar 2020 06:28:09 +0000
-Message-ID: <83752.patch.e96fa035096c@nixpkgs.nixlore.dev>
-In-Reply-To: <83752@nixpkgs.nixlore.dev>
-References: <83752@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic: do not propagate builds with `nix-support/propagated-build-inputs`
+Date: Mon, 30 Mar 2020 06:31:10 +0000
+Message-ID: <83667.c605808892@nixpkgs.nixlore.dev>
+In-Reply-To: <83667@nixpkgs.nixlore.dev>
+References: <83667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83752/commits/e96fa035096cd84515d099d8ee6414a8e72fd619
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83667#issuecomment-605808892
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/netcdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>  The intension I always assumed was to have `dev` outputs everywhere, though I am not sure how well that works with all languages.
 
-diff --git a/pkgs/development/libraries/netcdf/default.nix b/pkgs/development/libraries/netcdf/default.nix
-index 1436fb021271..925cd7649e26 100644
---- a/pkgs/development/libraries/netcdf/default.nix
-+++ b/pkgs/development/libraries/netcdf/default.nix
-@@ -10,11 +10,11 @@ let
-   mpi = hdf5.mpi;
- in stdenv.mkDerivation rec {
-   pname = "netcdf";
--  version = "4.7.3";
-+  version = "4.7.4";
- 
-   src = fetchurl {
-     url = "https://www.unidata.ucar.edu/downloads/netcdf/ftp/${pname}-c-${version}.tar.gz";
--    sha256 = "12s4w2s96p51hlsa81lw92w56rdx8i3mk21pz2ydwcamw579z34f";
-+    sha256 = "1a2fpp15a2rl1m50gcvvzd9y6bavl6vjf9zzf63sz5gdmq06yiqf";
-   };
- 
-   postPatch = ''
-@@ -47,7 +47,7 @@ in stdenv.mkDerivation rec {
-   meta = {
-       description = "Libraries for the Unidata network Common Data Format";
-       platforms = stdenv.lib.platforms.unix;
--      homepage = https://www.unidata.ucar.edu/software/netcdf/;
-+      homepage = "https://www.unidata.ucar.edu/software/netcdf/";
-       license = {
-         url = https://www.unidata.ucar.edu/software/netcdf/docs/copyright.html;
-       };
+Python libraries that don't have any executables will loose their store references until the library is used in an environment. Not a big issue but it can cause unnecessary GC and fetching. Note we're not using `dev` yet for Python packages.
