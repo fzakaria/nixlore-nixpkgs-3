@@ -1,35 +1,142 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jadx: init at 1.1.0
-Date: Mon, 30 Mar 2020 03:53:29 +0000
-Message-ID: <83745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jadx: init at 1.1.0
+Date: Mon, 30 Mar 2020 03:53:30 +0000
+Message-ID: <83745.patch.3d7acfd07807@nixpkgs.nixlore.dev>
+In-Reply-To: <83745@nixpkgs.nixlore.dev>
+References: <83745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83745/commits/3d7acfd078071bdf8c2bc603786596b28a41129f
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-jadx is one of the most well known tools for Android reverse engineering.
-
-It's slightly annoying to package due to the use of Gradle. Most of the Gradle stuff in this package expression is copy-pasted from other Gradle users in nixpkgs (jd-gui mostly).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83745
-base-commit: 916aa568a220ef61dd4f66b8c59f6c67564f4b58
+ pkgs/tools/security/jadx/default.nix | 103 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/tools/security/jadx/default.nix
+
+diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
+new file mode 100644
+index 000000000000..961f1e6954a1
+--- /dev/null
++++ b/pkgs/tools/security/jadx/default.nix
+@@ -0,0 +1,103 @@
++{ stdenv, fetchFromGitHub, gradle, jdk, makeWrapper, perl }:
++
++let
++  pname = "jadx";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "skylot";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1dx3g0sm46qy57gggpg8bpmin5glzbxdbf0qzvha9r2dwh4mrwlg";
++  };
++
++  deps = stdenv.mkDerivation {
++    name = "${pname}-deps";
++    inherit src;
++
++    nativeBuildInputs = [ gradle jdk perl ];
++
++    buildPhase = ''
++      export GRADLE_USER_HOME=$(mktemp -d)
++      export JADX_VERSION=${version}
++      gradle --no-daemon jar
++    '';
++
++    # Mavenize dependency paths
++    # e.g. org.codehaus.groovy/groovy/2.4.0/{hash}/groovy-2.4.0.jar -> org/codehaus/groovy/groovy/2.4.0/groovy-2.4.0.jar
++    installPhase = ''
++      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
++        | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/$5" #e' \
++        | sh
++    '';
++
++    outputHashAlgo = "sha256";
++    outputHashMode = "recursive";
++    outputHash = "083r4hg6m9cxzm2m8nckf10awq8kh901v5i39r60x47xk5yw84ps";
++  };
++in stdenv.mkDerivation {
++  inherit pname version src;
++
++  nativeBuildInputs = [ gradle jdk makeWrapper ];
++
++  buildPhase = ''
++    # The installDist Gradle build phase tries to copy some dependency .jar
++    # files multiple times into the build directory. This ends up failing when
++    # the dependencies are read directly from the Nix store since they are not
++    # marked as chmod +w. To work around this, get a local copy of the
++    # dependency store, and give write permissions.
++    depsDir=$(mktemp -d)
++    cp -R ${deps}/* $depsDir
++    chmod -R u+w $depsDir
++
++    gradleInit=$(mktemp)
++    cat >$gradleInit <<EOF
++      gradle.projectsLoaded {
++        rootProject.allprojects {
++          buildscript {
++            repositories {
++              clear()
++              maven { url '$depsDir' }
++            }
++          }
++          repositories {
++            clear()
++            maven { url '$depsDir' }
++          }
++        }
++      }
++
++      settingsEvaluated { settings ->
++        settings.pluginManagement {
++          repositories {
++            maven { url '$depsDir' }
++          }
++        }
++      }
++    EOF
++
++    export GRADLE_USER_HOME=$(mktemp -d)
++    export JADX_VERSION=${version}
++    gradle --offline --no-daemon --info --init-script $gradleInit pack
++  '';
++
++  installPhase = ''
++    mkdir $out $out/bin
++    cp -R build/jadx/lib $out
++    for prog in jadx jadx-gui; do
++      cp build/jadx/bin/$prog $out/bin
++      wrapProgram $out/bin/$prog --set JAVA_HOME ${jdk.home}
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Dex to Java decompiler";
++    longDescription = ''
++      Command line and GUI tools for produce Java source code from Android Dex
++      and Apk files.
++    '';
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ad4bb9f8a97e..8bca4f6ab87a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4366,6 +4366,8 @@ in
+ 
+   jade = callPackage ../tools/text/sgml/jade { };
+ 
++  jadx = callPackage ../tools/security/jadx { };
++
+   jazzy = callPackage ../development/tools/jazzy { };
+ 
+   jc = with python3Packages; toPythonApplication jc;
