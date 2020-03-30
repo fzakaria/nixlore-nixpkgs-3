@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeolus: 0.9.7 -> 0.9.8
-Date: Mon, 30 Mar 2020 23:08:12 +0000
-Message-ID: <83666.r384294981@nixpkgs.nixlore.dev>
-In-Reply-To: <83666@nixpkgs.nixlore.dev>
-References: <83666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.datadog: 0.34.1 -> 0.35.0
+Date: Mon, 30 Mar 2020 23:08:21 +0000
+Message-ID: <83773.r384295048@nixpkgs.nixlore.dev>
+In-Reply-To: <83773@nixpkgs.nixlore.dev>
+References: <83773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83666#pullrequestreview-384294981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83773#pullrequestreview-384295048
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 83666 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- aeolus
+Result of nixpkgs-review pr 83773 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+- nixops  - nixopsUnstable  - nixops_1_6_1  - python27Packages.datadog  - python37Packages.datadog  - python38Packages.datadog
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
