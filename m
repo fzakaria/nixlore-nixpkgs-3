@@ -1,159 +1,172 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vimPlugins: automatically commit redirect updates
-Date: Mon, 30 Mar 2020 16:39:09 +0000
-Message-ID: <83788.patch.042c3dc356f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vimPlugins: update.py --add <plugin> argument
+Date: Mon, 30 Mar 2020 16:39:10 +0000
+Message-ID: <83788.patch.f1ae95f6d3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <83788@nixpkgs.nixlore.dev>
 References: <83788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788/commits/042c3dc356f24af8b6b87db1dbda335b4b0c535c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788/commits/f1ae95f6d3cbc55cea72fe2765105a6b998ec7db
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- When redirections are detected, rather than printing instructions,
-update.py now creates two commits -- one with the plugin updates and
-another with redirected plugin names updated to their new repos.
-- Added a --allow-dirty flag so that one can run ./update.py --commit
-with a dirty nixpkgs repository, which is necessary for development.
-I wouldn't mind removing this before merging if it's not in our flag
-budget but it's necessary scaffolding for now.
+- update.py's new --add argument replaces manual editing of
+vim-plugin-names for basic use cases.
 ---
- pkgs/misc/vim-plugins/update.py | 92 +++++++++++++++++++++------------
- 1 file changed, 58 insertions(+), 34 deletions(-)
+ doc/languages-frameworks/vim.section.md |  7 +---
+ pkgs/misc/vim-plugins/update.py         | 56 ++++++++++++++++---------
+ 2 files changed, 38 insertions(+), 25 deletions(-)
 
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 4272d1f59691..1d316cf350e5 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -261,12 +261,7 @@ deoplete-fish = super.deoplete-fish.overrideAttrs(old: {
+ 
+ Sometimes plugins require an override that must be changed when the plugin is updated. This can cause issues when Vim plugins are auto-updated but the associated override isn't updated. For these plugins, the override should be written so that it specifies all information required to install the plugin, and running `./update.py` doesn't change the derivation for the plugin. Manually updating the override is required to update these types of plugins. An example of such a plugin is `LanguageClient-neovim`.
+ 
+-To add a new plugin:
+-
+-  1. run `./update.py --commit`,
+-  2. add the new plugin to [vim-plugin-names](/pkgs/misc/vim-plugins/vim-plugin-names) and add overrides if required to [overrides.nix](/pkgs/misc/vim-plugins/overrides.nix),
+-  3. run `./update.py` again and create a commit named "vimPlugins.[name]: init at [version]" (where `name` and `version` can be found in [generated.nix](/pkgs/misc/vim-plugins/generated.nix)), and
+-  4. create a pull request.
++To add a new plugin, run `./update.py --commit --add "[owner]/[name]"`.
+ 
+ ## Important repositories
+ 
 diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index dda96816bb81..ef0b640dd4e7 100755
+index ef0b640dd4e7..0a08e4dac16e 100755
 --- a/pkgs/misc/vim-plugins/update.py
 +++ b/pkgs/misc/vim-plugins/update.py
-@@ -416,12 +416,7 @@ in lib.fix' (lib.extends overrides packages)
+@@ -38,6 +38,7 @@ NIXPKGS_PATH = ROOT.cwd().parents[2]
+ DEFAULT_IN = ROOT.joinpath("vim-plugin-names")
+ DEFAULT_OUT = ROOT.joinpath("generated.nix")
+ DEPRECATED = ROOT.joinpath("deprecated.json")
++OVERRIDES = ROOT.joinpath("overrides.nix")
+ 
+ import time
+ from functools import wraps
+@@ -127,7 +128,7 @@ class Repo:
+             new_owner, new_name = (
+                 urllib.parse.urlsplit(response_url).path.strip("/").split("/")[:2]
+             )
+-            end_line = "\n" if self.alias is None else f" as {self.alias}\n"
++            end_line = "\n" if self.alias == "" else f" as {self.alias}\n"
+             plugin_line = "{owner}/{name}" + end_line
+ 
+             old_plugin = plugin_line.format(owner=self.owner, name=self.name)
+@@ -280,17 +281,17 @@ def check_results(
+         sys.exit(1)
+ 
+ 
+-def parse_plugin_line(line: str) -> Tuple[str, str, Optional[str]]:
++def parse_plugin_line(line: str) -> Tuple[str, str, str]:
+     name, repo = line.split("/")
+     try:
+         repo, alias = repo.split(" as ")
+         return (name, repo, alias.strip())
+     except ValueError:
+         # no alias defined
+-        return (name, repo.strip(), None)
++        return (name, repo.strip(), "")
+ 
+ 
+-def load_plugin_spec(plugin_file: str) -> List[Tuple[str, str, Optional[str]]]:
++def load_plugin_spec(plugin_file: str) -> List[Tuple[str, str, str]]:
+     plugins = []
+     with open(plugin_file) as f:
+         for line in f:
+@@ -416,10 +417,12 @@ in lib.fix' (lib.extends overrides packages)
      print(f"updated {outfile}")
  
  
--def commit_changes(repo: git.Repo, *files: Path):
--    repo.index.add([str(f.resolve()) for f in files])
--    repo.index.commit("vimPlugins: Update")
--
--
--def rewrite_input(input_file: Path, output_file: Path, redirects: dict):
-+def rewrite_input(input_file: Path, redirects: dict):
+-def rewrite_input(input_file: Path, redirects: dict):
++def rewrite_input(input_file: Path, redirects: dict = None, append: Tuple = ()):
      with open(input_file, "r") as f:
          lines = f.readlines()
  
-@@ -442,19 +437,6 @@ def rewrite_input(input_file: Path, output_file: Path, redirects: dict):
-         with open(DEPRECATED, "w") as f:
-             json.dump(deprecations, f, indent=4, sort_keys=True)
++    lines.extend(append)
++
+     if redirects:
+         lines = [redirects.get(line, line) for line in lines]
  
--        print(
--            f"""\
--Redirects have been detected and {input_file} has been updated. Please take the
--following steps:
--    1. Run this script again so these changes will be reflected in the
--    generated expressions:
--            ./update.py
--    2. Commit {input_file} along with deprecations and generated expressions:
--            git add {output_file} {input_file} {DEPRECATED}
--            git commit -m "vimPlugins: Update redirects"
--        """
--        )
--
-     lines = sorted(lines, key=str.casefold)
- 
-     with open(input_file, "w") as f:
-@@ -496,25 +478,49 @@ def parse_args():
-         action="store_true",
-         help="Automatically commit updates",
+@@ -450,6 +453,14 @@ def parse_args():
+             f"By default from {DEFAULT_IN} to {DEFAULT_OUT}"
+         )
      )
 +    parser.add_argument(
-+        "--allow-dirty",
-+        dest="allow_dirty",
-+        action="store_true",
-+        help=(
-+            "Allow commit to continue even if state is unexpectedly dirty. "
-+            "This is only helpful when developing vimPlugins infrastructure."
-+        ),
++        "--add",
++        "-a",
++        dest="add_plugins",
++        default=[],
++        action="append",
++        help="Plugin to add to vimPlugins in the form owner/repo",
 +    )
+     parser.add_argument(
+         "--input-names",
+         "-i",
+@@ -500,17 +511,11 @@ class NixpkgsRepo:
+             raise Exception("Please stash changes before updating.")
  
-     return parser.parse_args()
- 
- 
--def get_nixpkgs_repo() -> git.Repo:
--    repo = git.Repo(NIXPKGS_PATH)
--    if repo.is_dirty():
--        raise Exception("Please stash your changes before updating.")
--    return repo
-+class NixpkgsRepo:
-+    def __init__(self, allow_dirty: bool):
-+        self.allow_dirty: bool = allow_dirty
-+        self.repo: git.Repo = git.Repo(NIXPKGS_PATH)
- 
-+        if self.is_unexpectedly_dirty():
-+            raise Exception("Please stash changes before updating.")
- 
--def main() -> None:
--    args = parse_args()
--    if args.commit:
--        nixpkgs_repo = get_nixpkgs_repo()
--    plugin_names = load_plugin_spec(args.input_file)
--    current_plugins = get_current_plugins()
--    cache = Cache(current_plugins)
-+    def commit(self, message: str, files: List[Path]) -> None:
-+        file_paths = [str(f.resolve()) for f in files]
-+        files_changed = False
-+        for f in self.repo.index.diff(None):
-+            if str(f) in file_paths:
-+                files_changed = True
-+                break
+     def commit(self, message: str, files: List[Path]) -> None:
+-        file_paths = [str(f.resolve()) for f in files]
+-        files_changed = False
+-        for f in self.repo.index.diff(None):
+-            if str(f) in file_paths:
+-                files_changed = True
+-                break
+-
+-        if files_changed:
+-            print(f'committing to nixpkgs "vimPlugins: {message}"')
+-            self.repo.index.add(file_paths)
+-            self.repo.index.commit(f"vimPlugins: {message}")
++        files_staged = self.repo.index.add([str(f.resolve()) for f in files])
 +
-+        if files_changed:
-+            print(f'committing to nixpkgs "vimPlugins: {message}"')
-+            self.repo.index.add(file_paths)
-+            self.repo.index.commit(f"vimPlugins: {message}")
-+            assert self.is_unexpectedly_dirty() is False
-+        else:
-+            print("no changes in working tree to commit")
-+
-+    def is_unexpectedly_dirty(self) -> bool:
-+        return self.repo.is_dirty() and not self.allow_dirty
++        if files_staged:
++            print(f'committing to nixpkgs "{message}"')
++            self.repo.index.commit(message)
+             assert self.is_unexpectedly_dirty() is False
+         else:
+             print("no changes in working tree to commit")
+@@ -538,6 +543,8 @@ def update_plugins(input_file: str, outfile: str, cache: Cache) -> Dict:
  
-+
-+def update_plugins(input_file: str, outfile: str, cache: Cache) -> Dict:
-+    plugin_names = load_plugin_spec(input_file)
-     prefetch_with_cache = functools.partial(prefetch, cache=cache)
- 
-     try:
-@@ -525,12 +531,30 @@ def main() -> None:
- 
-     plugins, redirects = check_results(results)
- 
--    generate_nix(plugins, args.outfile)
-+    generate_nix(plugins, outfile)
-+
-+    return redirects
- 
--    rewrite_input(args.input_file, args.outfile, redirects)
- 
-+def main() -> None:
-+    args = parse_args()
+ def main() -> None:
+     args = parse_args()
++    if args.add_plugins and not args.commit:
++        raise Exception("The --add argument requires setting the --commit flag.")
      if args.commit:
--        commit_changes(nixpkgs_repo, args.outfile)
-+        nixpkgs_repo = NixpkgsRepo(args.allow_dirty)
-+    current_plugins = get_current_plugins()
-+    cache = Cache(current_plugins)
-+    redirects = {}
-+
-+    redirects = update_plugins(args.input_file, args.outfile, cache)
-+
-+    rewrite_input(args.input_file, redirects)
-+
-+    if args.commit:
-+        nixpkgs_repo.commit("Update", [args.outfile])
-+        if redirects:
-+            update_plugins(args.input_file, args.outfile, cache)
-+            nixpkgs_repo.commit(
-+                "Update redirects", [args.outfile, args.input_file, DEPRECATED]
+         nixpkgs_repo = NixpkgsRepo(args.allow_dirty)
+     current_plugins = get_current_plugins()
+@@ -545,15 +552,26 @@ def main() -> None:
+     redirects = {}
+ 
+     redirects = update_plugins(args.input_file, args.outfile, cache)
+-
+     rewrite_input(args.input_file, redirects)
+ 
+     if args.commit:
+-        nixpkgs_repo.commit("Update", [args.outfile])
++        nixpkgs_repo.commit("vimPlugins: Update", [args.outfile])
+         if redirects:
+             update_plugins(args.input_file, args.outfile, cache)
+             nixpkgs_repo.commit(
+-                "Update redirects", [args.outfile, args.input_file, DEPRECATED]
++                "vimPlugins: Update redirects",
++                [args.outfile, args.input_file, DEPRECATED],
 +            )
++        for plugin_line in args.add_plugins:
++            rewrite_input(args.input_file, append=(plugin_line + "\n",))
++            update_plugins(args.input_file, args.outfile, cache)
++
++            plugin, _ = prefetch_plugin(*parse_plugin_line(plugin_line), cache)
++            nixpkgs_repo.commit(
++                "vimPlugins.{name}: init at {version}".format(
++                    name=plugin.normalized_name, version=plugin.version
++                ),
++                [args.outfile, args.input_file, OVERRIDES],
+             )
  
  
- if __name__ == "__main__":
