@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpst: 0.6.74 -> 0.6.75
-Date: Mon, 30 Mar 2020 01:29:31 +0000
-Message-ID: <83734.patch.a979bbf45c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <83734@nixpkgs.nixlore.dev>
-References: <83734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoxide: 0.2.2 -> 0.3.0
+Date: Mon, 30 Mar 2020 01:56:40 +0000
+Message-ID: <83735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83734/commits/a979bbf45c8d275b7fc4891b14808ea9653961db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83735
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/ajeetdsouza/zoxide/compare/v0.2.2...v0.3.0
 
-diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-index 24b948271223..e69cc04d6f0b 100644
---- a/pkgs/development/libraries/libpst/default.nix
-+++ b/pkgs/development/libraries/libpst/default.nix
-@@ -2,11 +2,11 @@
-   pkgconfig, bzip2, xmlto, gettext, imagemagick, doxygen }:
- 
- stdenv.mkDerivation rec {
--  name = "libpst-0.6.74";
-+  name = "libpst-0.6.75";
- 
-   src = fetchurl {
-     url = "http://www.five-ten-sg.com/libpst/packages/${name}.tar.gz";
--    sha256 = "0dzx8jniz7mczbbp08zfrl46h27hyfrsnjxmka9pi5aawzfdm1zp";
-+    sha256 = "11wrf47i3brlxg25wsfz17373q7m5fpjxn2lr41dj252ignqzaac";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://www.five-ten-sg.com/libpst/;
-+    homepage = "https://www.five-ten-sg.com/libpst/";
-     description = "A library to read PST (MS Outlook Personal Folders) files";
-     license = licenses.gpl2;
-     maintainers = [maintainers.tohl];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83735
+base-commit: 570e3edc8519c666b74a5ca469e1dd286902691d
