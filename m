@@ -1,315 +1,389 @@
 From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] nixos/dokuwiki: add <name?> option
-Date: Mon, 30 Mar 2020 11:58:45 +0000
-Message-ID: <83769.patch.dc7ed066152f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] nixos/dokuwiki: refactor
+Date: Mon, 30 Mar 2020 11:58:46 +0000
+Message-ID: <83769.patch.71baf4801c69@nixpkgs.nixlore.dev>
 In-Reply-To: <83769@nixpkgs.nixlore.dev>
 References: <83769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769/commits/dc7ed066152f88ca5f9928db6165f62bf4f957b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769/commits/71baf4801c6918bcbac976bd68e502d89d90ddfc
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables multi-site configurations.
-
-This break compatibility with prior configurations that expect options
-for a single dokuwiki instance in `services.dokuwiki`.
 ---
- nixos/modules/services/web-apps/dokuwiki.nix | 158 ++++++++++++-------
- nixos/tests/dokuwiki.nix                     |  51 +++---
- 2 files changed, 129 insertions(+), 80 deletions(-)
+ nixos/modules/services/web-apps/dokuwiki.nix | 319 +++++++++----------
+ 1 file changed, 158 insertions(+), 161 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-index 07af7aa0dfec..df0a5787f154 100644
+index df0a5787f154..6378cf6507c4 100644
 --- a/nixos/modules/services/web-apps/dokuwiki.nix
 +++ b/nixos/modules/services/web-apps/dokuwiki.nix
-@@ -3,13 +3,15 @@
- let
+@@ -53,148 +53,147 @@ let
+     '';
+   };
  
-   inherit (lib) mkEnableOption mkForce mkIf mkMerge mkOption optionalAttrs recursiveUpdate types;
-+  inherit (lib) flatten mapAttrs mapAttrs' mapAttrsToList nameValuePair;
- 
--  cfg = config.services.dokuwiki;
-+  eachSite = config.services.dokuwiki;
-+  stateDir = cfg: "/var/lib/dokuwiki/${cfg.hostName}";
- 
-   user = config.services.nginx.user;
-   group = config.services.nginx.group;
- 
--  dokuwikiAclAuthConfig = pkgs.writeText "acl.auth.php" ''
-+  dokuwikiAclAuthConfig = cfg: pkgs.writeText "acl.auth.php" ''
-     # acl.auth.php
-     # <?php exit()?>
-     #
-@@ -18,24 +20,50 @@ let
-     ${toString cfg.acl}
-   '';
- 
--  dokuwikiLocalConfig = pkgs.writeText "local.php" ''
-+  dokuwikiLocalConfig = cfg: pkgs.writeText "local.php" ''
-     <?php
--    $conf['savedir'] = '${cfg.stateDir}';
-+    $conf['savedir'] = '${stateDir cfg}';
-     $conf['superuser'] = '${toString cfg.superUser}';
-     $conf['useacl'] = '${toString cfg.aclUse}';
-     ${toString cfg.extraConfig}
-   '';
- 
--  dokuwikiPluginsLocalConfig = pkgs.writeText "plugins.local.php" ''
-+  dokuwikiPluginsLocalConfig = cfg: pkgs.writeText "plugins.local.php" ''
-     <?php
-     ${cfg.pluginsConfig}
-   '';
- 
--in
--{
--  options.services.dokuwiki = {
-+  pkg = hostName: cfg: pkgs.stdenv.mkDerivation rec {
-+    pname = "dokuwiki-${hostName}";
-+    version = src.version;
-+    src = cfg.package;
+-  siteOpts = {lib, name, ...}:
+-  {
+-  options = {
+-    enable = mkEnableOption "DokuWiki web application.";
++  siteOpts = {lib, name, ...}: {
++    options = {
++      enable = mkEnableOption "DokuWiki web application.";
 +
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -r * $out/
-+
-+      # symlink the dokuwiki config
-+      ln -s ${dokuwikiLocalConfig cfg} $out/share/dokuwiki/local.php
-+
-+      # symlink plugins config
-+      ln -s ${dokuwikiPluginsLocalConfig cfg} $out/share/dokuwiki/plugins.local.php
-+
-+      # symlink acl
-+      ln -s ${dokuwikiAclAuthConfig cfg} $out/share/dokuwiki/acl.auth.php
-+    '';
-+  };
-+
-+  siteOpts = {lib, name, ...}:
-+  {
-+  options = {
-     enable = mkEnableOption "DokuWiki web application.";
++      package = mkOption {
++        type = types.package;
++        default = pkgs.dokuwiki;
++        description = "Which dokuwiki package to use.";
++      };
  
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.dokuwiki;
-+      description = "Which dokuwiki package to use.";
-+    };
-+
-     hostName = mkOption {
-       type = types.str;
-       default = "localhost";
-@@ -44,7 +72,7 @@ in
+-    package = mkOption {
+-      type = types.package;
+-      default = pkgs.dokuwiki;
+-      description = "Which dokuwiki package to use.";
+-    };
++      hostName = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "FQDN for the instance.";
++      };
  
-     stateDir = mkOption {
-       type = types.path;
--      default = "/var/lib/dokuwiki/data";
-+      default = "/var/lib/dokuwiki/${name}/data";
-       description = "Location of the dokuwiki state directory.";
-     };
+-    hostName = mkOption {
+-      type = types.str;
+-      default = "localhost";
+-      description = "FQDN for the instance.";
+-    };
++      stateDir = mkOption {
++        type = types.path;
++        default = "/var/lib/dokuwiki/${name}/data";
++        description = "Location of the dokuwiki state directory.";
++      };
  
-@@ -166,49 +194,59 @@ in
-       '';
+-    stateDir = mkOption {
+-      type = types.path;
+-      default = "/var/lib/dokuwiki/${name}/data";
+-      description = "Location of the dokuwiki state directory.";
+-    };
++      acl = mkOption {
++        type = types.nullOr types.lines;
++        default = null;
++        example = "*               @ALL               8";
++        description = ''
++          Access Control Lists: see <link xlink:href="https://www.dokuwiki.org/acl"/>
++          Mutually exclusive with services.dokuwiki.aclFile
++          Set this to a value other than null to take precedence over aclFile option.
++        '';
++      };
+ 
+-    acl = mkOption {
+-      type = types.nullOr types.lines;
+-      default = null;
+-      example = "*               @ALL               8";
+-      description = ''
+-        Access Control Lists: see <link xlink:href="https://www.dokuwiki.org/acl"/>
+-        Mutually exclusive with services.dokuwiki.aclFile
+-        Set this to a value other than null to take precedence over aclFile option.
+-      '';
+-    };
++      aclFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Location of the dokuwiki acl rules. Mutually exclusive with services.dokuwiki.acl
++          Mutually exclusive with services.dokuwiki.acl which is preferred.
++          Consult documentation <link xlink:href="https://www.dokuwiki.org/acl"/> for further instructions.
++          Example: <link xlink:href="https://github.com/splitbrain/dokuwiki/blob/master/conf/acl.auth.php.dist"/>
++        '';
++      };
+ 
+-    aclFile = mkOption {
+-      type = types.nullOr types.path;
+-      default = null;
+-      description = ''
+-        Location of the dokuwiki acl rules. Mutually exclusive with services.dokuwiki.acl
+-        Mutually exclusive with services.dokuwiki.acl which is preferred.
+-        Consult documentation <link xlink:href="https://www.dokuwiki.org/acl"/> for further instructions.
+-        Example: <link xlink:href="https://github.com/splitbrain/dokuwiki/blob/master/conf/acl.auth.php.dist"/>
+-      '';
+-    };
++      aclUse = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Necessary for users to log in into the system.
++          Also limits anonymous users. When disabled,
++          everyone is able to create and edit content.
++        '';
++      };
+ 
+-    aclUse = mkOption {
+-      type = types.bool;
+-      default = true;
+-      description = ''
+-        Necessary for users to log in into the system.
+-        Also limits anonymous users. When disabled,
+-        everyone is able to create and edit content.
+-      '';
+-    };
++      pluginsConfig = mkOption {
++        type = types.lines;
++        default = ''
++          $plugins['authad'] = 0;
++          $plugins['authldap'] = 0;
++          $plugins['authmysql'] = 0;
++          $plugins['authpgsql'] = 0;
++        '';
++        description = ''
++          List of the dokuwiki (un)loaded plugins.
++        '';
++      };
+ 
+-    pluginsConfig = mkOption {
+-      type = types.lines;
+-      default = ''
+-        $plugins['authad'] = 0;
+-        $plugins['authldap'] = 0;
+-        $plugins['authmysql'] = 0;
+-        $plugins['authpgsql'] = 0;
+-      '';
+-      description = ''
+-        List of the dokuwiki (un)loaded plugins.
+-      '';
+-    };
++      superUser = mkOption {
++        type = types.nullOr types.str;
++        default = "@admin";
++        description = ''
++          You can set either a username, a list of usernames (“admin1,admin2”),
++          or the name of a group by prepending an @ char to the groupname
++          Consult documentation <link xlink:href="https://www.dokuwiki.org/config:superuser"/> for further instructions.
++        '';
++      };
+ 
+-    superUser = mkOption {
+-      type = types.nullOr types.str;
+-      default = "@admin";
+-      description = ''
+-        You can set either a username, a list of usernames (“admin1,admin2”), 
+-        or the name of a group by prepending an @ char to the groupname
+-        Consult documentation <link xlink:href="https://www.dokuwiki.org/config:superuser"/> for further instructions.
+-      '';
+-    };
++      usersFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = ''
++          Location of the dokuwiki users file. List of users. Format:
++          login:passwordhash:Real Name:email:groups,comma,separated
++          Create passwordHash easily by using:$ mkpasswd -5 password `pwgen 8 1`
++          Example: <link xlink:href="https://github.com/splitbrain/dokuwiki/blob/master/conf/users.auth.php.dist"/>
++          '';
++      };
+ 
+-    usersFile = mkOption {
+-      type = types.nullOr types.path;
+-      default = null;
+-      description = ''
+-        Location of the dokuwiki users file. List of users. Format:
+-        login:passwordhash:Real Name:email:groups,comma,separated 
+-        Create passwordHash easily by using:$ mkpasswd -5 password `pwgen 8 1`
+-        Example: <link xlink:href="https://github.com/splitbrain/dokuwiki/blob/master/conf/users.auth.php.dist"/>
++      extraConfig = mkOption {
++        type = types.nullOr types.lines;
++        default = null;
++        example = ''
++          $conf['title'] = 'My Wiki';
++          $conf['userewrite'] = 1;
+         '';
+-    };
+-
+-    extraConfig = mkOption {
+-      type = types.nullOr types.lines;
+-      default = null;
+-      example = ''
+-        $conf['title'] = 'My Wiki';
+-        $conf['userewrite'] = 1;
+-      '';
+-      description = ''
+-        DokuWiki configuration. Refer to
+-        <link xlink:href="https://www.dokuwiki.org/config"/>
+-        for details on supported values.
+-      '';
+-    };
++        description = ''
++          DokuWiki configuration. Refer to
++          <link xlink:href="https://www.dokuwiki.org/config"/>
++          for details on supported values.
++        '';
++      };
+ 
+-    poolConfig = mkOption {
+-      type = with types; attrsOf (oneOf [ str int bool ]);
+-      default = {
+-        "pm" = "dynamic";
+-        "pm.max_children" = 32;
+-        "pm.start_servers" = 2;
+-        "pm.min_spare_servers" = 2;
+-        "pm.max_spare_servers" = 4;
+-        "pm.max_requests" = 500;
++      poolConfig = mkOption {
++        type = with types; attrsOf (oneOf [ str int bool ]);
++        default = {
++          "pm" = "dynamic";
++          "pm.max_children" = 32;
++          "pm.start_servers" = 2;
++          "pm.min_spare_servers" = 2;
++          "pm.max_spare_servers" = 4;
++          "pm.max_requests" = 500;
++        };
++        description = ''
++          Options for the dokuwiki PHP pool. See the documentation on <literal>php-fpm.conf</literal>
++          for details on configuration directives.
++        '';
+       };
+-      description = ''
+-        Options for the dokuwiki PHP pool. See the documentation on <literal>php-fpm.conf</literal>
+-        for details on configuration directives.
+-      '';
+-    };
+ 
+-    nginx = mkOption {
+-      type = types.submodule (
+-        recursiveUpdate
+-          (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
+-          {
+-            # Enable encryption by default,
+-            options.forceSSL.default = true;
+-            options.enableACME.default = true;
+-          }
+-      );
+-      default = {forceSSL = true; enableACME = true;};
+-      example = {
+-        serverAliases = [
+-          "wiki.\${config.networking.domain}"
+-        ];
+-        enableACME = false;
++      nginx = mkOption {
++        type = types.submodule (
++          recursiveUpdate
++            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
++            {
++              # Enable encryption by default,
++              options.forceSSL.default = true;
++              options.enableACME.default = true;
++            }
++        );
++        default = {forceSSL = true; enableACME = true;};
++        example = {
++          serverAliases = [
++            "wiki.\${config.networking.domain}"
++          ];
++          enableACME = false;
++        };
++        description = ''
++          With this option, you can customize the nginx virtualHost which already has sensible defaults for DokuWiki.
++        '';
+       };
+-      description = ''
+-        With this option, you can customize the nginx virtualHost which already has sensible defaults for DokuWiki.
+-      '';
      };
    };
-+  };
-+in
-+{
-+  # interface
-+  options = {
-+    services.dokuwiki = mkOption {
-+      type = types.attrsOf (types.submodule siteOpts);
-+      default = {};
-+      description = "Sepcification of one or more dokuwiki sites to service.";
-+    };
-+  };
- 
-   # implementation
- 
--  config = mkIf cfg.enable {
--
--    warnings = mkIf (cfg.superUser == null) ["Not setting services.dokuwiki.superUser will impair your ability to administer DokuWiki"];
--
--    assertions = [ 
--      {
--        assertion = cfg.aclUse -> (cfg.acl != null || cfg.aclFile != null);
--        message = "Either services.dokuwiki.acl or services.dokuwiki.aclFile is mandatory when aclUse is true";
--      }
--      {
--        assertion = cfg.usersFile != null -> cfg.aclUse != false;
--        message = "services.dokuwiki.aclUse must be true when usersFile is not null";
--      }
--    ];
--
--    services.phpfpm.pools.dokuwiki = {
--      inherit user;
--      inherit group;
--      phpEnv = {        
--        DOKUWIKI_LOCAL_CONFIG = "${dokuwikiLocalConfig}";
--        DOKUWIKI_PLUGINS_LOCAL_CONFIG = "${dokuwikiPluginsLocalConfig}";
--      } //optionalAttrs (cfg.usersFile != null) {
--        DOKUWIKI_USERS_AUTH_CONFIG = "${cfg.usersFile}";
--      } //optionalAttrs (cfg.aclUse) {
--        DOKUWIKI_ACL_AUTH_CONFIG = if (cfg.acl != null) then "${dokuwikiAclAuthConfig}" else "${toString cfg.aclFile}";
--      };
--      
--      settings = {
--        "listen.mode" = "0660";
--        "listen.owner" = user;
--        "listen.group" = group;
--      } // cfg.poolConfig;
--    };
-+  config = mkIf (eachSite != {}) {
-+
-+    warnings = mapAttrsToList (hostName: cfg: mkIf (cfg.superUser == null) "Not setting services.dokuwiki.${hostName} superUser will impair your ability to administer DokuWiki") eachSite;
-+
-+    assertions = flatten (mapAttrsToList (hostName: cfg:
-+    [{
-+      assertion = cfg.aclUse -> (cfg.acl != null || cfg.aclFile != null);
-+      message = "Either services.dokuwiki.${hostName}.acl or services.dokuwiki.${hostName}.aclFile is mandatory when aclUse is true";
-+    }
-+    {
-+      assertion = cfg.usersFile != null -> cfg.aclUse != false;
-+      message = "services.dokuwiki.${hostName}.aclUse must be true when usersFile is not null";
-+    }]) eachSite);
-+
-+    services.phpfpm.pools = mapAttrs' (hostName: cfg: (
-+      nameValuePair "dokuwiki-${hostName}" {
-+        inherit user;
-+        inherit group;
-+        phpEnv = {
-+          DOKUWIKI_LOCAL_CONFIG = "${dokuwikiLocalConfig cfg}";
-+          DOKUWIKI_PLUGINS_LOCAL_CONFIG = "${dokuwikiPluginsLocalConfig cfg}";
-+        } //optionalAttrs (cfg.usersFile != null) {
-+          DOKUWIKI_USERS_AUTH_CONFIG = "${cfg.usersFile}";
-+        } //optionalAttrs (cfg.aclUse) {
-+          DOKUWIKI_ACL_AUTH_CONFIG = if (cfg.acl != null) then "${dokuwikiAclAuthConfig cfg}" else "${toString cfg.aclFile}";
-+        };
-+
-+        settings = {
-+          "listen.mode" = "0660";
-+          "listen.owner" = user;
-+          "listen.group" = group;
-+        } // cfg.poolConfig;
-+      })) eachSite;
+-  };
+ in
+ {
+   # interface
+@@ -244,52 +243,51 @@ in
  
      services.nginx = {
        enable = true;
-       
--       virtualHosts = {
--        ${cfg.hostName} = mkMerge [ cfg.nginx {
--          root = mkForce "${pkgs.dokuwiki}/share/dokuwiki/";
-+       virtualHosts = mapAttrs (hostName: cfg:  mkMerge [ cfg.nginx {
-+          root = mkForce "${pkg hostName cfg}/share/dokuwiki/";
-           extraConfig = "fastcgi_param HTTPS on;";
+-      
+-       virtualHosts = mapAttrs (hostName: cfg:  mkMerge [ cfg.nginx {
+-          root = mkForce "${pkg hostName cfg}/share/dokuwiki/";
+-          extraConfig = "fastcgi_param HTTPS on;";
+-
+-          locations."~ /(conf/|bin/|inc/|install.php)" = {
+-            extraConfig = "deny all;";
+-          };
+-
+-          locations."~ ^/data/" = {
+-            root = "${cfg.stateDir}";
+-            extraConfig = "internal;";
+-          };
+-
+-          locations."~ ^/lib.*\.(js|css|gif|png|ico|jpg|jpeg)$" = {
+-            extraConfig = "expires 365d;";
+-          };
+-
+-          locations."/" = {
+-            priority = 1;
+-            index = "doku.php";
+-            extraConfig = ''try_files $uri $uri/ @dokuwiki;'';
+-          };
+-
+-          locations."@dokuwiki" = {
+-            extraConfig = ''
++      virtualHosts = mapAttrs (hostName: cfg:  mkMerge [ cfg.nginx {
++        root = mkForce "${pkg hostName cfg}/share/dokuwiki/";
++        extraConfig = "fastcgi_param HTTPS on;";
++
++        locations."~ /(conf/|bin/|inc/|install.php)" = {
++          extraConfig = "deny all;";
++        };
++
++        locations."~ ^/data/" = {
++          root = "${cfg.stateDir}";
++          extraConfig = "internal;";
++        };
++
++        locations."~ ^/lib.*\.(js|css|gif|png|ico|jpg|jpeg)$" = {
++          extraConfig = "expires 365d;";
++        };
++
++        locations."/" = {
++          priority = 1;
++          index = "doku.php";
++          extraConfig = ''try_files $uri $uri/ @dokuwiki;'';
++        };
++
++        locations."@dokuwiki" = {
++          extraConfig = ''
+               # rewrites "doku.php/" out of the URLs if you set the userwrite setting to .htaccess in dokuwiki config page
+               rewrite ^/_media/(.*) /lib/exe/fetch.php?media=$1 last;
+               rewrite ^/_detail/(.*) /lib/exe/detail.php?media=$1 last;
+               rewrite ^/_export/([^/]+)/(.*) /doku.php?do=export_$1&id=$2 last;
+               rewrite ^/(.*) /doku.php?id=$1&$args last;
+-            '';
+-          };
++          '';
++        };
  
-           locations."~ /(conf/|bin/|inc/|install.php)" = {
-@@ -246,27 +284,25 @@ in
+-          locations."~ \.php$" = {
+-            extraConfig = ''
++        locations."~ \.php$" = {
++          extraConfig = ''
+               try_files $uri $uri/ /doku.php;
                include ${pkgs.nginx}/conf/fastcgi_params;
                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
                fastcgi_param REDIRECT_STATUS 200;
--              fastcgi_pass unix:${config.services.phpfpm.pools.dokuwiki.socket};
-+              fastcgi_pass unix:${config.services.phpfpm.pools."dokuwiki-${hostName}".socket};
+               fastcgi_pass unix:${config.services.phpfpm.pools."dokuwiki-${hostName}".socket};
                fastcgi_param HTTPS on;
-             '';
-           };
--        }];
-+        }]) eachSite;
-       };
+-            '';
+-          };
+-        }]) eachSite;
+-      };
++          '';
++        };
++      }]) eachSite;
++    };
  
--    };
+     systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
+       "d ${stateDir cfg}/attic 0750 ${user} ${group} - -"
+@@ -303,6 +301,5 @@ in
+       "d ${stateDir cfg}/pages 0750 ${user} ${group} - -"
+       "d ${stateDir cfg}/tmp 0750 ${user} ${group} - -"
+     ]) eachSite);
 -
--    systemd.tmpfiles.rules = [
--      "d ${cfg.stateDir}/attic 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/cache 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/index 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/locks 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/media 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/media_attic 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/media_meta 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/meta 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/pages 0750 ${user} ${group} - -"
--      "d ${cfg.stateDir}/tmp 0750 ${user} ${group} - -"
--    ];
-+    systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
-+      "d ${stateDir cfg}/attic 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/cache 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/index 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/locks 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/media 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/media_attic 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/media_meta 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/meta 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/pages 0750 ${user} ${group} - -"
-+      "d ${stateDir cfg}/tmp 0750 ${user} ${group} - -"
-+    ]) eachSite);
- 
    };
  }
-diff --git a/nixos/tests/dokuwiki.nix b/nixos/tests/dokuwiki.nix
-index 38bde10f47ed..65d2677dd3ab 100644
---- a/nixos/tests/dokuwiki.nix
-+++ b/nixos/tests/dokuwiki.nix
-@@ -1,29 +1,42 @@
--import ./make-test-python.nix ({ lib, ... }:
--
--with lib;
-+import ./make-test-python.nix ({ pkgs, ... }:
- 
- {
-   name = "dokuwiki";
--  meta.maintainers = with maintainers; [ maintainers."1000101" ];
--
--  nodes.machine =
--    { pkgs, ... }:
--    { services.dokuwiki = {
--        enable = true;
--        acl = " ";
--        superUser = null;
--        nginx = {
--          forceSSL = false;
--          enableACME = false;
--        };
--      }; 
-+  meta.maintainers = with pkgs.lib.maintainers; [ "1000101" ];
-+
-+  machine = { ... }: {
-+    services.dokuwiki."site1.local" = {
-+      acl = " ";
-+      superUser = null;
-+      nginx = {
-+        forceSSL = false;
-+        enableACME = false;
-+      };
-     };
-+    services.dokuwiki."site2.local" = {
-+      acl = " ";
-+      superUser = null;
-+      nginx = {
-+        forceSSL = false;
-+        enableACME = false;
-+      };
-+    };
-+    networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
-+  };
- 
-   testScript = ''
--    machine.start()
--    machine.wait_for_unit("phpfpm-dokuwiki.service")
-+    site_names = ["site1.local", "site2.local"]
-+
-+    start_all()
-+
-+    machine.wait_for_unit("phpfpm-dokuwiki-site1.local.service")
-+    machine.wait_for_unit("phpfpm-dokuwiki-site2.local.service")
-+
-     machine.wait_for_unit("nginx.service")
-+
-     machine.wait_for_open_port(80)
--    machine.succeed("curl -sSfL http://localhost/ | grep 'DokuWiki'")
-+
-+    machine.succeed("curl -sSfL http://site1.local/ | grep 'DokuWiki'")
-+    machine.succeed("curl -sSfL http://site2.local/ | grep 'DokuWiki'")
-   '';
- })
