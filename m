@@ -1,17 +1,19 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Mon, 30 Mar 2020 14:49:05 +0000
-Message-ID: <83769.c606046158@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docker: use dontUseSetuptoolsCheck
+Date: Mon, 30 Mar 2020 14:50:41 +0000
+Message-ID: <83748.r383934537@nixpkgs.nixlore.dev>
+In-Reply-To: <83748@nixpkgs.nixlore.dev>
+References: <83748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#issuecomment-606046158
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83748#pullrequestreview-383934537
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dadada thanks a million for picking up on this, I'll give it a go in a couple of hours.
+Approved.
 
-@aanderse might want to have a look at this, too!
+Diff LGTM. Looks like builds via borg.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
