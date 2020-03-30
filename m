@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeDesktopItem: add desktop file validation
-Date: Mon, 30 Mar 2020 18:28:02 +0000
-Message-ID: <75729.c606165631@nixpkgs.nixlore.dev>
-In-Reply-To: <75729@nixpkgs.nixlore.dev>
-References: <75729@nixpkgs.nixlore.dev>
+Subject: Re: Enable tests for wxPython40
+Date: Mon, 30 Mar 2020 22:51:52 +0000
+Message-ID: <75759.c606292965@nixpkgs.nixlore.dev>
+In-Reply-To: <75759@nixpkgs.nixlore.dev>
+References: <75759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75729#issuecomment-606165631
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75759#issuecomment-606292965
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged because I don't think I'll have the time to improve this more.
+I think the tests that hang might have something to do with running in these various unattended environments like a backgrounded x session or Xephyr.
+
+There's is also an error about g-settings missing, so there should be some kind of propagated build input for that? Or should we be getting that from gtk3 already?
