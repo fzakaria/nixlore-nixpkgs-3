@@ -1,15 +1,17 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matomo: 3.13.3 -> 3.13.4
-Date: Mon, 30 Mar 2020 09:24:29 +0000
-Message-ID: <83760.c605885884@nixpkgs.nixlore.dev>
-In-Reply-To: <83760@nixpkgs.nixlore.dev>
-References: <83760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwipe: 0.27 -> 0.28
+Date: Mon, 30 Mar 2020 09:25:49 +0000
+Message-ID: <83754.r383676125@nixpkgs.nixlore.dev>
+In-Reply-To: <83754@nixpkgs.nixlore.dev>
+References: <83754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83760#issuecomment-605885884
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83754#pullrequestreview-383676125
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test matomo matomo-beta
+Approved.
+
+Reviewed-by: woffs <woffs@users.noreply.github.com>
