@@ -1,22 +1,15 @@
-From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: fix for bazel settings for intel mkl, dnnl
-Date: Mon, 30 Mar 2020 17:09:25 +0000
-Message-ID: <69454.rc400354686@nixpkgs.nixlore.dev>
-In-Reply-To: <69454.rc400347452@nixpkgs.nixlore.dev>
-References: <69454@nixpkgs.nixlore.dev> <69454.rc400347452@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2020 20:23:11 +0000
+Message-ID: <69454.c606227532@nixpkgs.nixlore.dev>
+In-Reply-To: <69454@nixpkgs.nixlore.dev>
+References: <69454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454#discussion_r400354686
-X-GitHub-Login: jmillerpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69454#issuecomment-606227532
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -144,6 +147,7 @@ let
->  
->      buildInputs = [
->        jemalloc
-> +      (if mklSupport then mkl else null)
-
-Definitely like that better as well.
+Thanks for the rebase. Did you ever try `TF_NEED_MKL` to match how cuda does it instead of the flag? I am trying that now.
