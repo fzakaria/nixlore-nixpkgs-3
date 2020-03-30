@@ -1,33 +1,40 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: 1.6.2 -> 1.6.3
-Date: Mon, 30 Mar 2020 14:38:46 +0000
-Message-ID: <83781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: 1.6.2 -> 1.6.3
+Date: Mon, 30 Mar 2020 14:38:47 +0000
+Message-ID: <83781.patch.72aceab6efc7@nixpkgs.nixlore.dev>
+In-Reply-To: <83781@nixpkgs.nixlore.dev>
+References: <83781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83781/commits/72aceab6efc726b7d44ae3b8ea8ccaed4385df40
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/flatpak/flatpak/releases/tag/1.6.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83781
-base-commit: fe9ea7a88a623aaacd1b745aadc3b7038f7c42bb
+ pkgs/development/libraries/flatpak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
+index 3788974e1244..ceca7e24fb6e 100644
+--- a/pkgs/development/libraries/flatpak/default.nix
++++ b/pkgs/development/libraries/flatpak/default.nix
+@@ -54,14 +54,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "flatpak";
+-  version = "1.6.2";
++  version = "1.6.3";
+ 
+   # TODO: split out lib once we figure out what to do with triggerdir
+   outputs = [ "out" "dev" "man" "doc" "installedTests" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/flatpak/flatpak/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "02k9p5n60gz2k85n805n9niic4miw0mfh0i7yk1vrc8vaa5h69wd";
++    sha256 = "17s8nqdxd4xdy7ag9bw06adxccha78jmlsa3zpqnl3qh92pg0hji";
+   };
+ 
+   patches = [
