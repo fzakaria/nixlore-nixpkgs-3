@@ -1,35 +1,49 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polysemy-plugin: fix build
-Date: Mon, 30 Mar 2020 08:28:33 +0000
-Message-ID: <83757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polysemy-plugin: fix build
+Date: Mon, 30 Mar 2020 08:28:34 +0000
+Message-ID: <83757.patch.c6b5228e6569@nixpkgs.nixlore.dev>
+In-Reply-To: <83757@nixpkgs.nixlore.dev>
+References: <83757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83757/commits/c6b5228e6569acda6238b36d7ccc6e1211c2ce38
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the second half of this change:
-
-https://github.com/NixOS/nixpkgs/pull/83294#event-3171471057
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It needs an older version of ghc-tcplugins-extra.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83757
-base-commit: e50eabe048d56f854459b121816fdd8913c55b1f
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index da2421d05ab3..eb92364760fb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1489,4 +1489,12 @@ self: super: {
+   # Needs a version that's newer than LTS-15.x provides.
+   weeder = super.weeder.override { generic-lens = self.generic-lens_2_0_0_0;  };
+ 
++  polysemy-plugin = super.polysemy-plugin.override {
++    # polysemy-plugin 0.2.5.0 has constraint ghc-tcplugins-extra (==0.3.*)
++    # This upstream issue is relevant:
++    # https://github.com/polysemy-research/polysemy/issues/322
++    ghc-tcplugins-extra = self.ghc-tcplugins-extra_0_3_2;
++    # version of Polysemy the plugin goes with
++    polysemy = self.polysemy_1_3_0_0;
++  };
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index c62797a304e9..0be47c1251d7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8341,7 +8341,6 @@ broken-packages:
+   - polydata
+   - polydata-core
+   - polynomial
+-  - polysemy-plugin
+   - polysemy-RandomFu
+   - polysemy-zoo
+   - polyseq
