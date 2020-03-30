@@ -1,87 +1,33 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/robustirc-bridge: init
-Date: Mon, 30 Mar 2020 14:37:13 +0000
-Message-ID: <83780.patch.2bd6f0744fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <83780@nixpkgs.nixlore.dev>
-References: <83780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak: 1.6.2 -> 1.6.3
+Date: Mon, 30 Mar 2020 14:38:46 +0000
+Message-ID: <83781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83780/commits/2bd6f0744fe78ef7150c493045bd3142df628a2a
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83781
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/robustirc-bridge.nix              | 29 +++++++++++++++++++
- pkgs/servers/irc/robustirc-bridge/default.nix |  4 ++-
- 3 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/robustirc-bridge.nix
+https://github.com/flatpak/flatpak/releases/tag/1.6.3
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fabd525dd90a..60ef5a027637 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -298,6 +298,7 @@ in
-   redis = handleTest ./redis.nix {};
-   redmine = handleTest ./redmine.nix {};
-   restic = handleTest ./restic.nix {};
-+  robustirc-bridge = handleTest ./robustirc-bridge.nix {};
-   roundcube = handleTest ./roundcube.nix {};
-   rspamd = handleTest ./rspamd.nix {};
-   rss2email = handleTest ./rss2email.nix {};
-diff --git a/nixos/tests/robustirc-bridge.nix b/nixos/tests/robustirc-bridge.nix
-new file mode 100644
-index 000000000000..a5c22d73a34f
---- /dev/null
-+++ b/nixos/tests/robustirc-bridge.nix
-@@ -0,0 +1,29 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+
-+{
-+  name = "robustirc-bridge";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ hax404 ];
-+  };
-+
-+  nodes =
-+    { bridge =
-+      { services.robustirc-bridge = {
-+          enable = true;
-+          extraFlags = [
-+            "-listen localhost:6667"
-+            "-network example.com"
-+          ];
-+        };
-+      };
-+    };
-+
-+    testScript =
-+    ''
-+      start_all()
-+
-+      bridge.wait_for_unit("robustirc-bridge.service")
-+      bridge.wait_for_open_port(1080)
-+      bridge.wait_for_open_port(6667)
-+    '';
-+})
-diff --git a/pkgs/servers/irc/robustirc-bridge/default.nix b/pkgs/servers/irc/robustirc-bridge/default.nix
-index 430cbc3ccd18..84b80203f57c 100644
---- a/pkgs/servers/irc/robustirc-bridge/default.nix
-+++ b/pkgs/servers/irc/robustirc-bridge/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub, nixosTests }:
- 
- buildGoModule rec {
-   pname = "robustirc-bridge";
-@@ -17,6 +17,8 @@ buildGoModule rec {
-     install -D robustirc-bridge.1 $out/share/man/man1/robustirc-bridge.1
-   '';
- 
-+  passthru.tests.robustirc-bridge = nixosTests.robustirc-bridge;
-+
-   meta = with stdenv.lib; {
-     description = "Bridge to robustirc.net-IRC-Network";
-     homepage = "https://robustirc.net/";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83781
+base-commit: fe9ea7a88a623aaacd1b745aadc3b7038f7c42bb
