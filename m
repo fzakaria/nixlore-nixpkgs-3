@@ -1,122 +1,92 @@
 From: "ryneeverett" <ryneeverett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] vimPlugins: remove repetition from update.main
-Date: Mon, 30 Mar 2020 16:39:11 +0000
-Message-ID: <83788.patch.1f32eb7987b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vimPlugins: normalize deprecation names
+Date: Mon, 30 Mar 2020 16:39:12 +0000
+Message-ID: <83788.patch.1c0f0de46c23@nixpkgs.nixlore.dev>
 In-Reply-To: <83788@nixpkgs.nixlore.dev>
 References: <83788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788/commits/1f32eb7987b44348b8c20bec0aea60bec836637c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788/commits/1c0f0de46c231d6c392b9727327d9635fc4f60ec
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding some abstraction makes main() more readable which is important
-since it's the main control flow of the script.
+Parsing plugin lines in multiple places is hazardous and already manifested a
+bug!
 ---
- pkgs/misc/vim-plugins/update.py | 56 +++++++++++++++++++--------------
- 1 file changed, 32 insertions(+), 24 deletions(-)
+ pkgs/misc/vim-plugins/deprecated.json |  4 ++--
+ pkgs/misc/vim-plugins/update.py       | 21 ++++++++++++++-------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
 
+diff --git a/pkgs/misc/vim-plugins/deprecated.json b/pkgs/misc/vim-plugins/deprecated.json
+index 2c02982f6c60..2af94f5df3dd 100644
+--- a/pkgs/misc/vim-plugins/deprecated.json
++++ b/pkgs/misc/vim-plugins/deprecated.json
+@@ -9,10 +9,10 @@
+     },
+     "vundle": {
+         "date": "2020-03-27",
+-        "new": "Vundle.vim"
++        "new": "Vundle-vim"
+     },
+     "youcompleteme": {
+         "date": "2020-03-27",
+         "new": "YouCompleteMe"
+     }
+-}
+\ No newline at end of file
++}
 diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index 0a08e4dac16e..cea1ae21527a 100755
+index cea1ae21527a..a01bd93a3cc9 100755
 --- a/pkgs/misc/vim-plugins/update.py
 +++ b/pkgs/misc/vim-plugins/update.py
-@@ -222,16 +222,17 @@ def get_current_plugins() -> List[Plugin]:
+@@ -246,6 +246,11 @@ def prefetch_plugin(
+     )
  
  
- def prefetch_plugin(
--    user: str, repo_name: str, alias: str, cache: "Cache"
-+    user: str, repo_name: str, alias: str, cache: "Cache" = None
- ) -> Tuple[Plugin, Dict[str, str]]:
-     repo = Repo(user, repo_name, alias)
-     commit, date = repo.latest_commit()
-     has_submodules = repo.has_submodules()
--    cached_plugin = cache[commit]
--    if cached_plugin is not None:
--        cached_plugin.name = alias or repo_name
--        cached_plugin.date = date
--        return cached_plugin, repo.redirect
-+    if cache is not None:
-+        cached_plugin = cache[commit]
-+        if cached_plugin is not None:
-+            cached_plugin.name = alias or repo_name
-+            cached_plugin.date = date
-+            return cached_plugin, repo.redirect
- 
-     print(f"prefetch {user}/{repo_name}")
-     if has_submodules:
-@@ -524,21 +525,30 @@ class NixpkgsRepo:
-         return self.repo.is_dirty() and not self.allow_dirty
- 
- 
--def update_plugins(input_file: str, outfile: str, cache: Cache) -> Dict:
--    plugin_names = load_plugin_spec(input_file)
--    prefetch_with_cache = functools.partial(prefetch, cache=cache)
-+class PluginUpdater:
-+    def __init__(self, input_file: str, outfile: str, proc: int):
-+        self.input_file: str = input_file
-+        self.outfile: str = outfile
-+        self.proc = proc
-+        self.cache: Cache = Cache(get_current_plugins())
-+        self.prefetch = functools.partial(prefetch, cache=self.cache)
- 
--    try:
--        pool = Pool(processes=args.proc)
--        results = pool.map(prefetch_with_cache, plugin_names)
--    finally:
--        cache.store()
-+    def __call__(self) -> Dict:
-+        plugin_names = load_plugin_spec(self.input_file)
++def fetch_plugin_from_pluginline(plugin_line: str) -> Plugin:
++    plugin, _ = prefetch_plugin(*parse_plugin_line(plugin_line))
++    return plugin
 +
-+        try:
-+            # synchronous variant for debugging
-+            # results = list(map(self.prefetch, plugin_names))
-+            pool = Pool(processes=self.proc)
-+            results = pool.map(self.prefetch, plugin_names)
-+        finally:
-+            self.cache.store()
- 
--    plugins, redirects = check_results(results)
-+        plugins, redirects = check_results(results)
- 
--    generate_nix(plugins, outfile)
-+        generate_nix(plugins, self.outfile)
- 
--    return redirects
-+        return redirects
++
+ def print_download_error(plugin: str, ex: Exception):
+     print(f"{plugin}: {ex}", file=sys.stderr)
+     ex_traceback = ex.__traceback__
+@@ -418,7 +423,9 @@ in lib.fix' (lib.extends overrides packages)
+     print(f"updated {outfile}")
  
  
- def main() -> None:
-@@ -547,26 +557,24 @@ def main() -> None:
-         raise Exception("The --add argument requires setting the --commit flag.")
-     if args.commit:
-         nixpkgs_repo = NixpkgsRepo(args.allow_dirty)
--    current_plugins = get_current_plugins()
--    cache = Cache(current_plugins)
--    redirects = {}
-+    updater = PluginUpdater(args.input_file, args.outfile, args.proc)
+-def rewrite_input(input_file: Path, redirects: dict = None, append: Tuple = ()):
++def rewrite_input(
++    input_file: Path, redirects: Dict[str, str] = None, append: Tuple = ()
++):
+     with open(input_file, "r") as f:
+         lines = f.readlines()
  
--    redirects = update_plugins(args.input_file, args.outfile, cache)
-+    redirects = updater()
-     rewrite_input(args.input_file, redirects)
- 
-     if args.commit:
-         nixpkgs_repo.commit("vimPlugins: Update", [args.outfile])
-         if redirects:
--            update_plugins(args.input_file, args.outfile, cache)
-+            updater()
-             nixpkgs_repo.commit(
-                 "vimPlugins: Update redirects",
-                 [args.outfile, args.input_file, DEPRECATED],
-             )
-         for plugin_line in args.add_plugins:
+@@ -431,11 +438,11 @@ def rewrite_input(input_file: Path, redirects: dict = None, append: Tuple = ()):
+         with open(DEPRECATED, "r") as f:
+             deprecations = json.load(f)
+         for old, new in redirects.items():
+-            old_name = old.split("/")[1].split(" ")[0].strip("\n")
+-            new_name = new.split("/")[1].split(" ")[0].strip("\n")
+-            if old_name != new_name:
+-                deprecations[old_name] = {
+-                    "new": new_name,
++            old_plugin = fetch_plugin_from_pluginline(old)
++            new_plugin = fetch_plugin_from_pluginline(new)
++            if old_plugin.normalized_name != new_plugin.normalized_name:
++                deprecations[old_plugin.normalized_name] = {
++                    "new": new_plugin.normalized_name,
+                     "date": cur_date_iso,
+                 }
+         with open(DEPRECATED, "w") as f:
+@@ -574,7 +581,7 @@ def main() -> None:
              rewrite_input(args.input_file, append=(plugin_line + "\n",))
--            update_plugins(args.input_file, args.outfile, cache)
-+            updater()
+             updater()
  
--            plugin, _ = prefetch_plugin(*parse_plugin_line(plugin_line), cache)
-+            plugin, _ = prefetch_plugin(*parse_plugin_line(plugin_line))
+-            plugin, _ = prefetch_plugin(*parse_plugin_line(plugin_line))
++            plugin = fetch_plugin_from_pluginline(plugin_line)
              nixpkgs_repo.commit(
                  "vimPlugins.{name}: init at {version}".format(
                      name=plugin.normalized_name, version=plugin.version
