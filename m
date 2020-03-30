@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Wine update
-Date: Mon, 30 Mar 2020 18:42:25 +0000
-Message-ID: <82764.merged.1585593745@nixpkgs.nixlore.dev>
-In-Reply-To: <82764@nixpkgs.nixlore.dev>
-References: <82764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vollkorn: init at 4.105
+Date: Mon, 30 Mar 2020 19:08:20 +0000
+Message-ID: <83028.c606185613@nixpkgs.nixlore.dev>
+In-Reply-To: <83028@nixpkgs.nixlore.dev>
+References: <83028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82764
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83028#issuecomment-606185613
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 296f7e69bea0dac9c49bc456e71b3148fa233c51.
+@puzzlewolf updated, thanks!
