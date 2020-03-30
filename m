@@ -1,27 +1,30 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Feature/xonotic module
-Date: Mon, 30 Mar 2020 17:55:08 +0000
-Message-ID: <83761.rc400383912@nixpkgs.nixlore.dev>
-In-Reply-To: <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
-References: <83761@nixpkgs.nixlore.dev> <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RFC: Force "dev" output in case of static builds
+Date: Mon, 30 Mar 2020 17:55:16 +0000
+Message-ID: <83793.rc400383992@nixpkgs.nixlore.dev>
+In-Reply-To: <83793.patch.7aacf5f93aec@nixpkgs.nixlore.dev>
+References: <83793@nixpkgs.nixlore.dev> <83793.patch.7aacf5f93aec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83761#discussion_r400383912
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793#discussion_r400383992
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+> @@ -31,7 +31,19 @@ self: super: let
 > [...]
-> +        ExecStart = "${pkgs.xonotic-dedicated}/bin/xonotic-dedicated -userdir ${userDir}";
-> +        Restart = "always";
-> +        User = "xonotic";
-> +        WorkingDirectory = userDir;
-> +      };
+> -  staticAdapters = [ makeStaticLibraries propagateBuildInputs ]
 > +
-> +      preStart = let
-> +          configFile = pkgs.writeText "server.cfg" ''
+> +  # Force a "dev" output for static builds to avoid unwanted build-time noise in "out".
+> +  # Add a "dev" output for static builds in case there are `propagatedBuildInputs`.
+> +  # Do not add "dev" if it already exists.
+> +  addDevOutput = stdenv: stdenv // {
+> +    mkDerivation = args: stdenv.mkDerivation (args // {
+> +      outputs = if stdenv?outputs then
 
-weird indentation
+let it breath :)
+```suggestion
+      outputs = if stdenv ? outputs then
+```
