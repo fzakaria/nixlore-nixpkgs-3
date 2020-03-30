@@ -1,23 +1,31 @@
-From: "mbarak" <mbarak@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package ruby-debug-ide
-Date: Mon, 30 Mar 2020 15:25:57 +0000
-Message-ID: <83779.c606068092@nixpkgs.nixlore.dev>
-In-Reply-To: <83779@nixpkgs.nixlore.dev>
-References: <83779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sysdig: 0.26.5 -> 0.26.6
+Date: Mon, 30 Mar 2020 15:29:43 +0000
+Message-ID: <83784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83779#issuecomment-606068092
-X-GitHub-Login: mbarak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83784
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Try patching the dependency tree manually to see if it fixes the error.
+###### Motivation for this change
 
-I tried using a local version of `ruby-debug-ide` where I explicitely set `debase` as a dependency in the `Gemfile`. That didn't work.
-Do you have anything else I could try?
+###### Things done
 
-Also, it seems like `ruby-debug-ide` tries to install its dependency twice: once with a `Gemfile` and once in `mkrb_conf.rb` here:
-https://github.com/ruby-debug/ruby-debug-ide/blob/master/ext/mkrf_conf.rb#L31
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-This might be part of the issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83784
+base-commit: c392d705181cf3677d1326351bf361354a65e52f
