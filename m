@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] RFC: Force "dev" output in case of static builds
-Date: Mon, 30 Mar 2020 17:26:20 +0000
-Message-ID: <83793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Force "dev" output in case of static builds
+Date: Mon, 30 Mar 2020 17:26:21 +0000
+Message-ID: <83793.patch.7aacf5f93aec@nixpkgs.nixlore.dev>
+In-Reply-To: <83793@nixpkgs.nixlore.dev>
+References: <83793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83793/commits/7aacf5f93aec2b0bcc5cd9dac04bc8ea27ac49c3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,41 @@ This will break packages that require the `propagated-build-inputs` file
 in the main output. An example here are Python packages.
 
 https://github.com/NixOS/nixpkgs/issues/83667
-
-*Note I don't immediately intend to merge this, its just to further the discussion.*
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83793
-base-commit: f59308dc2a741b3ea4a112b2ef28917ba673ff55
+ pkgs/top-level/static.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+index c7db64b99f6f..03a6f3ef4509 100644
+--- a/pkgs/top-level/static.nix
++++ b/pkgs/top-level/static.nix
+@@ -14,7 +14,7 @@ self: super: let
+   inherit (super.stdenvAdapters) makeStaticBinaries
+                                  makeStaticLibraries
+                                  propagateBuildInputs;
+-  inherit (super.lib) foldl optional flip id composeExtensions optionalAttrs;
++  inherit (super.lib) foldl optional flip id composeExtensions optionalAttrs any;
+   inherit (super) makeSetupHook;
+ 
+   # Best effort static binaries. Will still be linked to libSystem,
+@@ -31,7 +31,19 @@ self: super: let
+     });
+   };
+ 
+-  staticAdapters = [ makeStaticLibraries propagateBuildInputs ]
++
++  # Force a "dev" output for static builds to avoid unwanted build-time noise in "out".
++  # Add a "dev" output for static builds in case there are `propagatedBuildInputs`.
++  # Do not add "dev" if it already exists.
++  addDevOutput = stdenv: stdenv // {
++    mkDerivation = args: stdenv.mkDerivation (args // optionalAttrs ((args.propagatedBuildInputs or []) != []) {
++      outputs = if args ? outputs then
++        args.outputs ++ optional (!(any (x: x=="dev") args.outputs)) "dev"
++      else [ "out" "dev" ];
++    });
++  };
++
++  staticAdapters = [ makeStaticLibraries addDevOutput propagateBuildInputs ]
+ 
+     # Apple does not provide a static version of libSystem or crt0.o
+     # So we can’t build static binaries without extensive hacks.
