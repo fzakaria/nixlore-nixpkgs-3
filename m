@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.jupytext: 1.3.4 -> 1.4.1
-Date: Mon, 30 Mar 2020 19:02:35 +0000
-Message-ID: <83797.merged.1585594955@nixpkgs.nixlore.dev>
-In-Reply-To: <83797@nixpkgs.nixlore.dev>
-References: <83797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
+Date: Mon, 30 Mar 2020 19:05:45 +0000
+Message-ID: <83788.c606184442@nixpkgs.nixlore.dev>
+In-Reply-To: <83788@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83797
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#issuecomment-606184442
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be749b3bc034e30a40aa7a06029ca069cc8eef7a.
+The roadmap I envision going forward is to break out the `--add` functionality  so a single package can be added without updating the whole package set. I suspect this will be a large diff so I'd rather hold off for another PR and just automate the current process in this PR. Once we have a bot doing updates contributors would then be able to do single-commit PR's to add packages. My premise is that the processes of updating and adding packages should be completely separated.
