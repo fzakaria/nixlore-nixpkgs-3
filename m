@@ -1,19 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Mon, 30 Mar 2020 19:51:06 +0000
-Message-ID: <83788.r384153136@nixpkgs.nixlore.dev>
-In-Reply-To: <83788@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev>
+Subject: Mark failing to build packages in 20.03 as broken
+Date: Mon, 30 Mar 2020 19:54:17 +0000
+Message-ID: <83805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#pullrequestreview-384153136
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83805
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Describe the bug**
+As Per ZERO Hydra Failure https://github.com/NixOS/nixpkgs/issues/80379, we're supposed to mark every package that fails to build on the stable branch as broken. People can backport fixes to unbreak packages after we cut the final release. This is best done all at once semi-automatically, so this will be a task for @disassembler and I to perform when we are about to cut the final release. (in a PR please :exclamation:)
 
-Went through the commits in order and added my thoughts inline. Probably went a bit overboard with the nitpicky-ness, you don't need to agree everywhere of course.
-
-Thanks for continuing to work on this! I'm worrying about the increasing complexity of this "little helper" a bit, but I do think the changes are worth it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83805
