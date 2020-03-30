@@ -1,17 +1,18 @@
-From: "ertw" <ertw@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ wifi does not work until the service is restarted
-Date: Mon, 30 Mar 2020 17:44:18 +0000
-Message-ID: <82462.c606143531@nixpkgs.nixlore.dev>
-In-Reply-To: <82462@nixpkgs.nixlore.dev>
-References: <82462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: init at 1.3.5
+Date: Mon, 30 Mar 2020 21:32:28 +0000
+Message-ID: <82082.c606263010@nixpkgs.nixlore.dev>
+In-Reply-To: <82082@nixpkgs.nixlore.dev>
+References: <82082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82462#issuecomment-606143531
-X-GitHub-Login: ertw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#issuecomment-606263010
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add to this, the Arch Linux iwd entry specifically calls out issues with the systemd unit failing on startup, which sounds like what I've been running into.
+> Or is there something more specific?
 
-https://wiki.archlinux.org/index.php/Iwd#Systemd_unit_fails_on_startup_due_to_device_not_being_available
+No, I don't think there is anything more specific. 
+If it's cross-platform try using `platforms.x86_64`, otherwise restrict it to linux only with "x86_64-linux".
