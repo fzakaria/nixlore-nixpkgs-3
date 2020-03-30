@@ -1,33 +1,46 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Backport #83518 for 20.03
-Date: Mon, 30 Mar 2020 17:47:52 +0000
-Message-ID: <83796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.tensorflow-estimator: 1.15.1 -> 2.1.0
+Date: Mon, 30 Mar 2020 17:47:53 +0000
+Message-ID: <83796.patch.9939bd67f02f@nixpkgs.nixlore.dev>
+In-Reply-To: <83796@nixpkgs.nixlore.dev>
+References: <83796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83796/commits/9939bd67f02f08383d683f1bc9423040a730ab84
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds new versions, but doesn't change any existing versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c186f5ec4d5148b95ac535ee6affb43bd1de9bc2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83796
-base-commit: 08bd71704950d1dddcd55ddbf58adbd045e0ae50
+ .../python-modules/tensorflow-estimator/default.nix        | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow-estimator/default.nix b/pkgs/development/python-modules/tensorflow-estimator/default.nix
+index 9f6be4d1ddac..47ce0f83b02d 100644
+--- a/pkgs/development/python-modules/tensorflow-estimator/default.nix
++++ b/pkgs/development/python-modules/tensorflow-estimator/default.nix
+@@ -1,19 +1,18 @@
+ { stdenv, fetchPypi, buildPythonPackage
+ , numpy
+-, absl-py 
++, absl-py
+ , mock
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tensorflow-estimator";
+-  # This is effectively 1.15.0. Upstream tagged 1.15.0 by mistake before actually updating the version in setup.py, which is why this tag is called 1.15.1.
+-  version = "1.15.1";
++  version = "2.1.0";
+   format = "wheel";
+ 
+   src = fetchPypi {
+     pname = "tensorflow_estimator";
+     inherit version format;
+-    sha256 = "1fc61wmc0w22frs79j2x4g6wnv5g21xc6rix1g4bsvy9qfvvylw8";
++    sha256 = "0wk9viil54ms1s2ir7zxygqa425i69hx8zngwhdqvw9nlr4gdig5";
+   };
+ 
+   propagatedBuildInputs = [ mock numpy absl-py ];
