@@ -1,15 +1,17 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] pythonPackages.nevergrad: init at 0.3.2
-Date: Mon, 30 Mar 2020 18:17:25 +0000
-Message-ID: <80424.c606159978@nixpkgs.nixlore.dev>
-In-Reply-To: <80424@nixpkgs.nixlore.dev>
-References: <80424@nixpkgs.nixlore.dev>
+Subject: Re: ZERO Hydra Failures 20.03
+Date: Mon, 30 Mar 2020 19:50:17 +0000
+Message-ID: <80379.c606209293@nixpkgs.nixlore.dev>
+In-Reply-To: <80379@nixpkgs.nixlore.dev>
+References: <80379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80424#issuecomment-606159978
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-606209293
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already opened a PR for fcmaes. So I will rebase and update this PR when possible (and switch to pytestCheckHook, as suggested).
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/5
