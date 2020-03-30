@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Feature/xonotic module
-Date: Mon, 30 Mar 2020 17:55:40 +0000
-Message-ID: <83761.rc400384279@nixpkgs.nixlore.dev>
-In-Reply-To: <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
-References: <83761@nixpkgs.nixlore.dev> <83761.patch.20bd4749630e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2020.2 -> 1.2020.5
+Date: Mon, 30 Mar 2020 17:55:51 +0000
+Message-ID: <83764.r384096486@nixpkgs.nixlore.dev>
+In-Reply-To: <83764@nixpkgs.nixlore.dev>
+References: <83764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83761#discussion_r400384279
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83764#pullrequestreview-384096486
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/xonotic.nix b/nixos/modules/services/games/xonotic.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +        default = "";
-> +      };
-> +    };
-> +  });
-> +in {
-> +  options = {
-> +    services.xonotic = {
-> +      enable = mkEnableOption "Xonotic servers";
+Approved.
 
-Can't you just check if cfg.servers != {}?
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
