@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pinning nixpkgs in configuration.nix?
-Date: Sun, 29 Mar 2020 00:11:20 +0000
-Message-ID: <62832.c605536789@nixpkgs.nixlore.dev>
-In-Reply-To: <62832@nixpkgs.nixlore.dev>
-References: <62832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] matrix-appservice-irc: init at 0.12.0
+Date: Mon, 30 Mar 2020 15:34:38 +0000
+Message-ID: <62864.c606073260@nixpkgs.nixlore.dev>
+In-Reply-To: <62864@nixpkgs.nixlore.dev>
+References: <62864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62832#issuecomment-605536789
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62864#issuecomment-606073260
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pinning-nixpkgs-for-nixos-rebuild/6473/5
+We've been running 0.14.0+ for a while now. The only change I made is that we also bundle dev dependencies, as discussed in [this node2nix issue](https://github.com/svanderburg/node2nix/issues/149).
