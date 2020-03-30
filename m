@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.13 -> 1.1.15
-Date: Mon, 30 Mar 2020 17:28:00 +0000
-Message-ID: <83064.merged.1585589280@nixpkgs.nixlore.dev>
-In-Reply-To: <83064@nixpkgs.nixlore.dev>
-References: <83064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python.pkgs.{tensorflow,tensorflow-estimator,tensorflow-tensorboard}-2: Init at 2.0.0
+Date: Mon, 30 Mar 2020 17:40:16 +0000
+Message-ID: <83518.c606141455@nixpkgs.nixlore.dev>
+In-Reply-To: <83518@nixpkgs.nixlore.dev>
+References: <83518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83064
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83518#issuecomment-606141455
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42cc92919d55d9474c7cd2b70beaf857728ca22a.
+OK fixed @FRidh's concerns, and Matt's can be done later because they apply equally to the existing packages. The ofborg failure is because of a master issue.
