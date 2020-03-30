@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mark failing to build packages in 20.03 as broken
-Date: Mon, 30 Mar 2020 19:54:56 +0000
-Message-ID: <83805.c606211526@nixpkgs.nixlore.dev>
-In-Reply-To: <83805@nixpkgs.nixlore.dev>
-References: <83805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] babashka: 0.0.71 -> 0.0.78
+Date: Mon, 30 Mar 2020 19:56:38 +0000
+Message-ID: <83776.rc400455890@nixpkgs.nixlore.dev>
+In-Reply-To: <83776.patch.8d96da83da3c@nixpkgs.nixlore.dev>
+References: <83776@nixpkgs.nixlore.dev> <83776.patch.8d96da83da3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83805#issuecomment-606211526
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83776#discussion_r400455890
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/babashka/default.nix b/pkgs/tools/misc/babashka/default.nix
+> @@ -0,0 +1,57 @@
+> +{ stdenv, fetchcurl, lib, graalvm8 }:
 
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/5
+```suggestion
+{ stdenv, fetchurl, lib, graalvm8 }:
+```
