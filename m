@@ -1,40 +1,59 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mbarak" <mbarak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatpak: 1.6.2 -> 1.6.3
-Date: Mon, 30 Mar 2020 14:38:47 +0000
-Message-ID: <83781.patch.72aceab6efc7@nixpkgs.nixlore.dev>
-In-Reply-To: <83781@nixpkgs.nixlore.dev>
-References: <83781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Package ruby-debug-ide
+Date: Mon, 30 Mar 2020 14:45:31 +0000
+Message-ID: <83779.c606044035@nixpkgs.nixlore.dev>
+In-Reply-To: <83779@nixpkgs.nixlore.dev>
+References: <83779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83781/commits/72aceab6efc726b7d44ae3b8ea8ccaed4385df40
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83779#issuecomment-606044035
+X-GitHub-Login: mbarak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/flatpak/flatpak/releases/tag/1.6.3
----
- pkgs/development/libraries/flatpak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is the error I am getting when I try to build
+```
+mbarak@ruby-debug-ide-dev:~/nixpkgs$ nix-build -I . -A ruby-debug-ide --show-trace 
+these derivations will be built:
+  /nix/store/qz5d4ag3gxxcdyrk4n5488a2lx8i5zf3-ruby2.6.5-ruby-debug-ide-0.7.0.drv
+  /nix/store/4jvldsnnknxshz3fwxwh49rhgw8pj3ij-ruby-debug-ide-0.7.0.drv
+  /nix/store/ck76j91x4n0s0s7wv3xcw1414kji1nmn-ruby-debug-ide-0.7.0.drv
+building '/nix/store/qz5d4ag3gxxcdyrk4n5488a2lx8i5zf3-ruby2.6.5-ruby-debug-ide-0.7.0.drv'...
+unpacking sources
+patching sources
+configuring
+no configure script, doing nothing
+installing
+buildFlags: 
+WARNING:  You build with buildroot.
+  Build root: /
+  Bin dir: /nix/store/lbm5aw087kk9g05bv1fixj5020frc7rc-ruby2.6.5-ruby-debug-ide-0.7.0/lib/ruby/gems/2.6.0/bin
+  Gem home: /nix/store/lbm5aw087kk9g05bv1fixj5020frc7rc-ruby2.6.5-ruby-debug-ide-0.7.0/lib/ruby/gems/2.6.0
+Building native extensions. This could take a while...
+ERROR:  Error installing /nix/store/xsayw8pjzjiycsfn7wiagrlj7pz62n8s-ruby-debug-ide-0.7.0.gem:
+        ERROR: Failed to build gem native extension.
 
-diff --git a/pkgs/development/libraries/flatpak/default.nix b/pkgs/development/libraries/flatpak/default.nix
-index 3788974e1244..ceca7e24fb6e 100644
---- a/pkgs/development/libraries/flatpak/default.nix
-+++ b/pkgs/development/libraries/flatpak/default.nix
-@@ -54,14 +54,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flatpak";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   # TODO: split out lib once we figure out what to do with triggerdir
-   outputs = [ "out" "dev" "man" "doc" "installedTests" ];
- 
-   src = fetchurl {
-     url = "https://github.com/flatpak/flatpak/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "02k9p5n60gz2k85n805n9niic4miw0mfh0i7yk1vrc8vaa5h69wd";
-+    sha256 = "17s8nqdxd4xdy7ag9bw06adxccha78jmlsa3zpqnl3qh92pg0hji";
-   };
- 
-   patches = [
+    current directory: /nix/store/lbm5aw087kk9g05bv1fixj5020frc7rc-ruby2.6.5-ruby-debug-ide-0.7.0/lib/ruby/gems/2.6.0/gems/ruby-debug-ide-0.7.0/ext
+/nix/store/a3wafb77xrn5wcz21sxg8l40kdlm2wny-ruby-2.6.5/bin/ruby mkrf_conf.rb
+NOTE: Gem::DependencyInstaller#find_gems_with_sources is deprecated with no replacement. It will be removed on or after 2019-12-01.
+Gem::DependencyInstaller#find_gems_with_sources called from mkrf_conf.rb:6.
+NOTE: Gem::DependencyInstaller#find_gems_with_sources is deprecated with no replacement. It will be removed on or after 2019-12-01.
+Gem::DependencyInstaller#find_gems_with_sources called from mkrf_conf.rb:7.
+Installing base gem
+Unable to resolve dependency: user requested 'debase (> 0)'
+/nix/store/a3wafb77xrn5wcz21sxg8l40kdlm2wny-ruby-2.6.5/lib/ruby/2.6.0/rubygems/resolver/installer_set.rb:72:in `add_always_install'
+  /nix/store/a3wafb77xrn5wcz21sxg8l40kdlm2wny-ruby-2.6.5/lib/ruby/2.6.0/rubygems/dependency_installer.rb:394:in `resolve_dependencies'
+  /nix/store/a3wafb77xrn5wcz21sxg8l40kdlm2wny-ruby-2.6.5/lib/ruby/2.6.0/rubygems/dependency_installer.rb:301:in `install'
+  mkrf_conf.rb:36:in `rescue in <main>'
+  mkrf_conf.rb:29:in `<main>'
+
+rake failed, exit code 1
+
+Gem files will remain installed in /nix/store/lbm5aw087kk9g05bv1fixj5020frc7rc-ruby2.6.5-ruby-debug-ide-0.7.0/lib/ruby/gems/2.6.0/gems/ruby-debug-ide-0.7.0 for inspection.
+Results logged to /nix/store/lbm5aw087kk9g05bv1fixj5020frc7rc-ruby2.6.5-ruby-debug-ide-0.7.0/lib/ruby/gems/2.6.0/extensions/x86_64-linux/2.6.0/ruby-debug-ide-0.7.0/gem_make.out
+builder for '/nix/store/qz5d4ag3gxxcdyrk4n5488a2lx8i5zf3-ruby2.6.5-ruby-debug-ide-0.7.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/4jvldsnnknxshz3fwxwh49rhgw8pj3ij-ruby-debug-ide-0.7.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/ck76j91x4n0s0s7wv3xcw1414kji1nmn-ruby-debug-ide-0.7.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ck76j91x4n0s0s7wv3xcw1414kji1nmn-ruby-debug-ide-0.7.0.drv' failed
+```
