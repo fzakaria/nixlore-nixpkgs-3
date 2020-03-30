@@ -1,13 +1,13 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.subunit: fix build and add tests
-Date: Mon, 30 Mar 2020 22:20:06 +0000
-Message-ID: <83813.rc400529089@nixpkgs.nixlore.dev>
-In-Reply-To: <83813.patch.c178d41b86aa@nixpkgs.nixlore.dev>
-References: <83813@nixpkgs.nixlore.dev> <83813.patch.c178d41b86aa@nixpkgs.nixlore.dev>
+Date: Mon, 30 Mar 2020 22:23:11 +0000
+Message-ID: <83813.rc400530325@nixpkgs.nixlore.dev>
+In-Reply-To: <83813.rc400529089@nixpkgs.nixlore.dev>
+References: <83813@nixpkgs.nixlore.dev> <83813.rc400529089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83813#discussion_r400529089
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83813#discussion_r400530325
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# python dependencies
 > +, subunit
 
-`subunit` is a pkgs dependency.
+Yea, looks when I was refactoring, some of my changes didnt occur. Thanks
