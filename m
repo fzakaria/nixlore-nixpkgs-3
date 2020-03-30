@@ -1,23 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xow: init at 0.4
-Date: Mon, 30 Mar 2020 04:19:09 +0000
-Message-ID: <83732.rc399919073@nixpkgs.nixlore.dev>
-In-Reply-To: <83732.patch.081ed8f01261@nixpkgs.nixlore.dev>
-References: <83732@nixpkgs.nixlore.dev> <83732.patch.081ed8f01261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.docker: use dontUseSetuptoolsCheck
+Date: Mon, 30 Mar 2020 04:45:35 +0000
+Message-ID: <83748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83732#discussion_r399919073
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83748
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/xow/default.nix b/pkgs/misc/drivers/xow/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, libusb }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "xow";
-> +  version = "0.3";
+###### Motivation for this change
 
-https://github.com/medusalix/xow/releases/tag/v0.4 has been released in the meanwhile.
+Noticed one odd use of doCheck while grepping for setuptoolsCheckPhase.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83748
+base-commit: 2ce7e4ffb7893a0dd74c5f346cff3560db6dc930
