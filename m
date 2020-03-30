@@ -1,27 +1,17 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffado: 2.4.1 -> 2.4.2
-Date: Mon, 30 Mar 2020 03:18:59 +0000
-Message-ID: <83128.rc399906990@nixpkgs.nixlore.dev>
-In-Reply-To: <83128.rc399735241@nixpkgs.nixlore.dev>
-References: <83128@nixpkgs.nixlore.dev> <83128.rc399735241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk-gnutella: 1.1.14 -> 1.1.15
+Date: Mon, 30 Mar 2020 03:19:07 +0000
+Message-ID: <83067.r383508141@nixpkgs.nixlore.dev>
+In-Reply-To: <83067@nixpkgs.nixlore.dev>
+References: <83067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83128#discussion_r399906990
-X-GitHub-Login: michojel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83067#pullrequestreview-383508141
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-> @@ -40,29 +60,41 @@ in stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> +  preFixup = ''
-> +    wrapQtApp $bin/bin/ffado-mixer
-> +  '';
-> +
->    meta = with stdenv.lib; {
->      homepage = http://www.ffado.org;
+Changes requested.
 
-Thanks. Quoted.
+Can you squash up all the commits?  Otherwise LGTM.
