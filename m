@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nodejs backport
-Date: Mon, 30 Mar 2020 15:37:06 +0000
-Message-ID: <83026.merged.1585582626@nixpkgs.nixlore.dev>
-In-Reply-To: <83026@nixpkgs.nixlore.dev>
-References: <83026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtkWithQt4: remove package
+Date: Mon, 30 Mar 2020 15:56:35 +0000
+Message-ID: <83025.c606086058@nixpkgs.nixlore.dev>
+In-Reply-To: <83025@nixpkgs.nixlore.dev>
+References: <83025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83026
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83025#issuecomment-606086058
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-19.09 as ce73818c3fca61f9bf6fe50ee1e293d3674f3a5c.
+Closing for now, may upgrade to Qt5 if I have a chance sometime.
