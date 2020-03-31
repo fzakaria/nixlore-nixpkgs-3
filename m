@@ -1,15 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prosody: 0.11.3 -> 0.11.5
-Date: Tue, 31 Mar 2020 14:24:31 +0000
-Message-ID: <83826.merged.1585664671@nixpkgs.nixlore.dev>
-In-Reply-To: <83826@nixpkgs.nixlore.dev>
-References: <83826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nghttp2: add python bindings as pythonPackages.nghttp2
+Date: Tue, 31 Mar 2020 14:27:05 +0000
+Message-ID: <83795.merged.1585664825@nixpkgs.nixlore.dev>
+In-Reply-To: <83795@nixpkgs.nixlore.dev>
+References: <83795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83795
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa6dcf21e8e3a0eabe16e52522522a8b9f8bf0b.
+Merged into staging as aa304bb398a5a079eeb376dfc084b05cd1769cec.
