@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alibuild: 1.5.4rc3 -> 1.5.5
-Date: Tue, 31 Mar 2020 16:29:48 +0000
-Message-ID: <83855.r384905437@nixpkgs.nixlore.dev>
-In-Reply-To: <83855@nixpkgs.nixlore.dev>
-References: <83855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos: default `environment.homeBinInPath` to false"
+Date: Tue, 31 Mar 2020 16:34:30 +0000
+Message-ID: <83881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83855#pullrequestreview-384905437
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83881
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This reverts commit a06529b7adbfe39e06c10d0c539418d130f2fecc. Having `~/bin` in `$PATH` has been the case in NixOS since forever or so, so I don't see a strong reason for changing this. People who don't want this can set `environment.homeBinInPath` to false now.
 
-LGTM
-
-Result of nixpkgs-review pr 83855 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- alibuild
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83881
+base-commit: a90b82dfe9e89e579473591454f0f1c28b264bd5
