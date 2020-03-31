@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ausweisapp2: init at 1.20.0
-Date: Tue, 31 Mar 2020 14:59:50 +0000
-Message-ID: <81210.r384822090@nixpkgs.nixlore.dev>
-In-Reply-To: <81210@nixpkgs.nixlore.dev>
-References: <81210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kent: init at 394
+Date: Tue, 31 Mar 2020 16:47:58 +0000
+Message-ID: <81550.c606745086@nixpkgs.nixlore.dev>
+In-Reply-To: <81550@nixpkgs.nixlore.dev>
+References: <81550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210#pullrequestreview-384822090
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81550#issuecomment-606745086
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thank for the pointers @puzzlewolf  !!
+
+I'll look into them during the weekend. I think `unfree` could be an option as well :-)
