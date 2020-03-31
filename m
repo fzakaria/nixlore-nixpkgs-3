@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: 2.7 -> 2.7.90
-Date: Tue, 31 Mar 2020 03:59:39 +0000
-Message-ID: <82284.closed.1585627179@nixpkgs.nixlore.dev>
-In-Reply-To: <82284@nixpkgs.nixlore.dev>
-References: <82284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: init at 1.3.5
+Date: Tue, 31 Mar 2020 05:18:32 +0000
+Message-ID: <82082.c606405671@nixpkgs.nixlore.dev>
+In-Reply-To: <82082@nixpkgs.nixlore.dev>
+References: <82082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82284
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82082#issuecomment-606405671
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I just rebuilt with v1.3.4, with and without cuda still works great.
