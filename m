@@ -1,17 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.16.5 -> 3.17.0
-Date: Tue, 31 Mar 2020 10:31:22 +0000
-Message-ID: <83862.c606539792@nixpkgs.nixlore.dev>
-In-Reply-To: <83862@nixpkgs.nixlore.dev>
-References: <83862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] computecpp: 1.2.0 -> 1.3.0
+Date: Tue, 31 Mar 2020 10:35:27 +0000
+Message-ID: <83869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83862#issuecomment-606539792
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83869
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do we go about testing this one?
+###### Motivation for this change
+Update to most recent version of ComputeCpp.
 
-Please rebase the pull request onto the `staging` branch. We will test some canary packages by hand, and let Hydra test the rest after merging. The `staging` branch won't be merged into `master` until any significant problems are fixed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83869
+base-commit: d2e422fcef0273269ad8e54b5ac4d8b877c2f5ad
