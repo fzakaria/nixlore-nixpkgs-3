@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
-Date: Tue, 31 Mar 2020 11:45:29 +0000
-Message-ID: <83798.rc400847351@nixpkgs.nixlore.dev>
-In-Reply-To: <83798.patch.9546a64d468a@nixpkgs.nixlore.dev>
-References: <83798@nixpkgs.nixlore.dev> <83798.patch.9546a64d468a@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 11:46:16 +0000
+Message-ID: <83798.rc400847724@nixpkgs.nixlore.dev>
+In-Reply-To: <83798.rc400847351@nixpkgs.nixlore.dev>
+References: <83798@nixpkgs.nixlore.dev> <83798.rc400847351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r400847351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r400847724
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,10 @@ Content-Transfer-Encoding: 8bit
 > +        pool = Pool(processes=args.proc)
 >          results = pool.map(prefetch_with_cache, plugin_names)
 
-Please add an conditional to not use the pool if `processes == 1`. The pool creates background threads which are harder to debug.
+```
+if processes == 1:
+   results = list(map(prefetch_with_cache, plugin_names))
+else:
+   pool = Pool(processes=args.proc)
+   results = pool.map(prefetch_with_cache, plugin_names)
+```
