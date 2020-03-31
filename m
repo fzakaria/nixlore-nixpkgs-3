@@ -1,35 +1,69 @@
 From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add s1341 as a maintainer
-Date: Tue, 31 Mar 2020 07:30:26 +0000
-Message-ID: <83856.patch.3230e68de4e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zplug: init at 2.4.2
+Date: Tue, 31 Mar 2020 07:30:27 +0000
+Message-ID: <83856.patch.9b8f2ff7b76a@nixpkgs.nixlore.dev>
 In-Reply-To: <83856@nixpkgs.nixlore.dev>
 References: <83856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856/commits/3230e68de4e2274a2b50062a51ec8934fc0c8dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856/commits/9b8f2ff7b76a8ea7ddae951a52caa7c52f85bb05
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/shells/zsh/zplug/default.nix | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/shells/zsh/zplug/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 699707e1f3ac..7c24cc55242b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6497,6 +6497,12 @@
-     githubId = 766350;
-     name = "Richard Zetterberg";
-   };
-+  s1341 = {
-+    email = "s1341@shmarya.net";
-+    name = "Shmarya Rubenstein";
-+    github = "s1341";
-+    githubId = 5682183;
+diff --git a/pkgs/shells/zsh/zplug/default.nix b/pkgs/shells/zsh/zplug/default.nix
+new file mode 100644
+index 000000000000..d35eb345dda9
+--- /dev/null
++++ b/pkgs/shells/zsh/zplug/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "zplug";
++  version = "2.4.2";
++
++  src = fetchFromGitHub {
++    owner = "zplug";
++    repo = pname;
++    rev = version;
++    sha256 = "0hci1pbs3k5icwfyfw5pzcgigbh9vavprxxvakg1xm19n8zb61b3";
 +  };
-   samdoshi = {
-     email = "sam@metal-fish.co.uk";
-     github = "samdoshi";
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontPatch = true;
++
++  installPhase = ''
++    mkdir -p $out
++    cp -r $src/* $out/
++  '';
++
++  meta = with lib; {
++    description = "A next-generation plugin manager for zsh";
++    homepage = "https://github.com/zplug/zplug";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = [ maintainers.s1341 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dee871b0898f..81b5ab97cb59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7736,6 +7736,8 @@ in
+   zpaq = callPackage ../tools/archivers/zpaq { };
+   zpaqd = callPackage ../tools/archivers/zpaq/zpaqd.nix { };
+ 
++  zplug = callPackage ../shells/zsh/zplug { };
++
+   zsh-autoenv = callPackage ../tools/misc/zsh-autoenv { };
+ 
+   zsh-bd = callPackage ../shells/zsh/zsh-bd { };
