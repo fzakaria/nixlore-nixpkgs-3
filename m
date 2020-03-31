@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sssd: Port to samba-4.12
-Date: Tue, 31 Mar 2020 01:45:29 +0000
-Message-ID: <83815.r384348079@nixpkgs.nixlore.dev>
-In-Reply-To: <83815@nixpkgs.nixlore.dev>
-References: <83815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: custom wine installations require libkrb5. Backport #83645
+Date: Tue, 31 Mar 2020 01:52:09 +0000
+Message-ID: <83655.c606349745@nixpkgs.nixlore.dev>
+In-Reply-To: <83655@nixpkgs.nixlore.dev>
+References: <83655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83815#pullrequestreview-384348079
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83655#issuecomment-606349745
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for pointing that out - I'll update this PR once the other one is merged
