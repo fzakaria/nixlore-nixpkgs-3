@@ -1,15 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.elementpath: 1.3.3 -> 1.4.0
-Date: Tue, 31 Mar 2020 00:17:24 +0000
-Message-ID: <77216.c606320484@nixpkgs.nixlore.dev>
-In-Reply-To: <77216@nixpkgs.nixlore.dev>
-References: <77216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.stem: 1.7.1 -> 1.8.0
+Date: Tue, 31 Mar 2020 00:21:34 +0000
+Message-ID: <77224.r384321846@nixpkgs.nixlore.dev>
+In-Reply-To: <77224@nixpkgs.nixlore.dev>
+References: <77224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77216#issuecomment-606320484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77224#pullrequestreview-384321846
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing this due to merge conflicts. Nxipkgs-update will be able to create a new PR
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 77224 [1](https://github.com/Mic92/nixpkgs-review)  7 package built:
+- nyx  - onioncircuits  - prometheus-tor-exporter  - python27Packages.stem  - python37Packages.stem  - python38Packages.stem  - qutebrowser
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
