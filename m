@@ -1,33 +1,43 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] croc: 8.0.4 -> 8.0.5
-Date: Tue, 31 Mar 2020 22:42:12 +0000
-Message-ID: <83903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] croc: 8.0.4 -> 8.0.5
+Date: Tue, 31 Mar 2020 22:42:13 +0000
+Message-ID: <83903.patch.8ecb0108d63d@nixpkgs.nixlore.dev>
+In-Reply-To: <83903@nixpkgs.nixlore.dev>
+References: <83903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83903/commits/8ecb0108d63d8eb143cbb0a8c38782d37dda92aa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/schollz/croc/releases/tag/v8.0.5
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83903
-base-commit: 0a7c10f701c27ee05e4fe274e7f004428ceed06f
+ pkgs/tools/networking/croc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
+index 0412020518e5..20c9fe714511 100644
+--- a/pkgs/tools/networking/croc/default.nix
++++ b/pkgs/tools/networking/croc/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "croc";
+-  version = "8.0.4";
++  version = "8.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "schollz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0dc6h102jr5dkg6r3xxma51g702dnyd3d6s5rilwv1fivxn3bj43";
++    sha256 = "1qc7na1c0c5i2r19vg54ggvcmnkyz024hqlbzgix2v5n6wlpk0fc";
+   };
+ 
+-  modSha256 = "0ng4x9zmwax2vskbcadra4pdkgy1p1prmgkg1bjmh3b8rwsrhr0q";
++  modSha256 = "1y6qfb71vaard2l9fv83alprwpvii0pbzl8b3damd4j9x158hk7b";
+ 
+   subPackages = [ "." ];
+ 
