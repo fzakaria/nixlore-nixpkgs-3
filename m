@@ -1,32 +1,35 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "s1341" <github@shmarya.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zplug: init at 2.4.2
-Date: Tue, 31 Mar 2020 07:30:25 +0000
-Message-ID: <83856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add s1341 as a maintainer
+Date: Tue, 31 Mar 2020 07:30:26 +0000
+Message-ID: <83856.patch.3230e68de4e2@nixpkgs.nixlore.dev>
+In-Reply-To: <83856@nixpkgs.nixlore.dev>
+References: <83856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856/commits/3230e68de4e2274a2b50062a51ec8934fc0c8dd2
 X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add the zplug zsh plugin manager.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83856
-base-commit: 252ca376fa7903f60b31498f8a41437daf7d9946
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 699707e1f3ac..7c24cc55242b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6497,6 +6497,12 @@
+     githubId = 766350;
+     name = "Richard Zetterberg";
+   };
++  s1341 = {
++    email = "s1341@shmarya.net";
++    name = "Shmarya Rubenstein";
++    github = "s1341";
++    githubId = 5682183;
++  };
+   samdoshi = {
+     email = "sam@metal-fish.co.uk";
+     github = "samdoshi";
