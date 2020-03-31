@@ -1,27 +1,31 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffr: 0.1.2 -> 0.1.4
-Date: Tue, 31 Mar 2020 14:30:19 +0000
-Message-ID: <83866.rc400960173@nixpkgs.nixlore.dev>
-In-Reply-To: <83866.rc400939002@nixpkgs.nixlore.dev>
-References: <83866@nixpkgs.nixlore.dev> <83866.rc400939002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/magic-wormhole-mailbox-server: moving from mail to networking
+Date: Tue, 31 Mar 2020 14:30:20 +0000
+Message-ID: <83876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83866#discussion_r400960173
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83876
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/diffr/default.nix b/pkgs/tools/text/diffr/default.nix
-> @@ -2,23 +2,23 @@
-> [...]
-> -  cargoSha256 = "17xgjk8li29b8q8p2bi56klqg0v2q0j6ich438c4p06jrszccx1f";
-> +  cargoSha256 = "09yn02985yv40n9y0ipz0jmj7iqhz7l8hd3ry9ib3fyw9pyklnfa";
->  
-> -  nativeBuildInputs = [];
->    buildInputs = (stdenv.lib.optional stdenv.isDarwin Security);
->  
-> +  preCheck = ''
-> +    export DIFFR_TESTS_BINARY_PATH=$PWD/target/release/diffr
+###### Motivation for this change
 
-Fixed!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83876
+base-commit: 3aa6dcf21e8e3a0eabe16e52522522a8b9f8bf0b
