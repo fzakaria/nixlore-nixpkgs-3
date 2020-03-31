@@ -1,59 +1,88 @@
 From: "svantepolk" <svantepolk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] fixup! raylib: Init at 2.6.0
-Date: Tue, 31 Mar 2020 09:18:42 +0000
-Message-ID: <83861.patch.14e2faeeb6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] fixup! fixup! raylib: Init at 2.6.0
+Date: Tue, 31 Mar 2020 09:18:43 +0000
+Message-ID: <83861.patch.6628a58e271d@nixpkgs.nixlore.dev>
 In-Reply-To: <83861@nixpkgs.nixlore.dev>
 References: <83861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83861/commits/14e2faeeb6b3224496dda8691c9a52ba85e4b53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83861/commits/6628a58e271d6c01f0f2ee0f731b77e148cc562b
 X-GitHub-Login: svantepolk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libraylib/default.nix           | 28 ++++++++-----------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+ .../libraries/libraylib/default.nix           | 30 -------------------
+ pkgs/development/libraries/raylib/default.nix | 30 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libraylib/default.nix
+ create mode 100644 pkgs/development/libraries/raylib/default.nix
 
 diff --git a/pkgs/development/libraries/libraylib/default.nix b/pkgs/development/libraries/libraylib/default.nix
-index fae77abba68d..f9bdf93c0fed 100644
+deleted file mode 100644
+index f9bdf93c0fed..000000000000
 --- a/pkgs/development/libraries/libraylib/default.nix
-+++ b/pkgs/development/libraries/libraylib/default.nix
-@@ -1,25 +1,12 @@
- with import <nixpkgs> { };
--let
--  version = "2.6.0";
--  name = "raylib-${version}";
--  hash = "494e95eaf8daf3f086116dfd6a5fd2e9a2166fc744eabf4f3067bf887d4fb5ef";
--in
++++ /dev/null
+@@ -1,30 +0,0 @@
+-with import <nixpkgs> { };
+-
 -stdenv.mkDerivation {
--  inherit name;
- 
+-  pname = "raylib";
+-  version = "2.6.0";
+-
+-  src = fetchurl {
+-    url = "https://github.com/raysan5/raylib/archive/2.6.0.tar.gz";
+-    sha256 = "494e95eaf8daf3f086116dfd6a5fd2e9a2166fc744eabf4f3067bf887d4fb5ef";
+-  };
+-
+-  buildInputs = [
+-    libGL
+-    xorg.libX11
+-    xorg.libXcursor
+-    xorg.libXrandr
+-    xorg.libXinerama
+-    xlibs.libXi
+-    xlibs.libXext
+-  ];
+-
+-  nativeBuildInputs = [ cmake ];
+-
 -  meta = {
 -    description = "A simple and easy-to-use library to enjoy videogames programming";
--    repo = "raylib";
--    owner = "raysan5";
+-    homepage = "https://www.raylib.com";
 -    license = stdenv.lib.licenses.zlib;
 -    maintainers = [ stdenv.lib.mantainers.svantepolk ];
--    rev = version;
--    sha256 = hash;
 -  };
+-}
+diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+new file mode 100644
+index 000000000000..f9bdf93c0fed
+--- /dev/null
++++ b/pkgs/development/libraries/raylib/default.nix
+@@ -0,0 +1,30 @@
++with import <nixpkgs> { };
++
 +stdenv.mkDerivation {
 +  pname = "raylib";
 +  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "https://github.com/raysan5/raylib/archive/2.6.0.tar.gz";
--    sha256 = hash;
++
++  src = fetchurl {
++    url = "https://github.com/raysan5/raylib/archive/2.6.0.tar.gz";
 +    sha256 = "494e95eaf8daf3f086116dfd6a5fd2e9a2166fc744eabf4f3067bf887d4fb5ef";
-   };
- 
-   buildInputs = [
-@@ -33,4 +20,11 @@ stdenv.mkDerivation {
-   ];
- 
-   nativeBuildInputs = [ cmake ];
++  };
++
++  buildInputs = [
++    libGL
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXrandr
++    xorg.libXinerama
++    xlibs.libXi
++    xlibs.libXext
++  ];
++
++  nativeBuildInputs = [ cmake ];
 +
 +  meta = {
 +    description = "A simple and easy-to-use library to enjoy videogames programming";
@@ -61,4 +90,4 @@ index fae77abba68d..f9bdf93c0fed 100644
 +    license = stdenv.lib.licenses.zlib;
 +    maintainers = [ stdenv.lib.mantainers.svantepolk ];
 +  };
- }
++}
