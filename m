@@ -1,29 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Shapely: 1.6.4.post2 -> 1.7.0
-Date: Tue, 31 Mar 2020 01:57:26 +0000
-Message-ID: <83673.r384352225@nixpkgs.nixlore.dev>
-In-Reply-To: <83673@nixpkgs.nixlore.dev>
-References: <83673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.19.0.1 -> 0.19.1
+Date: Tue, 31 Mar 2020 01:59:12 +0000
+Message-ID: <83817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83673#pullrequestreview-384352225
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83817
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Simple update of the application.
+###### Things done
 
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/83673
-1 package failed to build:
-python38Packages.apache-airflow
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-43 packages built:
-apache-airflow buku cura curaLulzbot python27Packages.descartes python27Packages.flask-admin python27Packages.geoalchemy2 python27Packages.labelbox python27Packages.pyosmium python27Packages.shapely python37Packages.aplpy python37Packages.basemap python37Packages.cartopy python37Packages.descartes python37Packages.flask-admin python37Packages.geoalchemy2 python37Packages.geopandas python37Packages.imgaug python37Packages.labelbox python37Packages.mask-rcnn python37Packages.osmnx python37Packages.owslib python37Packages.pyosmium python37Packages.pyproj python37Packages.shapely python37Packages.uranium python38Packages.aplpy python38Packages.basemap python38Packages.cartopy python38Packages.descartes python38Packages.flask-admin python38Packages.geoalchemy2 python38Packages.geopandas python38Packages.imgaug python38Packages.labelbox python38Packages.osmnx python38Packages.owslib python38Packages.pyosmium python38Packages.pyproj python38Packages.shapely python38Packages.uranium qgis qgis-unwrapped
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83817
+base-commit: 4bbb0e83b1f1d6f16907683676902d9a2cb718ec
