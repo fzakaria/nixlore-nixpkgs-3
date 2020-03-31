@@ -1,37 +1,36 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Unbreak os prober test
-Date: Tue, 31 Mar 2020 20:09:12 +0000
-Message-ID: <83894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vmTools.diskImageFuns.debian9i386: update source url
+Date: Tue, 31 Mar 2020 20:09:13 +0000
+Message-ID: <83894.patch.671dc2a5ca8e@nixpkgs.nixlore.dev>
+In-Reply-To: <83894@nixpkgs.nixlore.dev>
+References: <83894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83894/commits/671dc2a5ca8e7fe55833590ceffdcf6c52064c32
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unbreak os-prober test. I had to disable documentation to prevent OOM.
+referenced packets were removed from the mirrors
 
 Fixes #77396 #80041
-
-CC @Ekleog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83894
-base-commit: 12c634ca2aad6539762d5bfebb06c50e19a2c2f7
+ pkgs/build-support/vm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 488c7f2ce2c7..487a91145c51 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -1022,8 +1022,8 @@ rec {
+       name = "debian-9.8-stretch-i386";
+       fullName = "Debian 9.8 Stretch (i386)";
+       packagesList = fetchurl {
+-        url = http://snapshot.debian.org/archive/debian/20190503T090946Z/dists/stretch/main/binary-i386/Packages.xz;
+-        sha256 = "1dr3skl35iyj85qlc33lq4whippbqf327vnbcyfqqrv6h86k68mw";
++        url = http://snapshot.debian.org/archive/debian/20200301T030401Z/dists/stretch/main/binary-i386/Packages.xz;
++        sha256 = "1jglr1d1jys3xddp8f7w9j05db39fah8xy4gfkpqbd1b5d2caslz";
+       };
+       urlPrefix = mirror://debian;
+       packages = commonDebianPackages;
