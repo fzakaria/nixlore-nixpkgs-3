@@ -1,27 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.pandoc-crossref: fix build and more
-Date: Tue, 31 Mar 2020 08:46:23 +0000
-Message-ID: <83810.rc400743179@nixpkgs.nixlore.dev>
-In-Reply-To: <83810.rc400570663@nixpkgs.nixlore.dev>
-References: <83810@nixpkgs.nixlore.dev> <83810.rc400570663@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 08:47:08 +0000
+Message-ID: <83810.merged.1585644428@nixpkgs.nixlore.dev>
+In-Reply-To: <83810@nixpkgs.nixlore.dev>
+References: <83810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83810#discussion_r400743179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83810
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1193,10 +1192,9 @@ self: super: {
-> [...]
-> 
->    # Remove unecessary constraint:
-> -  # https://github.com/agrafix/superbuffer/pull/2
-> -  superbuffer = overrideCabal super.superbuffer (drv: {
-> +  data-accessor-template = overrideCabal super.data-accessor-template (drv: {
->      postPatch = ''
-> -      sed -i 's#QuickCheck < 2.10#QuickCheck < 2.13#' superbuffer.cabal
-> +      sed -i 's#template-haskell >=2.11 && <2.15#template-haskell#' data-accessor-template.cabal
-
-Done, thank you.
+Merged into haskell-updates as 01b7fcb54c46532b3b08e769f4b927051cba53e6.
