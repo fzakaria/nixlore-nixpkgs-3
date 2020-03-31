@@ -1,19 +1,22 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-5,kde,kde-frameworks: update
-Date: Tue, 31 Mar 2020 10:27:53 +0000
-Message-ID: <83435.r384595316@nixpkgs.nixlore.dev>
-In-Reply-To: <83435@nixpkgs.nixlore.dev>
-References: <83435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uberwriter: renamed to apostrophe
+Date: Tue, 31 Mar 2020 10:57:44 +0000
+Message-ID: <83503.rc400821995@nixpkgs.nixlore.dev>
+In-Reply-To: <83503.patch.db9a868fe6bd@nixpkgs.nixlore.dev>
+References: <83503@nixpkgs.nixlore.dev> <83503.patch.db9a868fe6bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83435#pullrequestreview-384595316
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83503#discussion_r400821995
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18582,6 +18578,10 @@ in
+>  
+>    appeditor = callPackage ../applications/misc/appeditor { };
+>  
+> +  apostrophe = callPackage ../applications/editors/apostrophe {
 
-I don't know what's going on with the patches, but some important fixes were removed.
-
-Because these are three package sets with different release schedules, I would prefer to update them each in a separate pull request.
+Maybe this should get an entry in `pkgs/top-level/aliases.nix`?
