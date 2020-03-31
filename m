@@ -1,35 +1,20 @@
 From: "Wraul" <Wraul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Tue, 31 Mar 2020 18:26:06 +0000
-Message-ID: <79370.rc401123380@nixpkgs.nixlore.dev>
-In-Reply-To: <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev> <79370.patch.6c9df40a4bc8@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 18:27:58 +0000
+Message-ID: <79370.r384986255@nixpkgs.nixlore.dev>
+In-Reply-To: <79370@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r401123380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#pullrequestreview-384986255
 X-GitHub-Login: Wraul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
-> @@ -4,7 +4,106 @@ with lib;
-> [...]
-> +        for f in $( find ${src} -maxdepth 2 -type f -name '${cfg.filter}' ); do
-> +          cp -v $f $out/
-> +        done
-> +      '';
-> +
-> +  compileDTS = name: f: pkgs.runCommand "${name}-dtbo" {} ''
-> +    ${pkgs.dtc}/bin/dtc -I dts ${f} -O dtb -@ -o $out
-> +  '';
+I'm trying to utilize this PR for my Raspberry pi 3. The way I'm doing things currently is by cross-compiling on a Ubuntu machine and deploying the result to the rpi using nixops.
 
-For cross-compiling I had to make this change or else the ARM version  of `dtc` were used.
+The cross-compilation didn't work without a couple of changes, though. So I thought I should make you aware of this fact.
 
-```suggestion
-  compileDTS = name: f: pkgs.callPackage({dtc}: pkgs.runCommand "${name}-dtbo" {
-    nativeBuildInputs = [dtc];
-  } ''
-    dtc -I dts ${f} -O dtb -@ -o $out
-  '') {};
-```
+I have left two code comments which should show the changes I made.
+Though I'm very new to Nix so this is most likely not the way to go about fixing this, but it did at least allow me to get through the compilation.
