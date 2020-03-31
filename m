@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add vim plugins (lightline-bufferline, SimpylFold, splitjoin-vim, vim-python-pep8-indent)
-Date: Tue, 31 Mar 2020 04:46:43 +0000
-Message-ID: <83002.r384399327@nixpkgs.nixlore.dev>
-In-Reply-To: <83002@nixpkgs.nixlore.dev>
-References: <83002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc450: enable to default option disable-initial-exec-tls
+Date: Tue, 31 Mar 2020 08:26:33 +0000
+Message-ID: <82711.c606477312@nixpkgs.nixlore.dev>
+In-Reply-To: <82711@nixpkgs.nixlore.dev>
+References: <82711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83002#pullrequestreview-384399327
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82711#issuecomment-606477312
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-commits LGTM
+@flokli found correct method to ignore `environment.memoryAllocator.provider`
+```
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index f9e657f5774..7dc313b7239 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -378,6 +378,7 @@ in
+           RuntimeDirectoryMode = "0755";
+           Restart = "on-abort";
+           RestartSec = "5s";
++          InaccessiblePaths = "/etc/ld-nix.so.preload";
+           # The last two environment variables are used for starting Galera clusters
+           ExecStart = "${mysql}/bin/mysqld --defaults-file=/etc/my.cnf ${mysqldOptions} $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION";
+           ExecStartPost =
 
 ```
-[9 built, 1 copied (32.6 MiB), 6.9 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83002
-4 package built:
-vimPlugins.SimpylFold vimPlugins.lightline-bufferline vimPlugins.splitjoin-vim vimPlugins.vim-python-pep8-indent
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This is variant correct?
