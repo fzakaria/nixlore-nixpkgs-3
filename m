@@ -1,17 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: Document the original bundle, not the bundlerApp's:
-Date: Tue, 31 Mar 2020 15:12:17 +0000
-Message-ID: <83804.c606689152@nixpkgs.nixlore.dev>
-In-Reply-To: <83804@nixpkgs.nixlore.dev>
-References: <83804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ruby: 2.5.7 -> 2.5.8, 2.6.5 -> 2.6.6, 2.7.0 -> 2.7.1
+Date: Tue, 31 Mar 2020 15:17:53 +0000
+Message-ID: <83878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83804#issuecomment-606689152
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83878
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you know if solargraph requires bundler explicitly, ie: `require "bundler"`?
+###### Motivation for this change
+https://www.ruby-lang.org/en/news/2020/03/31/heap-exposure-in-socket-cve-2020-10933/
 
-One option that hasn't really been explored yet is that since we have all the gems, those could be composed together solely using `GEM_PATH` and skip bundler entirely at runtime. And if no gem is requiring `gem` directly, LOAD_PATH could also be used to compose the ruby libraries together.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83878
+base-commit: 9b5a325e0330991afd05476efb24253223aa0cb4
