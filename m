@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation.nixos.enable: Default to false
-Date: Tue, 31 Mar 2020 16:21:24 +0000
-Message-ID: <83871.c606731028@nixpkgs.nixlore.dev>
-In-Reply-To: <83871@nixpkgs.nixlore.dev>
-References: <83871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alibuild: 1.5.4rc3 -> 1.5.5
+Date: Tue, 31 Mar 2020 16:29:48 +0000
+Message-ID: <83855.r384905437@nixpkgs.nixlore.dev>
+In-Reply-To: <83855@nixpkgs.nixlore.dev>
+References: <83855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83871#issuecomment-606731028
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83855#pullrequestreview-384905437
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could be done by a bot regularly... the main question is whether it's all worth it :-)  (i.e. perhaps most people are OK with the two ways we have already)
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 83855 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- alibuild
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
