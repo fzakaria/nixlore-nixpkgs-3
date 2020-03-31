@@ -1,22 +1,17 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curaLulzbot: Fix build breakage around OpenMP compatibility
-Date: Tue, 31 Mar 2020 16:41:11 +0000
-Message-ID: <83604.rc401058080@nixpkgs.nixlore.dev>
-In-Reply-To: <83604.rc399808354@nixpkgs.nixlore.dev>
-References: <83604@nixpkgs.nixlore.dev> <83604.rc399808354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [20.03] mongodb: update
+Date: Tue, 31 Mar 2020 16:41:58 +0000
+Message-ID: <83628.c606741919@nixpkgs.nixlore.dev>
+In-Reply-To: <83628@nixpkgs.nixlore.dev>
+References: <83628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83604#discussion_r401058080
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83628#issuecomment-606741919
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cura/lulzbot/curaengine.nix b/pkgs/applications/misc/cura/lulzbot/curaengine.nix
-> @@ -10,6 +10,8 @@ gcc8Stdenv.mkDerivation rec {
->      sha256 = "0wdkvg1hmqp1gaym804lw09x4ngf5ffasd861jhflpy7djbmkfn8";
->    };
->  
-> +  patches = [ ./curaengine-openmp-compat.patch ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That comment is present in the current version of the patch (as [pushed last Sunday](https://github.com/NixOS/nixpkgs/commit/68d14b3756629fd409334d7b8b615c8ecd26cd4a)).
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/10
