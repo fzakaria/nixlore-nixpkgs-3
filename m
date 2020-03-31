@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: 5.1.0 -> 5.2.0
-Date: Sat, 14 Mar 2020 04:56:34 +0000
-Message-ID: <59031.closed.1584161794@nixpkgs.nixlore.dev>
-In-Reply-To: <59031@nixpkgs.nixlore.dev>
-References: <59031@nixpkgs.nixlore.dev>
+Subject: Re: pycdio fails to build with due to missing swig?
+Date: Tue, 31 Mar 2020 00:39:27 +0000
+Message-ID: <58809.c606327170@nixpkgs.nixlore.dev>
+In-Reply-To: <58809@nixpkgs.nixlore.dev>
+References: <58809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/59031
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58809#issuecomment-606327170
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed in c48ad78
