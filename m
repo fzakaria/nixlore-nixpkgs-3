@@ -1,27 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 18:17:23 +0000
-Message-ID: <83788.rc401118196@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.patch.0a2759483a69@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.patch.0a2759483a69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
+Date: Tue, 31 Mar 2020 18:20:03 +0000
+Message-ID: <83579.rc401119786@nixpkgs.nixlore.dev>
+In-Reply-To: <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
+References: <83579@nixpkgs.nixlore.dev> <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r401118196
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r401119786
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -485,30 +487,100 @@ def parse_args():
+> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> -    current_plugins = get_current_plugins()
-> -    cache = Cache(current_plugins)
-> +    if not allow_dirty and (
-> +        repo.head.ref == repo.heads.master
-> +        or repo.head.commit != repo.heads.master.commit
-> +    ):
-> +        raise Exception(
-> +            "Please create a new branch based off master before running " "this tool."
+> +    mkdir -p $out/lib/lv2
+> +    #mkdir -p $out/lib/dssi
+> +    mkdir -p $out/lib/vst
+> +    mkdir -p $out/bin/
+> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
+> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
+> +    cp -r bin/wolf-spectrum-vst.so $out/lib/vst/
+> +    cp -r bin/wolf-spectrum        $out/bin/
 
-`black` probably dis something funny here.
+is there anyway to check that these are the correct install paths? Also, i don't see any headers being installed
