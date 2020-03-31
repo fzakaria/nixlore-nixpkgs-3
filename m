@@ -1,81 +1,86 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/9]_tevent:_0.9.37_=E2=86=92_0.10.2?=
-Date: Tue, 31 Mar 2020 00:02:53 +0000
-Message-ID: <83815.patch.2ef17b38fbc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] ldb: clean up expression
+Date: Tue, 31 Mar 2020 00:02:54 +0000
+Message-ID: <83815.patch.b04ace2fbbc4@nixpkgs.nixlore.dev>
 In-Reply-To: <83815@nixpkgs.nixlore.dev>
 References: <83815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83815/commits/2ef17b38fbc7a6845567def91204bfa64091f762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83815/commits/b04ace2fbbc4d9355d8703ccc3e097fd679e1778
 X-GitHub-Login: gtgteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Now requires Python 3
-* Which was also coincidentally required to fix build (https://github.com/NixOS/nixpkgs/issues/82489)
-* Also switch to wafhook
-
-Changes:
-* https://git.samba.org/samba.git/?p=samba.git;a=commit;h=1c73f38633ce40bcf19775fbeaf5e3baacdba9ab
-* https://git.samba.org/samba.git/?p=samba.git;a=commit;h=db58a50296041ca57675daee15caea8850f1d3f8
-* https://git.samba.org/samba.git/?p=samba.git;a=commit;h=6f2278018436184785e19f69efc60ec408b14aa7
-* https://git.samba.org/samba.git/?p=samba.git;a=commit;h=123267138e993c6a87990c0022e89f4970c0ac12
-* https://git.samba.org/samba.git/?p=samba.git;a=commit;h=4aea5c0972de53c143530cc42ef6d3b8cfafb973
+* format with nixpkgs-fmt
+* quote homepage as per RFC 0045
+* split name → pname & version
+* do not use aliases
+* switch to wafHook
 ---
- pkgs/development/libraries/tevent/default.nix | 27 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  4 +--
- 2 files changed, 16 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/ldb/default.nix | 48 ++++++++++++++++------
+ 1 file changed, 35 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/tevent/default.nix b/pkgs/development/libraries/tevent/default.nix
-index b3c31ffd88d2..66d65e639510 100644
---- a/pkgs/development/libraries/tevent/default.nix
-+++ b/pkgs/development/libraries/tevent/default.nix
-@@ -1,41 +1,44 @@
- { stdenv
- , fetchurl
--, python
-+, python3
- , pkg-config
- , readline
- , talloc
- , libxslt
- , docbook-xsl-nons
- , docbook_xml_dtd_42
-+, which
+diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
+index 12f7b176bb7b..036afbed5990 100644
+--- a/pkgs/development/libraries/ldb/default.nix
++++ b/pkgs/development/libraries/ldb/default.nix
+@@ -1,21 +1,45 @@
+-{ stdenv, fetchurl, python, pkgconfig, readline, tdb, talloc, tevent
+-, popt, libxslt, docbook_xsl, docbook_xml_dtd_42, cmocka
++{ stdenv
++, fetchurl
++, python
++, pkg-config
++, readline
++, tdb
++, talloc
++, tevent
++, popt
++, libxslt
++, docbook-xsl-nons
++, docbook_xml_dtd_42
++, cmocka
 +, wafHook
  }:
  
  stdenv.mkDerivation rec {
-   pname = "tevent";
--  version = "0.9.37";
-+  version = "0.10.2";
+-  name = "ldb-1.3.3";
++  pname = "ldb";
++  version = "1.3.3";
  
    src = fetchurl {
-     url = "mirror://samba/tevent/${pname}-${version}.tar.gz";
--    sha256 = "1q77vbjic2bb79li2a54ffscnrnwwww55fbpry2kgh7acpnlb0qn";
-+    sha256 = "+EJ4IuWyh4+4so1vUNloSHNPPzEwYS+1dP3S0hSKZpY=";
+-    url = "mirror://samba/ldb/${name}.tar.gz";
+-    sha256 = "14gsrm7dvyjpbpnc60z75j6fz2p187abm2h353lq95kx2bv70c1b"                                                                                                                                                             ;
++    url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
++    sha256 = "14gsrm7dvyjpbpnc60z75j6fz2p187abm2h353lq95kx2bv70c1b";
    };
  
-   nativeBuildInputs = [
-     pkg-config
-+    which
-+    python3
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [
++    pkg-config
++    wafHook
++  ];
++
+   buildInputs = [
+-    python readline tdb talloc tevent popt
+-    libxslt docbook_xsl docbook_xml_dtd_42
++    python
++    readline
++    tdb
++    talloc
++    tevent
++    popt
 +    libxslt
 +    docbook-xsl-nons
 +    docbook_xml_dtd_42
-+    wafHook
+     cmocka
    ];
  
-   buildInputs = [
--    python
--    readline
-+    python3
-+    readline # required to build python
-     talloc
--    libxslt
--    docbook-xsl-nons
--    docbook_xml_dtd_42
+@@ -30,11 +54,9 @@ stdenv.mkDerivation rec {
+     })
    ];
  
 -  preConfigure = ''
@@ -88,18 +93,12 @@ index b3c31ffd88d2..66d65e639510 100644
      "--bundled-libraries=NONE"
      "--builtin-libraries=replace"
    ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5638580166c8..72a76af34036 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14653,9 +14653,7 @@ in
+@@ -43,7 +65,7 @@ stdenv.mkDerivation rec {
  
-   termbox = callPackage ../development/libraries/termbox { };
- 
--  tevent = callPackage ../development/libraries/tevent {
--    python = python2;
--  };
-+  tevent = callPackage ../development/libraries/tevent { };
- 
-   tet = callPackage ../development/tools/misc/tet { };
- 
+   meta = with stdenv.lib; {
+     description = "A LDAP-like embedded database";
+-    homepage = https://ldb.samba.org/;
++    homepage = "https://ldb.samba.org/";
+     license = licenses.lgpl3Plus;
+     platforms = platforms.all;
+   };
