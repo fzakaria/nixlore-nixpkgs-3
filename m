@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commonsLang: 3.9 -> 3.10
-Date: Tue, 31 Mar 2020 00:05:09 +0000
-Message-ID: <83671.r384316160@nixpkgs.nixlore.dev>
-In-Reply-To: <83671@nixpkgs.nixlore.dev>
-References: <83671@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation error is blocking jobsets
+Date: Tue, 31 Mar 2020 00:05:20 +0000
+Message-ID: <83647.c606316561@nixpkgs.nixlore.dev>
+In-Reply-To: <83647@nixpkgs.nixlore.dev>
+References: <83647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83671#pullrequestreview-384316160
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-606316561
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Likely fix for the Hydra issue:
 
-LGTM
+ * https://github.com/NixOS/hydra/pull/729
 
-Result of nixpkgs-review pr 83671 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- commonsLang
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Once fixed, evals should show errors again.
