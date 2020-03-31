@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.roku: init at v4.1
-Date: Tue, 31 Mar 2020 10:46:05 +0000
-Message-ID: <83582.merged.1585651565@nixpkgs.nixlore.dev>
-In-Reply-To: <83582@nixpkgs.nixlore.dev>
-References: <83582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] computecpp: 1.2.0 -> 1.3.0
+Date: Tue, 31 Mar 2020 10:51:37 +0000
+Message-ID: <83869.r384616266@nixpkgs.nixlore.dev>
+In-Reply-To: <83869@nixpkgs.nixlore.dev>
+References: <83869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83582
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83869#pullrequestreview-384616266
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5371ea97026e387aff1e467d190777a3af9f2810.
+Approved.
+
+LGTM
+
+- [x] Tested on NixOS.
+
+Reviewed-by: jollheef <jollheef@users.noreply.github.com>
