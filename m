@@ -1,19 +1,21 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox is slower than firefox-bin
-Date: Mon, 30 Mar 2020 20:53:08 +0000
-Message-ID: <76484.c606243681@nixpkgs.nixlore.dev>
-In-Reply-To: <76484@nixpkgs.nixlore.dev>
-References: <76484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: Enable configuring permissions of home dir
+Date: Tue, 31 Mar 2020 10:33:41 +0000
+Message-ID: <76552.c606540986@nixpkgs.nixlore.dev>
+In-Reply-To: <76552@nixpkgs.nixlore.dev>
+References: <76552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76484#issuecomment-606243681
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76552#issuecomment-606540986
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> c.f. https://gitweb.gentoo.org/repo/gentoo.git/tree/www-client/firefox/firefox-71.0-r1.ebuild
-> 
-> Grep for `pgo` and `lto`
+I'm closing this as I will (some when in the future) create a PR with broader changes for permissions of services/modules - as mentioned in that discourse thread^ (https://discourse.nixos.org/t/nixpkgs-policy-as-for-systemd-prestart-setup-scripts-vs-systemd-tmpfiles/5839/1).
 
-here's a stable link https://gitweb.gentoo.org/repo/gentoo.git/tree/www-client/firefox/firefox-74.0-r2.ebuild?id=da126193051d51f5bf90d079b16883f553476cad
+In the meantime, I'm using:
+
+```nix
+    systemd.services.transmission.serviceConfig.ExecStartPre = pkgs.lib.mkForce null;
+```
