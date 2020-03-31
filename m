@@ -1,33 +1,61 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maestral: 0.6.1 -> 0.6.3
-Date: Tue, 31 Mar 2020 14:50:13 +0000
-Message-ID: <83877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.click: 7.0 -> 7.1.1
+Date: Tue, 31 Mar 2020 14:50:14 +0000
+Message-ID: <83877.patch.0f4cc12d6ab8@nixpkgs.nixlore.dev>
+In-Reply-To: <83877@nixpkgs.nixlore.dev>
+References: <83877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83877/commits/0f4cc12d6ab8947132aecad5144af65aec0dac9c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream update.
-
-Works well here.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83877
-base-commit: bcd9b9b84749cf1c9820698797ad326b56a19c93
+ .../python-modules/click/default.nix          | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 9951b1711b39..ac96ef32618c 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -1,31 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, locale, pytest }:
++{ lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook }:
+ 
+ buildPythonPackage rec {
+   pname = "click";
+-  version = "7.0";
++  version = "7.1.1";
+ 
+   src = fetchPypi {
+-    pname = "Click";
+-    inherit version;
+-    sha256 = "5b94b49521f6456670fdb30cd82a4eca9412788a93fa6dd6df72c94d5a8ff2d7";
++    inherit pname version;
++    sha256 = "1k60i2fvxf8rxazlv04mnsmlsjrj5i5sda3x1ifhr0nqi7mb864a";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace click/_unicodefun.py \
++    substituteInPlace src/click/_unicodefun.py \
+       --replace "'locale'" "'${locale}/bin/locale'"
+   '';
+ 
+-  buildInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test tests
+-  '';
+-
+-  # https://github.com/pallets/click/issues/823
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+-    homepage = http://click.pocoo.org/;
++    homepage = "https://click.palletsprojects.com/";
+     description = "Create beautiful command line interfaces in Python";
+     longDescription = ''
+       A Python package for creating beautiful command line interfaces in a
