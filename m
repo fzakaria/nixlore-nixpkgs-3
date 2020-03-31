@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 4.9 -> 4.9.1
-Date: Tue, 31 Mar 2020 19:04:26 +0000
-Message-ID: <83883.r385022546@nixpkgs.nixlore.dev>
-In-Reply-To: <83883@nixpkgs.nixlore.dev>
-References: <83883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rofi-emoji: init at 2.1.2
+Date: Tue, 31 Mar 2020 19:05:23 +0000
+Message-ID: <83753.c606815254@nixpkgs.nixlore.dev>
+In-Reply-To: <83753@nixpkgs.nixlore.dev>
+References: <83753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83883#pullrequestreview-385022546
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83753#issuecomment-606815254
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-commits LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/83883
-12 package built:
-cabal2nix crip cvs cvs2svn cvs_fast_export cvsps cvsq dep2nix nano nix-prefetch-cvs nix-prefetch-scripts nix-update-source
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I opted to modify the wrapper. It appears to work for me. (Removed all local `all_emojis.txt` files to hopefully test that this is the case.) I'm no Nix wizard, so maybe my modifications could be improved? Happy to entertain ideas.
