@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation.nixos.enable: Default to false
-Date: Tue, 31 Mar 2020 15:18:34 +0000
-Message-ID: <83871.c606692930@nixpkgs.nixlore.dev>
-In-Reply-To: <83871@nixpkgs.nixlore.dev>
-References: <83871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffr: 0.1.2 -> 0.1.4
+Date: Tue, 31 Mar 2020 15:30:46 +0000
+Message-ID: <83866.merged.1585668646@nixpkgs.nixlore.dev>
+In-Reply-To: <83866@nixpkgs.nixlore.dev>
+References: <83866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83871#issuecomment-606692930
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83866
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that would a middle route.  I expect the xml could easily live in a separate repo.
+Merged into master as 61666e0b18018f51cf4934f16c4915819ec3ce1b.
