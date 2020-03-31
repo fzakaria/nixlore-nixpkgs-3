@@ -1,33 +1,38 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plex: 1.18.8.2527 -> 1.18.9.2571
-Date: Tue, 31 Mar 2020 12:46:23 +0000
-Message-ID: <83873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plex: 1.18.8.2527 -> 1.18.9.2571
+Date: Tue, 31 Mar 2020 12:46:24 +0000
+Message-ID: <83873.patch.f9703bde3625@nixpkgs.nixlore.dev>
+In-Reply-To: <83873@nixpkgs.nixlore.dev>
+References: <83873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83873/commits/f9703bde3625880468a82c2e918d14937623c383
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83873
-base-commit: 6d4b223287d4feb09ac23be3187adcdc65777fad
+ pkgs/servers/plex/raw.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
+index d4dd993b3296..678463f5a872 100644
+--- a/pkgs/servers/plex/raw.nix
++++ b/pkgs/servers/plex/raw.nix
+@@ -8,13 +8,13 @@
+ # server, and the FHS userenv and corresponding NixOS module should
+ # automatically pick up the changes.
+ stdenv.mkDerivation rec {
+-  version = "1.18.8.2527-740d4c206";
++  version = "1.18.9.2571-e106a8a91";
+   pname = "plexmediaserver";
+ 
+   # Fetch the source
+   src = fetchurl {
+     url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
+-    sha256 = "05543nkhmp6wq88vz5cnv3cfd5hbd8rqs1rylfy7njgvb0pxl107";
++    sha256 = "061q8vmvlhn1hxvxr420sd1izncqqjwmfj41dqqxhmfkq6nrwvxr";
+   };
+ 
+   outputs = [ "out" "basedb" ];
