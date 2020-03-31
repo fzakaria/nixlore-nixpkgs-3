@@ -1,15 +1,17 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zplug: init at 2.4.2
-Date: Tue, 31 Mar 2020 07:31:34 +0000
-Message-ID: <83856.c606452504@nixpkgs.nixlore.dev>
-In-Reply-To: <83856@nixpkgs.nixlore.dev>
-References: <83856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matomo: 3.13.3 -> 3.13.4
+Date: Tue, 31 Mar 2020 07:37:21 +0000
+Message-ID: <83760.r384472206@nixpkgs.nixlore.dev>
+In-Reply-To: <83760@nixpkgs.nixlore.dev>
+References: <83760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856#issuecomment-606452504
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83760#pullrequestreview-384472206
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that my maintainer entry is in PR #82949
+Approved.
+
+Reviewed-by: florianjacob <florianjacob@users.noreply.github.com>
