@@ -1,46 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimwiki-markdown: 0.2.0 -> 0.3.0
-Date: Tue, 31 Mar 2020 02:25:00 +0000
-Message-ID: <83820.patch.ca89df90b5f2@nixpkgs.nixlore.dev>
-In-Reply-To: <83820@nixpkgs.nixlore.dev>
-References: <83820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] atari800: 4.0.0 -> 4.2.0
+Date: Tue, 31 Mar 2020 02:25:45 +0000
+Message-ID: <83821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83820/commits/ca89df90b5f2c23c86f6195114580eeb00a0aa5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83821
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vimwiki-markdown/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/vimwiki-markdown/default.nix b/pkgs/tools/misc/vimwiki-markdown/default.nix
-index 241da2acbb44..b85bb0876605 100644
---- a/pkgs/tools/misc/vimwiki-markdown/default.nix
-+++ b/pkgs/tools/misc/vimwiki-markdown/default.nix
-@@ -6,12 +6,12 @@
- }:
- 
- buildPythonApplication rec {
--  version = "0.2.0";
-+  version = "0.3.0";
-   pname = "vimwiki-markdown";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "0k7srlglhq4bm85kgd5ismslrk1fk8v16mm41a8k0kmcr9k4vi4a";
-+    sha256 = "1icfnc623f9pyn59wgb76g0fnsx41s87q69x354qy17gw23bxabx";
-   };
- 
-   propagatedBuildInputs= [
-@@ -21,7 +21,7 @@ buildPythonApplication rec {
- 
-   meta = with stdenv.lib; {
-     description = "Vimwiki markdown plugin";
--    homepage = https://github.com/WnP/vimwiki_markdown;
-+    homepage = "https://github.com/WnP/vimwiki_markdown";
-     license = licenses.mit;
-     maintainers = with maintainers; [ seqizz ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83821
+base-commit: 299672a7e849b927c96780d7e732121f54c86bef
