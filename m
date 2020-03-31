@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiftclient: 3.6.0 -> 3.9.0
-Date: Tue, 31 Mar 2020 03:28:05 +0000
-Message-ID: <83831.patch.2cc64684d070@nixpkgs.nixlore.dev>
-In-Reply-To: <83831@nixpkgs.nixlore.dev>
-References: <83831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Clean up & update samba things
+Date: Tue, 31 Mar 2020 03:30:04 +0000
+Message-ID: <83832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83831/commits/2cc64684d0709fde671e25c4e0310e216abb51c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83832
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/swiftclient/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Closes: https://github.com/NixOS/nixpkgs/pull/58380, https://github.com/NixOS/nixpkgs/issues/82489
 
-diff --git a/pkgs/tools/admin/swiftclient/default.nix b/pkgs/tools/admin/swiftclient/default.nix
-index 788a64f928a4..91860d2df08e 100644
---- a/pkgs/tools/admin/swiftclient/default.nix
-+++ b/pkgs/tools/admin/swiftclient/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "python-swiftclient";
--  version = "3.6.0";
-+  version = "3.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0sv6z72zdwzwdjng0djk3l2maryn9pz3khf69yq5ig2ycz8hh0qv";
-+    sha256 = "0xx3v5kk8jp352rydy3jxndy1b9kl2zmkj1gi14fjxjc5r4rf82g";
-   };
- 
-   propagatedBuildInputs = [ requests six pbr setuptools ];
-@@ -24,7 +24,7 @@ buildPythonApplication rec {
-   doCheck = false;
- 
-   meta = with lib; {
--    homepage = https://github.com/openstack/python-swiftclient;
-+    homepage = "https://github.com/openstack/python-swiftclient";
-     description = "Python bindings to the OpenStack Object Storage API";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ c0deaddict ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+     - [x] `nixosTests.samba`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83832
+base-commit: cba196b0576a7ae8c7a5e899b54297c6cad172de
