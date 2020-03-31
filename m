@@ -1,40 +1,28 @@
-From: "Benjamin Andresen" <bandresen@gmail.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2019.12.14 -> 2020.03.20
-Date: Tue, 31 Mar 2020 16:03:55 +0000
-Message-ID: <83880.patch.74051c00c64f@nixpkgs.nixlore.dev>
-In-Reply-To: <83880@nixpkgs.nixlore.dev>
-References: <83880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
+Date: Tue, 31 Mar 2020 16:05:37 +0000
+Message-ID: <83798.rc401034150@nixpkgs.nixlore.dev>
+In-Reply-To: <83798.rc400847351@nixpkgs.nixlore.dev>
+References: <83798@nixpkgs.nixlore.dev> <83798.rc400847351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83880/commits/74051c00c64febdcea5aad62ad7d84774b1c42f3
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r401034150
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/clj-kondo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -491,9 +499,7 @@ def main() -> None:
+>      prefetch_with_cache = functools.partial(prefetch, cache=cache)
+>  
+>      try:
+> -        # synchronous variant for debugging
+> -        # results = list(map(prefetch_with_cache, plugin_names))
+> -        pool = Pool(processes=30)
+> +        pool = Pool(processes=args.proc)
+>          results = pool.map(prefetch_with_cache, plugin_names)
 
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 8317473570da..163bfeb688a1 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec{
-   pname = "clj-kondo";
--  version = "2019.12.14";
-+  version = "2020.03.20";
- 
-   reflectionJson = fetchurl {
-     name = "reflection.json";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec{
- 
-   src = fetchurl {
-     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "1mprwqc5ydqn2wkssrj2g3wbpjss7flv584wss9j0jjfgy7jc4s1";
-+    sha256 = "05z80cdzk8aw3j0nxfynzwpb9hhpbl54bbrv18dpqj5dj893mbgm";
-   };
- 
-   dontUnpack = true;
+> The pool creates background threads which are harder to debug.
+
+How is a single pooled process harder to debug?
