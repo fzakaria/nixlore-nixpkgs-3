@@ -1,19 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation error is blocking jobsets
-Date: Tue, 31 Mar 2020 00:05:20 +0000
-Message-ID: <83647.c606316561@nixpkgs.nixlore.dev>
-In-Reply-To: <83647@nixpkgs.nixlore.dev>
-References: <83647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcurse: 4.5.1 -> 4.6.0
+Date: Tue, 31 Mar 2020 00:05:34 +0000
+Message-ID: <83680.r384316305@nixpkgs.nixlore.dev>
+In-Reply-To: <83680@nixpkgs.nixlore.dev>
+References: <83680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-606316561
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83680#pullrequestreview-384316305
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely fix for the Hydra issue:
+Approved.
 
- * https://github.com/NixOS/hydra/pull/729
+LGTM
+shows usage
 
-Once fixed, evals should show errors again.
+```
+[3 built, 0.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/83680
+1 package built:
+calcurse
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
