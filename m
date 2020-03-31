@@ -1,27 +1,30 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
-Date: Tue, 31 Mar 2020 20:06:09 +0000
-Message-ID: <83888.rc401181553@nixpkgs.nixlore.dev>
-In-Reply-To: <83888.patch.97fc083fd4b8@nixpkgs.nixlore.dev>
-References: <83888@nixpkgs.nixlore.dev> <83888.patch.97fc083fd4b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.wolframclient: init at 1.1.2
+Date: Tue, 31 Mar 2020 20:06:28 +0000
+Message-ID: <83892.rc401181717@nixpkgs.nixlore.dev>
+In-Reply-To: <83892.patch.29cb06995d20@nixpkgs.nixlore.dev>
+References: <83892@nixpkgs.nixlore.dev> <83892.patch.29cb06995d20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#discussion_r401181553
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83892#discussion_r401181717
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-alternatives.nix b/pkgs/top-level/release-alternatives.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/development/python-modules/wolframclient/default.nix b/pkgs/development/python-modules/wolframclient/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    "suitesparse_4_2" "scs" "scalapack" "petsc" "magma" "cholmod-extra"
-> +    "arpack" "qrupdate" "libcint" "iml" "globalarrays" "arrayfire" "armadillo"
-> +    "xfitter" "lammps" "plink-ng" "quantum-espresso" "siesta"
-> +    "siesta-mpi" "shogun" "calculix" "csdp" "getdp" "giac" "gmsh" "jags"
-> +    "lammps" "lammps-mpi"
+> +  version = "1.1.2";
 > +
-> +    # requires openblas
-> +    # "caffe" "mxnet" "flint" "sage" "sageWithDoc"
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0vhgmr9i6qa98qv8sn7ph35m2gayjyif6d2q0sjbfdgihsh0ly8f";
+> +  };
+> +
+> +  buildInputs = [
 
-I don't think `flint` and `sage` necessarily require openblas. But since you added the comment I'm assuming you tested them. Maybe I'll have time to look into that once this is merged.
+python packages should be in propagatedBuildInputs
+```suggestion
+  propagatedBuildInputs = [
+```
