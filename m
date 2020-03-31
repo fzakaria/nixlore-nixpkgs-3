@@ -1,22 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Giant options.xml.drv file in 20.03
-Date: Tue, 31 Mar 2020 09:35:05 +0000
-Message-ID: <83863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
+Date: Tue, 31 Mar 2020 09:42:13 +0000
+Message-ID: <83788.rc400778076@nixpkgs.nixlore.dev>
+In-Reply-To: <83788.rc400443316@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev> <83788.rc400443316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83863
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400778076
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -488,25 +470,49 @@ def parse_args():
+> [...]
+> +
+> +        if files_changed:
+> +            print(f'committing to nixpkgs "vimPlugins: {message}"')
+> +            self.repo.index.add(file_paths)
+> +            self.repo.index.commit(f"vimPlugins: {message}")
+> +            assert self.is_unexpectedly_dirty() is False
+> +        else:
+> +            print("no changes in working tree to commit")
 
-Instantiation of NixOS 20.03 configurations produces a giant `options.xml.drv` file in the Nix store:
-```
--r--r--r-- 2 root root 10881819 Jan  1  1970 /nix/store/lcfyjwbz110wz9ykb6v9wv17mf38aikc-options.xml.drv
- ```
-This can cause a stack overflow in Nix (https://github.com/NixOS/nix/issues/3462). Apart from that, writing a 10 MB .drv file on every instantiation is quite wasteful in terms of disk space and evaluation time.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/83863
+That's surprising, since the git CLI would complain about it.
