@@ -1,21 +1,15 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffr: 0.1.2 -> 0.1.4
-Date: Tue, 31 Mar 2020 11:31:29 +0000
-Message-ID: <83866.r384642192@nixpkgs.nixlore.dev>
-In-Reply-To: <83866@nixpkgs.nixlore.dev>
-References: <83866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bochs: 2.6.10 -> 2.6.11
+Date: Tue, 31 Mar 2020 11:42:10 +0000
+Message-ID: <83824.merged.1585654930@nixpkgs.nixlore.dev>
+In-Reply-To: <83824@nixpkgs.nixlore.dev>
+References: <83824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83866#pullrequestreview-384642192
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83824
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-- [x] Tested on NixOS
-
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Merged into master as 894cecaeef1f2f0f271e3ff4436f85a619520a63.
