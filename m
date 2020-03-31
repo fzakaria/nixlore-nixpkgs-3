@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
-Date: Tue, 31 Mar 2020 02:18:39 +0000
-Message-ID: <83579.rc400603142@nixpkgs.nixlore.dev>
-In-Reply-To: <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
-References: <83579@nixpkgs.nixlore.dev> <83579.patch.eeab23f7aff1@nixpkgs.nixlore.dev>
+Subject: Re: Starting postgresql demands that `/run/postgresql` exists
+Date: Tue, 31 Mar 2020 02:20:09 +0000
+Message-ID: <83770.c606358125@nixpkgs.nixlore.dev>
+In-Reply-To: <83770@nixpkgs.nixlore.dev>
+References: <83770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r400603142
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-606358125
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    mkdir -p $out/bin/
-> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
-> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
-> +    cp -r bin/wolf-spectrum-vst.so $out/lib/vst/
-> +    cp -r bin/wolf-spectrum        $out/bin/
-> +  '';
-> +
-> +  meta = with pkgs.stdenv.lib; {
-
-```suggestion
-  meta = with stdenv.lib; {
-```
+Good reference: https://www.manniwood.com/2015_11_14/how_to_change_the_default_unix_socket_location_from_tmp_for_postgresql.html
