@@ -1,61 +1,48 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.click: 7.0 -> 7.1.1
-Date: Tue, 31 Mar 2020 14:50:14 +0000
-Message-ID: <83877.patch.0f4cc12d6ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maestral: 0.6.1 -> 0.6.3
+Date: Tue, 31 Mar 2020 14:50:15 +0000
+Message-ID: <83877.patch.32fd5952b038@nixpkgs.nixlore.dev>
 In-Reply-To: <83877@nixpkgs.nixlore.dev>
 References: <83877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83877/commits/0f4cc12d6ab8947132aecad5144af65aec0dac9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83877/commits/32fd5952b038280a62eb1363f900993504cb7502
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click/default.nix          | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/applications/networking/maestral/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-index 9951b1711b39..ac96ef32618c 100644
---- a/pkgs/development/python-modules/click/default.nix
-+++ b/pkgs/development/python-modules/click/default.nix
-@@ -1,31 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi, locale, pytest }:
-+{ lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook }:
+diff --git a/pkgs/applications/networking/maestral/default.nix b/pkgs/applications/networking/maestral/default.nix
+index 49348610be57..62be1a4118c0 100644
+--- a/pkgs/applications/networking/maestral/default.nix
++++ b/pkgs/applications/networking/maestral/default.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage rec {
-   pname = "click";
--  version = "7.0";
-+  version = "7.1.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "maestral${lib.optionalString withGui "-gui"}";
+-  version = "0.6.1";
++  version = "0.6.3";
  
-   src = fetchPypi {
--    pname = "Click";
--    inherit version;
--    sha256 = "5b94b49521f6456670fdb30cd82a4eca9412788a93fa6dd6df72c94d5a8ff2d7";
-+    inherit pname version;
-+    sha256 = "1k60i2fvxf8rxazlv04mnsmlsjrj5i5sda3x1ifhr0nqi7mb864a";
+   disabled = python3.pkgs.pythonOlder "3.6";
+ 
+@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "SamSchott";
+     repo = "maestral-dropbox";
+     rev = "v${version}";
+-    sha256 = "06i3c7i85x879np158156mba7kxz2cwh75390sc9gwwngc95d9h9";
++    sha256 = "0h1vbx00mps2msdhsab1yz64c8sprwrg38nkqyj86mkb6jkirq92";
    };
  
-   postPatch = ''
--    substituteInPlace click/_unicodefun.py \
-+    substituteInPlace src/click/_unicodefun.py \
-       --replace "'locale'" "'${locale}/bin/locale'"
-   '';
- 
--  buildInputs = [ pytest ];
--
--  checkPhase = ''
--    py.test tests
--  '';
--
--  # https://github.com/pallets/click/issues/823
--  doCheck = false;
-+  checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
--    homepage = http://click.pocoo.org/;
-+    homepage = "https://click.palletsprojects.com/";
-     description = "Create beautiful command line interfaces in Python";
-     longDescription = ''
-       A Python package for creating beautiful command line interfaces in a
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -27,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
+     keyring
+     keyrings-alt
+     lockfile
++    pathspec
+     Pyro5
+     requests
+     u-msgpack-python
