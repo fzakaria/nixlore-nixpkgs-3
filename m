@@ -1,25 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.networking: disable virtual test with networkd
-Date: Tue, 31 Mar 2020 08:51:56 +0000
-Message-ID: <81013.rc400746665@nixpkgs.nixlore.dev>
-In-Reply-To: <81013.rc383815018@nixpkgs.nixlore.dev>
-References: <81013@nixpkgs.nixlore.dev> <81013.rc383815018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qt: extend
+Date: Tue, 31 Mar 2020 10:14:56 +0000
+Message-ID: <80866.r384591372@nixpkgs.nixlore.dev>
+In-Reply-To: <80866@nixpkgs.nixlore.dev>
+References: <80866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81013#discussion_r400746665
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80866#pullrequestreview-384591372
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-> @@ -463,7 +463,9 @@ let
->          };
->        };
->  
-> -      testScript = ''
-> +      # The test is disabled for systemd-networkd.
-> +      # See the commit message of a3a441c.
-> +      testScript = optionalString (!networkd) ''
+Approved.
 
-ping. I'd like to fix this before the final release of 20.03
+Looks good to me!
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
