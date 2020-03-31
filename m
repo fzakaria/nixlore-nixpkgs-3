@@ -1,28 +1,27 @@
 From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
-Date: Tue, 31 Mar 2020 16:05:37 +0000
-Message-ID: <83798.rc401034150@nixpkgs.nixlore.dev>
-In-Reply-To: <83798.rc400847351@nixpkgs.nixlore.dev>
-References: <83798@nixpkgs.nixlore.dev> <83798.rc400847351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
+Date: Tue, 31 Mar 2020 16:12:06 +0000
+Message-ID: <83788.rc401038667@nixpkgs.nixlore.dev>
+In-Reply-To: <83788.rc400783465@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev> <83788.rc400783465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r401034150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r401038667
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -491,9 +499,7 @@ def main() -> None:
->      prefetch_with_cache = functools.partial(prefetch, cache=cache)
->  
+> @@ -277,17 +285,17 @@ def check_results(
+> [...]
+>      name, repo = line.split("/")
 >      try:
-> -        # synchronous variant for debugging
-> -        # results = list(map(prefetch_with_cache, plugin_names))
-> -        pool = Pool(processes=30)
-> +        pool = Pool(processes=args.proc)
->          results = pool.map(prefetch_with_cache, plugin_names)
+>          repo, alias = repo.split(" as ")
+>          return (name, repo, alias.strip())
+>      except ValueError:
+>          # no alias defined
+> -        return (name, repo.strip(), None)
+> +        return (name, repo.strip(), "")
 
-> The pool creates background threads which are harder to debug.
-
-How is a single pooled process harder to debug?
+I believe it had something to do with mypy but it doesn't seem necessary any more. I'll try reverting it.
