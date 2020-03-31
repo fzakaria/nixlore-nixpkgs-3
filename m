@@ -1,27 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 09:42:13 +0000
-Message-ID: <83788.rc400778076@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.rc400443316@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.rc400443316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [20.03] buildRustCrate fixes backports
+Date: Tue, 31 Mar 2020 09:46:58 +0000
+Message-ID: <83601.c606517050@nixpkgs.nixlore.dev>
+In-Reply-To: <83601@nixpkgs.nixlore.dev>
+References: <83601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400778076
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83601#issuecomment-606517050
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -488,25 +470,49 @@ def parse_args():
-> [...]
-> +
-> +        if files_changed:
-> +            print(f'committing to nixpkgs "vimPlugins: {message}"')
-> +            self.repo.index.add(file_paths)
-> +            self.repo.index.commit(f"vimPlugins: {message}")
-> +            assert self.is_unexpectedly_dirty() is False
-> +        else:
-> +            print("no changes in working tree to commit")
+Dear @NixOS/nixos-release-managers,
 
-That's surprising, since the git CLI would complain about it.
+Please consider this for inclusion into 20.03. This carries a bunch of bug fixes and other QoL improvements. Since we have a very low amount of actual `buildRustCrate` users in nixpkgs the impact is very minimal. There are a few rebuilds but no new failures.
+
+It would be great to have this in 20.03 since it also improves the compatibility with Darwin.
