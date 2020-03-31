@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: mention that mongodb is unfree now
-Date: Tue, 31 Mar 2020 20:03:04 +0000
-Message-ID: <83617.merged.1585684984@nixpkgs.nixlore.dev>
-In-Reply-To: <83617@nixpkgs.nixlore.dev>
-References: <83617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
+Date: Tue, 31 Mar 2020 20:06:09 +0000
+Message-ID: <83888.rc401181553@nixpkgs.nixlore.dev>
+In-Reply-To: <83888.patch.97fc083fd4b8@nixpkgs.nixlore.dev>
+References: <83888@nixpkgs.nixlore.dev> <83888.patch.97fc083fd4b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83617
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#discussion_r401181553
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12c634ca2aad6539762d5bfebb06c50e19a2c2f7.
+> diff --git a/pkgs/top-level/release-alternatives.nix b/pkgs/top-level/release-alternatives.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    "suitesparse_4_2" "scs" "scalapack" "petsc" "magma" "cholmod-extra"
+> +    "arpack" "qrupdate" "libcint" "iml" "globalarrays" "arrayfire" "armadillo"
+> +    "xfitter" "lammps" "plink-ng" "quantum-espresso" "siesta"
+> +    "siesta-mpi" "shogun" "calculix" "csdp" "getdp" "giac" "gmsh" "jags"
+> +    "lammps" "lammps-mpi"
+> +
+> +    # requires openblas
+> +    # "caffe" "mxnet" "flint" "sage" "sageWithDoc"
+
+I don't think `flint` and `sage` necessarily require openblas. But since you added the comment I'm assuming you tested them. Maybe I'll have time to look into that once this is merged.
