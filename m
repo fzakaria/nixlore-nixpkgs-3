@@ -1,17 +1,17 @@
-From: "mebubo" <mebubo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
-Date: Tue, 31 Mar 2020 19:21:35 +0000
-Message-ID: <82455.c606823556@nixpkgs.nixlore.dev>
-In-Reply-To: <82455@nixpkgs.nixlore.dev>
-References: <82455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-notes: mention that dhcpcd stopped giving IPv4 addresses to bridges
+Date: Tue, 31 Mar 2020 19:47:48 +0000
+Message-ID: <82295.c606837023@nixpkgs.nixlore.dev>
+In-Reply-To: <82295@nixpkgs.nixlore.dev>
+References: <82295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-606823556
-X-GitHub-Login: mebubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82295#issuecomment-606837023
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5.5.13 from the today's nixos-unstable (ae6bdcc5358) doesn't work for me either, hangs at "Starting kernel ..." on my Raspberry 3 B+.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The only usable kernel at the moment is 4.19.113. I have to use it with the nixos-19.09 (6d445f8398d), as it is the only channel where 4.19 is pre-built.
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/11
