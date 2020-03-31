@@ -1,27 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wolf-spectrum: init at 1.0.0
+Subject: [PATCH 0/2] Unbreak os prober test
 Date: Tue, 31 Mar 2020 20:09:12 +0000
-Message-ID: <83579.rc401183348@nixpkgs.nixlore.dev>
-In-Reply-To: <83579.rc401119786@nixpkgs.nixlore.dev>
-References: <83579@nixpkgs.nixlore.dev> <83579.rc401119786@nixpkgs.nixlore.dev>
+Message-ID: <83894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83579#discussion_r401183348
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83894
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/wolf-spectrum/default.nix b/pkgs/applications/audio/wolf-spectrum/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    mkdir -p $out/lib/lv2
-> +    #mkdir -p $out/lib/dssi
-> +    mkdir -p $out/lib/vst
-> +    mkdir -p $out/bin/
-> +    cp -r bin/wolf-spectrum.lv2    $out/lib/lv2/
-> +    #cp -r bin/wolf-spectrum-dssi*  $out/lib/dssi/
-> +    cp -r bin/wolf-spectrum-vst.so $out/lib/vst/
-> +    cp -r bin/wolf-spectrum        $out/bin/
+###### Motivation for this change
 
-I guess that's what i was looking for
+Unbreak os-prober test. I had to disable documentation to prevent OOM.
+
+Fixes #77396 #80041
+
+CC @Ekleog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83894
+base-commit: 12c634ca2aad6539762d5bfebb06c50e19a2c2f7
