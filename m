@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gtgteq" <gtgteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.26.5 -> 0.26.6
-Date: Tue, 31 Mar 2020 07:23:18 +0000
-Message-ID: <83784.merged.1585639398@nixpkgs.nixlore.dev>
-In-Reply-To: <83784@nixpkgs.nixlore.dev>
-References: <83784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] sssd: Port to samba-4.12
+Date: Tue, 31 Mar 2020 07:23:30 +0000
+Message-ID: <83815.rc400694808@nixpkgs.nixlore.dev>
+In-Reply-To: <83815.rc400594060@nixpkgs.nixlore.dev>
+References: <83815@nixpkgs.nixlore.dev> <83815.rc400594060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83784
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83815#discussion_r400694808
+X-GitHub-Login: gtgteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4007e80d008d9b2c6757f1c780bebc4e0ce97a18.
+> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+>      url = "https://fedorahosted.org/released/sssd/${pname}-${version}.tar.gz";
+>      sha256 = "0ngr7cgimyjc6flqkm7psxagp1m4jlzpqkn28pliifbmdg6i5ckb";
+>    };
+> +  # https://github.com/SSSD/sssd/pull/976
+
+Wait. I didn't use `fetchpatch`. fixing it.
