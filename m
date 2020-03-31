@@ -1,37 +1,17 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncoid: fix PATH to let it use sudo
-Date: Tue, 31 Mar 2020 22:19:45 +0000
-Message-ID: <83901.patch.40b9192cff03@nixpkgs.nixlore.dev>
-In-Reply-To: <83901@nixpkgs.nixlore.dev>
-References: <83901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaLulzbot: Fix build breakage around OpenMP compatibility
+Date: Tue, 31 Mar 2020 22:28:48 +0000
+Message-ID: <83604.c606918416@nixpkgs.nixlore.dev>
+In-Reply-To: <83604@nixpkgs.nixlore.dev>
+References: <83604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83901/commits/40b9192cff0399767b3524a374f95084e4929385
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83604#issuecomment-606918416
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/sanoid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> do I file a separate PR? (It's a clean cherry-pick).
 
-diff --git a/pkgs/tools/backup/sanoid/default.nix b/pkgs/tools/backup/sanoid/default.nix
-index 569a07a459be..2d9611dd402f 100644
---- a/pkgs/tools/backup/sanoid/default.nix
-+++ b/pkgs/tools/backup/sanoid/default.nix
-@@ -52,12 +52,12 @@ stdenv.mkDerivation rec {
-     # incompatibilities with the ZFS kernel module.
-     wrapProgram "$out/bin/sanoid" \
-       --prefix PERL5LIB : "$PERL5LIB" \
--      --prefix PATH : "${makeBinPath [ procps "/run/booted-system/sw" zfs ]}"
-+      --prefix PATH : "${makeBinPath [ procps "/run/wrappers" "/run/booted-system/sw" zfs ]}"
- 
-     install -m755 syncoid "$out/bin/syncoid"
-     wrapProgram "$out/bin/syncoid" \
-       --prefix PERL5LIB : "$PERL5LIB" \
--      --prefix PATH : "${makeBinPath [ openssh procps which pv mbuffer lzop gzip pigz "/run/booted-system/sw" zfs ]}"
-+      --prefix PATH : "${makeBinPath [ openssh procps which pv mbuffer lzop gzip pigz "/run/wrappers" "/run/booted-system/sw" zfs ]}"
- 
-     install -m755 findoid "$out/bin/findoid"
-     wrapProgram "$out/bin/findoid" \
+@charles-dyfis-net Yes, separate PR against `release-20.03`, ideally with a `[20.03]` PR in the title, and using `git cherry-pick -x`.
