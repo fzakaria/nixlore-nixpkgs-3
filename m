@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.09] matrix-synapse: 1.11.1 -> 1.12.0
-Date: Tue, 31 Mar 2020 20:04:49 +0000
-Message-ID: <83516.c606846005@nixpkgs.nixlore.dev>
-In-Reply-To: <83516@nixpkgs.nixlore.dev>
-References: <83516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSUserEnv: use -a "$0" in almost last exec
+Date: Tue, 31 Mar 2020 20:14:48 +0000
+Message-ID: <83296.c606850398@nixpkgs.nixlore.dev>
+In-Reply-To: <83296@nixpkgs.nixlore.dev>
+References: <83296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83516#issuecomment-606846005
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83296#issuecomment-606850398
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/backports any further objections? :)
+> I would suggest a slightly more invasive change [...]
+
+@kwohlfahrt I tend to agree now... I'll work on this sometime...
