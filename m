@@ -1,33 +1,39 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: =?utf-8?q?Michal_Min=C3=A1=C5=99?= <mic.liamg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megasync: 4.3.0.8 -> 4.3.1.0
-Date: Tue, 31 Mar 2020 03:30:59 +0000
-Message-ID: <83833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megasync: 4.3.0.8 -> 4.3.1.0
+Date: Tue, 31 Mar 2020 03:31:00 +0000
+Message-ID: <83833.patch.3df0c40fb992@nixpkgs.nixlore.dev>
+In-Reply-To: <83833@nixpkgs.nixlore.dev>
+References: <83833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83833/commits/3df0c40fb99283cfd14becd787f2b500e1a15d3a
 X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-formatted using nix-community/nixpkgs-fmt
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Michal Minář <mic.liamg@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83833
-base-commit: a3d67bfd425662bb68a7fe5b73cf6e7862399bd8
+ pkgs/applications/misc/megasync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+index 3a26def26c91..6fc1124752f7 100644
+--- a/pkgs/applications/misc/megasync/default.nix
++++ b/pkgs/applications/misc/megasync/default.nix
+@@ -5,13 +5,13 @@
+ 
+ mkDerivation rec {
+   pname = "megasync";
+-  version = "4.3.0.8";
++  version = "4.3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "meganz";
+     repo = "MEGAsync";
+     rev = "v${version}_Linux";
+-    sha256 = "1rhxkc6j3039rcsi8cxy3n00g6w7acir82ymnksbpsnp4yxqv5r3";
++    sha256 = "0b68wpif8a0wf1vfn1nr19dmz8f31dprb27jpldxrxhyfslc43yj";
+     fetchSubmodules = true;
+   };
+ 
