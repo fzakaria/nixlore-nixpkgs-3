@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftclient: 3.6.0 -> 3.9.0
-Date: Tue, 31 Mar 2020 05:35:39 +0000
-Message-ID: <83831.r384413901@nixpkgs.nixlore.dev>
-In-Reply-To: <83831@nixpkgs.nixlore.dev>
-References: <83831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcstool: 0.1.36 -> 0.2.7
+Date: Tue, 31 Mar 2020 05:41:36 +0000
+Message-ID: <83845.r384415806@nixpkgs.nixlore.dev>
+In-Reply-To: <83845@nixpkgs.nixlore.dev>
+References: <83845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83831#pullrequestreview-384413901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83845#pullrequestreview-384415806
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,9 @@ LGTM
 shows usage
 
 ```
-https://github.com/NixOS/nixpkgs/pull/83831
+https://github.com/NixOS/nixpkgs/pull/83845
 1 package built:
-swiftclient
+vcstool
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
