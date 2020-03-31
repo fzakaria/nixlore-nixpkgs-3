@@ -1,35 +1,55 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slirp4netns: 0.4.4 -> 1.0.0
-Date: Tue, 31 Mar 2020 08:33:45 +0000
-Message-ID: <83859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slirp4netns: 0.4.4 -> 1.0.0
+Date: Tue, 31 Mar 2020 08:33:46 +0000
+Message-ID: <83859.patch.237a1e75b2a8@nixpkgs.nixlore.dev>
+In-Reply-To: <83859@nixpkgs.nixlore.dev>
+References: <83859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83859/commits/237a1e75b2a8ff6f8f3fa137ca1be8243545dafa
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/rootless-containers/slirp4netns/releases/tag/v1.0.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @orivej @saschagrunert
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83859
-base-commit: 7f5400c34470413460d34cb117b4c14f10bb5208
+ pkgs/tools/networking/slirp4netns/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
+index b70bf2952f7a..01e4bdcaa8b5 100644
+--- a/pkgs/tools/networking/slirp4netns/default.nix
++++ b/pkgs/tools/networking/slirp4netns/default.nix
+@@ -1,19 +1,27 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, libcap, libseccomp }:
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, glib
++, libcap
++, libseccomp
++, libslirp
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "slirp4netns";
+-  version = "0.4.4";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rootless-containers";
+     repo = "slirp4netns";
+     rev = "v${version}";
+-    sha256 = "1932q80s6187k4fsvgia5iwc9lqsdkxzqqwpw1ksy0mx8wzmwbih";
++    sha256 = "152wmccz47anvx5w88qcz8higw80l17jl7i24xfj5574adviqnv2";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+-  buildInputs = [ libcap libseccomp glib ];
++  buildInputs = [ glib libcap libseccomp libslirp ];
+ 
+   enableParallelBuilding = true;
+ 
