@@ -1,27 +1,22 @@
-From: "ngiger" <ngiger@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: Improve documentation
-Date: Tue, 31 Mar 2020 12:30:48 +0000
-Message-ID: <83529.rc400874053@nixpkgs.nixlore.dev>
-In-Reply-To: <83529.rc400782235@nixpkgs.nixlore.dev>
-References: <83529@nixpkgs.nixlore.dev> <83529.rc400782235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uberwriter: renamed to apostrophe
+Date: Tue, 31 Mar 2020 13:03:37 +0000
+Message-ID: <83503.rc400895257@nixpkgs.nixlore.dev>
+In-Reply-To: <83503.rc400821995@nixpkgs.nixlore.dev>
+References: <83503@nixpkgs.nixlore.dev> <83503.rc400821995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r400874053
-X-GitHub-Login: ngiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83503#discussion_r400895257
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
-> @@ -0,0 +1,209 @@
-> [...]
-> +  <para>
-> +    It is available as a flatpak package. See more unter <link
-> +      xlink:href="https://vorta.borgbase.com/">https://vorta.borgbase.com
-> +      </link>. An installation
-> +    test as of end of March 20 failed with the error
-> +<programlisting>
-> +Error: Error deploying: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown:
-> +The name org.freedesktop.Accounts was not provided by any .service files</programlisting>
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18582,6 +18578,10 @@ in
+>  
+>    appeditor = callPackage ../applications/misc/appeditor { };
+>  
+> +  apostrophe = callPackage ../applications/editors/apostrophe {
 
-Thanks for tip. This solves the problem. But I think this warrants a different issues/pull request and I do not know how to fix this kind of problem
+I'm not sure. `uberwriter` never entered a NixOS main release, so it only breaks for users `nixos-unstable`. I'm not sure if it is common practice to add an alias in this situation.
