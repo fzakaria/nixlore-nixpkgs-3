@@ -1,20 +1,27 @@
-From: "Wraul" <Wraul@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve device-tree overlay support
-Date: Tue, 31 Mar 2020 18:27:58 +0000
-Message-ID: <79370.r384986255@nixpkgs.nixlore.dev>
-In-Reply-To: <79370@nixpkgs.nixlore.dev>
-References: <79370@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 21:26:45 +0000
+Message-ID: <79370.rc401225402@nixpkgs.nixlore.dev>
+In-Reply-To: <79370.rc401116796@nixpkgs.nixlore.dev>
+References: <79370@nixpkgs.nixlore.dev> <79370.rc401116796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#pullrequestreview-384986255
-X-GitHub-Login: Wraul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79370#discussion_r401225402
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to utilize this PR for my Raspberry pi 3. The way I'm doing things currently is by cross-compiling on a Ubuntu machine and deploying the result to the rpi using nixops.
+> diff --git a/nixos/modules/hardware/device-tree.nix b/nixos/modules/hardware/device-tree.nix
+> @@ -4,7 +4,106 @@ with lib;
+> [...]
+> +            --replace 'DTC_FLAGS += $(DTC_FLAGS_$(basetarget))' 'DTC_FLAGS += $(DTC_FLAGS_$(basetarget)) -@'
+> +          make ${pkgs.stdenv.hostPlatform.platform.kernelBaseConfig}
+> +          make dtbs
+> +        '';
+> +
+> +        installPhase = ''
+> +          make dtbs_install INSTALL_DTBS_PATH=$out/dtbs
+> +        '';
 
-The cross-compilation didn't work without a couple of changes, though. So I thought I should make you aware of this fact.
-
-I have left two code comments which should show the changes I made.
-Though I'm very new to Nix so this is most likely not the way to go about fixing this, but it did at least allow me to get through the compilation.
+These changes look sensible to me, they are similar to what is done in the kernel package.
