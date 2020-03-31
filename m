@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
-Date: Tue, 31 Mar 2020 21:13:54 +0000
-Message-ID: <83888.r385102388@nixpkgs.nixlore.dev>
-In-Reply-To: <83888@nixpkgs.nixlore.dev>
-References: <83888@nixpkgs.nixlore.dev>
+Subject: Re: vscode fails to build due to desktop file validation
+Date: Tue, 31 Mar 2020 21:21:23 +0000
+Message-ID: <83846.c606882832@nixpkgs.nixlore.dev>
+In-Reply-To: <83846@nixpkgs.nixlore.dev>
+References: <83846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#pullrequestreview-385102388
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83846#issuecomment-606882832
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR allows for a central configuration of blas to be applied on all packages. Before different packages were using different blas, either because no attention was paid, or because a package requires a specific one (e.g. numpy requires `openblasCompat`).
-
-Will passing in a specific blas for a specific package still function due to the renaming of `-l` flags?
+@jonringer We just need to `fileValidation = false`. We substitute an absolute path to that icon after it's built. Another option would be to not hardcode the path to it (I think that's possible).
