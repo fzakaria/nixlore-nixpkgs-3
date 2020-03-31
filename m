@@ -1,27 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bump terraform providers
-Date: Tue, 31 Mar 2020 14:13:20 +0000
-Message-ID: <83279.rc400946729@nixpkgs.nixlore.dev>
-In-Reply-To: <83279.patch.9f270c6491db@nixpkgs.nixlore.dev>
-References: <83279@nixpkgs.nixlore.dev> <83279.patch.9f270c6491db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-5,kde,kde-frameworks: update
+Date: Tue, 31 Mar 2020 14:27:18 +0000
+Message-ID: <83435.rc400957784@nixpkgs.nixlore.dev>
+In-Reply-To: <83435.rc400804839@nixpkgs.nixlore.dev>
+References: <83435@nixpkgs.nixlore.dev> <83435.rc400804839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83279#discussion_r400946729
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83435#discussion_r400957784
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-> @@ -32,37 +48,61 @@
-> [...]
-> -      rev     = "v0.7.0";
-> -      version = "0.7.0";
-> -      sha256  = "1a7w31dvjz5498445ia4m5gd1js3k7ghz6qqfq51f2n86iafs0xq";
-> +      rev     = "v0.8.0";
-> +      version = "0.8.0";
-> +      sha256  = "0vljhjbizxh5s8f2ki7yn6hzf5xbn5swhxmq9wpxmg7jw5z0k6ha";
-> +    };
-> +  azure-classic =
+> diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/series b/pkgs/development/libraries/kde-frameworks/kcmutils/series
+> @@ -1,2 +1 @@
+>  kcmutils-follow-symlinks.patch
+> -kcmutils-debug-module-loader.patch
 
-it looks like the blacklist is not working anymore
+We need to find out where that code went and apply the patch there. It may even have moved to a different library, unfortunately.
