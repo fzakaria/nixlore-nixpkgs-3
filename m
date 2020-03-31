@@ -1,27 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: 4.5.1 -> 4.6.0
-Date: Tue, 31 Mar 2020 00:05:34 +0000
-Message-ID: <83680.r384316305@nixpkgs.nixlore.dev>
-In-Reply-To: <83680@nixpkgs.nixlore.dev>
-References: <83680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
+Date: Tue, 31 Mar 2020 00:08:33 +0000
+Message-ID: <83788.rc400567282@nixpkgs.nixlore.dev>
+In-Reply-To: <83788.rc400436920@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev> <83788.rc400436920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83680#pullrequestreview-384316305
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400567282
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -413,6 +416,11 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]], outfile: str):
+>      print(f"updated {outfile}")
+>  
+>  
+> +def commit_changes(repo: git.Repo, *files: Path):
 
-LGTM
-shows usage
-
-```
-[3 built, 0.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/83680
-1 package built:
-calcurse
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I knew you would and changed it in a subsequent commit.
