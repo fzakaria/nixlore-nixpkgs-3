@@ -1,17 +1,24 @@
-From: "burke" <burke@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solargraph: Document the original bundle, not the bundlerApp's:
-Date: Tue, 31 Mar 2020 17:11:20 +0000
-Message-ID: <83804.c606757600@nixpkgs.nixlore.dev>
-In-Reply-To: <83804@nixpkgs.nixlore.dev>
-References: <83804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 4.9 -> 4.9.1
+Date: Tue, 31 Mar 2020 17:12:33 +0000
+Message-ID: <83883.c606758286@nixpkgs.nixlore.dev>
+In-Reply-To: <83883@nixpkgs.nixlore.dev>
+References: <83883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83804#issuecomment-606757600
-X-GitHub-Login: burke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83883#issuecomment-606758286
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, yes, it does explicitly require bundler, but only to use bits of it as a library; it doesn't explicitly run `Bundle.setup` or require `bundler/setup`. 
+Output of `nixpkgs-review pr 83883`:
+```
+12 package updated:
+cabal2nix crip cvs cvs-fast-export cvs2svn cvsps cvsq dep2nix-unstable nano (4.9 → 4.9.1) nix-prefetch-cvs nix-prefetch-scripts nix-update-source
+12 package built:
+cabal2nix crip cvs cvs2svn cvs_fast_export cvsps cvsq dep2nix nano nix-prefetch-cvs nix-prefetch-scripts nix-update-source
 
-I've considered this too for my own `bundlerDevEnv` tooling: having the two paths by which ruby code can be read (symlinked and canonical) can often confuse ruby into double-loading files, and on top of that, creating the big bag of symlinks is a little expensive for large gemsets. It seems like a slam-dunk for `bundlerApp`—if not categorically, at least as an option.
+```
+
+I don't have approve rights... otherwise I would approve it
