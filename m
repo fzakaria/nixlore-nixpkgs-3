@@ -1,32 +1,31 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/misc/emulators/atari800/default.nix
-Date: Tue, 31 Mar 2020 02:25:48 +0000
-Message-ID: <83821.patch.1eb523b5d048@nixpkgs.nixlore.dev>
-In-Reply-To: <83821@nixpkgs.nixlore.dev>
-References: <83821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atari++: 1.81 -> 1.83
+Date: Tue, 31 Mar 2020 02:26:40 +0000
+Message-ID: <83822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83821/commits/1eb523b5d048791581f3c53c6dc5a4da0bae6bda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83822
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Ryan Mulligan <ryan@ryantm.com>
----
- pkgs/misc/emulators/atari800/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/atari800/default.nix b/pkgs/misc/emulators/atari800/default.nix
-index 9f6093016afd..bb6323d18e01 100644
---- a/pkgs/misc/emulators/atari800/default.nix
-+++ b/pkgs/misc/emulators/atari800/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec{
-   src = fetchFromGitHub {
-     owner = "atari800";
-     repo = "atari800";
--    rev = "ATARI800_4_2_0";
-+    rev = "ATARI800_${replaceChars ["."] ["_"] version}";
-     sha256 = "15l08clqqayi9izrgsz9achan6gl4x57wqsc8mad3yn0xayzz3qy";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83822
+base-commit: 3759b67af2dd08a94cdce98abb423c649caaa8a1
