@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uberwriter: renamed to apostrophe
-Date: Tue, 31 Mar 2020 13:09:12 +0000
-Message-ID: <83503.rc400899210@nixpkgs.nixlore.dev>
-In-Reply-To: <83503.rc400822618@nixpkgs.nixlore.dev>
-References: <83503@nixpkgs.nixlore.dev> <83503.rc400822618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: Improve documentation
+Date: Tue, 31 Mar 2020 13:17:22 +0000
+Message-ID: <83529.rc400904912@nixpkgs.nixlore.dev>
+In-Reply-To: <83529.rc400782235@nixpkgs.nixlore.dev>
+References: <83529@nixpkgs.nixlore.dev> <83529.rc400782235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83503#discussion_r400899210
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r400904912
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/apostrophe/default.nix b/pkgs/applications/editors/apostrophe/default.nix
-> @@ -10,14 +10,13 @@ let
+> diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
+> @@ -0,0 +1,209 @@
 > [...]
-> -    owner  = pname;
-> -    repo   = pname;
-> -    rev    = "0647b413407eb8789a25c353602c4ac979dc342a";
-> -    sha256 = "19z52fpbf0p7dzx7q0r5pk3nn0c8z69g1hv6db0cqp61cqv5z95q";
-> +  pname = "apostrophe";
-> +  version = "unstable-2020-03-20";
-> +
-> +  src = fetchgit {
+> +  <para>
+> +    It is available as a flatpak package. See more unter <link
+> +      xlink:href="https://vorta.borgbase.com/">https://vorta.borgbase.com
+> +      </link>. An installation
+> +    test as of end of March 20 failed with the error
+> +<programlisting>
+> +Error: Error deploying: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown:
+> +The name org.freedesktop.Accounts was not provided by any .service files</programlisting>
 
-Missed that, thanks!
+This is a general problem: Nix packages don't have a way to specify a dependency on a module, service or really anything provided by NixOS. A similar issue was reported here: #79075
