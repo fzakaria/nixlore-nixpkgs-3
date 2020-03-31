@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: don't depend on multi-user.target inside a container
-Date: Tue, 31 Mar 2020 17:18:44 +0000
-Message-ID: <83704.c606761630@nixpkgs.nixlore.dev>
-In-Reply-To: <83704@nixpkgs.nixlore.dev>
-References: <83704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaLulzbot: Fix build breakage around OpenMP compatibility
+Date: Tue, 31 Mar 2020 17:50:19 +0000
+Message-ID: <83604.c606777748@nixpkgs.nixlore.dev>
+In-Reply-To: <83604@nixpkgs.nixlore.dev>
+References: <83604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83704#issuecomment-606761630
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83604#issuecomment-606777748
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 55b0101dfff9d592f22d3d1daf0c6ffcd4e1bf28
+> Do we need a backport?
+
+Yes; this is broken on the release branch, as you can see at https://hydra.nixos.org/build/115536799
+
+What's the process for that -- do I file a separate PR? (It's a clean cherry-pick).
