@@ -1,27 +1,37 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 09:26:10 +0000
-Message-ID: <83788.rc400767925@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.rc400430920@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.rc400430920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.16.5 -> 3.17.0
+Date: Tue, 31 Mar 2020 09:29:27 +0000
+Message-ID: <83862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400767925
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83862
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -477,13 +482,27 @@ def parse_args():
-> [...]
-> +    )
->  
->      return parser.parse_args()
->  
->  
-> -def main() -> None:
-> +def get_nixpkgs_repo() -> git.Repo:
-> +    repo = git.Repo(NIXPKGS_PATH)
+###### Motivation for this change
 
-Good idea, that is better.
+Update the cmake library.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+How do we go about testing this one? it would update 12750 packages
+
+cc @ttuegel @LnL7
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83862
+base-commit: dbb4a47de04bb02e8a96c9ac16d53ecca61cab22
