@@ -1,68 +1,36 @@
-From: "Robert Djubek" <envy1988@gmail.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterhorn: fix build
-Date: Tue, 31 Mar 2020 15:50:07 +0000
-Message-ID: <83879.patch.43c578c4aafd@nixpkgs.nixlore.dev>
-In-Reply-To: <83879@nixpkgs.nixlore.dev>
-References: <83879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clj-kondo: 2019.12.14 -> 2020.03.20
+Date: Tue, 31 Mar 2020 16:03:54 +0000
+Message-ID: <83880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83879/commits/43c578c4aafd35d8bb436530cf93862730559d52
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83880
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also fixes mattermost-api, mattermost-api-qc,
-and adds them to stewardship by kiwi
----
- .../haskell-modules/configuration-common.nix         | 12 ++++++++++++
- .../haskell-modules/configuration-hackage2nix.yaml   |  6 +++---
- 2 files changed, 15 insertions(+), 3 deletions(-)
+###### Motivation for this change
+version bump
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1d48598ba7c8..e34126053df2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1463,6 +1463,18 @@ self: super: {
-   # haskell-ci-0.8 needs cabal-install-parsers ==0.1, but we have 0.2.
-   haskell-ci = doJailbreak super.haskell-ci;
- 
-+  # 2020-01-19 - there were conflicting versions of brick, vty, and brick-skylighting;
-+  # multiple versions of them were being pulled in by the others which is not allowed.
-+  # There are more complicated ways of doing this but I was able to make it fairly simple -- kiwi
-+  # 2020-03-31 - "..." it broke again. so here's a more complicated way -- kiwi
-+  matterhorn = super.matterhorn.override {
-+    brick-skylighting = self.brick-skylighting.override {
-+      brick = self.brick_0_52_1.override {
-+        vty = self.vty_5_28_2;
-+      };
-+    };
-+  };
-+
-   persistent-mysql = dontCheck super.persistent-mysql;
- 
-   # Fix EdisonAPI and EdisonCore for GHC 8.8:
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 604f1ce3098a..ac4a498cc0f3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2459,6 +2459,9 @@ package-maintainers:
-     - streaming-wai
-   kiwi:
-     # - glirc
-+    - matterhorn
-+    - mattermost-api
-+    - mattermost-api-qc
-     - Unique
-   psibi:
-     - path-pieces
-@@ -7324,9 +7327,6 @@ broken-packages:
-   - matrix-as-xyz
-   - matrix-market
-   - matsuri
--  - matterhorn
--  - mattermost-api
--  - mattermost-api-qc
-   - maude
-   - maxent
-   - maxent-learner-hw
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+
+cc @jlesquembre @volth @worldofpeace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83880
+base-commit: c6590b206361e3a07d84bf572102e472c8027162
