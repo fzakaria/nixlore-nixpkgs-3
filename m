@@ -1,18 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iso-image: normalize volumeID
-Date: Tue, 31 Mar 2020 00:01:31 +0000
-Message-ID: <83551.c606315195@nixpkgs.nixlore.dev>
-In-Reply-To: <83551@nixpkgs.nixlore.dev>
-References: <83551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.flaskbabel: 0.12.2 -> 1.0.0
+Date: Tue, 31 Mar 2020 00:04:07 +0000
+Message-ID: <83543.r384315793@nixpkgs.nixlore.dev>
+In-Reply-To: <83543@nixpkgs.nixlore.dev>
+References: <83543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83551#issuecomment-606315195
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83543#pullrequestreview-384315793
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at the wiki page _Volume Identifier_ is `strD` type, which only supports `A-Z`, `0-9` and `_` characters.
+Approved.
 
-I guess a regex would work for this. Does it not support the dash?
-Edit: it must if I was able to boot and build the iso.
+LGTM
+
+Result of nixpkgs-review pr 83543 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+- fava  - python27Packages.flaskbabel  - python37Packages.flaskbabel  - python38Packages.flaskbabel  - searx
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
