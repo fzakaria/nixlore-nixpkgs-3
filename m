@@ -1,15 +1,26 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.picos: 1.2.0 -> 2.0
-Date: Tue, 31 Mar 2020 19:20:55 +0000
-Message-ID: <83887.c606823238@nixpkgs.nixlore.dev>
-In-Reply-To: <83887@nixpkgs.nixlore.dev>
-References: <83887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fcmaes: init at 0.9.5.7
+Date: Tue, 31 Mar 2020 19:23:01 +0000
+Message-ID: <83787.rc401157530@nixpkgs.nixlore.dev>
+In-Reply-To: <83787.rc401115218@nixpkgs.nixlore.dev>
+References: <83787@nixpkgs.nixlore.dev> <83787.rc401115218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83887#issuecomment-606823238
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83787#discussion_r401157530
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know, thanks!
+> diff --git a/pkgs/development/python-modules/fcmaes/default.nix b/pkgs/development/python-modules/fcmaes/default.nix
+> @@ -0,0 +1,59 @@
+> +{ lib
+> +, armadillo
+> +, buildPythonPackage
+> +, cmake
+> +, fetchPypi
+> +, mkl
+> +, python
+
+fixed
+tests added
