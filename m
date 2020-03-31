@@ -1,55 +1,50 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] php.extensions.pinba: Reintroduce pinba for php72, php73 and php74
-Date: Tue, 31 Mar 2020 20:32:15 +0000
-Message-ID: <83896.patch.102aac631b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] php.extensions.pthreads: Reintroduce pthreads for php72 and php73
+Date: Tue, 31 Mar 2020 20:32:16 +0000
+Message-ID: <83896.patch.8d2e5d5cd603@nixpkgs.nixlore.dev>
 In-Reply-To: <83896@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896/commits/102aac631b3db59a228ce8e7a309bcf1a7f9e995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896/commits/8d2e5d5cd6036819eeda38ea4a8237c2e05bd036
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/top-level/php-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index b6e8c6be2e8a..d502bc03c5f6 100644
+index d502bc03c5f6..6bae48b54c38 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -578,6 +578,32 @@ in
-       configureFlags = [ "--with-excel" "--with-libxl-incdir=${pkgs.libxl}/include_c" "--with-libxl-libdir=${pkgs.libxl}/lib" ];
+@@ -621,6 +621,27 @@ in
+       };
      };
  
-+    pinba = let
-+      version = if isPhp73 then "1.1.2-dev" else "1.1.1";
++    pthreads = let
++      version = "3.2.0";
 +      src = pkgs.fetchFromGitHub ({
-+        owner = "tony2001";
-+        repo = "pinba_extension";
++        owner = "krakjoe";
++        repo = "pthreads";
 +      } // (if (isPhp73) then {
-+        rev = "edbc313f1b4fb8407bf7d5acf63fbb0359c7fb2e";
-+        sha256 = "02sljqm6griw8ccqavl23f7w1hp2zflcv24lpf00k6pyrn9cwx80";
++        rev = "4d1c2483ceb459ea4284db4eb06646d5715e7154";
++        sha256 = "07kdxypy0bgggrfav2h1ccbv67lllbvpa3s3zsaqci0gq4fyi830";
 +      } else {
-+        rev = "RELEASE_1_1_1";
-+        sha256 = "1kdp7vav0y315695vhm3xifgsh6h6y6pny70xw3iai461n58khj5";
++        rev = "v3.2.0";
++        sha256 = "17hypm75d4w7lvz96jb7s0s87018yzmmap0l125d5fd7abnhzfvv";
 +      }));
 +    in buildPecl {
-+      pname = "pinba";
++      pname = "pthreads";
 +      inherit version src;
 +
-+      meta = with pkgs.lib; {
-+        description = "PHP extension for Pinba";
-+        longDescription = ''
-+          Pinba is a MySQL storage engine that acts as a realtime monitoring and
-+          statistics server for PHP using MySQL as a read-only interface.
-+        '';
-+        homepage = "http://pinba.org/";
-+      };
++      buildInputs = [ pcre'.dev ];
++
++      meta.broken = isPhp74;
 +    };
 +
-     protobuf = buildPecl {
-       version = "3.11.2";
-       pname = "protobuf";
+     redis = buildPecl {
+       version = "5.1.1";
+       pname = "redis";
