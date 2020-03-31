@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 20:18:45 +0000
-Message-ID: <83788.c606852226@nixpkgs.nixlore.dev>
-In-Reply-To: <83788@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive doesn't find effects
+Date: Tue, 31 Mar 2020 20:21:38 +0000
+Message-ID: <83885.c606853467@nixpkgs.nixlore.dev>
+In-Reply-To: <83885@nixpkgs.nixlore.dev>
+References: <83885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#issuecomment-606852226
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83885#issuecomment-606853467
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 
-> 
-> My thinking is that a dirty tree is indicative of being unprepared to commit. If you checked out a fresh branch, why would the tree be dirty?
-
-I agree. If I did have unstaged changes, it was likely something else i was working on and not related to running the plugin update script
+See https://github.com/NixOS/nixpkgs/issues/29614#issuecomment-488849325.
