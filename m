@@ -1,27 +1,27 @@
 From: "happy-river" <happy-river@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Tue, 31 Mar 2020 23:24:33 +0000
-Message-ID: <78810.rc401271607@nixpkgs.nixlore.dev>
-In-Reply-To: <78810.rc390076638@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev> <78810.rc390076638@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 23:24:52 +0000
+Message-ID: <78810.rc401271711@nixpkgs.nixlore.dev>
+In-Reply-To: <78810.rc396769645@nixpkgs.nixlore.dev>
+References: <78810@nixpkgs.nixlore.dev> <78810.rc396769645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#discussion_r401271607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#discussion_r401271711
 X-GitHub-Login: happy-river
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mastodon/default.nix b/pkgs/servers/mastodon/default.nix
-> @@ -0,0 +1,109 @@
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -0,0 +1,541 @@
 > [...]
-> +      # omit the organization name from package.json.
-> +      if [ "$(ls ${mastodon-js-modules}/libexec/* | grep node_modules)" ]; then
-> +          cp -r ${mastodon-js-modules}/libexec/*/node_modules node_modules
-> +      else
-> +          cp -r ${mastodon-js-modules}/libexec/*/*/node_modules node_modules
-> +      fi
-> +      chmod -R u+w node_modules
-> +      rake assets:precompile
+> +          echo $keypair | grep --only-matching "Public -> [^ ]\+" | sed 's/^Public -> //' > ${cfg.vapidPublicKeyFile}
+> +        fi
+> +
+> +        cat > /var/lib/mastodon/.secrets_env <<EOF
+> +        SECRET_KEY_BASE=$(cat ${cfg.secretKeyBaseFile})
+> +        OTP_SECRET=$(cat ${cfg.otpSecretFile})
+> +        VAPID_PRIVATE_KEY=$(cat ${cfg.vapidPrivateKeyFile})
+> +        VAPID_PUBLIC_KEY=$(cat ${cfg.vapidPublicKeyFile})
 
-Thanks for the suggestion. I had to make the same change in the test which runs Mastodon's test suite.
+Fixed.
