@@ -1,33 +1,29 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@x-truder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whirlpool-gui: init at 0.10.1
-Date: Tue, 31 Mar 2020 06:05:23 +0000
-Message-ID: <83851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whirlpool-gui: init at 0.10.1
+Date: Tue, 31 Mar 2020 06:05:24 +0000
+Message-ID: <83851.patch.114c950a1131@nixpkgs.nixlore.dev>
+In-Reply-To: <83851@nixpkgs.nixlore.dev>
+References: <83851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851/commits/114c950a1131ceaa7c04315bddd50c2330961ce8
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add `whirlpool-gui` client, chaumian coinjoin bitcoin implementation, which can be used with `samurai` bitcoin wallet for extra privacy.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83851
-base-commit: 1504df58e2b677fae72ebcae39585e345935f51d
+ .../blockchains/whirlpool-gui/default.nix     |    84 +
+ .../blockchains/whirlpool-gui/deps.nix        | 17397 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     5 +
+ 3 files changed, 17486 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/whirlpool-gui/default.nix
+ create mode 100644 pkgs/applications/blockchains/whirlpool-gui/deps.nix
+
+[nixlore: this patch is 698900 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/blockchains/whirlpool-gui/default.nix b/pkgs/applications/blockchains/whirlpool-gui/default.nix
+diff --git a/pkgs/applications/blockchains/whirlpool-gui/deps.nix b/pkgs/applications/blockchains/whirlpool-gui/deps.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/114c950a1131ceaa7c04315bddd50c2330961ce8.patch
