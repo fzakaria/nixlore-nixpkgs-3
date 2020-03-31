@@ -1,32 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
-Date: Tue, 31 Mar 2020 11:46:16 +0000
-Message-ID: <83798.rc400847724@nixpkgs.nixlore.dev>
-In-Reply-To: <83798.rc400847351@nixpkgs.nixlore.dev>
-References: <83798@nixpkgs.nixlore.dev> <83798.rc400847351@nixpkgs.nixlore.dev>
+Subject: Segfault in sudo or pam_ssh_agent_auth
+Date: Tue, 31 Mar 2020 12:12:25 +0000
+Message-ID: <83870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r400847724
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83870
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -491,9 +499,7 @@ def main() -> None:
->      prefetch_with_cache = functools.partial(prefetch, cache=cache)
->  
->      try:
-> -        # synchronous variant for debugging
-> -        # results = list(map(prefetch_with_cache, plugin_names))
-> -        pool = Pool(processes=30)
-> +        pool = Pool(processes=args.proc)
->          results = pool.map(prefetch_with_cache, plugin_names)
+**Describe the bug**
 
+After upgrading to NixOS 20.03, sudo often (but not always) segfaults:
 ```
-if processes == 1:
-   results = list(map(prefetch_with_cache, plugin_names))
-else:
-   pool = Pool(processes=args.proc)
-   results = pool.map(prefetch_with_cache, plugin_names)
+$ sudo -i
+Segmentation fault
 ```
+
+From the logs:
+```
+Mar 31 14:03:40 vyr kernel: sudo[7607]: segfault at 5592619e2000 ip 00007efd01c84685 sp 00007ffedecefd48 error 6 in libcrypto.so.1.1[7efd01adb000+1aa000]
+```
+
+Disabling `security.pam.enableSSHAgentAuth` appears to have made this problem to away, so the problem may be in `pam_ssh_agent_auth`.
+
+**Metadata**
+
+NixOS 20.03.20200328.b0c2858
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83870
