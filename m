@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
-Date: Mon, 30 Mar 2020 18:15:20 +0000
-Message-ID: <72828.c606158984@nixpkgs.nixlore.dev>
-In-Reply-To: <72828@nixpkgs.nixlore.dev>
-References: <72828@nixpkgs.nixlore.dev>
+Subject: Re: Hydra fails at runtime due to buildPerlPackage changes
+Date: Tue, 31 Mar 2020 14:31:31 +0000
+Message-ID: <72783.c606664714@nixpkgs.nixlore.dev>
+In-Reply-To: <72783@nixpkgs.nixlore.dev>
+References: <72783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-606158984
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72783#issuecomment-606664714
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tfc I thought of the same thing as @flokli as what to do with the broken tests. A test being broken and that can't be translated to the python driver isn't very useful. There's not many, and they will continue to exist in the git history, so we can just remove them if we have to. A final issue can be opened so people can be aware of this.
+This should be fixed, at least with #83600 or probably even earlier. I'm currently running Hydra on 20.03 without any issues now. If you encounter further issues, feel free to ping me to reopen!
