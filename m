@@ -1,33 +1,57 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_opendht:_1.8.0_=E2=86=92_2.0.0?=
-Date: Tue, 31 Mar 2020 06:37:17 +0000
-Message-ID: <83852@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_opendht:_1.8.0_=E2=86=92_2.0.0?=
+Date: Tue, 31 Mar 2020 06:37:18 +0000
+Message-ID: <83852.patch.73ebd4e43db5@nixpkgs.nixlore.dev>
+In-Reply-To: <83852@nixpkgs.nixlore.dev>
+References: <83852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83852/commits/73ebd4e43db5a0e8216b34676155098b2673b338
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Great new version: https://github.com/savoirfairelinux/opendht/releases/tag/2.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83852
-base-commit: 1504df58e2b677fae72ebcae39585e345935f51d
+ pkgs/development/libraries/opendht/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+index 6bf5ea6023e0..2abad0f705fa 100644
+--- a/pkgs/development/libraries/opendht/default.nix
++++ b/pkgs/development/libraries/opendht/default.nix
+@@ -1,26 +1,27 @@
+ { stdenv, fetchFromGitHub
+-, autoreconfHook, pkgconfig
+-, nettle, gnutls, msgpack, readline, libargon2
++, cmake, pkg-config
++, asio, nettle, gnutls, msgpack, readline, libargon2
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "opendht";
+-  version = "1.8.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "savoirfairelinux";
+     repo = "opendht";
+     rev = version;
+-    sha256 = "1mj3zsywxphh9wcazyqsldwwn14r77xv9cjsmc0nmcybsl2bwnpl";
++    sha256 = "1q1fwk8wwk9r6bp0indpr60ql668lsk16ykslacyhrh7kg97kvhr";
+   };
+ 
+   nativeBuildInputs =
+-    [ autoreconfHook
+-      pkgconfig
++    [ cmake
++      pkg-config
+     ];
+ 
+   buildInputs =
+-    [ nettle
++    [ asio
++      nettle
+       gnutls
+       msgpack
+       readline
