@@ -1,10 +1,12 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarch/cores.nix: use correct platform for darwin
-Date: Tue, 31 Mar 2020 19:11:52 +0000
-Message-ID: <83891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarch/cores.nix: use correct platform for darwin
+Date: Tue, 31 Mar 2020 19:11:53 +0000
+Message-ID: <83891.patch.eb8449935594@nixpkgs.nixlore.dev>
+In-Reply-To: <83891@nixpkgs.nixlore.dev>
+References: <83891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83891/commits/eb8449935594a0e8a0a224cdd2c44ba1c3e7f3a2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,20 @@ mean linux.
 
 If anyone could help out by confirming this works. I don’t currently
 have access to a macOS machine.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83891
-base-commit: a8811cb82bab25aa835a09dc48a2d9450448d6d5
+ pkgs/misc/emulators/retroarch/cores.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+index b1d01e12b626..3b935bb2b447 100644
+--- a/pkgs/misc/emulators/retroarch/cores.nix
++++ b/pkgs/misc/emulators/retroarch/cores.nix
+@@ -22,7 +22,7 @@ let
+     makeFlags = [
+       "platform=${{
+         linux = "unix";
+-        darwin = "unix";
++        darwin = "osx";
+         windows = "win";
+       }.${stdenv.hostPlatform.parsed.kernel.name} or stdenv.hostPlatform.parsed.kernel.name}"
+       "ARCH=${{
