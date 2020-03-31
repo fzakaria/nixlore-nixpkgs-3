@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.gita: 0.9.9 -> 0.10.5
-Date: Tue, 31 Mar 2020 05:29:14 +0000
-Message-ID: <83840.r384411881@nixpkgs.nixlore.dev>
-In-Reply-To: <83840@nixpkgs.nixlore.dev>
-References: <83840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdbgui: 0.13.1.1 -> 0.13.2.0
+Date: Tue, 31 Mar 2020 05:30:19 +0000
+Message-ID: <83847.r384412219@nixpkgs.nixlore.dev>
+In-Reply-To: <83847@nixpkgs.nixlore.dev>
+References: <83847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83840#pullrequestreview-384411881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83847#pullrequestreview-384412219
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,12 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-shows usage
+diff LGTM
+gui launches fine
+
 ```
-https://github.com/NixOS/nixpkgs/pull/83840
+https://github.com/NixOS/nixpkgs/pull/83847
 1 package built:
-gitAndTools.gita
+gdbgui
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
