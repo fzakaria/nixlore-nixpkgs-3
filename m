@@ -1,27 +1,27 @@
 From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 00:28:49 +0000
-Message-ID: <83788.rc400573213@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.rc400447262@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.rc400447262@nixpkgs.nixlore.dev>
+Date: Tue, 31 Mar 2020 00:44:12 +0000
+Message-ID: <83788.rc400577476@nixpkgs.nixlore.dev>
+In-Reply-To: <83788.rc400441001@nixpkgs.nixlore.dev>
+References: <83788@nixpkgs.nixlore.dev> <83788.rc400441001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400573213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400577476
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -532,22 +536,35 @@ def update_plugins(input_file: str, outfile: str, cache: Cache) -> Dict:
+> @@ -488,25 +470,49 @@ def parse_args():
 > [...]
->  
->      redirects = update_plugins(args.input_file, args.outfile, cache)
-> -
->      rewrite_input(args.input_file, redirects)
->  
->      if args.commit:
-> -        nixpkgs_repo.commit("Update", [args.outfile])
-> +        nixpkgs_repo.commit("vimPlugins: Update", [args.outfile])
+> -def get_nixpkgs_repo() -> git.Repo:
+> -    repo = git.Repo(NIXPKGS_PATH)
+> -    if repo.is_dirty():
+> -        raise Exception("Please stash your changes before updating.")
+> -    return repo
+> +class NixpkgsRepo:
+> +    def __init__(self, allow_dirty: bool):
+> +        self.allow_dirty: bool = allow_dirty
 
-Yeah, I was going with the precedent in `vim.section.md` but now that we're in a position to correct this I'll do so because I think nixpkg's `CONTRIBUTING.md` should be the global standard.
+I wonder if you'd prefer a closure to a class. It would be more functional, achieve the same goal of `main` readability, and fix the semantic problem with `PluginUpdater`. The downside is that decorators themselves aren't necessarily all that readable...
