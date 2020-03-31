@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MilesBreslin" <MilesBreslin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: init at 0.0.71
-Date: Mon, 30 Mar 2020 20:44:41 +0000
-Message-ID: <80788.merged.1585601081@nixpkgs.nixlore.dev>
-In-Reply-To: <80788@nixpkgs.nixlore.dev>
-References: <80788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: Fix configuration file
+Date: Tue, 31 Mar 2020 00:39:36 +0000
+Message-ID: <80878.c606327231@nixpkgs.nixlore.dev>
+In-Reply-To: <80878@nixpkgs.nixlore.dev>
+References: <80878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80788
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80878#issuecomment-606327231
+X-GitHub-Login: MilesBreslin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b310f564c27be7569c934a4435779072484a3594.
+@aanderse
