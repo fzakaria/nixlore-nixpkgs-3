@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hydra fails at runtime due to buildPerlPackage changes
-Date: Tue, 31 Mar 2020 14:31:32 +0000
-Message-ID: <72783.closed.1585665092@nixpkgs.nixlore.dev>
-In-Reply-To: <72783@nixpkgs.nixlore.dev>
-References: <72783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
+Date: Tue, 31 Mar 2020 16:27:19 +0000
+Message-ID: <72584.c606734292@nixpkgs.nixlore.dev>
+In-Reply-To: <72584@nixpkgs.nixlore.dev>
+References: <72584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72783
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#issuecomment-606734292
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not really in favor of this. It seems like an unnecessary incompatibility.
