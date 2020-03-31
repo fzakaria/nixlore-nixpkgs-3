@@ -1,43 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sewer: 0.7.9 -> 0.8.1
-Date: Tue, 31 Mar 2020 03:18:33 +0000
-Message-ID: <83830.patch.51eed2c4c71c@nixpkgs.nixlore.dev>
-In-Reply-To: <83830@nixpkgs.nixlore.dev>
-References: <83830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pirate-get: 0.3.4 -> 0.3.5
+Date: Tue, 31 Mar 2020 03:21:48 +0000
+Message-ID: <83829.r384376862@nixpkgs.nixlore.dev>
+In-Reply-To: <83829@nixpkgs.nixlore.dev>
+References: <83829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83830/commits/51eed2c4c71c2e506913e019551e824d67241248
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83829#pullrequestreview-384376862
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/sewer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/sewer/default.nix b/pkgs/tools/admin/sewer/default.nix
-index 776ba89e48ce..471a8788a95e 100644
---- a/pkgs/tools/admin/sewer/default.nix
-+++ b/pkgs/tools/admin/sewer/default.nix
-@@ -2,17 +2,17 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sewer";
--  version = "0.7.9";
-+  version = "0.8.1";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "c083223d8aa66d4fc6801452d291a98540d1ee41557ce3e1754c62e73f7c9738";
-+    sha256 = "0s8f0w6nv8dcs5yw7rn49981b3c9mnnx4f6wzqw4zha0rpp60z22";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ pyopenssl requests tldextract ];
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/komuw/sewer;
-+    homepage = "https://github.com/komuw/sewer";
-     description = "ACME client";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kevincox ];
+LGTM
+
+Result of nixpkgs-review pr 83829 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- pirate-get
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
