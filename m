@@ -1,15 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: 2.6.10 -> 2.6.11
-Date: Tue, 31 Mar 2020 11:42:10 +0000
-Message-ID: <83824.merged.1585654930@nixpkgs.nixlore.dev>
-In-Reply-To: <83824@nixpkgs.nixlore.dev>
-References: <83824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
+Date: Tue, 31 Mar 2020 11:45:29 +0000
+Message-ID: <83798.rc400847351@nixpkgs.nixlore.dev>
+In-Reply-To: <83798.patch.9546a64d468a@nixpkgs.nixlore.dev>
+References: <83798@nixpkgs.nixlore.dev> <83798.patch.9546a64d468a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83824
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r400847351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 894cecaeef1f2f0f271e3ff4436f85a619520a63.
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -491,9 +499,7 @@ def main() -> None:
+>      prefetch_with_cache = functools.partial(prefetch, cache=cache)
+>  
+>      try:
+> -        # synchronous variant for debugging
+> -        # results = list(map(prefetch_with_cache, plugin_names))
+> -        pool = Pool(processes=30)
+> +        pool = Pool(processes=args.proc)
+>          results = pool.map(prefetch_with_cache, plugin_names)
+
+Please add an conditional to not use the pool if `processes == 1`. The pool creates background threads which are harder to debug.
