@@ -1,37 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: Automate git commits when updating.
-Date: Tue, 31 Mar 2020 09:34:39 +0000
-Message-ID: <83788.rc400773360@nixpkgs.nixlore.dev>
-In-Reply-To: <83788.rc400440314@nixpkgs.nixlore.dev>
-References: <83788@nixpkgs.nixlore.dev> <83788.rc400440314@nixpkgs.nixlore.dev>
+Subject: Giant options.xml.drv file in 20.03
+Date: Tue, 31 Mar 2020 09:35:05 +0000
+Message-ID: <83863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83788#discussion_r400773360
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83863
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-> @@ -488,25 +470,49 @@ def parse_args():
-> [...]
-> +        "--allow-dirty",
-> +        dest="allow_dirty",
-> +        action="store_true",
-> +        help=(
-> +            "Allow commit to continue even if state is unexpectedly dirty. "
-> +            "This is only helpful when developing vimPlugins infrastructure."
-> +        ),
-> +    )
+**Describe the bug**
 
-> My thinking here is that there's almost no good reason to have a dirty tree when running this script
+Instantiation of NixOS 20.03 configurations produces a giant `options.xml.drv` file in the Nix store:
+```
+-r--r--r-- 2 root root 10881819 Jan  1  1970 /nix/store/lcfyjwbz110wz9ykb6v9wv17mf38aikc-options.xml.drv
+ ```
+This can cause a stack overflow in Nix (https://github.com/NixOS/nix/issues/3462). Apart from that, writing a 10 MB .drv file on every instantiation is quite wasteful in terms of disk space and evaluation time.
 
-Well, almost. You have already identified at least one good reason, which is developing the infrastructure ;)
-
-> and the most likely scenario is that you're not ready to run the script. Now that we're automatically committing, people should really create a fresh branch off of master before running.
-
-Is there a good reason to forbid a dirty tree as long as the files we're touching are clean? The commit will end up the same either way.
-
-> In fact, I'm tempted to be even less permissive and raise an exception if the current branch isn't up to date with `master`.
-
-I wouldn't do that. Just to give one example: Its often not a bad idea to base your work on nixos-unstable or nixpkgs-unstable instead to speed up testing. What would we gain by adding that restriction?
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/83863
