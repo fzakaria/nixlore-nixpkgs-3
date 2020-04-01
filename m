@@ -1,21 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix: 4.0.18 -> 4.0.19, 4.4.6 -> 4.4.7
-Date: Wed, 01 Apr 2020 17:37:59 +0000
-Message-ID: <83999.c607391116@nixpkgs.nixlore.dev>
-In-Reply-To: <83999@nixpkgs.nixlore.dev>
-References: <83999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] hobbes: init at 2020-03-10
+Date: Wed, 01 Apr 2020 17:40:22 +0000
+Message-ID: <84002.c607392387@nixpkgs.nixlore.dev>
+In-Reply-To: <84002@nixpkgs.nixlore.dev>
+References: <84002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83999#issuecomment-607391116
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84002#issuecomment-607392387
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zabbix40.agent zabbix44.agent
-@GrahamcOfBorg build zabbix40.proxy-mysql zabbix44.proxy-mysql
-@GrahamcOfBorg build zabbix40.proxy-pgsql zabbix44.proxy-pgsql
-@GrahamcOfBorg build zabbix40.proxy-sqlite zabbix44.proxy-sqlite
-@GrahamcOfBorg build zabbix40.server-mysql zabbix44.server-mysql
-@GrahamcOfBorg build zabbix40.server-pgsql zabbix44.server-pgsql
-@GrahamcOfBorg build zabbix40.web zabbix44.web
+@GrahamcOfBorg eval
