@@ -1,68 +1,49 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] futhark: build and install manpages
-Date: Wed, 01 Apr 2020 11:37:13 +0000
-Message-ID: <83963.patch.88c70b16b535@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] polysemy-plugin: fix build
+Date: Wed, 01 Apr 2020 11:37:14 +0000
+Message-ID: <83963.patch.1640e66e4841@nixpkgs.nixlore.dev>
 In-Reply-To: <83963@nixpkgs.nixlore.dev>
 References: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/88c70b16b5355270f4b1e5b25fb637466b790da6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/1640e66e4841be3c1b9cd84c190495f88ff9cf3f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It needs an older version of ghc-tcplugins-extra.
 ---
- .../haskell-modules/configuration-nix.nix     | 39 +++++++++++++------
- 1 file changed, 28 insertions(+), 11 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ff1c01aa8e87..4aa3327e2b48 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -572,17 +572,34 @@ self: super: builtins.intersectAttrs super {
-   # The test-suite requires a running PostgreSQL server.
-   Frames-beam = dontCheck super.Frames-beam;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index da2421d05ab3..eb92364760fb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1489,4 +1489,12 @@ self: super: {
+   # Needs a version that's newer than LTS-15.x provides.
+   weeder = super.weeder.override { generic-lens = self.generic-lens_2_0_0_0;  };
  
--  futhark = if pkgs.stdenv.isDarwin then super.futhark else with pkgs;
--    let path = stdenv.lib.makeBinPath [ gcc ];
--    in overrideCabal (addBuildTool super.futhark makeWrapper) (_drv: {
--      postInstall = ''
--        wrapProgram $out/bin/futhark \
--          --prefix PATH : "${path}" \
--          --set NIX_CC_WRAPPER_x86_64_unknown_linux_gnu_TARGET_HOST 1 \
--          --set NIX_CFLAGS_COMPILE "-I${opencl-headers}/include" \
--          --set NIX_CFLAGS_LINK "-L${ocl-icd}/lib"
--      '';
--    });
-+  # * Compile manpages (which are in RST and are compiled with Sphinx).
-+  #
-+  # * Wrap so that binary can find GCC and OpenCL headers (dubious if
-+  #   a good idea).
-+  futhark = with pkgs;
-+    let maybeWrap =
-+          if pkgs.stdenv.isDarwin then ""
-+          else
-+            let path = stdenv.lib.makeBinPath [ gcc ];
-+            in ''
-+            wrapProgram $out/bin/futhark \
-+              --prefix PATH : "${path}" \
-+              --set NIX_CC_WRAPPER_x86_64_unknown_linux_gnu_TARGET_HOST 1 \
-+              --set NIX_CFLAGS_COMPILE "-I${opencl-headers}/include" \
-+              --set NIX_CFLAGS_LINK "-L${ocl-icd}/lib"
-+            '';
-+    in overrideCabal (addBuildTools super.futhark [makeWrapper python37Packages.sphinx])
-+      (_drv: {
-+        postBuild = (_drv.postBuild or "") + ''
-+        make -C docs man
-+        '';
-+
-+        postInstall = (_drv.postInstall or "") + ''
-+        mkdir -p $out/share/man/man1
-+        mv docs/_build/man/*.1 $out/share/man/man1/
-+        ''
-+        + maybeWrap;
-+      });
- 
-   git-annex = with pkgs;
-     if (!stdenv.isLinux) then
++  polysemy-plugin = super.polysemy-plugin.override {
++    # polysemy-plugin 0.2.5.0 has constraint ghc-tcplugins-extra (==0.3.*)
++    # This upstream issue is relevant:
++    # https://github.com/polysemy-research/polysemy/issues/322
++    ghc-tcplugins-extra = self.ghc-tcplugins-extra_0_3_2;
++    # version of Polysemy the plugin goes with
++    polysemy = self.polysemy_1_3_0_0;
++  };
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 8c510d011244..e9a3643e12f5 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8346,7 +8346,6 @@ broken-packages:
+   - polydata
+   - polydata-core
+   - polynomial
+-  - polysemy-plugin
+   - polysemy-RandomFu
+   - polysemy-zoo
+   - polyseq
