@@ -1,19 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 1.9.21 -> 2.0.1
-Date: Wed, 01 Apr 2020 12:51:42 +0000
-Message-ID: <83790.c607230467@nixpkgs.nixlore.dev>
-In-Reply-To: <83790@nixpkgs.nixlore.dev>
-References: <83790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Factor out fetcher of Maven dependencies
+Date: Wed, 01 Apr 2020 12:51:58 +0000
+Message-ID: <83725.c607230573@nixpkgs.nixlore.dev>
+In-Reply-To: <83725@nixpkgs.nixlore.dev>
+References: <83725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83790#issuecomment-607230467
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83725#issuecomment-607230573
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for my delayed response, I was a bit low on time.
-
-Thanks for the testing and feedback :)
-
-The Wayland support is unfortunately degrading, but it should still be usable enough and there where also similar problems in the past - I guess it should be ok for now, but I've opened https://github.com/telegramdesktop/tdesktop/issues/7547 to at least document these regressions.
+Gonna close this as I don't have the resources to improve the current state. Feel free to reuse.
