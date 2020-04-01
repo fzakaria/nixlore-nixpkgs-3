@@ -1,36 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/geoclue2: set location.provider to geoclue2"
-Date: Wed, 01 Apr 2020 07:10:21 +0000
-Message-ID: <83933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/geoclue2: set location.provider to geoclue2"
+Date: Wed, 01 Apr 2020 07:10:22 +0000
+Message-ID: <83933.patch.9f2bfe89dc0a@nixpkgs.nixlore.dev>
+In-Reply-To: <83933@nixpkgs.nixlore.dev>
+References: <83933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83933/commits/9f2bfe89dc0ab14bb4891bbac6aa48902cb71385
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This reverts commit f8a78afd5c65a1919bd92754761e3470cf02194c
-
-fixes ofBorg
-
-closes #83929
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit f8a78afd5c65a1919bd92754761e3470cf02194c.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83933
-base-commit: 252ca376fa7903f60b31498f8a41437daf7d9946
+ nixos/modules/services/desktops/geoclue2.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
+index e2ce399896fb..542b2ead4104 100644
+--- a/nixos/modules/services/desktops/geoclue2.nix
++++ b/nixos/modules/services/desktops/geoclue2.nix
+@@ -182,8 +182,6 @@ in
+   ###### implementation
+   config = mkIf cfg.enable {
+ 
+-    location.provider = "geoclue2";
+-
+     environment.systemPackages = [ package ];
+ 
+     services.dbus.packages = [ package ];
