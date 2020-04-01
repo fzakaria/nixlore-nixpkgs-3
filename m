@@ -1,40 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librealsense: 2.32.1 -> 2.33.1
-Date: Wed, 01 Apr 2020 14:33:55 +0000
-Message-ID: <83985.patch.edbad8a99803@nixpkgs.nixlore.dev>
-In-Reply-To: <83985@nixpkgs.nixlore.dev>
-References: <83985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.11.6 -> 0.12.0
+Date: Wed, 01 Apr 2020 14:34:05 +0000
+Message-ID: <83957.merged.1585751645@nixpkgs.nixlore.dev>
+In-Reply-To: <83957@nixpkgs.nixlore.dev>
+References: <83957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83985/commits/edbad8a9980309df84e3d61d00f9f047d8bb54ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83957
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librealsense/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-index 05c81e3c73ef..a8924ca47825 100644
---- a/pkgs/development/libraries/librealsense/default.nix
-+++ b/pkgs/development/libraries/librealsense/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "librealsense";
--  version = "2.32.1";
-+  version = "2.33.1";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "IntelRealSense";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1l45hrb3lgjh1kdi4khqhljndc434zf9llzbii6dcv911gxkipjr";
-+    sha256 = "04macplj3k2sdpf1wdjm6gsghak5dzfhi2pmr47qldh2sy2zz0a3";
-   };
- 
-   buildInputs = [
+Merged into master as e1f741937c37dbe0b4f4d630597bde559a63ad57.
