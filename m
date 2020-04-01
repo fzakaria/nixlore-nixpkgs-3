@@ -1,20 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg down
-Date: Wed, 01 Apr 2020 16:46:36 +0000
-Message-ID: <83929.c607363699@nixpkgs.nixlore.dev>
-In-Reply-To: <83929@nixpkgs.nixlore.dev>
-References: <83929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 16:46:37 +0000
+Message-ID: <83896.rc401759425@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.patch.8d2e5d5cd603@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.patch.8d2e5d5cd603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83929#issuecomment-607363699
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401759425
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the main issue is that we have 2 ways of declaring that geoclue2 should be used:
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -478,50 +513,6 @@ let
+>      };
+>    };
+>  
+> -  pinba = if isPhp73 then pinba73 else pinba7;
+> -
+> -  pinba7 = assert !isPhp73; buildPecl {
 
-  - services.geoclue2.enable
-  - location.provider
-
-I think the correct course of action would be to eliminate one of these options. Seeing as location.provider is stringly typed, and only used to set `services.geoclue2.enable = true;`, I think it can be removed.
+Are we still using this approach somewhere to ensure that an extension is only built against supported PHP versions? If yes, we can probably do some sort of `disabled = <cond>` (as it's done in python packages) IMHO.
