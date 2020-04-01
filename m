@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] borgbackup: Improve documentation
-Date: Wed, 01 Apr 2020 19:19:17 +0000
-Message-ID: <83529.rc401851707@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 20:25:19 +0000
+Message-ID: <83529.rc401887909@nixpkgs.nixlore.dev>
 In-Reply-To: <83529.rc401846410@nixpkgs.nixlore.dev>
 References: <83529@nixpkgs.nixlore.dev> <83529.rc401846410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r401851707
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r401887909
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  <emphasis>Source:</emphasis>
 > +  <filename>modules/services/backup/rsnapshot.nix</filename>
 
-I don't see any other problem. Once you are done, please squash the commits  (I use `git rebase -i` for this) and I'll merge the PR.
+Okay. Rebase done. The `git rebase -i `is now much more user friendly. I stemmed away of using it a few years ago, but this time it worked like a charm. Thanks for the tip.
