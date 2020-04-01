@@ -1,35 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_alt-ergo:_2.3.1_=E2=86=92_2.3.2?=
-Date: Wed, 01 Apr 2020 15:33:36 +0000
-Message-ID: <83994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_alt-ergo:_2.3.1_=E2=86=92_2.3.2?=
+Date: Wed, 01 Apr 2020 15:33:37 +0000
+Message-ID: <83994.patch.cc419b5fc5a7@nixpkgs.nixlore.dev>
+In-Reply-To: <83994@nixpkgs.nixlore.dev>
+References: <83994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83994/commits/cc419b5fc5a71189d0e6ccd4d161f7e9a3dded10
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently broken in nixpkgs (wrong hash).
-
-I’ve changed the download URL in hope it has a more stable contents.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83994
-base-commit: 34db9b5ee342c398e1646ef17ec415a8cbaedbc7
+ pkgs/applications/science/logic/alt-ergo/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/alt-ergo/default.nix b/pkgs/applications/science/logic/alt-ergo/default.nix
+index ad931c23d53c..e396f1c4a91a 100644
+--- a/pkgs/applications/science/logic/alt-ergo/default.nix
++++ b/pkgs/applications/science/logic/alt-ergo/default.nix
+@@ -2,12 +2,11 @@
+ 
+ let
+   pname = "alt-ergo";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+-    url    = "https://alt-ergo.ocamlpro.com/download_manager.php?target=${pname}-${version}.tar.gz";
+-    name   = "${pname}-${version}.tar.gz";
+-    sha256 = "124n836alqm13245hcnxixzc6a15rip919shfflvxqnl617mkmhg";
++    url = "https://alt-ergo.ocamlpro.com/http/alt-ergo-${version}/alt-ergo-${version}.tar.gz";
++    sha256 = "130hisjzkaslygipdaaqib92spzx9rapsd45dbh5ssczjn5qnhb9";
+   };
+ 
+   preConfigure = "patchShebangs ./configure";
+@@ -20,7 +19,7 @@ let alt-ergo-lib = ocamlPackages.buildDunePackage rec {
+   pname = "alt-ergo-lib";
+   inherit version src preConfigure nativeBuildInputs;
+   configureFlags = pname;
+-  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex zarith ];
++  propagatedBuildInputs = with ocamlPackages; [ num ocplib-simplex stdlib-shims zarith ];
+ }; in
+ 
+ let alt-ergo-parsers = ocamlPackages.buildDunePackage rec {
