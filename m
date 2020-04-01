@@ -1,17 +1,20 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emplace: 0.2.12 -> 0.2.14
-Date: Wed, 01 Apr 2020 11:35:51 +0000
-Message-ID: <83962.r385500168@nixpkgs.nixlore.dev>
-In-Reply-To: <83962@nixpkgs.nixlore.dev>
-References: <83962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clojure-lsp: 20200305T151710 -> 20200314T202821
+Date: Wed, 01 Apr 2020 11:36:46 +0000
+Message-ID: <83949.c607197185@nixpkgs.nixlore.dev>
+In-Reply-To: <83949@nixpkgs.nixlore.dev>
+References: <83949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83962#pullrequestreview-385500168
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83949#issuecomment-607197185
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I get the following error when executing `clojure-lsp`:
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+```
+$ clojure-lsp
+/nix/store/ci6zzyl35szb3gijdm9zydd30a85agrl-clojure-lsp-20200314T202821/bin/clojure-lsp: line 1: exec: java: not found
+```
