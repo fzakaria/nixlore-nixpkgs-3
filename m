@@ -1,28 +1,22 @@
-From: "ngiger" <ngiger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: Improve documentation
-Date: Wed, 01 Apr 2020 16:26:42 +0000
-Message-ID: <83529.rc401746433@nixpkgs.nixlore.dev>
-In-Reply-To: <83529.rc400782235@nixpkgs.nixlore.dev>
-References: <83529@nixpkgs.nixlore.dev> <83529.rc400782235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.qiskit-ignis: init at 0.2.0
+Date: Wed, 01 Apr 2020 16:49:28 +0000
+Message-ID: <83306.r385768702@nixpkgs.nixlore.dev>
+In-Reply-To: <83306@nixpkgs.nixlore.dev>
+References: <83306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r401746433
-X-GitHub-Login: ngiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83306#pullrequestreview-385768702
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
-> @@ -0,0 +1,209 @@
-> [...]
-> +  <para>
-> +    It is available as a flatpak package. See more unter <link
-> +      xlink:href="https://vorta.borgbase.com/">https://vorta.borgbase.com
-> +      </link>. An installation
-> +    test as of end of March 20 failed with the error
-> +<programlisting>
-> +Error: Error deploying: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown:
-> +The name org.freedesktop.Accounts was not provided by any .service files</programlisting>
+Approved.
 
-I pushed the last commit. I think it should be okay now to pull this request.
-Or are there still other problems?
+LGTM
+
+Result of nixpkgs-review pr 83306 [1](https://github.com/Mic92/nixpkgs-review)  2 package built:
+- python37Packages.qiskit-ignis  - python38Packages.qiskit-ignis
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
