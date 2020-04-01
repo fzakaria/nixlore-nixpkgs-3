@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
-Date: Wed, 01 Apr 2020 09:38:37 +0000
-Message-ID: <83485.c607145749@nixpkgs.nixlore.dev>
-In-Reply-To: <83485@nixpkgs.nixlore.dev>
-References: <83485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.morphys: init at 1.0
+Date: Wed, 01 Apr 2020 10:34:36 +0000
+Message-ID: <83202.rc401517462@nixpkgs.nixlore.dev>
+In-Reply-To: <83202.rc399790516@nixpkgs.nixlore.dev>
+References: <83202@nixpkgs.nixlore.dev> <83202.rc399790516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#issuecomment-607145749
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83202#discussion_r401517462
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't want to rebuild my PC config using the staging branch so I tried to build a VM using the following minimal config, but Firefox was so slow I couldn't test anything :-/
+> diff --git a/pkgs/development/python-modules/morphys/default.nix b/pkgs/development/python-modules/morphys/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +, lib
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "morphys";
+> +  version = "1.0";
+> +  format = "wheel";
+> +
+> +  src = fetchPypi {
 
-I don't use wayland but I could give it try with the VM and Jitsi Meet screen sharing.
+Done
