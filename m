@@ -1,33 +1,38 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@suse.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cri-tools: v1.17.0 -> v1.18.0
-Date: Wed, 01 Apr 2020 08:02:29 +0000
-Message-ID: <83936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cri-tools: v1.17.0 -> v1.18.0
+Date: Wed, 01 Apr 2020 08:02:30 +0000
+Message-ID: <83936.patch.4c31f28fa1e3@nixpkgs.nixlore.dev>
+In-Reply-To: <83936@nixpkgs.nixlore.dev>
+References: <83936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83936/commits/4c31f28fa1e3051257f3542b5033cf013917f240
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update cri-tools to v1.18.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@suse.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83936
-base-commit: 9077284a7ca32efd56e652286fdaa2ad851ce0c9
+ pkgs/tools/virtualization/cri-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
+index 910f2822c6f3..c39781b16183 100644
+--- a/pkgs/tools/virtualization/cri-tools/default.nix
++++ b/pkgs/tools/virtualization/cri-tools/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildGoPackage rec {
+   pname = "cri-tools";
+-  version = "1.17.0";
++  version = "1.18.0";
+   src = fetchFromGitHub {
+     owner = "kubernetes-sigs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0h9gry56graif761lmcy91q9fzwvmwb15wcx8245927yfg5j0zgh";
++    sha256 = "06sxjhjpd893fn945c1s4adri2bf7s50ddvcw5pnwb6qndzfljw6";
+   };
+ 
+   goPackagePath = "github.com/kubernetes-sigs/cri-tools";
