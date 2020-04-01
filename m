@@ -1,17 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.03] hobbes: init at 2020-03-10
-Date: Wed, 01 Apr 2020 18:31:46 +0000
-Message-ID: <84002.c607419628@nixpkgs.nixlore.dev>
-In-Reply-To: <84002@nixpkgs.nixlore.dev>
-References: <84002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
+Date: Wed, 01 Apr 2020 18:33:24 +0000
+Message-ID: <83904.rc401825097@nixpkgs.nixlore.dev>
+In-Reply-To: <83904.patch.b62a093a58e1@nixpkgs.nixlore.dev>
+References: <83904@nixpkgs.nixlore.dev> <83904.patch.b62a093a58e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84002#issuecomment-607419628
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#discussion_r401825097
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you checkout my branch, build it, and verify that `hobbes` runs as you'd expect, that's sufficient (post a PR comment stating results, one way or the other).
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -56,22 +56,12 @@ let
+> [...]
+> -      autosnap = mkDefault config.autosnap;
+> +      default = {};
+>      };
+>    };
+>  
+>    datasetOptions = {
+> -    useTemplate = mkOption {
+> +    use_template = mkOption {
 
-I've verified that it at least builds; trying to figure out why OfBorg is unhappy evaluating the set, but I expect it's an issue related to the release-20.03 branch itself, not this PR.
+This is a breaking change that needs to be added to the changelog. My personal opinion is that explicitly defined options should use camel case, but I'm not sure if that is the prevailing sentiment.
+
+Maybe we should just get rid of the explicit options altogether and just make users use `settings`?
