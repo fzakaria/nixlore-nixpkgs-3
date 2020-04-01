@@ -1,23 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwyddion: support darwin
-Date: Wed, 01 Apr 2020 06:30:18 +0000
-Message-ID: <83914.rc401383431@nixpkgs.nixlore.dev>
-In-Reply-To: <83914.patch.cacbbe92bf7c@nixpkgs.nixlore.dev>
-References: <83914@nixpkgs.nixlore.dev> <83914.patch.cacbbe92bf7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 06:31:11 +0000
+Message-ID: <83896.rc401383735@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83914#discussion_r401383431
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401383735
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
-> @@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
->    
->    buildInputs = with stdenv.lib;
->      [ gtk2 fftw ] ++
-> -    optionals openglSupport [gnome2.gtkglext] ++
-> +    optional (openglSupport && (!stdenv.hostPlatform.isDarwin)) gnome2.gtkglext ++
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -0,0 +1,72 @@
+> [...]
+> +##### Example setup for `phpfpm`
+> +
+> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
+> +the "foo" `phpfpm` pool:
+> +
+> +```nix
+> +let
+> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
 
-Why not instead change `openglSupport ? true` to `openglSupport ? !stdenv.isDarwin`.
+It would, `php.buildEnv` does more things than just adding packages though. And it's something that already exists in `master`. So just renaming it wouldn't make sense. But we can probably add a wrapper for `buildEnv` named `withPackages`. But it's not a super big thing and could be done later on as well.
