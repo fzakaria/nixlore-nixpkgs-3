@@ -1,40 +1,32 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation error is blocking jobsets
-Date: Wed, 01 Apr 2020 17:11:38 +0000
-Message-ID: <83647.c607377059@nixpkgs.nixlore.dev>
-In-Reply-To: <83647@nixpkgs.nixlore.dev>
-References: <83647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.spyder: unbreak package by removing removed "Editor" category
+Date: Wed, 01 Apr 2020 17:12:08 +0000
+Message-ID: <84005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-607377059
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84005
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In Nix:
 
-```
-There are only 'skip'ped commits left to test.
-The first bad commit could be any of:
-401b5bc5418f3eb6d57da9d9e66df055f8bce122
-75db069f927ffaf38ac6ef2d8143926b724ca935
-d700eecea9a274c1b45549141f40180ac74454ce
-22a754c091f765061f59bef5ce091268493bb138
-887030f211dcd062a73021b1cc289992502b35e4
-d37dc71e3cf077fa5d24a9bf8395deae21cc4410
-We cannot bisect more!
-```
+###### Motivation for this change
 
- * NixOS/nix@401b5bc5418f3eb6d57da9d9e66df055f8bce122
- * NixOS/nix@75db069f927ffaf38ac6ef2d8143926b724ca935
- * ~~NixOS/nix@d700eecea9a274c1b45549141f40180ac74454ce~~ (only adds a test)
- * NixOS/nix@22a754c091f765061f59bef5ce091268493bb138
- * ~~NixOS/nix@887030f211dcd062a73021b1cc289992502b35e4~~ (unrelated emacs thing)
- * NixOS/nix@d37dc71e3cf077fa5d24a9bf8395deae21cc4410
+###### Things done
 
-All had to be skipped as the tests won't pass.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-* * *
-
-EDIT: It looks like NixOS/nix@75db069f927ffaf38ac6ef2d8143926b724ca935 may be the regression.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84005
+base-commit: 543382d83cfe3948db3029e153ee763fe0fe79eb
