@@ -1,47 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwup: 1.5.1 -> 1.5.2
-Date: Wed, 01 Apr 2020 12:04:56 +0000
-Message-ID: <83968.patch.1fc60492a077@nixpkgs.nixlore.dev>
-In-Reply-To: <83968@nixpkgs.nixlore.dev>
-References: <83968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-compute-engine-oslogin: 1.5.3 -> 20200325.00
+Date: Wed, 01 Apr 2020 12:06:14 +0000
+Message-ID: <83969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83968/commits/1fc60492a077abd2b5641996c04fdbf0f9bcdbed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83969
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fwup/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Google moved their oslogin guest tools to another repository.
+Point src to there, and bump to the latest version
+There's now a Makefile, so we can avoid having our own custom
+installPhase, and we also get manpages.
 
-diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-index 99dcc194d011..bf6c125ac759 100644
---- a/pkgs/tools/misc/fwup/default.nix
-+++ b/pkgs/tools/misc/fwup/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fwup";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "fhunleth";
-     repo = "fwup";
-     rev = "v${version}";
--    sha256 = "08gscwdq7fwfpk3mf7dfdf64n5ijm5kjb7f5wrzzvpnnqz24xnb0";
-+    sha256 = "05sjdlh450hk474a44yr6kz9dzx72jfxpi1krxbd0pdizlmfypsg";
-   };
- 
-   doCheck = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Configurable embedded Linux firmware update creator and runner";
--    homepage = https://github.com/fhunleth/fwup;
-+    homepage = "https://github.com/fhunleth/fwup";
-     license = licenses.asl20;
-     maintainers = [ maintainers.georgewhewell ];
-     platforms = platforms.all;
+I successfully ran the oslogin tests, so assuming the google cloud
+metadata server still behaves like in our test, logins should work.
+I saw a nscd segfault, not sure if it's caused by this or was already
+the case before.
+It'd be great if someone could test this on an actual VM.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83969
+base-commit: e1da6c158fd17311d3857e6a1ef5106e28882342
