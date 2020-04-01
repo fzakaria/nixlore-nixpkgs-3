@@ -1,17 +1,15 @@
-From: "happy-river" <happy-river@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Tue, 31 Mar 2020 23:44:11 +0000
-Message-ID: <78810.c606944353@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 02:13:10 +0000
+Message-ID: <78810.c606985818@nixpkgs.nixlore.dev>
 In-Reply-To: <78810@nixpkgs.nixlore.dev>
 References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-606944353
-X-GitHub-Login: happy-river
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-606985818
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks good, except we still need to ensure that the node package version follows semver (in case we're passing a git hash to the update script and not semver based tags)
-
-You're right, I missed that one.  I'll see what I can do.
+we don't need to have a real node package version anyways, as long as it follows semver. i don't think the node package version is used anywhere, just by mkYarnPackage.
