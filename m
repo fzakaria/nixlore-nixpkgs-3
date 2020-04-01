@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Wed, 01 Apr 2020 22:55:18 +0000
-Message-ID: <84043.c607529370@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
+Date: Wed, 01 Apr 2020 23:09:27 +0000
+Message-ID: <84008.c607533475@nixpkgs.nixlore.dev>
+In-Reply-To: <84008@nixpkgs.nixlore.dev>
+References: <84008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-607529370
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#issuecomment-607533475
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/12
+I believe the standard way of doing optional dependencies is to make them optional in the attrs (so `? null`). For `with-docs` i think using `withDocs` would be more canonical?
