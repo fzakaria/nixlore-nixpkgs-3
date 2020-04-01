@@ -1,20 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clojure-lsp: 20200305T151710 -> 20200314T202821
-Date: Wed, 01 Apr 2020 11:36:46 +0000
-Message-ID: <83949.c607197185@nixpkgs.nixlore.dev>
-In-Reply-To: <83949@nixpkgs.nixlore.dev>
-References: <83949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 11:37:07 +0000
+Message-ID: <83896.rc401549324@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83949#issuecomment-607197185
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401549324
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the following error when executing `clojure-lsp`:
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -0,0 +1,72 @@
+> [...]
+> +##### Example setup for `phpfpm`
+> +
+> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
+> +the "foo" `phpfpm` pool:
+> +
+> +```nix
+> +let
+> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
 
-```
-$ clojure-lsp
-/nix/store/ci6zzyl35szb3gijdm9zydd30a85agrl-clojure-lsp-20200314T202821/bin/clojure-lsp: line 1: exec: java: not found
-```
+I thought `withPackages` was explicitly rejected by someone... (@FRidh maybe) because that would be misleading. I'm having trouble revealing the details at the moment.
