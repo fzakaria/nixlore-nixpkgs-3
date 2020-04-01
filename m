@@ -1,15 +1,22 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
-Date: Wed, 01 Apr 2020 23:46:49 +0000
-Message-ID: <83909.c607543900@nixpkgs.nixlore.dev>
-In-Reply-To: <83909@nixpkgs.nixlore.dev>
-References: <83909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.21.17 -> 0.21.22
+Date: Wed, 01 Apr 2020 23:47:03 +0000
+Message-ID: <84021.r386023615@nixpkgs.nixlore.dev>
+In-Reply-To: <84021@nixpkgs.nixlore.dev>
+References: <84021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-607543900
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84021#pullrequestreview-386023615
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps you should run the tool and `diff` the result against this PR.  Then we'd have two independent implementations checking the diff :)
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 84021 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- sickgear
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
