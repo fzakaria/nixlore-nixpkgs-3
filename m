@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiledb: 1.7.6 -> 1.7.7
-Date: Wed, 01 Apr 2020 20:15:24 +0000
-Message-ID: <84027.patch.fe0af7510c30@nixpkgs.nixlore.dev>
-In-Reply-To: <84027@nixpkgs.nixlore.dev>
-References: <84027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bazel-*: Consistently self reference
+Date: Wed, 01 Apr 2020 20:15:32 +0000
+Message-ID: <84028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84027/commits/fe0af7510c305af6a7453b7350eb82bb16bdd205
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84028
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tiledb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/tiledb/default.nix b/pkgs/development/libraries/tiledb/default.nix
-index a20e4383278b..3ebfd4ea919b 100644
---- a/pkgs/development/libraries/tiledb/default.nix
-+++ b/pkgs/development/libraries/tiledb/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tiledb";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB";
-     rev = version;
--    sha256 = "0khxd1w5piqkxjiibnfvxcpk9lb8pi5x95zll5qs7vpbznn56b18";
-+    sha256 = "0vpbyxi8k29c7sjpk86y5w3yyp5fn62q5xvbw061wgp7vrprf8bm";
-   };
- 
-   nativeBuildInputs = [
+Using `bazel_self` for self-references makes managing bazel versions
+easier: their less risk of changing defaults or copy pasted code for no
+versions leading to incorrect self-references.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84028
+base-commit: efae68aa495f84517140b5daa2970712ecde0bbc
