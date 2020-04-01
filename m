@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squashfs-tools-ng: 0.8 -> 0.9
-Date: Wed, 01 Apr 2020 14:40:33 +0000
-Message-ID: <83986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squashfs-tools-ng: 0.8 -> 0.9
+Date: Wed, 01 Apr 2020 14:40:34 +0000
+Message-ID: <83986.patch.dbaf0103722f@nixpkgs.nixlore.dev>
+In-Reply-To: <83986@nixpkgs.nixlore.dev>
+References: <83986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83986/commits/dbaf0103722fc2833e26f5c17682affecb246c48
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,34 @@ disabled due to a missing include.  I've sent a fix[1] for that
 upstream.
 
 [1]: https://github.com/AgentD/squashfs-tools-ng/pull/41
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83986
-base-commit: e1f741937c37dbe0b4f4d630597bde559a63ad57
+ pkgs/tools/filesystems/squashfs-tools-ng/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+index bc8ce7b19c53..df8b3f22c484 100644
+--- a/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
++++ b/pkgs/tools/filesystems/squashfs-tools-ng/default.nix
+@@ -1,18 +1,18 @@
+ { stdenv, lib, fetchurl, doxygen, graphviz, perl, pkgconfig
+-, lz4, xz, zlib, zstd
++, lz4, lzo, xz, zlib, zstd
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "squashfs-tools-ng";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchurl {
+     url = "https://infraroot.at/pub/squashfs/squashfs-tools-ng-${version}.tar.xz";
+-    sha256 = "1km18qm9kgmm39aj9yq2aaq99708nmj9cpa9lqf5bp1y617bhh7y";
++    sha256 = "1jx6bga0k07cckpv0yk77kwql7rjiicf9wkbadc8yqhp463xn90q";
+   };
+ 
+   nativeBuildInputs = [ doxygen graphviz pkgconfig perl ];
+-  buildInputs = [ zlib xz lz4 zstd ];
++  buildInputs = [ zlib xz lz4 lzo zstd ];
+ 
+   meta = with lib; {
+     homepage = https://github.com/AgentD/squashfs-tools-ng;
