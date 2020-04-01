@@ -1,42 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.27.0 -> 0.28.0
-Date: Wed, 01 Apr 2020 21:09:50 +0000
-Message-ID: <84035.patch.ed2497199d64@nixpkgs.nixlore.dev>
-In-Reply-To: <84035@nixpkgs.nixlore.dev>
-References: <84035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
+Date: Wed, 01 Apr 2020 21:15:31 +0000
+Message-ID: <83909.c607493444@nixpkgs.nixlore.dev>
+In-Reply-To: <83909@nixpkgs.nixlore.dev>
+References: <83909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84035/commits/ed2497199d645ebd68f451eacfdcd65180f31f90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-607493444
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wtf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>That's fair, but now that I just up and did most of the repository, do you have an objection?
 
-diff --git a/pkgs/applications/misc/wtf/default.nix b/pkgs/applications/misc/wtf/default.nix
-index f12f96871c00..12780ca73a1a 100644
---- a/pkgs/applications/misc/wtf/default.nix
-+++ b/pkgs/applications/misc/wtf/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "wtf";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "wtfutil";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0j184s82bnnhrpm7vdsqg7i3xfm2wqz8jmwqxjkfw87ifgvaha5d";
-+    sha256 = "0pybj2h844x9vncwdcaymihyd1mwdnxxpnzpq0p29ra0cwmsxcgr";
-    };
- 
--  modSha256 = "14qbjv8rnidfqxzqhli7jyj4573s0swwypdj11mpykcrzk9by8xk";
-+  modSha256 = "00xvhajag25kfkizi2spv4ady3h06as43rnbjzfbv7z1mln844y4";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
- 
+First of all, thanks for your effort.
+
+Of course, the current state is not the state to merge (ofborg reports rebuilds right now, although fortunately very few). I would not ask anyone to do so much effort manually (and we know automated tooling based on hnix would have a few corner cases with failed evaluation), but as you have heroically done that, I am slightly in favour of merging it. But I remember people objecting to huge-churn global fix, and while I do not fully agree with them, I also do not have convincing arguments to make them in favour.
+
+BTW, if you manually resolve conflicts, how many conflicts do you need to resolve (normalised per 24h, say)? This is a piece of data that was purely hypothetical in the previous discussions (as collecting this requires a lot of effort, we did not expect an effort like yours being done by hand), and would at least prevent the discussion of unquantified hypotheticals.
