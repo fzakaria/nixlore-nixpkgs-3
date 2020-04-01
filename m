@@ -1,32 +1,27 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zabbix: 4.4.6 -> 4.4.7
-Date: Wed, 01 Apr 2020 16:16:21 +0000
-Message-ID: <83999.patch.1c35aac9c7ab@nixpkgs.nixlore.dev>
-In-Reply-To: <83999@nixpkgs.nixlore.dev>
-References: <83999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 16:18:36 +0000
+Message-ID: <83896.rc401740934@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401681643@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401681643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83999/commits/1c35aac9c7ab6f6ccf20f0557133abfe0bc22bc1
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401740934
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -125,6 +125,71 @@
+> [...]
+> +     <para>
+> +       Since we have a smaller base package that we base the main <literal>php</literal> on a
+> +       smaller base package we've decided to remove a big bunch of options to make the main
+> +       PHP derivation much easier to work with.
+> +
+> +       <itemizedlist>
+> +         <title>PHP <literal>config</literal> flags that we don't read anymore:</title>
+> +         <listitem><para><literal>config.php.argon2</literal></para></listitem>
 
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index 8c896b7054e6..2b7fb972c90a 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,7 +1,7 @@
- generic: {
-   v44 = generic {
--    version = "4.4.6";
--    sha256 = "03mf4sklnw1x0ixp41vnibkz0794yi9jhws7ixld8jj2czk2ifr2";
-+    version = "4.4.7";
-+    sha256 = "13gckz5ysmqr257mcmbbbf8l43f1jdk4iyn6a3ad8xjmj3kqyys9";
-   };
- 
-   v40 = generic {
+They are needed, I've just tried to remove the `para` block and then the manual doesn't build anymore :-)
