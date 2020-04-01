@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage: found duplicate version of package
-Date: Wed, 25 Mar 2020 04:40:29 +0000
-Message-ID: <30742.c603636533@nixpkgs.nixlore.dev>
-In-Reply-To: <30742@nixpkgs.nixlore.dev>
-References: <30742@nixpkgs.nixlore.dev>
+Subject: Re: man cmake/man ctest don't work
+Date: Wed, 01 Apr 2020 12:53:15 +0000
+Message-ID: <30561.c607231167@nixpkgs.nixlore.dev>
+In-Reply-To: <30561@nixpkgs.nixlore.dev>
+References: <30561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30742#issuecomment-603636533
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30561#issuecomment-607231167
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, `buildRustPackage` depends on `cargo vendor` to fetch the src dependencies into the build sandbox prior to compilation, so if `cargo` isn't able to vendor the project we're in trouble.  It looks like @ljli implemented some support for this in `cargo-vendor`, but it appears not to have been lifted-and-shifted over to `cargo vendor` :(
+new attempt https://github.com/NixOS/nixpkgs/pull/82720
