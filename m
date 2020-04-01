@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.3.8 -> 1.3.9
-Date: Wed, 01 Apr 2020 23:46:46 +0000
-Message-ID: <84018.r386023543@nixpkgs.nixlore.dev>
-In-Reply-To: <84018@nixpkgs.nixlore.dev>
-References: <84018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
+Date: Wed, 01 Apr 2020 23:46:49 +0000
+Message-ID: <83909.c607543900@nixpkgs.nixlore.dev>
+In-Reply-To: <83909@nixpkgs.nixlore.dev>
+References: <83909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84018#pullrequestreview-386023543
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-607543900
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 84018 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- sbt (simpleBuildTool)  - sbt-with-scala-native
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Perhaps you should run the tool and `diff` the result against this PR.  Then we'd have two independent implementations checking the diff :)
