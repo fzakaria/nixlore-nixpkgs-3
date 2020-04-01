@@ -1,12 +1,12 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 15:58:48 +0000
-Message-ID: <83896.rc401727230@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401677534@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401677534@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 15:58:57 +0000
+Message-ID: <83896.rc401727345@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401677768@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401677768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401727230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401727345
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +   <listitem>
 > +     <para>
 > +       Since this release we have an easy way to customize your PHP install to get a much smaller
+> +       base PHP with only wanted extensions enabled. See following snippet to install a smaller PHP
 
-Fixed :)
+Fixed :-)
