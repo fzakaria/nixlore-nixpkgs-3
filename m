@@ -1,22 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.qiskit-ignis: init at 0.2.0
-Date: Wed, 01 Apr 2020 16:49:28 +0000
-Message-ID: <83306.r385768702@nixpkgs.nixlore.dev>
-In-Reply-To: <83306@nixpkgs.nixlore.dev>
-References: <83306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Wed, 01 Apr 2020 17:26:26 +0000
+Message-ID: <83219.rc401785270@nixpkgs.nixlore.dev>
+In-Reply-To: <83219.rc398125076@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev> <83219.rc398125076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83306#pullrequestreview-385768702
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#discussion_r401785270
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/helm2/default.nix b/pkgs/applications/networking/cluster/helm2/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub, installShellFiles, Security }:
+> +
+> +buildGoModule rec {
+> +  pname = "helm";
+> +  version = "2.16.3";
 
-LGTM
-
-Result of nixpkgs-review pr 83306 [1](https://github.com/Mic92/nixpkgs-review)  2 package built:
-- python37Packages.qiskit-ignis  - python38Packages.qiskit-ignis
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+It's actually one more released already :) https://github.com/helm/helm/releases/tag/v2.16.5 IMO could be updated later as a separate change.
