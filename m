@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clojure-lsp: 20200305T151710 -> 20200314T202821
-Date: Wed, 01 Apr 2020 12:22:04 +0000
-Message-ID: <83949.merged.1585743724@nixpkgs.nixlore.dev>
-In-Reply-To: <83949@nixpkgs.nixlore.dev>
-References: <83949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ruby: 2.5.7 -> 2.5.8, 2.6.5 -> 2.6.6, 2.7.0 -> 2.7.1
+Date: Wed, 01 Apr 2020 12:22:15 +0000
+Message-ID: <83878.merged.1585743735@nixpkgs.nixlore.dev>
+In-Reply-To: <83878@nixpkgs.nixlore.dev>
+References: <83878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83949
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83878
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e3958fff88d0d725edf097f9920709ede280811.
+Merged into master as 3ab49aac6419a855681e5e41125f1918a9b10bb0.
