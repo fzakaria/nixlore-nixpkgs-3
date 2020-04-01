@@ -1,15 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive doesn't find effects
-Date: Wed, 01 Apr 2020 06:49:20 +0000
-Message-ID: <83885.c607067825@nixpkgs.nixlore.dev>
-In-Reply-To: <83885@nixpkgs.nixlore.dev>
-References: <83885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.wolframclient: init at 1.1.2
+Date: Wed, 01 Apr 2020 06:55:51 +0000
+Message-ID: <83892.c607070126@nixpkgs.nixlore.dev>
+In-Reply-To: <83892@nixpkgs.nixlore.dev>
+References: <83892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83885#issuecomment-607067825
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83892#issuecomment-607070126
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR: https://github.com/NixOS/nixpkgs/issues/83885
+I think it depends, is this package usable?
+
+Also, is it worth the maintenance burden to be in nixpkgs?
