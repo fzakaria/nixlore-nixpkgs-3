@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite2: 1.3.13 -> 1.3.14
-Date: Wed, 01 Apr 2020 12:37:40 +0000
-Message-ID: <83973.patch.ba2b16bf613f@nixpkgs.nixlore.dev>
-In-Reply-To: <83973@nixpkgs.nixlore.dev>
-References: <83973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] syncthing: 1.4.2 -> 1.5.0, install desktop menu link to GUI
+Date: Wed, 01 Apr 2020 12:37:56 +0000
+Message-ID: <83974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83973/commits/ba2b16bf613fd7afe71ef0d28690f67f34e2a8fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/silgraphite/graphite2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index 6b1c4ca97ba6..564c32bf10db 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pkgconfig, freetype, cmake, python }:
- 
- stdenv.mkDerivation rec {
--  version = "1.3.13";
-+  version = "1.3.14";
-   pname = "graphite2";
- 
-   src = fetchurl {
-     url = "https://github.com/silnrsi/graphite/releases/download/"
-       + "${version}/graphite2-${version}.tgz";
--    sha256 = "01jzhwnj1c3d68dmw15jdxly0hwkmd8ja4kw755rbkykn1ly2qyx";
-+    sha256 = "1790ajyhk0ax8xxamnrk176gc9gvhadzy78qia4rd8jzm89ir7gr";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake ];
+Manually opening `http://127.0.0.1:8384/` in a browser is tedious, moreso if you have to talk someone else through it. Create an freedesktop application entry so that users can discover and open the Syncthing GUI page.
+
+As far as I know we don't do this for any other services that serve a webgui, but I think its gives NixOS a more polished feel. We are able do this where other distros cannot, because we can be sure of where the GUI is bound.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83974
+base-commit: 499b5feac9dfad6706519b123ce201defd74b2ea
