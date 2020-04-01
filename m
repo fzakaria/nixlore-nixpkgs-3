@@ -1,15 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [19.09] mattermost-desktop: 4.2.3 -> 4.3.1
-Date: Mon, 30 Mar 2020 19:51:39 +0000
-Message-ID: <74027.merged.1585597899@nixpkgs.nixlore.dev>
-In-Reply-To: <74027@nixpkgs.nixlore.dev>
-References: <74027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Pantheon use mutter334
+Date: Wed, 01 Apr 2020 03:18:33 +0000
+Message-ID: <73906.c607003770@nixpkgs.nixlore.dev>
+In-Reply-To: <73906@nixpkgs.nixlore.dev>
+References: <73906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74027
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#issuecomment-607003770
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 6d445f8398d2d585d20d9acacf00fd9d15081b3b.
+The greeter has had the new gala code ported over for media keys:
+* https://github.com/elementary/greeter/commit/39cba2b462897dbbc10a994e9a8c7c39c4a95178
+* https://github.com/elementary/greeter/commit/c24ff5e4aa422592f54928c083e0b060f7607184
+
+And I discovered one last major bug, and opened PRs with fixes:
+* https://github.com/elementary/gala/pull/760
+* https://github.com/elementary/greeter/pull/423
