@@ -1,27 +1,19 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.morphys: init at 1.0
-Date: Wed, 01 Apr 2020 03:03:20 +0000
-Message-ID: <83202.rc401329619@nixpkgs.nixlore.dev>
-In-Reply-To: <83202.rc399790516@nixpkgs.nixlore.dev>
-References: <83202@nixpkgs.nixlore.dev> <83202.rc399790516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] line-awesome: init at 1.3.0
+Date: Wed, 01 Apr 2020 04:31:08 +0000
+Message-ID: <83537.r385258645@nixpkgs.nixlore.dev>
+In-Reply-To: <83537@nixpkgs.nixlore.dev>
+References: <83537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83202#discussion_r401329619
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#pullrequestreview-385258645
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/morphys/default.nix b/pkgs/development/python-modules/morphys/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +, lib
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "morphys";
-> +  version = "1.0";
-> +  format = "wheel";
-> +
-> +  src = fetchPypi {
+Approved.
 
-ok.
+Tested on NixOS unstable.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
