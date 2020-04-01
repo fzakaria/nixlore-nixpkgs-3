@@ -1,17 +1,24 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.16.5 -> 3.17.0
-Date: Wed, 01 Apr 2020 15:58:15 +0000
-Message-ID: <83862.c607336044@nixpkgs.nixlore.dev>
-In-Reply-To: <83862@nixpkgs.nixlore.dev>
-References: <83862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 15:58:48 +0000
+Message-ID: <83896.rc401727230@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401677534@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401677534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83862#issuecomment-607336044
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401727230
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it ok that changes from master come back into staging?
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -125,6 +125,71 @@
+>       documentation for instructions.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       Since this release we have an easy way to customize your PHP install to get a much smaller
 
-No, that's not OK, it needs to be done in a controlled way, and only when the `staging-next` branch is made.
+Fixed :)
