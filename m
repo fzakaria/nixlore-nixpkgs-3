@@ -1,17 +1,29 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos: default `environment.homeBinInPath` to false"
-Date: Wed, 01 Apr 2020 19:34:19 +0000
-Message-ID: <83881.c607448916@nixpkgs.nixlore.dev>
-In-Reply-To: <83881@nixpkgs.nixlore.dev>
-References: <83881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 19:40:53 +0000
+Message-ID: <83896.rc401863542@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401683720@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401683720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83881#issuecomment-607448916
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401863542
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opting for `~/bin` to be in PATH simply because it has always been that way isn't very convincing to me. Why isn't _now_ the right time to do the right thing in this regard? There aren't currently any rules regarding a stable API or anything like that which would prevent this change (?).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9371,86 +9371,15 @@ in
+> [...]
+> -
+> -  php74Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
+> -    php = php74;
+> -  });
+> -
+> -  phpPackages-unit = php74Packages-unit;
+>  
+> -  php72Packages-unit = recurseIntoAttrs (callPackage ./php-packages.nix {
 
-**TL;DR**: I'd prefer for this to *not* be merged. Not having `~/bin` in PATH sounds more desirable to me.
+I've now made two fixup commits to add these to the aliases files, the commit ids are 9e51ba64d9e and 98b77d59ba0.
+
+Me and @talyz can squash them in later :-)
