@@ -1,36 +1,27 @@
-From: "Armin1402" <github@armin.pw>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexus: 3.20.1-01 -> 3.22.0-02
-Date: Wed, 01 Apr 2020 14:58:23 +0000
-Message-ID: <83988.patch.e10b507ec056@nixpkgs.nixlore.dev>
-In-Reply-To: <83988@nixpkgs.nixlore.dev>
-References: <83988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 15:00:34 +0000
+Message-ID: <83896.rc401683720@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.patch.a2099156eca9@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.patch.a2099156eca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83988/commits/e10b507ec05681384894653808c663039e7732c4
-X-GitHub-Login: armin1402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401683720
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/repository-managers/nexus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9371,86 +9371,15 @@ in
+> [...]
+> -
+> -  php74Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
+> -    php = php74;
+> -  });
+> -
+> -  phpPackages-unit = php74Packages-unit;
+>  
+> -  php72Packages-unit = recurseIntoAttrs (callPackage ./php-packages.nix {
 
-diff --git a/pkgs/development/tools/repository-managers/nexus/default.nix b/pkgs/development/tools/repository-managers/nexus/default.nix
-index 416dafe2872e..82dca2289cf4 100644
---- a/pkgs/development/tools/repository-managers/nexus/default.nix
-+++ b/pkgs/development/tools/repository-managers/nexus/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nexus";
--  version = "3.20.1-01";
-+  version = "3.22.0-02";
- 
-   src = fetchurl {
-     url = "https://sonatype-download.global.ssl.fastly.net/nexus/3/nexus-${version}-unix.tar.gz";
--    sha256 = "0l8fwcnpbc35lqadyrsljvr4rr5kp9gkx5dxs9i35mg2f0z9bagv";
-+    sha256 = "12433fgva03gsgi37xqgkdnbglgq4b66lmzk5cyxfg22szl4xvwz";
-   };
- 
-   preferLocalBuild = true;
+I very much approve inlining all these into the only derivations that use it, but we still need to add the attributes to `pkgs/top-level/aliases.nix` with a throw explaining they were inlined, and how to obtain a similarily-configured PHP.
