@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [r19.03] pythonPackages.cherrypy: fix build
-Date: Tue, 31 Mar 2020 20:38:05 +0000
-Message-ID: <73432.c606861451@nixpkgs.nixlore.dev>
-In-Reply-To: <73432@nixpkgs.nixlore.dev>
-References: <73432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpool-trim.service: Enable choosing pools
+Date: Wed, 01 Apr 2020 14:49:56 +0000
+Message-ID: <73322.c607294967@nixpkgs.nixlore.dev>
+In-Reply-To: <73322@nixpkgs.nixlore.dev>
+References: <73322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73432#issuecomment-606861451
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73322#issuecomment-607294967
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I completely agree.
-
-If this was targeting the 19.09 branch, i would have reviewed and merged as usual. But currently if someone were to raise an issue against 19.03, we would likely tell the use to use 19.09 as 19.03 is no longer supported
+This is still useful to prevent the errors from happening in the first place. This can also speed up the loop if you only want specific pools trimmed.
