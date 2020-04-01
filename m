@@ -1,73 +1,60 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Chuck" <chuck@intelligence.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] haskell-hackage-security: update default version to 0.6.x
-Date: Wed, 01 Apr 2020 11:37:22 +0000
-Message-ID: <83963.patch.f660d6ec3dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] darcs: Fix build (Use old GHC)
+Date: Wed, 01 Apr 2020 11:37:23 +0000
+Message-ID: <83963.patch.dec9ac364a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <83963@nixpkgs.nixlore.dev>
 References: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/f660d6ec3dea443982f27152be672659ca3c7d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/dec9ac364a4e894662e4f1895eb014bdb8abbd8f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is fixed at upstream's head; this change can be reverted after
+darcs cuts a new release (current release is 2.14.2).
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- .../haskell-modules/configuration-ghc-8.8.x.nix           | 8 +-------
- .../haskell-modules/configuration-hackage2nix.yaml        | 2 --
- 3 files changed, 1 insertion(+), 12 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
+ pkgs/top-level/all-packages.nix                               | 2 +-
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7d9db5dd6cbe..23853787b9c8 100644
+index 23853787b9c8..9c3b99f3525f 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -37,9 +37,6 @@ self: super: {
-   # compiled on Linux. We provide the name to avoid evaluation errors.
-   unbuildable = throw "package depends on meta package 'unbuildable'";
- 
--  # The test suite depends on old versions of tasty and QuickCheck.
--  hackage-security = dontCheck super.hackage-security;
--
-   # enable using a local hoogle with extra packagages in the database
-   # nix-shell -p "haskellPackages.hoogleLocal { packages = with haskellPackages; [ mtl lens ]; }"
-   # $ hoogle server
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 70de06efd5f9..8b38f8cef74c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -43,7 +43,7 @@ self: super: {
- 
-   # These builds need Cabal 3.2.x.
-   cabal2spec = super.cabal2spec.override { Cabal = self.Cabal_3_2_0_0; };
--  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; hackage-security = self.hackage-security_0_6_0_0; });
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
- 
-   # Ignore overly restrictive upper version bounds.
-   aeson-diff = doJailbreak super.aeson-diff;
-@@ -75,12 +75,6 @@ self: super: {
-   time-compat = doJailbreak super.time-compat;
-   http-media = doJailbreak super.http-media;
-   servant-server = doJailbreak super.servant-server;
--
--  # These packages don't work and need patching and/or an update.
--  hackage-security = appendPatch (doJailbreak super.hackage-security) (pkgs.fetchpatch {
--    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
--    sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
--  });
-   foundation = dontCheck super.foundation;
-   vault = dontHaddock super.vault;
- 
+@@ -1498,4 +1498,8 @@ self: super: {
+     # version of Polysemy the plugin goes with
+     polysemy = self.polysemy_1_3_0_0;
+   };
++
++  # Fixed at head, but hasn't cut a release in awhile.
++  darcs = doJailbreak super.darcs;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 1cef47e0faa7..5b98cdb2dad7 100644
+index 5b98cdb2dad7..2239053f877c 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -69,8 +69,6 @@ core-packages:
- default-package-overrides:
-   # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
-   - MissingH ==1.4.2.0
--  # for cabal-install-3.0.0.0
--  - hackage-security >=0.5.2.2 && <0.6
-   # pandoc-2.9 does not accept the 0.3 version yet
-   - doclayout < 0.3
-   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+@@ -3953,7 +3953,6 @@ broken-packages:
+   - Dao
+   - dao
+   - dapi
+-  - darcs
+   - darcs-benchmark
+   - darcs-beta
+   - darcs-buildpackage
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b47fdbc72e7..1fa50a1eb20f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18883,7 +18883,7 @@ in
+ 
+   dablin = callPackage ../applications/radio/dablin { };
+ 
+-  darcs = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.darcs) (drv: {
++  darcs = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskell.packages.ghc865.darcs) (drv: {
+     configureFlags = (stdenv.lib.remove "-flibrary" drv.configureFlags or []) ++ ["-f-library"];
+   });
+ 
