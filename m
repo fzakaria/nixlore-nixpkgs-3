@@ -1,114 +1,73 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] haskell-Cabal: update overrides for the new 3.2.x release
-Date: Wed, 01 Apr 2020 11:37:21 +0000
-Message-ID: <83963.patch.11d28064b78b@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] haskell-hackage-security: update default version to 0.6.x
+Date: Wed, 01 Apr 2020 11:37:22 +0000
+Message-ID: <83963.patch.f660d6ec3dea@nixpkgs.nixlore.dev>
 In-Reply-To: <83963@nixpkgs.nixlore.dev>
 References: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/11d28064b78bafff02b56b390d659e14e655e3de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/f660d6ec3dea443982f27152be672659ca3c7d1f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           |  2 +-
- .../haskell-modules/configuration-ghc-8.2.x.nix        |  2 +-
- .../haskell-modules/configuration-ghc-8.4.x.nix        |  6 +++---
- .../haskell-modules/configuration-ghc-8.6.x.nix        | 10 ++++------
- .../haskell-modules/configuration-ghc-8.8.x.nix        |  5 ++++-
- 5 files changed, 13 insertions(+), 12 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ .../haskell-modules/configuration-ghc-8.8.x.nix           | 8 +-------
+ .../haskell-modules/configuration-hackage2nix.yaml        | 2 --
+ 3 files changed, 1 insertion(+), 12 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5c44fe17f91a..7d9db5dd6cbe 100644
+index 7d9db5dd6cbe..23853787b9c8 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1344,7 +1344,7 @@ self: super: {
-   });
+@@ -37,9 +37,6 @@ self: super: {
+   # compiled on Linux. We provide the name to avoid evaluation errors.
+   unbuildable = throw "package depends on meta package 'unbuildable'";
  
-   # cabal-fmt requires Cabal3
--  cabal-fmt = super.cabal-fmt.override { Cabal = self.Cabal_3_0_0_0; };
-+  cabal-fmt = super.cabal-fmt.override { Cabal = self.Cabal_3_2_0_0; };
- 
-   # Several gtk2hs-provided packages at v0.13.8.0 fail to build on Darwin
-   # until we pick up https://github.com/gtk2hs/gtk2hs/pull/293 so apply that
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-index 045c5dc1e5b1..ce52ccb11693 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.2.x.nix
-@@ -44,7 +44,7 @@ self: super: {
-   text = self.text_1_2_4_0;
- 
-   # Needs Cabal 3.0.x.
--  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_0_0_0; };
-+  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_2_0_0; };
- 
-   # https://github.com/bmillwood/applicative-quoters/issues/6
-   applicative-quoters = appendPatch super.applicative-quoters (pkgs.fetchpatch {
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-index c4c5ed9422f7..785bab743a4f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.4.x.nix
-@@ -40,9 +40,9 @@ self: super: {
-   unix = null;
-   xhtml = null;
- 
--  # Needs Cabal 3.0.x.
--  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
--  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_0_0_0; };
-+  # Needs Cabal 3.2.x.
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
-+  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_2_0_0; };
- 
-   # Restricts aeson to <1.4
-   # https://github.com/purescript/purescript/pull/3537
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-index 9461f6cf34df..ff69c809288a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
-@@ -42,8 +42,8 @@ self: super: {
-   xhtml = null;
- 
-   # Needs Cabal 3.0.x.
--  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
--  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_0_0_0; };
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
-+  jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_3_2_0_0; };
- 
-   # https://github.com/tibbe/unordered-containers/issues/214
-   unordered-containers = dontCheck super.unordered-containers;
-@@ -76,12 +76,10 @@ self: super: {
- 
-   # cabal2nix needs the latest version of Cabal, and the one
-   # hackage-db uses must match, so take the latest
--  cabal2nix = super.cabal2nix.overrideScope (self: super: {
--    Cabal = self.Cabal_3_0_0_0;
--  });
-+  cabal2nix = super.cabal2nix.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
- 
-   # cabal2spec needs a recent version of Cabal
--  cabal2spec = super.cabal2spec.overrideScope (self: super: { Cabal = self.Cabal_3_0_0_0; });
-+  cabal2spec = super.cabal2spec.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
- 
-   # Builds only with ghc-8.8.x and beyond.
-   policeman = markBroken super.policeman;
+-  # The test suite depends on old versions of tasty and QuickCheck.
+-  hackage-security = dontCheck super.hackage-security;
+-
+   # enable using a local hoogle with extra packagages in the database
+   # nix-shell -p "haskellPackages.hoogleLocal { packages = with haskellPackages; [ mtl lens ]; }"
+   # $ hoogle server
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-index 1b5f64bea6b8..70de06efd5f9 100644
+index 70de06efd5f9..8b38f8cef74c 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
-@@ -41,10 +41,13 @@ self: super: {
-   unix = null;
-   xhtml = null;
+@@ -43,7 +43,7 @@ self: super: {
  
-+  # These builds need Cabal 3.2.x.
-+  cabal2spec = super.cabal2spec.override { Cabal = self.Cabal_3_2_0_0; };
-+  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; hackage-security = self.hackage-security_0_6_0_0; });
-+
+   # These builds need Cabal 3.2.x.
+   cabal2spec = super.cabal2spec.override { Cabal = self.Cabal_3_2_0_0; };
+-  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; hackage-security = self.hackage-security_0_6_0_0; });
++  cabal-install = super.cabal-install.overrideScope (self: super: { Cabal = self.Cabal_3_2_0_0; });
+ 
    # Ignore overly restrictive upper version bounds.
    aeson-diff = doJailbreak super.aeson-diff;
-   async = doJailbreak super.async;
--  cabal-install = doJailbreak super.cabal-install;
-   ChasingBottoms = doJailbreak super.ChasingBottoms;
-   chell = doJailbreak super.chell;
-   cryptohash-sha256 = doJailbreak super.cryptohash-sha256;
+@@ -75,12 +75,6 @@ self: super: {
+   time-compat = doJailbreak super.time-compat;
+   http-media = doJailbreak super.http-media;
+   servant-server = doJailbreak super.servant-server;
+-
+-  # These packages don't work and need patching and/or an update.
+-  hackage-security = appendPatch (doJailbreak super.hackage-security) (pkgs.fetchpatch {
+-    url = "https://raw.githubusercontent.com/hvr/head.hackage/master/patches/hackage-security-0.5.3.0.patch";
+-    sha256 = "0l8x0pbsn18fj5ak5q0g5rva4xw1s9yc4d86a1pfyaz467b9i5a4";
+-  });
+   foundation = dontCheck super.foundation;
+   vault = dontHaddock super.vault;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 1cef47e0faa7..5b98cdb2dad7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -69,8 +69,6 @@ core-packages:
+ default-package-overrides:
+   # This was only intended for ghc-7.0.4, and has very old deps, one hidden behind a flag
+   - MissingH ==1.4.2.0
+-  # for cabal-install-3.0.0.0
+-  - hackage-security >=0.5.2.2 && <0.6
+   # pandoc-2.9 does not accept the 0.3 version yet
+   - doclayout < 0.3
+   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
