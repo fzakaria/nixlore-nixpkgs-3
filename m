@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Giant options.xml.drv file in 20.03
-Date: Wed, 01 Apr 2020 23:35:49 +0000
-Message-ID: <83863.c607541008@nixpkgs.nixlore.dev>
-In-Reply-To: <83863@nixpkgs.nixlore.dev>
-References: <83863@nixpkgs.nixlore.dev>
+Subject: Re: Why does `location.provider` exist?
+Date: Wed, 01 Apr 2020 23:37:09 +0000
+Message-ID: <84013.c607541349@nixpkgs.nixlore.dev>
+In-Reply-To: <84013@nixpkgs.nixlore.dev>
+References: <84013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83863#issuecomment-607541008
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84013#issuecomment-607541349
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in 513cec9b81a7c87682eb42af651798298f3f0311 and cab6b019b17881f42f618dcc9fce9341f1a6df81, backported to 20.03 in 9412ae37b08883d6a9d80ffafa8c6cde0a168726. Verified that jobsets now evaluate.
+It also exists for the redshift module. This was done on my request in https://github.com/NixOS/nixpkgs/pull/64309, since both redshift and clight would have exactly the same options for location.
