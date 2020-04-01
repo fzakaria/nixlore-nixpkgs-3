@@ -1,39 +1,95 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@x-truder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules/virtualisation: add hyperv-image
-Date: Wed, 01 Apr 2020 06:31:32 +0000
-Message-ID: <83930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules/virtualisation: add hyperv-image
+Date: Wed, 01 Apr 2020 06:31:33 +0000
+Message-ID: <83930.patch.54b04af86e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <83930@nixpkgs.nixlore.dev>
+References: <83930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83930/commits/54b04af86e9c6046184047784b3e0e4c9d5b2a6c
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This module implements builder for hyper-v images.
-
-###### Testing
-
-Use the following command to build hyper-v image:
-```
-NIXOS_CONFIG=$PWD/nixos/modules/virtualisation/hyperv-image.nix nix-build nixos -A config.system.build.hypervImage
-```
-After that import resulting vhdx file into hyper-v and do not forget to disable secure boot.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83930
-base-commit: 252ca376fa7903f60b31498f8a41437daf7d9946
+ nixos/modules/virtualisation/hyperv-image.nix | 69 +++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/hyperv-image.nix
+
+diff --git a/nixos/modules/virtualisation/hyperv-image.nix b/nixos/modules/virtualisation/hyperv-image.nix
+new file mode 100644
+index 000000000000..be2f12b7d014
+--- /dev/null
++++ b/nixos/modules/virtualisation/hyperv-image.nix
+@@ -0,0 +1,69 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.hyperv;
++
++in {
++  options = {
++    hyperv = {
++      baseImageSize = mkOption {
++        type = types.int;
++        default = 2048;
++        description = ''
++          The size of the hyper-v base image in MiB.
++        '';
++      };
++      vmDerivationName = mkOption {
++        type = types.str;
++        default = "nixos-hyperv-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}";
++        description = ''
++          The name of the derivation for the hyper-v appliance.
++        '';
++      };
++      vmFileName = mkOption {
++        type = types.str;
++        default = "nixos-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.vhdx";
++        description = ''
++          The file name of the hyper-v appliance.
++        '';
++      };
++    };
++  };
++
++  config = {
++    system.build.hypervImage = import ../../lib/make-disk-image.nix {
++      name = cfg.vmDerivationName;
++      postVM = ''
++        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=dynamic -O vhdx $diskImage $out/${cfg.vmFileName}
++      '';
++      format = "raw";
++      diskSize = cfg.baseImageSize;
++      partitionTableType = "efi";
++      inherit config lib pkgs;
++    };
++
++    fileSystems."/" = {
++      device = "/dev/disk/by-label/nixos";
++      autoResize = true;
++      fsType = "ext4";
++    };
++
++    fileSystems."/boot" = {
++      device = "/dev/disk/by-label/ESP";
++      fsType = "vfat";
++    };
++
++    boot.growPartition = true;
++
++    boot.loader.grub = {
++      version = 2;
++      device = "nodev";
++      efiSupport = true;
++      efiInstallAsRemovable = true;
++    };
++
++    virtualisation.hypervGuest.enable = true;
++  };
++}
