@@ -1,15 +1,15 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litecli: 1.1.0 -> 1.3.2
-Date: Wed, 01 Apr 2020 08:46:49 +0000
-Message-ID: <83786.c607119259@nixpkgs.nixlore.dev>
-In-Reply-To: <83786@nixpkgs.nixlore.dev>
-References: <83786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.6 -> 0.2.7
+Date: Wed, 01 Apr 2020 08:53:03 +0000
+Message-ID: <83934.merged.1585731183@nixpkgs.nixlore.dev>
+In-Reply-To: <83934@nixpkgs.nixlore.dev>
+References: <83934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83786#issuecomment-607119259
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83934
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm
+Merged into master as ec3c04340a833646d797399c9556734b5366a39f.
