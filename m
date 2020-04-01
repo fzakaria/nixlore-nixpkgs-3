@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad-vpn: add libappindicator dependency and fix mullvad-problem-report link
-Date: Wed, 01 Apr 2020 13:16:51 +0000
-Message-ID: <83621.merged.1585747011@nixpkgs.nixlore.dev>
-In-Reply-To: <83621@nixpkgs.nixlore.dev>
-References: <83621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: 0.11.6 -> 0.12.0
+Date: Wed, 01 Apr 2020 13:17:20 +0000
+Message-ID: <83957.c607243336@nixpkgs.nixlore.dev>
+In-Reply-To: <83957@nixpkgs.nixlore.dev>
+References: <83957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83621
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83957#issuecomment-607243336
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9644e10968e3cf69603ad5a0811bc33746a93482.
+@GrahamcOfBorg build python3Packages.trezor
