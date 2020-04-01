@@ -1,27 +1,39 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 06:31:11 +0000
-Message-ID: <83896.rc401383735@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/virtualisation: add hyperv-image
+Date: Wed, 01 Apr 2020 06:31:32 +0000
+Message-ID: <83930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401383735
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83930
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -0,0 +1,72 @@
-> [...]
-> +##### Example setup for `phpfpm`
-> +
-> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
-> +the "foo" `phpfpm` pool:
-> +
-> +```nix
-> +let
-> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
+###### Motivation for this change
 
-It would, `php.buildEnv` does more things than just adding packages though. And it's something that already exists in `master`. So just renaming it wouldn't make sense. But we can probably add a wrapper for `buildEnv` named `withPackages`. But it's not a super big thing and could be done later on as well.
+This module implements builder for hyper-v images.
+
+###### Testing
+
+Use the following command to build hyper-v image:
+```
+NIXOS_CONFIG=$PWD/nixos/modules/virtualisation/hyperv-image.nix nix-build nixos -A config.system.build.hypervImage
+```
+After that import resulting vhdx file into hyper-v and do not forget to disable secure boot.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83930
+base-commit: 252ca376fa7903f60b31498f8a41437daf7d9946
