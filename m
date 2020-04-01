@@ -1,32 +1,68 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/19] haskellPackages.hspec-core: Disable tests on i686.
-Date: Wed, 01 Apr 2020 11:37:12 +0000
-Message-ID: <83963.patch.f447e4cf6acc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/19] futhark: build and install manpages
+Date: Wed, 01 Apr 2020 11:37:13 +0000
+Message-ID: <83963.patch.88c70b16b535@nixpkgs.nixlore.dev>
 In-Reply-To: <83963@nixpkgs.nixlore.dev>
 References: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/f447e4cf6accb57821aeda47de9da6b17a009222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/88c70b16b5355270f4b1e5b25fb637466b790da6
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests have x86_64 results hardcoded, see
-https://github.com/hspec/hspec/issues/431.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../haskell-modules/configuration-nix.nix     | 39 +++++++++++++------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index afa3c5338949..da2421d05ab3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -326,6 +326,7 @@ self: super: {
-   hs2048 = dontCheck super.hs2048;
-   hsbencher = dontCheck super.hsbencher;
-   hsexif = dontCheck super.hsexif;
-+  hspec-core = if pkgs.stdenv.isi686 then dontCheck super.hspec-core else super.hspec-core; # tests rely on `Int` being 64-bit; https://github.com/hspec/hspec/issues/431
-   hspec-server = dontCheck super.hspec-server;
-   HTF = dontCheck super.HTF;
-   htsn = dontCheck super.htsn;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index ff1c01aa8e87..4aa3327e2b48 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -572,17 +572,34 @@ self: super: builtins.intersectAttrs super {
+   # The test-suite requires a running PostgreSQL server.
+   Frames-beam = dontCheck super.Frames-beam;
+ 
+-  futhark = if pkgs.stdenv.isDarwin then super.futhark else with pkgs;
+-    let path = stdenv.lib.makeBinPath [ gcc ];
+-    in overrideCabal (addBuildTool super.futhark makeWrapper) (_drv: {
+-      postInstall = ''
+-        wrapProgram $out/bin/futhark \
+-          --prefix PATH : "${path}" \
+-          --set NIX_CC_WRAPPER_x86_64_unknown_linux_gnu_TARGET_HOST 1 \
+-          --set NIX_CFLAGS_COMPILE "-I${opencl-headers}/include" \
+-          --set NIX_CFLAGS_LINK "-L${ocl-icd}/lib"
+-      '';
+-    });
++  # * Compile manpages (which are in RST and are compiled with Sphinx).
++  #
++  # * Wrap so that binary can find GCC and OpenCL headers (dubious if
++  #   a good idea).
++  futhark = with pkgs;
++    let maybeWrap =
++          if pkgs.stdenv.isDarwin then ""
++          else
++            let path = stdenv.lib.makeBinPath [ gcc ];
++            in ''
++            wrapProgram $out/bin/futhark \
++              --prefix PATH : "${path}" \
++              --set NIX_CC_WRAPPER_x86_64_unknown_linux_gnu_TARGET_HOST 1 \
++              --set NIX_CFLAGS_COMPILE "-I${opencl-headers}/include" \
++              --set NIX_CFLAGS_LINK "-L${ocl-icd}/lib"
++            '';
++    in overrideCabal (addBuildTools super.futhark [makeWrapper python37Packages.sphinx])
++      (_drv: {
++        postBuild = (_drv.postBuild or "") + ''
++        make -C docs man
++        '';
++
++        postInstall = (_drv.postInstall or "") + ''
++        mkdir -p $out/share/man/man1
++        mv docs/_build/man/*.1 $out/share/man/man1/
++        ''
++        + maybeWrap;
++      });
+ 
+   git-annex = with pkgs;
+     if (!stdenv.isLinux) then
