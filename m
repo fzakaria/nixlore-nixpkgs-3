@@ -1,29 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 16:42:00 +0000
-Message-ID: <83896.rc401756623@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.patch.5ace72cd6c0b@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.patch.5ace72cd6c0b@nixpkgs.nixlore.dev>
+Subject: Re: OfBorg down
+Date: Wed, 01 Apr 2020 16:46:36 +0000
+Message-ID: <83929.c607363699@nixpkgs.nixlore.dev>
+In-Reply-To: <83929@nixpkgs.nixlore.dev>
+References: <83929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401756623
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83929#issuecomment-607363699
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -6,27 +6,27 @@ let
-> [...]
-> +      bcmath calendar curl exif ftp filter gd gettext gmp intl json ldap
-> +      mysqlnd opcache openssl pcntl pdo pdo_mysql pdo_odbc pdo_pgsql
-> +      pdo_sqlite pgsql readline session soap sodium sqlite3 zip zlib mbstring
-> +      posix ctype dom simplexml xmlreader xmlwriter pp.apcu
-> +      pp.redis pp.memcached pp.imagick
-> +    ];
-> +    extraConfig = phpOptionsStr;
-> +  };
+Seems like the main issue is that we have 2 ways of declaring that geoclue2 should be used:
 
-Have you confirmed that this config is actually taken into account by phpfpm entirely? The module adds another `-c php.ini` in the systemd-unit which IIRC overrides changes from `php.buildEnv`:
+  - services.geoclue2.enable
+  - location.provider
 
-https://github.com/NixOS/nixpkgs/blob/24d456a48daccf1f8b179c53d92ed3c2c3bc47b4/nixos/modules/services/web-servers/phpfpm/default.nix#L276
+I think the correct course of action would be to eliminate one of these options. Seeing as location.provider is stringly typed, and only used to set `services.geoclue2.enable = true;`, I think it can be removed.
