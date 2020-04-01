@@ -1,12 +1,12 @@
 From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] surge: init at 1.7.1
-Date: Wed, 01 Apr 2020 21:42:00 +0000
-Message-ID: <82308.rc401927165@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 22:34:28 +0000
+Message-ID: <82308.rc401949576@nixpkgs.nixlore.dev>
 In-Reply-To: <82308.patch.018f0862ba57@nixpkgs.nixlore.dev>
 References: <82308@nixpkgs.nixlore.dev> <82308.patch.018f0862ba57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82308#discussion_r401927165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82308#discussion_r401949576
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,23 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
 > @@ -0,0 +1,49 @@
 > [...]
-> +    rev = "release_${version}";
-> +    sha256 = "0al021f516ybhnp3lhqx8i6c6hpfaw3gqfwwxx3lx3hh4b8kjfjw";
-> +    fetchSubmodules = true;
-> +  };
+> +    patchShebangs build-linux.sh
+> +    substituteInPlace src/common/SurgeStorage.cpp --replace "/usr/share/Surge" "$out/share/surge"
+> +    cat src/common/SurgeStorage.cpp
+> +  '';
 > +
-> +  nativeBuildInputs = [ premake5 pkgconfig cmake ];
-> +
-> +  buildInputs = [  cairo libxkbcommon libxcb xcb-util-cursor xcbutilkeysyms ncurses which getopt python gnome3.zenity lato ];
+> +  buildPhase = ''
+> +      ./build-linux.sh build
+> +    '';
 
 ```suggestion
-  nativeBuildInputs = [ premake5 pkgconfig cmake python ncurses which getopt ];
+  configurePhase = ''
+    ./build-linux.sh premake
+    python scripts/linux/emit-vector-piggy.py .
+  '';
 
-  buildInputs = [ cairo libxkbcommon libxcb xcb-util-cursor xcbutilkeysyms gnome3.zenity lato ];
+  buildFlags = [ "config=release_x64" ];
+
+  enableParallelBuilding = true;
 ```
-Build time dependencies go into `nativeBuildInputs`.
+We can enable parallel building if we do the steps from `build-linux.sh build` ourselves. The normal build process is single threaded, so this is much faster on my machine :)
