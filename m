@@ -1,72 +1,59 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/syncthing: install desktop menu link to GUI
-Date: Wed, 01 Apr 2020 12:37:57 +0000
-Message-ID: <83974.patch.eb77379d87cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syncthing: 1.4.2 -> 1.5.0
+Date: Wed, 01 Apr 2020 12:37:58 +0000
+Message-ID: <83974.patch.d7a04e5ef81f@nixpkgs.nixlore.dev>
 In-Reply-To: <83974@nixpkgs.nixlore.dev>
 References: <83974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974/commits/eb77379d87cfd14aaec2f4917dc8d1f4fb3ddb20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974/commits/d7a04e5ef81fff3dc896220ec49d3072d526ca91
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/syncthing.nix    | 13 ++++++++++++-
- pkgs/applications/networking/syncthing/default.nix |  6 ++++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/syncthing/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index e717d78feed5..97e8f289f5df 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -431,12 +431,23 @@ in {
- 
-   config = mkIf cfg.enable {
- 
-+    environment.systemPackages = lib.optional config.xdg.menus.enable
-+      (pkgs.makeDesktopItem {
-+        name = "net.syncthing.syncthing-gui";
-+        exec = "xdg-open http://${cfg.guiAddress}";
-+        icon = "syncthing";
-+        comment = "Open Syncthing GUI in a web browser";
-+        desktopName = "Syncthing GUI";
-+        genericName = "Continuous file synchronization";
-+        categories = "System;FileTransfer;Monitor;RemoteAccess";
-+      }) ++ lib.optional config.xdg.icons.enable cfg.package.icons;
-+
-     networking.firewall = mkIf cfg.openDefaultPorts {
-       allowedTCPPorts = [ 22000 ];
-       allowedUDPPorts = [ 21027 ];
-     };
- 
--    systemd.packages = [ pkgs.syncthing ];
-+    systemd.packages = [ cfg.package ];
- 
-     users.users = mkIf (cfg.systemService && cfg.user == defaultUser) {
-       ${defaultUser} =
 diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 94fec82fdf72..79e6e3a480d4 100644
+index 79e6e3a480d4..a78953c136c4 100644
 --- a/pkgs/applications/networking/syncthing/default.nix
 +++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -5,6 +5,7 @@ let
+@@ -3,7 +3,7 @@
+ let
+   common = { stname, target, postInstall ? "" }:
      buildGoModule rec {
-       version = "1.4.2";
+-      version = "1.4.2";
++      version = "1.5.0";
        name = "${stname}-${version}";
-+      outputs = [ "out" "icons" ];
+       outputs = [ "out" "icons" ];
  
-       src = fetchFromGitHub {
+@@ -11,10 +11,10 @@ let
          owner  = "syncthing";
-@@ -30,6 +31,11 @@ let
-       installPhase = ''
-         runHook preInstall
-         install -Dm755 ${target} $out/bin/${target}
-+
-+        for res in 32 64 128 256; do
-+          install -Dm644 "assets/logo-$res.png" \
-+            "$icons/share/icons/hicolor/"$res"x"$res"/apps/syncthing.png"
-+        done
-         runHook postInstall
-       '';
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "0pfzpbdir2agwsyfjh1rxlyyd225xmyrr4k2g4vlg5r12kpcjwya";
++        sha256 = "sha256-8s4OLG5QgEneT8HSkWPpJDDaJTXD7+1anKalvF0Ow3s=";
+       };
  
+-      modSha256 = "0qjhb55nd8mlnswbk8bgl2sb9angmv8fnympmmyqj1dqa7lcs87z";
++      modSha256 = "sha256-AbOkuC6ZZdSvYzoowOKpVf7+zDz8zNlTJlmehmmnR+8=";
+ 
+       patches = [
+         ./add-stcli-target.patch
+@@ -50,7 +50,13 @@ let
+         homepage = "https://www.syncthing.net/";
+         description = "Open Source Continuous File Synchronization";
+         license = licenses.mpl20;
+-        maintainers = with maintainers; [ pshendry joko peterhoeg andrew-d ];
++        maintainers = with maintainers; [
++          pshendry
++          joko
++          peterhoeg
++          andrew-d
++          ehmry
++        ];
+         platforms = platforms.unix;
+       };
+     };
