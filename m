@@ -1,59 +1,36 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OfBorg down
-Date: Wed, 01 Apr 2020 07:01:40 +0000
-Message-ID: <83929.c607072261@nixpkgs.nixlore.dev>
-In-Reply-To: <83929@nixpkgs.nixlore.dev>
-References: <83929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/geoclue2: set location.provider to geoclue2"
+Date: Wed, 01 Apr 2020 07:10:21 +0000
+Message-ID: <83933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83929#issuecomment-607072261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83933
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to concur with the `--show-trace`
-```
-while evaluating definitions from `/home/jon/projects/nixpkgs/nixos/modules/security/systemd-confinement.nix':
-while evaluating 'dischargeProperties' at /home/jon/projects/nixpkgs/lib/modules.nix:467:25, called from /home/jon/projects/nixpkgs/lib/modules.nix:396:137:
-while evaluating the attribute 'value' at /home/jon/projects/nixpkgs/lib/modules.nix:281:44:
-while evaluating 'mapAttrsToList' at /home/jon/projects/nixpkgs/lib/attrsets.nix:233:23, called from /home/jon/projects/nixpkgs/nixos/modules/security/systemd-confinement.nix:147:40:
-while evaluating the attribute 'systemd.services' at undefined position:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:84:45, called from undefined position:
-while evaluating the attribute 'value' at /home/jon/projects/nixpkgs/lib/modules.nix:383:9:
-while evaluating the option `systemd.services':
-while evaluating the attribute 'mergedValue' at /home/jon/projects/nixpkgs/lib/modules.nix:415:5:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:409:9:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:508:7:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:395:28, called from /home/jon/projects/nixpkgs/lib/modules.nix:395:17:
-while evaluating definitions from `/home/jon/projects/nixpkgs/nixos/modules/services/desktops/geoclue2.nix':
-while evaluating 'dischargeProperties' at /home/jon/projects/nixpkgs/lib/modules.nix:467:25, called from /home/jon/projects/nixpkgs/lib/modules.nix:396:137:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'enable' at undefined position:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:84:45, called from undefined position:
-while evaluating the attribute 'value' at /home/jon/projects/nixpkgs/lib/modules.nix:383:9:
-while evaluating the option `services.geoclue2.enable':
-while evaluating the attribute 'mergedValue' at /home/jon/projects/nixpkgs/lib/modules.nix:415:5:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:409:9:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:508:7:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:395:28, called from /home/jon/projects/nixpkgs/lib/modules.nix:395:17:
-while evaluating definitions from `/home/jon/projects/nixpkgs/nixos/modules/config/locale.nix':
-while evaluating 'dischargeProperties' at /home/jon/projects/nixpkgs/lib/modules.nix:467:25, called from /home/jon/projects/nixpkgs/lib/modules.nix:396:137:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'provider' at undefined position:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:84:45, called from undefined position:
-while evaluating the attribute 'value' at /home/jon/projects/nixpkgs/lib/modules.nix:383:9:
-while evaluating the option `location.provider':
-while evaluating the attribute 'mergedValue' at /home/jon/projects/nixpkgs/lib/modules.nix:415:5:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:409:9:
-while evaluating the attribute 'values' at /home/jon/projects/nixpkgs/lib/modules.nix:508:7:
-while evaluating anonymous function at /home/jon/projects/nixpkgs/lib/modules.nix:395:28, called from /home/jon/projects/nixpkgs/lib/modules.nix:395:17:
-while evaluating definitions from `/home/jon/projects/nixpkgs/nixos/modules/services/desktops/geoclue2.nix':
-while evaluating 'dischargeProperties' at /home/jon/projects/nixpkgs/lib/modules.nix:467:25, called from /home/jon/projects/nixpkgs/lib/modules.nix:396:137:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-while evaluating the attribute 'condition' at /home/jon/projects/nixpkgs/lib/modules.nix:552:14:
-infinite recursion encountered, at /home/jon/projects/nixpkgs/lib/modules.nix:552:14
-```
+###### Motivation for this change
+This reverts commit f8a78afd5c65a1919bd92754761e3470cf02194c
+
+fixes ofBorg
+
+closes #83929
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83933
+base-commit: 252ca376fa7903f60b31498f8a41437daf7d9946
