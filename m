@@ -1,38 +1,22 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.dash: 1.9.1 -> 1.10.1
-Date: Wed, 01 Apr 2020 23:51:38 +0000
-Message-ID: <84053.patch.3c4fca876330@nixpkgs.nixlore.dev>
-In-Reply-To: <84053@nixpkgs.nixlore.dev>
-References: <84053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.django-mailman3: 1.3.1 -> 1.3.2
+Date: Wed, 01 Apr 2020 23:52:39 +0000
+Message-ID: <84052.r386025461@nixpkgs.nixlore.dev>
+In-Reply-To: <84052@nixpkgs.nixlore.dev>
+References: <84052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84053/commits/3c4fca87633025a2e0a9a038b0bc4e6fe3b1b16f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84052#pullrequestreview-386025461
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dash/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 72ae7104536d..83632ff6db68 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "1.9.1";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "plotly";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0lqvcq7xaw5l1mwmgfdhr9jspq8jzkxf77862k0ca4d9zglkqp4z";
-+    sha256 = "18rrysfhmjfzb5b3n8fjbwk755p4slbb8fh9myq4qp76v00lfpnh";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 84052 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+- mailman-web  - python37Packages.django-mailman3  - python37Packages.hyperkitty  - python37Packages.postorius  - python38Packages.django-mailman3  - python38Packages.postorius
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
