@@ -1,19 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 16:39:15 +0000
-Message-ID: <83896.c607359876@nixpkgs.nixlore.dev>
-In-Reply-To: <83896@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.bank-holidays-england: unbroken
+Date: Wed, 01 Apr 2020 16:40:47 +0000
+Message-ID: <84001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-607359876
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84001
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Currently in my mind I wonder if php.packages and php.extensions (or php.pkgs and php.exts) is less confusing, but of course that would potentially end up making buildEnv more verbose.
-> 
-> I think we should typically go for the verbose options. Readability is important. Now, we already use `pkgs` everywhere, so maybe not change that one, but `exts` is...strange.
+###### Motivation for this change
 
-I agree - this should be changed. Since we now have `php.packages` I don't see why we wouldn't move `php.packages.exts` to `php.extensions`. However, just to be clear: `exts` was not introduced in this PR - it only moves `phpPackages`, which `exts` was already a part of, to `php.packages`.
+`haskellPackages.bank-holidays-england` is not broken.
+```
+$ nix-build -A haskellPackages.bank-holidays-england --arg config '{allowBroken = true;}'
+/nix/store/8wv2n6l57wrdkycd20sf8irfdwp7izn1-bank-holidays-england-0.2.0.4
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84001
+base-commit: 1a443ca32c5f801f925fbd078f34fd3ed73b9046
