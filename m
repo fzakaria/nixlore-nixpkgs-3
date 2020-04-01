@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.18.0 -> 0.18.1
-Date: Wed, 01 Apr 2020 13:02:41 +0000
-Message-ID: <83953.merged.1585746161@nixpkgs.nixlore.dev>
-In-Reply-To: <83953@nixpkgs.nixlore.dev>
-References: <83953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
+Date: Wed, 01 Apr 2020 13:03:16 +0000
+Message-ID: <83909.c607235915@nixpkgs.nixlore.dev>
+In-Reply-To: <83909@nixpkgs.nixlore.dev>
+References: <83909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83953
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-607235915
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c97abba3a06dd1bcdf618c236a166284c46517.
+>Is there any way to extend ofborg so this can be done on a per-PR basis and slowly trickle into nixpkgs?
+
+Automated updates by r-ryantm do quote URLs they encounter in the file, so I was planning for this flow to run out before advocating further measures.
