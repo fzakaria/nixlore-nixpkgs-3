@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Wed, 01 Apr 2020 01:57:20 +0000
-Message-ID: <61253.rc401313085@nixpkgs.nixlore.dev>
-In-Reply-To: <61253.patch.91f21c608b95@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev> <61253.patch.91f21c608b95@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 01:58:33 +0000
+Message-ID: <61253.rc401313364@nixpkgs.nixlore.dev>
+In-Reply-To: <61253.rc401313085@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev> <61253.rc401313085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r401313085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r401313364
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    version = "2016-08-28";
 > +    installPhase = ''
 
-```suggestion
-    buildCommand = ''
-```
-and can get rid of `phases`
+Or could use `runCommand` instead
