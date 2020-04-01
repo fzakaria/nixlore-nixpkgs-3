@@ -1,35 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] syncthing: 1.4.2 -> 1.5.0, install desktop menu link to GUI
-Date: Wed, 01 Apr 2020 12:37:56 +0000
-Message-ID: <83974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/syncthing: install desktop menu link to GUI
+Date: Wed, 01 Apr 2020 12:37:57 +0000
+Message-ID: <83974.patch.eb77379d87cf@nixpkgs.nixlore.dev>
+In-Reply-To: <83974@nixpkgs.nixlore.dev>
+References: <83974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974/commits/eb77379d87cfd14aaec2f4917dc8d1f4fb3ddb20
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Manually opening `http://127.0.0.1:8384/` in a browser is tedious, moreso if you have to talk someone else through it. Create an freedesktop application entry so that users can discover and open the Syncthing GUI page.
-
-As far as I know we don't do this for any other services that serve a webgui, but I think its gives NixOS a more polished feel. We are able do this where other distros cannot, because we can be sure of where the GUI is bound.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83974
-base-commit: 499b5feac9dfad6706519b123ce201defd74b2ea
+ nixos/modules/services/networking/syncthing.nix    | 13 ++++++++++++-
+ pkgs/applications/networking/syncthing/default.nix |  6 ++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index e717d78feed5..97e8f289f5df 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -431,12 +431,23 @@ in {
+ 
+   config = mkIf cfg.enable {
+ 
++    environment.systemPackages = lib.optional config.xdg.menus.enable
++      (pkgs.makeDesktopItem {
++        name = "net.syncthing.syncthing-gui";
++        exec = "xdg-open http://${cfg.guiAddress}";
++        icon = "syncthing";
++        comment = "Open Syncthing GUI in a web browser";
++        desktopName = "Syncthing GUI";
++        genericName = "Continuous file synchronization";
++        categories = "System;FileTransfer;Monitor;RemoteAccess";
++      }) ++ lib.optional config.xdg.icons.enable cfg.package.icons;
++
+     networking.firewall = mkIf cfg.openDefaultPorts {
+       allowedTCPPorts = [ 22000 ];
+       allowedUDPPorts = [ 21027 ];
+     };
+ 
+-    systemd.packages = [ pkgs.syncthing ];
++    systemd.packages = [ cfg.package ];
+ 
+     users.users = mkIf (cfg.systemService && cfg.user == defaultUser) {
+       ${defaultUser} =
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 94fec82fdf72..79e6e3a480d4 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -5,6 +5,7 @@ let
+     buildGoModule rec {
+       version = "1.4.2";
+       name = "${stname}-${version}";
++      outputs = [ "out" "icons" ];
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+@@ -30,6 +31,11 @@ let
+       installPhase = ''
+         runHook preInstall
+         install -Dm755 ${target} $out/bin/${target}
++
++        for res in 32 64 128 256; do
++          install -Dm644 "assets/logo-$res.png" \
++            "$icons/share/icons/hicolor/"$res"x"$res"/apps/syncthing.png"
++        done
+         runHook postInstall
+       '';
+ 
