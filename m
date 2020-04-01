@@ -1,10 +1,12 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stage-1-init: add boot.persistence option
-Date: Wed, 01 Apr 2020 01:57:55 +0000
-Message-ID: <83911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stage-1-init: add boot.persistence option
+Date: Wed, 01 Apr 2020 01:57:56 +0000
+Message-ID: <83911.patch.948de104de09@nixpkgs.nixlore.dev>
+In-Reply-To: <83911@nixpkgs.nixlore.dev>
+References: <83911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83911/commits/948de104de09cc27184d97aed2fe3b758133cc8e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,23 +23,41 @@ as a portable installation.
 
 Note that due to some limitations in how the store is mounted
 currently only the non-store things are persisted.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83911
-base-commit: 4c23f686990b22d1df931e9fa3ee6d58964fefa6
+ nixos/modules/system/boot/stage-1-init.sh | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index 607aec87f01e..54e3a691b2f8 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -144,6 +144,14 @@ for o in $(cat /proc/cmdline); do
+             set -- $(IFS==; echo $o)
+             stage2Init=$2
+             ;;
++        boot.persistence=*)
++            set -- $(IFS==; echo $o)
++            persistence=$2
++            ;;
++        boot.persistence.opt=*)
++            set -- $(IFS==; echo $o)
++            persistence_opt=$2
++            ;;
+         boot.trace|debugtrace)
+             # Show each command.
+             set -x
+@@ -534,6 +542,14 @@ while read -u 3 mountPoint; do
+       continue
+     fi
+ 
++    if [ "$mountPoint" = / ] && [ "$device" = tmpfs ] && [ ! -z "$persistence" ]; then
++        echo persistence...
++        waitDevice "$persistence"
++        echo enabling persistence...
++        mountFS "$persistence" "$mountPoint" "$persistence_opt" "auto"
++        continue
++    fi
++
+     mountFS "$device" "$mountPoint" "$options" "$fsType"
+ done
+ 
