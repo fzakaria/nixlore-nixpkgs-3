@@ -1,15 +1,27 @@
-From: "LEXUGE" <LEXUGE@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 1.9.21 -> 2.0.1
-Date: Wed, 01 Apr 2020 10:09:48 +0000
-Message-ID: <83790.c607159899@nixpkgs.nixlore.dev>
-In-Reply-To: <83790@nixpkgs.nixlore.dev>
-References: <83790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdenlive: set run-time dep paths (fix #83885)
+Date: Wed, 01 Apr 2020 10:10:37 +0000
+Message-ID: <83932.rc401503962@nixpkgs.nixlore.dev>
+In-Reply-To: <83932.rc401422308@nixpkgs.nixlore.dev>
+References: <83932@nixpkgs.nixlore.dev> <83932.rc401422308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83790#issuecomment-607159899
-X-GitHub-Login: LEXUGE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83932#discussion_r401503962
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on xorg without any problem.
+> diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+> @@ -70,14 +70,25 @@ mkDerivation {
+> [...]
+>        substituteAllInPlace src/kdenlivesettings.kcfg
+>      '';
+> +  # Frei0r path needs to be set too or Kdenlive will complain. See:
+> +  # https://github.com/NixOS/nixpkgs/issues/83885
+> +  # https://github.com/NixOS/nixpkgs/issues/29614#issuecomment-488849325
+> +  postInstall = ''
+> +    wrapProgram $out/bin/kdenlive --set FREI0R_PATH ${frei0r}/bin/frei0r-1
+> +    wrapProgram $out/bin/kdenlive_render --set FREI0R_PATH ${frei0r}/bin/frei0r-1
+
+Thanks for the idea! I did it a bit differently now but with the same goal.
