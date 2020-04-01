@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zenpower: 0.1.5 -> 0.1.10
-Date: Wed, 01 Apr 2020 16:20:22 +0000
-Message-ID: <78753.c607349147@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 16:35:01 +0000
+Message-ID: <78753.c607357593@nixpkgs.nixlore.dev>
 In-Reply-To: <78753@nixpkgs.nixlore.dev>
 References: <78753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78753#issuecomment-607349147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78753#issuecomment-607357593
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zenpower
+@GrahamcOfBorg build linuxPackages.zenpower
