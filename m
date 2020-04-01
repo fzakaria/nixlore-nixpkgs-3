@@ -1,46 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-adfs: 1.21.2 -> 1.24.3
-Date: Wed, 01 Apr 2020 06:44:41 +0000
-Message-ID: <83931.patch.3b53aa942805@nixpkgs.nixlore.dev>
-In-Reply-To: <83931@nixpkgs.nixlore.dev>
-References: <83931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdenlive: set run-time dep paths (fix #83885)
+Date: Wed, 01 Apr 2020 06:46:43 +0000
+Message-ID: <83932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83931/commits/3b53aa942805da37539f0dbdc2d4b190b2623e42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83932
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aws-adfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index 1f03ef8cb3b6..078d977570ef 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -4,12 +4,12 @@
- 
- buildPythonPackage rec {
-   pname = "aws-adfs";
--  version = "1.21.2";
-+  version = "1.24.3";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ba96e71404474350b2c3ae4d5cb2dd25e9267b6d0680933c5711a51ea364e3bc";
-+    sha256 = "0bcjlf5dkg2q0db0ra1ssa3hy98spflkd3ykhmlyv65rkgx8w1wv";
-   };
- 
-   # Relax version constraint
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Command line tool to ease aws cli authentication against ADFS";
--    homepage = https://github.com/venth/aws-adfs;
-+    homepage = "https://github.com/venth/aws-adfs";
-     license = licenses.psfl;
-     maintainers = [ maintainers.bhipple ];
-   };
+See #83885 and #29614. Without these fixes, at least for me, kdenlive was complaining on the command line that it doesn't find ffmpeg nor frei0r. Not sure if it had any real effect on the program otherwise though, but at least those suspicious warnings.
+
+Fixes #83885.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83932
+base-commit: ec3c04340a833646d797399c9556734b5366a39f
