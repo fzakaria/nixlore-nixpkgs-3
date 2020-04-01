@@ -1,78 +1,33 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: ./parse-requirements.py fails to update on master
-Date: Wed, 01 Apr 2020 02:41:43 +0000
-Message-ID: <83912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kepubify: 3.1.0 -> 3.1.1
+Date: Wed, 01 Apr 2020 02:49:41 +0000
+Message-ID: <83913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83912
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83913
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+https://github.com/geek1011/kepubify/releases/tag/v3.1.1
 
-I can't add a new `home-assistant` component because `./parse-requirements.txt` fails for reasons unrelated to my changes:
-```
-> ./parse-requirements.py
-$ mypy --ignore-missing-imports ./parse-requirements.py
-git status
-Success: no issues found in 1 source file
-Generating component-packages.nix for version 0.107.7
-Component androidtv is missing True dependencies
-missing requirements: ['adb-shell', 'androidtv', 'pure-python-adb']
-Component arwn is missing True dependencies
-missing requirements: []
-Component default_config is missing True dependencies
-missing requirements: ['home-assistant-frontend']
-Component doorbird is missing True dependencies
-missing requirements: ['doorbirdpy', 'home-assistant-frontend']
-Component dsmr_reader is missing True dependencies
-missing requirements: []
-Component google is missing True dependencies
-missing requirements: []
-Component huawei_lte is missing True dependencies
-missing requirements: ['huawei-lte-api', 'url-normalize']
-Component logbook is missing True dependencies
-missing requirements: ['home-assistant-frontend']
-Component logi_circle is missing True dependencies
-missing requirements: ['logi_circle']
-Component manual_mqtt is missing True dependencies
-missing requirements: []
-Component mcp23017 is missing True dependencies
-missing requirements: ['RPi.GPIO', 'adafruit-blinka', 'adafruit-circuitpython-mcp230xx']
-Component mqtt is missing True dependencies
-missing requirements: []
-Component mqtt_eventstream is missing True dependencies
-missing requirements: []
-Component mqtt_json is missing True dependencies
-missing requirements: []
-Component mqtt_room is missing True dependencies
-missing requirements: []
-Component mqtt_statestream is missing True dependencies
-missing requirements: []
-Component plex is missing True dependencies
-missing requirements: []
-Component safe_mode is missing True dependencies
-missing requirements: ['home-assistant-frontend']
-Component smartthings is missing True dependencies
-missing requirements: ['pysmartapp', 'pysmartthings']
-Component snips is missing True dependencies
-missing requirements: []
-Component telegram is missing True dependencies
-missing requirements: []
-Component telegram_bot is missing True dependencies
-missing requirements: []
-Traceback (most recent call last):
-  File "./parse-requirements.py", line 182, in <module>
-    main()
-  File "./parse-requirements.py", line 149, in main
-    attr_path = name_to_attr_path(name, packages)
-  File "./parse-requirements.py", line 126, in name_to_attr_path
-    req, attr_paths
-AssertionError: tensorflow matches more than one derivation: {'python3Packages.tensorflow-build_2', 'python3Packages.tensorflow-bin_2', 'python3Packages.tensorflow'}
+###### Motivation for this change
 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/83912
+GitHub: https://github.com/NixOS/nixpkgs/pull/83913
+base-commit: 4c23f686990b22d1df931e9fa3ee6d58964fefa6
