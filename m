@@ -1,36 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.mypy-protobuf: 1.16 -> 1.20
-Date: Wed, 01 Apr 2020 05:41:52 +0000
-Message-ID: <83925.patch.67dbcba036af@nixpkgs.nixlore.dev>
-In-Reply-To: <83925@nixpkgs.nixlore.dev>
-References: <83925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graspy: init at 0.2
+Date: Wed, 01 Apr 2020 05:42:38 +0000
+Message-ID: <83910.rc401367661@nixpkgs.nixlore.dev>
+In-Reply-To: <83910.patch.430b3e2502d3@nixpkgs.nixlore.dev>
+References: <83910@nixpkgs.nixlore.dev> <83910.patch.430b3e2502d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83925/commits/67dbcba036afd69ab554aabbef71afa3ef760fa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83910#discussion_r401367661
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-protobuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/graspy/default.nix b/pkgs/development/python-modules/graspy/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    matplotlib
+> +    networkx
+> +    numpy
+> +    scikitlearn
+> +    scipy
+> +    seaborn
+> +  ];
 
-diff --git a/pkgs/development/python-modules/mypy-protobuf/default.nix b/pkgs/development/python-modules/mypy-protobuf/default.nix
-index 954e913c9cf0..5cc192313acd 100644
---- a/pkgs/development/python-modules/mypy-protobuf/default.nix
-+++ b/pkgs/development/python-modules/mypy-protobuf/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonApplication rec {
-   pname = "mypy-protobuf";
--  version = "1.16";
-+  version = "1.20";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "72ab724299aebd930b88476f6545587bff5bf480697c016097bd188841a56276";
-+    sha256 = "03j2i9vhpdxbvwlqg6zghlzzq46s1x2jbx20fwninb6kss0ps3rg";
-   };
- 
-   propagatedBuildInputs = [ protobuf ];
+generally inputs are listed first before checkinputs/phase
+```suggestion
+
+  propagatedBuildInputs = [
+    matplotlib
+    networkx
+    numpy
+    scikitlearn
+    scipy
+    seaborn
+  ];
+  
+  checkInputs = [ pytest pytestcov ];
+
+  checkPhase = ''
+    runHook preCheck
+    # `test_autogmm` takes too long; fixed in next release (graspy/pull/328)
+    pytest tests -k 'not test_autogmm'
+    runHook postCheck
+  '';
+
+```
