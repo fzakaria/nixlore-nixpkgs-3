@@ -1,23 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
-Date: Wed, 01 Apr 2020 21:26:16 +0000
-Message-ID: <83904.rc401919538@nixpkgs.nixlore.dev>
-In-Reply-To: <83904.rc401829611@nixpkgs.nixlore.dev>
-References: <83904@nixpkgs.nixlore.dev> <83904.rc401829611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtf: 0.27.0 -> 0.28.0
+Date: Wed, 01 Apr 2020 21:30:51 +0000
+Message-ID: <84035.merged.1585776651@nixpkgs.nixlore.dev>
+In-Reply-To: <84035@nixpkgs.nixlore.dev>
+References: <84035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#discussion_r401919538
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84035
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -176,11 +161,6 @@ in {
->      # Implementation
->  
->      config = mkIf cfg.enable {
-> -      services.sanoid.settings = mkMerge [
-> -        (mapAttrs' (d: v: nameValuePair ("template_" + d) v.settings) cfg.templates)
-
-Oh, I'm discovering this new ˋsettingsˋ scheme. So indeed it's unusual but it's not using it that will soon be confusing.
+Merged into master as f7ccd35422e5d77f35e95fd5bbc3b5865c5478b9.
