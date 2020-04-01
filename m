@@ -1,20 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thmzlt" <thmzlt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why does `location.provider` exist?
-Date: Wed, 01 Apr 2020 18:12:51 +0000
-Message-ID: <84013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] hobbes: init at 2020-03-10
+Date: Wed, 01 Apr 2020 18:16:24 +0000
+Message-ID: <84002.c607411679@nixpkgs.nixlore.dev>
+In-Reply-To: <84002@nixpkgs.nixlore.dev>
+References: <84002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84013
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84002#issuecomment-607411679
+X-GitHub-Login: thmzlt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If you set `location.provider` to `geoclue2` it enables `geoclue2`.
-It seems to exist only for `clight`.
-
-cc @eadwu and @Infinisil maybe?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84013
+Hey, how can I help? I'm not familiar with the backport process.
