@@ -1,24 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 17:02:40 +0000
-Message-ID: <83896.rc401770457@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401759425@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401759425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos: default `environment.homeBinInPath` to false"
+Date: Wed, 01 Apr 2020 17:03:46 +0000
+Message-ID: <83881.c607373025@nixpkgs.nixlore.dev>
+In-Reply-To: <83881@nixpkgs.nixlore.dev>
+References: <83881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401770457
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83881#issuecomment-607373025
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -478,50 +513,6 @@ let
->      };
->    };
->  
-> -  pinba = if isPhp73 then pinba73 else pinba7;
-> -
-> -  pinba7 = assert !isPhp73; buildPecl {
-
-I got rid of all uses in `php-packages.nix` by replacing them with `meta.broken` or, in the case of `pinba` and `pthreads`, removing them. A `disabled` param would be nice, though :)
+We've had this discussion before and the result was not to remove it (https://github.com/NixOS/nixpkgs/issues/40065). IMHO nothing has really changed since then.
