@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [19.09] matrix-synapse: 1.11.1 -> 1.12.0
-Date: Wed, 01 Apr 2020 07:34:33 +0000
-Message-ID: <83516.merged.1585726473@nixpkgs.nixlore.dev>
-In-Reply-To: <83516@nixpkgs.nixlore.dev>
-References: <83516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: expand capabilities
+Date: Wed, 01 Apr 2020 08:35:13 +0000
+Message-ID: <83174.c607113084@nixpkgs.nixlore.dev>
+In-Reply-To: <83174@nixpkgs.nixlore.dev>
+References: <83174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83516
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83174#issuecomment-607113084
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as d011e4749457af484adf2e90062c83a44ad072a4.
+Perhaps I'm missing something, but *why* should the nerdfonts derivation be responsible for patching *other* fonts? It seems very indirect to get a font from somewhere else and then pass it through the derivation for an unrelated font set to patch it. Perhaps you want something like a `fontforge` patching setup hook that you can add to derivations that need it?
