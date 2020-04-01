@@ -1,47 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moosefs: 3.0.110 -> 3.0.112
-Date: Wed, 01 Apr 2020 15:32:12 +0000
-Message-ID: <83993.patch.c6fa98f8ad8e@nixpkgs.nixlore.dev>
-In-Reply-To: <83993@nixpkgs.nixlore.dev>
-References: <83993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_alt-ergo:_2.3.1_=E2=86=92_2.3.2?=
+Date: Wed, 01 Apr 2020 15:33:36 +0000
+Message-ID: <83994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83993/commits/c6fa98f8ad8e01e036b38ed15bc576708341f594
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83994
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/moosefs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
-index fe9f1ae11e60..4a912d3b42c2 100644
---- a/pkgs/tools/filesystems/moosefs/default.nix
-+++ b/pkgs/tools/filesystems/moosefs/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "moosefs";
--  version = "3.0.110";
-+  version = "3.0.112";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "16m3mxmik2ifrv1g9cp68k57w8xwsxacws3sh1ajlba4azj9sf8v";
-+    sha256 = "04ymwg9r9x9gqjwy9jbjv7zzfgwal0xlfy6z5bwl27m2ys6l5k4a";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://moosefs.com;
-+    homepage = "https://moosefs.com";
-     description = "Open Source, Petabyte, Fault-Tolerant, Highly Performing, Scalable Network Distributed File System";
-     platforms = platforms.linux;
-     license = licenses.gpl2;
+Currently broken in nixpkgs (wrong hash).
+
+I’ve changed the download URL in hope it has a more stable contents.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83994
+base-commit: 34db9b5ee342c398e1646ef17ec415a8cbaedbc7
