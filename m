@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation error is blocking jobsets
+Subject: Re: [PATCH 0/1] minio: 2020-03-06T22-23-56Z -> 2020-03-25T07-03-04Z
 Date: Wed, 01 Apr 2020 18:02:43 +0000
-Message-ID: <83647.c607404525@nixpkgs.nixlore.dev>
-In-Reply-To: <83647@nixpkgs.nixlore.dev>
-References: <83647@nixpkgs.nixlore.dev>
+Message-ID: <83990.merged.1585764163@nixpkgs.nixlore.dev>
+In-Reply-To: <83990@nixpkgs.nixlore.dev>
+References: <83990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-607404525
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83990
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's a known issue: https://github.com/NixOS/nix/issues/3462
+Merged into master as 99b1188ee19c079d62297370756a07b6e50f084d.
