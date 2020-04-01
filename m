@@ -1,15 +1,28 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "ngiger" <ngiger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_10: rc5 -> release
-Date: Wed, 01 Apr 2020 15:35:06 +0000
-Message-ID: <83350.merged.1585755306@nixpkgs.nixlore.dev>
-In-Reply-To: <83350@nixpkgs.nixlore.dev>
-References: <83350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: Improve documentation
+Date: Wed, 01 Apr 2020 16:26:42 +0000
+Message-ID: <83529.rc401746433@nixpkgs.nixlore.dev>
+In-Reply-To: <83529.rc400782235@nixpkgs.nixlore.dev>
+References: <83529@nixpkgs.nixlore.dev> <83529.rc400782235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83350
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83529#discussion_r401746433
+X-GitHub-Login: ngiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44a752b91e896c499e37036eb8f58236eeac750.
+> diff --git a/nixos/modules/services/backup/borgbackup.xml b/nixos/modules/services/backup/borgbackup.xml
+> @@ -0,0 +1,209 @@
+> [...]
+> +  <para>
+> +    It is available as a flatpak package. See more unter <link
+> +      xlink:href="https://vorta.borgbase.com/">https://vorta.borgbase.com
+> +      </link>. An installation
+> +    test as of end of March 20 failed with the error
+> +<programlisting>
+> +Error: Error deploying: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown:
+> +The name org.freedesktop.Accounts was not provided by any .service files</programlisting>
+
+I pushed the last commit. I think it should be okay now to pull this request.
+Or are there still other problems?
