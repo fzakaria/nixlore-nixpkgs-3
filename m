@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 14:55:50 +0000
-Message-ID: <83896.rc401679935@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 14:57:25 +0000
+Message-ID: <83896.rc401681138@nixpkgs.nixlore.dev>
 In-Reply-To: <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev> <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401679935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401681138
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
 > @@ -125,6 +125,71 @@
 > [...]
-> +    imagick
-> +    exts.opcache
-> +    exts.pdo_mysql
-> +  ]; })
-> +];</programlisting>
-> +
-> +       The default <literal>php</literal> attribute haven't lost any extensions by default though. It
 > +       has added the <literal>opcache</literal> extension as an additional extension.
+> +
+> +       All native PHP extensions are available under <package><![CDATA[php.packages.exts.<name?>]]></package>.
+> +     </para>
+> +     <para>
+> +       Since we have a smaller base package that we base the main <literal>php</literal> on a
+> +       smaller base package we've decided to remove a big bunch of options to make the main
+> +       PHP derivation much easier to work with.
 
-```suggestion
-       The default <literal>php</literal> attribute hasn't lost any extensions -
-       the <literal>opcache</literal> extension was added there.
-```
+Above paragraph says no extensions were removed, this paragraph says the base package is smaller. Maybe "less complex"? Also, the first part of the sentence reads like its repeating itself ;-)
