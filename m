@@ -1,27 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 16:38:55 +0000
-Message-ID: <83896.rc401754624@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.patch.5ace72cd6c0b@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.patch.5ace72cd6c0b@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 16:39:15 +0000
+Message-ID: <83896.c607359876@nixpkgs.nixlore.dev>
+In-Reply-To: <83896@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401754624
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-607359876
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -6,27 +6,27 @@ let
-> [...]
->  
-> -  phpOptionsExtensions = ''
-> -    ${optionalString cfg.caching.apcu "extension=${phpPackages.apcu}/lib/php/extensions/apcu.so"}
-> -    ${optionalString cfg.caching.redis "extension=${phpPackages.redis}/lib/php/extensions/redis.so"}
-> -    ${optionalString cfg.caching.memcached "extension=${phpPackages.memcached}/lib/php/extensions/memcached.so"}
-> -    extension=${phpPackages.imagick}/lib/php/extensions/imagick.so
-> -    zend_extension = opcache.so
-> -    opcache.enable = 1
+> > Currently in my mind I wonder if php.packages and php.extensions (or php.pkgs and php.exts) is less confusing, but of course that would potentially end up making buildEnv more verbose.
+> 
+> I think we should typically go for the verbose options. Readability is important. Now, we already use `pkgs` everywhere, so maybe not change that one, but `exts` is...strange.
 
-Is `opcache.enable = 1` not needed anymore? This isn't part of `extraConfig` anymore AFAICS.
+I agree - this should be changed. Since we now have `php.packages` I don't see why we wouldn't move `php.packages.exts` to `php.extensions`. However, just to be clear: `exts` was not introduced in this PR - it only moves `phpPackages`, which `exts` was already a part of, to `php.packages`.
