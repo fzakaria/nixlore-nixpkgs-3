@@ -1,27 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
-Date: Wed, 01 Apr 2020 20:58:45 +0000
-Message-ID: <83904.rc401905333@nixpkgs.nixlore.dev>
-In-Reply-To: <83904.rc401825097@nixpkgs.nixlore.dev>
-References: <83904@nixpkgs.nixlore.dev> <83904.rc401825097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkdeveloptool: 1.3 -> unstable-2019-07-01
+Date: Wed, 01 Apr 2020 21:01:11 +0000
+Message-ID: <84034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#discussion_r401905333
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84034
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -56,22 +56,12 @@ let
-> [...]
-> -      autosnap = mkDefault config.autosnap;
-> +      default = {};
->      };
->    };
->  
->    datasetOptions = {
-> -    useTemplate = mkOption {
-> +    use_template = mkOption {
+ZHF: #80379 
+https://hydra.nixos.org/build/115533412
 
-Right, I'm adding a changelog entry. When the option is just a mapping to an upstream option I find it confusing to introduce a different name and introduce a ˋdescriptionˋ to say so. However having an explicit option has a great added value when it comes to type checking. Here, the sophisticated type around ˋuse_templateˋ is quite impressive/useful. So I would keep those explicit options, just maybe rename ˋsettingsˋ to ˋextraConfˋ to clarify its purpose.
+Fixed build by bumping to latest upstream https://github.com/rockchip-linux/rkdeveloptool/commit/6e92ebcf8b1812da02663494a68972f956e490d3
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84034
+base-commit: 61e6520d8c00af9a9f626dea63eca194a5d663ea
