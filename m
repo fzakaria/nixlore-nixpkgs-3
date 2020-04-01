@@ -1,31 +1,31 @@
 From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] all-cabal-hashes: update to Hackage at 2020-04-03T06:25:45Z
-Date: Wed, 01 Apr 2020 11:37:24 +0000
-Message-ID: <83963.patch.996c95b08f7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] git-annex: update sha256 hash for new version 8.20200330
+Date: Wed, 01 Apr 2020 11:37:25 +0000
+Message-ID: <83963.patch.35c3eb67379f@nixpkgs.nixlore.dev>
 In-Reply-To: <83963@nixpkgs.nixlore.dev>
 References: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/996c95b08f7ab3f14b52bf2da8cdb889b6934543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963/commits/35c3eb67379f3a4b35752f09ed68b5f2f89de0b6
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 46db53e739b3..960d1aef1211 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e0bc864e0b6edb5e5ce1ec4bfa763a442b343bf5.tar.gz";
--  sha256 = "1lmjxam58srrv9cjqajqz4bishx8hy99db3cx83i95qb3qiiiz6m";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/90b24a91103dca4f0df6cb28cecb205a7d7ab650.tar.gz";
-+  sha256 = "1zfj8c6s9icqg83ycfvd150s4jd07ccbjg2w2mn10rx5ng76mn53";
- }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 9c3b99f3525f..9ecf7e3bd1f0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -83,7 +83,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "0y2qcjahi705c6nnypqpa5w3bzyzk4kqvbwfnpiaxzk5vna589gg";
++      sha256 = "1jjw6ar8ddcncwzksyx2xky50sm2jg1zjr7iiqk0vn8qq0fn2gwy";
+     };
+   }).override {
+     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
