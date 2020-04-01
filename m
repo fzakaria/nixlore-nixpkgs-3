@@ -1,15 +1,26 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeApplications: 19.12.1 -> 19.12.3
-Date: Wed, 01 Apr 2020 15:54:16 +0000
-Message-ID: <83897.merged.1585756456@nixpkgs.nixlore.dev>
-In-Reply-To: <83897@nixpkgs.nixlore.dev>
-References: <83897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: Add --proc flag to update script.
+Date: Wed, 01 Apr 2020 15:56:19 +0000
+Message-ID: <83798.rc401725367@nixpkgs.nixlore.dev>
+In-Reply-To: <83798.rc400847351@nixpkgs.nixlore.dev>
+References: <83798@nixpkgs.nixlore.dev> <83798.rc400847351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83897
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83798#discussion_r401725367
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6572d7bc52400d7d4c922b9aa59409a0e82f6e45.
+> diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
+> @@ -491,9 +499,7 @@ def main() -> None:
+>      prefetch_with_cache = functools.partial(prefetch, cache=cache)
+>  
+>      try:
+> -        # synchronous variant for debugging
+> -        # results = list(map(prefetch_with_cache, plugin_names))
+> -        pool = Pool(processes=30)
+> +        pool = Pool(processes=args.proc)
+>          results = pool.map(prefetch_with_cache, plugin_names)
+
+It creates a thread. The other one is just a function call.
