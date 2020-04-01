@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: nixos/vagrant-virtualbox-image: init
-Date: Wed, 01 Apr 2020 08:04:27 +0000
-Message-ID: <76071.rc401427732@nixpkgs.nixlore.dev>
-In-Reply-To: <76071.patch.686125dbf9e1@nixpkgs.nixlore.dev>
-References: <76071@nixpkgs.nixlore.dev> <76071.patch.686125dbf9e1@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 12:35:24 +0000
+Message-ID: <76071.rc401580102@nixpkgs.nixlore.dev>
+In-Reply-To: <76071.rc401427732@nixpkgs.nixlore.dev>
+References: <76071@nixpkgs.nixlore.dev> <76071.rc401427732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76071#discussion_r401427732
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76071#discussion_r401580102
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      # TODO: fix the checksum file instead of removing it
 
-How is it computed?
+I haven't looked into it, which is why it was easier to remove :)
