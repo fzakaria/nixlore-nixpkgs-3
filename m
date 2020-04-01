@@ -1,36 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.dash-table: 4.6.1 -> 4.6.2
-Date: Wed, 01 Apr 2020 23:51:37 +0000
-Message-ID: <84053.patch.7c5bb7b3c2e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.dash: 1.9.1 -> 1.10.1
+Date: Wed, 01 Apr 2020 23:51:38 +0000
+Message-ID: <84053.patch.3c4fca876330@nixpkgs.nixlore.dev>
 In-Reply-To: <84053@nixpkgs.nixlore.dev>
 References: <84053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84053/commits/7c5bb7b3c2e2022f50eb5e1f40f3519f70f7b277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84053/commits/3c4fca87633025a2e0a9a038b0bc4e6fe3b1b16f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dash-table/default.nix | 4 ++--
+ pkgs/development/python-modules/dash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dash-table/default.nix b/pkgs/development/python-modules/dash-table/default.nix
-index 3a0e0c401768..3ea04666249d 100644
---- a/pkgs/development/python-modules/dash-table/default.nix
-+++ b/pkgs/development/python-modules/dash-table/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
+index 72ae7104536d..83632ff6db68 100644
+--- a/pkgs/development/python-modules/dash/default.nix
++++ b/pkgs/development/python-modules/dash/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "dash_table";
--  version = "4.6.1";
-+  version = "4.6.2";
+   pname = "dash";
+-  version = "1.9.1";
++  version = "1.10.0";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0xwwkp7zsmrcnl3fswm5f319cxk7hk4dzacvfsarll2b47rmm434";
-+    sha256 = "1hn1yjz5ig2kzkk0wkr75q3l4lrfbnsh0kxzlld9sfn69d1vvsjw";
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0lqvcq7xaw5l1mwmgfdhr9jspq8jzkxf77862k0ca4d9zglkqp4z";
++    sha256 = "18rrysfhmjfzb5b3n8fjbwk755p4slbb8fh9myq4qp76v00lfpnh";
    };
  
-   # No tests in archive
+   propagatedBuildInputs = [
