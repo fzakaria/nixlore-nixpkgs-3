@@ -1,27 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Subject: [PATCH 00/19] Update Haskell package set to LTS 15.6 (plus other fixes)
 Date: Wed, 01 Apr 2020 11:37:07 +0000
-Message-ID: <83896.rc401549324@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
+Message-ID: <83963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401549324
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83963
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -0,0 +1,72 @@
-> [...]
-> +##### Example setup for `phpfpm`
-> +
-> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
-> +the "foo" `phpfpm` pool:
-> +
-> +```nix
-> +let
-> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-04-03 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). You can watch this live on Twitch at https://www.twitch.tv/peti343.
 
-I thought `withPackages` was explicitly rejected by someone... (@FRidh maybe) because that would be misleading. I'm having trouble revealing the details at the moment.
+## TODO
+
+- [ ] Split-out a minimal `nix` docker image: https://github.com/NixOS/docker/pull/13
+- [ ] Run `krank` on our override files and collect a TODO list of possibly outdated items.
+- [x] Update `all-cabal-hashes` reference.
+- [ ] Merge r-updates, too, if there's time: https://github.com/NixOS/nixpkgs/pull/81307
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/83963
+base-commit: 1d7a795fcd7f66acd3d49735a5760066c5bb335a
