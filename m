@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qt: extend
-Date: Tue, 31 Mar 2020 20:32:02 +0000
-Message-ID: <80866.r385081886@nixpkgs.nixlore.dev>
-In-Reply-To: <80866@nixpkgs.nixlore.dev>
-References: <80866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: avoid loading imagick extension more than once
+Date: Wed, 01 Apr 2020 01:12:35 +0000
+Message-ID: <80849.c606968940@nixpkgs.nixlore.dev>
+In-Reply-To: <80849@nixpkgs.nixlore.dev>
+References: <80849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80866#pullrequestreview-385081886
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80849#issuecomment-606968940
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Forgot to request changes
+Backported as 2bdd1f3a8d615cb706d923f2b8a8db1ac2b9278c ; as the issue also showed up on 20.03
