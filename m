@@ -1,17 +1,27 @@
 From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: init at 0.2.3
-Date: Wed, 01 Apr 2020 03:02:52 +0000
-Message-ID: <83203.c607000133@nixpkgs.nixlore.dev>
-In-Reply-To: <83203@nixpkgs.nixlore.dev>
-References: <83203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.morphys: init at 1.0
+Date: Wed, 01 Apr 2020 03:03:20 +0000
+Message-ID: <83202.rc401329619@nixpkgs.nixlore.dev>
+In-Reply-To: <83202.rc399790516@nixpkgs.nixlore.dev>
+References: <83202@nixpkgs.nixlore.dev> <83202.rc399790516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83203#issuecomment-607000133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83202#discussion_r401329619
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please see the reviews of the other two pr's, they are still blocking this PR
+> diff --git a/pkgs/development/python-modules/morphys/default.nix b/pkgs/development/python-modules/morphys/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +, lib
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "morphys";
+> +  version = "1.0";
+> +  format = "wheel";
+> +
+> +  src = fetchPypi {
 
-ok. Thanks.
+ok.
