@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.11 -> 1.9.12
-Date: Wed, 01 Apr 2020 12:23:27 +0000
-Message-ID: <83972.patch.ef8a22125461@nixpkgs.nixlore.dev>
-In-Reply-To: <83972@nixpkgs.nixlore.dev>
-References: <83972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 12:24:02 +0000
+Message-ID: <83896.rc401573641@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83972/commits/ef8a2212546169f7d5ad4ba59b26b7e8e43d6dad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401573641
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -0,0 +1,72 @@
+> [...]
+> +##### Example setup for `phpfpm`
+> +
+> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
+> +the "foo" `phpfpm` pool:
+> +
+> +```nix
+> +let
+> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index d8660967a4e0..980b485b9568 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.11";
-+  version = "1.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0xhkdxn5ajzi05252is5whqank81xy94jp1l5z2a44rajv8rh9vs";
-+    sha256 = "143imiphyzk3009cfnqj7q013pb1wva13zq63byfj3d204b58cg6";
-   };
- 
--  modSha256 = "0jcj0knkhyndndyv1j9xhgbg5psagvyd27ailna3x9ikjlb8f7gg";
-+  modSha256 = "15a8if5gx361nrqgv201jy8saq1ir1g18rpqzdmavg4ic75si5x1";
- 
-   subPackages = [
-     "cmd/abigen"
+I think a `withPackages` wrapper can be added later on after this PR as well. It's a quite small thing to add to make it simpler to use. But for now I'm fairly happy with all the progress we have here.
+
+We have a bunch of small things we would like to improve after this PR. But we had enough changes already and tried to stick to "a minimal" amount of changes.
+
+We (me and @talyz) were discussing how we possibly could break it down into several PRs and came to the conclusion that we can't.
