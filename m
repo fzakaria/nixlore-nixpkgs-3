@@ -1,28 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 11:55:28 +0000
-Message-ID: <83896.rc401558605@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401381405@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401381405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 1.9.21 -> 2.0.1
+Date: Wed, 01 Apr 2020 11:58:21 +0000
+Message-ID: <83790.c607206195@nixpkgs.nixlore.dev>
+In-Reply-To: <83790@nixpkgs.nixlore.dev>
+References: <83790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401558605
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83790#issuecomment-607206195
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -0,0 +1,72 @@
-> [...]
-> +##### Example setup for `phpfpm`
-> +
-> +Example to build a PHP with `imagick` and `opcache` enabled, and configure it for
-> +the "foo" `phpfpm` pool:
-> +
-> +```nix
-> +let
-> +  myPhp = php.buildEnv { exts = pp: with pp; [ imagick exts.opcache ]; };
-
-My remark was that `withPackages` should only take a lambda, not an attribute set
-https://github.com/NixOS/nixpkgs/pull/79377#issuecomment-583104499
+I got these `error: : cannot open` errors on Xorg and AwesomeWM with 2.0.0.
