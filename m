@@ -1,21 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evaluation error is blocking jobsets
-Date: Wed, 01 Apr 2020 00:46:50 +0000
-Message-ID: <83647.c606962446@nixpkgs.nixlore.dev>
-In-Reply-To: <83647@nixpkgs.nixlore.dev>
-References: <83647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Wed, 01 Apr 2020 00:47:27 +0000
+Message-ID: <83896.rc401295241@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-606962446
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401295241
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may be a nix-side regression!
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -0,0 +1,72 @@
+> [...]
+> +### Using PHP
+> +
+> +#### Overview
+> +
+> +Several versions of PHP is available on Nix, as well as a bunch of extensions
+> +and libraries available for each version of PHP.
+> +
+> +The attribute `php` refers to the latest version of PHP that has undergone
 
-While my nix-daemon was `/nix/store/nk4px4bjp0kiss27n5dyrwsj9xgflwhp-nix-2.3`, it successfully eval'd `nixos/release-small.nix`.
-
-Switching to the revision of nix shown on the Hydra footer (3e7aab81ce6787e01ea4ced5af1fc6a84e523762) the issue is cleanly reproducible.
-
-I'll add that it also reproduces *quickly*! 1m10.799s, rather than more than an hour!
+The attribute `php` refers to the version of PHP which is considered the most stable and thoroughly tested in nixpkgs for any given release of NixOS. Note that while this version of PHP may not be the latest major release from upstream any version of PHP supported in nixpkgs may be utilized by specifying the desired attribute by version, such as `php74`.
