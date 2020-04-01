@@ -1,47 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden_rs: 1.14 -> 1.14.1
-Date: Wed, 01 Apr 2020 08:35:53 +0000
-Message-ID: <83940.patch.2804f0c0e200@nixpkgs.nixlore.dev>
-In-Reply-To: <83940@nixpkgs.nixlore.dev>
-References: <83940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] modules/hyperv-guest: improvements
+Date: Wed, 01 Apr 2020 08:37:11 +0000
+Message-ID: <83928.rc401446708@nixpkgs.nixlore.dev>
+In-Reply-To: <83928.rc401431539@nixpkgs.nixlore.dev>
+References: <83928@nixpkgs.nixlore.dev> <83928.rc401431539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83940/commits/2804f0c0e2009a7f3687ccd9f4fe70c9add90764
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83928#discussion_r401446708
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bitwarden_rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/hyperv-guest.nix b/nixos/modules/virtualisation/hyperv-guest.nix
+> @@ -22,6 +22,18 @@ in {
+>            Server 2008 R2 or earlier.
+>          '';
+>        };
+> +
+> +      enchanchedSessionMode = mkOption {
 
-diff --git a/pkgs/tools/security/bitwarden_rs/default.nix b/pkgs/tools/security/bitwarden_rs/default.nix
-index cd71ea99fecb..6accefa58a4f 100644
---- a/pkgs/tools/security/bitwarden_rs/default.nix
-+++ b/pkgs/tools/security/bitwarden_rs/default.nix
-@@ -8,13 +8,13 @@ let
- 
- in rustPlatform.buildRustPackage rec {
-   pname = "bitwarden_rs";
--  version = "1.14";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
-     rev = version;
--    sha256 = "1ck0l0167kw1i5fjn507g4d18x2krbpk2ks0lnw9vzg0bwnzzwwd";
-+    sha256 = "10fi5vvckmdbjvlg6mlaqh2dsm33sbkq1z1b6gmz8qjbijc8i7gw";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -25,7 +25,7 @@ in rustPlatform.buildRustPackage rec {
- 
-   RUSTC_BOOTSTRAP = 1;
- 
--  cargoSha256 = "0cgk61dmc057p82g0apd4sx6a8vhvcipxikrdb0hds4frhqsr6i8";
-+  cargoSha256 = "1p8wpndj1aydhcjl15z3xhjf52a0l5rh5cy9qs6w4776crya2jjr";
-   cargoBuildFlags = [ featuresFlag ];
- 
-   checkPhase = ''
+`mkEnableOption` defaults to false too: 
+
+```
+  mkEnableOption =
+    # Name for the created option
+    name: mkOption {
+    default = false;
+    example = true;
+    description = "Whether to enable ${name}.";
+    type = lib.types.bool;
+  };
+```
