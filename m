@@ -1,31 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zabbix: 4.0.18 -> 4.0.19, 4.4.6 -> 4.4.7
-Date: Wed, 01 Apr 2020 16:16:19 +0000
-Message-ID: <83999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zabbix: 4.0.18 -> 4.0.19
+Date: Wed, 01 Apr 2020 16:16:20 +0000
+Message-ID: <83999.patch.25e2908e7396@nixpkgs.nixlore.dev>
+In-Reply-To: <83999@nixpkgs.nixlore.dev>
+References: <83999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83999/commits/25e2908e7396cc5682d84dbd66978c54018b8705
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83999
-base-commit: 6572d7bc52400d7d4c922b9aa59409a0e82f6e45
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 2e7afe5266ea..8c896b7054e6 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -5,8 +5,8 @@ generic: {
+   };
+ 
+   v40 = generic {
+-    version = "4.0.18";
+-    sha256 = "105f0mifgm56dd1y8vychq8m2f2wx9a7gv380xv0hrs1q038i1ki";
++    version = "4.0.19";
++    sha256 = "0csiva0iddzdf18lii7vwlvp91kh3vfl8r90jpcsnsivaqwfnkbr";
+   };
+ 
+   v30 = generic {
