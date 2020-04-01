@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cemu: init at 1.3
-Date: Tue, 31 Mar 2020 15:17:34 +0000
-Message-ID: <79661.merged.1585667854@nixpkgs.nixlore.dev>
-In-Reply-To: <79661@nixpkgs.nixlore.dev>
-References: <79661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve callPackage error message!
+Date: Wed, 01 Apr 2020 14:20:49 +0000
+Message-ID: <79877.c607278648@nixpkgs.nixlore.dev>
+In-Reply-To: <79877@nixpkgs.nixlore.dev>
+References: <79877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79661
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79877#issuecomment-607278648
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83fd89945d355892e0e95747c9a2c519491c1600.
+What's the path forward here, then?  Do we merge or close?
