@@ -1,52 +1,32 @@
 From: "Constantine Glen Evans" <cevans@evanslabs.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gwyddion: add darwin support
-Date: Wed, 01 Apr 2020 03:16:18 +0000
-Message-ID: <83914.patch.cacbbe92bf7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libunique: add darwin
+Date: Wed, 01 Apr 2020 03:16:19 +0000
+Message-ID: <83914.patch.45c9ad32fdea@nixpkgs.nixlore.dev>
 In-Reply-To: <83914@nixpkgs.nixlore.dev>
 References: <83914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83914/commits/cacbbe92bf7c1060279c94c6c78c0ef7e5eece48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83914/commits/45c9ad32fdea5cb46a62742ef317e1b3dfb43880
 X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gwyddion will build on Darwin, but gnome2.gtkglext is broken there,
-and so I am disabling it as an optional dependency here when building
-on Darwin.
+libunique builds, and dependencies appear to build and run correctly,
+in OS X.
 ---
- pkgs/applications/science/chemistry/gwyddion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libunique/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
-index cd8b93c9aac7..644f609ed0ac 100644
---- a/pkgs/applications/science/chemistry/gwyddion/default.nix
-+++ b/pkgs/applications/science/chemistry/gwyddion/default.nix
-@@ -12,7 +12,7 @@
-   zlibSupport ? true, zlib ? null,
-   libuniqueSupport ? true, libunique ? null,
-   libpngSupport ? true, libpng ? null,
--  openglSupport ? true
-+  openglSupport ? !stdenv.isDarwin
- }:
- 
- assert openexrSupport -> openexr != null;
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-   
-   buildInputs = with stdenv.lib;
-     [ gtk2 fftw ] ++
--    optionals openglSupport [gnome2.gtkglext] ++
-+    optional openglSupport gnome2.gtkglext ++
-     optional openexrSupport openexr ++
-     optional libXmuSupport xorg.libXmu ++
-     optional fitsSupport cfitsio ++
-@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
-       spectrophotometry.
-     '';
-     license = stdenv.lib.licenses.gpl2;
+diff --git a/pkgs/development/libraries/libunique/default.nix b/pkgs/development/libraries/libunique/default.nix
+index d6566978a6bb..502fd27ebb6c 100644
+--- a/pkgs/development/libraries/libunique/default.nix
++++ b/pkgs/development/libraries/libunique/default.nix
+@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://wiki.gnome.org/Attic/LibUnique";
+     description = "A library for writing single instance applications";
+     license = stdenv.lib.licenses.lgpl21;
 -    platforms = stdenv.lib.platforms.linux;
 +    platforms = with stdenv.lib.platforms; linux ++ darwin;
-     maintainers = [ stdenv.lib.maintainers.cge ];
    };
  }
