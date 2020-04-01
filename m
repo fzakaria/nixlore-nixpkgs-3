@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 14:52:46 +0000
-Message-ID: <83896.rc401677534@nixpkgs.nixlore.dev>
+Date: Wed, 01 Apr 2020 14:53:04 +0000
+Message-ID: <83896.rc401677768@nixpkgs.nixlore.dev>
 In-Reply-To: <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev> <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401677534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401677768
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +   <listitem>
 > +     <para>
 > +       Since this release we have an easy way to customize your PHP install to get a much smaller
+> +       base PHP with only wanted extensions enabled. See following snippet to install a smaller PHP
 
 ```suggestion
-       Since this release there's an easy way to customize your PHP install to get a much smaller
+       base PHP with only wanted extensions enabled. See the following snippet installing a smaller PHP
 ```
