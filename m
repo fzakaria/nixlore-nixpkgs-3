@@ -1,19 +1,19 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 1.17.0 -> 1.17.2
-Date: Wed, 01 Apr 2020 08:42:10 +0000
-Message-ID: <83939.r385378082@nixpkgs.nixlore.dev>
-In-Reply-To: <83939@nixpkgs.nixlore.dev>
-References: <83939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscrypt-proxy2: 2.0.39 -> 2.0.42
+Date: Wed, 01 Apr 2020 08:43:42 +0000
+Message-ID: <83610.r385379199@nixpkgs.nixlore.dev>
+In-Reply-To: <83610@nixpkgs.nixlore.dev>
+References: <83610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83939#pullrequestreview-385378082
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83610#pullrequestreview-385379199
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-- [x] Tested on NixOS.
+Built and tested via `nixosTests.dnscrypt-proxy2`.
 
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
