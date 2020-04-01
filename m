@@ -1,21 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Pantheon use mutter334
-Date: Wed, 01 Apr 2020 03:18:33 +0000
-Message-ID: <73906.c607003770@nixpkgs.nixlore.dev>
-In-Reply-To: <73906@nixpkgs.nixlore.dev>
-References: <73906@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config request: put in useDHCP stuff in hardware-configuration.nix
+Date: Wed, 01 Apr 2020 11:52:32 +0000
+Message-ID: <73595.c607203714@nixpkgs.nixlore.dev>
+In-Reply-To: <73595@nixpkgs.nixlore.dev>
+References: <73595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#issuecomment-607003770
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73595#issuecomment-607203714
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The greeter has had the new gala code ported over for media keys:
-* https://github.com/elementary/greeter/commit/39cba2b462897dbbc10a994e9a8c7c39c4a95178
-* https://github.com/elementary/greeter/commit/c24ff5e4aa422592f54928c083e0b060f7607184
+When you put `networking.interfaces.enp0s31f6.useDHCP = true;` into `hardware-configuration.nix`, you can't change it to `false` without it getting overwritten by the next run of `nixos-generate-config`. (you might want to do that when you added a new harddrive or changed other hardware)
 
-And I discovered one last major bug, and opened PRs with fixes:
-* https://github.com/elementary/gala/pull/760
-* https://github.com/elementary/greeter/pull/423
+You also have other hardware specific settings in `configuration.nix`, like `boot.loader.grub.device = "/dev/sda";` (would be xvda on a Xen VM) or your static IP config.
+
+I recommend to use a modular config when you have multiple NixOS systems. See my config for example. I have a `configuration.nix` for every machine, but have shared configs in  "profiles", like desktop or gaming.
+
+https://github.com/davidak/nixos-config/blob/504cc5c256c337486b6598ba07e46b2307f0d759/machines/thinkpad_X230/configuration.nix
+
+This is not a bug or regression and should not block 20.03 release.
