@@ -1,27 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 01 Apr 2020 14:58:05 +0000
-Message-ID: <83896.rc401681643@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.patch.4ff523f691c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncthing: 1.4.2 -> 1.5.0, install desktop menu link to GUI
+Date: Wed, 01 Apr 2020 14:58:20 +0000
+Message-ID: <83974.rc401681848@nixpkgs.nixlore.dev>
+In-Reply-To: <83974.rc401589515@nixpkgs.nixlore.dev>
+References: <83974@nixpkgs.nixlore.dev> <83974.rc401589515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r401681643
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83974#discussion_r401681848
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -125,6 +125,71 @@
-> [...]
-> +     <para>
-> +       Since we have a smaller base package that we base the main <literal>php</literal> on a
-> +       smaller base package we've decided to remove a big bunch of options to make the main
-> +       PHP derivation much easier to work with.
-> +
-> +       <itemizedlist>
-> +         <title>PHP <literal>config</literal> flags that we don't read anymore:</title>
-> +         <listitem><para><literal>config.php.argon2</literal></para></listitem>
+> diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+> @@ -5,6 +5,7 @@ let
+>      buildGoModule rec {
+>        version = "1.4.0";
+>        name = "${stname}-${version}";
 
-docbook nit - do we need to have the `<para>`is around the `<literal>`?
+Name or pname, but I don't want to modify the package any more than necesarry.
