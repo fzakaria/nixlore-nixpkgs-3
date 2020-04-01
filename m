@@ -1,10 +1,12 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Jaka Hudoklin" <jaka@x-truder.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runInLinuxVM, test-driver: disable vmx cpu feature for guest vm
-Date: Wed, 01 Apr 2020 04:53:55 +0000
-Message-ID: <83920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runInLinuxVM, test-driver: disable vmx cpu feature for guest vm
+Date: Wed, 01 Apr 2020 04:53:56 +0000
+Message-ID: <83920.patch.6adc1b5761da@nixpkgs.nixlore.dev>
+In-Reply-To: <83920@nixpkgs.nixlore.dev>
+References: <83920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83920/commits/6adc1b5761daf2e447a7b7626df76df3f477a433
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Passing vmx (virtualization extensions) to guest vm can cause
 issues if build is running inside nested vm.
-
-###### Motivation for this change
-
-When i was trying to run build inside VM with enabled nested virtualization, build failed as there was error with passing vmx extensions. This patch disables virtualization extension in qemu based tests. As far as i am aware no nixos tests require vmx extensions, as before we did not have CPU set to `host`.
-
-The other concern i have is if changing cpu to `host` is good, as it can make build non deterministic and result in crashes like i had.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/83920
-base-commit: f9fc1d3be463f902d66d044b3ce543d0813412d6
+ nixos/lib/qemu-flags.nix  | 4 ++--
+ nixos/tests/installer.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/qemu-flags.nix b/nixos/lib/qemu-flags.nix
+index 859d9e975fec..6cec4446e80b 100644
+--- a/nixos/lib/qemu-flags.nix
++++ b/nixos/lib/qemu-flags.nix
+@@ -17,9 +17,9 @@ in
+         else throw "Unknown QEMU serial device for system '${pkgs.stdenv.hostPlatform.system}'";
+ 
+   qemuBinary = qemuPkg: {
+-    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu host";
++    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu host,-vmx";
+     armv7l-linux = "${qemuPkg}/bin/qemu-system-arm -enable-kvm -machine virt -cpu host";
+     aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -enable-kvm -machine virt,gic-version=host -cpu host";
+-    x86_64-darwin = "${qemuPkg}/bin/qemu-kvm -cpu host";
++    x86_64-darwin = "${qemuPkg}/bin/qemu-kvm -cpu host,-vmx";
+   }.${pkgs.stdenv.hostPlatform.system} or "${qemuPkg}/bin/qemu-kvm";
+ }
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index babde4126c4c..bac05a1d20e9 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -74,7 +74,7 @@ let
+       throw "Non-EFI boot methods are only supported on i686 / x86_64"
+     else ''
+       def assemble_qemu_flags():
+-          flags = "-cpu host"
++          flags = "-cpu host,-vmx"
+           ${if system == "x86_64-linux"
+             then ''flags += " -m 768"''
+             else ''flags += " -m 512 -enable-kvm -machine virt,gic-version=host"''
