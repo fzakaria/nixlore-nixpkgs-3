@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.18.8.2527 -> 1.18.9.2571
-Date: Wed, 01 Apr 2020 17:31:32 +0000
-Message-ID: <83873.merged.1585762292@nixpkgs.nixlore.dev>
-In-Reply-To: <83873@nixpkgs.nixlore.dev>
-References: <83873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos: default `environment.homeBinInPath` to false"
+Date: Wed, 01 Apr 2020 17:37:02 +0000
+Message-ID: <83881.c607390625@nixpkgs.nixlore.dev>
+In-Reply-To: <83881@nixpkgs.nixlore.dev>
+References: <83881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83873
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83881#issuecomment-607390625
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c77af3740bf3e380268653eacb2d69b782f4c7f9.
+-1 on this
+
+Encouraging impurities like that should be kept to a minimum by default
