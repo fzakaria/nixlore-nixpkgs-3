@@ -1,39 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kepubify: 3.1.1 -> 3.1.2
-Date: Wed, 01 Apr 2020 22:18:22 +0000
-Message-ID: <84041.patch.28fe3e95def9@nixpkgs.nixlore.dev>
-In-Reply-To: <84041@nixpkgs.nixlore.dev>
-References: <84041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krb5: Add patches to fix build with musl on 1.18
+Date: Wed, 01 Apr 2020 22:21:44 +0000
+Message-ID: <83906.rc401944422@nixpkgs.nixlore.dev>
+In-Reply-To: <83906.rc401878391@nixpkgs.nixlore.dev>
+References: <83906@nixpkgs.nixlore.dev> <83906.rc401878391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84041/commits/28fe3e95def9f7bccf03a1164fd89dce1e16817a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83906#discussion_r401944422
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/geek1011/kepubify/releases/tag/v3.1.2
----
- pkgs/tools/misc/kepubify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+> @@ -14,14 +14,23 @@ in
+> [...]
+>      sha256 = "121c5xsy3x0i4wdkrpw62yhvji6virbh6n30ypazkp0isws3k4bk";
+>    };
+>  
+> +  patches = optionals stdenv.hostPlatform.isMusl [
+> +    # TODO: Remove with next release > 1.18
+> +    # Patches to fix musl build with 1.18.
+> +    # Not using `fetchpatch` for these for now to avoid infinite recursion
+> +    # errors in downstream projects (unclear if it's a nixpkgs issue so far).
 
-diff --git a/pkgs/tools/misc/kepubify/default.nix b/pkgs/tools/misc/kepubify/default.nix
-index 3b506270edad..0a8f10fa85d5 100644
---- a/pkgs/tools/misc/kepubify/default.nix
-+++ b/pkgs/tools/misc/kepubify/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kepubify";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "geek1011";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "13vl8jn1kp0v84963kcl8j98gmm5a1i16ccd9i19in968875w4wl";
-+    sha256 = "13d3fl53v9pqlm555ly1dm9vc58xwkyik0qmsg173q78ysy2p4q5";
-   };
- 
-   modSha256 = "0jz8v4rnwm5zbxxp49kv96wm4lack6prwyhcrqwsrm79dr9yjcxf";
+@matthewbauer Is `krb5` part of bootstrapping? Should I indicate this fact here?
