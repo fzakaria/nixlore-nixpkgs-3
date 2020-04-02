@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buku: 4.2.2 -> 4.3, introduce new dependency
-Date: Thu, 02 Apr 2020 16:52:07 +0000
-Message-ID: <84097.rc402462417@nixpkgs.nixlore.dev>
-In-Reply-To: <84097.patch.ef4797499184@nixpkgs.nixlore.dev>
-References: <84097@nixpkgs.nixlore.dev> <84097.patch.ef4797499184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextdns: init at 1.7.0
+Date: Thu, 02 Apr 2020 16:52:15 +0000
+Message-ID: <84073.r386614014@nixpkgs.nixlore.dev>
+In-Reply-To: <84073@nixpkgs.nixlore.dev>
+References: <84073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84097#discussion_r402462417
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073#pullrequestreview-386614014
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix b/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    description = "Python Flask middleware for applications running under a reverse proxy";
-> +    maintainers = with maintainers; [ matthiasbeyer ];
-> +    homepage = "https://github.com/antarctica/flask-reverse-proxy-fix";
-> +
-> +    license = {
-> +      fullName = "Open Government Licence";
-> +      url = "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/";
-> +    };
+Approved.
 
-did you want to add this to lib.licenses?
+Builds and correctly resolves `google.de` on NixOS unstable.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
