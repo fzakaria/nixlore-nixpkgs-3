@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwasm: 2017-11-12 -> 2.13
-Date: Thu, 02 Apr 2020 16:24:39 +0000
-Message-ID: <83893.merged.1585844679@nixpkgs.nixlore.dev>
-In-Reply-To: <83893@nixpkgs.nixlore.dev>
-References: <83893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/none: remove
+Date: Thu, 02 Apr 2020 16:36:44 +0000
+Message-ID: <84037.c607956331@nixpkgs.nixlore.dev>
+In-Reply-To: <84037@nixpkgs.nixlore.dev>
+References: <84037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83893
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84037#issuecomment-607956331
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5897b9563f0c7494a8b4217c80918ead97278177.
+In my case this change made it impossible to login with lightdm because `/nix/store/XXXX-desktops/share/xsessions` was empty:
+```
+[+68.72s] DEBUG: Seat seat0: Failed to find session configuration xsession
+[+68.72s] DEBUG: Seat seat0: Can't find session 'xsession'
+```
