@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gthumb: add gst plugins and needed environment for video playbacl
-Date: Thu, 02 Apr 2020 15:40:45 +0000
-Message-ID: <84092.c607923450@nixpkgs.nixlore.dev>
-In-Reply-To: <84092@nixpkgs.nixlore.dev>
-References: <84092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mariadb: update build configuration.
+Date: Thu, 02 Apr 2020 15:49:36 +0000
+Message-ID: <84087.c607928860@nixpkgs.nixlore.dev>
+In-Reply-To: <84087@nixpkgs.nixlore.dev>
+References: <84087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84092#issuecomment-607923450
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087#issuecomment-607928860
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@GrahamcOfBorg build mariadb.client
