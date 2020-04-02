@@ -1,15 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpks-fmt all of the things
-Date: Thu, 02 Apr 2020 15:38:33 +0000
-Message-ID: <84113.c607922157@nixpkgs.nixlore.dev>
-In-Reply-To: <84113@nixpkgs.nixlore.dev>
-References: <84113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: add gst plugins and needed environment for video playbacl
+Date: Thu, 02 Apr 2020 15:39:29 +0000
+Message-ID: <84092.r386551437@nixpkgs.nixlore.dev>
+In-Reply-To: <84092@nixpkgs.nixlore.dev>
+References: <84092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84113#issuecomment-607922157
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84092#pullrequestreview-386551437
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest opening this as a draft, in order to not request every single maintainer.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
