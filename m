@@ -1,15 +1,22 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentx: 2.3.5 -> 2.3.7
-Date: Thu, 02 Apr 2020 00:15:12 +0000
-Message-ID: <84046.c607551268@nixpkgs.nixlore.dev>
-In-Reply-To: <84046@nixpkgs.nixlore.dev>
-References: <84046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spyder: unbreak package by removing removed "Editor" category
+Date: Thu, 02 Apr 2020 00:16:04 +0000
+Message-ID: <84005.r386033109@nixpkgs.nixlore.dev>
+In-Reply-To: <84005@nixpkgs.nixlore.dev>
+References: <84005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84046#issuecomment-607551268
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84005#pullrequestreview-386033109
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a hash mismatch on the 2.3.5.tar.gz's contents. Can you double-check the tag didn't change upstream?
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 84005 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- spyder (python37Packages.spyder)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
