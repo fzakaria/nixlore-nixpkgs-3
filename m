@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: build against jre_headless
-Date: Thu, 02 Apr 2020 17:02:25 +0000
-Message-ID: <84075.r386622110@nixpkgs.nixlore.dev>
-In-Reply-To: <84075@nixpkgs.nixlore.dev>
-References: <84075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipit: 1.4.2 -> 1.4.4
+Date: Thu, 02 Apr 2020 17:03:46 +0000
+Message-ID: <84111.merged.1585847026@nixpkgs.nixlore.dev>
+In-Reply-To: <84111@nixpkgs.nixlore.dev>
+References: <84111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84075#pullrequestreview-386622110
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84111
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-the closure savings is nice:
-```
-/nix/store/yya43qh27hqdnciay5zp7kxdhr29zisw-minecraft-server-1.15.2	 424.9M
-/nix/store/w4ssi04ankgz3ls49qcpg2qzp97xr8gz-minecraft-server-1.15.2	 168.9M
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as d6d87e6d931f50452a63d0d9a05f61d23ab07599.
