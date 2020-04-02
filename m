@@ -1,36 +1,33 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mariadb: fix deps build
-Date: Thu, 02 Apr 2020 08:24:14 +0000
-Message-ID: <84087.patch.5abc729dd6f7@nixpkgs.nixlore.dev>
-In-Reply-To: <84087@nixpkgs.nixlore.dev>
-References: <84087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] plume: init at 0.4.0-alpha-4
+Date: Thu, 02 Apr 2020 08:26:15 +0000
+Message-ID: <84088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087/commits/5abc729dd6f70f71efc499541dbb8b9c334ef722
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84088
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Part of #57754
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index b2274a457aee..9c23da852f5b 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -142,11 +142,11 @@ server = stdenv.mkDerivation (common // {
- 
-   outputs = [ "out" "man" ];
- 
--  nativeBuildInputs = common.nativeBuildInputs ++ [ bison ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
-+  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
- 
-   buildInputs = common.buildInputs ++ [
-     bzip2 lz4 lzo snappy xz zstd
--    libxml2 boost judy libevent cracklib
-+    libxml2 judy libevent cracklib
-   ] ++ optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32) numactl
-     ++ optionals withStorageMroonga [ kytea msgpack zeromq ]
-     ++ optional stdenv.hostPlatform.isLinux linux-pam
+Does not build yet, I don't know why.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84088
+base-commit: 3ef74a35656d03f380a84bd23555fe4bf5e340bd
