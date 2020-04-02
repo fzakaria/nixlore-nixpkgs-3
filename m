@@ -1,62 +1,33 @@
-From: "Gaelan Steele" <gbs@canishe.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: build against jre_headlessRemoves an unnecessary dependency on gtk, etc.
-Date: Thu, 02 Apr 2020 06:14:46 +0000
-Message-ID: <84075.patch.9b540ccd6dc4@nixpkgs.nixlore.dev>
-In-Reply-To: <84075@nixpkgs.nixlore.dev>
-References: <84075@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.cppo:_1.6.5_=E2=86=92_1.6.6?=
+Date: Thu, 02 Apr 2020 06:18:36 +0000
+Message-ID: <84076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84075/commits/9b540ccd6dc48fb8a7a87515d7562edfcd7097f6
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84076
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-server/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
-index 4751660af3ad..956fbdf3aae3 100644
---- a/pkgs/games/minecraft-server/default.nix
-+++ b/pkgs/games/minecraft-server/default.nix
-@@ -1,10 +1,11 @@
--{ stdenv, fetchurl, jre }:
-+{ stdenv, fetchurl, jre_headless }:
- stdenv.mkDerivation {
-   pname = "minecraft-server";
-   version = "1.15.2";
- 
-   src = fetchurl {
--    url    = "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
-+    url =
-+      "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
-     sha256 = "12kynrpxgcdg8x12wcvwkxka0fxgm5siqg8qq0nnmv0443f8dkw0";
-   };
- 
-@@ -16,7 +17,7 @@ stdenv.mkDerivation {
- 
-     cat > $out/bin/minecraft-server << EOF
-     #!/bin/sh
--    exec ${jre}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
-+    exec ${jre_headless}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
-     EOF
- 
-     chmod +x $out/bin/minecraft-server
-@@ -24,11 +25,11 @@ stdenv.mkDerivation {
- 
-   phases = "installPhase";
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Minecraft Server";
--    homepage    = "https://minecraft.net";
--    license     = stdenv.lib.licenses.unfreeRedistributable;
--    platforms   = stdenv.lib.platforms.unix;
--    maintainers = with stdenv.lib.maintainers; [ thoughtpolice tomberek costrouc];
-+    homepage = "https://minecraft.net";
-+    license = licenses.unfreeRedistributable;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ thoughtpolice tomberek costrouc ];
-   };
- }
+Update.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84076
+base-commit: f75c11cfdfff3448623250e151cb47df70d4f224
