@@ -1,33 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gthumb: add gst plugins and needed environment for video playbacl
-Date: Thu, 02 Apr 2020 09:30:28 +0000
-Message-ID: <84092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gthumb: add gst plugins for video playback
+Date: Thu, 02 Apr 2020 09:30:29 +0000
+Message-ID: <84092.patch.0b481880bfd2@nixpkgs.nixlore.dev>
+In-Reply-To: <84092@nixpkgs.nixlore.dev>
+References: <84092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84092/commits/0b481880bfd21ce7d0ac26824e06447d8481b168
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix https://github.com/NixOS/nixpkgs/issues/43551
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84092
-base-commit: 318f05f7761ded5dc0f5eab1d1787006c11b00be
+ pkgs/applications/graphics/gthumb/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+index b51db1e945fe..4a6526fe9c6e 100644
+--- a/pkgs/applications/graphics/gthumb/default.nix
++++ b/pkgs/applications/graphics/gthumb/default.nix
+@@ -59,7 +59,10 @@ stdenv.mkDerivation rec {
+     gnome3.adwaita-icon-theme
+     gsettings-desktop-schemas
+     gst_all_1.gst-plugins-base
+-    gst_all_1.gstreamer
++    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
+     gtk3
+     json-glib
+     lcms2
