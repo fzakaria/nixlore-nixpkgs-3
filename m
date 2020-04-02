@@ -1,48 +1,29 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buku: 4.2.2 -> 4.3
-Date: Thu, 02 Apr 2020 11:31:42 +0000
-Message-ID: <84097.patch.43eef47feddc@nixpkgs.nixlore.dev>
-In-Reply-To: <84097@nixpkgs.nixlore.dev>
-References: <84097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mwic: 0.7.7 -> 0.7.8
+Date: Thu, 02 Apr 2020 11:33:19 +0000
+Message-ID: <84098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84097/commits/43eef47feddc398af64e13cf87b207ac1f0a0e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84098
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/misc/buku/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-index 98f6e2895d18..8ca6d9ae0453 100644
---- a/pkgs/applications/misc/buku/default.nix
-+++ b/pkgs/applications/misc/buku/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, python3, fetchFromGitHub }:
- 
- with python3.pkgs; buildPythonApplication rec {
--  version = "4.2.2";
-+  version = "4.3";
-   pname = "buku";
- 
-   src = fetchFromGitHub {
-     owner = "jarun";
-     repo = "buku";
-     rev = "v${version}";
--    sha256 = "1wy5i1av1s98yr56ybiq66kv0vg48zci3fp91zfgj04nh2966w1w";
-+    sha256 = "1cq508ymak3g5fhi1n4bdiiqkc86s2l3k4dvzw842vv2x0441cac";
-   };
- 
-   checkInputs = [
-@@ -31,6 +31,7 @@ with python3.pkgs; buildPythonApplication rec {
-     flask-api
-     flask-bootstrap
-     flask-paginate
-+    flask-reverse-proxy-fix
-     flask_wtf
-     arrow
-     werkzeug
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84098
+base-commit: 61e6520d8c00af9a9f626dea63eca194a5d663ea
