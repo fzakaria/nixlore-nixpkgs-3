@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vollkorn: init at 4.105
-Date: Thu, 02 Apr 2020 12:11:55 +0000
-Message-ID: <83028.c607807800@nixpkgs.nixlore.dev>
-In-Reply-To: <83028@nixpkgs.nixlore.dev>
-References: <83028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: enable MPRIS by default
+Date: Thu, 02 Apr 2020 13:26:13 +0000
+Message-ID: <82558.c607845954@nixpkgs.nixlore.dev>
+In-Reply-To: <82558@nixpkgs.nixlore.dev>
+References: <82558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83028#issuecomment-607807800
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82558#issuecomment-607845954
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Sorry for the delay. LGTM, I've disabled the `withMPRIS` on darwin, because dbus is rarely used there, I hope you don't mind
