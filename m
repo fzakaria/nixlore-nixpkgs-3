@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/none: remove
-Date: Thu, 02 Apr 2020 18:21:05 +0000
-Message-ID: <84037.c608025211@nixpkgs.nixlore.dev>
-In-Reply-To: <84037@nixpkgs.nixlore.dev>
-References: <84037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 3.3.3 -> 3.4.6
+Date: Thu, 02 Apr 2020 18:25:54 +0000
+Message-ID: <83868.merged.1585851954@nixpkgs.nixlore.dev>
+In-Reply-To: <83868@nixpkgs.nixlore.dev>
+References: <83868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84037#issuecomment-608025211
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83868
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just stumbled upon this after my system failed to evaluate due to `sessionPackages` being empty. Maybe it should be documented in `nixos/modules/services/x11/desktop-managers/none.nix` that the [crossList logic](https://github.com/NixOS/nixpkgs/blob/252ca376fa7903f60b31498f8a41437daf7d9946/nixos/modules/services/x11/display-managers/default.nix#L402) requires it to be present?
+Merged into master as abcc2a092f4e9769c049c0bb6de6649233548d52.
