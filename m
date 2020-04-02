@@ -1,17 +1,17 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-pkcs11: 1.1.0 -> 1.2.0
-Date: Thu, 02 Apr 2020 08:04:29 +0000
-Message-ID: <84030.c607687787@nixpkgs.nixlore.dev>
-In-Reply-To: <84030@nixpkgs.nixlore.dev>
-References: <84030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/none: remove
+Date: Thu, 02 Apr 2020 08:11:07 +0000
+Message-ID: <84037.c607690871@nixpkgs.nixlore.dev>
+In-Reply-To: <84037@nixpkgs.nixlore.dev>
+References: <84037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84030#issuecomment-607687787
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84037#issuecomment-607690871
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jollheef Out of curiosity, are you using this and the `tpm2` NixOS module? I should really finish my blogpost on this .
+I reverted it. I'm wondering is it that `none` gets imported default so a `none` desktop manager is somehow always an option :confused: (but it isn't a select-able?)
 
-I've not used this before, so I've tested it on an empty TPM.
+In that case, I should really add a comment here because the files look like lost fragments that are very often in nixpkgs.
