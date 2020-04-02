@@ -1,46 +1,35 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 6.7.1 -> 6.7.2
-Date: Thu, 02 Apr 2020 16:16:34 +0000
-Message-ID: <84121.patch.396392ca2469@nixpkgs.nixlore.dev>
-In-Reply-To: <84121@nixpkgs.nixlore.dev>
-References: <84121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
+Date: Thu, 02 Apr 2020 16:21:40 +0000
+Message-ID: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84121/commits/396392ca2469ce33fda427dc177c2e8c838e0af1
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index ff283396e223..ac50717208aa 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "grafana";
--  version = "6.7.1";
-+  version = "6.7.2";
- 
-   goPackagePath = "github.com/grafana/grafana";
- 
-@@ -12,12 +12,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "0isidfnny4rds9mq7gfm3qmsjsg9higiqliri5zy5bc68lz1gnbz";
-+    sha256 = "03f6f9caxphrfbps0ljwwiq246vfjlznd8xs7a7va7kb823ff5li";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "0pa5g9pgifdi49vklcxnip2a156f5x64i9r2pshdg4gxfdqbxkxy";
-+    sha256 = "0sgpc34jfldi0hkbqx9idkzm1n1jy82yhg29kdsvndxvi44z49lv";
-   };
- 
-   postPatch = ''
+The goal of nixpkgs-fmt is to make nix code in nixpkgs repository formatted correctly.
+
+The purpose of this PR is to get feedback from other nix user, and to moved #82932 here for tracking purpose.
+Things done
+
+This is only for testing playground and **this PR will not be merged**. So, every incorrect result will be transferred to nixpkgs-fmt test data and/or discussed to get the correct format.
+
+### How to reproduce
+In case anyone willing to give suggestion. The development of formatter for nixpkgs happens in https://github.com/nix-community/nixpkgs-fmt/tree/nixpkgs-repository, so what you have to do is:
+1. Clone the latest branch (nixpkgs-repository) of `nixpkgs-fmt` using  `git clone -b nixpkgs-repository git@github.com:nix-community/nixpkgs-fmt.git`
+2. `cd nixpkgs-fmt`
+3. `nix-shell ` and wait for the process.
+4. `cargo run <name-of-files>` in your nixpkgs repository.
+5. Or if you want to use the same branch that we are using, do `git clone -b nixpkgs-fmt-result git@github.com:numtide/nixpkgs.git`
+6. And inside nix-shell, do `cargo run nixpkgs/`
+
+Finally, submit your findings and suggestion in this PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84122
+base-commit: 35c089a6e209b0f96e3d56fdc1cfa10386d6ce10
