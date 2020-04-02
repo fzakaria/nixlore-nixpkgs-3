@@ -1,37 +1,62 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server: build against jre_headless
-Date: Thu, 02 Apr 2020 06:14:45 +0000
-Message-ID: <84075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server: build against jre_headlessRemoves an unnecessary dependency on gtk, etc.
+Date: Thu, 02 Apr 2020 06:14:46 +0000
+Message-ID: <84075.patch.9b540ccd6dc4@nixpkgs.nixlore.dev>
+In-Reply-To: <84075@nixpkgs.nixlore.dev>
+References: <84075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84075/commits/9b540ccd6dc48fb8a7a87515d7562edfcd7097f6
 X-GitHub-Login: Gaelan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`minecraft-server`, as its name implies, is a server, and therefore isn't run with a GUI. Therefore, we can use jre_headless and avoid installing GTK.
-
-(Actually, that's not quite true: the minecraft server does have an optional GUI, which is little more than a window with stdin/stdout and some CPU/memory stats. However, our wrapper script turns off the GUI with `nogui` anyway, so I don't think it matters.)
-
-Tested by running the NixOS `minecraft-server` service and successfully connecting to the game.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84075
-base-commit: 044dfab5a4b8b449ec51d5af33549f673936ee22
+ pkgs/games/minecraft-server/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
+index 4751660af3ad..956fbdf3aae3 100644
+--- a/pkgs/games/minecraft-server/default.nix
++++ b/pkgs/games/minecraft-server/default.nix
+@@ -1,10 +1,11 @@
+-{ stdenv, fetchurl, jre }:
++{ stdenv, fetchurl, jre_headless }:
+ stdenv.mkDerivation {
+   pname = "minecraft-server";
+   version = "1.15.2";
+ 
+   src = fetchurl {
+-    url    = "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
++    url =
++      "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
+     sha256 = "12kynrpxgcdg8x12wcvwkxka0fxgm5siqg8qq0nnmv0443f8dkw0";
+   };
+ 
+@@ -16,7 +17,7 @@ stdenv.mkDerivation {
+ 
+     cat > $out/bin/minecraft-server << EOF
+     #!/bin/sh
+-    exec ${jre}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
++    exec ${jre_headless}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
+     EOF
+ 
+     chmod +x $out/bin/minecraft-server
+@@ -24,11 +25,11 @@ stdenv.mkDerivation {
+ 
+   phases = "installPhase";
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Minecraft Server";
+-    homepage    = "https://minecraft.net";
+-    license     = stdenv.lib.licenses.unfreeRedistributable;
+-    platforms   = stdenv.lib.platforms.unix;
+-    maintainers = with stdenv.lib.maintainers; [ thoughtpolice tomberek costrouc];
++    homepage = "https://minecraft.net";
++    license = licenses.unfreeRedistributable;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ thoughtpolice tomberek costrouc ];
+   };
+ }
