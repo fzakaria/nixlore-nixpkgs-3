@@ -1,27 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rgp: init at 1.7.0.29
-Date: Thu, 02 Apr 2020 09:47:39 +0000
-Message-ID: <79343.rc402187614@nixpkgs.nixlore.dev>
-In-Reply-To: <79343.rc402176725@nixpkgs.nixlore.dev>
-References: <79343@nixpkgs.nixlore.dev> <79343.rc402176725@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 11:15:55 +0000
+Message-ID: <79343.rc402235422@nixpkgs.nixlore.dev>
+In-Reply-To: <79343.patch.e275ae1d9398@nixpkgs.nixlore.dev>
+References: <79343@nixpkgs.nixlore.dev> <79343.patch.e275ae1d9398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79343#discussion_r402187614
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79343#discussion_r402235422
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/rgp/default.nix b/pkgs/development/tools/rgp/default.nix
-> @@ -0,0 +1,68 @@
+> @@ -0,0 +1,72 @@
 > [...]
-> +    for prog in RadeonGPUProfiler RadeonDeveloperPanel RadeonDeveloperService RadeonDeveloperServiceCLI; do
-> +      # makeWrapper is needed so that executables are started from the opt
-> +      # directory, where qt.conf is
-> +      makeWrapper \
-> +        $out/opt/rgp/$prog \
-> +        $out/bin/$prog
-> +    done
-> +    runtimeDependencies="$out/opt/rgp $out/opt/rgp/qt"
+> +, libX11
+> +, libxcb
+> +, libXi
+> +, ncurses5
+> +, qtbase
+> +, zlib
+> +}:
+> +with lib;
 
-Nice, `placeholder` is the thing I searched for. I tried it with `$out` but it didn’t work.
+I just now noticed that this `with` isn't necessary at all. Given the previously linked IRC discussion, it should probably be removed. I don't think its important enough to hold off merge even longer though.
