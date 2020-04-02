@@ -1,13 +1,13 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "nckx" <nckx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] util-linux: 2.33.2 -> 2.35.1
-Date: Thu, 02 Apr 2020 17:19:26 +0000
-Message-ID: <82132.rc402479425@nixpkgs.nixlore.dev>
-In-Reply-To: <82132.patch.3ee6d6c6df37@nixpkgs.nixlore.dev>
-References: <82132@nixpkgs.nixlore.dev> <82132.patch.3ee6d6c6df37@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 17:34:06 +0000
+Message-ID: <82132.rc402490373@nixpkgs.nixlore.dev>
+In-Reply-To: <82132.rc402479425@nixpkgs.nixlore.dev>
+References: <82132@nixpkgs.nixlore.dev> <82132.rc402479425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r402479425
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r402490373
+X-GitHub-Login: nckx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > - #define _PATH_LOGIN		"/bin/login"
 > + # define _PATH_LOGIN		"/bin/login"
 
-This looks wrong. Doesn't this turn this into a regular comment instead of a define?
+Maybe in some future C standard, to woo the Python kids :wink:
+
+I don't understand the reason for inserting a random (harmless) space here though.
