@@ -1,27 +1,28 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: SuperTuxKart
-Date: Thu, 02 Apr 2020 16:58:54 +0000
-Message-ID: <84123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextdns: init at 1.7.0
+Date: Thu, 02 Apr 2020 16:58:58 +0000
+Message-ID: <84073.rc402466877@nixpkgs.nixlore.dev>
+In-Reply-To: <84073.patch.cf70c86d072c@nixpkgs.nixlore.dev>
+References: <84073@nixpkgs.nixlore.dev> <84073.patch.cf70c86d072c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84123
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073#discussion_r402466877
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/applications/networking/nextdns/default.nix b/pkgs/applications/networking/nextdns/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, buildGoModule, fetchFromGitHub }:
+> +
+> +buildGoModule rec {
+> +  pname = "nextdns";
+> +  version = "1.4.36";
+> +
+> +  goPackagePath = "github.com/nextdns/nextdns";
+> +
 
-SuperTuxKart is a 3D open-source arcade racer with a variety characters, tracks, and modes to play. It focuses on fun and not on realistic kart physics.
-
-Wikipedia page: https://en.wikipedia.org/wiki/SuperTuxKart
-
-**Metadata**
-
-* homepage URL: https://supertuxkart.net/Main_Page
-* source URL: https://github.com/supertuxkart/stk-code
-* license: GPL v3
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84123
+buildGoModule doesn't use goPackagePath
+```suggestion
+```
