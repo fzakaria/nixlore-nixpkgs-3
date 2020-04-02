@@ -1,17 +1,27 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-town: 7.2.0 -> 7.3.0
-Date: Thu, 02 Apr 2020 07:46:25 +0000
-Message-ID: <84080.r386179486@nixpkgs.nixlore.dev>
-In-Reply-To: <84080@nixpkgs.nixlore.dev>
-References: <84080@nixpkgs.nixlore.dev>
+Subject: Packaging Request: Jitsi Meet Electron
+Date: Thu, 02 Apr 2020 07:47:39 +0000
+Message-ID: <84082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84080#pullrequestreview-386179486
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84082
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Related to #82805
 
-Should a cosmetic change of the code be in a separate commit?
+**Project description**
+
+Jitsi Meet desktop application powered by Electron
+
+**Metadata**
+
+* homepage URL: https://github.com/jitsi/jitsi-meet-electron
+* source URL: https://github.com/jitsi/jitsi-meet-electron
+* license: Apache-2.0
+* platforms: unix, linux, darwin,
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84082
