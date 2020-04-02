@@ -1,35 +1,35 @@
-From: "petersjt014" <petersjt014@users.noreply.github.com>
+From: "Josh Peters" <petersjt014@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] catcli: init at 0.5.13
-Date: Thu, 02 Apr 2020 07:11:55 +0000
-Message-ID: <84078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers-list: add petersjt014
+Date: Thu, 02 Apr 2020 07:11:56 +0000
+Message-ID: <84078.patch.1f5a97bceff8@nixpkgs.nixlore.dev>
+In-Reply-To: <84078@nixpkgs.nixlore.dev>
+References: <84078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078/commits/1f5a97bceff8f1a77f0c42228b81823b3c256d17
 X-GitHub-Login: petersjt014
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It's a neat tool.
-
-###### Things done
-
-Added the package, included tests found and done automatically by the `buildPythonApplication` function. Works with both x86-64 and i686. Aarch64 does not build with pkgsCross for reasons that I'm not sure of yet, but it does build natively.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84078
-base-commit: 0af01aa8d1f5be260c125d2568768ff86c088995
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f0a00b4e39e5..7280e0051415 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5741,6 +5741,12 @@
+     githubId = 5515707;
+     name = "Peter Romfeld";
+   };
++  petersjt014 = {
++    email = "petersjt014@gmail.com";
++    github = "petersjt014";
++    githubId = 29493551;
++    name = "Josh Peters";
++  };
+   peti = {
+     email = "simons@cryp.to";
+     github = "peti";
