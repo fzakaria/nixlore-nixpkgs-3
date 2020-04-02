@@ -1,19 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] session-desktop: init at 1.0.8
-Date: Thu, 02 Apr 2020 17:00:07 +0000
-Message-ID: <83698.r386620359@nixpkgs.nixlore.dev>
-In-Reply-To: <83698@nixpkgs.nixlore.dev>
-References: <83698@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Thu, 02 Apr 2020 17:07:12 +0000
+Message-ID: <84043.c607973528@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83698#pullrequestreview-386620359
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-607973528
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds and starts correctly on NixOS unstable.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+Yeah, it happens if you mix 19.09 and 20.03. For example my GHC is coming from 19.09, while ghcide is built with 20.03
