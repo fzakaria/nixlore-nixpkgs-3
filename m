@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mariadb: update build configuration.
-Date: Thu, 02 Apr 2020 09:06:08 +0000
-Message-ID: <84087.rc402162129@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 09:06:25 +0000
+Message-ID: <84087.rc402162292@nixpkgs.nixlore.dev>
 In-Reply-To: <84087.patch.0296e678cf58@nixpkgs.nixlore.dev>
 References: <84087@nixpkgs.nixlore.dev> <84087.patch.0296e678cf58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087#discussion_r402162129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087#discussion_r402162292
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +   <listitem>
 > +     <para>
 > +       TokuDB plugin has been disabled in <package>mariadb</package> 10.5. It is recommended to switch
+> +       to RocksDB. See also <link xlink:href="https://jira.mariadb.org/browse/MDEV-19780">MDEV-19780</link>.
 
-```suggestion
-       The TokuDB storage engine will be disabled in <package>mariadb</package> 10.5. It is recommended to switch
-```
-Just to make sure we didn't switch to 10.5 yet, but users are aware to switch to RocksDB.
+Maybe link to https://mariadb.com/kb/en/tokudb/ instead.
