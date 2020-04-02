@@ -1,33 +1,47 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-obsidian2: 2.10 -> 2.11
-Date: Thu, 02 Apr 2020 21:35:23 +0000
-Message-ID: <84137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-obsidian2: 2.10 -> 2.11
+Date: Thu, 02 Apr 2020 21:35:24 +0000
+Message-ID: <84137.patch.09ba8e5b5e27@nixpkgs.nixlore.dev>
+In-Reply-To: <84137@nixpkgs.nixlore.dev>
+References: <84137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84137/commits/09ba8e5b5e277abcf793a347d69ee1290f946682
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [2.11](https://github.com/madmaxms/theme-obsidian-2/releases/tag/v2.11)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84137
-base-commit: bf486f784ddd969c03243dba4c93d0e8e861173e
+ pkgs/data/themes/obsidian2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
+index 452ee0f8897d..25d6218e4bfe 100644
+--- a/pkgs/data/themes/obsidian2/default.nix
++++ b/pkgs/data/themes/obsidian2/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "theme-obsidian2";
+-  version = "2.10";
++  version = "2.11";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = "theme-obsidian-2";
+     rev = "v${version}";
+-    sha256 = "123f6hpz0h5xfmas44xa1ci68w8f3lcjj54jpnrqhsww66c9vs0i";
++    sha256 = "0n64cml2h8dw2m2m6j90d515saqapqzjz6xcv4kr544ibv62hn61";
+   };
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Gnome theme, based upon Adwaita-Maia dark skin";
+-    homepage = https://github.com/madmaxms/theme-obsidian-2;
++    homepage = "https://github.com/madmaxms/theme-obsidian-2";
+     license = with licenses; [ gpl3 ];
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
