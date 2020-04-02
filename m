@@ -1,15 +1,33 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
-Date: Thu, 02 Apr 2020 21:26:22 +0000
-Message-ID: <84136.c608098833@nixpkgs.nixlore.dev>
-In-Reply-To: <84136@nixpkgs.nixlore.dev>
-References: <84136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-obsidian2: 2.10 -> 2.11
+Date: Thu, 02 Apr 2020 21:35:23 +0000
+Message-ID: <84137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#issuecomment-608098833
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84137
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mariadbGalera
+###### Motivation for this change
+
+Update to version [2.11](https://github.com/madmaxms/theme-obsidian-2/releases/tag/v2.11)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84137
+base-commit: bf486f784ddd969c03243dba4c93d0e8e861173e
