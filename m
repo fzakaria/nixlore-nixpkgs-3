@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Thu, 02 Apr 2020 17:07:12 +0000
-Message-ID: <84043.c607973528@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkdeveloptool: 1.3 -> unstable-2019-07-01
+Date: Thu, 02 Apr 2020 17:11:43 +0000
+Message-ID: <84034.c607975961@nixpkgs.nixlore.dev>
+In-Reply-To: <84034@nixpkgs.nixlore.dev>
+References: <84034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-607973528
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84034#issuecomment-607975961
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it happens if you mix 19.09 and 20.03. For example my GHC is coming from 19.09, while ghcide is built with 20.03
+@GrahamcOfBorg build rkdeveloptool
