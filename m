@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: mass unmark non-broken packages
-Date: Thu, 02 Apr 2020 00:48:52 +0000
-Message-ID: <84039.c607559761@nixpkgs.nixlore.dev>
-In-Reply-To: <84039@nixpkgs.nixlore.dev>
-References: <84039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Thu, 02 Apr 2020 00:49:02 +0000
+Message-ID: <83630.c607559805@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84039#issuecomment-607559761
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-607559805
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Thanks for putting in the work to do this!
-
-Do you have a script somewhere that  you used to do this?
-
-----------------------------------
-
-This looks good to me, but I'll defer to @peti to actually merge it in.
+I just added a second commit that updates `psc-package` to use this new syntax.
