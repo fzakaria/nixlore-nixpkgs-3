@@ -1,26 +1,34 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: faust
-Date: Thu, 02 Apr 2020 14:18:22 +0000
-Message-ID: <84109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glxinfo: add eglinfo binary
+Date: Thu, 02 Apr 2020 14:27:40 +0000
+Message-ID: <84110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84109
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84110
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Faust a Python implementation of Kafka Streams
+###### Motivation for this change
+XWayland master did not work correctly for OpenGL, during the bug
+discussion upstream asked for the output of eglinfo. Add eglinfo to the
+glxinfo package.
 
-**Metadata**
+###### Things done
 
-* homepage URL: http://faust.readthedocs.io/
-* source URL: https://github.com/robinhood/faust
-* license: BSD3
-* platforms: unix, windows
-
-I tried packaging this but `pypi2nix` was not super helpful and I have never packaged a Python module into nixpkgs, so I am at a bit of a loss :)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84109
+GitHub: https://github.com/NixOS/nixpkgs/pull/84110
+base-commit: 5d9e9258de005b9c429be145abb1bce1906ee8c2
