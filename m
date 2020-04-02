@@ -1,37 +1,35 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bazel: shrink output size / closure
-Date: Thu, 02 Apr 2020 05:59:40 +0000
-Message-ID: <43813.c607638008@nixpkgs.nixlore.dev>
-In-Reply-To: <43813@nixpkgs.nixlore.dev>
-References: <43813@nixpkgs.nixlore.dev>
+Subject: Re: Fully static Haskell executables - overview issue
+Date: Thu, 02 Apr 2020 08:31:32 +0000
+Message-ID: <43795.c607701508@nixpkgs.nixlore.dev>
+In-Reply-To: <43795@nixpkgs.nixlore.dev>
+References: <43795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-607638008
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-607701508
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macOS:
+I tried to build the derivation as suggested [by Will Dietz](https://github.com/NixOS/nixpkgs/pull/37598#issuecomment-375117019) for the target `aarch64-linux`:
+```
+NIX_PATH=nixpkgs=https://github.com/dtzWill/nixpkgs/archive/feature/ghc-cross-musl.tar.gz nix-build '<nixpkgs>' --arg crossSystem '{config="aarch64-linux-musl";}' -A haskell.packages.ghc842.hello
+```
+and got
 
-```
-> du -shc (nix-store -qR /nix/store/mp9jsqihzpb80qajkrqi3vwp6xkhj1j2-bazel-2.1.0)
-1.7G	total
-```
+> checking for setupterm in -lcurses... no
+configure: error: in `/tmp/nix-build-aarch64-linux-musl-ghc-8.4.2.drv-0/ghc-8.4.2/libraries/terminfo/dist-boot/build':
+configure: error: curses library not found, so this package cannot be built
+See `config.log' for more details
+libraries/ghci/ghc.mk:3: libraries/ghci/dist-boot/package-data.mk: No such file or directory
+make[1]: *** [libraries/terminfo/ghc.mk:3: libraries/terminfo/dist-boot/package-data.mk] Error 1
+make: *** [Makefile:123: all] Error 2
+killing process 2301: No such process
+builder for '/nix/store/jsxxibanbzagyjbjp3c2aq15w6dq6lpz-aarch64-linux-musl-ghc-8.4.2.drv' failed with exit code 2
+cannot build derivation '/nix/store/hjhx2iwp4j7h35b6ajspjq5w1klzwqii-hello-1.0.0.2-aarch64-linux-musl.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hjhx2iwp4j7h35b6ajspjq5w1klzwqii-hello-1.0.0.2-aarch64-linux-musl.drv' failed
 
-```
- 11M	/nix/store/c9wjlsjx1xkbljsvk90npmj76phnvch9-binutils-2.31.1
- 20M	/nix/store/42svdgwl6zqyzgsqbfmw9rh7bssyms0a-Libsystem-osx-10.12.6
- 25M	/nix/store/mp9jsqihzpb80qajkrqi3vwp6xkhj1j2-bazel-2.1.0
- 44M	/nix/store/4zlj6xw1bi4048axk5hxkbc3xph0v5hi-java_tools_javac11_darwin-v7.0.zip
- 53M	/nix/store/8lkm3zd71xavhrpskd2iwmw1a8hkhnja-python-2.7.17
- 60M	/nix/store/4m82hrq0xgi67j1wj53sr0bl2c0lf5av-llvm-7.1.0-lib
- 63M	/nix/store/1s66apwyh9ia021xigf19bvjw7krhqxf-python3-3.7.6
- 65M	/nix/store/ry2q6pf7acs19n4vlmh7203qs5237cs8-remote_java_tools_darwin
- 71M	/nix/store/h6kwdhhsc15dg2xc9kin834wiv2zc6vb-clang-6.0.1-lib
- 85M	/nix/store/kal84pakd6g3wl5l7ws125m1al7sc5pv-bazel-deps
-130M	/nix/store/6559s991g16wqhj6kyfa2am0qyy0p09s-llvm-7.1.0
-175M	/nix/store/0fjmxmjsf2d8agqqwwa2ihrr7vrq0czr-gcc-9.2.0
-309M	/nix/store/6hrbn46g3wwjsdgs8nhvn0cyd9d3rzyv-zulu11.2.3-jdk11.0.1
-499M	/nix/store/cr2m6byfa10hlih556ksli7mj3y15i6h-clang-6.0.1
-```
+This basically means [my question](https://github.com/NixOS/nixpkgs/issues/43795#issuecomment-607466064) can be answered yes.
+
+Oh and I just found #37522, which seems to perfectly answer my question as well.
