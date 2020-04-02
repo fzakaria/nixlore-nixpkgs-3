@@ -1,17 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "cgevans" <cgevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-20.03 pkgs.haskellPackages.shellFor missing hoogle
-Date: Thu, 02 Apr 2020 00:53:41 +0000
-Message-ID: <83783.c607560869@nixpkgs.nixlore.dev>
-In-Reply-To: <83783@nixpkgs.nixlore.dev>
-References: <83783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gwyddion: support darwin
+Date: Thu, 02 Apr 2020 00:54:53 +0000
+Message-ID: <83914.rc401993629@nixpkgs.nixlore.dev>
+In-Reply-To: <83914.rc401418437@nixpkgs.nixlore.dev>
+References: <83914@nixpkgs.nixlore.dev> <83914.rc401418437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83783#issuecomment-607560869
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83914#discussion_r401993629
+X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was fixed in `master` in https://github.com/NixOS/nixpkgs/pull/80845, but was never backported to 20.03.
+> diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+> @@ -10,7 +10,7 @@
+>    libxsltSupport ? true, libxslt ? null,
+>    fitsSupport ? true, cfitsio ? null,
+>    zlibSupport ? true, zlib ? null,
+> -  libuniqueSupport ? true, libunique ? null,
+> +  libuniqueSupport ? !stdenv.isDarwin, libunique ? null,
 
-If you (or anyone else) would like to test this and backport it, I'll happily merge it in.
+I was a bit concerned about doing that without testing it myself first on OS X; I've just been able to check this for both libunique and gwyddion, and so added a commit to do this.  I'm not sure if I should create a separate pull request for libunique, however?
