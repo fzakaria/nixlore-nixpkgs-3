@@ -1,27 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Thu, 02 Apr 2020 17:25:54 +0000
-Message-ID: <83301.rc402483898@nixpkgs.nixlore.dev>
-In-Reply-To: <83301.rc402463325@nixpkgs.nixlore.dev>
-References: <83301@nixpkgs.nixlore.dev> <83301.rc402463325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.13.1 -> 0.13.2
+Date: Thu, 02 Apr 2020 18:44:24 +0000
+Message-ID: <83247.merged.1585853064@nixpkgs.nixlore.dev>
+In-Reply-To: <83247@nixpkgs.nixlore.dev>
+References: <83247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r402483898
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83247
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/tuptime/default.nix b/pkgs/tools/system/tuptime/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "0p5v1jp6bl0hjv04q3gh11q6dx9z0x61h6svcbvwp5ni0h1bkz1a";
-> +  };
-> +
-> +  buildInputs = [ python3 ];
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-
-i was wondering about that, seems like most packages quote all paths
+Merged into master as ea8845487e6c65ae4598f314397a04e9ae80ce35.
