@@ -1,15 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.09 -> 1.15
-Date: Thu, 02 Apr 2020 13:48:35 +0000
-Message-ID: <83966.merged.1585835315@nixpkgs.nixlore.dev>
-In-Reply-To: <83966@nixpkgs.nixlore.dev>
-References: <83966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: 1.14 -> 1.14.1
+Date: Thu, 02 Apr 2020 13:51:24 +0000
+Message-ID: <83689.c607859692@nixpkgs.nixlore.dev>
+In-Reply-To: <83689@nixpkgs.nixlore.dev>
+References: <83689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83966
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83689#issuecomment-607859692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23dfabd4846cdfbddeeceed75193cd61cadc4e81.
+> It seems terranix is currently broken - it refers to a non-existing rev, which is why terraform-full fails to build in CI (but the other providers build, and I hope there's no major changes in that minor release).
+> 
+> I can cherry-pick [ff2ea91](https://github.com/NixOS/nixpkgs/commit/ff2ea911b3051e3f2d1b44c3c8c966f5fb9be648) into this PR, but can also retarget to staging - your call.
+> 
+> Obviously, [ff2ea91](https://github.com/NixOS/nixpkgs/commit/ff2ea911b3051e3f2d1b44c3c8c966f5fb9be648) shouldn't go to 20.03, though ;-)
+
+is terranix in nixpkgs?
