@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.14.4 -> 1.14.5
-Date: Thu, 02 Apr 2020 02:54:06 +0000
-Message-ID: <83536.c607592513@nixpkgs.nixlore.dev>
-In-Reply-To: <83536@nixpkgs.nixlore.dev>
-References: <83536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.16.0 -> 2.17.1
+Date: Thu, 02 Apr 2020 03:15:39 +0000
+Message-ID: <83371.merged.1585797339@nixpkgs.nixlore.dev>
+In-Reply-To: <83371@nixpkgs.nixlore.dev>
+References: <83371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83536#issuecomment-607592513
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83371
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sometimes @r-ryantm also creates updates like this automatically, though I don’t think it has done so for buildah so far. Maybe we can enable that somehow by changing the derivation a bit?
+Merged into master as 820cc39ad4dbadb75625b7623534ea09ba5536d8.
