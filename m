@@ -1,16 +1,19 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentx: 2.3.5 -> 2.3.7
-Date: Thu, 02 Apr 2020 19:14:57 +0000
-Message-ID: <84046.c608052642@nixpkgs.nixlore.dev>
-In-Reply-To: <84046@nixpkgs.nixlore.dev>
-References: <84046@nixpkgs.nixlore.dev>
+Subject: Re: `stdenv.isStatic` to check whether we're creating a static build?
+Date: Thu, 02 Apr 2020 19:21:16 +0000
+Message-ID: <83664.c608055680@nixpkgs.nixlore.dev>
+In-Reply-To: <83664@nixpkgs.nixlore.dev>
+References: <83664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84046#issuecomment-608052642
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83664#issuecomment-608055680
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, oops. I checked out your opentx-update branch but didn't look carefully at the version numbers, and was trying to build your commit from last time you updated the package.
-I guess you deleted that branch and I had the old HEAD of it still. I can't find this latest commit. Anyway, if it builds and runs I'm sure it's fine.
+I think you can always pass in some sort of isStatic / buildStatic / enableStatic argument in the package function, of course this requires maintaining it at two places, as the overlay has to know about it as well.
+
+Perhaps it could be useful in certain situations though. In an ideal world all of these packages and their build systems would have uniform `--enable/disable-static` and `--enable/disable-shared` switches. Obviously the tons of overrides in static.nix shows we are a long way off for that.
+
+I'm not sure if I exactly like "isStatic". Probably a better name is `isStaticLibraries` and `isStaticBinaries` for each of the stdenv adapters.
