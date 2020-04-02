@@ -1,27 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
-Date: Thu, 02 Apr 2020 14:21:08 +0000
-Message-ID: <84008.rc402351365@nixpkgs.nixlore.dev>
-In-Reply-To: <84008.rc402339822@nixpkgs.nixlore.dev>
-References: <84008@nixpkgs.nixlore.dev> <84008.rc402339822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: fixes for xorg.conf and use xf86videodummy from xorg
+Date: Thu, 02 Apr 2020 14:25:24 +0000
+Message-ID: <83853.c607878604@nixpkgs.nixlore.dev>
+In-Reply-To: <83853@nixpkgs.nixlore.dev>
+References: <83853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#discussion_r402351365
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83853#issuecomment-607878604
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-> @@ -42,20 +48,28 @@ stdenv.mkDerivation rec {
-> [...]
->        --replace 'EMACS:-emacs' 'EMACS:-${emacs}/bin/emacs' \
->        --replace 'EMACSCLIENT:-emacsclient' 'EMACSCLIENT:-${emacs}/bin/emacsclient'
->    '';
->  
-> -  configureFlags = [ "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions" ];
-> +  configureFlags = [
-> +    "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
-> +    "--mandir=${placeholder "doc"}"
-
-There
+@mjlbach do you have xpra in path on remote machine? I never tried it over ssh, only using locally over socket.
