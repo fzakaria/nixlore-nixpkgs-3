@@ -1,20 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xaver.clang-format init at 1.9.0
-Date: Tue, 31 Mar 2020 20:55:10 +0000
-Message-ID: <83541.r385096820@nixpkgs.nixlore.dev>
-In-Reply-To: <83541@nixpkgs.nixlore.dev>
-References: <83541@nixpkgs.nixlore.dev>
+Subject: Re: riot-desktop crashes when attempting to attach a file on KDE system
+Date: Thu, 02 Apr 2020 20:30:20 +0000
+Message-ID: <83544.c608082832@nixpkgs.nixlore.dev>
+In-Reply-To: <83544@nixpkgs.nixlore.dev>
+References: <83544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83541#pullrequestreview-385096820
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83544#issuecomment-608082832
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also please change the existing commit to:
-```
-vscode-extensions.xaver.clang-format init at 1.9.0
+This is a somewhat common error and it goes undetected because package testers have these gsettings schemas installed on their system. For me, on NixOS, I added this to my `configuration.nix`:
+
+```nix
+    environment.extraSetup = ''
+      ln -s ${pkgs.gsettings-desktop-schemas}/share/gsettings-schemas/${pkgs.gsettings-desktop-schemas.name}/glib-2.0 $out/share
+    '';
 ```
 
-otherwise LGTM
+If you don't use NixOS, try to follow what's explained [here](https://github.com/NixOS/nixpkgs/issues/16285#issuecomment-370205727).
