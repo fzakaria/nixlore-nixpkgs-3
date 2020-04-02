@@ -1,24 +1,17 @@
-From: "kdauler" <kdauler@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: Salus
-Date: Thu, 02 Apr 2020 20:26:24 +0000
-Message-ID: <84132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: quoted urls for RFC45, only the rebuilds
+Date: Thu, 02 Apr 2020 20:28:01 +0000
+Message-ID: <84130.c608082363@nixpkgs.nixlore.dev>
+In-Reply-To: <84130@nixpkgs.nixlore.dev>
+References: <84130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84132
-X-GitHub-Login: kdauler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84130#issuecomment-608082363
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Coinbase's Salus is a security scanner coordinator used to detect security vulnerabilities in Ruby, Go, Node, and Python. 
+I also rolled a small fix for the buggy edge case that I mentioned @infinisi found with his script.
 
-**Metadata**
-
-* homepage URL: https://salusscanner.org/
-* source URL: https://github.com/coinbase/salus
-* license: Apache 2.0
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84132
+The package seems to be marked as broken however, so I dunno.
