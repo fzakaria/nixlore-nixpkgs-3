@@ -1,31 +1,59 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] pythonPackages.deeplabcut: init at 2.1.6
-Date: Thu, 02 Apr 2020 00:51:59 +0000
-Message-ID: <61253.rc401992722@nixpkgs.nixlore.dev>
-In-Reply-To: <61253.patch.12c781be3ea5@nixpkgs.nixlore.dev>
-References: <61253@nixpkgs.nixlore.dev> <61253.patch.12c781be3ea5@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 01:20:33 +0000
+Message-ID: <61253.rc402000220@nixpkgs.nixlore.dev>
+In-Reply-To: <61253.rc401310715@nixpkgs.nixlore.dev>
+References: <61253@nixpkgs.nixlore.dev> <61253.rc401310715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r401992722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61253#discussion_r402000220
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/intel-openmp/default.nix b/pkgs/development/python-modules/intel-openmp/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/applications/science/machine-learning/deeplabcut/default.nix b/pkgs/applications/science/machine-learning/deeplabcut/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    numpy
-> +  ];
-> +
-> +  meta = {
-> +    homepage = "https://software.intel.com/en-us/articles/empowering-science-with-high-performance-python";
-> +    description = "Intel OpenMP Runtime Library";
-> +    platforms = ["x86_64-linux" "i686-linux" "armv7l-linux" "aarch64-linux"];
+> +  opencv3Ffmpeg = opencv3.override {enableFfmpeg = true;};
+> +        
+> +  pythonOverrides = python-self: python-super: {
+> +    # openblas does not work https://github.com/AlexEMG/DeepLabCut/issues/637#issuecomment-606893058
+> +    numpy = python-super.numpy.override { blas = mkl; };
+> +    # imgaug test stalls...
+> +    imgaug = python-super.imgaug.overrideAttrs (old:{
+> +      doInstallCheck = false;
 
-This doesn't make sense if you only fetch manylinux1_x86_64 wheel.
-```suggestion
-    platforms = [ "x86_64-linux" ];
+I can't reproduce the issue:
+```nix
+with import <nixpkgs> { overlays = []; config = {}; };
+
+let
+   pythonOverrides = python-self: python-super: {
+     # openblas does not work https://github.com/AlexEMG/DeepLabCut/issues/637#issuecomment-606893058
+     numpy = python-super.numpy.override { blas = mkl; };
+
+     # imgaug test stalls...
+     imgaug = python-super.imgaug.overrideAttrs (old:{
+name = "imgaug-that-doesnt-stall";
+     #  doInstallCheck = false;
+     });
+
+     opencv3 = python-super.toPythonModule (opencv3.override {
+       enablePython = true;
+       enableFfmpeg = true;
+       pythonPackages = python-self;
+     });
+   };
+
+   python = python3.override {
+     packageOverrides = pythonOverrides;
+   };
+   py = python.pkgs;
+ in
+py.imgaug
 ```
-see e.g. https://github.com/NixOS/nixpkgs/blob/006da38a3b5dfcdf410ad3a7ebfba638ff81d43b/pkgs/development/python-modules/dotnetcore2/default.nix
+```
+ % NIXPKGS_ALLOW_UNFREE=1 nix-build /tmp/test.nix -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/a42fbd6210dca824ed8cf6c0f2911c4964f35c4b.tar.gz
+/nix/store/nwbw3bahv4yzsqx1hdyzbdbarsg6fw90-imgaug-that-doesnt-stall
+```
