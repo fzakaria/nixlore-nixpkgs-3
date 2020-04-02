@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
-Date: Thu, 02 Apr 2020 09:37:43 +0000
-Message-ID: <84008.rc402181592@nixpkgs.nixlore.dev>
-In-Reply-To: <84008.patch.b6f6fd8d00cb@nixpkgs.nixlore.dev>
-References: <84008@nixpkgs.nixlore.dev> <84008.patch.b6f6fd8d00cb@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 09:44:39 +0000
+Message-ID: <84008.rc402185873@nixpkgs.nixlore.dev>
+In-Reply-To: <84008.rc402181592@nixpkgs.nixlore.dev>
+References: <84008@nixpkgs.nixlore.dev> <84008.rc402181592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#discussion_r402181592
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#discussion_r402185873
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , which, dtach, openssl, bash, gdb, man
 > +, withDocs ? true
 
-How about having a different output for docs instead of disabling it?
+I'm afraid I don't know what that means/how to do it ^_^
