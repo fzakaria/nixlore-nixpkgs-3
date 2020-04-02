@@ -1,20 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why does `location.provider` exist?
-Date: Thu, 02 Apr 2020 08:48:34 +0000
-Message-ID: <84013.c607710492@nixpkgs.nixlore.dev>
-In-Reply-To: <84013@nixpkgs.nixlore.dev>
-References: <84013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.09 -> 1.15
+Date: Thu, 02 Apr 2020 08:48:35 +0000
+Message-ID: <83966.r386223994@nixpkgs.nixlore.dev>
+In-Reply-To: <83966@nixpkgs.nixlore.dev>
+References: <83966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84013#issuecomment-607710492
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83966#pullrequestreview-386223994
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could be re-written as:
-```nix
- providerString = if !services.geoclue2.enable
-   then "${toString lcfg.latitude}:${toString lcfg.longitude}" 
-   else "geoclue2";
-```
+Approved.
+
+The diff looks fine
+The program works
+
+(darwin failure is known)
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
