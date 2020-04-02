@@ -1,34 +1,29 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrfs autoScrub: don't fail when scrub finishes successfully
-Date: Thu, 02 Apr 2020 21:03:49 +0000
-Message-ID: <84135.patch.55d16d533446@nixpkgs.nixlore.dev>
-In-Reply-To: <84135@nixpkgs.nixlore.dev>
-References: <84135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Support removing python from zfs/grub closure
+Date: Thu, 02 Apr 2020 21:04:13 +0000
+Message-ID: <84129.rc402595827@nixpkgs.nixlore.dev>
+In-Reply-To: <84129.patch.12c1fdda091a@nixpkgs.nixlore.dev>
+References: <84129@nixpkgs.nixlore.dev> <84129.patch.12c1fdda091a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84135/commits/55d16d533446a815c5d266b72ff84bc97300fddc
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84129#discussion_r402595827
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/btrfs.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16918,7 +16918,7 @@ in
+>  
+>      zenpower = callPackage ../os-specific/linux/zenpower { };
+>  
+> -    inherit (callPackage ../os-specific/linux/zfs {
+> +    inherit (callPackages ../os-specific/linux/zfs {
 
-diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-index f64493e1a3c7..c0ff28039b16 100644
---- a/nixos/modules/tasks/filesystems/btrfs.nix
-+++ b/nixos/modules/tasks/filesystems/btrfs.nix
-@@ -128,7 +128,10 @@ in
-             Nice = 19;
-             IOSchedulingClass = "idle";
-             ExecStart = "${pkgs.btrfs-progs}/bin/btrfs scrub start -B ${fs}";
--            ExecStop  = "${pkgs.btrfs-progs}/bin/btrfs scrub cancel ${fs}";
-+            # if the service is stopped before scrub end, cancel it
-+            ExecStop  = pkgs.writeShellScript "btrfs-scrub-maybe-cancel" ''
-+              (${pkgs.btrfs-progs}/bin/btrfs scrub status ${fs} | ${pkgs.gnugrep}/bin/grep finished) || ${pkgs.btrfs-progs}/bin/btrfs scrub cancel ${fs}
-+            '';
-           };
-         };
-       in listToAttrs (map scrubService cfgScrub.fileSystems);
+unrelated to PR, but what's the difference between callPackage and callPackages
+
+I could only find https://github.com/NixOS/nixpkgs/issues/36354 and what's in the source:
+```
+callPackages = lib.callPackagesWith splicedPackagesWithXorg;
+```
+but that still doesn't explain what's going on.
