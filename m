@@ -1,37 +1,34 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fava: 1.13 -> 1.14
-Date: Thu, 02 Apr 2020 11:36:15 +0000
-Message-ID: <84100.patch.79744be8da32@nixpkgs.nixlore.dev>
-In-Reply-To: <84100@nixpkgs.nixlore.dev>
-References: <84100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: install desktop items
+Date: Thu, 02 Apr 2020 11:42:50 +0000
+Message-ID: <84101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84100/commits/79744be8da32ce4d9b8ba9e11cd682671e1148c8
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84101
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/office/fava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+These have been available for a while it seems.
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index d62c6c0e4cc8..2770b6917ce4 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -5,11 +5,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "fava";
--  version = "1.13";
-+  version = "1.14";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1pjfa5xb2imhcf7q037h8g0bp9nrnj1xyblgqphnjnz6hbr58a59";
-+    sha256 = "181ypq2p7aaq2b76s55hxxbm1hykzf45mjjgm500h4dsaa167dqy";
-   };
- 
-   checkInputs = [ python3.pkgs.pytest ];
+###### Motivation for this change
+cc @timokau
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84101
+base-commit: 35359bb3e35b13ec7106372bcb77be0075b98725
