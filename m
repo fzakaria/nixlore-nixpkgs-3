@@ -1,23 +1,19 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
-Date: Thu, 02 Apr 2020 08:19:48 +0000
-Message-ID: <84008.c607695308@nixpkgs.nixlore.dev>
-In-Reply-To: <84008@nixpkgs.nixlore.dev>
-References: <84008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: mass unmark non-broken packages
+Date: Thu, 02 Apr 2020 08:20:35 +0000
+Message-ID: <84039.c607695722@nixpkgs.nixlore.dev>
+In-Reply-To: <84039@nixpkgs.nixlore.dev>
+References: <84039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#issuecomment-607695308
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84039#issuecomment-607695722
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe the standard way of doing optional dependencies is to make them optional in the attrs (so `? null`).
+> Do you have a script somewhere that  you used to do this?
 
-I can do that for `ruby`, but `emacs` for some reason, AFAIK, is needed for the tests, even if you skip the emacs tests and even if it's compiled without emacs, so we can't make it null.
-
-Do you see a way around that?
-
->  For `with-docs` i think using `withDocs` would be more canonical?
-
-Absolutely. Will fix that.
+Not really.  It was pretty ad-hoc and involved building every haskell
+package one at a time in a loop over several days, so I wouldn't
+recommend what I did as a general approach.
