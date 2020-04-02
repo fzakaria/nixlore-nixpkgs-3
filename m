@@ -1,35 +1,29 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document how to enable serial console tty
-Date: Thu, 02 Apr 2020 13:18:27 +0000
-Message-ID: <84105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] findomain: 1.4.2 -> 1.4.5
+Date: Thu, 02 Apr 2020 13:24:01 +0000
+Message-ID: <84106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84105
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84106
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to enable serial console tty in NixOS on a server, so i can still use the terminal even when i messed up the networking config. Sadly, it was not documented in the NixOS Manual how to do it.
+###### Things done
 
-So please add documentation for that to NixOS manual.
-
-I found some hints in descriptions of options like `systemd.services.<name>.enable`:
-
->Note that `enable=true` does not make a unit start by default at boot; if you want that, see wantedBy.
-
-and `systemd.services.<name>.wantedBy`:
->Units that want (i.e. depend on) this unit. The standard way to make a unit start by default at boot is to set this option to `[ "multi-user.target" ]`.
-
-So the needed configuration looks like this:
-```
-  # start tty0 on serial console
-  systemd.services."serial-getty@ttyS0" = {
-    enable = true;
-    wantedBy = [ "getty.target" ]; # to start at boot
-    serviceConfig.Restart = "always"; # restart when session is closed
-  };
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84105
+GitHub: https://github.com/NixOS/nixpkgs/pull/84106
+base-commit: 46d919f5788fec426ed7ea029e5566a696ce4794
