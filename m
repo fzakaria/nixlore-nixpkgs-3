@@ -1,19 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Thu, 02 Apr 2020 19:24:04 +0000
-Message-ID: <84072.c608057032@nixpkgs.nixlore.dev>
-In-Reply-To: <84072@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_reason:_3.5.4_=E2=86=92_3.6.0?=
+Date: Thu, 02 Apr 2020 19:29:40 +0000
+Message-ID: <84127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-608057032
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84127
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is the memory consumptions for this build still reasonable?
-> 
-> What is "reasonable"? I wouldn't have noticed unless it had been more than a few GB, you'd need to re-measure for an accurate figure (adding the `--with-lto` configure flag is the only change required).
+###### Motivation for this change
 
-I would say if it is still build-able on a machine with 4GB it should be fine.
+Compatibility with OCaml 4.10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84127
+base-commit: 947d81c8e68eeeb68e4c26181670b0415b8c3876
