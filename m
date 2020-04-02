@@ -1,27 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: nixos/vagrant-virtualbox-image: init
-Date: Wed, 01 Apr 2020 12:35:24 +0000
-Message-ID: <76071.rc401580102@nixpkgs.nixlore.dev>
-In-Reply-To: <76071.rc401427732@nixpkgs.nixlore.dev>
-References: <76071@nixpkgs.nixlore.dev> <76071.rc401427732@nixpkgs.nixlore.dev>
+Subject: Re: acme: "Selected IO plugins do not cover the following components: account_reg." (with fix)
+Date: Thu, 02 Apr 2020 12:34:45 +0000
+Message-ID: <76270.c607818640@nixpkgs.nixlore.dev>
+In-Reply-To: <76270@nixpkgs.nixlore.dev>
+References: <76270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76071#discussion_r401580102
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76270#issuecomment-607818640
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vagrant-virtualbox-image.nix b/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +      # 3. add the exported VM files
-> +      tar xvf ${config.system.build.virtualBoxOVA}/*.ova
-> +
-> +      # 4. move the ovf to the fixed location
-> +      mv *.ovf box.ovf
-> +
-> +      # TODO: fix the checksum file instead of removing it
-
-I haven't looked into it, which is why it was easier to remove :)
+It would be good to have an ability *not* to modify custom plugin list when something like this happens. Maybe add a new `additionalPlugins` option, or providing the "default" list of plugins somewhere...
