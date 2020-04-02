@@ -1,16 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: 14.2.7 -> 14.2.8
-Date: Thu, 02 Apr 2020 19:22:17 +0000
-Message-ID: <83749.c608056156@nixpkgs.nixlore.dev>
-In-Reply-To: <83749@nixpkgs.nixlore.dev>
-References: <83749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.jupyter_core: fix search path
+Date: Thu, 02 Apr 2020 19:25:36 +0000
+Message-ID: <83619.rc402557731@nixpkgs.nixlore.dev>
+In-Reply-To: <83619.rc402086089@nixpkgs.nixlore.dev>
+References: <83619@nixpkgs.nixlore.dev> <83619.rc402086089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83749#issuecomment-608056156
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83619#discussion_r402557731
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to poke the tests for the new pg must be powers of two-warning.
-Looks like this might be our last master-version of 14.x, Octopus is out.
+> diff --git a/pkgs/development/python-modules/jupyter_core/fix-search-path.patch b/pkgs/development/python-modules/jupyter_core/fix-search-path.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- a/jupyter_core/command.py
+> ++++ b/jupyter_core/command.py
+> +@@ -166,7 +166,7 @@ def _path_with_self():
+> +     else:
+> +         path_list.append(bindir)
+> + 
+> +-    scripts = [sys.argv[0]]
+> ++    scripts = [sys.argv[0],sys.executable]
+
+I'm not too sure on how the those are actually evaluated, but `sys.argv[0]` doesn't point to `sys.executable` since I had to make this in the first place.
+
+The actual python script in the `python-env` is a wrapper that calls the python interpreter, so that's probably why `sys.argv[0]` evaluates to the interpreter while `sys.executable` refers to the script that started it.
+
+I'll be able to get some output to illustrate this tomorrow.
