@@ -1,40 +1,36 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mariadb: add zstd compression
-Date: Thu, 02 Apr 2020 08:24:13 +0000
-Message-ID: <84087.patch.24357432cdac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mariadb: fix deps build
+Date: Thu, 02 Apr 2020 08:24:14 +0000
+Message-ID: <84087.patch.5abc729dd6f7@nixpkgs.nixlore.dev>
 In-Reply-To: <84087@nixpkgs.nixlore.dev>
 References: <84087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087/commits/24357432cdac1ab22f3d5e1f6021c50bcba3ac6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087/commits/5abc729dd6f70f71efc499541dbb8b9c334ef722
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mariadb/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index c0d4cc101972..b2274a457aee 100644
+index b2274a457aee..9c23da852f5b 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, makeWrapper, ncurses, zlib, xz, lzo, lz4, bzip2, snappy
-+{ stdenv, fetchurl, fetchFromGitHub, cmake, pkgconfig, makeWrapper, ncurses
- , libiconv, openssl, pcre, boost, judy, bison, libxml2, libkrb5, linux-pam, curl
- , libaio, libevent, jemalloc450, jemalloc, cracklib, systemd, perl
-+, bzip2, lz4, lzo, snappy, xz, zlib, zstd
- , fixDarwinDylibNames, cctools, CoreServices, less
- , numactl # NUMA Support
- , withStorageMroonga ? true, kytea, msgpack, zeromq
-@@ -144,7 +145,7 @@ server = stdenv.mkDerivation (common // {
-   nativeBuildInputs = common.nativeBuildInputs ++ [ bison ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
+@@ -142,11 +142,11 @@ server = stdenv.mkDerivation (common // {
+ 
+   outputs = [ "out" "man" ];
+ 
+-  nativeBuildInputs = common.nativeBuildInputs ++ [ bison ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
++  nativeBuildInputs = common.nativeBuildInputs ++ [ bison boost.dev ] ++ optional (!stdenv.hostPlatform.isDarwin) makeWrapper;
  
    buildInputs = common.buildInputs ++ [
--    xz lzo lz4 bzip2 snappy
-+    bzip2 lz4 lzo snappy xz zstd
-     libxml2 boost judy libevent cracklib
+     bzip2 lz4 lzo snappy xz zstd
+-    libxml2 boost judy libevent cracklib
++    libxml2 judy libevent cracklib
    ] ++ optional (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch32) numactl
      ++ optionals withStorageMroonga [ kytea msgpack zeromq ]
+     ++ optional stdenv.hostPlatform.isLinux linux-pam
