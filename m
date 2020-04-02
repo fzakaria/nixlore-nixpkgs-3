@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Add Mastodon package and module
-Date: Thu, 02 Apr 2020 09:06:44 +0000
-Message-ID: <78810.c607719773@nixpkgs.nixlore.dev>
-In-Reply-To: <78810@nixpkgs.nixlore.dev>
-References: <78810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onesixtyone: init at unstable-2019-12-26
+Date: Thu, 02 Apr 2020 12:38:24 +0000
+Message-ID: <78609.merged.1585831104@nixpkgs.nixlore.dev>
+In-Reply-To: <78609@nixpkgs.nixlore.dev>
+References: <78609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-607719773
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78609
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also running this PR on https://social.erictapen.name/ and it works fine!
+Merged into master as 5b806fe5691a55794418a7e4919d6517520f889b.
