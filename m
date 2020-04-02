@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rgp: init at 1.7.0.29
-Date: Thu, 02 Apr 2020 09:31:09 +0000
-Message-ID: <79343.rc402177701@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 09:47:39 +0000
+Message-ID: <79343.rc402187614@nixpkgs.nixlore.dev>
 In-Reply-To: <79343.rc402176725@nixpkgs.nixlore.dev>
 References: <79343@nixpkgs.nixlore.dev> <79343.rc402176725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79343#discussion_r402177701
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79343#discussion_r402187614
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    done
 > +    runtimeDependencies="$out/opt/rgp $out/opt/rgp/qt"
 
-I think you could do it even in nix:
-
-```
-runtimeDependencies = [
-  "${placeholder "out"}/opt/rgp"
-  "${placeholder "out"}/opt/rgp/qt"
-];
+Nice, `placeholder` is the thing I searched for. I tried it with `$out` but it didn’t work.
