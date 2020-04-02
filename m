@@ -1,32 +1,50 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.cvxpy: add explicit numpy/scipy dependencies
-Date: Thu, 02 Apr 2020 16:09:17 +0000
-Message-ID: <84120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.cvxpy: explicit numpy/scipy
+Date: Thu, 02 Apr 2020 16:09:18 +0000
+Message-ID: <84120.patch.53b803ed95b6@nixpkgs.nixlore.dev>
+In-Reply-To: <84120@nixpkgs.nixlore.dev>
+References: <84120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84120/commits/53b803ed95b6d24fb71f73122cdf5a66676e994b
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add explicit ``numpy/scipy`` dependencies, based on https://www.cvxpy.org/install/#install-from-source.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`. **Says NO DIFF**.
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Make numpy/scipy dependencies explicit, based on conda install
+instructions for cvxpy.
+Slight formatting fix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84120
-base-commit: 044dfab5a4b8b449ec51d5af33549f673936ee22
+ pkgs/development/python-modules/cvxpy/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
+index 2a77f45217a0..ccb51b059d6a 100644
+--- a/pkgs/development/python-modules/cvxpy/default.nix
++++ b/pkgs/development/python-modules/cvxpy/default.nix
+@@ -29,7 +29,9 @@ buildPythonPackage rec {
+     cvxopt
+     ecos
+     multiprocess
++    numpy
+     osqp
++    scipy
+     scs
+     six
+   ];
+@@ -39,11 +41,11 @@ buildPythonPackage rec {
+     nosetests
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     description = "A domain-specific language for modeling convex optimization problems in Python.";
+     homepage = "https://www.cvxpy.org/";
+     downloadPage = "https://github.com/cvxgrp/cvxpy/";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ drewrisinger ];
++    license = licenses.asl20;
++    maintainers = with maintainers; [ drewrisinger ];
+   };
+ }
