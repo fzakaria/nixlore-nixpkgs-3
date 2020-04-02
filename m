@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-adfs: 1.21.2 -> 1.24.3
-Date: Thu, 02 Apr 2020 00:21:30 +0000
-Message-ID: <84058.r386034868@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 00:21:34 +0000
+Message-ID: <84058.c607553018@nixpkgs.nixlore.dev>
 In-Reply-To: <84058@nixpkgs.nixlore.dev>
 References: <84058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84058#pullrequestreview-386034868
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84058#issuecomment-607553018
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ohhh . . . I was pushing with HTTPS, and providing my username:password, but because I have 2FA on my github account that doesn't work; it would've worked if I had used `git@github.com:r-ryantm`!
 
-LGTM
-
-darwin failure unrelated to PR, but dependency https://github.com/NixOS/nixpkgs/pull/83931/checks?check_run_id=552538718
-```
-https://github.com/NixOS/nixpkgs/pull/84058
-2 package built:
-aws-adfs python38Packages.aws-adfs
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Makes sense now.
