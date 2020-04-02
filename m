@@ -1,19 +1,27 @@
-From: "rizary" <andika.riyan@gmail.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpks-fmt all of the things
-Date: Thu, 02 Apr 2020 15:04:02 +0000
-Message-ID: <84113.patch.f5d7b025e3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <84113@nixpkgs.nixlore.dev>
-References: <84113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] nixos/moinmoin: fix maintainer reference
+Date: Thu, 02 Apr 2020 15:09:23 +0000
+Message-ID: <84114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84113/commits/f5d7b025e3e52f9be222909dab7a79418efef955
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84114
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Backport of #84103.
+
+----
+
+Due to a race condition in PR review the moinmoin module refers to my IRC nick which is not what is in maintainers.nix. cc @Infinisil
+
+##### Motivation for this change
+```
+02:31 <infinisil> > :p nixos.config.meta.maintainers
+02:31 <nix-build> undefined variable 'b42' at /var/lib/nixbot/nixpkgs/master/repo/nixos/modules/services/web-apps/moinmoin.nix:302:46
+```
 
 ---
-[nixlore: this commit changes 11055 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f5d7b025e3e52f9be222909dab7a79418efef955.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/84114
+base-commit: c9f15e246e4f7df93d8695c14498c2cabe6336b6
