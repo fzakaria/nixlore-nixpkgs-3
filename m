@@ -1,15 +1,35 @@
-From: "petersjt014" <petersjt014@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catcli: init at 0.5.13
-Date: Thu, 02 Apr 2020 08:22:53 +0000
-Message-ID: <84078.c607696872@nixpkgs.nixlore.dev>
-In-Reply-To: <84078@nixpkgs.nixlore.dev>
-References: <84078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mariadb: update build configuration.
+Date: Thu, 02 Apr 2020 08:24:10 +0000
+Message-ID: <84087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078#issuecomment-607696872
-X-GitHub-Login: petersjt014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84087
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had to undo/redo the commit to split adding the package and myself as a maintainer into separate commits.
+###### Motivation for this change
+In release-notes marked deprecated TokuDB plugin.
+Added options withStorageRocks and withStorageToku. It is necessary to be able to build MariaDB with jemalloc 5 library. For this, we need to disable TokuDB plugin.
+Added zstd compression.
+
+cc @flokli @aanderse @Mic92
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84087
+base-commit: 49859351eac79b16dce4b21c6ebb824314fa5c2d
