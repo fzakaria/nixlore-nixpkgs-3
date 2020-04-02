@@ -1,15 +1,19 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-adfs: 1.21.2 -> 1.24.3
-Date: Thu, 02 Apr 2020 00:16:58 +0000
-Message-ID: <83931.closed.1585786618@nixpkgs.nixlore.dev>
-In-Reply-To: <83931@nixpkgs.nixlore.dev>
-References: <83931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: Switch from gnome3.maintainers to lib.teams.gnome
+Date: Thu, 02 Apr 2020 00:17:28 +0000
+Message-ID: <83975.r386033559@nixpkgs.nixlore.dev>
+In-Reply-To: <83975@nixpkgs.nixlore.dev>
+References: <83975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83931
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83975#pullrequestreview-386033559
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I have a PR for nixos coming.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
