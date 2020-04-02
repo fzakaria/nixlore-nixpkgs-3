@@ -1,13 +1,13 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Thu, 02 Apr 2020 11:25:09 +0000
-Message-ID: <83301.rc402240059@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 11:27:25 +0000
+Message-ID: <83301.rc402241163@nixpkgs.nixlore.dev>
 In-Reply-To: <83301.rc402236990@nixpkgs.nixlore.dev>
 References: <83301@nixpkgs.nixlore.dev> <83301.rc402236990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r402240059
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r402241163
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    timer = {
 > +      enable = mkOption {
 
-that defaults to `false`, this option should be `true` by default
+Gosh ignore me... too early 😳
