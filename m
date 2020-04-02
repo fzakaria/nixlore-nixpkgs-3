@@ -1,19 +1,37 @@
-From: "gnprice" <gnprice@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Thu, 02 Apr 2020 07:23:53 +0000
-Message-ID: <84072.c607669558@nixpkgs.nixlore.dev>
-In-Reply-To: <84072@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-town: 7.2.0 -> 7.3.0
+Date: Thu, 02 Apr 2020 07:27:00 +0000
+Message-ID: <84080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-607669558
-X-GitHub-Login: gnprice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84080
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How much does does it take to build python with and without?
+###### Motivation for this change
+just going through r-ryantm logs
 
-On my desktop, building `python3` with these changes takes 295s (4m55s). On master (at commit 199276815), it takes 101s (1m41s).
+###### Things done
 
-That's with significant parallelism available, and so the majority of the additional wall-clock time is for running the profiling task, which runs without parallelism; that step contributed 133s (2m13s).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/84080
+1 package built:
+git-town
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84080
+base-commit: f75c11cfdfff3448623250e151cb47df70d4f224
