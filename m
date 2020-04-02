@@ -1,19 +1,25 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant/ha-ffmpeg: try to use ffmpeg from PATH
-Date: Thu, 02 Apr 2020 22:36:31 +0000
-Message-ID: <84140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Support removing python from zfs/grub closure
+Date: Thu, 02 Apr 2020 22:37:54 +0000
+Message-ID: <84129.rc402636115@nixpkgs.nixlore.dev>
+In-Reply-To: <84129.rc402595827@nixpkgs.nixlore.dev>
+References: <84129@nixpkgs.nixlore.dev> <84129.rc402595827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84140
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84129#discussion_r402636115
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Home assistant's ONVIF integration uses ha-ffmpeg to run ffmpeg. It fails to find ffmpeg.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16918,7 +16918,7 @@ in
+>  
+>      zenpower = callPackage ../os-specific/linux/zenpower { };
+>  
+> -    inherit (callPackage ../os-specific/linux/zfs {
+> +    inherit (callPackages ../os-specific/linux/zfs {
 
-It seems like we need to patch ha-ffmpeg to access `${pkgs.ffmpeg}/bin/ffmpeg` instead.
+ah, that makes sense. I feel like this should be documented somewhere more formally.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84140
+Thank you for the explanation.
