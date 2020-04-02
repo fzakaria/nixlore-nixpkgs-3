@@ -1,37 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] borgbackup: fix syntax
-Date: Thu, 02 Apr 2020 11:45:41 +0000
-Message-ID: <84102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgbackup: fix syntax
+Date: Thu, 02 Apr 2020 11:45:42 +0000
+Message-ID: <84102.patch.e859cdaa0009@nixpkgs.nixlore.dev>
+In-Reply-To: <84102@nixpkgs.nixlore.dev>
+References: <84102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84102/commits/e859cdaa0009c298638191493c49befd9074c468
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 The '' is interpreted as the end of the literal example, breaking
 evaluation.
 
 Follow-up to https://github.com/NixOS/nixpkgs/pull/83529.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84102
-base-commit: 35359bb3e35b13ec7106372bcb77be0075b98725
+ nixos/modules/services/backup/borgbackup.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 599a2cf7f20d..be661b201f0d 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -216,7 +216,7 @@ in {
+         };
+       }
+       { # Root backing each day up to a remote backup server. We assume that you have
+-        #   * created a password less key: ssh-keygen -N '' -t ed25519 -f /path/to/ssh_key
++        #   * created a password less key: ssh-keygen -N "" -t ed25519 -f /path/to/ssh_key
+         #     best practices are: use -t ed25519, /path/to = /run/keys
+         #   * the passphrase is in the file /run/keys/borgbackup_passphrase
+         #   * you have initialized the repository manually
