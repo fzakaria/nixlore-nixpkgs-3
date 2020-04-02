@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
-Date: Thu, 02 Apr 2020 11:20:08 +0000
-Message-ID: <83301.r386329865@nixpkgs.nixlore.dev>
-In-Reply-To: <83301@nixpkgs.nixlore.dev>
-References: <83301@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 11:25:09 +0000
+Message-ID: <83301.rc402240059@nixpkgs.nixlore.dev>
+In-Reply-To: <83301.rc402236990@nixpkgs.nixlore.dev>
+References: <83301@nixpkgs.nixlore.dev> <83301.rc402236990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#pullrequestreview-386329865
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r402240059
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +in {
+> +
+> +  options.services.tuptime = {
+> +
+> +    enable = mkEnableOption "the total uptime service";
+> +
+> +    timer = {
+> +      enable = mkOption {
 
-@flokli @arianvp any suggestions on the `systemd` services and timers?
+that defaults to `false`, this option should be `true` by default
