@@ -1,17 +1,17 @@
-From: "strumtrar" <strumtrar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcom: init at 2019.01.0
-Date: Wed, 01 Apr 2020 12:36:44 +0000
-Message-ID: <77500.r385540964@nixpkgs.nixlore.dev>
-In-Reply-To: <77500@nixpkgs.nixlore.dev>
-References: <77500@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 80: openssl-1.1.1d: 1 advisory
+Date: Thu, 02 Apr 2020 08:03:56 +0000
+Message-ID: <77267.c607687515@nixpkgs.nixlore.dev>
+In-Reply-To: <77267@nixpkgs.nixlore.dev>
+References: <77267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77500#pullrequestreview-385540964
-X-GitHub-Login: strumtrar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77267#issuecomment-607687515
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: strumtrar <strumtrar@users.noreply.github.com>
+Opened PRs to backport the fix for CVE-2019-1551 to master and 20.03 (staging):
+https://github.com/NixOS/nixpkgs/pull/84083
+https://github.com/NixOS/nixpkgs/pull/84084
