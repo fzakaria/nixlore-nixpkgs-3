@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2,libxslt: fix pythonSupport=false override
-Date: Thu, 02 Apr 2020 14:12:08 +0000
-Message-ID: <83737.c607870940@nixpkgs.nixlore.dev>
-In-Reply-To: <83737@nixpkgs.nixlore.dev>
-References: <83737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
+Date: Thu, 02 Apr 2020 14:21:08 +0000
+Message-ID: <84008.rc402351365@nixpkgs.nixlore.dev>
+In-Reply-To: <84008.rc402339822@nixpkgs.nixlore.dev>
+References: <84008@nixpkgs.nixlore.dev> <84008.rc402339822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83737#issuecomment-607870940
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#discussion_r402351365
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnprice Regarding the links to the issues: GitHub saves correspondence between commits on repo branches and merged pull requests. This information is stored in commit messages unless pull request is merged via "Rebase and merge", then GitHub only tracks the correspondence internally, but you can still access it via the GitHub web interface. Adding links manually creates unnecessary notification noise in the issues, so I prefer to avoid that.
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -42,20 +48,28 @@ stdenv.mkDerivation rec {
+> [...]
+>        --replace 'EMACS:-emacs' 'EMACS:-${emacs}/bin/emacs' \
+>        --replace 'EMACSCLIENT:-emacsclient' 'EMACSCLIENT:-${emacs}/bin/emacsclient'
+>    '';
+>  
+> -  configureFlags = [ "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions" ];
+> +  configureFlags = [
+> +    "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
+> +    "--mandir=${placeholder "doc"}"
+
+There
