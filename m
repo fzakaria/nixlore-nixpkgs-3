@@ -1,29 +1,16 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Thu, 02 Apr 2020 01:27:16 +0000
-Message-ID: <83336.rc402001935@nixpkgs.nixlore.dev>
-In-Reply-To: <83336.patch.677618682a1a@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev> <83336.patch.677618682a1a@nixpkgs.nixlore.dev>
+Date: Thu, 02 Apr 2020 01:47:43 +0000
+Message-ID: <83336.c607574552@nixpkgs.nixlore.dev>
+In-Reply-To: <83336@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r402001935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#issuecomment-607574552
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  name = "fitnesstrax";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "luminescent-dreams";
-> +    repo = "fitnesstrax";
-> +    rev = "fitnesstrax-0.1.0";
-
-```suggestion
-    rev = "${pname}-${version}";
-```
+I noticed something up with your deps, which I actually fixed for you https://github.com/NixOS/nixpkgs/pull/83336/commits/a9f12d5f5ab2dd733f3cf43270d87f7e121f8a68.
+Only system libs you'd need would have been for `gtk-rs`.
