@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix kernel configuration merge
-Date: Thu, 02 Apr 2020 09:33:01 +0000
-Message-ID: <84032.c607732847@nixpkgs.nixlore.dev>
-In-Reply-To: <84032@nixpkgs.nixlore.dev>
-References: <84032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
+Date: Thu, 02 Apr 2020 09:37:43 +0000
+Message-ID: <84008.rc402181592@nixpkgs.nixlore.dev>
+In-Reply-To: <84008.patch.b6f6fd8d00cb@nixpkgs.nixlore.dev>
+References: <84008@nixpkgs.nixlore.dev> <84008.patch.b6f6fd8d00cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84032#issuecomment-607732847
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#discussion_r402181592
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should this target staging?
+> diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+> @@ -7,6 +7,8 @@
+>  , emacs
+>  , ruby
+>  , which, dtach, openssl, bash, gdb, man
+> +, withDocs ? true
+
+How about having a different output for docs instead of disabling it?
