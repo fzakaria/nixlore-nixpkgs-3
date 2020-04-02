@@ -1,25 +1,48 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to enable serial console tty
+Subject: [PATCH 1/1] iproute: 5.5.0 -> 5.6.0
 Date: Thu, 02 Apr 2020 20:39:42 +0000
-Message-ID: <84105.c608084218@nixpkgs.nixlore.dev>
-In-Reply-To: <84105@nixpkgs.nixlore.dev>
-References: <84105@nixpkgs.nixlore.dev>
+Message-ID: <84134.patch.41d6bfe0ca45@nixpkgs.nixlore.dev>
+In-Reply-To: <84134@nixpkgs.nixlore.dev>
+References: <84134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84105#issuecomment-608084218
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84134/commits/41d6bfe0ca456b7d523ca5b30f2df40256012f2a
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can also use this:
-```
-{
-  boot.kernelParams = [
-    "console=ttyS0,115200"
-    "console=tty1"
-  ];
-}
-```
-Required systemd unit will start automatically.
-If you want to see boot log in serial console `"console=ttyS0,115200"` should be after `"console=tty1"`.
+"Not a lot of changes in this release, most are related to fixing output
+formatting and documentation." [0]
+
+File changes (additions/removals):
++share/man/man8/tc-ets.8.gz
++share/man/man8/tc-fq_pie.8.gz
+
+nix path-info -S:
+5.5.0 51509616
+5.6.0 51528680
+
+[0]: https://marc.info/?l=linux-netdev&m=158585608413591
+---
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 624644596d94..a6b2d4362bcd 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.5.0";
++  version = "5.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0ywg70f98wgfai35jl47xzpjp45a6n7crja4vc8ql85cbi1l7ids";
++    sha256 = "14j6n1bc09xhq8lxs40vfsx8bb8lx12a07ga4rsxl8vfrqjhwnqv";
+   };
+ 
+   preConfigure = ''
