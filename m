@@ -1,15 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: facette: make building without internet connection possible
-Date: Tue, 31 Mar 2020 12:27:41 +0000
-Message-ID: <45382.closed.1585657661@nixpkgs.nixlore.dev>
-In-Reply-To: <45382@nixpkgs.nixlore.dev>
-References: <45382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.7 -> 0.11.8
+Date: Thu, 02 Apr 2020 11:17:32 +0000
+Message-ID: <45117.rc402236174@nixpkgs.nixlore.dev>
+In-Reply-To: <45117.rc210658719@nixpkgs.nixlore.dev>
+References: <45117@nixpkgs.nixlore.dev> <45117.rc210658719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45382
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45117#discussion_r402236174
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -104,8 +104,8 @@ in rec {
+> [...]
+>    terraform_0_11 = pluggable (generic {
+> -    version = "0.11.7";
+> -    sha256 = "0q5gl8yn1f8fas1v68lz081k88gbmlk7f2xqlwqmh01qpqjxd42q";
+> +    version = "0.11.8";
+> +    sha256 = "1kdmx21l32vj5kvkimkx0s5mxgmgkdwlgbin4f3iqjflzip0cddh";
+>      patches = [ ./provider-path.patch ];
+>      passthru = { inherit plugins; };
+>    });
+
+This was reported by upstream: https://github.com/hashicorp/terraform/issues/15178#issuecomment-413925056
