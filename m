@@ -1,20 +1,15 @@
-From: "ConnorNovak" <ConnorNovak@users.noreply.github.com>
+From: "kmcopper" <kmcopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: Sign In with SSO hangs on "Connecting..."
-Date: Wed, 01 Apr 2020 15:50:07 +0000
-Message-ID: <73532.c607331207@nixpkgs.nixlore.dev>
-In-Reply-To: <73532@nixpkgs.nixlore.dev>
-References: <73532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpool-trim.service: Enable choosing pools
+Date: Thu, 02 Apr 2020 08:09:46 +0000
+Message-ID: <73322.c607690275@nixpkgs.nixlore.dev>
+In-Reply-To: <73322@nixpkgs.nixlore.dev>
+References: <73322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73532#issuecomment-607331207
-X-GitHub-Login: ConnorNovak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73322#issuecomment-607690275
+X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had this same issue:
-- Ubuntu 16.04
-- Latest Zoom .deb file for Ubuntu (as of 2020-04-01)
-When I tried to sign in with SSO, Zoom window would switch to "Connecting" and open a new window with a long random alphanumeric key printed in it, but hang there.
-**Solution:**
-Set `embeddedBrowserForSSOLogin` in ~/.config/zoomus.conf to false. Able to log in with SSO.
+It was more about efficiency and lack of polluting logs with error messages to me.
