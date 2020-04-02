@@ -1,24 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.osqp: remove mkl dependency
-Date: Thu, 02 Apr 2020 18:00:45 +0000
-Message-ID: <84124.rc402508396@nixpkgs.nixlore.dev>
-In-Reply-To: <84124.patch.beedfa5f2726@nixpkgs.nixlore.dev>
-References: <84124@nixpkgs.nixlore.dev> <84124.patch.beedfa5f2726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextdns: init at 1.7.0
+Date: Thu, 02 Apr 2020 18:06:59 +0000
+Message-ID: <84073.r386673778@nixpkgs.nixlore.dev>
+In-Reply-To: <84073@nixpkgs.nixlore.dev>
+References: <84073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84124#discussion_r402508396
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073#pullrequestreview-386673778
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-> @@ -23,16 +22,15 @@ buildPythonPackage rec {
->    dontUseCmakeConfigure = true;
->  
->    propagatedBuildInputs = [
-> -    numpy
->      future
-> +    numpy
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the commits.
 
-Why add these new dependencies? Are they required for the package?
+This can be done with:
+```
+git reset HEAD~1
+git add -- pkgs/
+git commit --amend --no-edit
+git push ... ... --force
+```
