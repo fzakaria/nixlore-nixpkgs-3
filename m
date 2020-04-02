@@ -1,48 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: 5.5.0 -> 5.6.0
-Date: Thu, 02 Apr 2020 20:39:42 +0000
-Message-ID: <84134.patch.41d6bfe0ca45@nixpkgs.nixlore.dev>
-In-Reply-To: <84134@nixpkgs.nixlore.dev>
-References: <84134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/btrfs autoScrub: don't fail when scrub finishes successfully
+Date: Thu, 02 Apr 2020 21:03:48 +0000
+Message-ID: <84135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84134/commits/41d6bfe0ca456b7d523ca5b30f2df40256012f2a
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84135
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Not a lot of changes in this release, most are related to fixing output
-formatting and documentation." [0]
 
-File changes (additions/removals):
-+share/man/man8/tc-ets.8.gz
-+share/man/man8/tc-fq_pie.8.gz
+###### Motivation for this change
+I noticed that if a scrub finishes successfully ExecStop is still executed and fails because there is nothing to cancel, marking the service as failed.
 
-nix path-info -S:
-5.5.0 51509616
-5.6.0 51528680
+cc @schmittlauch
 
-[0]: https://marc.info/?l=linux-netdev&m=158585608413591
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 624644596d94..a6b2d4362bcd 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "5.5.0";
-+  version = "5.6.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0ywg70f98wgfai35jl47xzpjp45a6n7crja4vc8ql85cbi1l7ids";
-+    sha256 = "14j6n1bc09xhq8lxs40vfsx8bb8lx12a07ga4rsxl8vfrqjhwnqv";
-   };
- 
-   preConfigure = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/84135
+base-commit: fa0bd3f902a66ca52d7e44cacdbe8837fda06527
