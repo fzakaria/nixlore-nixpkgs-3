@@ -1,44 +1,32 @@
-From: "Imran Hossain" <contact@imranhossa.in>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] todoist-electron: 1.19 -> 1.20
-Date: Thu, 02 Apr 2020 16:08:50 +0000
-Message-ID: <84119.patch.65d1579faa99@nixpkgs.nixlore.dev>
-In-Reply-To: <84119@nixpkgs.nixlore.dev>
-References: <84119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cvxpy: add explicit numpy/scipy dependencies
+Date: Thu, 02 Apr 2020 16:09:17 +0000
+Message-ID: <84120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84119/commits/65d1579faa9976ab2f8a39e40c5966ec4ce3971a
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84120
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/todoist-electron/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Add explicit ``numpy/scipy`` dependencies, based on https://www.cvxpy.org/install/#install-from-source.
 
-diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-index cb0ee20f555f..798f1708ae70 100644
---- a/pkgs/applications/misc/todoist-electron/default.nix
-+++ b/pkgs/applications/misc/todoist-electron/default.nix
-@@ -4,18 +4,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "todoist-electron";
--  version = "1.19";
-+  version = "1.20";
- 
-   src = fetchurl {
-     url = "https://github.com/KryDos/todoist-linux/releases/download/${version}/Todoist_${version}.0_amd64.deb";
--    sha256 = "1w0l7k7wmbhwzv71cffsir0q7zg9m0617fmyvd4a01b6flpxrpfx";
-+    sha256 = "0w885xqy1304cp6b0jll5lvm6b1zd1ciqjl97d2hkdi8c9gv3bqx";
-   };
- 
-   desktopItem = makeDesktopItem {
-     name = "Todoist";
-     exec = "todoist";
-     desktopName = "Todoist";
--    categories = "Utility;Productivity";
-+    categories = "Utility";
-   };
- 
-   nativeBuildInputs = [ makeWrapper dpkg ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`. **Says NO DIFF**.
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84120
+base-commit: 044dfab5a4b8b449ec51d5af33549f673936ee22
