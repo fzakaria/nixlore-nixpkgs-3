@@ -1,19 +1,29 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Thu, 02 Apr 2020 16:51:32 +0000
-Message-ID: <84117.r386613463@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buku: 4.2.2 -> 4.3, introduce new dependency
+Date: Thu, 02 Apr 2020 16:51:46 +0000
+Message-ID: <84097.rc402462179@nixpkgs.nixlore.dev>
+In-Reply-To: <84097.patch.ef4797499184@nixpkgs.nixlore.dev>
+References: <84097@nixpkgs.nixlore.dev> <84097.patch.ef4797499184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#pullrequestreview-386613463
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84097#discussion_r402462179
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix b/pkgs/development/python-modules/flask-reverse-proxy-fix/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "antarctica";
+> +    repo = "flask-reverse-proxy-fix";
+> +    rev = "v${version}";
+> +    sha256 = "1jbr67cmnryn0igv05qkvqjwrwj2rsajvvjnv3cdkm9bkgb4h5k5";
+> +  };
+> +
+> +  disabled = (!isPy3k);
 
-Builds and starts on NixOS unstable.
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+```suggestion
+  disabled = !isPy3k;
+```
