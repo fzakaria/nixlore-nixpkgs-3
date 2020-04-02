@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lollypop: wrap the binary with one of the tag editors?
-Date: Thu, 02 Apr 2020 01:05:02 +0000
-Message-ID: <84060.c607563637@nixpkgs.nixlore.dev>
-In-Reply-To: <84060@nixpkgs.nixlore.dev>
-References: <84060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add freedesktop/gnome/myself maintainers
+Date: Thu, 02 Apr 2020 01:06:36 +0000
+Message-ID: <84059.c607564072@nixpkgs.nixlore.dev>
+In-Reply-To: <84059@nixpkgs.nixlore.dev>
+References: <84059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84060#issuecomment-607563637
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84059#issuecomment-607564072
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An argument could be made current behaviour mirrors intention of lollypop developers leaving the choice of the editor and its installation to the end user.
-
-That is the conclusion I've came upon. I believe I asked Cedric (the dev) before and that was the motivation. I feel like this would just bloat the closure more. It's really just a functionality provided externally because there isn't advanced tag editing inside lollypop.
+you can also do meta check locally if you follow https://github.com/NixOS/ofborg#running-meta-checks-locally
