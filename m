@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ir.lv2 doesn't build on unstable
-Date: Tue, 03 Mar 2020 17:09:10 +0000
-Message-ID: <43481.c594061552@nixpkgs.nixlore.dev>
-In-Reply-To: <43481@nixpkgs.nixlore.dev>
-References: <43481@nixpkgs.nixlore.dev>
+Subject: Re: gthumb does not play videos
+Date: Thu, 02 Apr 2020 09:31:10 +0000
+Message-ID: <43551.c607731895@nixpkgs.nixlore.dev>
+In-Reply-To: <43551@nixpkgs.nixlore.dev>
+References: <43551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43481#issuecomment-594061552
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43551#issuecomment-607731895
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-np.  happy you got it working!
+FYI: https://github.com/NixOS/nixpkgs/pull/84092
