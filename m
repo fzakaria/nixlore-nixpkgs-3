@@ -1,33 +1,64 @@
-From: "pnelson" <pnelson@users.noreply.github.com>
+From: "Philip Nelson" <me@pnelson.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextdns: init at 1.7.0
-Date: Thu, 02 Apr 2020 05:39:51 +0000
-Message-ID: <84073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextdns: init at 1.7.0
+Date: Thu, 02 Apr 2020 05:39:52 +0000
+Message-ID: <84073.patch.cf70c86d072c@nixpkgs.nixlore.dev>
+In-Reply-To: <84073@nixpkgs.nixlore.dev>
+References: <84073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84073/commits/cf70c86d072cab7b7cc5da2d023a58b12ccb9854
 X-GitHub-Login: pnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Include the NextDNS DNS/53 to DoH Proxy CLI
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+1.7.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84073
-base-commit: 8531aee99f4907bd255545eb94468e52a79a44f1
+ .../networking/nextdns/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/nextdns/default.nix
+
+diff --git a/pkgs/applications/networking/nextdns/default.nix b/pkgs/applications/networking/nextdns/default.nix
+new file mode 100644
+index 000000000000..40ca27c70b03
+--- /dev/null
++++ b/pkgs/applications/networking/nextdns/default.nix
+@@ -0,0 +1,24 @@
++{ buildGoModule, fetchFromGitHub, lib }:
++
++buildGoModule rec {
++  pname = "nextdns";
++  version = "1.7.0";
++
++  src = fetchFromGitHub {
++    owner = "nextdns";
++    repo = "nextdns";
++    rev = "v${version}";
++    sha256 = "15xw8d6b9rv0lalzfllixm8n89clz9j8ag1gk4r16k7yv5l6xrpd";
++  };
++
++  vendorSha256 = "09whpzsn16znyrknfm5zlhla253r69j6d751czza4c83m4r36swj";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
++
++  meta = with lib; {
++    description = "NextDNS DNS/53 to DoH Proxy";
++    homepage = "https://nextdns.io";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pnelson ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4d88c63bcfb0..5b1c7f9fb852 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2102,6 +2102,8 @@ in
+ 
+   mq-cli = callPackage ../tools/system/mq-cli { };
+ 
++  nextdns = callPackage ../applications/networking/nextdns { };
++
+   nfdump = callPackage ../tools/networking/nfdump { };
+ 
+   nfstrace = callPackage ../tools/networking/nfstrace { };
