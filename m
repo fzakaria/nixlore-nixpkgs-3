@@ -1,69 +1,43 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] plume: init at 0.4.0-alpha-4
-Date: Thu, 02 Apr 2020 08:26:16 +0000
-Message-ID: <84088.patch.0fa4977e33a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] plume: 0.4.0-alpha-4 -> 0.5.0
+Date: Thu, 02 Apr 2020 08:26:17 +0000
+Message-ID: <84088.patch.85a70c138d34@nixpkgs.nixlore.dev>
 In-Reply-To: <84088@nixpkgs.nixlore.dev>
 References: <84088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84088/commits/0fa4977e33a739ea07018713b36bc6a0f04a1a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84088/commits/85a70c138d34193290a536fd3032a49dc8a17059
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/servers/plume/default.nix  | 30 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/servers/plume/default.nix
+ pkgs/servers/plume/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/plume/default.nix b/pkgs/servers/plume/default.nix
-new file mode 100644
-index 000000000000..fba9b6efc0c2
---- /dev/null
+index fba9b6efc0c2..6ea8551c52e0 100644
+--- a/pkgs/servers/plume/default.nix
 +++ b/pkgs/servers/plume/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, cmake
-+, libzip
-+, gnupg,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "plume";
-+  version = "0.4.0-alpha-4";
-+
-+  src = fetchFromGitHub {
-+    owner = "plume-org";
-+    repo = "plume";
-+    rev = version;
-+    sha256 = "0ccf7ihpjg261r0znwaasrzakw3jwh5kw202px241bd2vqlf9cv5";
-+  };
-+
-+  cargoSha256 = "1xdnmcvga048av7xfvvgd646q958kl1cw2a7i4m85gjvqq2mp96g";
-+
-+  meta = with stdenv.lib; {
-+    description = "Serverless Information Tracker";
-+    homepage = "https://joinplu.me";
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ matthiasbeyer ];
-+    platforms = platforms.all;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b080f3d3b819..9b257d040932 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23972,6 +23972,8 @@ in
+@@ -8,16 +8,16 @@
  
-   plover = recurseIntoAttrs (libsForQt5.callPackage ../applications/misc/plover { });
+ rustPlatform.buildRustPackage rec {
+   pname = "plume";
+-  version = "0.4.0-alpha-4";
++  version = "0.5.0";
  
-+  plume = callPackage ../servers/plume { };
-+
-   plugin-torture = callPackage ../applications/audio/plugin-torture { };
+   src = fetchFromGitHub {
+     owner = "plume-org";
+     repo = "plume";
+     rev = version;
+-    sha256 = "0ccf7ihpjg261r0znwaasrzakw3jwh5kw202px241bd2vqlf9cv5";
++    sha256 = "0bhl7r8ri0wd8q7vblxlfn3lj7v78qcw2cn9nwad78jsa8y3xyl5";
+   };
  
-   polar-bookshelf = callPackage ../applications/misc/polar-bookshelf { };
+-  cargoSha256 = "1xdnmcvga048av7xfvvgd646q958kl1cw2a7i4m85gjvqq2mp96g";
++  cargoSha256 = "1cihgxsgchx8ihlmnzf62jd8wy4sf9vfmvijxz7fgh8wagnx7h6q";
+ 
+   meta = with stdenv.lib; {
+     description = "Serverless Information Tracker";
