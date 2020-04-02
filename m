@@ -1,19 +1,17 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minder: 1.7.1 -> 1.7.2
-Date: Thu, 02 Apr 2020 07:32:34 +0000
-Message-ID: <83989.r386170725@nixpkgs.nixlore.dev>
-In-Reply-To: <83989@nixpkgs.nixlore.dev>
-References: <83989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftshader: init at 2020-03-31
+Date: Thu, 02 Apr 2020 07:33:20 +0000
+Message-ID: <83874.c607673540@nixpkgs.nixlore.dev>
+In-Reply-To: <83874@nixpkgs.nixlore.dev>
+References: <83874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83989#pullrequestreview-386170725
-X-GitHub-Login: jollheef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83874#issuecomment-607673540
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  think given this, along with the fact that building with the in-tree LLVM was so easy we should keep it as the swiftshader team suggests.
 
-- [x] Tested on NixOS.
-
-Reviewed-by: jollheef <jollheef@users.noreply.github.com>
+Agreed.
