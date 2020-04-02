@@ -1,15 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: build against jre_headless
-Date: Thu, 02 Apr 2020 06:43:40 +0000
-Message-ID: <84075.c607653496@nixpkgs.nixlore.dev>
-In-Reply-To: <84075@nixpkgs.nixlore.dev>
-References: <84075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
+Date: Thu, 02 Apr 2020 06:48:35 +0000
+Message-ID: <84072.c607655379@nixpkgs.nixlore.dev>
+In-Reply-To: <84072@nixpkgs.nixlore.dev>
+References: <84072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84075#issuecomment-607653496
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#issuecomment-607655379
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. Oops, I left nixfmt on. Might as well keep it, I guess.
+How much time does it take to build python with and without?
