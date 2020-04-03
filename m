@@ -1,31 +1,40 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libqmatrixclient_0_5: 0.5.2 -> 0.5.3.2
-Date: Fri, 03 Apr 2020 07:25:05 +0000
-Message-ID: <84167.patch.72976bb4e413@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] quaternion: 0.0.9.4c -> 0.0.9.4e
+Date: Fri, 03 Apr 2020 07:25:06 +0000
+Message-ID: <84167.patch.f4aa3c849ee2@nixpkgs.nixlore.dev>
 In-Reply-To: <84167@nixpkgs.nixlore.dev>
 References: <84167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84167/commits/72976bb4e4138b10e52948248189982f1293d9e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84167/commits/f4aa3c849ee27a96da91233d09d01749abecad7e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libqmatrixclient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/quaternion/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libqmatrixclient/default.nix b/pkgs/development/libraries/libqmatrixclient/default.nix
-index 41a2a1b669d8..26d8750c2fc5 100644
---- a/pkgs/development/libraries/libqmatrixclient/default.nix
-+++ b/pkgs/development/libraries/libqmatrixclient/default.nix
-@@ -32,7 +32,7 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+index ec6a497bde92..957b00809c55 100644
+--- a/pkgs/applications/networking/instant-messengers/quaternion/default.nix
++++ b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+@@ -25,7 +25,7 @@ let
+       mv $out/bin/quaternion.app $out/Applications
+       rmdir $out/bin || :
+     '' else ''
+-      substituteInPlace $out/share/applications/quaternion.desktop \
++      substituteInPlace $out/share/applications/com.github.quaternion.desktop \
+         --replace 'Exec=quaternion' "Exec=$out/bin/quaternion"
+     '';
+ 
+@@ -40,7 +40,7 @@ let
+   };
  
  in rec {
-   libqmatrixclient_0_4 = generic "0.4.2.1" "056hvp2m74wx72yd8vai18siddj9l8bhrvrkc4ia4cwjsqw02kid" "v";
--  libqmatrixclient_0_5 = generic "0.5.2"   "1bhlqfs7251fss4icx794ka614npr6zyrpp4qwc4q5408ykfm7lr" "";
-+  libqmatrixclient_0_5 = generic "0.5.3.2" "0gkwr3yw6k2m0j8cc085b5p2q788rf5nhp1p5hc5d55pc7mci2qs" "";
+-  quaternion     = generic "0.0.9.4c"     "12mkwiqqbi4774kwl7gha72jyf0jf547acy6rw8ry249zl4lja54" "" libqmatrixclient_0_5;
++  quaternion     = generic "0.0.9.4e"     "0hqhg7l6wpkdbzrdjvrbqymmahziri07ba0hvbii7dd2p0h248fv" "" libqmatrixclient_0_5;
  
-   libqmatrixclient = libqmatrixclient_0_4;
+   quaternion-git = quaternion;
  }
