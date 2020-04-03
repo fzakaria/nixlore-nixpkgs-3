@@ -1,19 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cadical: init at 1.2.1
-Date: Fri, 03 Apr 2020 18:56:45 +0000
-Message-ID: <83224.r387505186@nixpkgs.nixlore.dev>
-In-Reply-To: <83224@nixpkgs.nixlore.dev>
-References: <83224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
+Date: Fri, 03 Apr 2020 18:58:46 +0000
+Message-ID: <83447.c608606283@nixpkgs.nixlore.dev>
+In-Reply-To: <83447@nixpkgs.nixlore.dev>
+References: <83447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83224#pullrequestreview-387505186
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-608606283
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Apart from the last nitpick, LGTM :)
-
-Reviewed-by: puzzlewolf <puzzlewolf@users.noreply.github.com>
+@bhipple @timokau @bcdarwin got a second to review? Clean eval, build is clean locally & via ``nixpkgs-review pr 83447``.
