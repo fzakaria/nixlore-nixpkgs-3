@@ -1,24 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Home-assistant package integration test failure
-Date: Fri, 03 Apr 2020 17:43:48 +0000
-Message-ID: <82441.c608573100@nixpkgs.nixlore.dev>
-In-Reply-To: <82441@nixpkgs.nixlore.dev>
-References: <82441@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
+Date: Fri, 03 Apr 2020 18:38:45 +0000
+Message-ID: <82455.c608598124@nixpkgs.nixlore.dev>
+In-Reply-To: <82455@nixpkgs.nixlore.dev>
+References: <82455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82441#issuecomment-608573100
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-608598124
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a minimal 'config' directory which can be included in the home-assistant test (but not sure how to do so).
-[config.zip](https://github.com/NixOS/nixpkgs/files/4428968/config.zip)
+Only if it is from an update on a system using an older u-boot release. #66960 is **only** when using a u-boot release that doesn't know about the Raspberry Pi 3B+, which would use the Raspberry Pi 3B(not plus) device tree.
 
-Credentials for the accounts:
-
-username: `testuser`
-password: `testing`
-long-lived access token (valid for 10yrs from yesterday): `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiIxOTgxYzBiMDUyY2M0NGY5YmZkMWJiMTE3ZDAwMTYzMCIsImlhdCI6MTU4NTg2MDM1NSwiZXhwIjoxOTAxMjIwMzU1fQ.wDx84NmvlfJjyCE9mK70Njx-1luavPECcPk6mU-a1xM`
-
-Instead of the `password` argument in hass-cli, the `token` argument should be used with the given token. Not sure about curl, probably the `Authentication: Bearer` header shall be used.
+Briefly said, if upgrading from a 19.03 system, #66960 is relevant, otherwise it probably isn't.
