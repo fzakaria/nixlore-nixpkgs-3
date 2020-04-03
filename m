@@ -1,19 +1,17 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
-Date: Fri, 03 Apr 2020 15:29:14 +0000
-Message-ID: <83336.c608506672@nixpkgs.nixlore.dev>
-In-Reply-To: <83336@nixpkgs.nixlore.dev>
-References: <83336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
+Date: Fri, 03 Apr 2020 15:32:18 +0000
+Message-ID: <83301.c608508283@nixpkgs.nixlore.dev>
+In-Reply-To: <83301@nixpkgs.nixlore.dev>
+References: <83301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#issuecomment-608506672
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#issuecomment-608508283
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I am not sure how to proceed. I had no idea that you could make a commit to a PR from a remote repository, so I don't know how to integrate this into my PR.
+> The module commit message should probably be `nixos/tuptime: init module`, and the test `nixosTests.tuptime: init test`.
 
-And, I don't understand the error that grahamcofborg-eval is reporting.
-
-What do you advise as my next step?
+done, thanks
