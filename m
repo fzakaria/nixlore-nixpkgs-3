@@ -1,15 +1,28 @@
-From: "petersjt014" <petersjt014@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catcli: init at 0.5.13
-Date: Fri, 03 Apr 2020 04:57:03 +0000
-Message-ID: <84078.c608229540@nixpkgs.nixlore.dev>
-In-Reply-To: <84078@nixpkgs.nixlore.dev>
-References: <84078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
+Date: Fri, 03 Apr 2020 05:00:51 +0000
+Message-ID: <84122.rc402737849@nixpkgs.nixlore.dev>
+In-Reply-To: <84122@nixpkgs.nixlore.dev>
+References: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078#issuecomment-608229540
-X-GitHub-Login: petersjt014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r402737849
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The commit history's a tad ugly, but~~ (fixed) the package/maintainer files are all tidily formatted and it builds on all three listed platforms as advertised. It should be ready to merge.
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -197,8 +198,9 @@ rec {
+>      default:
+>      # Input list
+>      list:
+> -    let found = filter pred list;
+> -    in if found == [] then default else head found;
+> +    let
+> +      found = filter pred list;
+> +    in if found == [ ] then default else head found;
+
+This get expanded because there is exists newline between `let` and `in`. However, body `in` doesn't get expanded. 
+
+I think the rules should be more relaxed?
