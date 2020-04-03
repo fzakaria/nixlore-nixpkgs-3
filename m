@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to build a mirror of cache.nixos.org or anything else to speed up nixos-install?
-Date: Sat, 07 Mar 2020 11:12:53 +0000
-Message-ID: <32659.c596077097@nixpkgs.nixlore.dev>
-In-Reply-To: <32659@nixpkgs.nixlore.dev>
-References: <32659@nixpkgs.nixlore.dev>
+Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
+Date: Fri, 03 Apr 2020 17:11:43 +0000
+Message-ID: <32881.c608557588@nixpkgs.nixlore.dev>
+In-Reply-To: <32881@nixpkgs.nixlore.dev>
+References: <32881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32659#issuecomment-596077097
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-608557588
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@fghibellini that didn't work for me, but
+```
+#!/bin/bash
 
-https://discourse.nixos.org/t/announcing-tuna-nix-mirror/6144/2
+(
+	cd "$( dirname "${BASH_SOURCE[0]}" )"
+	export LD_PRELOAD=
+	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:.
+	./deadcells detect.hl
+	./deadcells
+)
+```
+did work.
