@@ -1,15 +1,15 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
-Date: Fri, 03 Apr 2020 16:11:39 +0000
-Message-ID: <83909.c608528858@nixpkgs.nixlore.dev>
-In-Reply-To: <83909@nixpkgs.nixlore.dev>
-References: <83909@nixpkgs.nixlore.dev>
+Subject: Re: Giant options.xml.drv file in 20.03
+Date: Fri, 03 Apr 2020 16:15:03 +0000
+Message-ID: <83863.c608530725@nixpkgs.nixlore.dev>
+In-Reply-To: <83863@nixpkgs.nixlore.dev>
+References: <83863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-608528858
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83863#issuecomment-608530725
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good morning.  I have fixed the merge conflicts for today.  One merge conflict due to changed URL.
+@jtojnar Awesome, thanks!
