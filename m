@@ -1,18 +1,19 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Fri, 03 Apr 2020 01:19:40 +0000
-Message-ID: <82920.c608177125@nixpkgs.nixlore.dev>
-In-Reply-To: <82920@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: add an aarch64 channel
+Date: Fri, 03 Apr 2020 07:38:18 +0000
+Message-ID: <83049.c608280427@nixpkgs.nixlore.dev>
+In-Reply-To: <83049@nixpkgs.nixlore.dev>
+References: <83049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-608177125
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-608280427
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed:
-* update to current stable versions, upstream now uses jitsi-videobridge2 which is a major update - please test!
-* videobridge and jicofo no longer use native libraries, only JARs so running on ARM is possible but probably not a good idea
-* module now sets `net.core.rmem_max` and `net.core.netdev_max_backlog` sysctls (based on Debian package)
+Well _Ideally_, the same way builds for x86_64 should be monitored for success or failure, aarch64 builds should be as well. There's this interesting project: https://github.com/makefu/hydra-check which you can use to get links to the builds of packages according to attribute path.
+
+I'd advise to tackle down why Firefox for aarch (specifically) is not built on Hydra. What's interesting, is that I couldn't even find the build for it [here](https://hydra.nixos.org/eval/1579531?filter=firefox&compare=1579280&full=#tabs-unfinished) and with `hydra-check` as well. Perhaps @eelco & @andir would have an opinion.
+
+BTW did you try `firefox-bin`?
