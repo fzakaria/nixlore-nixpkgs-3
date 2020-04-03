@@ -1,47 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/34] pantheon.wingpanel-indicator-power: 2.1.4 -> 2.1.5
-Date: Fri, 03 Apr 2020 22:00:28 +0000
-Message-ID: <84215.patch.54c75c69e72e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/34] pantheon.wingpanel-indicator-session: 2.2.7 -> 2.2.8
+Date: Fri, 03 Apr 2020 22:00:29 +0000
+Message-ID: <84215.patch.ce12d345dd7f@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/54c75c69e72e0e731c38b931659561fff9c98f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/ce12d345dd7f5da82822f04a27b41d29ec08d430
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/desktop/wingpanel-indicators/power/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../pantheon/desktop/wingpanel-indicators/session/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-index 122236449710..80dc22b152e9 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+index af6155037efb..d26e237b87c8 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-power";
--  version = "2.1.4";
-+  version = "2.1.5";
+   pname = "wingpanel-indicator-session";
+-  version = "2.2.7";
++  version = "2.2.8";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "02gp9m9zkmhcl43nz02kjkcim4zm25zab3il8dhwkihh731g1c6j";
-+    sha256 = "19zhgzyivf3y416r5xaajx81h87zdhvrrcsagli00gp1f2169q5m";
+-    sha256 = "0qgb225ldg3qax370z3wvijxmm4bjfqds3r9aqqhlq30599xjhsb";
++    sha256 = "02inp8xdxfx8qxjdf2nazw46ahp1gv3skd922ma6kgx5w4wxh5l8";
    };
  
    passthru = {
-@@ -50,8 +50,6 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder "out"}/lib/wingpanel";
--
-   postPatch = ''
-     chmod +x meson/post_install.py
-     patchShebangs meson/post_install.py
