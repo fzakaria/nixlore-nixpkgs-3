@@ -1,15 +1,32 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] Merge branch 'haskell-updates' into darcs
-Date: Fri, 03 Apr 2020 01:52:38 +0000
-Message-ID: <84155.patch.7be9ef4859b7@nixpkgs.nixlore.dev>
-In-Reply-To: <84155@nixpkgs.nixlore.dev>
-References: <84155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: 1.27.1 -> 1.28.0
+Date: Fri, 03 Apr 2020 01:53:51 +0000
+Message-ID: <84156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84155/commits/7be9ef4859b7249219787c511ac1f5a591dd257a
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84156
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7be9ef4859b7249219787c511ac1f5a591dd257a is a merge and has no patch of its own.]
+###### Motivation for this change
+Changelog: https://github.com/grpc/grpc/releases/tag/v1.28.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84156
+base-commit: 45407168487b9d860aba1b1e9ab7a4b29eda627e
