@@ -1,33 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nim: 1.0.6 -> 1.2.0
-Date: Fri, 03 Apr 2020 18:29:46 +0000
-Message-ID: <84203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nim: 1.0.6 -> 1.2.0
+Date: Fri, 03 Apr 2020 18:29:47 +0000
+Message-ID: <84203.patch.b8349ee1c0ff@nixpkgs.nixlore.dev>
+In-Reply-To: <84203@nixpkgs.nixlore.dev>
+References: <84203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84203/commits/b8349ee1c0ff8826af036abf36c6e5bb581e11cb
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hacker News-driven packaging
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84203
-base-commit: 9e55da14fee564f9f9730111e579bd257dce4319
+ pkgs/development/compilers/nim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index 316ddbfcb607..53854d4fa35c 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nim";
+-  version = "1.0.6";
++  version = "1.2.0";
+ 
+   src = fetchurl {
+     url = "https://nim-lang.org/download/${pname}-${version}.tar.xz";
+-    sha256 = "1cv6bxc7w21455c0pv0r2h64ljyzw266jsk1fsgiiyk2rx8mfkhk";
++    sha256 = "TpRYOjc5ZYIYBeZl4KBfUvthCRZnbtsJFIlBQVY3xXU=";
+   };
+ 
+   enableParallelBuilding = true;
