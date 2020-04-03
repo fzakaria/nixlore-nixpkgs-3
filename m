@@ -1,50 +1,27 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Fri, 03 Apr 2020 13:15:20 +0000
-Message-ID: <82920.c608426733@nixpkgs.nixlore.dev>
-In-Reply-To: <82920@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
+Date: Fri, 03 Apr 2020 15:19:55 +0000
+Message-ID: <82634.rc403080903@nixpkgs.nixlore.dev>
+In-Reply-To: <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
+References: <82634@nixpkgs.nixlore.dev> <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-608426733
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r403080903
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-works great.
-I got basic authentication working as well.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -123,23 +122,33 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # kicad is cross platform
+> +    platforms = stdenv.lib.platforms.all;
+> +    # despite that, nipkgs' wxGTK for darwin is "wxmac"
+> +    # and wxPython_4_0 does not account for this
+> +    # adjusting this package to downgrade to python2Packages.wxPython (wxPython 3),
+> +    # seems like more trouble than fixing wxPython_4_0 would be
+> +    # additionally, libngspice is marked as linux only, though it should support darwin
+> +    broken = stdenv.isDarwin;
 
-the relevant configuration in addition to default config:
-```
-  services.jitsi-meet.config.hosts.anonymousdomain = "guests.${hostName}";
-  # not sure if this is required
-  services.jitsi-meet.config.enableUserRolesBasedOnToken = true;
-
-  services.jitsi-meet.jicofo.config = {
-    "org.jitsi.jicofo.auth.URL" = "XMPP:${hostName}";
-  };
-
-  services.prosody.virtualHosts.${hostName} = {
-    enabled = true;
-    domain = hostName;
-    extraConfig = ''
-      authentication = "internal_plain"
-      c2s_require_encryption = false
-      admins = { "focus@auth.${hostName}" }
-      Component "conference.${hostName}" "muc"
-        storage = "memory"
-      Component "jitsi-videobridge.${hostName}"
-        component_secret = os.getenv("VIDEOBRIDGE_COMPONENT_SECRET")
-    '';
-  };
-
-  services.prosody.virtualHosts."guests.${hostName}" = {
-    enabled = true;
-    domain = "guests.${hostName}";
-    extraConfig = ''
-      authentication = "anonymous"
-      c2s_require_encryption = false
-    '';
-  };
-```
+I'm not sure this should actually be marked as broken, the issue currently seems to be dependencies and not this package...
