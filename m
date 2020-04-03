@@ -1,28 +1,21 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "akirakyle" <akirakyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
-Date: Fri, 03 Apr 2020 15:28:23 +0000
-Message-ID: <82634.rc403086621@nixpkgs.nixlore.dev>
-In-Reply-To: <82634.rc403080903@nixpkgs.nixlore.dev>
-References: <82634@nixpkgs.nixlore.dev> <82634.rc403080903@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion: add an aarch64 channel
+Date: Fri, 03 Apr 2020 17:01:36 +0000
+Message-ID: <83049.c608552929@nixpkgs.nixlore.dev>
+In-Reply-To: <83049@nixpkgs.nixlore.dev>
+References: <83049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r403086621
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049#issuecomment-608552929
+X-GitHub-Login: akirakyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -123,23 +122,33 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # kicad is cross platform
-> +    platforms = stdenv.lib.platforms.all;
-> +    # despite that, nipkgs' wxGTK for darwin is "wxmac"
-> +    # and wxPython_4_0 does not account for this
-> +    # adjusting this package to downgrade to python2Packages.wxPython (wxPython 3),
-> +    # seems like more trouble than fixing wxPython_4_0 would be
-> +    # additionally, libngspice is marked as linux only, though it should support darwin
-> +    broken = stdenv.isDarwin;
+I think the problem is that since the only aarch64 builds whose test have to succeed before a channel update are the iso_minimal and sd_image which only depend on the bare minimum of tools you need for system. This leaves an aarch64 user always playing a game of roulette when doing a channel update.
 
-tag @tbenst since `wxPython_4_0` should support darwin, but doesn't use wxmac (and no maintainer is listed in the package)
-and @bgamari since `libngspice` seems like [it should](https://github.com/imr/ngspice/blob/master/build-for-mac-os.sh) support darwin as well
+Firefox is more of an example which prompted this issue than the issue itself (also [mozilla doesn't build a linux aarch64 firefox](https://developer.mozilla.org/en-US/docs/Mozilla/Supported_build_configurations) so there is [no aarch64 firefox-bin](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox-bin/default.nix#L60)).
+
+I see two solutions for aarch64 users to have an experience consistent what that on x86_64. Either a new set of channels for aarch64 users which mirror those for x86_64 or adding the aarch64 counterparts to the tests that must succeed before a channel moves forward. I think the latter probably makes life more difficult for x86_64 users as aarch64 builds often take longer and can hold up channel releases.
+
+Thanks for pointing me to the `hydra-check` tool. That might make life much easier in the meantime where I have to pin packages manually to their last successful build on hydra.
