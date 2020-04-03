@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd: 1.9.3 -> 1.10.0
-Date: Fri, 03 Apr 2020 20:11:58 +0000
-Message-ID: <84207.r387550525@nixpkgs.nixlore.dev>
-In-Reply-To: <84207@nixpkgs.nixlore.dev>
-References: <84207@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Salus
+Date: Fri, 03 Apr 2020 20:13:27 +0000
+Message-ID: <84132.c608637035@nixpkgs.nixlore.dev>
+In-Reply-To: <84132@nixpkgs.nixlore.dev>
+References: <84132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84207#pullrequestreview-387550525
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84132#issuecomment-608637035
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+@wamserma the reason we need this packaged up is that we want to run it on our CI which itself is running on Kubernetes and we want to avoid spawning a container from within another container. I hope that clarifies our use case for it.
