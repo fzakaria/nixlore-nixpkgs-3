@@ -1,33 +1,47 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoxide: 0.3.0 -> 0.3.1
-Date: Fri, 03 Apr 2020 17:36:52 +0000
-Message-ID: <84200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoxide: 0.3.0 -> 0.3.1
+Date: Fri, 03 Apr 2020 17:36:53 +0000
+Message-ID: <84200.patch.654a4711f69e@nixpkgs.nixlore.dev>
+In-Reply-To: <84200@nixpkgs.nixlore.dev>
+References: <84200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84200/commits/654a4711f69e14bae322e7ce9e85d8474df018f6
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/ajeetdsouza/zoxide/compare/v0.3.0...v0.3.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84200
-base-commit: 9242acfbbc622ce72181f518966afc9ca7e2bf91
+ pkgs/tools/misc/zoxide/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
+index 670a88a5dc55..a43d41637b10 100644
+--- a/pkgs/tools/misc/zoxide/default.nix
++++ b/pkgs/tools/misc/zoxide/default.nix
+@@ -6,20 +6,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "zoxide";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ajeetdsouza";
+     repo = "zoxide";
+     rev = "v${version}";
+-    sha256 = "0w4by34chm2baqldxx72bhjz8ggsllpir1df07gxi5fjkmil8jy9";
++    sha256 = "1sad18d0pxfdy9gvjmixzgdskg1l7djvzp0aipx7pz0lyi6gs23z";
+   };
+ 
+   buildInputs = [
+     fzf
+   ];
+ 
+-  cargoSha256 = "19fziapiv5w9wxslw47rf3lgc2lv7dyl3n8py6bsddq41fzay30w";
++  cargoSha256 = "1sx3s1jnfxylbjr3x6v6j8a6zkl7hfyj4alzlyrsw36b1b64pwqm";
+ 
+   meta = with lib; {
+     description = "A fast cd command that learns your habits";
