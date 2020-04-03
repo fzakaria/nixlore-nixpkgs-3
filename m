@@ -1,33 +1,29 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-notes: mention that dhcpcd stopped giving IPv4 addresses to bridges
-Date: Fri, 03 Apr 2020 20:57:48 +0000
-Message-ID: <82295.c608654669@nixpkgs.nixlore.dev>
-In-Reply-To: <82295@nixpkgs.nixlore.dev>
-References: <82295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disk-filltest: init at 0.8.1
+Date: Fri, 03 Apr 2020 21:05:13 +0000
+Message-ID: <82242.rc403335330@nixpkgs.nixlore.dev>
+In-Reply-To: <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
+References: <82242@nixpkgs.nixlore.dev> <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82295#issuecomment-608654669
-X-GitHub-Login: kyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#discussion_r403335330
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have this same setup, and as of my current nixpkgs version of b0c285807d6a9f1b7562ec417c24fa1a30ecc31a it seems to work if you set `networking.useDHCP = false;` as the manpage of configuration.nix suggests.
+> diff --git a/pkgs/tools/system/disk-filltest/default.nix b/pkgs/tools/system/disk-filltest/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  postInstall = ''
+> +    install -D -m0644 -t $out/share/doc COPYING README
+> +    mkdir -p $out/share/man; mv $out/man1 $out/share/man
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Simple program to detect bad disks by filling them with random data";
+> +    homepage = http://panthema.net/2013/disk-filltest;
 
-Currently my configuration is something like this:
-
+```suggestion
+    homepage = "https://panthema.net/2013/disk-filltest";
 ```
-networking = {
-  useDHCP = false;
-  networkmanager.enable = false;
-
-  bridges.br0.interfaces = [ "enp4s0" "enp6s0" ];
-  interfaces.br0.useDHCP = true;
-};
-```
-
-And this seems to work fine?  Is this expected, or is there potentially something else different about my configuration that's making this work?
-
-I'm not sure *why* this works, but if it does it seems easier to suggest changing the `networking.useDHCP` setting rather than `networking.dhcpcd.allowInterfaces`.
-
-Edit: Just to be clear, I also experienced this bug after switching to 20.03 and I was also locked out of several machines, but *after* setting `networking.useDHCP = false;` and `interfaces.br0.useDHCP = true;` I started getting IPv4 addresses again.
