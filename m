@@ -1,51 +1,46 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] peertube: Update copy of immae's code
-Date: Fri, 03 Apr 2020 13:52:36 +0000
-Message-ID: <84189.patch.861da90feac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] peertube: Remove light "fix" because it does not work
+Date: Fri, 03 Apr 2020 13:52:37 +0000
+Message-ID: <84189.patch.b18258f961e2@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/861da90feac84dcee733ca93ee86a84666bfd121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/b18258f961e2b21c13fcc0f6b5f0a088ba3d2589
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../servers/peertube/client-yarn-packages.nix | 13640 ++++++++++++++++
- pkgs/servers/peertube/default.nix             |   370 +-
- pkgs/servers/peertube/ldap.patch              |   507 +-
- pkgs/servers/peertube/ldap_yarn.patch         |   278 -
- pkgs/servers/peertube/peertube.json           |     8 +-
- pkgs/servers/peertube/sendmail.patch          |    24 +-
- .../servers/peertube/server-yarn-packages.nix |  8735 ++++++++++
- pkgs/servers/peertube/yarn-packages.nix       | 11552 -------------
- pkgs/servers/peertube/yarn_fix_bluebird.patch |    53 -
- .../peertube/yarn_fix_bluebird_ldap.patch     |    53 -
- .../servers/peertube/yarn_fix_http_node.patch |    26 +
- 11 files changed, 22895 insertions(+), 12351 deletions(-)
- create mode 100644 pkgs/servers/peertube/client-yarn-packages.nix
- delete mode 100644 pkgs/servers/peertube/ldap_yarn.patch
- create mode 100644 pkgs/servers/peertube/server-yarn-packages.nix
- delete mode 100644 pkgs/servers/peertube/yarn-packages.nix
- delete mode 100644 pkgs/servers/peertube/yarn_fix_bluebird.patch
- delete mode 100644 pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch
- create mode 100644 pkgs/servers/peertube/yarn_fix_http_node.patch
+ pkgs/servers/peertube/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-[nixlore: this patch is 1216273 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/peertube/client-yarn-packages.nix b/pkgs/servers/peertube/client-yarn-packages.nix
 diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-diff --git a/pkgs/servers/peertube/ldap.patch b/pkgs/servers/peertube/ldap.patch
-diff --git a/pkgs/servers/peertube/ldap_yarn.patch b/pkgs/servers/peertube/ldap_yarn.patch
-diff --git a/pkgs/servers/peertube/peertube.json b/pkgs/servers/peertube/peertube.json
-diff --git a/pkgs/servers/peertube/sendmail.patch b/pkgs/servers/peertube/sendmail.patch
-diff --git a/pkgs/servers/peertube/server-yarn-packages.nix b/pkgs/servers/peertube/server-yarn-packages.nix
-diff --git a/pkgs/servers/peertube/yarn-packages.nix b/pkgs/servers/peertube/yarn-packages.nix
-diff --git a/pkgs/servers/peertube/yarn_fix_bluebird.patch b/pkgs/servers/peertube/yarn_fix_bluebird.patch
-diff --git a/pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch b/pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch
-diff --git a/pkgs/servers/peertube/yarn_fix_http_node.patch b/pkgs/servers/peertube/yarn_fix_http_node.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/861da90feac84dcee733ca93ee86a84666bfd121.patch
+index 3f74e5f9b498..bc6a072b5170 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -20,21 +20,10 @@ let
+   patchedSource = stdenv.mkDerivation (source // rec {
+     phases = [ "unpackPhase" "patchPhase" "installPhase" ];
+     patches = [ ./yarn_fix_http_node.patch ] ++ lib.optionals ldap [ ./ldap.patch ] ++ lib.optionals sendmail [ ./sendmail.patch ];
+-    installPhase = let
+-      # Peertube supports several languages, but they take a very long
+-      # time to build. The build script accepts --light which builds
+-      # only English, and --light-fr which only builds English + French.
+-      # This small hack permits to builds only English + A chosen
+-      # language depending on the value of "light"
+-      # Default (null) is to build every language
+-      lightFix = if light == true || light == null then "" else ''
+-        sed -i -e "s/fr-FR/${light}/g" -e "s/--light-fr/--light-language/" $out/scripts/build/client.sh
+-      '';
+-    in ''
++    installPhase = ''
+       mkdir $out
+       cp -a . $out/
+-      ${lightFix}
+-      '';
++    '';
+   });
+   serverPatchedPackage = runCommand "server-package" {} ''
+     mkdir -p $out
