@@ -1,39 +1,41 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/34] pantheon.wingpanel: 2.2.6 -> 2.3.0
-Date: Fri, 03 Apr 2020 22:00:34 +0000
-Message-ID: <84215.patch.aa41c5910c4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/34] pantheon.elementary-greeter: 5.0.2 -> 5.0.3
+Date: Fri, 03 Apr 2020 22:00:35 +0000
+Message-ID: <84215.patch.51e44cc0baf9@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/aa41c5910c4b398c9a0330cb149d1fd80388b6cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/51e44cc0baf9137132d8b4cff96ba4e7d374bc6f
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel/releases/tag/2.3.0
+https://github.com/elementary/greeter/releases/tag/5.0.3
 ---
- pkgs/desktops/pantheon/desktop/wingpanel/default.nix | 4 ++--
+ pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-index 694166a5d641..ae9e31a4a09f 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+index 21698bed22df..1a268c35fa2e 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel";
--  version = "2.2.6";
-+  version = "2.3.0";
+   pname = "elementary-greeter";
+-  version = "5.0.2";
++  version = "5.0.3";
  
-   src = fetchFromGitHub {
+   repoName = "greeter";
+ 
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "0q5jhg3gpcjfzfi7g33fv8pb916cqsgk6543b82yy97c20902ap9";
-+    sha256 = "0m3pd4sf86kk1wv9asq4z2816bcal076vlk820mrdz9b2fm79lh3";
+-    sha256 = "0557lr8czqwjrm39ykfacqw5x7nng7fmf1gxkif70xg7dk3lc7gd";
++    sha256 = "1zbfcdgjn57r8pz01xrz6kk8rmviq133snz9f1vqhjdsznk82w5i";
    };
  
    passthru = {
