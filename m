@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] peertube: Enforce nodejs 10.x
-Date: Fri, 03 Apr 2020 13:52:32 +0000
-Message-ID: <84189.patch.12a5c923e189@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] peertube: Add meta block
+Date: Fri, 03 Apr 2020 13:52:33 +0000
+Message-ID: <84189.patch.93f59619a933@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/12a5c923e1899bb9c62719d3072378fef6f942cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/93f59619a93300ff302ffa0d77d911f56b3a3b06
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/servers/peertube/default.nix | 2 +-
- pkgs/top-level/all-packages.nix   | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/peertube/default.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-index 8beb052b33e8..4bb0aca8a751 100644
+index 4bb0aca8a751..730da23a4aad 100644
 --- a/pkgs/servers/peertube/default.nix
 +++ b/pkgs/servers/peertube/default.nix
-@@ -31,7 +31,7 @@ let
+@@ -168,4 +168,33 @@ stdenv.mkDerivation rec {
+   '';
  
-   nodeHeaders = fetchurl {
-     url = "https://nodejs.org/download/release/v${nodejs.version}/node-v${nodejs.version}-headers.tar.gz";
--    sha256 = "16f20ya3ys6w5w6y6l4536f7jrgk4gz46bf71w1r1xxb26a54m32";
-+    sha256 = "1df3yhlwlvai0m9kvjyknjg11hnw0kj0rnhyzbwvsfjnmr6z8r76";
-   };
- 
-   patchedPackages = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 891de43f940c..10f18ccc68a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22374,7 +22374,9 @@ in
- 
-   peek = callPackage ../applications/video/peek { };
- 
--  peertube = callPackage ../servers/peertube { };
-+  peertube = callPackage ../servers/peertube {
-+    nodejs = pkgs.nodejs-10_x;
+   buildInputs = [ yarnModulesProd ];
++
++  meta = {
++    description = "A free software to take back control of your videos";
++
++    longDescription = ''
++      PeerTube aspires to be a decentralized and free/libre alternative to video
++      broadcasting services.
++
++      PeerTube is not meant to become a huge platform that would centralize
++      videos from all around the world. Rather, it is a network of
++      inter-connected small videos hosters.
++
++      Anyone with a modicum of technical skills can host a PeerTube server, aka
++      an instance. Each instance hosts its users and their videos. In this way,
++      every instance is created, moderated and maintained independently by
++      various administrators.
++
++      You can still watch from your account videos hosted by other instances
++      though if the administrator of your instance had previously connected it
++      with other instances.
++    '';
++
++    license = stdenv.lib.licenses.agpl3Plus;
++
++    homepage = "https://joinpeertube.org/";
++
++    platforms = stdenv.lib.platforms.linux; # not sure here
++    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer immae ];
 +  };
- 
-   pflask = callPackage ../os-specific/linux/pflask {};
- 
+ }
