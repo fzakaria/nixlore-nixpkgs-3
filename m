@@ -1,19 +1,19 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] maintainers/teams: add podman team
-Date: Fri, 03 Apr 2020 10:31:38 +0000
-Message-ID: <84177.r387139342@nixpkgs.nixlore.dev>
-In-Reply-To: <84177@nixpkgs.nixlore.dev>
-References: <84177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kondo: init at 0.3
+Date: Fri, 03 Apr 2020 10:32:55 +0000
+Message-ID: <84172.r387140163@nixpkgs.nixlore.dev>
+In-Reply-To: <84172@nixpkgs.nixlore.dev>
+References: <84172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84177#pullrequestreview-387139342
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84172#pullrequestreview-387140163
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM :tiger:
+Tested on NixOS unstable. 188.4MiB of savings on a rust project! Works correctly.
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
