@@ -1,37 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluespec: unstable-2020.02.09 -> unstable-2020.04.03
-Date: Fri, 03 Apr 2020 01:22:07 +0000
-Message-ID: <84142.c608177694@nixpkgs.nixlore.dev>
-In-Reply-To: <84142@nixpkgs.nixlore.dev>
-References: <84142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.5.115 -> 1.5.123
+Date: Fri, 03 Apr 2020 01:27:45 +0000
+Message-ID: <84151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84142#issuecomment-608177694
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84151
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently still fails in the smoketest:
+###### Motivation for this change
 
-```
-Comparing result of Bluespec Simulation
-Some simulator specific difference expected
-./mkFibOne.bexe > smoke_test_bluesim.out
-Unable to start itcl -- Can't find a usable itcl.tcl in the following directories:
-    /nix/store/049inb6w0w1pmm8sa2addwqvg10p75jc-tcl-8.6.9/lib/itcl4.2.0 ./library /build/source/inst/bin/core/../lib/itcl4.2.0 /build/source/inst/bin/core/../library /build/source/inst/bin/core/../../library /build/source/inst/bin/core/../../itcl/library /build/source/inst/bin/core/../../../itcl/library /build/source/inst/bin/core/../../itcl-ng/itcl/library /nix/store/049inb6w0w1pmm8sa2addwqvg10p75jc-tcl-8.6.9/lib /nix/store/049inb6w0w1pmm8sa2addwqvg10p75jc-tcl-8.6.9/lib/itcl4.2.0
-This probably means that Itcl/Tcl weren't installed properly.
-If you know where the Itcl library directory was installed,
-you can set the environment variable ITCL_LIBRARY to point
-to the library directory.
+Keep Brave Browser up-to-date
 
-./mkFibOne.bexe: exec: line 12: /tcllib/bluespec/bluesim.tcl: not found
-make[1]: *** [Makefile:103: smoke_test_bluesim] Error 127
-make[1]: *** Waiting for unfinished jobs....
-diff mkFibOne.out.expected smoke_test_verilog.out
+###### Things done
 
-Bluespec installation looks OK
-make[1]: Leaving directory '/build/source/examples/smoke_test'
-make: *** [Makefile:34: check] Error 2
-builder for '/nix/store/70zx65r4lbmicbabxngybmfmqmrvjas4-bluespec-unstable-2020.04.03.drv' failed with exit code 2
-```
+Update version and checksum. Tested the build as well.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84151
+base-commit: 18b89e7abddc90e8dcdb616c5a6321dd46de7631
