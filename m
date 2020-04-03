@@ -1,47 +1,75 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/34] pantheon.switchboard-plug-a11y: 2.1.3 -> 2.2.0
-Date: Fri, 03 Apr 2020 22:00:13 +0000
-Message-ID: <84215.patch.5093dcea7b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/34] pantheon.switchboard-plug-datetime: 2.1.6 -> 2.1.7
+Date: Fri, 03 Apr 2020 22:00:14 +0000
+Message-ID: <84215.patch.fac751f8159d@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/5093dcea7b87b331fdac34f7a6ebd3ecc55c7338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/fac751f8159d8e4714303a99e257e2d5f6497ebb
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/switchboard-plugs/a11y/default.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../apps/switchboard-plugs/datetime/default.nix     | 13 ++-----------
+ .../apps/switchboard-plugs/datetime/timezone.patch  | 13 -------------
+ 2 files changed, 2 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
-index 5cd5d365ed95..e1868b39f283 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+index 501059896f24..271c2e156140 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-a11y";
--  version = "2.1.3";
-+  version = "2.2.0";
+   pname = "switchboard-plug-datetime";
+-  version = "2.1.6";
++  version = "2.1.7";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "1wh46lrsliii5bbvfc4xnzgnii2v7sqxnbn43ylmyqppfv9mk1wd";
-+    sha256 = "0g8lhdwv9g16kjn7yxnl6x4rscjl2206ljfnghpxc4b5lwhqxxnw";
+-    sha256 = "09734c3qc0296zf14rdhl4p6ppga015rz9hhsvlcc3nvyw7kdqkc";
++    sha256 = "0lpmxl42r5vn6mddwppn6zwmai0yabs3n467w027vkzw4axdi6bf";
    };
  
-   patches = [
-@@ -51,8 +51,6 @@ stdenv.mkDerivation rec {
+   passthru = {
+@@ -46,15 +46,6 @@ stdenv.mkDerivation rec {
      switchboard
    ];
  
+-  patches = [
+-    (substituteAll {
+-      src = ./timezone.patch;
+-      tzdata = "${tzdata}/share/zoneinfo/zone.tab";
+-    })
+-  ];
+-
 -  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
 -
    meta = with stdenv.lib; {
-     description = "Switchboard Universal Access Plug";
-     homepage = https://github.com/elementary/switchboard-plug-a11y;
+     description = "Switchboard Date & Time Plug";
+     homepage = https://github.com/elementary/switchboard-plug-datetime;
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
+deleted file mode 100644
+index 35f73d365990..000000000000
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/Parser.vala b/src/Parser.vala
+-index faccb64..432a362 100644
+---- a/src/Parser.vala
+-+++ b/src/Parser.vala
+-@@ -28,7 +28,7 @@ public class DateTime.Parser : GLib.Object {
+-         return parser;
+-     }
+-     private Parser () {
+--        var file = File.new_for_path ("/usr/share/zoneinfo/zone.tab");
+-+        var file = File.new_for_path ("@tzdata@");
+-         if (!file.query_exists ()) {
+-             critical ("/usr/share/zoneinfo/zone.tab doesn't exist !");
+-             return;
