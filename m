@@ -1,51 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp: 20191119 -> 20200225.1
-Date: Fri, 03 Apr 2020 01:09:28 +0000
-Message-ID: <84149.patch.40f57fc01fee@nixpkgs.nixlore.dev>
-In-Reply-To: <84149@nixpkgs.nixlore.dev>
-References: <84149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mirage: init at 0.5.1
+Date: Fri, 03 Apr 2020 01:14:20 +0000
+Message-ID: <84150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84149/commits/40f57fc01fee626c33e8090c240c00b3fb443c36
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/abseil-cpp/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
-index bd896fb9c65d..c6071a7bbfe7 100644
---- a/pkgs/development/libraries/abseil-cpp/default.nix
-+++ b/pkgs/development/libraries/abseil-cpp/default.nix
-@@ -2,23 +2,22 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abseil-cpp";
--  date = "20191119";
--  rev = "8ba96a8244bbe334d09542e92d566673a65c1f78";
--  version = "${date}-${rev}";
-+  version = "20200225.1";
- 
-   src = fetchFromGitHub {
-     owner = "abseil";
-     repo = "abseil-cpp";
--    rev = rev;
--    sha256 = "089bvlspgdgi40fham20qy1m97gr1jh5k5czz49dincpd18j6inb";
-+    rev = version;
-+    sha256 = "035bffayslawc19q2gmlkr6n6r7k7mvriaq7352rv6gyzaplr98w";
-   };
- 
-   nativeBuildInputs = [ cmake ];
- 
-   meta = with stdenv.lib; {
-     description = "An open-source collection of C++ code designed to augment the C++ standard library";
--    homepage = https://abseil.io/;
-+    homepage = "https://abseil.io/";
-     license = licenses.asl20;
-+    platforms = platforms.all;
-     maintainers = [ maintainers.andersk ];
-   };
- }
+Package new application `mirage` as attribute `mirage-im` (there's an existing alias, maybe I could remove it?).
+
+This is a draft since the application doesn't work yet.
+
+This fixes #84147.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84150
+base-commit: 7403a99091311e09add64ef591d3f6503b223b46
