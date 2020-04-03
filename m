@@ -1,54 +1,148 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] peertube: init at 1.2.0
-Date: Fri, 03 Apr 2020 13:52:28 +0000
-Message-ID: <84189.patch.b3d29bfdc490@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] Add peertube service
+Date: Fri, 03 Apr 2020 13:52:29 +0000
+Message-ID: <84189.patch.ee552e357ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/b3d29bfdc4904e2c536a91b91411cbfaf0f1700f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/ee552e357ee74867536557644d840891631d70fe
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All credit goes to
+Stolen from https://github.com/nix-community/nur-combined/blob/master/repos/immae/modules/webapps/peertube.nix
 
-    https://github.com/nix-community/nur-combined/tree/master/repos/immae/pkgs/webapps/peertube
-
-which means to Immae.
+and thus from Immae.
 
 Code was only changed for minor stylistic purposes.
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/servers/peertube/default.nix             |   156 +
- pkgs/servers/peertube/ldap.patch              |   542 +
- pkgs/servers/peertube/ldap_yarn.patch         |   278 +
- pkgs/servers/peertube/peertube.json           |    15 +
- pkgs/servers/peertube/sendmail.patch          |   121 +
- pkgs/servers/peertube/yarn-packages.nix       | 11552 ++++++++++++++++
- pkgs/servers/peertube/yarn_fix_bluebird.patch |    53 +
- .../peertube/yarn_fix_bluebird_ldap.patch     |    53 +
- 8 files changed, 12770 insertions(+)
- create mode 100644 pkgs/servers/peertube/default.nix
- create mode 100644 pkgs/servers/peertube/ldap.patch
- create mode 100644 pkgs/servers/peertube/ldap_yarn.patch
- create mode 100644 pkgs/servers/peertube/peertube.json
- create mode 100644 pkgs/servers/peertube/sendmail.patch
- create mode 100644 pkgs/servers/peertube/yarn-packages.nix
- create mode 100644 pkgs/servers/peertube/yarn_fix_bluebird.patch
- create mode 100644 pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch
+ .../services/web-apps/peertube/default.nix    | 116 ++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/peertube/default.nix
 
-[nixlore: this patch is 434821 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-diff --git a/pkgs/servers/peertube/ldap.patch b/pkgs/servers/peertube/ldap.patch
-diff --git a/pkgs/servers/peertube/ldap_yarn.patch b/pkgs/servers/peertube/ldap_yarn.patch
-diff --git a/pkgs/servers/peertube/peertube.json b/pkgs/servers/peertube/peertube.json
-diff --git a/pkgs/servers/peertube/sendmail.patch b/pkgs/servers/peertube/sendmail.patch
-diff --git a/pkgs/servers/peertube/yarn-packages.nix b/pkgs/servers/peertube/yarn-packages.nix
-diff --git a/pkgs/servers/peertube/yarn_fix_bluebird.patch b/pkgs/servers/peertube/yarn_fix_bluebird.patch
-diff --git a/pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch b/pkgs/servers/peertube/yarn_fix_bluebird_ldap.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b3d29bfdc4904e2c536a91b91411cbfaf0f1700f.patch
+diff --git a/nixos/modules/services/web-apps/peertube/default.nix b/nixos/modules/services/web-apps/peertube/default.nix
+new file mode 100644
+index 000000000000..b67e6e42fcec
+--- /dev/null
++++ b/nixos/modules/services/web-apps/peertube/default.nix
+@@ -0,0 +1,116 @@
++{ lib, pkgs, config, ... }:
++
++let
++  name = "peertube";
++  cfg = config.services.peertube;
++
++  uid = config.ids.uids.peertube;
++  gid = config.ids.gids.peertube;
++in
++{
++  options.services.peertube = {
++    enable = lib.mkEnableOption "Enable Peertube’s service";
++
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = name;
++      description = "User account under which Peertube runs";
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = name;
++      description = "Group under which Peertube runs";
++    };
++
++    dataDir = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/${name}";
++      description = ''
++        The directory where Peertube stores its data.
++      '';
++    };
++
++    configFile = lib.mkOption {
++      type = lib.types.path;
++      description = ''
++        The configuration file path for Peertube.
++        '';
++    };
++
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.webapps.peertube;
++      description = ''
++        Peertube package to use.
++        '';
++    };
++
++    # Output variables
++    systemdStateDirectory = lib.mkOption {
++      type = lib.types.str;
++
++      # Use ReadWritePaths= instead if varDir is outside of /var/lib
++      default = assert lib.strings.hasPrefix "/var/lib/" cfg.dataDir;
++        lib.strings.removePrefix "/var/lib/" cfg.dataDir;
++
++      description = ''
++      Adjusted Peertube data directory for systemd
++      '';
++
++      readOnly = true;
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    users.users = lib.optionalAttrs (cfg.user == name) (lib.singleton {
++      inherit name;
++      inherit uid;
++      group = cfg.group;
++      description = "Peertube user";
++      home = cfg.dataDir;
++      useDefaultShell = true;
++    });
++
++    users.groups = lib.optionalAttrs (cfg.group == name) (lib.singleton {
++      inherit name;
++      inherit gid;
++    });
++
++    systemd.services.peertube = {
++      description = "Peertube";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" "postgresql.service" ];
++      wants = [ "postgresql.service" ];
++
++      environment.NODE_CONFIG_DIR = "${cfg.dataDir}/config";
++      environment.NODE_ENV = "production";
++      environment.HOME = cfg.package;
++
++      path = [ pkgs.nodejs pkgs.bashInteractive pkgs.ffmpeg pkgs.openssl ];
++
++      script = ''
++        install -m 0750 -d ${cfg.dataDir}/config
++        ln -sf ${cfg.configFile} ${cfg.dataDir}/config/production.yaml
++        exec npm run start
++      '';
++
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        WorkingDirectory = cfg.package;
++        StateDirectory = cfg.systemdStateDirectory;
++        StateDirectoryMode = 0750;
++        PrivateTmp = true;
++        ProtectHome = true;
++        ProtectControlGroups = true;
++        Restart = "always";
++        Type = "simple";
++        TimeoutSec = 60;
++      };
++
++      unitConfig.RequiresMountsFor = cfg.dataDir;
++    };
++  };
++}
++
