@@ -1,31 +1,40 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wg-quick: Fix after wireguard got upstreamed
-Date: Fri, 03 Apr 2020 09:18:42 +0000
-Message-ID: <84173.patch.644d643d6846@nixpkgs.nixlore.dev>
-In-Reply-To: <84173@nixpkgs.nixlore.dev>
-References: <84173@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 80.0.3987.162 -> 80.0.3987.163
+Date: Fri, 03 Apr 2020 09:19:02 +0000
+Message-ID: <84174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84173/commits/644d643d68464c9f0ce5c17a3b31b4a9d927b7a2
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84174
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wg-quick.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://chromereleases.googleblog.com/2020/04/stable-channel-update-for-desktop.html
 
-diff --git a/nixos/modules/services/networking/wg-quick.nix b/nixos/modules/services/networking/wg-quick.nix
-index b770d47d269e..ff1bdeed9f48 100644
---- a/nixos/modules/services/networking/wg-quick.nix
-+++ b/nixos/modules/services/networking/wg-quick.nix
-@@ -302,7 +302,7 @@ in {
-   ###### implementation
- 
-   config = mkIf (cfg.interfaces != {}) {
--    boot.extraModulePackages = [ kernel.wireguard ];
-+    boot.extraModulePackages = optional (versionOlder kernel.kernel.version "5.6") kernel.wireguard;
-     environment.systemPackages = [ pkgs.wireguard-tools ];
-     # This is forced to false for now because the default "--validmark" rpfilter we apply on reverse path filtering
-     # breaks the wg-quick routing because wireguard packets leave with a fwmark from wireguard.
+Note: This update contains only two fixes [0]. The fix that reverts a
+feature which caused a crash spike on 80.0.3987.162 [1] seems important
+for us (though the commit doesn't provide any data on the crash spike).
+
+[0]: https://chromium.googlesource.com/chromium/src/+log/80.0.3987.162..80.0.3987.163?pretty=fuller
+[1]: https://chromium.googlesource.com/chromium/src/+/fc11c43603c05a9ef77430a6b4081a01969d2bf4
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84174
+base-commit: 23b5b1fb84906179a220db6fb28c4b7d716f9a63
