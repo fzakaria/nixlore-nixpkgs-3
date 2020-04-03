@@ -1,37 +1,44 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] freeoffice: 973 -> 976
-Date: Fri, 03 Apr 2020 12:06:43 +0000
-Message-ID: <84184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] freeoffice: 973 -> 974
+Date: Fri, 03 Apr 2020 12:06:44 +0000
+Message-ID: <84184.patch.a1d49d6c6977@nixpkgs.nixlore.dev>
+In-Reply-To: <84184@nixpkgs.nixlore.dev>
+References: <84184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84184/commits/a1d49d6c69776a7ab2072321850781f933c49b01
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Cherry picked from PR #82038
 
-Backport from master to release-20.03.
+Changelog:
 
-Updates freeoffice to the latest version.
-
-See https://github.com/NixOS/nixpkgs/pull/83495 and https://github.com/NixOS/nixpkgs/pull/82038
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://www.freeoffice.com/en/download/servicepacks
+(cherry picked from commit 44085e35017d1a07f436bc66b526f5699698629d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84184
-base-commit: cf0855c899c9ceb2413a7d5553e76695b398aac0
+ pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
+index ff54f8ff90f0..b114194d5633 100644
+--- a/pkgs/applications/office/softmaker/freeoffice.nix
++++ b/pkgs/applications/office/softmaker/freeoffice.nix
+@@ -2,13 +2,13 @@
+ 
+ callPackage ./generic.nix (args // rec {
+   pname = "freeoffice";
+-  version = "973";
++  version = "974";
+   edition = "2018";
+   suiteName = "FreeOffice";
+ 
+   src = fetchurl {
+     url = "https://www.softmaker.net/down/softmaker-freeoffice-${version}-amd64.tgz";
+-    sha256 = "0xac4ynf1lfh8qmni5bhp4ybaamdfngva4bqaq21n1m4pgrx1ba5";
++    sha256 = "0z7131qmqyv1m9phm7wzvb5z7wkh27h59lsa3zc0zjkykikmjrp2";
+   };
+ 
+   archive = "freeoffice${edition}.tar.lzma";
