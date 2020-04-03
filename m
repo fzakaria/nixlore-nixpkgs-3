@@ -1,12 +1,12 @@
 From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kicad-unstable-small: init to build kicad-unstable's base on hydra
-Date: Fri, 03 Apr 2020 15:19:55 +0000
-Message-ID: <82634.rc403080903@nixpkgs.nixlore.dev>
-In-Reply-To: <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
-References: <82634@nixpkgs.nixlore.dev> <82634.patch.1059fdf1433b@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2020 15:28:23 +0000
+Message-ID: <82634.rc403086621@nixpkgs.nixlore.dev>
+In-Reply-To: <82634.rc403080903@nixpkgs.nixlore.dev>
+References: <82634@nixpkgs.nixlore.dev> <82634.rc403080903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r403080903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82634#discussion_r403086621
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # additionally, libngspice is marked as linux only, though it should support darwin
 > +    broken = stdenv.isDarwin;
 
-I'm not sure this should actually be marked as broken, the issue currently seems to be dependencies and not this package...
+tag @tbenst since `wxPython_4_0` should support darwin, but doesn't use wxmac (and no maintainer is listed in the package)
+and @bgamari since `libngspice` seems like [it should](https://github.com/imr/ngspice/blob/master/build-for-mac-os.sh) support darwin as well
