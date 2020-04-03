@@ -1,18 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Fri, 03 Apr 2020 23:10:18 +0000
-Message-ID: <83447.c608786009@nixpkgs.nixlore.dev>
-In-Reply-To: <83447@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
+Date: Fri, 03 Apr 2020 23:31:26 +0000
+Message-ID: <83336.rc403383390@nixpkgs.nixlore.dev>
+In-Reply-To: <83336.patch.677618682a1a@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev> <83336.patch.677618682a1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-608786009
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r403383390
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if we can actually build it now via borg after #84124...
-@GrahamcOfBorg build python37Packages.qiskit-aqua
-@GrahamcOfBorg build python38Packages.qiskit-aqua
-Took everyone's code review suggestions into account, and added an ugly-ish description of why pyscf #78872 isn't included, along with an ImportWarning when someone would try to use the appropriate chemistry section of this package.
+> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  name = "fitnesstrax";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "luminescent-dreams";
+> +    repo = "fitnesstrax";
+> +    rev = "${name}-${version}";
+
+you should switch the `name` attr to `pname` at a lower level they are concatenated like `${pname}-${version}` to make `name` But it's not available at an attribute level. Currently the derivation name is just `fitnesstrax`.
