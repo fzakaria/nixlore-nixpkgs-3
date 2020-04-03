@@ -1,23 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config request: put in useDHCP stuff in hardware-configuration.nix
-Date: Fri, 03 Apr 2020 03:05:10 +0000
-Message-ID: <73595.c608204048@nixpkgs.nixlore.dev>
-In-Reply-To: <73595@nixpkgs.nixlore.dev>
-References: <73595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pgsidekick: init at unstable-2014-11-23
+Date: Fri, 03 Apr 2020 09:02:08 +0000
+Message-ID: <73720.rc402859859@nixpkgs.nixlore.dev>
+In-Reply-To: <73720@nixpkgs.nixlore.dev>
+References: <73720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73595#issuecomment-608204048
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73720#discussion_r402859859
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->adding or removing a NIC means (1) running nixos-generate-config only to see it updates hardware-configuration.nix and not configuration.nix, then having to (2) manually copy over the entries.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgsql_http.nix b/pkgs/servers/sql/postgresql/ext/pgsql_http.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +    cp *.so      $out/lib
+> +    cp *.sql     $out/share/postgresql/extension
+> +    cp *.control $out/share/postgresql/extension
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Temporal Tables PostgreSQL Extension ";
 
->if we fix this issue, by moving the generated stuff into hardware-configuration.nix and use mkDefault
-
-Yes, that would be a better workaround for #75515. Best would be to fix `networking.useDHCP` instead of deprecating it.
-
->When you put `networking.interfaces.enp0s31f6.useDHCP = true;` into hardware-configuration.nix, you can't change it to false
-
-When `mkDefault` is used, my concern no longer applies.
+Looks like description is copy-pasted from other expression, right?
