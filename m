@@ -1,32 +1,33 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boost17x: boost171 -> boost172
-Date: Fri, 03 Apr 2020 11:54:49 +0000
-Message-ID: <84182.patch.4458697264cf@nixpkgs.nixlore.dev>
-In-Reply-To: <84182@nixpkgs.nixlore.dev>
-References: <84182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] uhd: 3.14.0.0 -> 3.15.0.0
+Date: Fri, 03 Apr 2020 11:56:44 +0000
+Message-ID: <84183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84182/commits/4458697264cf0a56e63ed48c9d00dd982545b068
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84183
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10551103fd50..cbe361b66a37 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11177,7 +11177,7 @@ in
-   boost170 = callPackage ../development/libraries/boost/1.70.nix { };
-   boost171 = callPackage ../development/libraries/boost/1.71.nix { };
-   boost172 = callPackage ../development/libraries/boost/1.72.nix { };
--  boost17x = boost171;
-+  boost17x = boost172;
-   boost = boost16x;
- 
-   boost_process = callPackage ../development/libraries/boost-process { };
+Update + Make uhd's build more configurable.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84183
+base-commit: 2d2fc9a10a4d2cff575d7e132f68c48e0c65d3a9
