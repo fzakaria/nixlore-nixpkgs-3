@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Fri, 03 Apr 2020 18:58:46 +0000
-Message-ID: <83447.c608606283@nixpkgs.nixlore.dev>
-In-Reply-To: <83447@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev>
+Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
+Date: Fri, 03 Apr 2020 19:18:13 +0000
+Message-ID: <83433.c608614380@nixpkgs.nixlore.dev>
+In-Reply-To: <83433@nixpkgs.nixlore.dev>
+References: <83433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-608606283
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-608614380
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple @timokau @bcdarwin got a second to review? Clean eval, build is clean locally & via ``nixpkgs-review pr 83447``.
+We decided Hydra should not build unfree, redistributable software in Hydra at this point, with very few exceptions. The only exception at this point is unfree redistributable firmware.
