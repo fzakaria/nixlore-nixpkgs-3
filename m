@@ -1,16 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 2.8 -> 2.9
-Date: Fri, 03 Apr 2020 19:18:20 +0000
-Message-ID: <84192.c608614422@nixpkgs.nixlore.dev>
-In-Reply-To: <84192@nixpkgs.nixlore.dev>
-References: <84192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] darcs: Fix build (Use old GHC)
+Date: Fri, 03 Apr 2020 19:19:55 +0000
+Message-ID: <84155.c608615040@nixpkgs.nixlore.dev>
+In-Reply-To: <84155@nixpkgs.nixlore.dev>
+References: <84155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84192#issuecomment-608614422
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84155#issuecomment-608615040
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.requests
-@GrahamcOfBorg build python38Packages.requests
+Merged in 239d72ca19f3b1b9af23d1a4ba3e0fb2f355af93 already.
