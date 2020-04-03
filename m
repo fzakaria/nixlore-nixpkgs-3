@@ -1,13 +1,13 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] guix: init at 1.1.0
-Date: Fri, 03 Apr 2020 17:29:12 +0000
-Message-ID: <84004.rc403173329@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2020 18:14:21 +0000
+Message-ID: <84004.rc403212524@nixpkgs.nixlore.dev>
 In-Reply-To: <84004.rc402646210@nixpkgs.nixlore.dev>
 References: <84004@nixpkgs.nixlore.dev> <84004.rc402646210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84004#discussion_r403173329
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84004#discussion_r403212524
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-fair enough, will push in a few hours
+if a url is available, it should be preferred. fetchgit requires getting all of the git history and is more expensive.
