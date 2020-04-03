@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong COLLATE and CTYPE settings on the DB created by the matrix-synapse service
-Date: Fri, 03 Apr 2020 14:16:17 +0000
-Message-ID: <84138.c608457955@nixpkgs.nixlore.dev>
-In-Reply-To: <84138@nixpkgs.nixlore.dev>
-References: <84138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulseeffects: 4.7.1 -> 4.7.2
+Date: Fri, 03 Apr 2020 14:31:34 +0000
+Message-ID: <84186.merged.1585924294@nixpkgs.nixlore.dev>
+In-Reply-To: <84186@nixpkgs.nixlore.dev>
+References: <84186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84138#issuecomment-608457955
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84186
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you see the release notes of 20.03?
-I think 8be61f7a36f403c15e1a242e129be7375aafaa85 should have already fixed the issue, or at least it tell us how to handle it properly.
+Merged into master as 470b916556a800147fce11aef05fc503663cbdba.
