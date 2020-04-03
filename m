@@ -1,21 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [20.03] mariadb: backport updates
-Date: Fri, 03 Apr 2020 12:54:31 +0000
-Message-ID: <84164.c608417181@nixpkgs.nixlore.dev>
-In-Reply-To: <84164@nixpkgs.nixlore.dev>
-References: <84164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] softmaker-office: 974 -> 976
+Date: Fri, 03 Apr 2020 13:05:21 +0000
+Message-ID: <84166.merged.1585919121@nixpkgs.nixlore.dev>
+In-Reply-To: <84166@nixpkgs.nixlore.dev>
+References: <84166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84164#issuecomment-608417181
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84166
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did that now, also had to manually add the
-
-> (cherry picked from commit …)
-
-line usually created from the `git cherry-pick` `-x` parameter.
-
-Pleas remember to always to backport cherrypicks with this parameter.
+Merged into master as 8f9daf0e7be466bb859ab149ed95874d7b4105bc.
