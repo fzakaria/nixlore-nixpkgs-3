@@ -1,33 +1,32 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] service: peertube: Fix default package setting
-Date: Fri, 03 Apr 2020 13:52:47 +0000
-Message-ID: <84189.patch.a8fd5086506f@nixpkgs.nixlore.dev>
-In-Reply-To: <84189@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 4.1.0 -> 4.3.1
+Date: Fri, 03 Apr 2020 14:00:34 +0000
+Message-ID: <84190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/a8fd5086506f8d6fcf99ae38b3b84fbd5f35e4a2
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84190
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-Suggested-by: samlich <nixos@samli.ch>
----
- nixos/modules/services/web-apps/peertube/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update PlatformIO to its latest release.
 
-diff --git a/nixos/modules/services/web-apps/peertube/default.nix b/nixos/modules/services/web-apps/peertube/default.nix
-index 744713efb5e6..276e36cf7d2c 100644
---- a/nixos/modules/services/web-apps/peertube/default.nix
-+++ b/nixos/modules/services/web-apps/peertube/default.nix
-@@ -48,7 +48,7 @@ in
- 
-     package = lib.mkOption {
-       type = lib.types.package;
--      default = pkgs.webapps.peertube;
-+      default = pkgs.peertube;
-       description = ''
-         Peertube package to use.
-       '';
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84190
+base-commit: eb0148e90b3e35730dab3c668bf93e4cb5d8e633
