@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] peertube: Remove LDAP support patches
-Date: Fri, 03 Apr 2020 13:52:31 +0000
-Message-ID: <84189.patch.8db02d05ddbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] peertube: Enforce nodejs 10.x
+Date: Fri, 03 Apr 2020 13:52:32 +0000
+Message-ID: <84189.patch.12a5c923e189@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/8db02d05ddbe619b8124cf61895359c414a0f5e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/12a5c923e1899bb9c62719d3072378fef6f942cf
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/servers/peertube/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/servers/peertube/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix   | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-index 8d09df8e7ce3..8beb052b33e8 100644
+index 8beb052b33e8..4bb0aca8a751 100644
 --- a/pkgs/servers/peertube/default.nix
 +++ b/pkgs/servers/peertube/default.nix
-@@ -8,8 +8,6 @@
- , python
- , nodejs
- , nodePackages
--
--, ldap ? false
- }:
+@@ -31,7 +31,7 @@ let
  
- let
-@@ -37,7 +35,7 @@ let
+   nodeHeaders = fetchurl {
+     url = "https://nodejs.org/download/release/v${nodejs.version}/node-v${nodejs.version}-headers.tar.gz";
+-    sha256 = "16f20ya3ys6w5w6y6l4536f7jrgk4gz46bf71w1r1xxb26a54m32";
++    sha256 = "1df3yhlwlvai0m9kvjyknjg11hnw0kj0rnhyzbwvsfjnmr6z8r76";
    };
  
    patchedPackages = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
--    patches = if ldap then [ ./ldap.patch ././yarn_fix_bluebird_ldap.patch ] else [ ./yarn_fix_bluebird.patch ];
-+    patches = [ ./yarn_fix_bluebird.patch ];
-     installPhase = ''
-       mkdir $out
-       cp package.json yarn.lock $out/
-@@ -133,7 +131,7 @@ let
-   );
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 891de43f940c..10f18ccc68a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22374,7 +22374,9 @@ in
  
-   patchedServer = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
--    patches = lib.optionals ldap [ ./ldap.patch ] ++ [ ./sendmail.patch ];
-+    patches = [ ./sendmail.patch ];
+   peek = callPackage ../applications/video/peek { };
  
-     buildPhase = ''
-       ln -s ${yarnModules}/node_modules .
-@@ -158,8 +156,6 @@ stdenv.mkDerivation rec {
-     sha256 = "18fp3fy1crw67gdpc29nr38b5zy2f68l70w47zwp7dzhd8bbbipp";
-   };
+-  peertube = callPackage ../servers/peertube { };
++  peertube = callPackage ../servers/peertube {
++    nodejs = pkgs.nodejs-10_x;
++  };
  
--  patches = lib.optionals ldap [ ./ldap_yarn.patch ];
--
-   buildPhase = ''
-     ln -s ${yarnModulesProd}/node_modules .
-     rm -rf dist/server && cp -a ${patchedServer}/server dist
+   pflask = callPackage ../os-specific/linux/pflask {};
+ 
