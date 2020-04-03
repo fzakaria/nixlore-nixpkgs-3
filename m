@@ -1,49 +1,66 @@
-From: "Mike Sperber" <sperber@deinprogramm.de>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/28] polysemy-plugin: fix build
-Date: Fri, 03 Apr 2020 01:52:20 +0000
-Message-ID: <84155.patch.c6b5228e6569@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/28] haskellPackages.pandoc-crossref: fix build
+Date: Fri, 03 Apr 2020 01:52:21 +0000
+Message-ID: <84155.patch.aa561dbc388f@nixpkgs.nixlore.dev>
 In-Reply-To: <84155@nixpkgs.nixlore.dev>
 References: <84155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84155/commits/c6b5228e6569acda6238b36d7ccc6e1211c2ce38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84155/commits/aa561dbc388fa8007c6a9651ad66838f2ff5cfc5
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It needs an older version of ghc-tcplugins-extra.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
- .../haskell-modules/configuration-hackage2nix.yaml        | 1 -
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ .../development/haskell-modules/configuration-common.nix | 9 ++++++++-
+ .../haskell-modules/configuration-hackage2nix.yaml       | 2 --
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index da2421d05ab3..eb92364760fb 100644
+index da2421d05ab3..c8eb5c0ab1ce 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1489,4 +1489,12 @@ self: super: {
-   # Needs a version that's newer than LTS-15.x provides.
-   weeder = super.weeder.override { generic-lens = self.generic-lens_2_0_0_0;  };
+@@ -360,7 +360,6 @@ self: super: {
+   optional = dontCheck super.optional;
+   orgmode-parse = dontCheck super.orgmode-parse;
+   os-release = dontCheck super.os-release;
+-  pandoc-crossref = dontCheck super.pandoc-crossref;  # (most likely change when no longer 0.3.2.1) https://github.com/lierdakil/pandoc-crossref/issues/199
+   persistent-redis = dontCheck super.persistent-redis;
+   pipes-extra = dontCheck super.pipes-extra;
+   pipes-websockets = dontCheck super.pipes-websockets;
+@@ -1200,6 +1199,14 @@ self: super: {
+     '';
+   });
  
-+  polysemy-plugin = super.polysemy-plugin.override {
-+    # polysemy-plugin 0.2.5.0 has constraint ghc-tcplugins-extra (==0.3.*)
-+    # This upstream issue is relevant:
-+    # https://github.com/polysemy-research/polysemy/issues/322
-+    ghc-tcplugins-extra = self.ghc-tcplugins-extra_0_3_2;
-+    # version of Polysemy the plugin goes with
-+    polysemy = self.polysemy_1_3_0_0;
-+  };
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
++  # Remove unecessary constraint:
++  # https://github.com/haskell-infra/hackage-trustees/issues/258
++  data-accessor-template = overrideCabal super.data-accessor-template (drv: {
++    postPatch = ''
++      sed -i 's#template-haskell >=2.11 && <2.15#template-haskell#' data-accessor-template.cabal
++    '';
++  });
++
+   # test suite failure: https://github.com/jgm/pandoc/issues/5582
+   pandoc = dontCheck super.pandoc;
+ 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index c62797a304e9..0be47c1251d7 100644
+index c62797a304e9..374db049c9b8 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -8341,7 +8341,6 @@ broken-packages:
-   - polydata
-   - polydata-core
-   - polynomial
--  - polysemy-plugin
-   - polysemy-RandomFu
-   - polysemy-zoo
-   - polyseq
+@@ -3991,7 +3991,6 @@ broken-packages:
+   - dash-haskell
+   - data-accessor-monads-fd
+   - data-accessor-monads-tf
+-  - data-accessor-template
+   - data-aviary
+   - data-base
+   - data-basic
+@@ -8037,7 +8036,6 @@ broken-packages:
+   - pam
+   - pan-os-syslog
+   - panda
+-  - pandoc-crossref
+   - pandoc-emphasize-code
+   - pandoc-filter-graphviz
+   - pandoc-include
