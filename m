@@ -1,89 +1,84 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] pantheon.switchboard-plug-keyboard: 2.3.5 -> 2.3.6
-Date: Fri, 03 Apr 2020 22:00:15 +0000
-Message-ID: <84215.patch.441d85c4c502@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] pantheon.switchboard-plug-network: 2.2.0 -> 2.3.0
+Date: Fri, 03 Apr 2020 22:00:16 +0000
+Message-ID: <84215.patch.f38f4d73a575@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/441d85c4c50214128fc4a4dfa138edf250414e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/f38f4d73a575d09cc9c7bf85b357fc066be149e2
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../switchboard-plugs/keyboard/default.nix    | 18 ++-------------
- .../apps/switchboard-plugs/keyboard/xkb.patch | 22 -------------------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
+ .../switchboard-plugs/network/default.nix     |  4 ++--
+ .../switchboard-plugs/network/fix-paths.patch | 23 ++++++-------------
+ 2 files changed, 9 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-index 81a694f2ea93..bb563796eab9 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+index 1ff1068119b7..99880e318f53 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-keyboard";
--  version = "2.3.5";
-+  version = "2.3.6";
+   pname = "switchboard-plug-network";
+-  version = "2.2.0";
++  version = "2.3.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "17iijb7imxw5zv7vkrbc1vsp87k900yqgyv7ycz1gw37xb4klsyp";
-+    sha256 = "08zpw7ygrqmwwznvxkf4xbrgwbjkbwc95sw1ikikg3143ql9qclp";
+-    sha256 = "0zg4bxrrw1nmm91yp8ymji7mha2wcjrwljcnpcvxq7lf8f2k0145";
++    sha256 = "0pqkr7swjgla8klcjdcwgk2fipiwvylk8m71l1fymazvzwxrbxw6";
    };
  
    passthru = {
-@@ -51,20 +51,6 @@ stdenv.mkDerivation rec {
-     switchboard
-   ];
- 
--  patches = [
--    (substituteAll {
--      src = ./xkb.patch;
--      config = "${xorg.xkeyboardconfig}/share/X11/xkb/rules/evdev.xml";
--    })
--    # Fix build with latest vala.
--    (fetchpatch {
--      url = "https://github.com/elementary/switchboard-plug-keyboard/commit/28fa960f607f0b1d67f2864965a079bdfc23e3a8.patch";
--      sha256 = "0121qcg8n7gkz7gpwrxc1cx0nnypj02zy2jmp3cks5r9sc0yi0hw";
--    })
--  ];
--
--  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
--
-   meta = with stdenv.lib; {
-     description = "Switchboard Keyboard Plug";
-     homepage = https://github.com/elementary/switchboard-plug-keyboard;
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
-deleted file mode 100644
-index 33237d9c9392..000000000000
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/src/Layout/Handler.vala b/src/Layout/Handler.vala
--index 297314b..b36509a 100644
----- a/src/Layout/Handler.vala
--+++ b/src/Layout/Handler.vala
--@@ -29,7 +29,7 @@ public class Pantheon.Keyboard.LayoutPage.LayoutHandler : GLib.Object {
--     }
--
--     private void parse_layouts () {
---        Xml.Doc* doc = Xml.Parser.parse_file ("/usr/share/X11/xkb/rules/evdev.xml");
--+        Xml.Doc* doc = Xml.Parser.parse_file ("@config@");
--         if (doc == null) {
--             critical ("'evdev.xml' not found or permissions missing\n");
--             return;
--@@ -76,7 +76,7 @@ public class Pantheon.Keyboard.LayoutPage.LayoutHandler : GLib.Object {
--     public HashTable<string, string> get_variants_for_language (string language) {
--         var returned_table = new HashTable<string, string> (str_hash, str_equal);
--         returned_table.set ("", _("Default"));
---        Xml.Doc* doc = Xml.Parser.parse_file ("/usr/share/X11/xkb/rules/evdev.xml");
--+        Xml.Doc* doc = Xml.Parser.parse_file ("@config@");
--         if (doc == null) {
--             critical ("'evdev.xml' not found or permissions incorrect\n");
--             return returned_table;
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
+index e2d7a6d49705..b99f59fb2684 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/Views/VPNPage.vala b/src/Views/VPNPage.vala
+-index 82e7826..cf00145 100644
++index ba9dc22..a12871a 100644
+ --- a/src/Views/VPNPage.vala
+ +++ b/src/Views/VPNPage.vala
+-@@ -265,7 +265,7 @@ public class Network.VPNPage : Network.Widgets.Page {
++@@ -264,7 +264,7 @@ public class Network.VPNPage : Network.Widgets.Page {
+      private void try_connection_editor (string args) {
+          try {
+              var appinfo = AppInfo.create_from_commandline (
+@@ -12,24 +12,15 @@ index 82e7826..cf00145 100644
+                  GLib.AppInfoCreateFlags.NONE
+              );
+ diff --git a/src/Widgets/SettingsButton.vala b/src/Widgets/SettingsButton.vala
+-index ed36b38..bc71c0c 100644
++index 5849b69..7bbd172 100644
+ --- a/src/Widgets/SettingsButton.vala
+ +++ b/src/Widgets/SettingsButton.vala
+-@@ -24,7 +24,7 @@
+-             clicked.connect (() => {
+-                 try {
+-                     var appinfo = AppInfo.create_from_commandline (
+--                        "nm-connection-editor",
+-+                        "@networkmanagerapplet@/bin/nm-connection-editor",
+-                         null,
+-                         AppInfoCreateFlags.NONE
+-                     );
+-@@ -71,7 +71,7 @@
+-         private void edit_connection_uuid (string uuid) {
++@@ -55,7 +55,7 @@ public class Network.Widgets.SettingsButton : Gtk.Button {
++         clicked.connect (() => {
+              try {
+                  var appinfo = AppInfo.create_from_commandline (
+--                    "nm-connection-editor --edit=%s".printf (uuid), null, AppInfoCreateFlags.NONE
+-+                    "@networkmanagerapplet@/bin/nm-connection-editor --edit=%s".printf (uuid), null, AppInfoCreateFlags.NONE
++-                    "nm-connection-editor %s".printf (args), null, AppInfoCreateFlags.NONE
+++                    "@networkmanagerapplet@/bin/nm-connection-editor %s".printf (args), null, AppInfoCreateFlags.NONE
+                  );
+  
+                  appinfo.launch (null, null);
