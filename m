@@ -1,15 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Fri, 03 Apr 2020 13:44:19 +0000
-Message-ID: <83618.c608441484@nixpkgs.nixlore.dev>
-In-Reply-To: <83618@nixpkgs.nixlore.dev>
-References: <83618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] guix: init at 1.1.0
+Date: Fri, 03 Apr 2020 13:56:30 +0000
+Message-ID: <84004.rc403023399@nixpkgs.nixlore.dev>
+In-Reply-To: <84004.rc402646210@nixpkgs.nixlore.dev>
+References: <84004@nixpkgs.nixlore.dev> <84004.rc402646210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83618#issuecomment-608441484
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84004#discussion_r403023399
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to `neon-0.31.0` breaks `gst-plugins-bad`, no patch upstream for the issue as far as I can see. Patching the meson files to accept `0.31.0` seems to work though, neon says the library is backwards compatible from 0.27.x to 0.31.x, so I'm guessing that should work.
+> diff --git a/pkgs/development/guile-modules/guile-gcrypt/default.nix b/pkgs/development/guile-modules/guile-gcrypt/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +let
+> +  name = "${pname}-${version}";
+> +  pname = "guile-gcrypt";
+> +  version = "0.2.1";
+> +in stdenv.mkDerivation {
+> +  inherit name;
+> +
+> +  src = fetchurl {
+
+Is there a benefit to not? I presumed fetchurl would be the preferred default, happy to change otherwise!
