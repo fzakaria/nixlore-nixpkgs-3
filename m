@@ -1,15 +1,35 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport] haskell shellFor: Fix hoogle
-Date: Fri, 03 Apr 2020 11:50:29 +0000
-Message-ID: <84181.c608390732@nixpkgs.nixlore.dev>
-In-Reply-To: <84181@nixpkgs.nixlore.dev>
-References: <84181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update boost
+Date: Fri, 03 Apr 2020 11:54:47 +0000
+Message-ID: <84182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84181#issuecomment-608390732
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84182
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @cdepillabout
+###### Motivation for this change
+
+Required for updating pulseeffects, which is what I'm working on.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Of course, the second patch is to be discussed whether it should land on master or whether it should be moved to staging.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84182
+base-commit: 2d2fc9a10a4d2cff575d7e132f68c48e0c65d3a9
