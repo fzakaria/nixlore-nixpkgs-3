@@ -1,19 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.03] mongodb: update
-Date: Fri, 03 Apr 2020 19:17:20 +0000
-Message-ID: <83628.r387518293@nixpkgs.nixlore.dev>
-In-Reply-To: <83628@nixpkgs.nixlore.dev>
-References: <83628@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Fri, 03 Apr 2020 19:22:14 +0000
+Message-ID: <84043.c608615968@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83628#pullrequestreview-387518293
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-608615968
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could you do an `strace ldd ...`? Maybe that will give a hint where the glibc 2.27 dependency comes from.
 
-I approve of this being backported.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Note that `ldd` is implemented by calling `ld-linux.so` (i.e. it's essentially a wrapper around `LD_TRACE_LOADED_OBJECTS=1 /nix/store/.../lib/ld-linux-x86-64.so.2 /path/to/program`), so that may be where 2.27 comes from.
