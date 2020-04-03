@@ -1,24 +1,24 @@
 From: "koslambrou" <koslambrou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging the OWL graphical editor Eddy
-Date: Fri, 03 Apr 2020 16:23:00 +0000
-Message-ID: <84195@nixpkgs.nixlore.dev>
+Subject: Packaging request : pyLODE
+Date: Fri, 03 Apr 2020 16:25:51 +0000
+Message-ID: <84196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84196
 X-GitHub-Login: koslambrou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
-A graphical editor for the specification and visualization of Graphol ontologies.
+An OWL ontology documentation tool using Python and templating, based on LODE.
 
 **Metadata**
 
-* homepage URL: https://www.obdasystems.com/eddy
-* source URL: https://github.com/obdasystems/eddy
+* homepage URL: https://github.com/RDFLib/pyLODE
+* source URL: https://github.com/RDFLib/pyLODE
 * license: gpl3
 * platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84195
+GitHub: https://github.com/NixOS/nixpkgs/issues/84196
