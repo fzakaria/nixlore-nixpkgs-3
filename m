@@ -1,19 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
-Date: Fri, 03 Apr 2020 15:45:50 +0000
-Message-ID: <84158.c608515372@nixpkgs.nixlore.dev>
-In-Reply-To: <84158@nixpkgs.nixlore.dev>
-References: <84158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
+Date: Fri, 03 Apr 2020 15:53:04 +0000
+Message-ID: <84136.rc403102631@nixpkgs.nixlore.dev>
+In-Reply-To: <84136.rc403070690@nixpkgs.nixlore.dev>
+References: <84136@nixpkgs.nixlore.dev> <84136.rc403070690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#issuecomment-608515372
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r403102631
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome work! Haven't tried it yet, but this is definitely nice to have.
+> diff --git a/nixos/tests/mysql/mariadb-galera.nix b/nixos/tests/mysql/mariadb-galera.nix
+> @@ -0,0 +1,290 @@
+> [...]
+> +          name = "testuser";
+> +          ensurePermissions = {
+> +            "testdb.*" = "ALL PRIVILEGES";
+> +          };
+> +        }];
+> +        initialScript = pkgs.writeText "mariadb-init.sql" ''
+> +          GRANT ALL PRIVILEGES ON *.* TO 'check_repl'@'localhost' IDENTIFIED BY 'check_pass' WITH GRANT OPTION;
+> +          GRANT ALL PRIVILEGES ON *.* TO 'check_repl'@'192.168.1.1' IDENTIFIED BY 'check_pass' WITH GRANT OPTION;
 
-On stage 1, I think we may need to use the systemd integration more for this to work with plymouth. I'm not sure what this takes, but it had been brought up at one point.
-
-Related to https://github.com/NixOS/nixpkgs/issues/26722 and https://github.com/NixOS/nixpkgs/issues/44965
+Rechecked, dont` need.
