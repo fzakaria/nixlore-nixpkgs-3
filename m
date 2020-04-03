@@ -1,19 +1,26 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Behaviour of .env in regards to buildDepends changed in 20.03
-Date: Fri, 03 Apr 2020 01:02:51 +0000
-Message-ID: <84070.c608172625@nixpkgs.nixlore.dev>
-In-Reply-To: <84070@nixpkgs.nixlore.dev>
-References: <84070@nixpkgs.nixlore.dev>
+Subject: package request: mirage: new matrix client
+Date: Fri, 03 Apr 2020 01:05:54 +0000
+Message-ID: <84147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84070#issuecomment-608172625
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84147
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Ericson2314 as the author of #76349, @jmininger (who I think wrote the original version), and @matthewbauer (who did an extensive review)
+**Project description**
 
---------------------------------------------
+>A fancy, customizable, keyboard-operable Qt/QML+Python Matrix chat client for encrypted and decentralized communication.
 
-We should probably have documentation for this, or at the very least a note in the release notes for 20.03.
+
+ https://github.com/mirukana/mirage
+
+* homepage URL: https://github.com/mirukana/mirage
+* source URL: https://github.com/mirukana/mirage
+* license: mit, bsd, gpl2+ , ... **lgpl3**
+* platforms: unix, linux, darwin, ... **linux**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84147
