@@ -1,57 +1,37 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] peertube: Add meta block
-Date: Fri, 03 Apr 2020 13:52:33 +0000
-Message-ID: <84189.patch.93f59619a933@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] maintainers: Add immae
+Date: Fri, 03 Apr 2020 13:52:34 +0000
+Message-ID: <84189.patch.d7d6ae9e1ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/93f59619a93300ff302ffa0d77d911f56b3a3b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/d7d6ae9e1ad1589991b838fcbe88e8ca9d9bbc71
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+Suggested-by: Immae <contact@mail.immae.eu>
 ---
- pkgs/servers/peertube/default.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
-index 4bb0aca8a751..730da23a4aad 100644
---- a/pkgs/servers/peertube/default.nix
-+++ b/pkgs/servers/peertube/default.nix
-@@ -168,4 +168,33 @@ stdenv.mkDerivation rec {
-   '';
- 
-   buildInputs = [ yarnModulesProd ];
-+
-+  meta = {
-+    description = "A free software to take back control of your videos";
-+
-+    longDescription = ''
-+      PeerTube aspires to be a decentralized and free/libre alternative to video
-+      broadcasting services.
-+
-+      PeerTube is not meant to become a huge platform that would centralize
-+      videos from all around the world. Rather, it is a network of
-+      inter-connected small videos hosters.
-+
-+      Anyone with a modicum of technical skills can host a PeerTube server, aka
-+      an instance. Each instance hosts its users and their videos. In this way,
-+      every instance is created, moderated and maintained independently by
-+      various administrators.
-+
-+      You can still watch from your account videos hosted by other instances
-+      though if the administrator of your instance had previously connected it
-+      with other instances.
-+    '';
-+
-+    license = stdenv.lib.licenses.agpl3Plus;
-+
-+    homepage = "https://joinpeertube.org/";
-+
-+    platforms = stdenv.lib.platforms.linux; # not sure here
-+    maintainers = with stdenv.lib.maintainers; [ matthiasbeyer immae ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a35b7956d3ca..3c0d95958040 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3541,6 +3541,12 @@
+     githubId = 4085046;
+     name = "Imuli";
+   };
++  immae = {
++    email = "ismael@bouya.org";
++    github = "immae";
++    githubId = 510202;
++    name = "Immae";
 +  };
- }
+   infinisil = {
+     email = "contact@infinisil.com";
+     github = "infinisil";
