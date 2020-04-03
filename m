@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] guix: init at 1.1.0
-Date: Fri, 03 Apr 2020 21:38:56 +0000
-Message-ID: <84004.c608699066@nixpkgs.nixlore.dev>
-In-Reply-To: <84004@nixpkgs.nixlore.dev>
-References: <84004@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Fri, 03 Apr 2020 21:55:35 +0000
+Message-ID: <84043.c608705619@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84004#issuecomment-608699066
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-608705619
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mbakke informs me elsewhere that 1.1 may imminently be released, will probably hold off on this until then.
+(Add `-s 256` to make it only truncate strings above length 256)
