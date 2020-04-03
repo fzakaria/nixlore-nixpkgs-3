@@ -1,34 +1,33 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scmpuff: init at 0.3.0
-Date: Fri, 03 Apr 2020 12:11:52 +0000
-Message-ID: <84185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add cpcloud to maintainer-list.nix
+Date: Fri, 03 Apr 2020 12:11:53 +0000
+Message-ID: <84185.patch.89424e142e49@nixpkgs.nixlore.dev>
+In-Reply-To: <84185@nixpkgs.nixlore.dev>
+References: <84185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84185/commits/89424e142e49c5568d10a681b8a823cbdacf8bf6
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scmpuff is a tool to make working with git easier by making it possible
-to refer to filenames using numeric shortcuts
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84185
-base-commit: d9a056953c95f4a095c1ccda70ffa84738c36456
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f0a00b4e39e5..af28bf274e17 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8368,4 +8368,10 @@
+     github = "ymeister";
+     githubId = 47071325;
+   };
++  cpcloud = {
++    name = "Phillip Cloud";
++    email = "417981+cpcloud@users.noreply.github.com";
++    github = "cpcloud";
++    githubId = 417981;
++  };
+ }
