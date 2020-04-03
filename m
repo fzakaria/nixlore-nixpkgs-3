@@ -1,59 +1,129 @@
-From: "kolloch" <kolloch@users.noreply.github.com>
+From: "Peter Kolloch" <info@eigenvalue.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildRustCrate: Allow version specific dependency renaming + parameter doc
-Date: Fri, 03 Apr 2020 11:22:01 +0000
-Message-ID: <84179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildRustCrate: Document parameters
+Date: Fri, 03 Apr 2020 11:22:02 +0000
+Message-ID: <84179.patch.5f9af254a5d6@nixpkgs.nixlore.dev>
+In-Reply-To: <84179@nixpkgs.nixlore.dev>
+References: <84179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84179/commits/5f9af254a5d60bef7dd5b6879e5c71567f0d66e0
 X-GitHub-Login: kolloch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR allows version specific crate renames:
-   
-```nix
-pkgs.buildRustCrate {
-  # ...
-  crateRenames = {
-     my_crate_name = [
-         { version = "1.2.3"; rename = "my_alternative_name01" ; }
-         { version = "3.2.3"; rename = "my_alternative_name03" ; }
-     ];
-     # ...
-   };
-```
+I know, heretic, but...
 
-I also documented all buildRustCrate parameters.
-
-###### Motivation for this change
-   
-This roughly corresponds to the following snippet in Cargo.toml:
-   
-   ```toml
-   [dependencies]
-   my_alternative_name01 = { package = "my_crate_name", version = "0.1" }
-   my_alternative_name03 = { package = "my_crate_name", version = "0.3" }
-   ```
-   
- Including multiple versions of a crate is very popular during   ecosystem transitions, e.g. from futures 0.1 to futures 0.3.
-
-Corresponding issue in crate2nix: https://github.com/kolloch/crate2nix/issues/83
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s) `nix build -f . buildRustCrateTests`
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions 
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) (See above)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I also know that this is not perfect but it is a good start, I think. It
+would be nice if this were part of the automatic "nixdoc" function
+reference. I'd like guidance if this should be part of the rust section
+or something else.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84179
-base-commit: 0888749180dfc957243024a7168759caef1a610e
+ .../rust/build-rust-crate/default.nix         | 94 ++++++++++++++++++-
+ 1 file changed, 89 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/rust/build-rust-crate/default.nix b/pkgs/build-support/rust/build-rust-crate/default.nix
+index a175ba9d7f6e..fdff9edfa739 100644
+--- a/pkgs/build-support/rust/build-rust-crate/default.nix
++++ b/pkgs/build-support/rust/build-rust-crate/default.nix
+@@ -42,11 +42,95 @@ let
+    installCrate = import ./install-crate.nix { inherit stdenv; };
+ in
+ 
+-crate_: lib.makeOverridable ({ rust, release, verbose, features, buildInputs, crateOverrides,
+-  dependencies, buildDependencies, crateRenames,
+-  extraRustcOpts, buildTests,
+-  preUnpack, postUnpack, prePatch, patches, postPatch,
+-  preConfigure, postConfigure, preBuild, postBuild, preInstall, postInstall }:
++/* The overridable pkgs.buildRustCrate function.
++ *
++ * Any unrecognized parameters will be passed as to
++ * the underlying stdenv.mkDerivation.
++ */
++ crate_: lib.makeOverridable (
++   # The rust compiler to use.
++   #
++   # Default: pkgs.rustc
++   { rust
++   # Whether to build a release version (`true`) or a debug
++   # version (`false`). Debug versions are faster to build
++   # but might be much slower at runtime.
++   , release
++   # Whether to print rustc invocations etc.
++   #
++   # Example: false
++   # Default: true
++   , verbose
++   # A list of rust/cargo features to enable while building the crate.
++   # Example: [ "std" "async" ]
++   , features
++   # Additional build inputs for building this crate.
++   #
++   # Example: [ pkgs.openssl ]
++   , buildInputs
++   # Allows to override the parameters to buildRustCrate
++   # for any rust dependency in the transitive build tree.
++   #
++   # Default: pkgs.defaultCrateOverrides
++   #
++   # Example:
++   #
++   # pkgs.defaultCrateOverrides // {
++   #   hello = attrs: { buildInputs = [ openssl ]; };
++   # }
++   , crateOverrides
++   # Rust library dependencies, i.e. other libaries that were built
++   # with buildRustCrate.
++   , dependencies
++   # Rust build dependencies, i.e. other libaries that were built
++   # with buildRustCrate and are used by a build script.
++   , buildDependencies
++   # Specify the "extern" name of a library if it differs from the library target.
++   # See above for an extended explanation.
++   #
++   # Default: no renames.
++   #
++   # Example:
++   #
++   # ```nix
++   # {
++   #   my_crate_name = "my_alternative_name";
++   #   # ...
++   # }
++   # ```
++   , crateRenames
++   # A list of extra options to pass to rustc.
++   #
++   # Example: [ "-Z debuginfo=2" ]
++   # Default: []
++   , extraRustcOpts
++   # Whether to enable building tests.
++   # Use true to enable.
++   # Default: false
++   , buildTests
++   # Passed to stdenv.mkDerivation.
++   , preUnpack
++   # Passed to stdenv.mkDerivation.
++   , postUnpack
++   # Passed to stdenv.mkDerivation.
++   , prePatch
++   # Passed to stdenv.mkDerivation.
++   , patches
++   # Passed to stdenv.mkDerivation.
++   , postPatch
++   # Passed to stdenv.mkDerivation.
++   , preConfigure
++   # Passed to stdenv.mkDerivation.
++   , postConfigure
++   # Passed to stdenv.mkDerivation.
++   , preBuild
++   # Passed to stdenv.mkDerivation.
++   , postBuild
++   # Passed to stdenv.mkDerivation.
++   , preInstall
++   # Passed to stdenv.mkDerivation.
++   , postInstall
++   }:
+ 
+ let crate = crate_ // (lib.attrByPath [ crate_.crateName ] (attr: {}) crateOverrides crate_);
+     dependencies_ = dependencies;
