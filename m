@@ -1,31 +1,47 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hcxtools: 5.3.0 -> 6.0.1
-Date: Fri, 03 Apr 2020 19:07:33 +0000
-Message-ID: <84205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hcxtools: 5.3.0 -> 6.0.1
+Date: Fri, 03 Apr 2020 19:07:34 +0000
+Message-ID: <84205.patch.4c390f8fb12e@nixpkgs.nixlore.dev>
+In-Reply-To: <84205@nixpkgs.nixlore.dev>
+References: <84205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84205/commits/4c390f8fb12ebee7b4e5d95495c72611385f6acd
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84205
-base-commit: 696274fae7202740e9b209ea2dfb4d0ba436751f
+ pkgs/tools/security/hcxtools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/hcxtools/default.nix b/pkgs/tools/security/hcxtools/default.nix
+index 8e70e0def41c..84517ce2bd8b 100644
+--- a/pkgs/tools/security/hcxtools/default.nix
++++ b/pkgs/tools/security/hcxtools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "hcxtools";
+-  version = "5.3.0";
++  version = "6.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ZerBea";
+     repo = pname;
+     rev = version;
+-    sha256 = "1pqvxncpcnwxs89imma01ry30bz7cjifm8wz1s80yclkxxf80php";
++    sha256 = "0r7pjz89chgb7zl2pqgw3zb1z8cgwp0nxmqvmkv0jn1m9dw3f44f";
+   };
+ 
+   buildInputs = [ curl openssl zlib ];
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Tools for capturing wlan traffic and conversion to hashcat and John the Ripper formats";
+-    homepage = https://github.com/ZerBea/hcxtools;
++    homepage = "https://github.com/ZerBea/hcxtools";
+     license = licenses.mit;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ dywedir ];
