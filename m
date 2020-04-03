@@ -1,51 +1,182 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
-Date: Fri, 03 Apr 2020 00:58:52 +0000
-Message-ID: <84146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
+Date: Fri, 03 Apr 2020 00:58:53 +0000
+Message-ID: <84146.patch.82db5a5e7b78@nixpkgs.nixlore.dev>
+In-Reply-To: <84146@nixpkgs.nixlore.dev>
+References: <84146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146/commits/82db5a5e7b78371640b4700ed17bdf49f99bb92e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have been ~~brainwashed~~ convinced in a reasonably fashion by @grahamc that the `ensure*` options aren't a good fit for NixOS. I'm seeking to remove these options from both the `mysql` and `postgresql` modules, but still leave other module authors who wish to provision databases with a reasonable way to do so. My plan for `postgresql` and `mysql` was as follows:
-- remove the `ensureDatabases` and `ensureUsers` options
-- add a `statements` (this is a horrible name, please someone come up with a better one) option which module authors (and NixOS users) can use to write idempotent sql statements which will be executed as the `mysql`/`postgresql` super admin user to do things like provision local accounts, databases, etc... (ie. replace the `ensureDatabases` and `ensureUsers` options with a new option that provides the same functionality, but with even more flexibility)
-- replace all usage of `ensureDatabases` and `ensureUsers` in NixOS with the new `statements` option
-- **strongly** caution NixOS users against carelessly using the `statements` option, very explicitly explaining how it leads to systems which aren't reproducible and why that is bad
-- separate the execution of the sql in the `statements` option from the `postgresql`/`mysql` `systemd` service so a full restart of `postgresql`/`mysql` is not required every time someone alters `statements` (this step would be done in a separate PR immediately following the acceptance and merging of this PR)
-
-I wrote some code for the `mysql` module to prove this idea works, and I was relatively happy with the results. Not being a `postgresql` guy myself, I decided I needed to prove this idea translated adequately into `postgresql`. I was surprised to learn `postgresql` doesn't provide a very convenient way to write idempotent statements for database and user creation like `mysql` does :scream: You can't write `create database if not exists`! I searched around and found what appears to be the "best" solution and adopted that method for this PR. For example, creating a database: `select 'create database nextcloud owner nextcloud' where not exists (select from pg_database where datname = 'nextcloud')\gexec`
-
-You might ask **why should we get rid of the `ensure*` options?**
-Aside from promoting systems which aren't reproducible, the `ensure*` options have a few other major problems with `postgresql`, mainly dealing with encoding and extensions (which @Ma27 ended up being the victim of, see the recent `matrix-synapse` fiasco for details on that :disappointed:). Currently all attempts to extend the `ensureDatabase` options have led to scenarios where a users `configuration.nix` could very easily not match the reality of what the database actually looks like. After investigating what it would take to make the `ensure*` options truly reproducible and actually enforce what they describe I came to the conclusion this is simply a bad idea because any database changes we might make can lead to data corruption and require a backup before making them - something we don't want to do every time the user does a rebuild.
-
-I am very interested in feedback from `postgresql` users to see how they feel about this PR. I'm guessing that some of you will argue that users can simply add sql statements to the `.postStart` of the `postgresql` `systmed` unit - while I'm not completely opposed to that idea, I do see it as somewhat hacky, provides no documentation, and causes `postgresql` restarts with no easy and user-facing-api friendly way correct that.
-
-**If you have the capacity to please take a few moments to consider this proposal and comment with your thoughts.** I'm very interested in improving the database ecosystem we have here, but will need to rely on the `postgresql` experts because I live in a `mysql` (`mariadb`) world.
-
-Also note that this is a **draft** PR and the code is very sloppy proof of concept. I'll get around to cleaning it up after I get some feedback to see if I'm heading in the right direction here.
-
-Thanks :tada:
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84146
-base-commit: 1404b73c7041b19e6aaf4cee364ae3cb0f234299
+ .../modules/services/databases/postgresql.nix | 126 +++++++-----------
+ 1 file changed, 47 insertions(+), 79 deletions(-)
+
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 3e16b5907dd0..3c55ca86c1f9 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -25,9 +25,27 @@ let
+ 
+   groupAccessAvailable = versionAtLeast postgresql.version "11.0";
+ 
++  statementsSql = pkgs.writeText "statements.sql" cfg.statements;
++
+ in
+ 
+ {
++  imports = [
++    (mkRemovedOptionModule [ "services" "postgresql" "ensureDatabases" ] ''
++      `services.postgresql.ensureDatabases` often create systems which are not
++      reproducible, working against the general Nix philosophy. If you require this
++      functionality please use `services.postgresql.statements` after careful
++      consideration. For related discussion please see:
++      https://github.com/NixOS/nixpkgs/pull/84146
++    '')
++    (mkRemovedOptionModule [ "services" "postgresl" "ensureUsers" ] ''
++      `services.postgresql.ensureUsers` often create systems which are not
++      reproducible, working against the general Nix philosophy. If you require this
++      functionality please use `services.postgresql.statements` after careful
++      consideration. For related discussion please see:
++      https://github.com/NixOS/nixpkgs/pull/84146
++    '')
++  ];
+ 
+   ###### interface
+ 
+@@ -107,77 +125,35 @@ in
+         '';
+       };
+ 
+-      ensureDatabases = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        description = ''
+-          Ensures that the specified databases exist.
+-          This option will never delete existing databases, especially not when the value of this
+-          option is changed. This means that databases created once through this option or
+-          otherwise have to be removed manually.
+-        '';
+-        example = [
+-          "gitea"
+-          "nextcloud"
+-        ];
+-      };
+-
+-      ensureUsers = mkOption {
+-        type = types.listOf (types.submodule {
+-          options = {
+-            name = mkOption {
+-              type = types.str;
+-              description = ''
+-                Name of the user to ensure.
+-              '';
+-            };
+-            ensurePermissions = mkOption {
+-              type = types.attrsOf types.str;
+-              default = {};
+-              description = ''
+-                Permissions to ensure for the user, specified as an attribute set.
+-                The attribute names specify the database and tables to grant the permissions for.
+-                The attribute values specify the permissions to grant. You may specify one or
+-                multiple comma-separated SQL privileges here.
+-
+-                For more information on how to specify the target
+-                and on which privileges exist, see the
+-                <link xlink:href="https://www.postgresql.org/docs/current/sql-grant.html">GRANT syntax</link>.
+-                The attributes are used as <code>GRANT ''${attrName} ON ''${attrValue}</code>.
+-              '';
+-              example = literalExample ''
+-                {
+-                  "DATABASE nextcloud" = "ALL PRIVILEGES";
+-                  "ALL TABLES IN SCHEMA public" = "ALL PRIVILEGES";
+-                }
+-              '';
+-            };
+-          };
+-        });
+-        default = [];
++      statements = mkOption {
++        type = types.lines;
++        default = "";
+         description = ''
+-          Ensures that the specified users exist and have at least the ensured permissions.
+-          The PostgreSQL users will be identified using peer authentication. This authenticates the Unix user with the
+-          same name only, and that without the need for a password.
+-          This option will never delete existing users or remove permissions, especially not when the value of this
+-          option is changed. This means that users created and permissions assigned once through this option or
+-          otherwise have to be removed manually.
++          <emphasis>Idempotent</emphasis> SQL statements to be executed by PostgreSQL. Useful for:
++          <itemizedlist>
++            <listitem><para>creating databases</para></listitem>
++            <listitem><para>creating local accounts with socket authentication</para></listitem>
++            <listitem><para>granting certain permissions on a database</para></listitem>
++          </itemizedlist>
++          <para>
++            See <link xlink:href="https://stackoverflow.com/a/18389184"/> for suggestions on writing
++            idempotent sql statements for PostgreSQL.
++          </para>
++          <warning>
++            <para>
++              This should <emphasis>NOT</emphasis> contain any sensitive data such as credentials
++              as the content will end up in the world readable nix store.
++            </para>
++            <para>
++              Using this option can result in systems which are not reproducible, working against
++              the general Nix philosophy. You are advised to exercise caution when using this
++              option, carefully weighing the pros and cons with respect to reproduciblity.
++            </para>
++          </warning>
+         '';
+         example = literalExample ''
+-          [
+-            {
+-              name = "nextcloud";
+-              ensurePermissions = {
+-                "DATABASE nextcloud" = "ALL PRIVILEGES";
+-              };
+-            }
+-            {
+-              name = "superuser";
+-              ensurePermissions = {
+-                "ALL TABLES IN SCHEMA public" = "ALL PRIVILEGES";
+-              };
+-            }
+-          ]
++          select 'create role nextcloud' where not exists (select from pg_roles where rolname = 'nextcloud')\gexec
++          select 'create database nextcloud owner nextcloud' where not exists (select from pg_database where datname = 'nextcloud')\gexec
+         '';
+       };
+ 
+@@ -289,6 +265,7 @@ in
+         environment.PGDATA = cfg.dataDir;
+ 
+         path = [ postgresql ];
++        restartTriggers = [ statementsSql ];
+ 
+         preStart =
+           ''
+@@ -349,17 +326,8 @@ in
+                     ''}
+                     rm -f "${cfg.dataDir}/.first_startup"
+                   fi
+-                '' + optionalString (cfg.ensureDatabases != []) ''
+-                  ${concatMapStrings (database: ''
+-                    $PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${database}'" | grep -q 1 || $PSQL -tAc 'CREATE DATABASE "${database}"'
+-                  '') cfg.ensureDatabases}
+-                '' + ''
+-                  ${concatMapStrings (user: ''
+-                    $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'" | grep -q 1 || $PSQL -tAc 'CREATE USER "${user.name}"'
+-                    ${concatStringsSep "\n" (mapAttrsToList (database: permission: ''
+-                      $PSQL -tAc 'GRANT ${permission} ON ${database} TO "${user.name}"'
+-                    '') user.ensurePermissions)}
+-                  '') cfg.ensureUsers}
++
++                  $PSQL -qAtf ${statementsSql}
+                 '');
+               in
+                 "+${setupScript}";
