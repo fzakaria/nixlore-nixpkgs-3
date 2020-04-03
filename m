@@ -1,31 +1,35 @@
-From: "Kyle Sferrazza" <kyle.sferrazza@gmail.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs manual preface: change howoldis link to status page link
-Date: Fri, 03 Apr 2020 01:54:13 +0000
-Message-ID: <84157.patch.131cb42efe89@nixpkgs.nixlore.dev>
-In-Reply-To: <84157@nixpkgs.nixlore.dev>
-References: <84157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] plymouth: attempt to make flicker-free
+Date: Fri, 03 Apr 2020 01:54:42 +0000
+Message-ID: <84158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84157/commits/131cb42efe89417414142e635b30d94ba5959200
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/preface.chapter.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you rig up some plymouth prompts it should work fine for decryption and messages now. Patches are a big mess.
 
-diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
-index 88ca5e2e3cec..7fa65ab11021 100644
---- a/doc/preface.chapter.md
-+++ b/doc/preface.chapter.md
-@@ -37,7 +37,7 @@ security updates. More up to date packages and modules are available via the
- 
- Both `nixos-unstable` and `nixpkgs` follow the `master` branch of the Nixpkgs
- repository, although both do lag the `master` branch by generally
--[a couple of days](https://howoldis.herokuapp.com/). Updates to a channel are
-+[a couple of days](https://status.nixos.org/). Updates to a channel are
- distributed as soon as all tests for that channel pass, e.g.
- [this table](https://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents)
- shows the status of tests for the `nixpkgs` channel.
+Not sure what's actually needed in stage-1 for this to run as early as possible.
+###### Motivation for this change
+label-ft: https://gitlab.freedesktop.org/plymouth/plymouth/-/merge_requests/91
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84158
+base-commit: 0446b8af52a4c3af59386d3808b1f250c7ad6745
