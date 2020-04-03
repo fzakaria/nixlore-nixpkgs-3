@@ -1,15 +1,19 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeoffice: 974 -> 976
-Date: Fri, 03 Apr 2020 07:21:36 +0000
-Message-ID: <83495.c608273773@nixpkgs.nixlore.dev>
-In-Reply-To: <83495@nixpkgs.nixlore.dev>
-References: <83495@nixpkgs.nixlore.dev>
+Subject: Re: vim: markdown syntax highlighting broken
+Date: Fri, 03 Apr 2020 07:44:11 +0000
+Message-ID: <83491.c608282834@nixpkgs.nixlore.dev>
+In-Reply-To: <83491@nixpkgs.nixlore.dev>
+References: <83491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83495#issuecomment-608273773
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83491#issuecomment-608282834
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably be backported to 20.03, so that the hash is still valid there as well?
+This is a Vim issue, not a NixOS issue, I noticed there's also no bug open on Vim's end. Could you try to clone `https://github.com/vim/vim` and run vim with:
+
+```
+env VIMRUNTIME=/path/to/vim-repo/runtime vim test.md
+```
