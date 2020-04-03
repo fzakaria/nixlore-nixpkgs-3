@@ -1,148 +1,110 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] Add peertube service
-Date: Fri, 03 Apr 2020 13:52:29 +0000
-Message-ID: <84189.patch.ee552e357ee7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] peertube: Hardcode Immae's lib functions
+Date: Fri, 03 Apr 2020 13:52:30 +0000
+Message-ID: <84189.patch.38e7e0ddb9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <84189@nixpkgs.nixlore.dev>
 References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/ee552e357ee74867536557644d840891631d70fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189/commits/38e7e0ddb9b8c7828eed6fac1f15cbabeefeadc0
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stolen from https://github.com/nix-community/nur-combined/blob/master/repos/immae/modules/webapps/peertube.nix
-
-and thus from Immae.
-
-Code was only changed for minor stylistic purposes.
-
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../services/web-apps/peertube/default.nix    | 116 ++++++++++++++++++
- 1 file changed, 116 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/peertube/default.nix
+ pkgs/servers/peertube/default.nix | 33 ++++++++++++++++++++++++-------
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 28 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/peertube/default.nix b/nixos/modules/services/web-apps/peertube/default.nix
-new file mode 100644
-index 000000000000..b67e6e42fcec
---- /dev/null
-+++ b/nixos/modules/services/web-apps/peertube/default.nix
-@@ -0,0 +1,116 @@
-+{ lib, pkgs, config, ... }:
-+
-+let
-+  name = "peertube";
-+  cfg = config.services.peertube;
-+
-+  uid = config.ids.uids.peertube;
-+  gid = config.ids.gids.peertube;
-+in
-+{
-+  options.services.peertube = {
-+    enable = lib.mkEnableOption "Enable Peertube’s service";
-+
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = name;
-+      description = "User account under which Peertube runs";
+diff --git a/pkgs/servers/peertube/default.nix b/pkgs/servers/peertube/default.nix
+index 115fb0b8a8cb..8d09df8e7ce3 100644
+--- a/pkgs/servers/peertube/default.nix
++++ b/pkgs/servers/peertube/default.nix
+@@ -1,9 +1,10 @@
+ { lib
++, callPackage
+ , stdenv
+ , fetchzip
+ , youtube-dl
+ , fetchurl
+-, mylibs
++, fetchFromGitHub
+ , python
+ , nodejs
+ , nodePackages
+@@ -12,12 +13,30 @@
+ }:
+ 
+ let
++  fetchedGithub = path:
++    let
++      json = lib.importJSON path;
++    in rec {
++      version = json.tag;
++      name = "${json.meta.name}-${version}";
++      src = fetchFromGitHub json.github;
 +    };
 +
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = name;
-+      description = "Group under which Peertube runs";
++  yarn2nixPackage = let
++    src = builtins.fetchGit {
++      url = "git://github.com/moretea/yarn2nix.git";
++      ref = "master";
++      rev = "780e33a07fd821e09ab5b05223ddb4ca15ac663f";
 +    };
++  in
++    (callPackage src {}) // { inherit src; };
 +
-+    dataDir = lib.mkOption {
-+      type = lib.types.path;
-+      default = "/var/lib/${name}";
-+      description = ''
-+        The directory where Peertube stores its data.
-+      '';
-+    };
+   nodeHeaders = fetchurl {
+     url = "https://nodejs.org/download/release/v${nodejs.version}/node-v${nodejs.version}-headers.tar.gz";
+     sha256 = "16f20ya3ys6w5w6y6l4536f7jrgk4gz46bf71w1r1xxb26a54m32";
+   };
+ 
+-  patchedPackages = stdenv.mkDerivation (mylibs.fetchedGithub ./peertube.json // rec {
++  patchedPackages = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
+     patches = if ldap then [ ./ldap.patch ././yarn_fix_bluebird_ldap.patch ] else [ ./yarn_fix_bluebird.patch ];
+     installPhase = ''
+       mkdir $out
+@@ -40,7 +59,7 @@ let
+     yarnNix     = ./yarn-packages.nix;
+ 
+     pkgConfig = {
+-      all.buildInputs = [ mylibs.yarn2nixPackage.src ];
++      all.buildInputs = [ yarn2nixPackage.src ];
+ 
+       bcrypt = {
+         buildInputs = [ nodePackages.node-pre-gyp ];
+@@ -105,15 +124,15 @@ let
+     };
+   };
+ 
+-  yarnModules = mylibs.yarn2nixPackage.mkYarnModules yarnModulesArg;
++  yarnModules = yarn2nixPackage.mkYarnModules yarnModulesArg;
+ 
+-  yarnModulesProd = mylibs.yarn2nixPackage.mkYarnModules (
++  yarnModulesProd = yarn2nixPackage.mkYarnModules (
+     yarnModulesArg // {
+-      yarnFlags = mylibs.yarn2nixPackage.defaultYarnFlags ++ [ "--production" ];
++      yarnFlags = yarn2nixPackage.defaultYarnFlags ++ [ "--production" ];
+     }
+   );
+ 
+-  patchedServer = stdenv.mkDerivation (mylibs.fetchedGithub ./peertube.json // rec {
++  patchedServer = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
+     patches = lib.optionals ldap [ ./ldap.patch ] ++ [ ./sendmail.patch ];
+ 
+     buildPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f3d85ddd23e..891de43f940c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22374,6 +22374,8 @@ in
+ 
+   peek = callPackage ../applications/video/peek { };
+ 
++  peertube = callPackage ../servers/peertube { };
 +
-+    configFile = lib.mkOption {
-+      type = lib.types.path;
-+      description = ''
-+        The configuration file path for Peertube.
-+        '';
-+    };
-+
-+    package = lib.mkOption {
-+      type = lib.types.package;
-+      default = pkgs.webapps.peertube;
-+      description = ''
-+        Peertube package to use.
-+        '';
-+    };
-+
-+    # Output variables
-+    systemdStateDirectory = lib.mkOption {
-+      type = lib.types.str;
-+
-+      # Use ReadWritePaths= instead if varDir is outside of /var/lib
-+      default = assert lib.strings.hasPrefix "/var/lib/" cfg.dataDir;
-+        lib.strings.removePrefix "/var/lib/" cfg.dataDir;
-+
-+      description = ''
-+      Adjusted Peertube data directory for systemd
-+      '';
-+
-+      readOnly = true;
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    users.users = lib.optionalAttrs (cfg.user == name) (lib.singleton {
-+      inherit name;
-+      inherit uid;
-+      group = cfg.group;
-+      description = "Peertube user";
-+      home = cfg.dataDir;
-+      useDefaultShell = true;
-+    });
-+
-+    users.groups = lib.optionalAttrs (cfg.group == name) (lib.singleton {
-+      inherit name;
-+      inherit gid;
-+    });
-+
-+    systemd.services.peertube = {
-+      description = "Peertube";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" "postgresql.service" ];
-+      wants = [ "postgresql.service" ];
-+
-+      environment.NODE_CONFIG_DIR = "${cfg.dataDir}/config";
-+      environment.NODE_ENV = "production";
-+      environment.HOME = cfg.package;
-+
-+      path = [ pkgs.nodejs pkgs.bashInteractive pkgs.ffmpeg pkgs.openssl ];
-+
-+      script = ''
-+        install -m 0750 -d ${cfg.dataDir}/config
-+        ln -sf ${cfg.configFile} ${cfg.dataDir}/config/production.yaml
-+        exec npm run start
-+      '';
-+
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        WorkingDirectory = cfg.package;
-+        StateDirectory = cfg.systemdStateDirectory;
-+        StateDirectoryMode = 0750;
-+        PrivateTmp = true;
-+        ProtectHome = true;
-+        ProtectControlGroups = true;
-+        Restart = "always";
-+        Type = "simple";
-+        TimeoutSec = 60;
-+      };
-+
-+      unitConfig.RequiresMountsFor = cfg.dataDir;
-+    };
-+  };
-+}
-+
+   pflask = callPackage ../os-specific/linux/pflask {};
+ 
+   photoqt = libsForQt5.callPackage ../applications/graphics/photoqt { };
