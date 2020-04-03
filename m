@@ -1,75 +1,89 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/34] pantheon.switchboard-plug-datetime: 2.1.6 -> 2.1.7
-Date: Fri, 03 Apr 2020 22:00:14 +0000
-Message-ID: <84215.patch.fac751f8159d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/34] pantheon.switchboard-plug-keyboard: 2.3.5 -> 2.3.6
+Date: Fri, 03 Apr 2020 22:00:15 +0000
+Message-ID: <84215.patch.441d85c4c502@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/fac751f8159d8e4714303a99e257e2d5f6497ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/441d85c4c50214128fc4a4dfa138edf250414e03
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apps/switchboard-plugs/datetime/default.nix     | 13 ++-----------
- .../apps/switchboard-plugs/datetime/timezone.patch  | 13 -------------
- 2 files changed, 2 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
+ .../switchboard-plugs/keyboard/default.nix    | 18 ++-------------
+ .../apps/switchboard-plugs/keyboard/xkb.patch | 22 -------------------
+ 2 files changed, 2 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-index 501059896f24..271c2e156140 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+index 81a694f2ea93..bb563796eab9 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/default.nix
+@@ -19,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-datetime";
--  version = "2.1.6";
-+  version = "2.1.7";
+   pname = "switchboard-plug-keyboard";
+-  version = "2.3.5";
++  version = "2.3.6";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "09734c3qc0296zf14rdhl4p6ppga015rz9hhsvlcc3nvyw7kdqkc";
-+    sha256 = "0lpmxl42r5vn6mddwppn6zwmai0yabs3n467w027vkzw4axdi6bf";
+-    sha256 = "17iijb7imxw5zv7vkrbc1vsp87k900yqgyv7ycz1gw37xb4klsyp";
++    sha256 = "08zpw7ygrqmwwznvxkf4xbrgwbjkbwc95sw1ikikg3143ql9qclp";
    };
  
    passthru = {
-@@ -46,15 +46,6 @@ stdenv.mkDerivation rec {
+@@ -51,20 +51,6 @@ stdenv.mkDerivation rec {
      switchboard
    ];
  
 -  patches = [
 -    (substituteAll {
--      src = ./timezone.patch;
--      tzdata = "${tzdata}/share/zoneinfo/zone.tab";
+-      src = ./xkb.patch;
+-      config = "${xorg.xkeyboardconfig}/share/X11/xkb/rules/evdev.xml";
+-    })
+-    # Fix build with latest vala.
+-    (fetchpatch {
+-      url = "https://github.com/elementary/switchboard-plug-keyboard/commit/28fa960f607f0b1d67f2864965a079bdfc23e3a8.patch";
+-      sha256 = "0121qcg8n7gkz7gpwrxc1cx0nnypj02zy2jmp3cks5r9sc0yi0hw";
 -    })
 -  ];
 -
 -  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
 -
    meta = with stdenv.lib; {
-     description = "Switchboard Date & Time Plug";
-     homepage = https://github.com/elementary/switchboard-plug-datetime;
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
+     description = "Switchboard Keyboard Plug";
+     homepage = https://github.com/elementary/switchboard-plug-keyboard;
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
 deleted file mode 100644
-index 35f73d365990..000000000000
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/datetime/timezone.patch
+index 33237d9c9392..000000000000
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/keyboard/xkb.patch
 +++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Parser.vala b/src/Parser.vala
--index faccb64..432a362 100644
----- a/src/Parser.vala
--+++ b/src/Parser.vala
--@@ -28,7 +28,7 @@ public class DateTime.Parser : GLib.Object {
--         return parser;
+@@ -1,22 +0,0 @@
+-diff --git a/src/Layout/Handler.vala b/src/Layout/Handler.vala
+-index 297314b..b36509a 100644
+---- a/src/Layout/Handler.vala
+-+++ b/src/Layout/Handler.vala
+-@@ -29,7 +29,7 @@ public class Pantheon.Keyboard.LayoutPage.LayoutHandler : GLib.Object {
 -     }
--     private Parser () {
---        var file = File.new_for_path ("/usr/share/zoneinfo/zone.tab");
--+        var file = File.new_for_path ("@tzdata@");
--         if (!file.query_exists ()) {
--             critical ("/usr/share/zoneinfo/zone.tab doesn't exist !");
+-
+-     private void parse_layouts () {
+--        Xml.Doc* doc = Xml.Parser.parse_file ("/usr/share/X11/xkb/rules/evdev.xml");
+-+        Xml.Doc* doc = Xml.Parser.parse_file ("@config@");
+-         if (doc == null) {
+-             critical ("'evdev.xml' not found or permissions missing\n");
 -             return;
+-@@ -76,7 +76,7 @@ public class Pantheon.Keyboard.LayoutPage.LayoutHandler : GLib.Object {
+-     public HashTable<string, string> get_variants_for_language (string language) {
+-         var returned_table = new HashTable<string, string> (str_hash, str_equal);
+-         returned_table.set ("", _("Default"));
+--        Xml.Doc* doc = Xml.Parser.parse_file ("/usr/share/X11/xkb/rules/evdev.xml");
+-+        Xml.Doc* doc = Xml.Parser.parse_file ("@config@");
+-         if (doc == null) {
+-             critical ("'evdev.xml' not found or permissions incorrect\n");
+-             return returned_table;
