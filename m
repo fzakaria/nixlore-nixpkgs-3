@@ -1,16 +1,32 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catcli: init at 0.5.13
-Date: Fri, 03 Apr 2020 06:33:25 +0000
-Message-ID: <84078.r386967122@nixpkgs.nixlore.dev>
-In-Reply-To: <84078@nixpkgs.nixlore.dev>
-References: <84078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
+Date: Fri, 03 Apr 2020 06:34:43 +0000
+Message-ID: <84163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078#pullrequestreview-386967122
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-besides the `postPatch` line bothering me for no good reason, this looks good to me
-i'd love to know what grahamcofbork is on about...
+###### Motivation for this change
+Unbreaks nvidia with kernel 5.6.x
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84163
+base-commit: 65d3a18576293c67204f89357ed66f3c01c838fe
