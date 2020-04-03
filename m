@@ -1,13 +1,13 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Add peertube
-Date: Fri, 03 Apr 2020 14:03:44 +0000
-Message-ID: <84189.rc403028516@nixpkgs.nixlore.dev>
-In-Reply-To: <84189.patch.c64d89faf20b@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev> <84189.patch.c64d89faf20b@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2020 14:06:03 +0000
+Message-ID: <84189.rc403030143@nixpkgs.nixlore.dev>
+In-Reply-To: <84189.rc403028516@nixpkgs.nixlore.dev>
+References: <84189@nixpkgs.nixlore.dev> <84189.rc403028516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#discussion_r403028516
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#discussion_r403030143
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patchedPackages = stdenv.mkDerivation (fetchedGithub ./peertube.json // rec {
 > +    patches = if ldap then [ ./ldap.patch ././yarn_fix_bluebird_ldap.patch ] else [ ./yarn_fix_bluebird.patch ];
 
-This hack is a personnal one (I added ldap support to peertube because I needed it), it may not have its place here in a distribution package? (the patch was refused upstream)
+I agree.
