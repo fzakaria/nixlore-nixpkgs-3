@@ -1,39 +1,32 @@
-From: "Michael Millwood" <32425311+NotGate@users.noreply.github.com>
+From: "enolan" <enolan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] update libbass
-Date: Fri, 03 Apr 2020 00:02:34 +0000
-Message-ID: <84143.patch.a5bf5e2db585@nixpkgs.nixlore.dev>
-In-Reply-To: <84143@nixpkgs.nixlore.dev>
-References: <84143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft: 2.1.11314 -> 2.1.13509
+Date: Fri, 03 Apr 2020 00:21:08 +0000
+Message-ID: <84144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84143/commits/a5bf5e2db58581469f1a2d297bd6dabbfc814236
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84144
+X-GitHub-Login: enolan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream changed which broke the install for libbass
----
- pkgs/development/libraries/audio/libbass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update minecraft package.
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
-index 3552e335feda..1e87f0ee5668 100644
---- a/pkgs/development/libraries/audio/libbass/default.nix
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -9,13 +9,13 @@ let
-   allBass = {
-     bass = {
-       h = "bass.h";
--      version = "2.4.14";
-+      version = "2.4.15";
-       so = {
-         i686_linux = "libbass.so";
-         x86_64-linux = "x64/libbass.so";
-       };
-       urlpath = "bass24-linux.zip";
--      sha256 = "1nyzs08z0djyvz6jx1y9y99y0ksp4sxz9l2x43k1c9irls24xpfy";
-+      sha256 = "1z01im0l2ydi608vc0n0c1cfyp1vrh6681zn2zkhg98vvs20y805";
-     };
- 
-     bass_fx = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84144
+base-commit: 1c8118caac36497d31b7bc945a4ad0060b759777
