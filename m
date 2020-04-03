@@ -1,24 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.osqp: remove mkl dependency
-Date: Fri, 03 Apr 2020 01:01:47 +0000
-Message-ID: <84124.rc402680138@nixpkgs.nixlore.dev>
-In-Reply-To: <84124.rc402508396@nixpkgs.nixlore.dev>
-References: <84124@nixpkgs.nixlore.dev> <84124.rc402508396@nixpkgs.nixlore.dev>
+Subject: Re: Behaviour of .env in regards to buildDepends changed in 20.03
+Date: Fri, 03 Apr 2020 01:02:51 +0000
+Message-ID: <84070.c608172625@nixpkgs.nixlore.dev>
+In-Reply-To: <84070@nixpkgs.nixlore.dev>
+References: <84070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84124#discussion_r402680138
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84070#issuecomment-608172625
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-> @@ -23,16 +22,15 @@ buildPythonPackage rec {
->    dontUseCmakeConfigure = true;
->  
->    propagatedBuildInputs = [
-> -    numpy
->      future
-> +    numpy
+cc @Ericson2314 as the author of #76349, @jmininger (who I think wrote the original version), and @matthewbauer (who did an extensive review)
 
-re scipy: it'd originally been a test dependency, but I wanted to move it to a regular dependency b/c I found the above code in it.
+--------------------------------------------
+
+We should probably have documentation for this, or at the very least a note in the release notes for 20.03.
