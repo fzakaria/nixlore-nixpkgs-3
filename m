@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Fri, 03 Apr 2020 21:40:36 +0000
-Message-ID: <83447.rc403349845@nixpkgs.nixlore.dev>
-In-Reply-To: <83447.patch.2553798f9320@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev> <83447.patch.2553798f9320@nixpkgs.nixlore.dev>
+Date: Fri, 03 Apr 2020 22:21:57 +0000
+Message-ID: <83447.rc403364144@nixpkgs.nixlore.dev>
+In-Reply-To: <83447.rc403349845@nixpkgs.nixlore.dev>
+References: <83447@nixpkgs.nixlore.dev> <83447.rc403349845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#discussion_r403349845
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#discussion_r403364144
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "Qiskit";
 > +    repo = pname;
 
-```suggestion
-    repo = "qiskit-aqua";
-```
-
-This is an "accidental similarity" (my own term, there's probably a real name for this but I haven't found it yet). While `repo` and `pname` are the same here, they don't necessarily change together. So it would be better to just repeat the name here.
+ack
