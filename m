@@ -1,38 +1,47 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/34] pantheon.granite: 5.3.0 -> 5.3.1
-Date: Fri, 03 Apr 2020 22:00:12 +0000
-Message-ID: <84215.patch.992a3da8609e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/34] pantheon.switchboard-plug-a11y: 2.1.3 -> 2.2.0
+Date: Fri, 03 Apr 2020 22:00:13 +0000
+Message-ID: <84215.patch.5093dcea7b87@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/992a3da8609ebfa1e2363f69b5476ade1c7b800c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/5093dcea7b87b331fdac34f7a6ebd3ecc55c7338
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/granite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pantheon/apps/switchboard-plugs/a11y/default.nix        | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/granite/default.nix b/pkgs/desktops/pantheon/granite/default.nix
-index 198be9f3430d..b8c9021dd158 100644
---- a/pkgs/desktops/pantheon/granite/default.nix
-+++ b/pkgs/desktops/pantheon/granite/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+index 5cd5d365ed95..e1868b39f283 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/a11y/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "granite";
--  version = "5.3.0";
-+  version = "5.3.1";
+   pname = "switchboard-plug-a11y";
+-  version = "2.1.3";
++  version = "2.2.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "1gvrk8gh959bmq8w0kaym7sx13v763lk8x5hck00msgmyrsarfwa";
-+    sha256 = "12f1n07cjlc7czf642ak6964wl4fsgakc39nnmiba22z5aahfpz9";
+-    sha256 = "1wh46lrsliii5bbvfc4xnzgnii2v7sqxnbn43ylmyqppfv9mk1wd";
++    sha256 = "0g8lhdwv9g16kjn7yxnl6x4rscjl2206ljfnghpxc4b5lwhqxxnw";
    };
  
-   passthru = {
+   patches = [
+@@ -51,8 +51,6 @@ stdenv.mkDerivation rec {
+     switchboard
+   ];
+ 
+-  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
+-
+   meta = with stdenv.lib; {
+     description = "Switchboard Universal Access Plug";
+     homepage = https://github.com/elementary/switchboard-plug-a11y;
