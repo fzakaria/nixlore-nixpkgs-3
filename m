@@ -1,36 +1,33 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft: 2.1.11314 -> 2.1.13509
-Date: Fri, 03 Apr 2020 00:21:09 +0000
-Message-ID: <84144.patch.596dc1f2be93@nixpkgs.nixlore.dev>
-In-Reply-To: <84144@nixpkgs.nixlore.dev>
-References: <84144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmapshack: add gdal/routino tools to PATH
+Date: Fri, 03 Apr 2020 00:41:34 +0000
+Message-ID: <84145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84144/commits/596dc1f2be934904315339fb71df8f0b5f142844
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84145
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Fixes runtime errors:
+* `Unable to find Routino's planetslitter. Searched for "planetsplitter" and "routino-planetsplitter".`
+* `No "gdal_translate" found. Please check setup!`
 
-diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
-index 157fb4b93b9e..b29d672d0e7e 100644
---- a/pkgs/games/minecraft/default.nix
-+++ b/pkgs/games/minecraft/default.nix
-@@ -86,11 +86,11 @@ in
-  stdenv.mkDerivation rec {
-   pname = "minecraft-launcher";
- 
--  version = "2.1.11314";
-+  version = "2.1.13509";
- 
-   src = fetchurl {
-     url = "https://launcher.mojang.com/download/linux/x86_64/minecraft-launcher_${version}.tar.gz";
--    sha256 = "1wd3zh91zamlpgnqlk7sq3xja2g5qz34amy4v8yhdxkhj79plwhg";
-+    sha256 = "1f7b4gr2cnnf6wgxdz38215v31664q2pw00yibb3cjp8a9irvs47";
-   };
- 
-   icon = fetchurl {
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84145
+base-commit: 1c8118caac36497d31b7bc945a4ad0060b759777
