@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "tessera: 0.10.2 -> 0.10.4"
-Date: Fri, 03 Apr 2020 16:58:45 +0000
-Message-ID: <84193.c608551595@nixpkgs.nixlore.dev>
-In-Reply-To: <84193@nixpkgs.nixlore.dev>
-References: <84193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] j2cli: fix missing dependency on setuptools
+Date: Fri, 03 Apr 2020 17:23:47 +0000
+Message-ID: <84128.c608563403@nixpkgs.nixlore.dev>
+In-Reply-To: <84128@nixpkgs.nixlore.dev>
+References: <84128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84193#issuecomment-608551595
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84128#issuecomment-608563403
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tessera
+@FRidh looks like the mac builder is down semi-permanently can we merge in the meantime or no?
