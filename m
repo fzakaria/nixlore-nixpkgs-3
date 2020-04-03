@@ -1,27 +1,37 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "gnprice" <gnprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] guix: init at 1.1.0
-Date: Fri, 03 Apr 2020 16:50:38 +0000
-Message-ID: <84004.rc403141234@nixpkgs.nixlore.dev>
-In-Reply-To: <84004.rc402646210@nixpkgs.nixlore.dev>
-References: <84004@nixpkgs.nixlore.dev> <84004.rc402646210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Ignore error of symlink
+Date: Fri, 03 Apr 2020 17:05:14 +0000
+Message-ID: <83605.rc403152575@nixpkgs.nixlore.dev>
+In-Reply-To: <83605.rc402792236@nixpkgs.nixlore.dev>
+References: <83605@nixpkgs.nixlore.dev> <83605.rc402792236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84004#discussion_r403141234
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83605#discussion_r403152575
+X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-gcrypt/default.nix b/pkgs/development/guile-modules/guile-gcrypt/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -383,11 +383,20 @@ stdenv.mkDerivation ({
 > [...]
-> +let
-> +  name = "${pname}-${version}";
-> +  pname = "guile-gcrypt";
-> +  version = "0.2.1";
-> +in stdenv.mkDerivation {
-> +  inherit name;
-> +
-> +  src = fetchurl {
+>  
+> -    for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
+> -      for lib in "$d/"*.{dylib,so}; do
+> -        ln -s "$lib" "$dynamicLinksDir"
+> +    listDynamicLinks () {
+> +      for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
+> +        for lib in "$d/"*.{dylib,so} ; do
+> +          if [ -f "$lib" ] ; then
 
-I don't think we really have a standard, but I prefer using the most specific tool for the job, except in cases where there is a reason to `fetchurl`/`fetchTarball` (e.g. when a release tarball contains things that will not be present if you build it from source). Ultimately up to you (same for all other instances of this).
+Mmm, I see -- because there are no files matching `somedir/*.dylib`?
+
+Hmm, but this bit of code has always been this way -- in fact it's only since February in 019e86fde that it mentions `.so` at all, and before that it was only `.dylib`:
+```diff
+     for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
+-      for lib in "$d/"*.dylib; do
++      for lib in "$d/"*.{dylib,so}; do
+         ln -s "$lib" "$dynamicLinksDir"
+```
+
+This change should be a separate commit, in any event. Probably deserves some separate debugging and discussion, too. It sounds like an independent issue from the collision issue.
