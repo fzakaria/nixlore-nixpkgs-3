@@ -1,47 +1,38 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] pantheon.wingpanel-indicator-network: 2.2.2 -> 2.2.3
-Date: Fri, 03 Apr 2020 22:00:26 +0000
-Message-ID: <84215.patch.9ab8551077f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] pantheon.wingpanel-indicator-notifications: 2.1.3 -> 2.1.4
+Date: Fri, 03 Apr 2020 22:00:27 +0000
+Message-ID: <84215.patch.748e6fc58d58@nixpkgs.nixlore.dev>
 In-Reply-To: <84215@nixpkgs.nixlore.dev>
 References: <84215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/9ab8551077f86c685e6accf809463895a5b20562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84215/commits/748e6fc58d58ac10ae3c68081483f0357570f384
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktop/wingpanel-indicators/network/default.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../desktop/wingpanel-indicators/notifications/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-index cd04e6287b72..c86bf45719e2 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/network/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
+index e5dabead7c5b..966753783eb3 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/notifications/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-network";
--  version = "2.2.2";
-+  version = "2.2.3";
+   pname = "wingpanel-indicator-notifications";
+-  version = "2.1.3";
++  version = "2.1.4";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0fch27imk5x4nfx49cwcylkxd7m289rl9niy1vx5kjplhbhyhdq2";
-+    sha256 = "17s5fixhwgalgjhrhnb3wh0hdzi17waqcdfw1fx8q4zs78hapjzg";
+-    sha256 = "1lx023z7xxlgwh0br48fw5w7xw673p2sqxwl1gz9f54xx7rv81py";
++    sha256 = "0qp13iaf2956ss4d6w6vwnzdvb7izqmyh6xrdii7j8gxxwjd4lxm";
    };
  
    passthru = {
-@@ -46,8 +46,6 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  PKG_CONFIG_WINGPANEL_2_0_INDICATORSDIR = "${placeholder "out"}/lib/wingpanel";
--
-   meta = with stdenv.lib; {
-     description = "Network Indicator for Wingpanel";
-     homepage = https://github.com/elementary/wingpanel-indicator-network;
