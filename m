@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
-Date: Fri, 03 Apr 2020 19:54:22 +0000
-Message-ID: <83433.c608629315@nixpkgs.nixlore.dev>
-In-Reply-To: <83433@nixpkgs.nixlore.dev>
-References: <83433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automake: 1.16.1 -> 1.16.2
+Date: Fri, 03 Apr 2020 20:12:03 +0000
+Message-ID: <83139.merged.1585944723@nixpkgs.nixlore.dev>
+In-Reply-To: <83139@nixpkgs.nixlore.dev>
+References: <83139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-608629315
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83139
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/16
+Merged into staging as a44ac81f46ff99931281869879b7904851c1f5de.
