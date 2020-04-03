@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legit: init at 1.2.0
-Date: Tue, 31 Mar 2020 14:22:32 +0000
-Message-ID: <75129.merged.1585664552@nixpkgs.nixlore.dev>
-In-Reply-To: <75129@nixpkgs.nixlore.dev>
-References: <75129@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildImage: schema upgrade
+Date: Fri, 03 Apr 2020 19:22:54 +0000
+Message-ID: <75275.c608616266@nixpkgs.nixlore.dev>
+In-Reply-To: <75275@nixpkgs.nixlore.dev>
+References: <75275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75129
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75275#issuecomment-608616266
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24ead6996c41a1c3784250c270baa93e99c4f612.
+Not a blocker for release. If we get an update to master fixing this issue, we can backport without trouble.
