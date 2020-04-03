@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonotic: use svg icons
-Date: Fri, 03 Apr 2020 10:08:40 +0000
-Message-ID: <84162.c608350690@nixpkgs.nixlore.dev>
-In-Reply-To: <84162@nixpkgs.nixlore.dev>
-References: <84162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] maintainers/teams: add podman team
+Date: Fri, 03 Apr 2020 10:30:30 +0000
+Message-ID: <84177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84162#issuecomment-608350690
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84177
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Initial discussion in https://github.com/NixOS/nixpkgs/pull/84168#issuecomment-608306834
 
-https://discourse.nixos.org/t/some-app-cant-start-with-couldnt-find-matching-glx-visual/6508/4
+cc @saschagrunert @vdemeester
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84177
+base-commit: 33157673f45d31d10cdedcb6a7194e01fe651cca
