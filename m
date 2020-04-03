@@ -1,15 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.13 -> 1.14
-Date: Fri, 03 Apr 2020 09:09:47 +0000
-Message-ID: <84100.merged.1585904987@nixpkgs.nixlore.dev>
-In-Reply-To: <84100@nixpkgs.nixlore.dev>
-References: <84100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix wg-quick after wireguard got upstreamed
+Date: Fri, 03 Apr 2020 09:18:41 +0000
+Message-ID: <84173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84100
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84173
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23b5b1fb84906179a220db6fb28c4b7d716f9a63.
+###### Motivation for this change
+
+Do the same as in https://github.com/NixOS/nixpkgs/pull/80758 for wg-quick.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84173
+base-commit: 33157673f45d31d10cdedcb6a7194e01fe651cca
