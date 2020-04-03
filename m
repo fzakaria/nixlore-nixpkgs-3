@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting postgresql demands that `/run/postgresql` exists
-Date: Fri, 03 Apr 2020 00:02:56 +0000
-Message-ID: <83770.c608155849@nixpkgs.nixlore.dev>
-In-Reply-To: <83770@nixpkgs.nixlore.dev>
-References: <83770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: fixes for xorg.conf and use xf86videodummy from xorg
+Date: Fri, 03 Apr 2020 00:20:44 +0000
+Message-ID: <83853.c608162183@nixpkgs.nixlore.dev>
+In-Reply-To: <83853@nixpkgs.nixlore.dev>
+References: <83853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-608155849
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83853#issuecomment-608162183
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CMCDragonkai given the answer by @danbst and @aszlig what would you consider as an acceptable solution to this issue? It sounds like documentation might be a good solution here... if you agree, would you be interested in writing some up so we could mark this issue as resolved?
+Yes, it should be on the path of both, I can attach xpra from the client (my mac) to a remote ubuntu server, but not nix for some reason (see above error). Maybe should make a tracking issue for xpra problems...
