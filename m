@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: Jitsi Meet Electron
-Date: Fri, 03 Apr 2020 07:54:51 +0000
-Message-ID: <84082.c608287478@nixpkgs.nixlore.dev>
-In-Reply-To: <84082@nixpkgs.nixlore.dev>
-References: <84082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
+Date: Fri, 03 Apr 2020 07:56:07 +0000
+Message-ID: <84136.c608288020@nixpkgs.nixlore.dev>
+In-Reply-To: <84136@nixpkgs.nixlore.dev>
+References: <84136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84082#issuecomment-608287478
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#issuecomment-608288020
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1 as the App seems to have some benefits over using just a browser. Whoever starts working on this, please remember to deactivate the auto-update functionality.
+@GrahamcOfBorg test mariadbGalera
