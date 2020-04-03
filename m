@@ -1,78 +1,32 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/modules/plymouth: cleanup
-Date: Fri, 03 Apr 2020 01:54:46 +0000
-Message-ID: <84158.patch.481dfe7cb478@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/modules/plymouth: use upstream defaults
+Date: Fri, 03 Apr 2020 01:54:47 +0000
+Message-ID: <84158.patch.c00268cda05d@nixpkgs.nixlore.dev>
 In-Reply-To: <84158@nixpkgs.nixlore.dev>
 References: <84158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158/commits/481dfe7cb478f0a518d069226473cc666c167e2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158/commits/c00268cda05d9dc9b7a1bf74e2cea1af328d0ae3
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/101
+https://gitlab.freedesktop.org/plymouth/plymouth/-/blob/75204a2517658c01bd1d39f2dff845512c9cab12/src/plymouthd.defaults
 ---
- nixos/modules/system/boot/plymouth.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ nixos/modules/system/boot/plymouth.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index ddf5ef8a0a6a..833180f6ca59 100644
+index 833180f6ca59..a0d9709fab4c 100644
 --- a/nixos/modules/system/boot/plymouth.nix
 +++ b/nixos/modules/system/boot/plymouth.nix
-@@ -4,8 +4,8 @@ with lib;
- 
- let
- 
--  inherit (pkgs) plymouth;
--  inherit (pkgs) nixos-icons;
-+  inherit (pkgs) plymouth nixos-icons;
-+  inherit (pkgs) buildEnv writeText;
- 
-   cfg = config.boot.plymouth;
- 
-@@ -16,12 +16,12 @@ let
-     osVersion = config.system.nixos.release;
-   };
- 
--  themesEnv = pkgs.buildEnv {
-+  themesEnv = buildEnv {
-     name = "plymouth-themes";
--    paths = [ plymouth ] ++ cfg.themePackages;
-+    paths = [ (lowPrio plymouth) ] ++ cfg.themePackages;
-   };
- 
--  configFile = pkgs.writeText "plymouthd.conf" ''
-+  configFile = writeText "plymouthd.conf" ''
+@@ -24,6 +24,7 @@ let
+   configFile = writeText "plymouthd.conf" ''
      [Daemon]
      ShowDelay=0
++    DeviceTimeout=8
      Theme=${cfg.theme}
-@@ -83,7 +83,6 @@ in
- 
-     boot.kernelParams = [ "splash" ];
- 
--    # To be discoverable by systemd.
-     environment.systemPackages = [ plymouth ];
- 
-     environment.etc."plymouth/plymouthd.conf".source = configFile;
-@@ -93,8 +92,8 @@ in
-     # XXX: Needed because we supply a different set of plugins in initrd.
-     environment.etc."plymouth/plugins".source = "${plymouth}/lib/plymouth";
- 
-+    # To be discoverable by systemd.
-     systemd.packages = [ plymouth ];
--
-     systemd.services.plymouth-kexec.wantedBy = [ "kexec.target" ];
-     systemd.services.plymouth-halt.wantedBy = [ "halt.target" ];
-     systemd.services.plymouth-quit-wait.wantedBy = [ "multi-user.target" ];
-@@ -106,8 +105,8 @@ in
-     systemd.paths.systemd-ask-password-plymouth.wantedBy = ["multi-user.target"];
- 
-     boot.initrd.extraUtilsCommands = ''
--      copy_bin_and_libs ${pkgs.plymouth}/bin/plymouthd
--      copy_bin_and_libs ${pkgs.plymouth}/bin/plymouth
-+      copy_bin_and_libs ${plymouth}/bin/plymouth
-+      copy_bin_and_libs ${plymouth}/bin/plymouthd
- 
-       moduleName="$(sed -n 's,ModuleName *= *,,p' ${themesEnv}/share/plymouth/themes/${cfg.theme}/${cfg.theme}.plymouth)"
- 
+     ${cfg.extraConfig}
+   '';
