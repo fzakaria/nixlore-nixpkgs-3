@@ -1,29 +1,34 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quaternion: update, libquotient: init
-Date: Fri, 03 Apr 2020 12:10:47 +0000
-Message-ID: <84160.rc402960002@nixpkgs.nixlore.dev>
-In-Reply-To: <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
-References: <84160@nixpkgs.nixlore.dev> <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scmpuff: init at 0.3.0
+Date: Fri, 03 Apr 2020 12:11:52 +0000
+Message-ID: <84185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#discussion_r402960002
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84185
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
-> @@ -1,46 +1,55 @@
-> [...]
-> -      rev   = "${prefix}${version}";
-> -      inherit sha256;
-> -    };
-> -
-> -    buildInputs = [ qtbase qtmultimedia qtquickcontrols qtkeychain library libsecret ];
-> -
-> -    nativeBuildInputs = [ cmake qttools ];
-> +stdenv.mkDerivation {
+scmpuff is a tool to make working with git easier by making it possible
+to refer to filenames using numeric shortcuts
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84185
+base-commit: d9a056953c95f4a095c1ccda70ffa84738c36456
