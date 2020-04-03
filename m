@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2003: mention python driver
-Date: Fri, 03 Apr 2020 19:52:52 +0000
-Message-ID: <80848.c608628713@nixpkgs.nixlore.dev>
-In-Reply-To: <80848@nixpkgs.nixlore.dev>
-References: <80848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin: fix NIX_LDFLAGS usages
+Date: Fri, 03 Apr 2020 20:53:20 +0000
+Message-ID: <80890.merged.1585947200@nixpkgs.nixlore.dev>
+In-Reply-To: <80890@nixpkgs.nixlore.dev>
+References: <80890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80848#issuecomment-608628713
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80890
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/16
+Merged into release-20.03 as 1c32029731f503d0164c1cb0832c0f1032ab7860.
