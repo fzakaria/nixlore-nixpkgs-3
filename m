@@ -1,26 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] python3Packages.pint: 0.9 -> 0.11
-Date: Fri, 03 Apr 2020 22:20:45 +0000
-Message-ID: <84216.c608719532@nixpkgs.nixlore.dev>
-In-Reply-To: <84216@nixpkgs.nixlore.dev>
-References: <84216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ghcHEAD: bump to 8.11.20200403
+Date: Fri, 03 Apr 2020 22:21:15 +0000
+Message-ID: <84217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84216#issuecomment-608719532
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84217
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple backported #84197 
-@GrahamcOfBorg build python37Packages.pint python38Packages.pint datasette
-Builds clean locally with ``nixpkgs-review pr 84216``:
+###### Motivation for this change
 
-```
-https://github.com/NixOS/nixpkgs/pull/84216
-17 package marked as broken and skipped:
-linuxPackages_hardkernel_4_14.prl-tools php72Packages-unit.php_excel php72Packages-unit.v8 php72Packages-unit.v8js php72Packages.php_excel php72Packages.v8 php72Packages.v8js php73Packages-unit.php_excel php73Packages-unit.v8 php73Packages.php_excel php73Packages.v8 php74Packages-unit.php_excel php74Packages-unit.v8 php74Packages.php_excel php74Packages.v8 python37Packages.notify python38Packages.notify
+Previous status quo was totally outdated
 
-3 package built:
-datasette python37Packages.pint python38Packages.pint
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84217
+base-commit: 6ec9d95a86db4446f219678165b51630a4a5bf78
