@@ -1,33 +1,95 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scummvm: add broken-sword-25 and dreamweb games
-Date: Fri, 03 Apr 2020 21:08:57 +0000
-Message-ID: <84212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scummvm: add broken-sword-25 and dreamweb games
+Date: Fri, 03 Apr 2020 21:08:58 +0000
+Message-ID: <84212.patch.2133c106a11c@nixpkgs.nixlore.dev>
+In-Reply-To: <84212@nixpkgs.nixlore.dev>
+References: <84212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84212/commits/2133c106a11c03c5c26d92ebad537368debd723f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add two more freeware games playable via ScummVM
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84212
-base-commit: 2fd3d51de26c546a13624c7e3b9cebd3395638a7
+ pkgs/games/scummvm/default.nix  |  2 +-
+ pkgs/games/scummvm/games.nix    | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+index 80fa840cc69b..fe6a7f7cac26 100644
+--- a/pkgs/games/scummvm/default.nix
++++ b/pkgs/games/scummvm/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Program to run certain classic graphical point-and-click adventure games (such as Monkey Island)";
+-    homepage = https://www.scummvm.org/;
++    homepage = "https://www.scummvm.org/";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.peterhoeg ];
+     platforms = platforms.linux;
+diff --git a/pkgs/games/scummvm/games.nix b/pkgs/games/scummvm/games.nix
+index a96250e7acb6..3cfb87a090a6 100644
+--- a/pkgs/games/scummvm/games.nix
++++ b/pkgs/games/scummvm/games.nix
+@@ -74,6 +74,21 @@ in {
+     files = [ "sky.*" ];
+   };
+ 
++  broken-sword-25 = generic rec {
++    plong = "Broken Sword 2.5";
++    pshort = "sword25";
++    pcode = "sword25";
++    description = "A fan game of the Broken Sword series";
++    version = "1.0";
++    src = fetchurl {
++      url = "mirror://sourceforge/scummvm/${pshort}-v${version}.zip";
++      sha256 = "0ivj1vflfpih5bs5a902mab88s4d77fwm3ya3fk7pammzc8gjqzz";
++    };
++    sourceRoot = ".";
++    docs = [ "README" "license-original.txt" ];
++    files = [ "data.b25c" ];
++  };
++
+   drascula-the-vampire-strikes-back = generic rec {
+     plong = "Drascula: The Vampire Strikes Back";
+     pshort = "drascula";
+@@ -95,6 +110,21 @@ in {
+     files = [ "Packet.001" ];
+   };
+ 
++  dreamweb = generic rec {
++    plong = "Dreamweb";
++    pshort = "dreamweb";
++    pcode = "dreamweb";
++    description = "2D point-and-click cyberpunk top-down adventure game";
++    version = "1.1";
++    src = fetchurl {
++      url = "mirror://sourceforge/scummvm/${pshort}-cd-uk-${version}.zip";
++      sha256 = "0hh1p3rd7s0ckvri14lc6wdry9vv0vn4h4744v2n4zg63j8i6vsa";
++    };
++    sourceRoot = ".";
++    docs = [ "license.txt" ];
++    files = [ "DREAMWEB.*" "SPEECH" "track01.flac" ];
++  };
++
+   flight-of-the-amazon-queen = generic rec {
+     plong = "Flight of the Amazon Queen";
+     pshort = "fotaq";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b47fdbc72e7..1ca19ab94235 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23784,7 +23784,9 @@ in
+ 
+   inherit (callPackage ../games/scummvm/games.nix { })
+     beneath-a-steel-sky
++    broken-sword-25
+     drascula-the-vampire-strikes-back
++    dreamweb
+     flight-of-the-amazon-queen
+     lure-of-the-temptress;
+ 
