@@ -1,28 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quaternion: update, libquotient: init
-Date: Fri, 03 Apr 2020 12:20:05 +0000
-Message-ID: <84160.rc402964834@nixpkgs.nixlore.dev>
-In-Reply-To: <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
-References: <84160@nixpkgs.nixlore.dev> <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [backport] haskell shellFor: Fix hoogle
+Date: Fri, 03 Apr 2020 12:20:11 +0000
+Message-ID: <84181.c608402557@nixpkgs.nixlore.dev>
+In-Reply-To: <84181@nixpkgs.nixlore.dev>
+References: <84181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#discussion_r402964834
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84181#issuecomment-608402557
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1229,6 +1229,8 @@ in
->      libqmatrixclient_0_5
->      libqmatrixclient;
->  
-> +  libQuotient = libsForQt5.callPackage ../development/libraries/libQuotient {};
-> +
->    inherit (libsForQt5.callPackage ../applications/networking/instant-messengers/quaternion { })
->      quaternion
->      quaternion-git;
-
-```suggestion
-
-```
+Looks good, thanks!
