@@ -1,29 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Quaternion
-Date: Fri, 03 Apr 2020 07:25:04 +0000
-Message-ID: <84167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libqmatrixclient_0_5: 0.5.2 -> 0.5.3.2
+Date: Fri, 03 Apr 2020 07:25:05 +0000
+Message-ID: <84167.patch.72976bb4e413@nixpkgs.nixlore.dev>
+In-Reply-To: <84167@nixpkgs.nixlore.dev>
+References: <84167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84167/commits/72976bb4e4138b10e52948248189982f1293d9e6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84167
-base-commit: 0bb17a4b1950aa69cf7e17898dad33cf766b5262
+ pkgs/development/libraries/libqmatrixclient/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libqmatrixclient/default.nix b/pkgs/development/libraries/libqmatrixclient/default.nix
+index 41a2a1b669d8..26d8750c2fc5 100644
+--- a/pkgs/development/libraries/libqmatrixclient/default.nix
++++ b/pkgs/development/libraries/libqmatrixclient/default.nix
+@@ -32,7 +32,7 @@ let
+ 
+ in rec {
+   libqmatrixclient_0_4 = generic "0.4.2.1" "056hvp2m74wx72yd8vai18siddj9l8bhrvrkc4ia4cwjsqw02kid" "v";
+-  libqmatrixclient_0_5 = generic "0.5.2"   "1bhlqfs7251fss4icx794ka614npr6zyrpp4qwc4q5408ykfm7lr" "";
++  libqmatrixclient_0_5 = generic "0.5.3.2" "0gkwr3yw6k2m0j8cc085b5p2q788rf5nhp1p5hc5d55pc7mci2qs" "";
+ 
+   libqmatrixclient = libqmatrixclient_0_4;
+ }
