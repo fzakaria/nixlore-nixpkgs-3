@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.03] mongodb: update
-Date: Fri, 03 Apr 2020 19:48:55 +0000
-Message-ID: <83628.merged.1585943335@nixpkgs.nixlore.dev>
-In-Reply-To: <83628@nixpkgs.nixlore.dev>
-References: <83628@nixpkgs.nixlore.dev>
+Subject: Re: Evaluation error is blocking jobsets
+Date: Fri, 03 Apr 2020 19:49:00 +0000
+Message-ID: <83647.c608627124@nixpkgs.nixlore.dev>
+In-Reply-To: <83647@nixpkgs.nixlore.dev>
+References: <83647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83628
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83647#issuecomment-608627124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 0abd4fd0c3f8b26fde9a82ab38a676ec372d9095.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/16
