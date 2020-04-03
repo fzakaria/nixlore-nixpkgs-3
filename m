@@ -1,19 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim: markdown syntax highlighting broken
-Date: Fri, 03 Apr 2020 07:44:11 +0000
-Message-ID: <83491.c608282834@nixpkgs.nixlore.dev>
-In-Reply-To: <83491@nixpkgs.nixlore.dev>
-References: <83491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Tuptime: Init Package, Module and Test
+Date: Fri, 03 Apr 2020 09:01:56 +0000
+Message-ID: <83301.rc402859733@nixpkgs.nixlore.dev>
+In-Reply-To: <83301.rc402586026@nixpkgs.nixlore.dev>
+References: <83301@nixpkgs.nixlore.dev> <83301.rc402586026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83491#issuecomment-608282834
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83301#discussion_r402859733
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a Vim issue, not a NixOS issue, I noticed there's also no bug open on Vim's end. Could you try to clone `https://github.com/vim/vim` and run vim with:
+> diff --git a/nixos/modules/services/monitoring/tuptime.nix b/nixos/modules/services/monitoring/tuptime.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  };
+> +
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    environment.systemPackages = [ pkgs.tuptime ];
+> +
+> +    users.users.tuptime.description = "tuptime database owner";
 
-```
-env VIMRUNTIME=/path/to/vim-repo/runtime vim test.md
-```
+indeed, setting `DynamicUser = true;` results in
+`/var/lib/tuptime -> private/tuptime`
+this tool is intended to be usable to all users
