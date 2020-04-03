@@ -1,47 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd: 3.23 -> 4.0.0
-Date: Fri, 03 Apr 2020 01:35:16 +0000
-Message-ID: <84152.patch.96658e95d14b@nixpkgs.nixlore.dev>
-In-Reply-To: <84152@nixpkgs.nixlore.dev>
-References: <84152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-v4l2sink: init at unstable-20181012
+Date: Fri, 03 Apr 2020 01:41:18 +0000
+Message-ID: <84153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84152/commits/96658e95d14b514c2051c7e0c20b6a5107897823
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84153
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lxd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index efd6db395f20..f85a61be4a8d 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoPackage rec {
-   pname = "lxd";
--  version = "3.23";
-+  version = "4.0.0";
- 
-   goPackagePath = "github.com/lxc/lxd";
- 
-   src = fetchurl {
-     url = "https://github.com/lxc/lxd/releases/download/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "1zbm736m9g4c40r55s6rg3xrgw9bysslr992sa80vlrxfmwfiqg4";
-+    sha256 = "00kydp6aysggng9a7m0q3zj3591yk6jgcibbqxx4ki20pd4vmqnb";
-   };
- 
-   preBuild = ''
-@@ -49,7 +49,7 @@ buildGoPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Daemon based on liblxc offering a REST API to manage containers";
--    homepage = https://linuxcontainers.org/lxd/;
-+    homepage = "https://linuxcontainers.org/lxd/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fpletz wucke13 ];
-     platforms = platforms.linux;
+If I recall correctly I started this, couldn't get it built, @grahamc got it built, couldn't get it working.
+
+I got it working. YUY2 format, exclusive_caps=1 with v4l2loopback. I flipped the video on hte OBS stage, but I think that Jitsi mirror your local video, so this is probably actually the wrong thing to do.
+
+Here's a screenshot of my Sway desktop being captured in OBS-Studio (specifically, this build: https://github.com/obsproject/obs-studio/pull/2484) and then shown in a Jit.si Meet call.
+
+![output](https://user-images.githubusercontent.com/327028/78315286-68b7ef00-7511-11ea-93cf-c4677034cace.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84153
+base-commit: 1c8118caac36497d31b7bc945a4ad0060b759777
