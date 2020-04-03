@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itstool: fix double-shebang issue on macOS
-Date: Tue, 31 Mar 2020 21:50:41 +0000
-Message-ID: <74942.c606895887@nixpkgs.nixlore.dev>
-In-Reply-To: <74942@nixpkgs.nixlore.dev>
-References: <74942@nixpkgs.nixlore.dev>
+Subject: Re: services.xserver.libinput: Allow configuration by input type
+Date: Fri, 03 Apr 2020 06:53:57 +0000
+Message-ID: <75007.c608263373@nixpkgs.nixlore.dev>
+In-Reply-To: <75007@nixpkgs.nixlore.dev>
+References: <75007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74942#issuecomment-606895887
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75007#issuecomment-608263373
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this go to staging?
-
-Yes, it appears to rebuild the world (not just on darwin). I think we can stand a mass rebuild just on darwin though.
+I would rather see a list or set of libinput configurations, that you can match with any of the xorg matching criteria. I have a device with an unusual builtin "mouse". It isn't classified as a touchpad, but it benefits from special configuration that I don't want applied to an external mouse.
