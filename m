@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: default `environment.homeBinInPath` to false
-Date: Tue, 31 Mar 2020 16:27:19 +0000
-Message-ID: <72584.c606734292@nixpkgs.nixlore.dev>
-In-Reply-To: <72584@nixpkgs.nixlore.dev>
-References: <72584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxfort: unstable-2019-09-19 -> unstable-2019-10-09
+Date: Fri, 03 Apr 2020 21:22:41 +0000
+Message-ID: <73037.r387588737@nixpkgs.nixlore.dev>
+In-Reply-To: <73037@nixpkgs.nixlore.dev>
+References: <73037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72584#issuecomment-606734292
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73037#pullrequestreview-387588737
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really in favor of this. It seems like an unnecessary incompatibility.
+Approved.
+
+Reviewed-by: Thesola10 <Thesola10@users.noreply.github.com>
