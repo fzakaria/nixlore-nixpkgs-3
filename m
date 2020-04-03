@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] development/libraries/libdap: fix hash
-Date: Wed, 01 Apr 2020 14:44:43 +0000
-Message-ID: <82521.c607292048@nixpkgs.nixlore.dev>
-In-Reply-To: <82521@nixpkgs.nixlore.dev>
-References: <82521@nixpkgs.nixlore.dev>
+Subject: Re: `nodePackages.clean-css` is the wrong package
+Date: Fri, 03 Apr 2020 07:51:20 +0000
+Message-ID: <82527.c608286008@nixpkgs.nixlore.dev>
+In-Reply-To: <82527@nixpkgs.nixlore.dev>
+References: <82527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82521#issuecomment-607292048
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82527#issuecomment-608286008
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads-up! Did a "forward-port" to master: 09b47478f8f480aded09c3c621a6ca8af224d276
+What's wrong with this? The attributes you describe correspond to the `clean-css` and `clean-css-cli` npm packages...
