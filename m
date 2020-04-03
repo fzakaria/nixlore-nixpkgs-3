@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kdauler" <kdauler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] j2cli: fix missing dependency on setuptools
-Date: Fri, 03 Apr 2020 20:01:40 +0000
-Message-ID: <84128.c608632408@nixpkgs.nixlore.dev>
-In-Reply-To: <84128@nixpkgs.nixlore.dev>
-References: <84128@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: Salus
+Date: Fri, 03 Apr 2020 20:05:22 +0000
+Message-ID: <84132.c608633856@nixpkgs.nixlore.dev>
+In-Reply-To: <84132@nixpkgs.nixlore.dev>
+References: <84132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84128#issuecomment-608632408
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84132#issuecomment-608633856
+X-GitHub-Login: kdauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.j2cli python3.pkgs.j2cli
+Thanks for taking a look, @wamserma.
