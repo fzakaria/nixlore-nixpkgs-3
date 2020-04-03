@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix wg-quick after wireguard got upstreamed
-Date: Fri, 03 Apr 2020 10:06:24 +0000
-Message-ID: <84173.r387123260@nixpkgs.nixlore.dev>
-In-Reply-To: <84173@nixpkgs.nixlore.dev>
-References: <84173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: use svg icons
+Date: Fri, 03 Apr 2020 10:08:40 +0000
+Message-ID: <84162.c608350690@nixpkgs.nixlore.dev>
+In-Reply-To: <84162@nixpkgs.nixlore.dev>
+References: <84162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84173#pullrequestreview-387123260
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84162#issuecomment-608350690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can you just reword the commit message according to the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)?
+https://discourse.nixos.org/t/some-app-cant-start-with-couldnt-find-matching-glx-visual/6508/4
