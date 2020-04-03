@@ -1,27 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: fix guile bindings
-Date: Wed, 01 Apr 2020 14:28:48 +0000
-Message-ID: <80206.rc401659140@nixpkgs.nixlore.dev>
-In-Reply-To: <80206.rc379858691@nixpkgs.nixlore.dev>
-References: <80206@nixpkgs.nixlore.dev> <80206.rc379858691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell generic-builder: fix Darwin regression for lmdb
+Date: Fri, 03 Apr 2020 21:52:19 +0000
+Message-ID: <80191.c608704529@nixpkgs.nixlore.dev>
+In-Reply-To: <80191@nixpkgs.nixlore.dev>
+References: <80191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80206#discussion_r401659140
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80191#issuecomment-608704529
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-> @@ -57,8 +57,12 @@ stdenv.mkDerivation {
-> [...]
->      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-> -  ] ++ lib.optional guileBindings
-> -    [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
-> +  ] ++ lib.optional guileBindings [
-> +    "--enable-guile"
-> +    "--with-guile-site-dir=\${out}/share/guile/site"
-> +    "--with-guile-site-ccache-dir=\${out}/share/guile/site"
-> +    "--with-guile-extension-dir=\${out}/share/guile/site"
-
-If this works, please update @Thra11
+Unfortunately, it looks like you need to link `.a`s as well, because this new directory _overrides_ everything else. So linking will fail if your haskell package will try to link with a library that only exists in the static version.
