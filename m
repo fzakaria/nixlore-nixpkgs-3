@@ -1,29 +1,31 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: 20191119 -> 20200225.1
-Date: Fri, 03 Apr 2020 01:55:38 +0000
-Message-ID: <84149.r386890381@nixpkgs.nixlore.dev>
-In-Reply-To: <84149@nixpkgs.nixlore.dev>
-References: <84149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skim: 0.8.0 -> 0.8.1
+Date: Fri, 03 Apr 2020 02:02:14 +0000
+Message-ID: <84159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84149#pullrequestreview-386890381
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84159
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Builds with some error; other tools failed.
-```
-https://github.com/NixOS/nixpkgs/pull/84149
-4 package failed to build:
-or-tools python27Packages.ortools python37Packages.ortools python38Packages.ortools
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1 package built:
-abseil-cpp
-```
-
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84159
+base-commit: 1c8118caac36497d31b7bc945a4ad0060b759777
