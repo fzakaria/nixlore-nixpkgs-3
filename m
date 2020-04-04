@@ -1,27 +1,30 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.33.2 -> 2.35.1
-Date: Sat, 04 Apr 2020 10:32:00 +0000
-Message-ID: <82132.rc403454215@nixpkgs.nixlore.dev>
-In-Reply-To: <82132.rc402479425@nixpkgs.nixlore.dev>
-References: <82132@nixpkgs.nixlore.dev> <82132.rc402479425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disk-filltest: init at 0.8.1
+Date: Sat, 04 Apr 2020 11:25:49 +0000
+Message-ID: <82242.rc403459079@nixpkgs.nixlore.dev>
+In-Reply-To: <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
+References: <82242@nixpkgs.nixlore.dev> <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r403454215
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#discussion_r403459079
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/util-linux/rtcwake-search-PATH-for-shutdown.patch b/pkgs/os-specific/linux/util-linux/rtcwake-search-PATH-for-shutdown.patch
-> @@ -2,26 +2,68 @@ Search $PATH for the shutdown binary instead of hard-coding /sbin/shutdown,
+> diff --git a/pkgs/tools/system/disk-filltest/default.nix b/pkgs/tools/system/disk-filltest/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -  -- nckx <github@tobias.gr>
->  --- a/include/pathnames.h
->  +++ b/include/pathnames.h
-> -@@ -53,7 +53,7 @@
-> +@@ -50,8 +50,8 @@
->   #ifndef _PATH_LOGIN
-> - #define _PATH_LOGIN		"/bin/login"
-> + # define _PATH_LOGIN		"/bin/login"
+> +    longDescription = ''
+> +      disk-filltest is a tool to check storage disks for coming
+> +      failures by write files with pseudo-random data to the current
+> +      directory until the disk is full, read the files again
+> +      and verify the sequence written. It also can measure
+> +      read/write speed while filling the disk.
+> +    '';
+> +    homepage = https://panthema.net/2013/disk-filltest;
 
-Weird, but okay.
+```suggestion
+    homepage = "https://panthema.net/2013/disk-filltest";
+```
+NixOS/rfcs#45
