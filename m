@@ -1,31 +1,48 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catcli: init at 0.5.13
-Date: Sat, 04 Apr 2020 05:44:11 +0000
-Message-ID: <84078.rc403429448@nixpkgs.nixlore.dev>
-In-Reply-To: <84078.patch.aa84e476da8d@nixpkgs.nixlore.dev>
-References: <84078@nixpkgs.nixlore.dev> <84078.patch.aa84e476da8d@nixpkgs.nixlore.dev>
+Subject: stig build failed
+Date: Sat, 04 Apr 2020 05:51:35 +0000
+Message-ID: <84236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84078#discussion_r403429448
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84236
+X-GitHub-Login: Soundtoxin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/catcli/default.nix b/pkgs/tools/filesystems/catcli/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  postPatch = '' patchShebangs . '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The command line catalog tool for your offline data";
-> +    homepage = "https://github.com/deadc0de6/catcli";
-> +    license = licenses.gpl3;
-> +    maintainers = with maintainers; [ petersjt014 ];
-> +    platforms = with platforms; [ x86_64-linux aarch64-linux i686-linux ];
+**Describe the bug**
+I tried adding stig to my package list and then updating in order to install it. It does not build successfully.
 
-Uusually it's fine to just leave this as:
+**To Reproduce**
+Steps to reproduce the behavior:
+install `stig` (I used home-manager if it matters, but just as a package list, I don't config with it)
 
-```suggestion
-    platforms = platforms.linux;
+**Expected behavior**
+I expected the build to succeed
+
+**Additional context**
+This is a remote client for Transmission that I wanted to try. I am on NixOS unstable.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.113, NixOS, 20.09pre218613.ae6bdcc5358 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"nixos-20.09pre218613.ae6bdcc5358"`
+ - channels(brad): `"home-manager, nixos-20.09pre218613.ae6bdcc5358"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: stig
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84236
