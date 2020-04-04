@@ -1,26 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt5: 5.12.7 -> 5.14.2
-Date: Sat, 04 Apr 2020 11:17:19 +0000
-Message-ID: <84232.rc403458294@nixpkgs.nixlore.dev>
-In-Reply-To: <84232.rc403426346@nixpkgs.nixlore.dev>
-References: <84232@nixpkgs.nixlore.dev> <84232.rc403426346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.14.5 -> 1.14.6
+Date: Sat, 04 Apr 2020 11:18:25 +0000
+Message-ID: <84227.merged.1585999105@nixpkgs.nixlore.dev>
+In-Reply-To: <84227@nixpkgs.nixlore.dev>
+References: <84227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403458294
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84227
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
-> @@ -8,8 +8,9 @@ qtModule {
->    name = "qtmultimedia";
->    qtInputs = [ qtbase qtdeclarative ];
->    nativeBuildInputs = [ pkgconfig ];
-> -  buildInputs = [ gstreamer gst-plugins-base libpulseaudio]
-> -    ++ optional (stdenv.isLinux) alsaLib;
-> +  buildInputs = [ gstreamer gst-plugins-base libpulseaudio ]
-> +    ++ optional (stdenv.isLinux) alsaLib
-> +    ++ optional (versionAtLeast qtbase.version "5.14.0") wayland;
-
-Thanks!
+Merged into master as 25103498f41982d3b94bddbc31f643af658349c4.
