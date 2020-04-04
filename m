@@ -1,47 +1,35 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/75] zoxide: 0.3.0 -> 0.3.1
-Date: Sat, 04 Apr 2020 19:35:47 +0000
-Message-ID: <84270.patch.654a4711f69e@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/75] firefox-esr: 68.8.0esr -> 68.8.1esr
+Date: Sat, 04 Apr 2020 19:35:48 +0000
+Message-ID: <84270.patch.f6430a2aea62@nixpkgs.nixlore.dev>
 In-Reply-To: <84270@nixpkgs.nixlore.dev>
 References: <84270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/654a4711f69e14bae322e7ce9e85d8474df018f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/f6430a2aea627ae0dec8cf7e60a14ed0515bf25a
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ajeetdsouza/zoxide/compare/v0.3.0...v0.3.1
 ---
- pkgs/tools/misc/zoxide/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 670a88a5dc55..a43d41637b10 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -6,20 +6,20 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 540c634d1cfb..8e3f92f248fb 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -33,10 +33,10 @@ rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "zoxide";
--  version = "0.3.0";
-+  version = "0.3.1";
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.6.0esr";
++    ffversion = "68.6.1esr";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "2ipajk86s7hfz7qky9lh24i5fgzgpv9hl12invr1rr6jhpp0h6gbb44ffim0z9lmcj49cr01cgqis0swhb4vph8dl1jvgfq9rjmsml4";
++      sha512 = "1xg2hdk50ys9np5a0jdwr2wb543sq8ibmvr05h9apmb4yn1hhz3ml9yq9r4v2di4hnb3s181zvq4np5srka2v6aqz8rk7cq46096fls";
+     };
  
-   src = fetchFromGitHub {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
-     rev = "v${version}";
--    sha256 = "0w4by34chm2baqldxx72bhjz8ggsllpir1df07gxi5fjkmil8jy9";
-+    sha256 = "1sad18d0pxfdy9gvjmixzgdskg1l7djvzp0aipx7pz0lyi6gs23z";
-   };
- 
-   buildInputs = [
-     fzf
-   ];
- 
--  cargoSha256 = "19fziapiv5w9wxslw47rf3lgc2lv7dyl3n8py6bsddq41fzay30w";
-+  cargoSha256 = "1sx3s1jnfxylbjr3x6v6j8a6zkl7hfyj4alzlyrsw36b1b64pwqm";
- 
-   meta = with lib; {
-     description = "A fast cd command that learns your habits";
+     patches = [
