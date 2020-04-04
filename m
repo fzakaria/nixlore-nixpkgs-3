@@ -1,28 +1,28 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pulumi-digitalocean: init at 1.9.0
-Date: Sat, 04 Apr 2020 15:37:51 +0000
-Message-ID: <84258.patch.d4176284dcd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.pulumi-gcp: init at 2.12.0
+Date: Sat, 04 Apr 2020 15:37:52 +0000
+Message-ID: <84258.patch.3d203fab814a@nixpkgs.nixlore.dev>
 In-Reply-To: <84258@nixpkgs.nixlore.dev>
 References: <84258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84258/commits/d4176284dcd12fa53f20b9bd30cdd8002072c562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84258/commits/3d203fab814a09f8050a1c48f334fd62410a421c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pulumi-digitalocean/default.nix           | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 ++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pulumi-digitalocean/default.nix
+ .../python-modules/pulumi-gcp/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pulumi-gcp/default.nix
 
-diff --git a/pkgs/development/python-modules/pulumi-digitalocean/default.nix b/pkgs/development/python-modules/pulumi-digitalocean/default.nix
+diff --git a/pkgs/development/python-modules/pulumi-gcp/default.nix b/pkgs/development/python-modules/pulumi-gcp/default.nix
 new file mode 100644
-index 000000000000..df3e521f1cf1
+index 000000000000..bbc55661b781
 --- /dev/null
-+++ b/pkgs/development/python-modules/pulumi-digitalocean/default.nix
++++ b/pkgs/development/python-modules/pulumi-gcp/default.nix
 @@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
@@ -34,15 +34,15 @@ index 000000000000..df3e521f1cf1
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pulumi-digitalocean";
-+  version = "1.9.0";
++  pname = "pulumi-gcp";
++  version = "2.12.0";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
 +    owner = "pulumi";
-+    repo = "pulumi-digitalocean";
++    repo = "pulumi-gcp";
 +    rev = "v${version}";
-+    sha256 = "1bd0qks159hsva0pl5c28pb3i812h0ib24l2pdfcf5q775m33i70";
++    sha256 = "044s01zjjdia6x4ah51y0ln9nb9sl7g1zqcqakwxdfhr159dspb9";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -64,23 +64,21 @@ index 000000000000..df3e521f1cf1
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Pulumi python digital ocean provider";
-+    homepage = "https://github.com/pulumi/pulumi-digitalocean";
++    description = "Pulumi python google cloud platform provider";
++    homepage = "https://github.com/pulumi/pulumi-gcp";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f282969037b7..93dd89a8651e 100644
+index 93dd89a8651e..b4fb96709baf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1063,6 +1063,9 @@ in {
-   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
+@@ -1066,6 +1066,7 @@ in {
  
-   pulumi-azure = callPackage ../development/python-modules/pulumi-azure { };
-+
-+  pulumi-digitalocean = callPackage ../development/python-modules/pulumi-digitalocean { };
-+
+   pulumi-digitalocean = callPackage ../development/python-modules/pulumi-digitalocean { };
+ 
++  pulumi-gcp = callPackage ../development/python-modules/pulumi-gcp { };
    backcall = callPackage ../development/python-modules/backcall { };
  
    backoff = callPackage ../development/python-modules/backoff { };
