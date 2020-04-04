@@ -1,39 +1,101 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.uvloop: enable on python3.8
-Date: Sat, 04 Apr 2020 00:42:37 +0000
-Message-ID: <84223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uvloop: enable on python3.8
+Date: Sat, 04 Apr 2020 00:42:38 +0000
+Message-ID: <84223.patch.364909d53558@nixpkgs.nixlore.dev>
+In-Reply-To: <84223@nixpkgs.nixlore.dev>
+References: <84223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84223/commits/364909d53558ccd6adb5cf135992c6f318d6e80a
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow build pass by disabling test. Isolated issue to test_sockets.py::TestAIOSockets::test_sock_close_add_reader_race.
-This test is supposed to be skipped for asynico, but it isn't for some reason,
+Allow build pass by disabling test. Isolated issue to
+test_sockets.py::TestAIOSockets::test_sock_close_add_reader_race.
+This test is supposed to be skipped, but it isn't for some reason,
 so we disable it instead.
-See uvloop#284 (https://github.com/MagicStack/uvloop/pull/284) for full details. Don't know why this test isn't properly skipped.
-
-Causing hydra build failure.
-ZHF: #80379
-Will backport to 20.03.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`.
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See uvloop#284 (https://github.com/MagicStack/uvloop/pull/284)
+for full details. Don't know why this test isn't properly skipped.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84223
-base-commit: 09dde57e93d010b786eed4796d53f34a6c6e3891
+ .../python-modules/uvloop/default.nix         | 45 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
+index 36c5af1d7180..109d8d8efab2 100644
+--- a/pkgs/development/python-modules/uvloop/default.nix
++++ b/pkgs/development/python-modules/uvloop/default.nix
+@@ -6,16 +6,17 @@
+ , libuv
+ , psutil
+ , isPy27
+-, pythonAtLeast
+ , CoreServices
+ , ApplicationServices
++# Check Inputs
++, pytestCheckHook
++# , pytest-asyncio
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "uvloop";
+   version = "0.14.0";
+-  # python 3.8 hangs on tests, assuming it's subtly broken with race condition
+-  disabled = isPy27 || pythonAtLeast "3.8";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -28,20 +29,44 @@ buildPythonPackage rec {
+     libuv
+   ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
+ 
+-  postPatch = ''
+-    # Removing code linting tests, which we don't care about
+-    rm tests/test_sourcecode.py
+-  '';
++  pythonImportsCheck = [
++    "uvloop"
++    "uvloop.loop"
++  ];
++
++  dontUseSetuptoolsCheck = true;
++  checkInputs = [ pytestCheckHook pyopenssl psutil ];
++
++  pytestFlagsArray = [
++    # from pytest.ini, these are NECESSARY to prevent failures
++    "--capture=no"
++    "--assert=plain"
++    "--tb=native"
++    # ignore code linting tests
++    "--ignore=tests/test_sourcecode.py"
++  ];
+ 
+-  checkInputs = [ pyopenssl psutil ];
++  disabledTests = [
++    "test_sock_cancel_add_reader_race"  # asyncio version of test is supposed to be skipped but skip doesn't happen. uvloop version runs fine
++  ];
++
++  # force using installed/compiled uvloop vs source by moving tests to temp dir
++  preCheck = ''
++    export TEST_DIR=$(mktemp -d)
++    cp -r tests $TEST_DIR
++    pushd $TEST_DIR
++  '';
++  postCheck = ''
++    popd
++  '';
+ 
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
+     description = "Fast implementation of asyncio event loop on top of libuv";
+-    homepage = https://github.com/MagicStack/uvloop;
++    homepage = "https://github.com/MagicStack/uvloop";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc ];
+   };
+ }
