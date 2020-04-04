@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "gnprice" <gnprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] releaseTools: no-op expression cleanup
-Date: Sat, 04 Apr 2020 22:18:28 +0000
-Message-ID: <83112.merged.1586038708@nixpkgs.nixlore.dev>
-In-Reply-To: <83112@nixpkgs.nixlore.dev>
-References: <83112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: remove build-time dependency to host perl
+Date: Sat, 04 Apr 2020 22:21:36 +0000
+Message-ID: <83446.c609096829@nixpkgs.nixlore.dev>
+In-Reply-To: <83446@nixpkgs.nixlore.dev>
+References: <83446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83112
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83446#issuecomment-609096829
+X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eab992b4ac2130b6931d823dc1a8b7d03c35f3cf.
+> May fix #19965.
+
+I think in fact the news is still better than that: I believe #19665 was fixed by the same upstream change that makes this change possible. https://github.com/NixOS/nixpkgs/issues/19965#issuecomment-609096508
