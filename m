@@ -1,39 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] gnome2.gnome_icon_theme: 2.91.93 -> 3.12.0
-Date: Sat, 04 Apr 2020 02:30:23 +0000
-Message-ID: <84230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] gnome2.gnome_icon_theme: 2.91.93 -> 3.12.0
+Date: Sat, 04 Apr 2020 02:30:24 +0000
+Message-ID: <84230.patch.a0aca4e0c3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <84230@nixpkgs.nixlore.dev>
+References: <84230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84230/commits/a0aca4e0c3e2ac669bf23975bca7bbe8bab55e94
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- gnome2.gnome_icon_theme: 2.91.93 -> 3.12.0
-- gnome2.gnome_icon_theme: use pname and version
-- gnome2.gnome_icon_theme: add meta attributes
-- gnome2.gnome_icon_theme: change platform to unix
-- gnome2.gnome_icon_theme: minor layout change
-- gnome2.gnome_icon_theme: do not drop icon theme cache
-- treewide: rename gnome2.gnome_icon_theme package to use dashes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84230
-base-commit: d732374eac10204432ee831d8368b60f1b28e46b
+ pkgs/desktops/gnome-2/desktop/gnome-icon-theme/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-2/desktop/gnome-icon-theme/default.nix b/pkgs/desktops/gnome-2/desktop/gnome-icon-theme/default.nix
+index 0f2a98c61f61..9805f6b2ccf4 100644
+--- a/pkgs/desktops/gnome-2/desktop/gnome-icon-theme/default.nix
++++ b/pkgs/desktops/gnome-2/desktop/gnome-icon-theme/default.nix
+@@ -1,12 +1,11 @@
+ { stdenv, fetchurl, pkgconfig, intltool, iconnamingutils, gtk2 }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "gnome-icon-theme-2.91.93";
++  name = "gnome-icon-theme-3.12.0";
+ 
+   src = fetchurl {
+-    #url = "mirror://gnome/sources/gnome-icon-theme/3.4/${name}.tar.xz";
+-    url = "mirror://gnome/sources/gnome-icon-theme/2.91/${name}.tar.bz2";
+-    sha256 = "cc7f15e54e2640697b58c26e74cc3f6ebadeb4ef6622bffe9c1e6874cc3478d6";
++    url = "mirror://gnome/sources/gnome-icon-theme/3.12/${name}.tar.xz";
++    sha256 = "0fjh9qmmgj34zlgxb09231ld7khys562qxbpsjlaplq2j85p57im";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool iconnamingutils gtk2 ];
