@@ -1,16 +1,15 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python37Packages.tensorflow-bin: 1.14.0 -> 2.1.0
-Date: Sat, 04 Apr 2020 10:07:34 +0000
-Message-ID: <81278.c609006482@nixpkgs.nixlore.dev>
-In-Reply-To: <81278@nixpkgs.nixlore.dev>
-References: <81278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: remove web_client option
+Date: Sat, 04 Apr 2020 12:09:12 +0000
+Message-ID: <81212.c609019089@nixpkgs.nixlore.dev>
+In-Reply-To: <81212@nixpkgs.nixlore.dev>
+References: <81212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81278#issuecomment-609006482
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81212#issuecomment-609019089
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi, what is the new `tensorflowWithCuda` for 2.1? 
-Is it built in `tensorflow_2`?
+cc @Ma27 @Ralith @roblabla
