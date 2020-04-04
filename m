@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.13.1 -> 0.13.2
-Date: Sat, 04 Apr 2020 21:23:02 +0000
-Message-ID: <83247.c609090969@nixpkgs.nixlore.dev>
-In-Reply-To: <83247@nixpkgs.nixlore.dev>
-References: <83247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgnomeplatform: hardcode gsettings schemas
+Date: Sat, 04 Apr 2020 21:42:52 +0000
+Message-ID: <83245.c609092991@nixpkgs.nixlore.dev>
+In-Reply-To: <83245@nixpkgs.nixlore.dev>
+References: <83245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83247#issuecomment-609090969
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83245#issuecomment-609092991
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted the revert in 1eae7fb887413d9cc50b292eade8b9c9a03c73bd, let's move the discussion over to https://github.com/NixOS/nixpkgs/issues/84283.
+That is actually within gtk. So it isn't related to this exact fix.
+
+@jtojnar Could we just hardcode those one's in gtk?
