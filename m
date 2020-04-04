@@ -1,31 +1,31 @@
-From: "James Hillyerd" <james@hillyerd.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chezmoi: update build tags to chezmoi 1.7.18 format
-Date: Sat, 04 Apr 2020 20:21:09 +0000
-Message-ID: <84274.patch.246c8fc7f67b@nixpkgs.nixlore.dev>
-In-Reply-To: <84274@nixpkgs.nixlore.dev>
-References: <84274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cimg: 2.8.4 -> 2.9.0
+Date: Sat, 04 Apr 2020 20:21:53 +0000
+Message-ID: <84275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84274/commits/246c8fc7f67bf915a2f90ece912653ac441a8ec4
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84275
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chezmoi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index 38dbd5780254..beb7c41f906b 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -14,7 +14,7 @@ buildGoModule rec {
-   modSha256 = "15b3hik3nzb7xnd6806dqdb36v7z2a0wmvxbrfwvnbigd8zd2y0j";
- 
-   buildFlagsArray = [
--    "-ldflags=-s -w -X github.com/twpayne/chezmoi/cmd.VersionStr=${version}"
-+    "-ldflags=-s -w -X main.version=${version} -X main.builtBy=nixpkgs"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84275
+base-commit: 9f2463ccdcd815b5bcbb88c401a2c8c87aad40a9
