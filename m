@@ -1,65 +1,41 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flutter: fails to install dev version
-Date: Sat, 04 Apr 2020 19:31:03 +0000
-Message-ID: <84267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
+Date: Sat, 04 Apr 2020 19:32:58 +0000
+Message-ID: <84268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84267
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84268
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When trying to install `flutterPackages.dev`, the build fails with:
-```
-applying patch /nix/store/z9dhfw6dwj8v8w7j0alxpjw0ygvrsij2-disable-auto-update.patch
-/nix/store/h1fh4y7vkhh46x6z6g032jrmv71bx8km-stdenv-linux/setup: line 952: /nix/store/z9dhfw6dwj8v8w7j0alxpjw0ygvrsij2-disable-auto-update.patch: No such file or directory
-builder for '/nix/store/8gn009izaswzbblf4cb9hjblgpy0kzsp-flutter-dev-1.15.3-unwrapped.drv' failed with exit code 1
-error: build of '/nix/store/8gn009izaswzbblf4cb9hjblgpy0kzsp-flutter-dev-1.15.3-unwrapped.drv', '/nix/store/zcrgv86jp8q8y78db2xyz4lvbajs50ki-flutter-dev-1.15.3.drv' failed
-```
-To reproduce, use the following shell.nix and run it with `nix-shell`:
-```
-{ pkgs ? import <nixpkgs> {} }:
+See inline comment; this is currently broken and not going to continue working
+on python2 without significant effort, so mark it python >= 3.6 only.
 
-  # Use a pinned version of the first merged flutter release.
-  let
-  flutter = (import (builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/1992768157d7456748ec28e01c8952cf09b53fbf.tar.gz";
-    # Hash obtained using `nix-prefetch-url --unpack <url>`
-    sha256 = "1mqdgyrgi2b0z77366x0b2js1xzj2j7s4ww33p6gzgp4kvw9yzny";
-    }) {}).flutterPackages.dev;
-  in
+https://hydra.nixos.org/build/114680648
+https://hydra.nixos.org/build/115518949
 
-  # We use the version of android studio that is in the flutter derivation, since
-  # all other versions that we tried had a crashing dart analyzer.
-  let
-  android-studio = (import (builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/1992768157d7456748ec28e01c8952cf09b53fbf.tar.gz";
-    # Hash obtained using `nix-prefetch-url --unpack <url>`
-    sha256 = "1mqdgyrgi2b0z77366x0b2js1xzj2j7s4ww33p6gzgp4kvw9yzny";
-    }) {}).androidStudioPackages.stable;
-  in
+CC @NixOS/nixos-release-managers
 
-  pkgs.stdenv.mkDerivation {
-    name = "env";
-    buildInputs = with pkgs; [
-      flutter
-      android-studio
-    ];
+ZHF: #80379
 
-    shellHook=''
-      echo -e "Path to the Flutter SDK to enter in android-studio:"
-      echo -e "\e[0;34m${flutter.unwrapped}\e[m"
-      echo -e "It is advised to add \e[1;34mprograms.adb.enable = true;\e[m to your nix configuration"
-      echo -e "Furthermore, add your user to the \e[1;34madbusers\e[m group."
-    '';
-  }
-```
-I think this happens because of the symlink of the `disable-auto-update.patch`, which seems to be resolved while running the build and in that case the symlink target `../beta/disable-auto-update.patch` does not exist.
+###### Motivation for this change
 
-/cc @babariviere
+###### Things done
 
-btw: could you please also add support for the latest beta / dev / stable releases?
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84267
+GitHub: https://github.com/NixOS/nixpkgs/pull/84268
+base-commit: 167ed907498ed6cd4cff1d5045fa9164d5ed8f1c
