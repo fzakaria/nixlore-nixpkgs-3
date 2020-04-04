@@ -1,25 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-desktop: wrap with wrapGAppsHook
-Date: Sat, 04 Apr 2020 22:34:05 +0000
-Message-ID: <84285.rc403548343@nixpkgs.nixlore.dev>
-In-Reply-To: <84285.rc403547706@nixpkgs.nixlore.dev>
-References: <84285@nixpkgs.nixlore.dev> <84285.rc403547706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter: 1.12.13+hotfix.8 -> 1.12.13+hotfix.9 + fixes
+Date: Sat, 04 Apr 2020 22:43:27 +0000
+Message-ID: <84288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84285#discussion_r403548343
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84288
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix b/pkgs/applications/networking/instant-messengers/riot/riot-desktop.nix
-> @@ -27,7 +24,14 @@ in mkYarnPackage rec {
->    packageJSON = ./riot-desktop-package.json;
->    yarnNix = ./riot-desktop-yarndeps.nix;
->  
-> -  nativeBuildInputs = [ makeWrapper gtk3 ];
-> +  nativeBuildInputs = [ wrapGAppsHook ];
-> +
-> +  extraBuildInputs = [
+###### Things done
+Closes #84267. 
+Update stable, beta and dev channels.
+And fixes build for dev channel.
 
-mkYarnPackage doesn't have buildInputs exposed apparently.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84288
+base-commit: 6620221782ab9653bfb2138eb2ae1f48d1a8ce5b
