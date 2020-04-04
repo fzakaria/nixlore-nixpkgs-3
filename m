@@ -1,13 +1,13 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] junicode: update to 1.002 and correct license
-Date: Sat, 04 Apr 2020 13:37:10 +0000
-Message-ID: <82044.rc403470999@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 16:21:29 +0000
+Message-ID: <82044.rc403487802@nixpkgs.nixlore.dev>
 In-Reply-To: <82044.rc403469939@nixpkgs.nixlore.dev>
 References: <82044@nixpkgs.nixlore.dev> <82044.rc403469939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044#discussion_r403470999
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044#discussion_r403487802
+X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  name = "junicode-0.7.8";
 > +  name = "junicode-1.002";
 
-I just realized that this is using `fetchzip`, not `mkDerivation`. I'm not sure if the "name from pname and version" behaviour is implemented here. If it isn't, you additionally need to set
-
-```
-name = "${pname}-${version}";
-```
+Not only doesn't it support ‘name from pname and version’, it actually gives me an error about unexpected argument ‘version’ in fetchurl if I try. So I let-bound them instead (following the example of [agave](https://github.com/NixOS/nixpkgs/blob/260761649bd857ea73eeb6cd21c7e6c9830d7215/pkgs/data/fonts/agave/default.nix#L3).
