@@ -1,81 +1,51 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
+Subject: [PATCH 17/75] ocamlformat: 0.13.0 -> 0.14.0
 Date: Sat, 04 Apr 2020 19:35:36 +0000
-Message-ID: <84268.c609078690@nixpkgs.nixlore.dev>
-In-Reply-To: <84268@nixpkgs.nixlore.dev>
-References: <84268@nixpkgs.nixlore.dev>
+Message-ID: <84270.patch.09022cb32fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <84270@nixpkgs.nixlore.dev>
+References: <84270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84268#issuecomment-609078690
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/09022cb32fe51a5dbdf32c78bce96d3217a54686
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 84268` [1](https://github.com/Mic92/nixpkgs-review)
+Changelog: https://github.com/ocaml-ppx/ocamlformat/releases/tag/0.14.0
+---
+ pkgs/development/tools/ocaml/ocamlformat/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-  22 packages marked as broken and skipped:
-- php72Packages-unit.php_excel
-
-- php72Packages-unit.v8
-
-- php72Packages-unit.v8js
-
-- php72Packages.php_excel
-
-- php72Packages.v8
-
-- php72Packages.v8js
-
-- php73Packages-unit.php_excel
-
-- php73Packages-unit.v8
-
-- php73Packages.php_excel
-
-- php73Packages.v8
-
-- php74Packages-unit.pcs
-
-- php74Packages-unit.php_excel
-
-- php74Packages-unit.v8
-
-- php74Packages.couchbase
-
-- php74Packages.pcs
-
-- php74Packages.php_excel
-
-- php74Packages.v8
-
-- python37Packages.mailman-web
-
-- python37Packages.notify
-
-- python38Packages.mailman-web
-
-- python38Packages.notify
-
-- python38Packages.pyblock
-
-  10 packages built:
-- mailman
-
-- python37Packages.flufl_bounce
-
-- python37Packages.mailman
-
-- python37Packages.mailman-hyperkitty
-
-- python37Packages.nose2
-
-- python38Packages.flufl_bounce
-
-- python38Packages.mailman
-
-- python38Packages.mailman-hyperkitty
-
-- python38Packages.nose2
-
-- searx
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+index 7738139a65a7..da134562e32b 100644
+--- a/pkgs/development/tools/ocaml/ocamlformat/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -2,13 +2,15 @@
+ 
+ with ocamlPackages; buildDunePackage rec {
+   pname = "ocamlformat";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   minimumOCamlVersion = "4.06";
+ 
++  useDune2 = true;
++
+   src = fetchurl {
+-    url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}-2.tbz";
+-    sha256 = "0ki2flqi3xkhw9mfridivb6laxm7gml8rj9qz42vqmy9yx76jjxq";
++    url = "https://github.com/ocaml-ppx/ocamlformat/releases/download/${version}/ocamlformat-${version}.tbz";
++    sha256 = "070c0x6z5y0lyls56zm34g8lyc093wkr0jfp50dvrkr9fk1sx2wi";
+   };
+ 
+   buildInputs = [
+@@ -20,6 +22,8 @@ with ocamlPackages; buildDunePackage rec {
+     stdio
+     uuseg
+     uutf
++    fix
++    menhir
+   ];
+ 
+   meta = {
