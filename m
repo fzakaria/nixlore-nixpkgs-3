@@ -1,31 +1,44 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison-ucm 1.0.M1h-alpha -> 1.0.M1i-alpha
-Date: Sat, 04 Apr 2020 05:34:04 +0000
-Message-ID: <84235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison-ucm 1.0.M1h-alpha -> 1.0.M1i-alpha
+Date: Sat, 04 Apr 2020 05:34:05 +0000
+Message-ID: <84235.patch.28a9da9b8db7@nixpkgs.nixlore.dev>
+In-Reply-To: <84235@nixpkgs.nixlore.dev>
+References: <84235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84235/commits/28a9da9b8db7d1df6717201aaf0baab5e70033a2
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84235
-base-commit: 8223091c886bfef1c24fbca21765bb9b4f1765e2
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index c24786cd9a04..d56b0ccc768d 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -4,18 +4,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unison-code-manager";
+-  milestone_id = "M1h";
++  milestone_id = "M1i";
+   version = "1.0.${milestone_id}-alpha";
+ 
+   src = if (stdenv.isDarwin) then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-osx.tar.gz";
+-      sha256 = "0iivm5gmbk0fq0zr3lvck6p1c2i7i54l3rf70z677529w9irzchp";
++      sha256 = "0ky77js95v41h8f9y1dizxw5r3yh9i8ichkv0qy7dxc4vqmqll6s";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
+-      sha256 = "0fb84c1yn8pidflh7kq696j3v4blkvbk1fsqp36h30p7vv676yci";
++      sha256 = "02zd57lcvc15cvnbr06hf9fidlx9cbgm8az7555k0v26d4h5iayh";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.
