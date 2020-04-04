@@ -1,40 +1,44 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [20.03] update firefox to latests stable (secure) release
-Date: Sat, 04 Apr 2020 11:41:36 +0000
-Message-ID: <84248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] firefox: update for version 74
+Date: Sat, 04 Apr 2020 11:41:37 +0000
+Message-ID: <84248.patch.f9c866e5a478@nixpkgs.nixlore.dev>
+In-Reply-To: <84248@nixpkgs.nixlore.dev>
+References: <84248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84248/commits/f9c866e5a47858f99b2652eae3867f48e1b1a9d0
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Now that we are approaching the 20.03 release it is probably time to either update the Firefox expression (this PR) or mark it as insecure. (https://www.mozilla.org/en-US/security/advisories/mfsa2020-11/)
-
-With 19.09 I started taking an alterantve approach at keeping stable firefox builds available on the stable branch. The challenge here is to keep the dependencies updated. Back in the days (before it required rustc) we occasionally just bumped the dependencies in the stable branch (through a staging cycle). That has show to be rather high impact. Especially the python packages do not seem to like that. (Random OpenSSL, sqlite, … issues)
-
-For 20.03 I volunteer to do the same as for 19.09 and just maintain a bunch of additional attributes for all the dependencies that are required for Firefox. It is mostly tedious (time consuming) work but that has shown to be worth it. If we intend to change that we should put that in writing and have a clearly defined strategy for newer releases.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/nixos-release-managers
-cc @samueldr can you try this build on a real aarch64 device? I still haven't gotten any of those that I ordered -.-
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84248
-base-commit: 8532dd179ceb2affc1606a8a05ba501cbd1198ad
+ pkgs/applications/networking/browsers/firefox/common.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 7c58072d5af4..82f1c267e77c 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -94,11 +94,6 @@ stdenv.mkDerivation ({
+   patches = [
+     ./env_var_for_system_dir.patch
+   ]
+-  ++ lib.optional (lib.versionAtLeast ffversion "73") (fetchpatch {
+-    # https://phabricator.services.mozilla.com/D60667
+-    url = "https://hg.mozilla.org/mozilla-central/raw-rev/b3d8b08265b800165d684281d19ac845a8ff9a66";
+-    sha256 = "0b4s75w7sl619rglcjmlyvyibpj2ar5cpy6pnywl1xpd9qzyb27p";
+-  })
+   ++ patches;
+ 
+ 
+@@ -297,6 +292,9 @@ stdenv.mkDerivation ({
+     inherit browserName;
+   } // lib.optionalAttrs gtk3Support { inherit gtk3; };
+ } //
++lib.optionalAttrs (lib.versionAtLeast ffversion "74") {
++  hardeningDisable = [ "format" ]; # -Werror=format-security
++} //
+ # the build system verifies checksums of the bundled rust sources
+ # ./third_party/rust is be patched by our libtool fixup code in stdenv
+ # unfortunately we can't just set this to `false` when we do not want it.
