@@ -1,35 +1,43 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnutls: 3.6.12 -> 3.6.13 [security]
-Date: Sat, 04 Apr 2020 20:10:53 +0000
-Message-ID: <84273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnutls: 3.6.12 -> 3.6.13
+Date: Sat, 04 Apr 2020 20:10:54 +0000
+Message-ID: <84273.patch.7cb24f9a8f8e@nixpkgs.nixlore.dev>
+In-Reply-To: <84273@nixpkgs.nixlore.dev>
+References: <84273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84273/commits/7cb24f9a8f8e8155eed55ef27abff8f0894bdd99
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes [CVE-2020-11501](https://nvd.nist.gov/vuln/detail/CVE-2020-11501).
+Fixes CVE-2020-11501.
 
 Changes: https://lists.gnupg.org/pipermail/gnutls-help/2020-March/004642.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84273
-base-commit: 5d4c6f7bdae4ad01411d535d8c852cdf1d065af7
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index cde8587acc37..09cb217cb058 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -8,7 +8,7 @@
+ 
+ assert guileBindings -> guile != null;
+ let
+-  version = "3.6.12";
++  version = "3.6.13";
+ 
+   # XXX: Gnulib's `test-select' fails on FreeBSD:
+   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
+-    sha256 = "0jvca1qahn9lrwv6f5kfs95icirc15b2a8x9fzczyj996ipg3b5z";
++    sha256 = "0f1gnm0756qms5cpx6yn6xb8d3imc2gkqmygf12n9x6r8zs1s11j";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
