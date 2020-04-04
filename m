@@ -1,15 +1,17 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: quoted urls for RFC45, only the rebuilds
-Date: Sat, 04 Apr 2020 16:57:05 +0000
-Message-ID: <84130.c609057826@nixpkgs.nixlore.dev>
-In-Reply-To: <84130@nixpkgs.nixlore.dev>
-References: <84130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: update from version 5.53 to 5.54
+Date: Sat, 04 Apr 2020 16:58:42 +0000
+Message-ID: <84259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84130#issuecomment-609057826
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84259
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be happy to.  I am sorry, I was unaware of the `treewide` name.
+Worked fine for me on NixOS/x86_64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84259
+base-commit: 045384ac98ced4f34b735a9dc56c974759d2d52c
