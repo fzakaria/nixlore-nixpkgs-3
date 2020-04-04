@@ -1,56 +1,32 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biblesync: 1.1.2 -> 2.0.1
-Date: Sat, 04 Apr 2020 20:52:46 +0000
-Message-ID: <84280.patch.af58ad8f887f@nixpkgs.nixlore.dev>
-In-Reply-To: <84280@nixpkgs.nixlore.dev>
-References: <84280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmon: init at 1.0.0
+Date: Sat, 04 Apr 2020 20:54:41 +0000
+Message-ID: <84281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84280/commits/af58ad8f887f037497fff3e043cfd24c837a8458
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84281
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/biblesync/default.nix           | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+###### Motivation for this change
+https://github.com/orhun/kmon/releases/tag/v1.0.0
 
-diff --git a/pkgs/development/libraries/biblesync/default.nix b/pkgs/development/libraries/biblesync/default.nix
-index 16be4600ec61..ca1e74378043 100644
---- a/pkgs/development/libraries/biblesync/default.nix
-+++ b/pkgs/development/libraries/biblesync/default.nix
-@@ -1,21 +1,24 @@
--{ stdenv, fetchurl, pkgconfig, cmake, libuuid }:
-+{ stdenv, fetchFromGitHub
-+, pkgconfig, cmake, libuuid }:
- 
- with stdenv.lib;
--stdenv.mkDerivation rec{
-+stdenv.mkDerivation rec {
- 
-   pname = "biblesync";
--  version = "1.1.2";
-+  version = "2.0.1";
- 
--  src = fetchurl{
--    url = "mirror://sourceforge/project/gnomesword/BibleSync/1.1.2/${pname}-${version}.tar.gz";
--    sha256 = "0190q2da0ppif2242lahl8xfz01n9sijy60aq1a0545qcp0ilvl8";
-+  src = fetchFromGitHub{
-+    owner = "karlkleinpaste";
-+    repo = "biblesync";
-+    rev = "${version}";
-+    sha256 = "1baq2fwf6132i514xrvq05p2gy98mkg1rn5whf9q5k475q81nrlr";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ cmake libuuid ];
-+  nativeBuildInputs = [ pkgconfig cmake ];
-+  buildInputs = [ libuuid ];
- 
-   meta = {
--    homepage = http://www.crosswire.org/wiki/BibleSync;
-+    homepage = "http://www.crosswire.org/wiki/BibleSync";
-     description = "A multicast protocol to Bible software shared conavigation";
-     longDescription = ''
-       BibleSync is a multicast protocol to support Bible software
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84281
+base-commit: cd33f3aaeb1b859acd7b5b931d89dc3c141e0a7d
