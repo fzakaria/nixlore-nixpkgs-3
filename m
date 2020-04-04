@@ -1,48 +1,33 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stig build failed
-Date: Sat, 04 Apr 2020 05:51:35 +0000
-Message-ID: <84236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easysnap: 2019-02-17 -> 2020-04-04
+Date: Sat, 04 Apr 2020 05:58:26 +0000
+Message-ID: <84237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84236
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84237
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I tried adding stig to my package list and then updating in order to install it. It does not build successfully.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-install `stig` (I used home-manager if it matters, but just as a package list, I don't config with it)
+Update to newer version with improved snapshot deletion.
 
-**Expected behavior**
-I expected the build to succeed
+###### Things done
 
-**Additional context**
-This is a remote client for Transmission that I wanted to try. I am on NixOS unstable.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.113, NixOS, 20.09pre218613.ae6bdcc5358 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre218613.ae6bdcc5358"`
- - channels(brad): `"home-manager, nixos-20.09pre218613.ae6bdcc5358"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: stig
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84236
+GitHub: https://github.com/NixOS/nixpkgs/pull/84237
+base-commit: 8223091c886bfef1c24fbca21765bb9b4f1765e2
