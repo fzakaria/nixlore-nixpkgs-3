@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chafa: 1.2.2 -> 1.4.0
-Date: Sat, 04 Apr 2020 20:41:33 +0000
-Message-ID: <84278.patch.8a74d80c4b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <84278@nixpkgs.nixlore.dev>
-References: <84278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libjpeg_turbo: 2.0.3 -> 2.0.4
+Date: Sat, 04 Apr 2020 20:44:43 +0000
+Message-ID: <84279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84278/commits/8a74d80c4b9e71df9c71a60c942308fd0a5640fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84279
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/chafa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
-index e3cc8c938ead..e63ad0e42af5 100644
---- a/pkgs/tools/misc/chafa/default.nix
-+++ b/pkgs/tools/misc/chafa/default.nix
-@@ -2,14 +2,14 @@
- 
- 
- stdenv.mkDerivation rec{
--  version = "1.2.2";
-+  version = "1.4.0";
-   pname = "chafa";
- 
-   src = fetchFromGitHub {
-     owner = "hpjansson";
-     repo = "chafa";
-     rev = version;
--    sha256 = "10in960wzvmb25biifi480dz87c034vwb8mcshclssl7gmzgpzdn";
-+    sha256 = "0vf658dd9sb2d3yh65c8nals9z0z7rykqqigmxq2h92x2ysjbg6x";
-   };
- 
-   nativeBuildInputs = [ autoconf
+Update libjpeg_turbo to latest stable, but mostly doing this to add the comment so someone else doesn't try to package libturbojpeg again.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84279
+base-commit: 7b5b815c3b4b970edf7b25cc3a07a141336f8280
