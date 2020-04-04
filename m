@@ -1,12 +1,12 @@
 From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] util-linux: 2.33.2 -> 2.35.1
-Date: Sat, 04 Apr 2020 09:57:57 +0000
-Message-ID: <82132.rc403451113@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 10:04:11 +0000
+Message-ID: <82132.rc403451701@nixpkgs.nixlore.dev>
 In-Reply-To: <82132.rc402479425@nixpkgs.nixlore.dev>
 References: <82132@nixpkgs.nixlore.dev> <82132.rc402479425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r403451113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r403451701
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > - #define _PATH_LOGIN		"/bin/login"
 > + # define _PATH_LOGIN		"/bin/login"
 
-@Emantor I patched on util-linux 2.35.1 and exported the diff here. This line is just kept from 2.35.1 and not touched by me.
+In short, the space after `#` is added in upstream.
+See https://github.com/karelzak/util-linux/blob/v2.35.1/include/pathnames.h#L51
