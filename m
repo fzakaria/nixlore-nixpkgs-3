@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] riot-desktop: wrap with wrapGAppsHook
-Date: Sat, 04 Apr 2020 22:32:46 +0000
-Message-ID: <84285.rc403547706@nixpkgs.nixlore.dev>
-In-Reply-To: <84285.patch.fe6addbbf717@nixpkgs.nixlore.dev>
-References: <84285@nixpkgs.nixlore.dev> <84285.patch.fe6addbbf717@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 22:34:05 +0000
+Message-ID: <84285.rc403548343@nixpkgs.nixlore.dev>
+In-Reply-To: <84285.rc403547706@nixpkgs.nixlore.dev>
+References: <84285@nixpkgs.nixlore.dev> <84285.rc403547706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84285#discussion_r403547706
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84285#discussion_r403548343
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  extraBuildInputs = [
 
-Oh, right: gtk3 is not a native dependency. I don't know what `extraBuildInputs` is exactly, though.
+mkYarnPackage doesn't have buildInputs exposed apparently.
