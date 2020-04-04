@@ -1,24 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashi-ui: init at 1.3.8
-Date: Sat, 04 Apr 2020 22:16:45 +0000
-Message-ID: <84286.rc403540623@nixpkgs.nixlore.dev>
-In-Reply-To: <84286.patch.b987b25c7cdb@nixpkgs.nixlore.dev>
-References: <84286@nixpkgs.nixlore.dev> <84286.patch.b987b25c7cdb@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Jitsi Meet Electron
+Date: Sat, 04 Apr 2020 22:17:04 +0000
+Message-ID: <84082.c609096380@nixpkgs.nixlore.dev>
+In-Reply-To: <84082@nixpkgs.nixlore.dev>
+References: <84082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84286#discussion_r403540623
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84082#issuecomment-609096380
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26448,4 +26448,5 @@ in
->  
->    btcdeb = callPackage ../applications/blockchains/btcdeb {};
->  
-> +  hashi-ui = callPackage ../servers/hashi-ui  {};
-
-Since this appears to be a server, maybe it would be better served (ha) under the servers header (alphabetically, please): https://github.com/NixOS/nixpkgs/blob/045384ac98ced4f34b735a9dc56c974759d2d52c/pkgs/top-level/all-packages.nix#L15299
-
-All headers start with `###`, so keep it between `### SERVERS` and `### OS-SPECIFIC`: https://github.com/NixOS/nixpkgs/blob/045384ac98ced4f34b735a9dc56c974759d2d52c/pkgs/top-level/all-packages.nix#L6
+Also I would suggest to make sure we are using a recent version of Electron and nodejs, as don in this fork: https://github.com/freifunkMUC/jitsi-meet-electron/
