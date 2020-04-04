@@ -1,25 +1,22 @@
-From: "lucafavatella" <lucafavatella@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] androidenv: update generated expressions
-Date: Sat, 04 Apr 2020 18:20:05 +0000
-Message-ID: <82118.c609069190@nixpkgs.nixlore.dev>
-In-Reply-To: <82118@nixpkgs.nixlore.dev>
-References: <82118@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
+Date: Sat, 04 Apr 2020 21:15:00 +0000
+Message-ID: <82455.c609090034@nixpkgs.nixlore.dev>
+In-Reply-To: <82455@nixpkgs.nixlore.dev>
+References: <82455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82118#issuecomment-609069190
-X-GitHub-Login: lucafavatella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-609090034
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it out of scope of this PR to also account for this before it gets merged?
+I downloaded the image from hydra mentioned above and tried it in two Rpi3B (non-plus) several times, with oddly different results:
 
-@ijohanne I would prefer to keep it out of scope unless strictly necessary (and I understand it is not).
+* I tried it with HDMI on an LG projector first, no adapter. The first pi got stuck at "Starting kernel...", the second cut off output right after the same message.
+* I flashed the sd card again, and tried the same two Pis first on a Samsung monitor, and then an LG one. All those configurations worked as expected.
+* I went back to the LG projector, but used the HDMI cable from the monitors before to exclude that source of errors. Everything worked as expected.
+* I went back to the LG projector with the original HDMI cable - and everything still worked as expected.
 
-Once I get back to this PR, I shall check if the tests at https://github.com/svanderburg/nix-androidenvtests/tree/4daacee111d13b69a707618dab6af5c656036d20 still pass and attempt to fix this PR if not. This comes from review earlier in this PR:
-
-> ... Can you try to run the tests in this repository? https://github.com/svanderburg/nix-androidenvtests
->
-> ...
->
-> If these testcases succeed, then there is nothing holding me back from integrating these changes into Nixpkgs.
+It's possible the errors were caused flashing the sd card for the first time - I have no idea. I now can't reproduce the error state anymore, it just seems to work on the Rpi3B.
