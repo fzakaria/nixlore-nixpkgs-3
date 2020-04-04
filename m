@@ -1,19 +1,36 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add pipewire patch for wayland users
-Date: Sat, 04 Apr 2020 15:23:04 +0000
-Message-ID: <84233.c609044467@nixpkgs.nixlore.dev>
-In-Reply-To: <84233@nixpkgs.nixlore.dev>
-References: <84233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.PyGithub: 1.45 -> 1.47
+Date: Sat, 04 Apr 2020 15:28:30 +0000
+Message-ID: <84257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84233#issuecomment-609044467
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84257
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have seen those in the past.. I have the feeling that we do not have the same bandwidth that fedora has to carry custom patches from release to release. I surely am not looking forward to rebase a patch.
+Upstream dropped python2 support in 1.45, so the `nixpkgs-update` bot has not
+been successful in bumping it.
 
-What is the current situation on upstream bugzilla regarding this?
+While this still does not run the test suite, it gets us closer.
 
-On a related note: Fedora also carried a bunch of other wayland patches last time I checked. If we go this route, would those make also sense?
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84257
+base-commit: 4fe81e34c96d492721012b735be2e4e6c2c389a4
