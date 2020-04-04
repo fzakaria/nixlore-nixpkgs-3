@@ -1,26 +1,17 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/httpd: support overridable virtual hosts
-Date: Fri, 03 Apr 2020 23:38:04 +0000
-Message-ID: <73113.c608825708@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 00:22:29 +0000
+Message-ID: <73113.c608887524@nixpkgs.nixlore.dev>
 In-Reply-To: <73113@nixpkgs.nixlore.dev>
 References: <73113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113#issuecomment-608825708
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113#issuecomment-608887524
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse
-I’m a little surprised by the invasive enforced
-```
-        <Directory "${documentRoot}">
-            Options Indexes FollowSymLinks
-            AllowOverride None
-            ${allGranted}
-        </Directory> 
-```
-part of a vhost, is there no more way to define a "private" vhost? (like one where we want authenticated users only)
+@immae your edit sums up the situation nicely. Not something I put in place, and easily overridden if you read through `apache` documentation to understand how merging happens.
 
-EDIT: seems like it’s not recent (I just never noticed it before) and it can be overriden by a subsequent Directory directive, so I guess it’s nothing new there..
+That being said... the situation in this module is less than perfect. I have spent some time trying to work through a solution to this but unfortunately ran into some roadblocks. I'm hoping to come up with a solution to improve things at some point in the future.
