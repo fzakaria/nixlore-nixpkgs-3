@@ -1,31 +1,71 @@
-From: "prikhi" <prikhi@users.noreply.github.com>
+From: "Pavan Rikhi" <pavan.rikhi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lightdm-mini-greeter: 0.3.4 -> 0.4.0
-Date: Sat, 04 Apr 2020 13:51:54 +0000
-Message-ID: <84255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lightdm-mini-greeter: 0.3.4 -> 0.4.0
+Date: Sat, 04 Apr 2020 13:51:55 +0000
+Message-ID: <84255.patch.84b8775a6783@nixpkgs.nixlore.dev>
+In-Reply-To: <84255@nixpkgs.nixlore.dev>
+References: <84255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84255/commits/84b8775a67837d9dd108247e535e4fdca303efa1
 X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84255
-base-commit: 268f71cfd7bc4f29fc6c8abfb8773c67c3e13ca1
+ .../services/x11/display-managers/lightdm-greeters/mini.nix | 6 ++++++
+ .../display-managers/lightdm-mini-greeter/default.nix       | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
+index 0025f9b36037..16d7fdf15cf6 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/mini.nix
+@@ -14,7 +14,9 @@ let
+     user = ${cfg.user}
+     show-password-label = true
+     password-label-text = Password:
++    invalid-password-text = Invalid Password
+     show-input-cursor = true
++    password-alignment = right
+ 
+     [greeter-hotkeys]
+     mod-key = meta
+@@ -26,6 +28,8 @@ let
+     [greeter-theme]
+     font = Sans
+     font-size = 1em
++    font-weight = bold
++    font-style = normal
+     text-color = "#080800"
+     error-color = "#F8F8F0"
+     background-image = "${ldmcfg.background}"
+@@ -36,6 +40,8 @@ let
+     layout-space = 15
+     password-color = "#F8F8F0"
+     password-background-color = "#1B1D1E"
++    password-border-color = "#080800"
++    password-border-width = 2px
+ 
+     ${cfg.extraConfig}
+     '';
+diff --git a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
+index b5b26d7cc430..804ffca4e7e0 100644
+--- a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
++++ b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lightdm-mini-greeter";
+-  version = "0.3.4";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prikhi";
+     repo = "lightdm-mini-greeter";
+     rev = version;
+-    sha256 = "1qi0bsqi8z2zv3303ww0kd7bciz6qx8na5bkvgrqlwyvq31czai5";
++    sha256 = "10hga7pmfyjdvj4xwm3djwrhk50brcpycj3p3c57pa0vnx4ill3s";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig wrapGAppsHook ];
