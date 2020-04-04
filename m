@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/httpd: support overridable virtual hosts
-Date: Sat, 04 Apr 2020 00:22:29 +0000
-Message-ID: <73113.c608887524@nixpkgs.nixlore.dev>
-In-Reply-To: <73113@nixpkgs.nixlore.dev>
-References: <73113@nixpkgs.nixlore.dev>
+Subject: Re: systemd-udev-settle.service is overused
+Date: Sat, 04 Apr 2020 13:56:23 +0000
+Message-ID: <73095.c609032366@nixpkgs.nixlore.dev>
+In-Reply-To: <73095@nixpkgs.nixlore.dev>
+References: <73095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73113#issuecomment-608887524
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-609032366
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@immae your edit sums up the situation nicely. Not something I put in place, and easily overridden if you read through `apache` documentation to understand how merging happens.
+As of now...
 
-That being said... the situation in this module is less than perfect. I have spent some time trying to work through a solution to this but unfortunately ran into some roadblocks. I'm hoping to come up with a solution to improve things at some point in the future.
+Removed from:
+```
+nixos/modules/services/scheduling/atd.nix    
+nixos/modules/services/x11/xserver.nix
+nixos/modules/tasks/kbd.nix
+```
+
+Added to:
+```
+nixos/modules/config/console.nix
+```
