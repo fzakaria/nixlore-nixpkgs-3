@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [20.03] buildRustCrate fixes backports
-Date: Fri, 03 Apr 2020 23:43:33 +0000
-Message-ID: <83601.merged.1585957413@nixpkgs.nixlore.dev>
-In-Reply-To: <83601@nixpkgs.nixlore.dev>
-References: <83601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
+Date: Sat, 04 Apr 2020 00:02:20 +0000
+Message-ID: <83909.c608861146@nixpkgs.nixlore.dev>
+In-Reply-To: <83909@nixpkgs.nixlore.dev>
+References: <83909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83601
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-608861146
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as e46f456d79eedefb8ea9884cee512766c0803fb6.
+GitHub keeps breaking their API in incompatible ways :(
