@@ -1,19 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kscreen: Fix #82141
-Date: Sat, 04 Apr 2020 15:51:03 +0000
-Message-ID: <84194.r387710774@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 15:51:20 +0000
+Message-ID: <84194.merged.1586015480@nixpkgs.nixlore.dev>
 In-Reply-To: <84194@nixpkgs.nixlore.dev>
 References: <84194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84194#pullrequestreview-387710774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84194
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fantastic, thanks!
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Merged into master as 045384ac98ced4f34b735a9dc56c974759d2d52c.
