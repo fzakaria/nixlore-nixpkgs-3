@@ -1,12 +1,12 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] line-awesome: init at 1.3.0
-Date: Sat, 04 Apr 2020 15:38:25 +0000
-Message-ID: <83537.rc403483538@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 15:40:33 +0000
+Message-ID: <83537.rc403483814@nixpkgs.nixlore.dev>
 In-Reply-To: <83537.rc403471387@nixpkgs.nixlore.dev>
 References: <83537@nixpkgs.nixlore.dev> <83537.rc403471387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#discussion_r403483538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#discussion_r403483814
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/fonts
 > +    unzip -j $downloadedFile ${version}/fonts/\*.ttf -d $out/share/fonts/truetype
 
-Yeah, it seems very weird. If we're unzipping manually anyway, we might as well use `fetchurl`.
-
-Maybe this should use `mkDerivation` instead, disable the unnecessary phases (mostly build) and do the installation in `installPhase`. I don't have much experience with fonts in nixpkgs though. @marsam, what are your thoughts on this?
+(Its possible I won't be able to react to emails over the rest of the weekend. So if someone else wants to merge, no need to wait for my approval)
