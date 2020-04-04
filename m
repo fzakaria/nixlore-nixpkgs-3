@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
-Date: Sat, 04 Apr 2020 19:32:58 +0000
-Message-ID: <84268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
+Date: Sat, 04 Apr 2020 19:32:59 +0000
+Message-ID: <84268.patch.f9bc195430ba@nixpkgs.nixlore.dev>
+In-Reply-To: <84268@nixpkgs.nixlore.dev>
+References: <84268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84268/commits/f9bc195430bac069d21ad0ae05aa253311c2f8c0
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,23 +21,47 @@ https://hydra.nixos.org/build/115518949
 CC @NixOS/nixos-release-managers
 
 ZHF: #80379
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84268
-base-commit: 167ed907498ed6cd4cff1d5045fa9164d5ed8f1c
+ pkgs/development/python-modules/nose2/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
+index 749a4d4618b1..300ed80ca408 100644
+--- a/pkgs/development/python-modules/nose2/default.nix
++++ b/pkgs/development/python-modules/nose2/default.nix
+@@ -3,28 +3,29 @@
+ , fetchPypi
+ , six
+ , pythonOlder
+-, mock
+ , coverage
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "nose2";
+-  version = "0.9.1";
++  version = "0.9.2";
++
++  # Requires mock 2.0.0 if python < 3.6, but NixPkgs has mock 3.0.5.
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "16drs4bc2wvgwwi1pf6pmk6c00pl16vs1v7djc4a8kwpsxpibphf";
++    sha256 = "0pmbb6nk31yhgh4zkcblzxsznml7f7pf5q1ihgrwvbxv4mwzfql7";
+   };
+ 
+-  propagatedBuildInputs = [ six coverage ]
+-    ++ stdenv.lib.optionals (pythonOlder "3.4") [ mock ];
++  propagatedBuildInputs = [ six coverage ];
+ 
+   # AttributeError: 'module' object has no attribute 'collector'
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+     description = "nose2 is the next generation of nicer testing for Python";
+-    homepage = https://github.com/nose-devs/nose2;
++    homepage = "https://github.com/nose-devs/nose2";
+     license = licenses.bsd0;
+   };
+ 
