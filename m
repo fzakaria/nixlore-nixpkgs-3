@@ -1,17 +1,27 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "caadar" <caadar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] disk-filltest: init at 0.8.1
-Date: Sat, 04 Apr 2020 11:28:01 +0000
-Message-ID: <82242.r387691194@nixpkgs.nixlore.dev>
-In-Reply-To: <82242@nixpkgs.nixlore.dev>
-References: <82242@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 12:00:16 +0000
+Message-ID: <82242.rc403462098@nixpkgs.nixlore.dev>
+In-Reply-To: <82242.rc403459079@nixpkgs.nixlore.dev>
+References: <82242@nixpkgs.nixlore.dev> <82242.rc403459079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#pullrequestreview-387691194
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#discussion_r403462098
+X-GitHub-Login: caadar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/disk-filltest/default.nix b/pkgs/tools/system/disk-filltest/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    longDescription = ''
+> +      disk-filltest is a tool to check storage disks for coming
+> +      failures by write files with pseudo-random data to the current
+> +      directory until the disk is full, read the files again
+> +      and verify the sequence written. It also can measure
+> +      read/write speed while filling the disk.
+> +    '';
+> +    homepage = https://panthema.net/2013/disk-filltest;
 
-Ideally, adding yourself to `maintainer-list.nix` would be a separate commit. Sorry for not mentioning that before :)
+No problem, thanx!
