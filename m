@@ -1,70 +1,46 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] nixos/network-interfaces: Assert that bridges can get an address via DHCP
-Date: Sat, 04 Apr 2020 00:03:00 +0000
-Message-ID: <84221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/network-interfaces: assertion for DHCP on bridges
+Date: Sat, 04 Apr 2020 00:03:01 +0000
+Message-ID: <84221.patch.54ad1864617e@nixpkgs.nixlore.dev>
+In-Reply-To: <84221@nixpkgs.nixlore.dev>
+References: <84221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84221/commits/54ad1864617eb2a66b762e67d9a6ea06641bcbbf
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Assert that the user doesn't have a bridge configured while
+networking.useDHCP is true. Due to new behaviour of dhcpcd [0], this
+would result in the bridge not getting an address via DHCP, regardless
+of wether it has networking.interfaces.<name?>.useDHCP set or not.
 
-https://github.com/NixOS/nixpkgs/pull/82295 already warns users of `20.03` in the release notes about how `dhcpcd` changed its implicit behaviour regarding bridge interfaces. This PR proposes an assertion that blocks users from running into some unexpected network change.
-
-**This change is primarily thought to be applied *before* the `20.03` release, as then probably quite a lot of people will run into this problem. This is why I target the `release-20.03` branch here. When merged, this should be still cherry-picked on `master`.**
-
-To illustrate the problem once again: This configuration will result in a bridge without an IPv4 address:
-```nix
-{ config, pkgs, ... }:{
-  networking = {
-    bridges.br0 = {
-      interfaces = [ "enp2s0" "enp3s0" ];
-    };
-    interfaces = {
-      br0.useDHCP = true;
-      enp2s0.useDHCP = false;
-      enp3s0.useDHCP = false;
-    };
-  };
-}
-```
-While this one works as expected:
-```nix
-{ config, pkgs, ... }:{
-  networking = {
-    useDHCP = false;
-    bridges.br0 = {
-      interfaces = [ "enp2s0" "enp3s0" ];
-    };
-    interfaces = {
-      br0.useDHCP = true;
-      enp2s0.useDHCP = false;
-      enp3s0.useDHCP = false;
-    };
-  };
-}
-```
-This is because `networking.useDHCP = false` causes an explicit listing of enabled interfaces in the dhcpcd config, while `networking.useDHCP = true` made dhcpcd implicitly discover the interfaces (which fails now).
-
-###### Things done
-
-Throw an error if `networking.useDHCP` is enabled and a bridge interface is defined.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0] https://roy.marples.name/archives/dhcpcd-discuss/0002621.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84221
-base-commit: c2d5fe858613732c2359fd2a79623980d25da011
+ nixos/modules/tasks/network-interfaces.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index cef9c38c2e30..19bb0655af21 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -976,6 +976,17 @@ in
+           Temporary addresses are only needed when IPv6 is enabled.
+         '';
+       })) ++ [
++        {
++          assertion = cfg.useDHCP -> cfg.bridges == {};
++          message = ''
++            There are the bridges [ ${builtins.toString (builtins.attrNames cfg.bridges)} ] configured while `networking.useDHCP` is enabled.
++            dhcpcd doesn't give IPv4 addresses to bridges by default anymore,
++            so you have to set `networking.useDHCP = false` and then whitelist
++            every interface you need DHCP on with
++            `networking.interfaces.<name?>.useDHCP = true`.
++          '';
++        }
++      ] ++ [
+         {
+           assertion = cfg.hostId == null || (stringLength cfg.hostId == 8 && isHexString cfg.hostId);
+           message = "Invalid value given to the networking.hostId option.";
