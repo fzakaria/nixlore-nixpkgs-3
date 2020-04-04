@@ -1,67 +1,33 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
-Date: Sat, 04 Apr 2020 19:32:59 +0000
-Message-ID: <84268.patch.f9bc195430ba@nixpkgs.nixlore.dev>
-In-Reply-To: <84268@nixpkgs.nixlore.dev>
-References: <84268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libturbojpeg: init at 2.0.4
+Date: Sat, 04 Apr 2020 19:34:42 +0000
+Message-ID: <84269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84268/commits/f9bc195430bac069d21ad0ae05aa253311c2f8c0
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84269
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See inline comment; this is currently broken and not going to continue working
-on python2 without significant effort, so mark it python >= 3.6 only.
+###### Motivation for this change
 
-https://hydra.nixos.org/build/114680648
-https://hydra.nixos.org/build/115518949
+Init `libturbojpeg` at current stable release.
 
-CC @NixOS/nixos-release-managers
+###### Things done
 
-ZHF: #80379
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/nose2/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
-index 749a4d4618b1..300ed80ca408 100644
---- a/pkgs/development/python-modules/nose2/default.nix
-+++ b/pkgs/development/python-modules/nose2/default.nix
-@@ -3,28 +3,29 @@
- , fetchPypi
- , six
- , pythonOlder
--, mock
- , coverage
- }:
- 
- buildPythonPackage rec {
-   pname = "nose2";
--  version = "0.9.1";
-+  version = "0.9.2";
-+
-+  # Requires mock 2.0.0 if python < 3.6, but NixPkgs has mock 3.0.5.
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "16drs4bc2wvgwwi1pf6pmk6c00pl16vs1v7djc4a8kwpsxpibphf";
-+    sha256 = "0pmbb6nk31yhgh4zkcblzxsznml7f7pf5q1ihgrwvbxv4mwzfql7";
-   };
- 
--  propagatedBuildInputs = [ six coverage ]
--    ++ stdenv.lib.optionals (pythonOlder "3.4") [ mock ];
-+  propagatedBuildInputs = [ six coverage ];
- 
-   # AttributeError: 'module' object has no attribute 'collector'
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "nose2 is the next generation of nicer testing for Python";
--    homepage = https://github.com/nose-devs/nose2;
-+    homepage = "https://github.com/nose-devs/nose2";
-     license = licenses.bsd0;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/84269
+base-commit: 6155a7243e1d02d9a5f19fa5c89fcffec63258ff
