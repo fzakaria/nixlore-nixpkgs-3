@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.20.1-01 -> 3.22.0-02
-Date: Sat, 04 Apr 2020 23:21:34 +0000
-Message-ID: <83988.c609103191@nixpkgs.nixlore.dev>
-In-Reply-To: <83988@nixpkgs.nixlore.dev>
-References: <83988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.41 -> 2.4.43
+Date: Sat, 04 Apr 2020 23:22:03 +0000
+Message-ID: <84045.c609103243@nixpkgs.nixlore.dev>
+In-Reply-To: <84045@nixpkgs.nixlore.dev>
+References: <84045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83988#issuecomment-609103191
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84045#issuecomment-609103243
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test nexus
+Any failures seem to be bot issue :man_shrugging:
