@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-nspawn: disallow multiple packages with `.nspawn`-units
-Date: Sat, 04 Apr 2020 19:18:16 +0000
-Message-ID: <84266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-nspawn: disallow multiple packages with `.nspawn`-units
+Date: Sat, 04 Apr 2020 19:18:17 +0000
+Message-ID: <84266.patch.a9e3ec1d6e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <84266@nixpkgs.nixlore.dev>
+References: <84266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84266/commits/a9e3ec1d6e6a819d5b57a53bb952a403238b9068
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 In contrast to `.service`-units, it's not possible to declare an
 `overrides.conf`, however this is done by `generateUnits` for `.nspawn`
@@ -19,6 +18,7 @@ units as well. This change breaks the build if you have two derivations
 configuring one nspawn unit.
 
 This will happen in a case like this:
+
 ``` nix
 { pkgs, ... }: {
   systemd.packages = [
@@ -32,20 +32,52 @@ This will happen in a case like this:
   };
 }
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84266
-base-commit: 167ed907498ed6cd4cff1d5045fa9164d5ed8f1c
+ nixos/modules/system/boot/systemd-lib.nix    | 13 ++++++++++---
+ nixos/modules/system/boot/systemd-nspawn.nix |  2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd-lib.nix b/nixos/modules/system/boot/systemd-lib.nix
+index a33602915867..fa109394fedb 100644
+--- a/nixos/modules/system/boot/systemd-lib.nix
++++ b/nixos/modules/system/boot/systemd-lib.nix
+@@ -114,7 +114,9 @@ in rec {
+         (if isList value then value else [value]))
+         as));
+ 
+-  generateUnits = type: units: upstreamUnits: upstreamWants:
++  generateUnits = generateUnits' true;
++
++  generateUnits' = allowCollisions: type: units: upstreamUnits: upstreamWants:
+     pkgs.runCommand "${type}-units"
+       { preferLocalBuild = true;
+         allowSubstitutes = false;
+@@ -182,8 +184,13 @@ in rec {
+           if [ "$(readlink -f $i/$fn)" = /dev/null ]; then
+             ln -sfn /dev/null $out/$fn
+           else
+-            mkdir -p $out/$fn.d
+-            ln -s $i/$fn $out/$fn.d/overrides.conf
++            ${if allowCollisions then ''
++              mkdir -p $out/$fn.d
++              ln -s $i/$fn $out/$fn.d/overrides.conf
++            '' else ''
++              echo "Found multiple derivations configuring $fn!"
++              exit 1
++            ''}
+           fi
+        else
+           ln -fs $i/$fn $out/
+diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
+index 1e2435e36f0c..06ea5ee49f72 100644
+--- a/nixos/modules/system/boot/systemd-nspawn.nix
++++ b/nixos/modules/system/boot/systemd-nspawn.nix
+@@ -116,7 +116,7 @@ in {
+     in 
+       mkMerge [
+         (mkIf (cfg != {}) { 
+-          environment.etc."systemd/nspawn".source = mkIf (cfg != {}) (generateUnits "nspawn" units [] []);
++          environment.etc."systemd/nspawn".source = mkIf (cfg != {}) (generateUnits' false "nspawn" units [] []);
+         })
+         {
+           systemd.targets.multi-user.wants = [ "machines.target" ];
