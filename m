@@ -1,35 +1,31 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "James Hillyerd" <james@hillyerd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chezmoi: update build tags to chezmoi 1.7.18 format
-Date: Sat, 04 Apr 2020 20:21:08 +0000
-Message-ID: <84274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chezmoi: update build tags to chezmoi 1.7.18 format
+Date: Sat, 04 Apr 2020 20:21:09 +0000
+Message-ID: <84274.patch.246c8fc7f67b@nixpkgs.nixlore.dev>
+In-Reply-To: <84274@nixpkgs.nixlore.dev>
+References: <84274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84274/commits/246c8fc7f67bf915a2f90ece912653ac441a8ec4
 X-GitHub-Login: jhillyerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-The names of the build tags were changed, causing the nixpkgs build version to report `chezmoi version dev`.
-
-After this update is applied, it will report: `chezmoi version 1.7.18, built by nixpkgs`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84274
-base-commit: 6155a7243e1d02d9a5f19fa5c89fcffec63258ff
+ pkgs/tools/misc/chezmoi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
+index 38dbd5780254..beb7c41f906b 100644
+--- a/pkgs/tools/misc/chezmoi/default.nix
++++ b/pkgs/tools/misc/chezmoi/default.nix
+@@ -14,7 +14,7 @@ buildGoModule rec {
+   modSha256 = "15b3hik3nzb7xnd6806dqdb36v7z2a0wmvxbrfwvnbigd8zd2y0j";
+ 
+   buildFlagsArray = [
+-    "-ldflags=-s -w -X github.com/twpayne/chezmoi/cmd.VersionStr=${version}"
++    "-ldflags=-s -w -X main.version=${version} -X main.builtBy=nixpkgs"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
