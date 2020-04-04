@@ -1,40 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recursive: 1.043 -> 1.046
-Date: Sat, 04 Apr 2020 18:41:31 +0000
-Message-ID: <84265.patch.c538814fb57b@nixpkgs.nixlore.dev>
-In-Reply-To: <84265@nixpkgs.nixlore.dev>
-References: <84265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda: 0.D -> 0.E
+Date: Sat, 04 Apr 2020 18:41:33 +0000
+Message-ID: <84261.c609071853@nixpkgs.nixlore.dev>
+In-Reply-To: <84261@nixpkgs.nixlore.dev>
+References: <84261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84265/commits/c538814fb57b49b5c16f61319eb89369a6ee1317
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84261#issuecomment-609071853
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/recursive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/fonts/recursive/default.nix b/pkgs/data/fonts/recursive/default.nix
-index 8aab8c0cd721..352d75853093 100644
---- a/pkgs/data/fonts/recursive/default.nix
-+++ b/pkgs/data/fonts/recursive/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "1.043";
-+  version = "1.046";
- in
- fetchzip {
-   name = "recursive-${version}";
-@@ -14,7 +14,7 @@ fetchzip {
-     unzip -j $downloadedFile \*.woff2 -d $out/share/fonts/woff2
-   '';
- 
--  sha256 = "0y7wg3ssr4j0r8dyxd0i0ji8bjvipzsqf0l6wznl5sfxk41mvjvd";
-+  sha256 = "1j2rygkcmm2gpial24lks907mxjnhjrvl8z4skl8b43a55fg7mmp";
- 
-   meta = with lib; {
-     homepage = "https://recursive.design/";
+Incidentally, this release removed the most popular and complete tileset due to redistribution/licensing issues; it's now distributed separately at https://discourse.cataclysmdda.org/t/32x32-msx-dead-people-tileset/18775 . It would be a good project for someone to add a package for that tileset, and a plugin interface for the cataclysm-dda package so that the tileset can be added in. (tilesets, as far as I know, have to be directly in the cataclysm-dda data directory, which is in the Nix store, hence the need for a package plugin interface)
