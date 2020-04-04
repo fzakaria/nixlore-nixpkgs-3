@@ -1,29 +1,27 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ doesn't boot on kernel 5.4.23
-Date: Sat, 04 Apr 2020 10:22:00 +0000
-Message-ID: <82455.c609007811@nixpkgs.nixlore.dev>
-In-Reply-To: <82455@nixpkgs.nixlore.dev>
-References: <82455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.33.2 -> 2.35.1
+Date: Sat, 04 Apr 2020 10:32:00 +0000
+Message-ID: <82132.rc403454215@nixpkgs.nixlore.dev>
+In-Reply-To: <82132.rc402479425@nixpkgs.nixlore.dev>
+References: <82132@nixpkgs.nixlore.dev> <82132.rc402479425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82455#issuecomment-609007811
-X-GitHub-Login: leonardp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82132#discussion_r403454215
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using the following unmodified image:
-> 
->     * https://hydra.nixos.org/build/115752495
+> diff --git a/pkgs/os-specific/linux/util-linux/rtcwake-search-PATH-for-shutdown.patch b/pkgs/os-specific/linux/util-linux/rtcwake-search-PATH-for-shutdown.patch
+> @@ -2,26 +2,68 @@ Search $PATH for the shutdown binary instead of hard-coding /sbin/shutdown,
+> [...]
+> -  -- nckx <github@tobias.gr>
+>  --- a/include/pathnames.h
+>  +++ b/include/pathnames.h
+> -@@ -53,7 +53,7 @@
+> +@@ -50,8 +50,8 @@
+>   #ifndef _PATH_LOGIN
+> - #define _PATH_LOGIN		"/bin/login"
+> + # define _PATH_LOGIN		"/bin/login"
 
-to get a proper serial output from this image using a pi 3b+ i needed to:
-edit the "APPEND" parameter in NIXOS_SD/boot/extlinux/extlinux.conf so that the
-only console argument is
-```
-console=ttyS1,115200n8
-```
-without doing that, the serial console stops it's output after  "Starting Kernel".
-i also disabled the bluetooth overlay by adding `dtoverlay=disable-bt` to FIRMARE/config.txt
-however i don't think that is strictly necessary
-
-plugging in HDMI before booting works but plugging it in after booting gave "Input not Supported".
+Weird, but okay.
