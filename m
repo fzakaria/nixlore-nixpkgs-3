@@ -1,15 +1,51 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez: update from version 5.53 to 5.54
-Date: Sat, 04 Apr 2020 19:08:35 +0000
-Message-ID: <84259.closed.1586027315@nixpkgs.nixlore.dev>
-In-Reply-To: <84259@nixpkgs.nixlore.dev>
-References: <84259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-nspawn: disallow multiple packages with `.nspawn`-units
+Date: Sat, 04 Apr 2020 19:18:16 +0000
+Message-ID: <84266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84259
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84266
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+
+###### Motivation for this change
+
+In contrast to `.service`-units, it's not possible to declare an
+`overrides.conf`, however this is done by `generateUnits` for `.nspawn`
+units as well. This change breaks the build if you have two derivations
+configuring one nspawn unit.
+
+This will happen in a case like this:
+``` nix
+{ pkgs, ... }: {
+  systemd.packages = [
+    (pkgs.writeTextDir "etc/systemd/nspawn/container0.nspawn" ''
+      [Files]
+      Bind=/tmp
+    '')
+  ];
+  systemd.nspawn.container0 = {
+    /* ... */
+  };
+}
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84266
+base-commit: 167ed907498ed6cd4cff1d5045fa9164d5ed8f1c
