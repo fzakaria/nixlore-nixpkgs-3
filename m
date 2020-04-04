@@ -1,62 +1,62 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "Gaelan Steele" <gbs@canishe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/75] zenith: init at 0.8.0
-Date: Sat, 04 Apr 2020 19:35:29 +0000
-Message-ID: <84270.patch.6d6f5d169279@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/75] minecraft-server: build against jre_headlessRemoves an unnecessary dependency on gtk, etc.
+Date: Sat, 04 Apr 2020 19:35:30 +0000
+Message-ID: <84270.patch.9b540ccd6dc4@nixpkgs.nixlore.dev>
 In-Reply-To: <84270@nixpkgs.nixlore.dev>
 References: <84270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/6d6f5d1692798bf3a7307fac25ed056413fe588c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/9b540ccd6dc48fb8a7a87515d7562edfcd7097f6
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/zenith/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/system/zenith/default.nix
+ pkgs/games/minecraft-server/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/system/zenith/default.nix b/pkgs/tools/system/zenith/default.nix
-new file mode 100644
-index 000000000000..7ca0f3808985
---- /dev/null
-+++ b/pkgs/tools/system/zenith/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, rustPlatform, fetchFromGitHub }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "zenith";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bvaisvil";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1m709mnhhjs30s91542rhri3xbzsb3kw8zablvn11rwp2iq1lxxx";
-+  };
-+
-+  cargoSha256 = "1j6pww4mpssnr9zsbfy74llv7336kjrif1qiph998b82qj63vdlg";
-+
+diff --git a/pkgs/games/minecraft-server/default.nix b/pkgs/games/minecraft-server/default.nix
+index 4751660af3ad..956fbdf3aae3 100644
+--- a/pkgs/games/minecraft-server/default.nix
++++ b/pkgs/games/minecraft-server/default.nix
+@@ -1,10 +1,11 @@
+-{ stdenv, fetchurl, jre }:
++{ stdenv, fetchurl, jre_headless }:
+ stdenv.mkDerivation {
+   pname = "minecraft-server";
+   version = "1.15.2";
+ 
+   src = fetchurl {
+-    url    = "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
++    url =
++      "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar";
+     sha256 = "12kynrpxgcdg8x12wcvwkxka0fxgm5siqg8qq0nnmv0443f8dkw0";
+   };
+ 
+@@ -16,7 +17,7 @@ stdenv.mkDerivation {
+ 
+     cat > $out/bin/minecraft-server << EOF
+     #!/bin/sh
+-    exec ${jre}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
++    exec ${jre_headless}/bin/java \$@ -jar $out/lib/minecraft/server.jar nogui
+     EOF
+ 
+     chmod +x $out/bin/minecraft-server
+@@ -24,11 +25,11 @@ stdenv.mkDerivation {
+ 
+   phases = "installPhase";
+ 
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "Sort of like top or htop but with zoom-able charts, network, and disk usage";
-+    homepage = "https://github.com/bvaisvil/zenith";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bbigras ];
-+    platforms = platforms.x86;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37db858ec0dc..1f2da40ab8c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7780,6 +7780,8 @@ in
- 
-   zdelta = callPackage ../tools/compression/zdelta { };
- 
-+  zenith = callPackage ../tools/system/zenith {};
-+
-   zerotierone = callPackage ../tools/networking/zerotierone { };
- 
-   zerofree = callPackage ../tools/filesystems/zerofree { };
+     description = "Minecraft Server";
+-    homepage    = "https://minecraft.net";
+-    license     = stdenv.lib.licenses.unfreeRedistributable;
+-    platforms   = stdenv.lib.platforms.unix;
+-    maintainers = with stdenv.lib.maintainers; [ thoughtpolice tomberek costrouc];
++    homepage = "https://minecraft.net";
++    license = licenses.unfreeRedistributable;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ thoughtpolice tomberek costrouc ];
+   };
+ }
