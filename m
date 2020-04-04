@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mirage: init at 0.5.1
-Date: Sat, 04 Apr 2020 16:35:40 +0000
-Message-ID: <84150.c609054673@nixpkgs.nixlore.dev>
-In-Reply-To: <84150@nixpkgs.nixlore.dev>
-References: <84150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
+Date: Sat, 04 Apr 2020 16:41:09 +0000
+Message-ID: <84146.c609055640@nixpkgs.nixlore.dev>
+In-Reply-To: <84146@nixpkgs.nixlore.dev>
+References: <84146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-609054673
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146#issuecomment-609055640
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
-
-(bot's been having a bad time recently)
+@symphorien I'd assume most nixos modules will still provide some sql statements out of the box, if your database is local.
