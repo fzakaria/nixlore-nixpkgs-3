@@ -1,15 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: extract optional dependencies
-Date: Sat, 04 Apr 2020 07:18:35 +0000
-Message-ID: <84008.c608988444@nixpkgs.nixlore.dev>
-In-Reply-To: <84008@nixpkgs.nixlore.dev>
-References: <84008@nixpkgs.nixlore.dev>
+Subject: Re: Starting postgresql demands that `/run/postgresql` exists
+Date: Sat, 04 Apr 2020 07:42:22 +0000
+Message-ID: <83770.c608991027@nixpkgs.nixlore.dev>
+In-Reply-To: <83770@nixpkgs.nixlore.dev>
+References: <83770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84008#issuecomment-608988444
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-608991027
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just out of curiosity: In the original derivation, does `emacs` end up in the runtime closure just due to the `substituteInPlace` part? Then I guess this could be solved by putting `notmuch-emacs-mua` into a different output (assuming that nix tracks runtime dependencies per output)?
+The error comes up when starting the database, not when starting psql.
+
+On 3/04/2020 7:29 pm, Danylo Hlynskyi wrote:
+>
+> @CMCDragonkai <https://github.com/CMCDragonkai> it's impossible to
+> have both, because this directory (|/tmp| or |/run/postgresql|) is
+> compile-time option when building |psql|. When user runs |psql|, how
+> do we know, is he going to connect to local NixOS service, or local
+> |pg_ctl| instance?
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-608303207>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAE4OHMQCMR73QVBUS5C6QLRKWNAJANCNFSM4LWRD6FA>.
+>
