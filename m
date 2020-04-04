@@ -1,32 +1,62 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Spencer Baugh" <sbaugh@catern.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csv2latex: init at 0.22
-Date: Sat, 04 Apr 2020 04:12:46 +0000
-Message-ID: <84234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csv2latex: init at 0.22
+Date: Sat, 04 Apr 2020 04:12:47 +0000
+Message-ID: <84234.patch.797d90e25977@nixpkgs.nixlore.dev>
+In-Reply-To: <84234@nixpkgs.nixlore.dev>
+References: <84234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84234/commits/797d90e25977a1ab77e68d0ba321a18c542e0a05
 X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package is in Debian/Ubuntu and not Nix. https://repology.org/project/csv2latex/versions
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84234
-base-commit: 340c953ef0287453289d4fbf3205dc5938edbce6
+ pkgs/tools/misc/csv2latex/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/misc/csv2latex/default.nix
+
+diff --git a/pkgs/tools/misc/csv2latex/default.nix b/pkgs/tools/misc/csv2latex/default.nix
+new file mode 100644
+index 000000000000..7cad80456b34
+--- /dev/null
++++ b/pkgs/tools/misc/csv2latex/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  pname = "csv2latex";
++  version = "0.22";
++
++  src = fetchurl {
++    url = "http://brouits.free.fr/csv2latex/csv2latex-${version}.tar.gz";
++    sha256 = "09qih2zx6cvlii1n5phiinvm9xw1l8f4i60b5hg56pymzjhn97vy";
++  };
++
++  installPhase = ''
++  mkdir -p $out/bin
++  make PREFIX=$out install
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Command-line CSV to LaTeX file converter";
++    homepage = http://brouits.free.fr/csv2latex/;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.catern ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1fa50a1eb20f..792631a28b4c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1569,6 +1569,8 @@ in
+ 
+   csvkit = callPackage ../tools/text/csvkit { };
+ 
++  csv2latex = callPackage ../tools/misc/csv2latex { };
++
+   csvs-to-sqlite = with python3Packages; toPythonApplication csvs-to-sqlite;
+ 
+   cucumber = callPackage ../development/tools/cucumber {};
