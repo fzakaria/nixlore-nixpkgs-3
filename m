@@ -1,12 +1,12 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sat, 04 Apr 2020 19:16:59 +0000
-Message-ID: <83896.rc403506154@nixpkgs.nixlore.dev>
+Date: Sat, 04 Apr 2020 19:28:39 +0000
+Message-ID: <83896.rc403507345@nixpkgs.nixlore.dev>
 In-Reply-To: <83896.rc403502861@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev> <83896.rc403502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403506154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403507345
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      posix ctype dom simplexml xmlreader xmlwriter
 > +      apcu redis memcached imagick
 
-You're exactly right. It's the default list plus apcu, redis, memcached and imagick.
+@flokli How would you like a `php.withAdditionalExtensions` or `php.withExtraExtensions` that takes the default list and adds extra ones? :)
 
-After we get this in I could make that available and document how to extend PHP based on the default set. I think our changeset is big enough as it is :-)
+Of course we could expose the default list as well.
