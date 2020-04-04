@@ -1,20 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.13.1 -> 0.13.2
-Date: Sat, 04 Apr 2020 18:03:30 +0000
-Message-ID: <83247.c609067098@nixpkgs.nixlore.dev>
-In-Reply-To: <83247@nixpkgs.nixlore.dev>
-References: <83247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith: init at 0.8.0
+Date: Sat, 04 Apr 2020 18:05:21 +0000
+Message-ID: <83183.c609067332@nixpkgs.nixlore.dev>
+In-Reply-To: <83183@nixpkgs.nixlore.dev>
+References: <83183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83247#issuecomment-609067098
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83183#issuecomment-609067332
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I ran the build on a AMD EPYC 7401P with 128GB, restricted to 1
-> core. `/tmp` is not on tmpfs. I can't really believe this is purely
-> high memory usage.
+> For future reference, its always nice to link to those reports in source comments.
 
-Yeah I agree now.  I thought to look in dmesg and didn't see the OOM
-killer get involved.  Are you also getting it on master?  I am.
+Thanks. I added a comment in the new PR https://github.com/NixOS/nixpkgs/pull/84260
