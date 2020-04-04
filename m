@@ -1,62 +1,30 @@
-From: "Spencer Baugh" <sbaugh@catern.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csv2latex: init at 0.22
-Date: Sat, 04 Apr 2020 04:12:47 +0000
-Message-ID: <84234.patch.797d90e25977@nixpkgs.nixlore.dev>
-In-Reply-To: <84234@nixpkgs.nixlore.dev>
-References: <84234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] qt5: 5.12.7 -> 5.14.2
+Date: Sat, 04 Apr 2020 05:03:17 +0000
+Message-ID: <84232.rc403426346@nixpkgs.nixlore.dev>
+In-Reply-To: <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
+References: <84232@nixpkgs.nixlore.dev> <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84234/commits/797d90e25977a1ab77e68d0ba321a18c542e0a05
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403426346
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/csv2latex/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/tools/misc/csv2latex/default.nix
+> diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+> @@ -8,8 +8,9 @@ qtModule {
+>    name = "qtmultimedia";
+>    qtInputs = [ qtbase qtdeclarative ];
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ gstreamer gst-plugins-base libpulseaudio]
+> -    ++ optional (stdenv.isLinux) alsaLib;
+> +  buildInputs = [ gstreamer gst-plugins-base libpulseaudio ]
+> +    ++ optional (stdenv.isLinux) alsaLib
+> +    ++ optional (versionAtLeast qtbase.version "5.14.0") wayland;
 
-diff --git a/pkgs/tools/misc/csv2latex/default.nix b/pkgs/tools/misc/csv2latex/default.nix
-new file mode 100644
-index 000000000000..7cad80456b34
---- /dev/null
-+++ b/pkgs/tools/misc/csv2latex/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "csv2latex";
-+  version = "0.22";
-+
-+  src = fetchurl {
-+    url = "http://brouits.free.fr/csv2latex/csv2latex-${version}.tar.gz";
-+    sha256 = "09qih2zx6cvlii1n5phiinvm9xw1l8f4i60b5hg56pymzjhn97vy";
-+  };
-+
-+  installPhase = ''
-+  mkdir -p $out/bin
-+  make PREFIX=$out install
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Command-line CSV to LaTeX file converter";
-+    homepage = http://brouits.free.fr/csv2latex/;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.catern ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1fa50a1eb20f..792631a28b4c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1569,6 +1569,8 @@ in
- 
-   csvkit = callPackage ../tools/text/csvkit { };
- 
-+  csv2latex = callPackage ../tools/misc/csv2latex { };
-+
-   csvs-to-sqlite = with python3Packages; toPythonApplication csvs-to-sqlite;
- 
-   cucumber = callPackage ../development/tools/cucumber {};
+```suggestion
+    ++ optional (versionAtLeast qtbase.version "5.14.0" && stdenv.isLinux) wayland;
+```
+
+I think this should clear up the eval error.
