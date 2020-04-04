@@ -1,38 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bshapr: 0.7 -> 0.8
-Date: Sat, 04 Apr 2020 07:12:13 +0000
-Message-ID: <84239.patch.a3e8b6a27053@nixpkgs.nixlore.dev>
-In-Reply-To: <84239@nixpkgs.nixlore.dev>
-References: <84239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bchoppr: init at 1.6.4
+Date: Sat, 04 Apr 2020 07:12:48 +0000
+Message-ID: <84240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84239/commits/a3e8b6a27053182d1cc85f05c0139d91211327c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84240
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bshapr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/bshapr/default.nix b/pkgs/applications/audio/bshapr/default.nix
-index 88a671495c38..d2206cf93b5e 100644
---- a/pkgs/applications/audio/bshapr/default.nix
-+++ b/pkgs/applications/audio/bshapr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "BShapr";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "sjaehn";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1422xay28jkmqlj5y4vhb57kljy6ysvxh20cxpfxm980m8n54gq5";
-+    sha256 = "0jlq5rjicc4fxlpk869dg0l5bwwz8k9aj2wfk9v89b0qw8l8kaxl";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84240
+base-commit: f65704232f13ca42ad358aef2898438125d2d099
