@@ -1,15 +1,18 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.15.3 -> 0.15.4
-Date: Sat, 04 Apr 2020 14:20:09 +0000
-Message-ID: <84254.merged.1586010009@nixpkgs.nixlore.dev>
-In-Reply-To: <84254@nixpkgs.nixlore.dev>
-References: <84254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: add statements option to replace the ensureDatabases and ensureUsers options
+Date: Sat, 04 Apr 2020 14:28:26 +0000
+Message-ID: <84146.c609036782@nixpkgs.nixlore.dev>
+In-Reply-To: <84146@nixpkgs.nixlore.dev>
+References: <84146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84254
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84146#issuecomment-609036782
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7436c9d5da6f17267a900ff59514193dda6a61cc.
+Random thought:
+
+I don't speak SQL at all. The `ensureDatabase` option was nice because it enabled me not to lookup the right SQL syntax and also hid some differences between SQL dialects. Also note that you found it difficult to discover the right idempotent postgresql incantation--think about SQL noobs like me. My conclusion is that the casual user may be better off with a solution which does not involve setting the `statements` option themselves.
+If you are to remove ensureDatabase because it does not fit all scenarios, is it possible to provide a function in `lib` for example which takes arguments like `ensureDatabase` and evaluates to the right value of the `statements` option ? This would only be limited to easy cases, like `ensureDatabase` today.
