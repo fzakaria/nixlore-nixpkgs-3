@@ -1,80 +1,43 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] quassel: fix build with qt5 5.14.x
-Date: Sat, 04 Apr 2020 03:02:31 +0000
-Message-ID: <84232.patch.43bd6299b6ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] falkon: fix build with qt5 5.14.x
+Date: Sat, 04 Apr 2020 03:02:32 +0000
+Message-ID: <84232.patch.cf41c15765a5@nixpkgs.nixlore.dev>
 In-Reply-To: <84232@nixpkgs.nixlore.dev>
 References: <84232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232/commits/43bd6299b6ae4b3742ebe1b5be91ab8fc99f167d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232/commits/cf41c15765a533b68a4fe0df91a335e920b0bdc2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...num-type-stream-operators-for-Qt-5.1.patch | 37 +++++++++++++++++++
- .../networking/irc/quassel/default.nix        |  6 +++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/applications/networking/irc/quassel/0001-common-Disable-enum-type-stream-operators-for-Qt-5.1.patch
+ .../networking/browsers/falkon/default.nix             | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/irc/quassel/0001-common-Disable-enum-type-stream-operators-for-Qt-5.1.patch b/pkgs/applications/networking/irc/quassel/0001-common-Disable-enum-type-stream-operators-for-Qt-5.1.patch
-new file mode 100644
-index 000000000000..6c40dc8dd895
---- /dev/null
-+++ b/pkgs/applications/networking/irc/quassel/0001-common-Disable-enum-type-stream-operators-for-Qt-5.1.patch
-@@ -0,0 +1,37 @@
-+From ac9387271b2420a71f7d172f44354fc35adac504 Mon Sep 17 00:00:00 2001
-+From: Manuel Nickschas <sputnick@quassel-irc.org>
-+Date: Tue, 7 Jan 2020 18:34:54 +0100
-+Subject: [PATCH] common: Disable enum type stream operators for Qt >= 5.14
-+
-+Starting from version 5.14, Qt provides stream operators for enum
-+types, which collide with the ones we ship in types.h. Disable
-+Quassel's stream operators when compiling against Qt 5.14 or later.
-+
-+(cherry-picked from 579e559a6322209df7cd51c34801fecff5fe734b)
-+---
-+ src/common/types.h | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/src/common/types.h b/src/common/types.h
-+index 467d9fb2..c4b9f364 100644
-+--- a/src/common/types.h
-++++ b/src/common/types.h
-+@@ -140,6 +140,7 @@ Q_DECLARE_METATYPE(QHostAddress)
-+ typedef QList<MsgId> MsgIdList;
-+ typedef QList<BufferId> BufferIdList;
-+ 
-++#if QT_VERSION < QT_VERSION_CHECK(5, 14, 0)
-+ /**
-+  * Catch-all stream serialization operator for enum types.
-+  *
-+@@ -169,6 +170,7 @@ QDataStream &operator>>(QDataStream &in, T &value) {
-+     value = static_cast<T>(v);
-+     return in;
-+ }
-++#endif
-+ 
-+ // Exceptions
-+ 
-+-- 
-+2.26.2
-+
-diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
-index 86f7793819b0..76743621fc74 100644
---- a/pkgs/applications/networking/irc/quassel/default.nix
-+++ b/pkgs/applications/networking/irc/quassel/default.nix
-@@ -43,6 +43,12 @@ in (if !buildClient then stdenv.mkDerivation else mkDerivation) rec {
-     sha256 = "0z8p7iv90yrrjbh31cyxhpr6hsynfmi23rlayn7p2f6ki5az7yc3";
+diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+index f9e814a0941b..3c2aace79b26 100644
+--- a/pkgs/applications/networking/browsers/falkon/default.nix
++++ b/pkgs/applications/networking/browsers/falkon/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, mkDerivation, lib, fetchFromGitHub
++{ stdenv, mkDerivation, lib, fetchFromGitHub, fetchpatch
+ , cmake, extra-cmake-modules, pkgconfig, qmake
+ , libpthreadstubs, libxcb, libXdmcp
+ , qtsvg, qttools, qtwebengine, qtx11extras
+@@ -17,6 +17,14 @@ mkDerivation rec {
+     sha256 = "1w64slh9wpcfi4v7ds9wci1zvwh0dh787ndpi6hd4kmdgnswvsw7";
    };
  
 +  patches = [
-+    # fixes build with Qt 5.14
-+    # source: https://github.com/quassel/quassel/pull/518/commits/8a46d983fc99204711cdff1e4c542e272fef45b9
-+    ./0001-common-Disable-enum-type-stream-operators-for-Qt-5.1.patch
++    # fixes build with qt5 5.14
++    (fetchpatch {
++      url = "https://github.com/KDE/falkon/commit/bbde5c6955c43bc744ed2c4024598495de908f2a.diff";
++      sha256 = "0f7qcddvvdnij3di0acg7jwvwfwyd0xizlav4wccclbj8x7qp5ld";
++    })
 +  ];
 +
-   enableParallelBuilding = true;
- 
-   # Prevent ``undefined reference to `qt_version_tag''' in SSL check
+   preConfigure = ''
+     export NONBLOCK_JS_DIALOGS=true
+     export KDE_INTEGRATION=true
