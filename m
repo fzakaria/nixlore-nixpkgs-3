@@ -1,156 +1,35 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] sqlite_3_31_1: init at 3.31.1
-Date: Sat, 04 Apr 2020 11:41:39 +0000
-Message-ID: <84248.patch.5fd70607c727@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] firefox: 73.0.1 -> 74.0.1
+Date: Sat, 04 Apr 2020 11:41:40 +0000
+Message-ID: <84248.patch.5e9c65ae1847@nixpkgs.nixlore.dev>
 In-Reply-To: <84248@nixpkgs.nixlore.dev>
 References: <84248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84248/commits/5fd70607c727221f89e07a5f8dfb0cf3bc634351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84248/commits/5e9c65ae1847dfaf538556fb067139545798079b
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport to support building stable firefox version on the
-stable release channel. Firefox has some very strict requirements on
-it's dependencies. Since we do not want to use bundled versions of
-dependencies this backport is required fore Firefox >=74.
 ---
- .../networking/browsers/firefox/common.nix    |  4 +-
- pkgs/development/libraries/sqlite/3_31_1.nix  | 84 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 88 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/sqlite/3_31_1.nix
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index c064e00a5be2..7d504a6271fb 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -16,6 +16,7 @@
- ### backorted packages
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index d0d3f843152b..540c634d1cfb 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "73.0.1";
++    ffversion = "74.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "1vdz711v44xdiry5vm4rrg7fjkrlnyn5jjkaq0bcf98jwrn9bjklmgwblrrnvmpc9pjd2ff3m7354q7vy6gd6c3yh2jhbq91v2w5yl9";
++      sha512 = "3aycj3wllsz97x30dxngpbwryqss209cisj91vs1yfgspp8nbl148fk37id6bgl33hga1irc4zxx7glmymibymkfkrmy0xx803w8dy4";
+     };
  
- , nss_3_51
-+, sqlite_3_31_1
- 
- ### optionals
- 
-@@ -93,6 +94,7 @@ let
- # Firefoxs requirements
- 
- nss_pkg = if lib.versionAtLeast ffversion "74" then nss_3_51 else nss;
-+sqlite_pkg = if lib.versionAtLeast ffversion "74" then sqlite_3_31_1 else sqlite;
- 
- in
- 
-@@ -119,7 +121,7 @@ stdenv.mkDerivation ({
-     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
-     libnotify xorg.pixman yasm libGLU libGL
-     xorg.libXScrnSaver xorg.xorgproto
--    xorg.libXext sqlite unzip makeWrapper
-+    xorg.libXext sqlite_pkg unzip makeWrapper
-     libevent libstartup_notification libvpx /* cairo */
-     icu libpng jemalloc glib
-     nasm
-diff --git a/pkgs/development/libraries/sqlite/3_31_1.nix b/pkgs/development/libraries/sqlite/3_31_1.nix
-new file mode 100644
-index 000000000000..3789514d28d5
---- /dev/null
-+++ b/pkgs/development/libraries/sqlite/3_31_1.nix
-@@ -0,0 +1,84 @@
-+{ stdenv, fetchurl, zlib, interactive ? false, readline ? null, ncurses ? null }:
-+
-+assert interactive -> readline != null && ncurses != null;
-+
-+with stdenv.lib;
-+
-+let
-+  archiveVersion = import ./archive-version.nix stdenv.lib;
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "sqlite";
-+  version = "3.31.1";
-+
-+  # NB! Make sure to update analyzer.nix src (in the same directory).
-+  src = fetchurl {
-+    url = "https://sqlite.org/2020/sqlite-autoconf-${archiveVersion version}.tar.gz";
-+    sha256 = "1bj936svd8i5g25xd1bj52hj4zca01fgl3sqkj86z9q5pkz4wa32";
-+  };
-+
-+  outputs = [ "bin" "dev" "out" ];
-+  separateDebugInfo = stdenv.isLinux;
-+
-+  buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
-+
-+  configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
-+
-+  NIX_CFLAGS_COMPILE = toString [
-+    "-DSQLITE_ENABLE_COLUMN_METADATA"
-+    "-DSQLITE_ENABLE_DBSTAT_VTAB"
-+    "-DSQLITE_ENABLE_JSON1"
-+    "-DSQLITE_ENABLE_FTS3"
-+    "-DSQLITE_ENABLE_FTS3_PARENTHESIS"
-+    "-DSQLITE_ENABLE_FTS3_TOKENIZER"
-+    "-DSQLITE_ENABLE_FTS4"
-+    "-DSQLITE_ENABLE_FTS5"
-+    "-DSQLITE_ENABLE_RTREE"
-+    "-DSQLITE_ENABLE_STMT_SCANSTATUS"
-+    "-DSQLITE_ENABLE_UNLOCK_NOTIFY"
-+    "-DSQLITE_SOUNDEX"
-+    "-DSQLITE_SECURE_DELETE"
-+    "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
-+    "-DSQLITE_MAX_EXPR_DEPTH=10000"
-+  ];
-+
-+  # Test for features which may not be available at compile time
-+  preBuild = ''
-+    # Use pread(), pread64(), pwrite(), pwrite64() functions for better performance if they are available.
-+    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread_pwrite_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread(0, NULL, 0, 0);\n  pwrite(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD"
-+    fi
-+    if cc -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64"
-+    elif cc -D_LARGEFILE64_SOURCE -Werror=implicit-function-declaration -x c - -o "$TMPDIR/pread64_pwrite64_test" <<< \
-+      ''$'#include <unistd.h>\nint main()\n{\n  pread64(0, NULL, 0, 0);\n  pwrite64(0, NULL, 0, 0);\n  return 0;\n}'; then
-+      export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DUSE_PREAD64 -D_LARGEFILE64_SOURCE"
-+    fi
-+
-+    # Necessary for FTS5 on Linux
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -lm"
-+
-+    echo ""
-+    echo "NIX_CFLAGS_COMPILE = $NIX_CFLAGS_COMPILE"
-+    echo ""
-+  '';
-+
-+  postInstall = ''
-+    # Do not contaminate dependent libtool-based projects with sqlite dependencies.
-+    sed -i $out/lib/libsqlite3.la -e "s/dependency_libs=.*/dependency_libs='''/"
-+  '';
-+
-+  doCheck = false; # fails to link against tcl
-+
-+  meta = {
-+    description = "A self-contained, serverless, zero-configuration, transactional SQL database engine";
-+    downloadPage = https://sqlite.org/download.html;
-+    homepage = https://www.sqlite.org/;
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ eelco np ];
-+    platforms = platforms.unix ++ platforms.windows;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6889774d4dc3..071e3c527048 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14325,6 +14325,7 @@ in
-   stxxl = callPackage ../development/libraries/stxxl { parallel = true; };
- 
-   sqlite = lowPrio (callPackage ../development/libraries/sqlite { });
-+  sqlite_3_31_1 = lowPrio (callPackage ../development/libraries/sqlite/3_31_1.nix { });
- 
-   sqlite-analyzer = lowPrio (callPackage ../development/libraries/sqlite/analyzer.nix { });
- 
+     patches = [
