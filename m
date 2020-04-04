@@ -1,15 +1,35 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quaternion: update, libquotient: init
-Date: Sat, 04 Apr 2020 06:39:18 +0000
-Message-ID: <84160.c608984101@nixpkgs.nixlore.dev>
-In-Reply-To: <84160@nixpkgs.nixlore.dev>
-References: <84160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 0.2.1 -> 0.3.0
+Date: Sat, 04 Apr 2020 07:04:22 +0000
+Message-ID: <84229.r387674883@nixpkgs.nixlore.dev>
+In-Reply-To: <84229@nixpkgs.nixlore.dev>
+References: <84229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#issuecomment-608984101
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84229#pullrequestreview-387674883
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what to do about removing `quaternion-git`. Do I do that in `top-level/aliases.nix` ?
+Approved.
+
+Works on NixOS unstable:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-84229-1/results/pueue/bin]$ ./pueued &
+[1] 22348
+
+[nix-shell:~/.cache/nixpkgs-review/pr-84229-1/results/pueue/bin]$ ./pueue add -- ls
+New task added.
+
+[nix-shell:~/.cache/nixpkgs-review/pr-84229-1/results/pueue/bin]$ ./pueue log
+Task 0 with exit code 0
+Command: ls
+Path: /nix/store/jprvvz4a8gfglidspjbd092zmkvyk4na-pueue-0.3.0/bin
+End: Sat, 04 Apr 2020 09:01:14 +0200
+Std_out:
+pueue
+pueued
+```
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
