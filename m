@@ -1,33 +1,39 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easysnap: 2019-02-17 -> 2020-04-04
-Date: Sat, 04 Apr 2020 05:58:26 +0000
-Message-ID: <84237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easysnap: 2019-02-17 -> 2020-04-04
+Date: Sat, 04 Apr 2020 05:58:27 +0000
+Message-ID: <84237.patch.5241c4a86277@nixpkgs.nixlore.dev>
+In-Reply-To: <84237@nixpkgs.nixlore.dev>
+References: <84237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84237/commits/5241c4a862776f5842cdf4a738d1d351b2d65c3f
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to newer version with improved snapshot deletion.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84237
-base-commit: 8223091c886bfef1c24fbca21765bb9b4f1765e2
+ pkgs/tools/backup/easysnap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
+index a56d1274f92e..7f9b06275097 100644
+--- a/pkgs/tools/backup/easysnap/default.nix
++++ b/pkgs/tools/backup/easysnap/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "easysnap";
+-  version = "unstable-2019-02-17";
++  version = "unstable-2020-04-04";
+ 
+   src = fetchFromGitHub {
+     owner = "sjau";
+     repo = "easysnap";
+-    rev = "9ef5d1ff51ccf9939a88b7b32b4959d27cf61ecc";
+-    sha256 = "0m0217ni909nham15w5vxg8y7cw2zwjibnhvgnpxxsap8zkhv1m4";
++    rev = "26f89c0c3cda01e2595ee19ae5fb8518da25b4ef";
++    sha256 = "sha256:1k49k1m7y8s099wyiiz8411i77j1156ncirynmjfyvdhmhcyp5rw";
+   };
+ 
+   installPhase = ''
