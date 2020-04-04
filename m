@@ -1,72 +1,47 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/75] pythonPackages.osqp: remove mkl
-Date: Sat, 04 Apr 2020 19:35:32 +0000
-Message-ID: <84270.patch.beedfa5f2726@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/75] theme-obsidian2: 2.10 -> 2.11
+Date: Sat, 04 Apr 2020 19:35:33 +0000
+Message-ID: <84270.patch.09ba8e5b5e27@nixpkgs.nixlore.dev>
 In-Reply-To: <84270@nixpkgs.nixlore.dev>
 References: <84270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/beedfa5f2726b16beec4f8dbfc2173f297e1b615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/09ba8e5b5e277abcf793a347d69ee1290f946682
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add scipy.
-Cleanup commit slightly for formatting.
-Removing mkl allows this to be built in Hydra (mkl = unfree),
-and it seems the mkl dependency is somewhat optional given downstream
-packages build cleanly when removing mkl.
 ---
- .../python-modules/osqp/default.nix            | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/data/themes/obsidian2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-index 237ad7a7a00a..16997d667812 100644
---- a/pkgs/development/python-modules/osqp/default.nix
-+++ b/pkgs/development/python-modules/osqp/default.nix
-@@ -4,10 +4,9 @@
- , cmake
- , future
- , numpy
--  # check inputs
- , scipy
-+# check inputs
- , pytestCheckHook
--, mkl
- }:
+diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
+index 452ee0f8897d..25d6218e4bfe 100644
+--- a/pkgs/data/themes/obsidian2/default.nix
++++ b/pkgs/data/themes/obsidian2/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-@@ -23,16 +22,15 @@ buildPythonPackage rec {
-   dontUseCmakeConfigure = true;
+ stdenv.mkDerivation rec {
+   pname = "theme-obsidian2";
+-  version = "2.10";
++  version = "2.11";
  
-   propagatedBuildInputs = [
--    numpy
-     future
-+    numpy
-+    scipy
-   ];
- 
--  checkInputs = [ scipy pytestCheckHook mkl ];
-   pythonImportsCheck = [ "osqp" ];
--  dontUseSetuptoolsCheck = true;  # running setup.py fails if false
--  preCheck = ''
--    export LD_LIBRARY_PATH=${lib.strings.makeLibraryPath [ mkl ]}:$LD_LIBRARY_PATH;
--  '';
-+  checkInputs = [ pytestCheckHook ];
-+  dontUseSetuptoolsCheck = true;  # don't run checks twice
-+  disabledTests = [ "mkl_" ];
- 
-   meta = with lib; {
-     description = "The Operator Splitting QP Solver";
-@@ -44,8 +42,8 @@ buildPythonPackage rec {
-       where x in R^n is the optimization variable
-     '';
-     homepage = "https://osqp.org/";
--    downloadPage = "https://github.com/oxfordcontrol/osqp";
-+    downloadPage = "https://github.com/oxfordcontrol/osqp-python/releases";
-     license = licenses.asl20;
--    maintainers = with lib.maintainers; [ drewrisinger ];
-+    maintainers = with maintainers; [ drewrisinger ];
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = "theme-obsidian-2";
+     rev = "v${version}";
+-    sha256 = "123f6hpz0h5xfmas44xa1ci68w8f3lcjj54jpnrqhsww66c9vs0i";
++    sha256 = "0n64cml2h8dw2m2m6j90d515saqapqzjz6xcv4kr544ibv62hn61";
    };
- }
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Gnome theme, based upon Adwaita-Maia dark skin";
+-    homepage = https://github.com/madmaxms/theme-obsidian-2;
++    homepage = "https://github.com/madmaxms/theme-obsidian-2";
+     license = with licenses; [ gpl3 ];
+     platforms = platforms.linux;
+     maintainers = [ maintainers.romildo ];
