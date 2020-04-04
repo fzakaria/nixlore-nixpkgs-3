@@ -1,21 +1,26 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-desktop: wrap with wrapGAppsHook
-Date: Sat, 04 Apr 2020 21:48:30 +0000
-Message-ID: <84285.r387761669@nixpkgs.nixlore.dev>
-In-Reply-To: <84285@nixpkgs.nixlore.dev>
-References: <84285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: quoted urls for RFC45, only the rebuilds
+Date: Sat, 04 Apr 2020 21:49:44 +0000
+Message-ID: <84130.rc403530455@nixpkgs.nixlore.dev>
+In-Reply-To: <84130.patch.e20f308b8e53@nixpkgs.nixlore.dev>
+References: <84130@nixpkgs.nixlore.dev> <84130.patch.e20f308b8e53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84285#pullrequestreview-387761669
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84130#discussion_r403530455
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/haskell/ihaskell/wrapper.nix b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+> @@ -9,7 +9,7 @@ let
+>    ihaskellSh = writeScriptBin "ihaskell-notebook" ''
+>      #! ${stdenv.shell}
+>      export GHC_PACKAGE_PATH="$(echo ${ihaskellEnv}/lib/*/package.conf.d| tr ' ' ':'):$GHC_PACKAGE_PATH"
+> -    export PATH="${stdenv.lib.makeBinPath ([ ihaskellEnv jupyter ])}\${PATH:+':'}$PATH"
+> +    export PATH="${stdenv.lib.makeBinPath ([ ihaskellEnv jupyter ])}''${PATH:+':'}$PATH
 
-LGTM; successfully tested the selection of a file.
-
-This might need to be backported to the `release-20.03` branch.
-
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+```suggestion
+    export PATH="${stdenv.lib.makeBinPath ([ ihaskellEnv jupyter ])}''${PATH:+':'}$PATH
+```
+Trailing whitespace, otherwise LGTM
