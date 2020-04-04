@@ -1,46 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] exiv2: fix CMake export paths
-Date: Sat, 04 Apr 2020 03:02:36 +0000
-Message-ID: <84232.patch.b0af28468fba@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] digikam: remove libqtav dependency
+Date: Sat, 04 Apr 2020 03:02:37 +0000
+Message-ID: <84232.patch.02b5067ac715@nixpkgs.nixlore.dev>
 In-Reply-To: <84232@nixpkgs.nixlore.dev>
 References: <84232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232/commits/b0af28468fba9b3f90c6610bd74573a4df950820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232/commits/02b5067ac7150ddf5a43c3575fca4f059383060b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The optional dependency on libqtav is removed because libqtav does not have a
+stable release supporting Qt 5.14 (or any recent stable release at all).
 ---
- pkgs/development/libraries/exiv2/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/digikam/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index 8a6dfd1983ef..02d3f1da3e69 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
-     (cd ../tests/ && python3 runner.py)
-   '';
- 
--  # With cmake we have to enable samples or there won't be
-+  # With CMake we have to enable samples or there won't be
-   # a tests target. This removes them.
-   postInstall = ''
-     ( cd "$out/bin"
-@@ -108,6 +108,14 @@ stdenv.mkDerivation rec {
-     )
-   '';
- 
-+  # Fix CMake export paths.
-+  postFixup = ''
-+    sed -i "$dev/lib/cmake/exiv2/exiv2Config.cmake" \
-+        -e "/INTERFACE_INCLUDE_DIRECTORIES/ s@\''${_IMPORT_PREFIX}@$dev@" \
-+        -e "/Compute the installation prefix/ a set(_IMPORT_PREFIX \"$out\")" \
-+        -e "/^get_filename_component(_IMPORT_PREFIX/ d"
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index 63b8d7b3f609..97b6e024fd6a 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -33,7 +33,6 @@
+ , libkipi
+ , libksane
+ , liblqr1
+-, libqtav
+ , libusb1
+ , marble
+ , libGL
+@@ -76,7 +75,6 @@ mkDerivation rec {
+     libkipi
+     libksane
+     liblqr1
+-    libqtav
+     libusb1
+     libGL
+     libGLU
