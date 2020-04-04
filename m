@@ -1,50 +1,72 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/75] pythonPackages.cvxpy: explicit numpy/scipy
-Date: Sat, 04 Apr 2020 19:35:31 +0000
-Message-ID: <84270.patch.53b803ed95b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/75] pythonPackages.osqp: remove mkl
+Date: Sat, 04 Apr 2020 19:35:32 +0000
+Message-ID: <84270.patch.beedfa5f2726@nixpkgs.nixlore.dev>
 In-Reply-To: <84270@nixpkgs.nixlore.dev>
 References: <84270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/53b803ed95b6d24fb71f73122cdf5a66676e994b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84270/commits/beedfa5f2726b16beec4f8dbfc2173f297e1b615
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make numpy/scipy dependencies explicit, based on conda install
-instructions for cvxpy.
-Slight formatting fix.
+Also add scipy.
+Cleanup commit slightly for formatting.
+Removing mkl allows this to be built in Hydra (mkl = unfree),
+and it seems the mkl dependency is somewhat optional given downstream
+packages build cleanly when removing mkl.
 ---
- pkgs/development/python-modules/cvxpy/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/osqp/default.nix            | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index 2a77f45217a0..ccb51b059d6a 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -29,7 +29,9 @@ buildPythonPackage rec {
-     cvxopt
-     ecos
-     multiprocess
-+    numpy
-     osqp
-+    scipy
-     scs
-     six
-   ];
-@@ -39,11 +41,11 @@ buildPythonPackage rec {
-     nosetests
-   '';
+diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
+index 237ad7a7a00a..16997d667812 100644
+--- a/pkgs/development/python-modules/osqp/default.nix
++++ b/pkgs/development/python-modules/osqp/default.nix
+@@ -4,10 +4,9 @@
+ , cmake
+ , future
+ , numpy
+-  # check inputs
+ , scipy
++# check inputs
+ , pytestCheckHook
+-, mkl
+ }:
  
--  meta = {
-+  meta = with lib; {
-     description = "A domain-specific language for modeling convex optimization problems in Python.";
-     homepage = "https://www.cvxpy.org/";
-     downloadPage = "https://github.com/cvxgrp/cvxpy/";
--    license = lib.licenses.asl20;
+ buildPythonPackage rec {
+@@ -23,16 +22,15 @@ buildPythonPackage rec {
+   dontUseCmakeConfigure = true;
+ 
+   propagatedBuildInputs = [
+-    numpy
+     future
++    numpy
++    scipy
+   ];
+ 
+-  checkInputs = [ scipy pytestCheckHook mkl ];
+   pythonImportsCheck = [ "osqp" ];
+-  dontUseSetuptoolsCheck = true;  # running setup.py fails if false
+-  preCheck = ''
+-    export LD_LIBRARY_PATH=${lib.strings.makeLibraryPath [ mkl ]}:$LD_LIBRARY_PATH;
+-  '';
++  checkInputs = [ pytestCheckHook ];
++  dontUseSetuptoolsCheck = true;  # don't run checks twice
++  disabledTests = [ "mkl_" ];
+ 
+   meta = with lib; {
+     description = "The Operator Splitting QP Solver";
+@@ -44,8 +42,8 @@ buildPythonPackage rec {
+       where x in R^n is the optimization variable
+     '';
+     homepage = "https://osqp.org/";
+-    downloadPage = "https://github.com/oxfordcontrol/osqp";
++    downloadPage = "https://github.com/oxfordcontrol/osqp-python/releases";
+     license = licenses.asl20;
 -    maintainers = with lib.maintainers; [ drewrisinger ];
-+    license = licenses.asl20;
 +    maintainers = with maintainers; [ drewrisinger ];
    };
  }
