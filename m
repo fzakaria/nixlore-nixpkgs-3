@@ -1,31 +1,67 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bjumblr: init at 0.2
-Date: Sat, 04 Apr 2020 07:22:05 +0000
-Message-ID: <84241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bjumblr: init at 0.2
+Date: Sat, 04 Apr 2020 07:22:06 +0000
+Message-ID: <84241.patch.f2402e5047f6@nixpkgs.nixlore.dev>
+In-Reply-To: <84241@nixpkgs.nixlore.dev>
+References: <84241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84241/commits/f2402e5047f6e5e44e594b8fff18f978757a0d2c
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84241
-base-commit: d4d6d26588de50957d8723b219007b0b35f346d5
+ pkgs/applications/audio/bjumblr/default.nix | 28 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/audio/bjumblr/default.nix
+
+diff --git a/pkgs/applications/audio/bjumblr/default.nix b/pkgs/applications/audio/bjumblr/default.nix
+new file mode 100644
+index 000000000000..de0cae7a21a3
+--- /dev/null
++++ b/pkgs/applications/audio/bjumblr/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, libX11, cairo, lv2, pkgconfig, libsndfile }:
++
++stdenv.mkDerivation rec {
++  pname = "BJumblr";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "sjaehn";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "14z8113zkwykbhm1a8h2xs972dgifvlfij92b08jckyc7cbz84ys";
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    libX11 cairo lv2 libsndfile
++  ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/sjaehn/BJumblr";
++    description = "Pattern-controlled audio stream / sample re-sequencer LV2 plugin";
++    maintainers = [ maintainers.magnetophon ];
++    platforms = platforms.linux;
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17ece30157ed..0becec94ba1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18666,6 +18666,8 @@ in
+ 
+   bs1770gain = callPackage ../applications/audio/bs1770gain { };
+ 
++  bjumblr = callPackage ../applications/audio/bjumblr { };
++
+   bsequencer = callPackage ../applications/audio/bsequencer { };
+ 
+   bslizr = callPackage ../applications/audio/bslizr { };
