@@ -1,33 +1,88 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/heartbeat: Bring heartbeat in-line with other ELK stack modules
-Date: Sat, 04 Apr 2020 11:59:10 +0000
-Message-ID: <84250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/elk: Still test free ELK stack when enableUnfree is passed
+Date: Sat, 04 Apr 2020 11:59:11 +0000
+Message-ID: <84250.patch.fde17c4122a5@nixpkgs.nixlore.dev>
+In-Reply-To: <84250@nixpkgs.nixlore.dev>
+References: <84250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84250/commits/fde17c4122a5250f0ebbd1786094afe12f6d8ac4
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to run heartbeat7 rather than 6.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+My gut feeling is that enableUnfree should strictly increase the test coverage
+-- not disable the testing of the OSS version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84250
-base-commit: 696274fae7202740e9b209ea2dfb4d0ba436751f
+ nixos/tests/elk.nix | 43 +++++++++++++++++++++----------------------
+ 1 file changed, 21 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/tests/elk.nix b/nixos/tests/elk.nix
+index d3dc6dde1359..645a644c8732 100644
+--- a/nixos/tests/elk.nix
++++ b/nixos/tests/elk.nix
+@@ -2,8 +2,8 @@
+   config ? {},
+   pkgs ? import ../.. { inherit system config; },
+   enableUnfree ? false
+-  # To run the test on the unfree ELK use the folllowing command:
+-  # NIXPKGS_ALLOW_UNFREE=1 nix-build nixos/tests/elk.nix -A ELK-6 --arg enableUnfree true
++  # To additionally run the test on the unfree ELK use the folllowing command:
++  # NIXPKGS_ALLOW_UNFREE=1 nix-build nixos/tests/elk.nix --arg enableUnfree true
+ }:
+ 
+ let
+@@ -180,33 +180,32 @@ let
+           )
+     '';
+   }) {};
+-in pkgs.lib.mapAttrs mkElkTest {
+-  ELK-6 =
+-    if enableUnfree
+-    then {
++in pkgs.lib.mapAttrs mkElkTest ({
++  ELK-6 = {
++    elasticsearch = pkgs.elasticsearch6-oss;
++    logstash      = pkgs.logstash6-oss;
++    kibana        = pkgs.kibana6-oss;
++    journalbeat   = pkgs.journalbeat6;
++  };
++  ELK-7 = {
++    elasticsearch = pkgs.elasticsearch7-oss;
++    logstash      = pkgs.logstash7-oss;
++    kibana        = pkgs.kibana7-oss;
++    journalbeat   = pkgs.journalbeat7;
++  };
++} // (if enableUnfree
++  then {
++    ELK-6-UNFREE = {
+       elasticsearch = pkgs.elasticsearch6;
+       logstash      = pkgs.logstash6;
+       kibana        = pkgs.kibana6;
+       journalbeat   = pkgs.journalbeat6;
+-    }
+-    else {
+-      elasticsearch = pkgs.elasticsearch6-oss;
+-      logstash      = pkgs.logstash6-oss;
+-      kibana        = pkgs.kibana6-oss;
+-      journalbeat   = pkgs.journalbeat6;
+     };
+-  ELK-7 =
+-    if enableUnfree
+-    then {
++    ELK-7-UNFREE = {
+       elasticsearch = pkgs.elasticsearch7;
+       logstash      = pkgs.logstash7;
+       kibana        = pkgs.kibana7;
+       journalbeat   = pkgs.journalbeat7;
+-    }
+-    else {
+-      elasticsearch = pkgs.elasticsearch7-oss;
+-      logstash      = pkgs.logstash7-oss;
+-      kibana        = pkgs.kibana7-oss;
+-      journalbeat   = pkgs.journalbeat7;
+     };
+-}
++  }
++  else {}))
