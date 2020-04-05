@@ -1,27 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mrkkrp" <mrkkrp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
-Date: Sun, 05 Apr 2020 10:49:05 +0000
-Message-ID: <84136.rc403683865@nixpkgs.nixlore.dev>
-In-Reply-To: <84136@nixpkgs.nixlore.dev>
-References: <84136@nixpkgs.nixlore.dev>
+Subject: A possible bug with setting flags for Haskell packages
+Date: Sun, 05 Apr 2020 10:52:39 +0000
+Message-ID: <84337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#discussion_r403683865
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84337
+X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mysql/mariadb-galera.nix b/nixos/tests/mysql/mariadb-galera.nix
-> @@ -0,0 +1,298 @@
-> [...]
-> +      networking = {
-> +        interfaces.eth1 = {
-> +          ipv4.addresses = [
-> +            { address = "192.168.1.1"; prefixLength = 24; }
-> +          ];
-> +        };
-> +        extraHosts = ''
-> +          192.168.1.1 galera_01
+**Describe the bug**
 
-If galera_01/02 and galera03/04 never actually talk to each other, maybe make it separate VM tests?
+Here I enabled the `dev` flag:
+
+https://github.com/tweag/ormolu/blob/master/default.nix#L18
+
+I know for a fact that current `master` must fail with this flag because there are warnings and it sets `-Werror`. I confirmed it by building the package with stack and Cabal locally. Now if we look at the logs:
+
+https://buildkite.com/tweag-1/ormolu/builds/34#cccf6dbf-960c-4dde-974c-3c3a3a685d76/14-64
+
+It says: `Flags chosen: dev=True` and yet the build succeeds!
+
+What is going on with it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84337
