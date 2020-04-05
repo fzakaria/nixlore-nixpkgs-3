@@ -1,19 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.28 -> 7.2.29, 7.3.15 -> 7.3.16, 7.4.3 -> 7.4.4
-Date: Sun, 05 Apr 2020 20:46:11 +0000
-Message-ID: <84389.r387859232@nixpkgs.nixlore.dev>
-In-Reply-To: <84389@nixpkgs.nixlore.dev>
-References: <84389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
+Date: Sun, 05 Apr 2020 20:46:42 +0000
+Message-ID: <84163.rc403754849@nixpkgs.nixlore.dev>
+In-Reply-To: <84163.rc403690302@nixpkgs.nixlore.dev>
+References: <84163@nixpkgs.nixlore.dev> <84163.rc403690302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84389#pullrequestreview-387859232
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163#discussion_r403754849
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -22,10 +22,12 @@ rec {
+> [...]
+> -      settingsSha256 = "0vxhmirqzyav5ljf0f04yk0az48ir5v0817dq9z9kyqfdvnby93g";
+> -      persistencedSha256 = "0npjh7nashasydp8q6bbcp21w8fc1dycgjy50ics775hjnvm61qn";
+> +      version = "440.64";
+> +      sha256_64bit = "0xbm1dh95kz8h4d62pql2wmvw2gbgc7iif2bkixbnqijl4dryg71";
+> +      settingsSha256 = "1vdir8a8cky4kmipqsbyjhjn0aqbwgzsxq73hafikrp5n4nbclfh";
+> +      persistencedSha256 = "0lcnila7xyl5r87c88sq2fn5k6ylmdf1bk2wcvm6aw5x6pmnrkgi";
+> +
+> +      patches = [ ./patches/linux-version.patch ./patches/kernel-5.6.patch ];
 
-Builds fine locally and seems fine :+1:
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+You want `stripLen=2` (then fix hashes), but otherwise this approach sounds good to me.
