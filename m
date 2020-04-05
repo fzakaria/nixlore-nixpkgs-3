@@ -1,45 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsaLib: 1.1.9 -> 1.2.2
-Date: Sun, 05 Apr 2020 08:07:54 +0000
-Message-ID: <84323.patch.ffde66b276f8@nixpkgs.nixlore.dev>
-In-Reply-To: <84323@nixpkgs.nixlore.dev>
-References: <84323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update nixUnstable + nixFlakes, remove nix1
+Date: Sun, 05 Apr 2020 08:19:49 +0000
+Message-ID: <84214.c609378105@nixpkgs.nixlore.dev>
+In-Reply-To: <84214@nixpkgs.nixlore.dev>
+References: <84214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84323/commits/ffde66b276f81597bb86f0e08b72e189e7d0d418
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84214#issuecomment-609378105
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/alsa-lib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Looks like `hydra-unstable` should be updated (or removed). There are some fixes upstream.
 
-diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
-index 8dcddf4baf9b..64c045c3706a 100644
---- a/pkgs/os-specific/linux/alsa-lib/default.nix
-+++ b/pkgs/os-specific/linux/alsa-lib/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "alsa-lib-1.1.9";
-+  name = "alsa-lib-1.2.2";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/${name}.tar.bz2";
--    sha256 = "0jwr9g4yxg9gj6xx0sb2r6wrdl8amrjd19hilkrq4rirynp770s8";
-+    sha256 = "1v5kb8jyvrpkvvq7dq8hfbmcj68lml97i4s0prxpfx2mh3c57s6q";
-   };
- 
-   patches = [
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.alsa-project.org/;
-+    homepage = "http://www.alsa-project.org/";
-     description = "ALSA, the Advanced Linux Sound Architecture libraries";
- 
-     longDescription = ''
+Don't know what `python38Packages.nixpkgs` is.
