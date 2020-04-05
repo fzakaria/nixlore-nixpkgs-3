@@ -1,22 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sun, 05 Apr 2020 17:37:55 +0000
-Message-ID: <83896.rc403733525@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc403730263@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc403730263@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 18:00:04 +0000
+Message-ID: <83896.merged.1586109604@nixpkgs.nixlore.dev>
+In-Reply-To: <83896@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403733525
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -204,8 +101,6 @@ let
->            --replace '@PHP_LDFLAGS@' ""
->        done
->  
-> -      substituteInPlace ./build/libtool.m4 --replace /usr/bin/file ${file}/bin/file
-
-ok
+Merged into master as 3b6539896b0721c3473fe86f00811b74ad560ba0.
