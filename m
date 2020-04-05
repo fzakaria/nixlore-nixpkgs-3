@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
-Date: Sun, 05 Apr 2020 15:07:04 +0000
-Message-ID: <83851.closed.1586099224@nixpkgs.nixlore.dev>
-In-Reply-To: <83851@nixpkgs.nixlore.dev>
-References: <83851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Sun, 05 Apr 2020 15:10:32 +0000
+Message-ID: <83896.c609431850@nixpkgs.nixlore.dev>
+In-Reply-To: <83896@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-609431850
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've added an `enabledExtensions` attribute and documentation about its use, fixed a typo in the `nextcloud` module which broke evaluation and fixed a few other minor things. The nextcloud and php tests pass.
