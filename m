@@ -1,44 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
-Date: Sun, 05 Apr 2020 20:17:34 +0000
-Message-ID: <84163.rc403751642@nixpkgs.nixlore.dev>
-In-Reply-To: <84163.rc403690302@nixpkgs.nixlore.dev>
-References: <84163@nixpkgs.nixlore.dev> <84163.rc403690302@nixpkgs.nixlore.dev>
+Subject: Running nginx master process as root no longer works correctly
+Date: Sun, 05 Apr 2020 20:18:35 +0000
+Message-ID: <84391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163#discussion_r403751642
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84391
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-> @@ -22,10 +22,12 @@ rec {
-> [...]
-> -      settingsSha256 = "0vxhmirqzyav5ljf0f04yk0az48ir5v0817dq9z9kyqfdvnby93g";
-> -      persistencedSha256 = "0npjh7nashasydp8q6bbcp21w8fc1dycgjy50ics775hjnvm61qn";
-> +      version = "440.64";
-> +      sha256_64bit = "0xbm1dh95kz8h4d62pql2wmvw2gbgc7iif2bkixbnqijl4dryg71";
-> +      settingsSha256 = "1vdir8a8cky4kmipqsbyjhjn0aqbwgzsxq73hafikrp5n4nbclfh";
-> +      persistencedSha256 = "0lcnila7xyl5r87c88sq2fn5k6ylmdf1bk2wcvm6aw5x6pmnrkgi";
-> +
-> +      patches = [ ./patches/linux-version.patch ./patches/kernel-5.6.patch ];
+PR #56255 broke `services.nginx.user = "root";` -- first discovered in https://github.com/NixOS/nixpkgs/pull/56255#issuecomment-608048848.
 
-Okay, then:
-```suggestion
-      patches = [
-        (fetchpatch {
-          url = "https://raw.githubusercontent.com/Frogging-Family/nvidia-all/master/patches/linux-version.diff";
-          sha256 = "0xp76ydxjf1ghpnl733gw9lx7428zxp2ys2ssw518xqpkkb8vnqp";
-          stripLen = 1;
-          extraPrefix = "kernel/";
-        })
-        (fetchpatch {
-          url = "https://raw.githubusercontent.com/Frogging-Family/nvidia-all/master/patches/kernel-5.6.patch";
-          sha256 = "0blpgrjdh72k6gzkqs5l0i57bz0z4vi5519bl07l9vx1ws1ssahc";
-          stripLen = 1;
-          extraPrefix = "kernel/";
-        })
-      ];
-```
-Anything else?
+### Quick summary
+
+* Before that PR, the systemd service ran as `root`, so the nginx master process ran as root, and then the worker processes ran as an unprivileged user (`user nginx nginx` [here](https://github.com/NixOS/nixpkgs/pull/56255/files#diff-795fa65a7c41a479084de826e4e2e65cL50), or `nobody` by default if thta line is not given).
+* Now the systemd service runs as `nginx`, including the master process.
+
+When you change the default back to root (e.g. because your setup needs the master process to be root, or for replicate the setup as it was in 19.09) using `services.nginx.user = "root";`, it does not work out of the box.
+
+### Reason
+
+That is because the module now assumes that nginx will run only as 1 user, and it sets file system permissions that way. But nginx running as root makes nginx drop privileges to `nobody` or the configured `user username usergroup`, and the file system permissions are not set up correctly for that as shown in https://github.com/NixOS/nixpkgs/pull/56255#issuecomment-608048848.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84391
