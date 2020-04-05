@@ -1,39 +1,38 @@
-From: "ash lea" <example@thisismyactual.email>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphinEmuMaster: 5.0-11608 -> 5.0-11824
-Date: Sun, 05 Apr 2020 22:24:32 +0000
-Message-ID: <84405.patch.03f3d67e94d1@nixpkgs.nixlore.dev>
-In-Reply-To: <84405@nixpkgs.nixlore.dev>
-References: <84405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: fix build
+Date: Sun, 05 Apr 2020 22:27:48 +0000
+Message-ID: <84406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84405/commits/03f3d67e94d11e58204178f04b46478277c2432f
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84406
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/dolphin-emu/master.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index e6e19e812428..4c2165755a03 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -21,13 +21,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "dolphin-emu";
--  version = "5.0-11608";
-+  version = "5.0-11824";
- 
-   src = fetchFromGitHub {
-     owner = "dolphin-emu";
-     repo = "dolphin";
--    rev = "69ee15e5ef369d51681540e6714f02554e3bd8a6";
--    sha256 = "1svi9mnddhjcv64xh3y9l68k3rix7wimq8b0mqf5hp7qrda07lx8";
-+    rev = "1b97f081b8eff9012132a4124537968bdb0e03e0";
-+    sha256 = "1v96hcn34040vjsw83k8p0r0nb8rrdcz80h4ngirxzm36b3l7w6m";
-   };
- 
-   enableParallelBuilding = true;
+NixOS manual doesn't build.
+
+###### Things done
+
+Built the NixOS manual, rendered option description below:
+
+![options networking rxe interfaces](https://user-images.githubusercontent.com/157610/78511468-cdcf4700-7794-11ea-8e0d-5fc73c3b4851.png)
+
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84406
+base-commit: 39247f8d04c04b3ee629a1f85aeedd582bf41cac
