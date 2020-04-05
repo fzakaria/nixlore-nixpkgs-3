@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ursadb: init at v1.2.0
-Date: Sun, 05 Apr 2020 16:48:29 +0000
-Message-ID: <83905.c609446362@nixpkgs.nixlore.dev>
-In-Reply-To: <83905@nixpkgs.nixlore.dev>
-References: <83905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Sun, 05 Apr 2020 17:11:04 +0000
+Message-ID: <83896.rc403730263@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83905#issuecomment-609446362
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403730263
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -204,8 +101,6 @@ let
+>            --replace '@PHP_LDFLAGS@' ""
+>        done
+>  
+> -      substituteInPlace ./build/libtool.m4 --replace /usr/bin/file ${file}/bin/file
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/135
+This replace don't need?
+Error - `./configure: line 84378: /usr/bin/file: No such file or directory`
