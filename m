@@ -1,31 +1,32 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/50] gnuradio.plugins.gsm: fix callPackage gr-osmosdr argument
-Date: Sun, 05 Apr 2020 21:49:19 +0000
-Message-ID: <84401.patch.f623e1aed5e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/50] gnuradio.plugins.gsm: make it incompatible with gnuradio not 3.7
+Date: Sun, 05 Apr 2020 21:49:20 +0000
+Message-ID: <84401.patch.bc252a68843e@nixpkgs.nixlore.dev>
 In-Reply-To: <84401@nixpkgs.nixlore.dev>
 References: <84401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/f623e1aed5e69f3f0b3da6f891a242e0499786f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/bc252a68843ea3ad1259a7d199d996e989315388
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/gnuradio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/radio/gnuradio/plugins/gsm.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index 11049d17419d..6631dba1e8ee 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -36,7 +36,7 @@ rec {
-   };
-   plugins3_7 = rec {
-     ais = callPackage ./plugins/ais.nix { gnuradio = unwrapped3_7; gr-osmosdr = osmosdr;};
--    gsm = callPackage ./plugins/gsm.nix { gnuradio = unwrapped3_7; };
-+    gsm = callPackage ./plugins/gsm.nix { gnuradio = unwrapped3_7; gr-osmosdr = osmosdr;};
-     rds = callPackage ./plugins/rds.nix { gnuradio = unwrapped3_7; };
-     nacl = callPackage ./plugins/nacl.nix { gnuradio = unwrapped3_7; };
-     limesdr = callPackage ./plugins/limesdr.nix { gnuradio = unwrapped3_7; };
+diff --git a/pkgs/applications/radio/gnuradio/plugins/gsm.nix b/pkgs/applications/radio/gnuradio/plugins/gsm.nix
+index fda336fbc953..9989397a5628 100644
+--- a/pkgs/applications/radio/gnuradio/plugins/gsm.nix
++++ b/pkgs/applications/radio/gnuradio/plugins/gsm.nix
+@@ -15,6 +15,9 @@
+ 
+ assert pythonSupport -> python != null && swig != null;
+ 
++# See https://github.com/ptrkrysik/gr-gsm/issues/475
++assert stdenv.lib.asserts.assertMsg (gnuradio.branch == "3.7") "gnuradio.plugins.gsm is not supported by a gnuradio version other then 3.7";
++
+ stdenv.mkDerivation {
+   pname = "gr-gsm";
+   version = "2016-08-25";
