@@ -1,15 +1,31 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2020-03-06T23-29-45Z -> 2020-04-04T05-28-55Z
-Date: Sun, 05 Apr 2020 21:46:43 +0000
-Message-ID: <84310.c609489759@nixpkgs.nixlore.dev>
-In-Reply-To: <84310@nixpkgs.nixlore.dev>
-References: <84310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: 0.10.2 -> 0.10.5
+Date: Sun, 05 Apr 2020 21:47:48 +0000
+Message-ID: <84400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84310#issuecomment-609489759
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84400
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin looks like a regression https://hydra.nixos.org/job/nixpkgs/trunk/minio-client.x86_64-darwin
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84400
+base-commit: 7fa60a5e6e5af3f67fef1ed43a4f3463d3c42a6e
