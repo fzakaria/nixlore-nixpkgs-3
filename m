@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.matplotlib: 3.1.3 -> 3.2.1, and various cleanups
-Date: Sun, 05 Apr 2020 17:51:24 +0000
-Message-ID: <84362.rc403735073@nixpkgs.nixlore.dev>
-In-Reply-To: <84362.rc403724968@nixpkgs.nixlore.dev>
-References: <84362@nixpkgs.nixlore.dev> <84362.rc403724968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: init at 1.17.3+k3s1
+Date: Sun, 05 Apr 2020 17:51:32 +0000
+Message-ID: <84325.rc403735088@nixpkgs.nixlore.dev>
+In-Reply-To: <84325.rc403735005@nixpkgs.nixlore.dev>
+References: <84325@nixpkgs.nixlore.dev> <84325.rc403735005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84362#discussion_r403735073
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84325#discussion_r403735088
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -20,36 +19,35 @@ assert enableTk -> (tcl != null)
+> diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+> @@ -0,0 +1,233 @@
 > [...]
-> -    ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
->      ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
->      ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
->      ++ stdenv.lib.optionals enableQt [ pyqt5 ];
->  
-> -  patches =
-> -    [ ./basedirlist.patch ];
-> +  setup_cfg = ./setup.cfg;
+> +
+> +    goPackagePath = "github.com/rancher/k3s";
+> +
+> +    src = k3sRepo;
+> +
+> +    patches = [ ./patches/00-k3s.patch ];
+> +
+> +    nativeBuildInputs = [ pkgconfig autoPatchelfHook breakpointHook ];
 
-If it is intended to be overridable, then make it a parameter of the function. `overrideAttrs` should be avoided because it overrides the low-level `stdenv.mkDerivation`.
+in fact, the aarch64 build failed, and was stuck in a breakpointHook :-/
