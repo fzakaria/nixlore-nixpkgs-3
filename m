@@ -1,29 +1,15 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 3.8b -> 3.9
-Date: Sun, 05 Apr 2020 19:46:25 +0000
-Message-ID: <84379.r387853904@nixpkgs.nixlore.dev>
-In-Reply-To: <84379@nixpkgs.nixlore.dev>
-References: <84379@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Sun, 05 Apr 2020 19:53:12 +0000
+Message-ID: <84283.c609472726@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84379#pullrequestreview-387853904
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609472726
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-##### Reviewed points
-
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on x86_64
-- [x] executables tested on x86_64
-- [x] all depending packages build
-
-##### Comments
-
-Good bot!
-
-Reviewed-by: mmilata <mmilata@users.noreply.github.com>
+I also just built the latest firefox off of `master`.  If it helps, I was using an [AWS c5.9xlarge instance](https://aws.amazon.com/ec2/instance-types/c5/), which is Intel.
