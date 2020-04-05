@@ -1,45 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 9.850.1 -> 9.860.1
-Date: Sun, 05 Apr 2020 09:11:32 +0000
-Message-ID: <84329.patch.ceaf6f1e1c0d@nixpkgs.nixlore.dev>
-In-Reply-To: <84329@nixpkgs.nixlore.dev>
-References: <84329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Icecream support
+Date: Sun, 05 Apr 2020 09:11:54 +0000
+Message-ID: <84324.rc403672649@nixpkgs.nixlore.dev>
+In-Reply-To: <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
+References: <84324@nixpkgs.nixlore.dev> <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84329/commits/ceaf6f1e1c0db0542553ea341636fe3acac532f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324#discussion_r403672649
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/armadillo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +          "${optionalString (cfg.netName != null) "-n ${cfg.netName}"}"
+> +          "${optionalString (cfg.cacheLimit != null) "--cache-limit ${toString cfg.cacheLimit}"}"
+> +          "${optionalString (cfg.maxProcesses != null) "-m ${toString cfg.maxProcesses}"}"
+> +          "${optionalString (cfg.hostname != null) "-N ${cfg.hostname}"}"
+> +          "${optionalString cfg.noRemote "--no-remote"}"
+> +          "${optionalString (cfg.nice != null) "--nice ${toString cfg.nice}"}"
+> +          "${optionalString (cfg.schedulerHost != null) "-s ${cfg.schedulerHost}"}"
+> +          "${cfg.extraConfig}"
 
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index 6c0b3c867a48..f6710d4fc576 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "9.850.1";
-+  version = "9.860.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    sha256 = "07y0s87srj2wxbywmnxam9bif0x625n6b8np19832mvsb6wqkhyl";
-+    sha256 = "1ab5y4ll6js2w4p9dabj2dmzzc3f8dja8dqsvy40azrvny58h0qn";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "C++ linear algebra library";
--    homepage = http://arma.sourceforge.net;
-+    homepage = "http://arma.sourceforge.net";
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ juliendehos knedlsepp ];
+```suggestion
+          cfg.extraConfig
+```
+The same type of simplification applies above.
