@@ -1,18 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
-Date: Sun, 05 Apr 2020 18:43:34 +0000
-Message-ID: <84283.c609462875@nixpkgs.nixlore.dev>
-In-Reply-To: <84283@nixpkgs.nixlore.dev>
-References: <84283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-calculator: 1.5.4 -> 1.5.5
+Date: Sun, 05 Apr 2020 18:44:52 +0000
+Message-ID: <84359.r387848407@nixpkgs.nixlore.dev>
+In-Reply-To: <84359@nixpkgs.nixlore.dev>
+References: <84359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609462875
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84359#pullrequestreview-387848407
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected Firefox.
+Approved.
 
-First bad revision:
-https://hg.mozilla.org/releases/mozilla-release/rev/71c122ac0ca73391866b1ef19f4f82bc2d28568b
+starts and works
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
