@@ -1,34 +1,37 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "k3s: fix https://hydra.nixos.org/build/116132269"
-Date: Sun, 05 Apr 2020 19:08:30 +0000
-Message-ID: <84381.patch.a27f8d7956f4@nixpkgs.nixlore.dev>
-In-Reply-To: <84381@nixpkgs.nixlore.dev>
-References: <84381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openblas: Add `singleThreaded` option. Off by default.
+Date: Sun, 05 Apr 2020 19:11:58 +0000
+Message-ID: <84382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84381/commits/a27f8d7956f4f7811f2fa6214f36ee3868235867
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84382
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k3s/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-index 316b86efe613..a032a3c12ad3 100644
---- a/pkgs/applications/networking/cluster/k3s/default.nix
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -1,8 +1,6 @@
--{ stdenv, lib, makeWrapper, socat, iptables, iproute, bridge-utils
--, conntrack-tools, buildGoPackage, git, runc, libseccomp, pkgconfig
--, autoPatchelfHook, breakpointHook, ethtool, utillinux, ipset
--, fetchFromGitHub, fetchurl, fetchzip, fetchgit
--}:
-+with import <nixpkgs> {};
-+
-+{ stdenv, lib, makeWrapper, fetchFromGitHub, fetchurl, fetchzip }:
- 
- with lib;
- 
+In many cases (when called from a program / programming language runtime that uses threads, see https://github.com/xianyi/OpenBLAS/issues/2543 and linked wiki) OpenBLAS needs to be used single-threadedly.
+
+This adds a package flag that allows building it single-threadedly as described in the OpenBLAS wiki.
+
+The default remains unchanged, so no eval differences.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84382
+base-commit: b72fd987892ec1c9ed9bc3ff392ceb649befb64d
