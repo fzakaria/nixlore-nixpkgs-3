@@ -1,33 +1,31 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_latest: switch to llvmPackages_10
-Date: Sun, 05 Apr 2020 21:33:07 +0000
-Message-ID: <84397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_latest: switch to llvmPackages_10
+Date: Sun, 05 Apr 2020 21:33:08 +0000
+Message-ID: <84397.patch.84a6aad54b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <84397@nixpkgs.nixlore.dev>
+References: <84397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84397/commits/84a6aad54b9db2644fcc5313d129ebdb11e941ed
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`llvmPackages_10` is now out of RC.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84397
-base-commit: 5811d0c4b15adaef3457e6573510a48432c689e7
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5bcf1a2ddf40..db67df75781f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8790,7 +8790,7 @@ in
+     stdenv = gcc7Stdenv;
+   });
+ 
+-  llvmPackages_latest = llvmPackages_9; # llvmPackages_10: when out of RC
++  llvmPackages_latest = llvmPackages_10;
+ 
+   lorri = callPackage ../tools/misc/lorri {
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
