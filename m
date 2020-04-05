@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] stdenv: enable __structuredAttrs
-Date: Sun, 05 Apr 2020 14:01:38 +0000
-Message-ID: <72074.c609421308@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 15:33:16 +0000
+Message-ID: <72074.c609435309@nixpkgs.nixlore.dev>
 In-Reply-To: <72074@nixpkgs.nixlore.dev>
 References: <72074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-609421308
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72074#issuecomment-609435309
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @FRidh well it doesn't support lists because it doesn't want to automatically concat them into env vars, as bash arrays cannot be exported. (If you try, you just export the first element, I believe.)
-
-`env` could be preprocessed and `toString` applied to lists of strings.
+I have purposefully avoided that, I'd prefer keeping env.* vars consistently scalar types. If necessary people can themselves build lists and `toString` it before passing it to the `env` attrs. They then should be aware that there is no special handling of arg splitting etc in `env`.
