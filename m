@@ -1,85 +1,103 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] pythonPackages.matplotlib: remove outdated checkPhase
-Date: Sun, 05 Apr 2020 15:40:35 +0000
-Message-ID: <84362.patch.fb86cddef2f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] pythonPackages.matplotlib: provide setup.cfg from a file instead of a patch
+Date: Sun, 05 Apr 2020 15:40:36 +0000
+Message-ID: <84362.patch.64394209de32@nixpkgs.nixlore.dev>
 In-Reply-To: <84362@nixpkgs.nixlore.dev>
 References: <84362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84362/commits/fb86cddef2f0650172f280dab12a52388f04ade9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84362/commits/64394209de329ddd04770b5caba727d8207e4f53
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downloading the baseline_images is not a real issue, building against
-older freetype (local_freetype = True) is, perhaps, not what we
-want. The good news is that the tests would pass (tested on 3.2.1) if
-we were to enable them:
-
-========== 6684 passed, 1332 skipped, 10 xfailed in 228.64s (0:03:48) ==========
 ---
- .../development/python-modules/matplotlib/2.nix | 17 ++---------------
- .../python-modules/matplotlib/default.nix       | 17 ++---------------
- 2 files changed, 4 insertions(+), 30 deletions(-)
+ .../python-modules/matplotlib/2.nix           | 23 +++++++++++--------
+ .../matplotlib/basedirlist.patch              |  8 -------
+ .../python-modules/matplotlib/default.nix     |  6 +++--
+ .../python-modules/matplotlib/setup.cfg       |  2 ++
+ 4 files changed, 19 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/matplotlib/basedirlist.patch
+ create mode 100644 pkgs/development/python-modules/matplotlib/setup.cfg
 
 diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
-index 4bcddb339040..35e6a5ea3b49 100644
+index 35e6a5ea3b49..dd25860795ba 100644
 --- a/pkgs/development/python-modules/matplotlib/2.nix
 +++ b/pkgs/development/python-modules/matplotlib/2.nix
-@@ -70,23 +70,10 @@ buildPythonPackage rec {
-     stdenv.lib.optionalString enableTk
-       "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
+@@ -28,6 +28,15 @@ buildPythonPackage rec {
+     sha256 = "7355bf757ecacd5f0ac9dd9523c8e1a1103faadf8d33c22664178e17533f8ce5";
+   };
  
--  checkPhase = ''
--    ${python.interpreter} tests.py
--  '';
--
--  # Test data is not included in the distribution (the `tests` folder
--  # is missing)
-+  # Matplotlib needs to be built against a specific version of freetype in
-+  # order for all of the tests to pass.
-   doCheck = false;
++  patches = [
++    # https://github.com/matplotlib/matplotlib/pull/12478
++    (fetchpatch {
++      name = "numpy-1.16-compat.patch";
++      url = "https://github.com/matplotlib/matplotlib/commit/2980184d092382a40ab21f95b79582ffae6e19d6.patch";
++      sha256 = "1c0wj28zy8s5h6qiavx9zzbhlmhjwpzbc3fyyw9039mbnqk0spg2";
++    })
++  ];
++
+   XDG_RUNTIME_DIR = "/tmp";
  
--  prePatch = ''
--    # Failing test: ERROR: matplotlib.tests.test_style.test_use_url
--    sed -i 's/test_use_url/fails/' lib/matplotlib/tests/test_style.py
--    # Failing test: ERROR: test suite for <class 'matplotlib.sphinxext.tests.test_tinypages.TestTinyPages'>
--    sed -i 's/TestTinyPages/fails/' lib/matplotlib/sphinxext/tests/test_tinypages.py
--    # Transient errors
--    sed -i 's/test_invisible_Line_rendering/noop/' lib/matplotlib/tests/test_lines.py
--  '';
+   nativeBuildInputs = [ pkgconfig ];
+@@ -45,16 +54,10 @@ buildPythonPackage rec {
+     ++ stdenv.lib.optionals enableQt [ pyqt4 ]
+     ++ stdenv.lib.optionals python.isPy2 [ functools32 subprocess32 ];
+ 
+-  patches = [
+-    ./basedirlist.patch
 -
-   meta = with stdenv.lib; {
-     description = "Python plotting library, making publication quality plots";
-     homepage    = "https://matplotlib.org/";
+-    # https://github.com/matplotlib/matplotlib/pull/12478
+-    (fetchpatch {
+-      name = "numpy-1.16-compat.patch";
+-      url = "https://github.com/matplotlib/matplotlib/commit/2980184d092382a40ab21f95b79582ffae6e19d6.patch";
+-      sha256 = "1c0wj28zy8s5h6qiavx9zzbhlmhjwpzbc3fyyw9039mbnqk0spg2";
+-    })
+-  ];
++  setup_cfg = ./setup.cfg;
++  preBuild = ''
++    cp "$setup_cfg" ./setup.cfg
++  '';
+ 
+   # Matplotlib tries to find Tcl/Tk by opening a Tk window and asking the
+   # corresponding interpreter object for its library paths. This fails if
+diff --git a/pkgs/development/python-modules/matplotlib/basedirlist.patch b/pkgs/development/python-modules/matplotlib/basedirlist.patch
+deleted file mode 100644
+index 0a84a05bbaea..000000000000
+--- a/pkgs/development/python-modules/matplotlib/basedirlist.patch
++++ /dev/null
+@@ -1,8 +0,0 @@
+-diff --git a/setup.cfg b/setup.cfg
+-new file mode 100644
+-index 0000000..6f81985
+---- /dev/null
+-+++ b/setup.cfg
+-@@ -0,0 +1,2 @@
+-+[directories]
+-+basedirlist = .
 diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 818d0be534b1..67a29eadcc2e 100644
+index 67a29eadcc2e..76c54dd01d55 100644
 --- a/pkgs/development/python-modules/matplotlib/default.nix
 +++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -61,23 +61,10 @@ buildPythonPackage rec {
-     stdenv.lib.optionalString enableTk
-       "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
+@@ -44,8 +44,10 @@ buildPythonPackage rec {
+     ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
+     ++ stdenv.lib.optionals enableQt [ pyqt5 ];
  
--  checkPhase = ''
--    ${python.interpreter} tests.py
--  '';
--
--  # Test data is not included in the distribution (the `tests` folder
--  # is missing)
-+  # Matplotlib needs to be built against a specific version of freetype in
-+  # order for all of the tests to pass.
-   doCheck = false;
+-  patches =
+-    [ ./basedirlist.patch ];
++  setup_cfg = ./setup.cfg;
++  preBuild = ''
++    cp "$setup_cfg" ./setup.cfg
++  '';
  
--  prePatch = ''
--    # Failing test: ERROR: matplotlib.tests.test_style.test_use_url
--    sed -i 's/test_use_url/fails/' lib/matplotlib/tests/test_style.py
--    # Failing test: ERROR: test suite for <class 'matplotlib.sphinxext.tests.test_tinypages.TestTinyPages'>
--    sed -i 's/TestTinyPages/fails/' lib/matplotlib/sphinxext/tests/test_tinypages.py
--    # Transient errors
--    sed -i 's/test_invisible_Line_rendering/noop/' lib/matplotlib/tests/test_lines.py
--  '';
--
-   meta = with stdenv.lib; {
-     description = "Python plotting library, making publication quality plots";
-     homepage    = "https://matplotlib.org/";
+   # Matplotlib tries to find Tcl/Tk by opening a Tk window and asking the
+   # corresponding interpreter object for its library paths. This fails if
+diff --git a/pkgs/development/python-modules/matplotlib/setup.cfg b/pkgs/development/python-modules/matplotlib/setup.cfg
+new file mode 100644
+index 000000000000..6f81985efa44
+--- /dev/null
++++ b/pkgs/development/python-modules/matplotlib/setup.cfg
+@@ -0,0 +1,2 @@
++[directories]
++basedirlist = .
