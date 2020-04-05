@@ -1,27 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt5: 5.12.7 -> 5.14.2
-Date: Sun, 05 Apr 2020 01:20:41 +0000
-Message-ID: <84232.rc403618251@nixpkgs.nixlore.dev>
-In-Reply-To: <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
-References: <84232@nixpkgs.nixlore.dev> <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 01:23:29 +0000
+Message-ID: <84232.rc403619347@nixpkgs.nixlore.dev>
+In-Reply-To: <84232.patch.d90cae7fd48f@nixpkgs.nixlore.dev>
+References: <84232@nixpkgs.nixlore.dev> <84232.patch.d90cae7fd48f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403618251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403619347
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
-> @@ -0,0 +1,174 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14053,9 +14053,26 @@ in
 > [...]
+> +      inherit gtk3;
+> +      inherit (gst_all_1) gstreamer gst-plugins-base;
+> +      inherit llvmPackages_5;
+> +    });
 > +
-> +  mirror = "https://download.qt.io";
-> +  srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; } // {
-> +    # Community port of the now unmaintained upstream qtwebkit.
-> +    qtwebkit = {
-> +      src = fetchFromGitHub {
-> +        owner = "annulen";
-> +        repo = "webkit";
+> +  libsForQt514 = recurseIntoAttrs (lib.makeScope qt514.newScope mkLibsForQt5);
+> +
+>    # TODO bump to 5.12 on darwin once it's not broken
 
-Appears to redirect to https://github.com/qtwebkit/qtwebkit now. Maybe this should be updated?
+Has this `TODO` been addressed?
