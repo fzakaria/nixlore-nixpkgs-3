@@ -1,25 +1,27 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
-Date: Sun, 05 Apr 2020 14:47:14 +0000
-Message-ID: <83909.c609427598@nixpkgs.nixlore.dev>
-In-Reply-To: <83909@nixpkgs.nixlore.dev>
-References: <83909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Sun, 05 Apr 2020 14:59:16 +0000
+Message-ID: <83896.rc403713399@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc403502861@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc403502861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-609427598
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403713399
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed 23 packages this morning. That's more like it!
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -6,27 +6,27 @@ let
+> [...]
+> -  phpPackages = pkgs.php73Packages;
+> +  phpPackage = pkgs.php74.buildEnv {
+> +    exts = pp: with pp; [
+> +      bcmath calendar curl exif ftp filter gd gettext gmp intl json ldap
+> +      mysqlnd opcache openssl pcntl pdo pdo_mysql pdo_odbc pdo_pgsql
+> +      pdo_sqlite pgsql readline session soap sodium sqlite3 zip zlib mbstring
+> +      posix ctype dom simplexml xmlreader xmlwriter
+> +      apcu redis memcached imagick
 
-3 due to a removed patches
-4 due to updating adjacent metadata
-8 generated files updated (generated with bareURLs)
-3 files removed entirely
-3 due to marking package as broken or partially broken
-1 due to the URL directly changing
-1 due to whitespace differences (indenting fixed)
-
-Additionally, 5 pkgs that were either just added or previously correct had bare URLs introduced, they were also fixed.
+I've added an `enabledExtensions` attribute and documentation about its use. I think this should be passed as an additional argument to `withExtensions` and `buildEnv.extensions`, optimally, but that would need much more work and this should suffice for now.
