@@ -1,27 +1,15 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] junicode: update to 1.002 and correct license
-Date: Sat, 04 Apr 2020 16:23:31 +0000
-Message-ID: <82044.rc403487999@nixpkgs.nixlore.dev>
-In-Reply-To: <82044.rc403470739@nixpkgs.nixlore.dev>
-References: <82044@nixpkgs.nixlore.dev> <82044.rc403470739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.5.1 -> 3.5.2
+Date: Sun, 05 Apr 2020 11:50:31 +0000
+Message-ID: <81729.merged.1586087431@nixpkgs.nixlore.dev>
+In-Reply-To: <81729@nixpkgs.nixlore.dev>
+References: <81729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82044#discussion_r403487999
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81729
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3169,6 +3169,12 @@
-> [...]
->      name = "Ivan Kozik";
->    };
-> +  ivan-timokhin = {
-> +    email = "nixpkgs@ivan.timokhin.name";
-> +    name = "Ivan Timokhin";
-> +    github = "ivan-timokhin";
-> +    githubId = 9802104;
-> +  };
-
-Like this?
+Merged into staging as d7e7130f64138f6382fd648398547bff12091642.
