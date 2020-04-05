@@ -1,16 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests: add check mariadb galera cluster
-Date: Sun, 05 Apr 2020 19:05:17 +0000
-Message-ID: <84136.c609465968@nixpkgs.nixlore.dev>
-In-Reply-To: <84136@nixpkgs.nixlore.dev>
-References: <84136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: fix https://hydra.nixos.org/build/116132269
+Date: Sun, 05 Apr 2020 19:07:52 +0000
+Message-ID: <84369.merged.1586113672@nixpkgs.nixlore.dev>
+In-Reply-To: <84369@nixpkgs.nixlore.dev>
+References: <84369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84136#issuecomment-609465968
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84369
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test mariadb-galera-mariabackup
-@GrahamcOfBorg test mariadb-galera-rsync
+Merged into master as be353eb83abea8145cc30d898cabecbc8928e238.
