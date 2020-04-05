@@ -1,52 +1,106 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] lepton: enable on darwin
-Date: Sun, 05 Apr 2020 10:18:52 +0000
-Message-ID: <84332.patch.06fe4b25284f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mame: add darwin support
+Date: Sun, 05 Apr 2020 10:18:53 +0000
+Message-ID: <84332.patch.8876e5edb886@nixpkgs.nixlore.dev>
 In-Reply-To: <84332@nixpkgs.nixlore.dev>
 References: <84332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84332/commits/06fe4b25284f00ae2e8eaf606fcbf7ec243704eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84332/commits/8876e5edb886fbbdfc727cf3fc0fb60ffbc670cf
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 310b108efa5f7192bee0571c5641c5d1a46c7523)
+(cherry picked from commit 39921bd43ba6ccd273f4337098b71eb851e9c77d)
 ---
- pkgs/tools/graphics/lepton/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/misc/emulators/mame/default.nix | 28 +++++++++++++++++++++-------
+ pkgs/top-level/all-packages.nix      |  4 +++-
+ 2 files changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/graphics/lepton/default.nix b/pkgs/tools/graphics/lepton/default.nix
-index 0b6c12639423..2a4f8a310ada 100644
---- a/pkgs/tools/graphics/lepton/default.nix
-+++ b/pkgs/tools/graphics/lepton/default.nix
-@@ -1,24 +1,24 @@
- { stdenv, fetchFromGitHub, cmake, git, glibc }:
+diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
+index 3c205a703759..b1881f2f12c4 100644
+--- a/pkgs/misc/emulators/mame/default.nix
++++ b/pkgs/misc/emulators/mame/default.nix
+@@ -1,14 +1,17 @@
+ { stdenv, mkDerivation, fetchFromGitHub, makeDesktopItem, makeWrapper
+ , python, pkgconfig, SDL2, SDL2_ttf, alsaLib, which, qtbase, libXinerama
++, libpcap, CoreAudioKit, ForceFeedback
+ , installShellFiles }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   version = "1.2.1";
-   pname = "lepton";
++with stdenv;
++
+ let
+   majorVersion = "0";
+   minorVersion = "217";
  
-   src = fetchFromGitHub {
-     repo = "lepton";
-     owner = "dropbox";
--    rev = "c378cbfa2daaa99e8828be7395013f94cedb1bcc";
-+    rev = version;
-     sha256 = "1f2vyp0crj4yw27bs53vykf2fqk4w57gv3lh9dp89dh3y7wwh1ba";
+   desktopItem = makeDesktopItem {
+     name = "MAME";
+-    exec = "mame${stdenv.lib.optionalString stdenv.is64bit "64"}";
++    exec = "mame${lib.optionalString stdenv.is64bit "64"}";
+     desktopName = "MAME";
+     genericName = "MAME is a multi-purpose emulation framework";
+     categories = "System;Emulator;";
+@@ -27,13 +30,22 @@ in mkDerivation {
    };
  
-   nativeBuildInputs = [ cmake git ];
--  buildInputs = [ glibc.static ];
-+  buildInputs = stdenv.lib.optionals stdenv.isLinux [ glibc.static ];
+   hardeningDisable = [ "fortify" ];
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" ];
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=maybe-uninitialized" "-Wno-error=missing-braces" ];
  
-   meta = with stdenv.lib; {
-     homepage = https://github.com/dropbox/lepton;
-     description = "A tool to losslessly compress JPEGs";
-     license = licenses.asl20;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-     maintainers = with maintainers; [ artemist ];
+-  makeFlags = [ "TOOLS=1" ];
++  makeFlags = [
++    "TOOLS=1"
++    "USE_LIBSDL=1"
++  ]
++  ++ lib.optionals stdenv.cc.isClang [ "CC=clang" "CXX=clang++" ]
++  ;
+ 
+   dontWrapQtApps = true;
+ 
+-  buildInputs = [ SDL2 SDL2_ttf alsaLib qtbase libXinerama ];
++  buildInputs =
++    [ SDL2 SDL2_ttf qtbase libXinerama ]
++    ++ lib.optional stdenv.isLinux alsaLib
++    ++ lib.optionals stdenv.isDarwin [ libpcap CoreAudioKit ForceFeedback ]
++    ;
+   nativeBuildInputs = [ python pkgconfig which makeWrapper installShellFiles ];
+ 
+   # by default MAME assumes that paths with stock resources
+@@ -58,16 +70,18 @@ in mkDerivation {
+     installManPage ${dest}/docs/man/*.1 ${dest}/docs/man/*.6
+ 
+     mv artwork plugins samples ${dest}
+-
++  '' + lib.optionalString stdenv.isLinux ''
+     mkdir -p $out/share
+     ln -s ${desktopItem}/share/applications $out/share
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Is a multi-purpose emulation framework";
+     homepage = https://www.mamedev.org/;
+     license = with licenses; [ bsd3 gpl2Plus ];
+-    platforms = [ "x86_64-linux" "i686-linux" ];
++    platforms = platforms.unix;
++    # makefile needs fixes for install target
++    badPlatforms = [ "aarch64-linux" ];
+     maintainers = with maintainers; [ gnidorah ];
    };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99ab527f3bfa..5ae6de7e07f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24971,7 +24971,9 @@ in
+     icu = icu58;
+   };
+ 
+-  mame = libsForQt5.callPackage ../misc/emulators/mame { };
++  mame = libsForQt5.callPackage ../misc/emulators/mame {
++    inherit (darwin.apple_sdk.frameworks) CoreAudioKit ForceFeedback;
++  };
+ 
+   martyr = callPackage ../development/libraries/martyr { };
+ 
