@@ -1,33 +1,42 @@
-From: "mpolden" <mpolden@users.noreply.github.com>
+From: "Martin Polden" <mpolden@mpolden.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boringtun: 0.2.0 -> 0.3.0
-Date: Sun, 05 Apr 2020 17:52:57 +0000
-Message-ID: <84373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boringtun: 0.2.0 -> 0.3.0
+Date: Sun, 05 Apr 2020 17:52:58 +0000
+Message-ID: <84373.patch.bb62957091f6@nixpkgs.nixlore.dev>
+In-Reply-To: <84373@nixpkgs.nixlore.dev>
+References: <84373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84373/commits/bb62957091f627900ce47f8c92c51dba8c0ae484
 X-GitHub-Login: mpolden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Debian 10.3)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @marsam @xrelkd
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84373
-base-commit: 35c0d9da9bff6aa4943da61391c99443a0ae9d7b
+ pkgs/tools/networking/boringtun/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/boringtun/default.nix b/pkgs/tools/networking/boringtun/default.nix
+index 59654501a396..244d63543668 100644
+--- a/pkgs/tools/networking/boringtun/default.nix
++++ b/pkgs/tools/networking/boringtun/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "boringtun";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1mijy51hd8c4as9g4ivpfxismc9m5m3nhibfvclh3wrlcmp1ha9c";
++    sha256 = "0b57c7z87xwrirmq9aa9jswqyj5bavkifmq7a9hgfphcmwcskmdb";
+   };
+ 
+-  cargoSha256 = "1kbbkbrfjff4yicwanydmcjr2av6s6wrsgafpvbh255vvkd7mr6x";
++  cargoSha256 = "0bms93xg75b23ls2hb8dv26y4al4nr67pqcm57rp9d4rbsfafg8c";
+ 
+   buildInputs = stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+ 
