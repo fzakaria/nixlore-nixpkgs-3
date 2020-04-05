@@ -1,28 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Icecream support
-Date: Sun, 05 Apr 2020 09:08:47 +0000
-Message-ID: <84324.rc403672298@nixpkgs.nixlore.dev>
-In-Reply-To: <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
-References: <84324@nixpkgs.nixlore.dev> <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
+Subject: Feature request: additional dictionaries for wps-office
+Date: Sun, 05 Apr 2020 09:08:56 +0000
+Message-ID: <84327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324#discussion_r403672298
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84327
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
-> @@ -0,0 +1,165 @@
-> [...]
-> +        '';
-> +      };
-> +
-> +      baseDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/tmp/icecc-daemon";
-> +        description = ''
-> +          Maximum size in Megabytes of cache used to store compile environments of compile clients.
+**Describe the bug**
+This isn't a bug report, but I can't seen an option to file a feature request and that is what this is. I want WPS Office to have additional dictionaries available, and there is a way to achieve this. This [repository directory](https://github.com/wps-community/wps_community_website/tree/master/root/download/dicts) has zip archives, that if decompressed and their contents placed in $out/usr/lib/office6/dicts/spellcheck, should add these dictionaries to WPS Office. The AUR has a package that does this for the UK English dictionary (en-GB.zip) and it works perfectly. I'm afraid I don't know how to do this for nixpkgs myself, I don't really know enough about Nix packaging to do this.
 
-It does not look like the right description.
-Does this path really need to be customizable ? For example I expect the command will break if this contains spaces.
+@Ninlives: pinging you as this is your package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84327
