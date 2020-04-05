@@ -1,19 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.persistent-postgresql: don't check
-Date: Sun, 05 Apr 2020 01:14:33 +0000
-Message-ID: <84272.c609112860@nixpkgs.nixlore.dev>
-In-Reply-To: <84272@nixpkgs.nixlore.dev>
-References: <84272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] qt5: 5.12.7 -> 5.14.2
+Date: Sun, 05 Apr 2020 01:20:41 +0000
+Message-ID: <84232.rc403618251@nixpkgs.nixlore.dev>
+In-Reply-To: <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
+References: <84232@nixpkgs.nixlore.dev> <84232.patch.2b2de30bfcf5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84272#issuecomment-609112860
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403618251
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turboMaCk persistent-postgresql is marked broken.  Can you mark it unbroken?
+> diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+> @@ -0,0 +1,174 @@
+> [...]
+> +
+> +  mirror = "https://download.qt.io";
+> +  srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; } // {
+> +    # Community port of the now unmaintained upstream qtwebkit.
+> +    qtwebkit = {
+> +      src = fetchFromGitHub {
+> +        owner = "annulen";
+> +        repo = "webkit";
 
-https://discourse.nixos.org/t/video-tutorial-how-to-fix-broken-haskell-packages-in-nix/3968
-
-This appears to build though, so it is fine to merge in after being marked unbroken.
+Appears to redirect to https://github.com/qtwebkit/qtwebkit now. Maybe this should be updated?
