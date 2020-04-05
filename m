@@ -1,48 +1,47 @@
 From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] icecream: init at 2020-04-15
-Date: Sun, 05 Apr 2020 08:45:31 +0000
-Message-ID: <84324.patch.842ad7258a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] icemon: init at v3.3
+Date: Sun, 05 Apr 2020 08:45:32 +0000
+Message-ID: <84324.patch.e50baf22df4c@nixpkgs.nixlore.dev>
 In-Reply-To: <84324@nixpkgs.nixlore.dev>
 References: <84324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324/commits/842ad7258a133aa1b9f5ac0d23b8c7752143cd28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324/commits/e50baf22df4cd61b78f2231c7c8cec8b2c6a0071
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/icecream/default.nix | 25 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/servers/icecream/default.nix
+ .../networking/icemon/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/networking/icemon/default.nix
 
-diff --git a/pkgs/servers/icecream/default.nix b/pkgs/servers/icecream/default.nix
+diff --git a/pkgs/applications/networking/icemon/default.nix b/pkgs/applications/networking/icemon/default.nix
 new file mode 100644
-index 000000000000..1800700b0408
+index 000000000000..b757445eb087
 --- /dev/null
-+++ b/pkgs/servers/icecream/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, docbook2x, libarchive, libcap_ng, lzo, zstd, docbook_xml_dtd_45 }:
++++ b/pkgs/applications/networking/icemon/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, mkDerivation, qtbase, cmake, extra-cmake-modules, icecream, libcap_ng, lzo, zstd, libarchive, wrapQtAppsHook }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "icecream";
-+  version = "2020-04-15";
++mkDerivation rec {
++  pname = "icemon";
++  version = "3.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "icecc";
 +    repo = pname;
-+    rev = "c370c4d701d05e1872d44d1c1642a774a7f25807";
-+    sha256 = "0ld2ihd39irlk4wshpbw7inmgyl3x0gbkgsy10izcm1wwfc0x2ac";
++    rev = "v${version}";
++    sha256 = "09jnipr67dhawbxfn69yh7mmjrkylgiqmd0gmc2limd3z15d7pgc";
 +  };
-+  enableParallelBuilding = true;
 +
-+  nativeBuildInputs = [ autoreconfHook docbook2x ];
-+  buildInputs = [ libarchive libcap_ng lzo zstd docbook_xml_dtd_45 ];
++  nativeBuildInputs = [ cmake extra-cmake-modules wrapQtAppsHook ];
++  buildInputs = [ icecream qtbase libcap_ng lzo zstd libarchive ];
 +
-+  meta = with stdenv.lib; {
-+    description = "Distributed compiler with a central scheduler to share build load";
++  meta = with lib; {
++    description = "Icecream GUI Monitor";
 +    inherit (src.meta) homepage;
 +    license = licenses.gpl2;
 +    maintainers = with maintainers; [ emantor ];
@@ -50,15 +49,15 @@ index 000000000000..1800700b0408
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c74f2249fc89..df74d5aa9bac 100644
+index df74d5aa9bac..7bf165fc6153 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16574,6 +16574,8 @@ in
+@@ -4536,6 +4536,8 @@ in
  
-   hydron = callPackage ../servers/hydron { };
+   icecast = callPackage ../servers/icecast { };
  
-+  icecream = callPackage ../servers/icecream { };
++  icemon = libsForQt5.callPackage ../applications/networking/icemon { };
 +
-   icingaweb2 = callPackage ../servers/icingaweb2 { };
-   icingaweb2Modules = {
-     theme-april = callPackage ../servers/icingaweb2/theme-april { };
+   icepeak = haskell.lib.justStaticExecutables haskellPackages.icepeak;
+ 
+   iceshelf = callPackage ../tools/backup/iceshelf { };
