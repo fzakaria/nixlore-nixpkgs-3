@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] distgen: 1.4 -> 1.5
-Date: Sun, 05 Apr 2020 12:00:33 +0000
-Message-ID: <84342.patch.e6249ab727de@nixpkgs.nixlore.dev>
-In-Reply-To: <84342@nixpkgs.nixlore.dev>
-References: <84342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Linux 5.6 compatibility
+Date: Sun, 05 Apr 2020 12:00:40 +0000
+Message-ID: <84303.rc403691793@nixpkgs.nixlore.dev>
+In-Reply-To: <84303.patch.3b3654729f56@nixpkgs.nixlore.dev>
+References: <84303@nixpkgs.nixlore.dev> <84303.patch.3b3654729f56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84342/commits/e6249ab727de3d0dcd1947efd0787ddb15eff1fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84303#discussion_r403691793
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/distgen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -170,28 +173,38 @@ let
+> [...]
+> +      # $ git checkout zfs-0.8.3
+> +      # $ git log --oneline --grep='Linux 5.6 compat' master
+> +      # (...cherry-pick, fix conflicts...)
+> +      # $ git format-patch -o ~/src/nixpkgs/pkgs/os-specific/linux/zfs zfs-0.8.3
+> +      ./0001-Linux-5.6-compat-struct-proc_ops.patch
+> +      ./0002-Linux-5.6-compat-timestamp_truncate.patch
+> +      ./0003-Linux-5.6-compat-ktime_get_raw_ts64.patch
+> +      ./0004-Linux-5.6-compat-time_t.patch
 
-diff --git a/pkgs/development/tools/distgen/default.nix b/pkgs/development/tools/distgen/default.nix
-index 7db4db246891..dbf00ea8e05e 100644
---- a/pkgs/development/tools/distgen/default.nix
-+++ b/pkgs/development/tools/distgen/default.nix
-@@ -2,11 +2,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "distgen";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = python3.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "13k940xgpci754gmmnhz3j5rfvlg9hdh21j4yjh8dlr6g88qjc1x";
-+    sha256 = "08f9rw5irgv0gw7jizk5f9csn0yhrdnb84k40px1zbypsylvr5c5";
-   };
- 
-   checkInputs = with python3.pkgs; [
+Any chance any of these can be pulled using `fetchpatch`?
