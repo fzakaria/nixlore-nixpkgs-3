@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 6.2.4 -> 6.3.2
-Date: Sun, 05 Apr 2020 18:25:45 +0000
-Message-ID: <84376.patch.492599e06260@nixpkgs.nixlore.dev>
-In-Reply-To: <84376@nixpkgs.nixlore.dev>
-References: <84376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
+Date: Sun, 05 Apr 2020 18:32:47 +0000
+Message-ID: <84163.rc403739965@nixpkgs.nixlore.dev>
+In-Reply-To: <84163.rc403690302@nixpkgs.nixlore.dev>
+References: <84163@nixpkgs.nixlore.dev> <84163.rc403690302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84376/commits/492599e062609390e81d015889e7677dec224d50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163#discussion_r403739965
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -22,10 +22,12 @@ rec {
+> [...]
+> -      settingsSha256 = "0vxhmirqzyav5ljf0f04yk0az48ir5v0817dq9z9kyqfdvnby93g";
+> -      persistencedSha256 = "0npjh7nashasydp8q6bbcp21w8fc1dycgjy50ics775hjnvm61qn";
+> +      version = "440.64";
+> +      sha256_64bit = "0xbm1dh95kz8h4d62pql2wmvw2gbgc7iif2bkixbnqijl4dryg71";
+> +      settingsSha256 = "1vdir8a8cky4kmipqsbyjhjn0aqbwgzsxq73hafikrp5n4nbclfh";
+> +      persistencedSha256 = "0lcnila7xyl5r87c88sq2fn5k6ylmdf1bk2wcvm6aw5x6pmnrkgi";
+> +
+> +      patches = [ ./patches/linux-version.patch ./patches/kernel-5.6.patch ];
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index 1498d179d22b..746d66c2dbe8 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, jre_headless, makeWrapper }:
-   let
--    version = "6.2.4";
-+    version = "6.3.2";
-   in
-     stdenv.mkDerivation {
-       pname = "flyway";
-       inherit version;
-       src = fetchurl {
-         url = "https://repo1.maven.org/maven2/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--        sha256 = "1ng4ygd44hl63amjaizldsngn72jfz5pqw7wgr1vyvdxdzjfcnwm";
-+        sha256 = "1av1q7znphpsi1iz4dbh0fgh3jsx9prz980b25yk5r89h518s76q";
-       };
-       nativeBuildInputs = [ makeWrapper ];
-       dontBuild = true;
+I believe you'd need to `sed s/kernel-dkms/kernel/` these if you're downloading them from the source.
