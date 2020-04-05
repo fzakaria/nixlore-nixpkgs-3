@@ -1,19 +1,33 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: additional dictionaries for wps-office
-Date: Sun, 05 Apr 2020 09:08:56 +0000
-Message-ID: <84327@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coq=5F8=5F11:_8.11.0_=E2=86=92_8.11.1?=
+Date: Sun, 05 Apr 2020 09:09:15 +0000
+Message-ID: <84328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84327
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84328
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-This isn't a bug report, but I can't seen an option to file a feature request and that is what this is. I want WPS Office to have additional dictionaries available, and there is a way to achieve this. This [repository directory](https://github.com/wps-community/wps_community_website/tree/master/root/download/dicts) has zip archives, that if decompressed and their contents placed in $out/usr/lib/office6/dicts/spellcheck, should add these dictionaries to WPS Office. The AUR has a package that does this for the UK English dictionary (en-GB.zip) and it works perfectly. I'm afraid I don't know how to do this for nixpkgs myself, I don't really know enough about Nix packaging to do this.
+###### Motivation for this change
 
-@Ninlives: pinging you as this is your package.
+Support for OCaml 4.10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84327
+GitHub: https://github.com/NixOS/nixpkgs/pull/84328
+base-commit: b70907b9b6677f7ec8c54c159b3471634a628f48
