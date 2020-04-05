@@ -1,27 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.matplotlib: 3.1.3 -> 3.2.1, and various cleanups
-Date: Sun, 05 Apr 2020 16:28:42 +0000
-Message-ID: <84362.rc403724968@nixpkgs.nixlore.dev>
-In-Reply-To: <84362.patch.fb4271507b72@nixpkgs.nixlore.dev>
-References: <84362@nixpkgs.nixlore.dev> <84362.patch.fb4271507b72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: add dep on perlPackages.CatalystPluginSmartURI
+Date: Sun, 05 Apr 2020 16:29:49 +0000
+Message-ID: <84296.r387836290@nixpkgs.nixlore.dev>
+In-Reply-To: <84296@nixpkgs.nixlore.dev>
+References: <84296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84362#discussion_r403724968
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84296#pullrequestreview-387836290
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -20,36 +19,35 @@ assert enableTk -> (tcl != null)
-> [...]
-> -    ++ stdenv.lib.optional (pythonOlder "3.3") backports_functools_lru_cache
->      ++ stdenv.lib.optionals enableGtk3 [ cairo pycairo gtk3 gobject-introspection pygobject3 ]
->      ++ stdenv.lib.optionals enableTk [ tcl tk tkinter libX11 ]
->      ++ stdenv.lib.optionals enableQt [ pyqt5 ];
->  
-> -  patches =
-> -    [ ./basedirlist.patch ];
-> +  setup_cfg = ./setup.cfg;
+Approved.
 
-no need to create an environment variable, can just substitute it directly in `preBuild`
+Tests are passing locally :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
