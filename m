@@ -1,33 +1,61 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "Sebastien Bariteau" <numkem@numkem.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] AdGuardHome: init at 0.101.0
-Date: Sun, 05 Apr 2020 19:40:47 +0000
-Message-ID: <84386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] AdGuardHome: init at 0.101.0
+Date: Sun, 05 Apr 2020 19:40:48 +0000
+Message-ID: <84386.patch.1a3841fd8240@nixpkgs.nixlore.dev>
+In-Reply-To: <84386@nixpkgs.nixlore.dev>
+References: <84386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84386/commits/1a3841fd824083f57992c36c7daa7851a7909e5e
 X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package is missing. Built using the binary release from GitHub. While not ideal, I couldn't figure out how to build the app using `node2nix` and `stdenv` since this app has a Go backend but a JS frontend that needs to be built using `npm`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84386
-base-commit: eeb257f04df9ff55f0be4d8eba2a377005885a4d
+ pkgs/servers/adguardhome/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/adguardhome/default.nix
+
+diff --git a/pkgs/servers/adguardhome/default.nix b/pkgs/servers/adguardhome/default.nix
+new file mode 100644
+index 000000000000..54000a81b67d
+--- /dev/null
++++ b/pkgs/servers/adguardhome/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "adguardhome";
++  version = "0.101.0";
++
++  src = fetchurl {
++    url = "https://github.com/AdguardTeam/AdGuardHome/releases/download/v${version}/AdGuardHome_linux_amd64.tar.gz";
++    sha256 = "17k37hh04zhy5csl0p9g4hybfc403i38n754in1xrkzxi81r8dh5";
++  };
++
++  installPhase = ''
++    install -m755 -D ./AdGuardHome $out/bin/adguardhome
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/AdguardTeam/AdGuardHome";
++    description = "Network-wide ads & trackers blocking DNS server";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ numkem ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49ab4d06c106..de857990d709 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15347,6 +15347,8 @@ in
+     kerberos = libkrb5;
+   };
+ 
++  adguardhome = callPackage ../servers/adguardhome {};
++
+   apacheHttpd_2_4 = callPackage ../servers/http/apache-httpd/2.4.nix { };
+   apacheHttpd = pkgs.apacheHttpd_2_4;
+ 
