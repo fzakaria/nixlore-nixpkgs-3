@@ -1,19 +1,19 @@
-From: "scaredmushroom" <scaredmushroom@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: rebuild does not change adminpass
-Date: Sun, 05 Apr 2020 10:03:50 +0000
-Message-ID: <84256.c609391190@nixpkgs.nixlore.dev>
-In-Reply-To: <84256@nixpkgs.nixlore.dev>
-References: <84256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb: 4.0.12 -> 4.2.5
+Date: Sun, 05 Apr 2020 10:11:37 +0000
+Message-ID: <84320.c609392017@nixpkgs.nixlore.dev>
+In-Reply-To: <84320@nixpkgs.nixlore.dev>
+References: <84320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-609391190
-X-GitHub-Login: scaredmushroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84320#issuecomment-609392017
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be possible with occ. There is a specific command [occ user:resetpassword admin](https://docs.nextcloud.com/server/15/admin_manual/configuration_user/reset_admin_password.html)
- with the option to get the password from env.
-I'm willing to tinker around a bit and see if I could make some values idempotently change without messing around with nextclouds internal behavior. 
+> Why two Python 3 scons versions? I don't think we should do that. Have only one. I also suggest splitting the whole scons change into a separate PR.
 
-Should I open an issue for discussion for that or just publish the branch later?
+mongodb 4.2 seems to need a scons version that was built by a python3 interpreter. The current version seems to be built by python 2.7, see [https://github.com/NixOS/nixpkgs/blob/9ec439e009098b3132848c525a033a602f74faed/pkgs/development/tools/build-managers/scons/common.nix](url)
+
+I can split that into a separate PR, no problem.
