@@ -1,18 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.20.1-01 -> 3.22.0-02
-Date: Sun, 05 Apr 2020 00:28:04 +0000
-Message-ID: <83988.c609109124@nixpkgs.nixlore.dev>
-In-Reply-To: <83988@nixpkgs.nixlore.dev>
-References: <83988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] babashka: 0.0.71 -> 0.0.78
+Date: Sun, 05 Apr 2020 01:25:53 +0000
+Message-ID: <83776.c609113754@nixpkgs.nixlore.dev>
+In-Reply-To: <83776@nixpkgs.nixlore.dev>
+References: <83776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83988#issuecomment-609109124
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83776#issuecomment-609113754
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.03 in 92e20dc020992b0a50e09eddf9688cc5c72e461d.
-
-I'm however not sure about 19.09 since the version gap is important: `3.18.1-01` -> `3.22`.
-@Ma27 wdyt?
+"Superceded" by https://github.com/NixOS/nixpkgs/pull/84284
