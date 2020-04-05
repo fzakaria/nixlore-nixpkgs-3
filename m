@@ -1,63 +1,43 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/50] gnuradio.plugins.osmosdr: use appropriate src for gnuradio version
-Date: Sun, 05 Apr 2020 21:49:07 +0000
-Message-ID: <84401.patch.0970875d8ef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/50] gnuradio.plugins.osmosdr: expect wrapping in gnuradio's wrapper
+Date: Sun, 05 Apr 2020 21:49:08 +0000
+Message-ID: <84401.patch.d5c1fbed7962@nixpkgs.nixlore.dev>
 In-Reply-To: <84401@nixpkgs.nixlore.dev>
 References: <84401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/0970875d8ef12eacd055138d29f38eadc797088b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/d5c1fbed7962d2599ce59182c9ddade153c0a726
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/gnuradio/3.7.nix            |  3 +++
- .../applications/radio/gnuradio/plugins/osmosdr.nix | 13 +++++++++++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/gnuradio/plugins/osmosdr.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/applications/radio/gnuradio/3.7.nix b/pkgs/applications/radio/gnuradio/3.7.nix
-index 5945907afcf2..c130354ca17c 100644
---- a/pkgs/applications/radio/gnuradio/3.7.nix
-+++ b/pkgs/applications/radio/gnuradio/3.7.nix
-@@ -87,6 +87,9 @@ stdenv.mkDerivation rec {
-   passthru = {
-     inherit pythonEnvInputs;
-     inherit pythonEnv;
-+    # not sure if this is the best name for this property - but it's here to
-+    # signal plugins that they are compiling against 3.7
-+    branch = "3.7";
-   };
- 
- 
 diff --git a/pkgs/applications/radio/gnuradio/plugins/osmosdr.nix b/pkgs/applications/radio/gnuradio/plugins/osmosdr.nix
-index b38fe074ad2c..c0b904bf2783 100644
+index c0b904bf2783..f31f7ad0c13e 100644
 --- a/pkgs/applications/radio/gnuradio/plugins/osmosdr.nix
 +++ b/pkgs/applications/radio/gnuradio/plugins/osmosdr.nix
-@@ -18,14 +18,23 @@
+@@ -2,7 +2,6 @@
+ , fetchgit
+ , cmake
+ , pkgconfig
+-, makeWrapper
+ , boost
+ , pythonSupport ? true
+ , python
+@@ -60,12 +59,6 @@ stdenv.mkDerivation rec {
+     ]
+   ;
  
- assert pythonSupport -> python != null && swig != null;
+-  postInstall = ''
+-    for prog in "$out"/bin/*; do
+-        wrapProgram "$prog" --set PYTHONPATH $PYTHONPATH:$(toPythonPath "$out")
+-    done
+-  '';
+-
+   enableParallelBuilding = true;
  
-+let
-+  version = if gnuradio.branch == "3.7" then "0.1.5" else "0.2.0";
-+  src_hash = if gnuradio.branch == "3.7" then
-+   "0bf9bnc1c3c4yqqqgmg3nhygj6rcfmyk6pybi27f7461d2cw1drv"
-+  else # if gnuradio.branch == "3.8" then
-+   "1rdx7fa0xiq0qmgrrbby7z1bblmqhl9qh9jqpsznzxkx91f17ypd"
-+  ;
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "gr-osmosdr";
--  version = "0.1.5";
-+  inherit version;
- 
-   src = fetchgit {
-     url = "git://git.osmocom.org/gr-osmosdr";
-     rev = "v${version}";
--    sha256 = "0bf9bnc1c3c4yqqqgmg3nhygj6rcfmyk6pybi27f7461d2cw1drv";
-+    sha256 = src_hash;
-   };
- 
-   nativeBuildInputs = [
+   meta = with stdenv.lib; {
