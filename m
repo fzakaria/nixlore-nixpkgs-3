@@ -1,15 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hactool: init at 1.3.2
-Date: Sun, 05 Apr 2020 20:43:35 +0000
-Message-ID: <84390.closed.1586119415@nixpkgs.nixlore.dev>
-In-Reply-To: <84390@nixpkgs.nixlore.dev>
-References: <84390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.2.28 -> 7.2.29, 7.3.15 -> 7.3.16, 7.4.3 -> 7.4.4
+Date: Sun, 05 Apr 2020 20:46:11 +0000
+Message-ID: <84389.r387859232@nixpkgs.nixlore.dev>
+In-Reply-To: <84389@nixpkgs.nixlore.dev>
+References: <84389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84390
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84389#pullrequestreview-387859232
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Builds fine locally and seems fine :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
