@@ -1,31 +1,59 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sound-of-sorting: 2015-07-21 -> 2017-12-23
-Date: Sun, 05 Apr 2020 12:24:31 +0000
-Message-ID: <84345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sound-of-sorting: 2015-07-21 -> 2017-12-23
+Date: Sun, 05 Apr 2020 12:24:32 +0000
+Message-ID: <84345.patch.ab2a8350bcad@nixpkgs.nixlore.dev>
+In-Reply-To: <84345@nixpkgs.nixlore.dev>
+References: <84345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84345/commits/ab2a8350bcad1d270ce53a0aafb59c46b9b63ab3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84345
-base-commit: f5b4c91be54700a65ec45be0bc5f6942d93d4a0f
+ pkgs/misc/sound-of-sorting/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/misc/sound-of-sorting/default.nix b/pkgs/misc/sound-of-sorting/default.nix
+index 6b1c91d088ee..07e50c8379e5 100644
+--- a/pkgs/misc/sound-of-sorting/default.nix
++++ b/pkgs/misc/sound-of-sorting/default.nix
+@@ -1,26 +1,25 @@
+-{ stdenv, fetchgit
+-, SDL2, wxGTK }:
++{ stdenv, fetchFromGitHub, SDL2, wxGTK } :
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+ 
+   pname = "sound-of-sorting";
+-  version = "unstable-2015-07-21";
++  version = "2017-12-23";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/bingmann/sound-of-sorting.git";
+-    rev = "05db428c796a7006d63efdbe314f976e0aa881d6";
+-    sha256 = "0m2f1dym3hcar7784sjzkbf940b28r02ajhkjgyyw7715psifb8l";
+-    fetchSubmodules = true;
++  src = fetchFromGitHub {
++    owner = "bingmann";
++    repo = "sound-of-sorting";
++    rev = "5884a357af5775fb57d89eb028d4bf150760db75";
++    sha256 = "01bpzn38cwn9zlydzvnfz9k7mxdnjnvgnbcpx7i4al8fha7x9lw8";
+   };
+ 
+-  buildInputs = with stdenv.lib;
++  buildInputs = 
+   [ wxGTK SDL2 ];
+ 
+   preConfigure = ''
+     export SDL_CONFIG=${SDL2.dev}/bin/sdl2-config
+   '';
+ 
+-  meta = with stdenv.lib;{
++  meta = with stdenv.lib; {
+     description = "Audibilization and Visualization of Sorting Algorithms";
+     homepage = "http://panthema.net/2013/sound-of-sorting/";
+     license = with licenses; gpl3;
