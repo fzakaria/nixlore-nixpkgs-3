@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
-Date: Sun, 05 Apr 2020 19:29:27 +0000
-Message-ID: <84283.c609469520@nixpkgs.nixlore.dev>
-In-Reply-To: <84283@nixpkgs.nixlore.dev>
-References: <84283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "k3s: fix https://hydra.nixos.org/build/116132269"
+Date: Sun, 05 Apr 2020 19:29:36 +0000
+Message-ID: <84381.c609469539@nixpkgs.nixlore.dev>
+In-Reply-To: <84381@nixpkgs.nixlore.dev>
+References: <84381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609469520
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84381#issuecomment-609469539
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still a flaky failure? I've just compiled it from master (again) and it worked. I did one run on an AMD CPU and another on an Intel CPU... not sure if that is relevant (had some discussions with flokli about that).
+@ofborg eval
