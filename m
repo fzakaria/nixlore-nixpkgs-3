@@ -1,21 +1,27 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-camera: 1.0.5 -> 1.0.6
-Date: Sun, 05 Apr 2020 19:14:21 +0000
-Message-ID: <84351.r387851038@nixpkgs.nixlore.dev>
-In-Reply-To: <84351@nixpkgs.nixlore.dev>
-References: <84351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
+Date: Sun, 05 Apr 2020 19:21:56 +0000
+Message-ID: <84163.rc403745466@nixpkgs.nixlore.dev>
+In-Reply-To: <84163.rc403690302@nixpkgs.nixlore.dev>
+References: <84163@nixpkgs.nixlore.dev> <84163.rc403690302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84351#pullrequestreview-387851038
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163#discussion_r403745466
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -22,10 +22,12 @@ rec {
+> [...]
+> -      settingsSha256 = "0vxhmirqzyav5ljf0f04yk0az48ir5v0817dq9z9kyqfdvnby93g";
+> -      persistencedSha256 = "0npjh7nashasydp8q6bbcp21w8fc1dycgjy50ics775hjnvm61qn";
+> +      version = "440.64";
+> +      sha256_64bit = "0xbm1dh95kz8h4d62pql2wmvw2gbgc7iif2bkixbnqijl4dryg71";
+> +      settingsSha256 = "1vdir8a8cky4kmipqsbyjhjn0aqbwgzsxq73hafikrp5n4nbclfh";
+> +      persistencedSha256 = "0lcnila7xyl5r87c88sq2fn5k6ylmdf1bk2wcvm6aw5x6pmnrkgi";
+> +
+> +      patches = [ ./patches/linux-version.patch ./patches/kernel-5.6.patch ];
 
-i have tested every feature
-
-![2020-04-0521:10:35](https://user-images.githubusercontent.com/91113/78507786-66100080-7782-11ea-9add-4a5fe343895b.jpg)
-
-Reviewed-by: davidak <davidak@users.noreply.github.com>
+@arcnmx is correct, I had to massage the patches a bit.
