@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2,libxslt: fix pythonSupport=false override
-Date: Sun, 05 Apr 2020 03:31:28 +0000
-Message-ID: <83737.merged.1586057488@nixpkgs.nixlore.dev>
-In-Reply-To: <83737@nixpkgs.nixlore.dev>
-References: <83737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
+Date: Sun, 05 Apr 2020 03:46:01 +0000
+Message-ID: <83851.c609257866@nixpkgs.nixlore.dev>
+In-Reply-To: <83851@nixpkgs.nixlore.dev>
+References: <83851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83737
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851#issuecomment-609257866
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e163a369c7aff64dce900d0b492c07c53b8b4a14.
+It is possible with recursive nix, but I am unsure how to do it only using yarn, as cache it produces seems to be non-deterministic. Maybe I can just package binary for now, and later when we find better solution, can build from source.
