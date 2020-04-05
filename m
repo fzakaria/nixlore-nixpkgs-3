@@ -1,23 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mongodb: 4.0.12 -> 4.2.5
-Date: Sun, 05 Apr 2020 08:48:19 +0000
-Message-ID: <84320.rc403670015@nixpkgs.nixlore.dev>
-In-Reply-To: <84320.r387795311@nixpkgs.nixlore.dev>
-References: <84320@nixpkgs.nixlore.dev> <84320.r387795311@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 08:50:13 +0000
+Message-ID: <84320.r387795311@nixpkgs.nixlore.dev>
+In-Reply-To: <84320@nixpkgs.nixlore.dev>
+References: <84320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84320#discussion_r403670015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84320#pullrequestreview-387795311
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-> @@ -16,7 +16,7 @@ buildPythonPackage rec {
->  
->    # arch doesn't report frequency is the same way
->    # tests segfaults on darwin https://github.com/giampaolo/psutil/issues/1715
-> -  doCheck = stdenv.isDarwin || stdenv.isx86_64;
-> +  doCheck = if stdenv.isDarwin then false else stdenv.isx86_64;
+Changes requested.
 
-Why disable tests?
+Why two Python 3 scons versions? I don't think we should do that. Have only one. I also suggest splitting the whole scons change into a separate PR.
