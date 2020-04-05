@@ -1,24 +1,19 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A possible bug with setting flags for Haskell packages
-Date: Sun, 05 Apr 2020 10:59:55 +0000
-Message-ID: <84337.c609397923@nixpkgs.nixlore.dev>
-In-Reply-To: <84337@nixpkgs.nixlore.dev>
-References: <84337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb: 4.0.12 -> 4.2.5
+Date: Sun, 05 Apr 2020 11:06:16 +0000
+Message-ID: <84320.rc403685679@nixpkgs.nixlore.dev>
+In-Reply-To: <84320.rc403679559@nixpkgs.nixlore.dev>
+References: <84320@nixpkgs.nixlore.dev> <84320.rc403679559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84337#issuecomment-609397923
-X-GitHub-Login: mrkkrp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84320#discussion_r403685679
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like even if I edit the Cabal file to make the flag always enabled:
+> diff --git a/pkgs/development/tools/build-managers/scons3/setup-hook.sh b/pkgs/development/tools/build-managers/scons3/setup-hook.sh
+> @@ -0,0 +1,84 @@
+> +sconsBuildPhase() {
 
-```
-flag dev
-  description:        Turn on development settings.
-  manual:             True
-  default:            True
-```
-
-The build still succeeds. Maybe there is something wrong with `callCabal2nix`, maybe it ignores the flags somehow? For now I can't spend more time on this one, but that's a surprising behavior.
+yes.
