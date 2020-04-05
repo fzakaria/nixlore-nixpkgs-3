@@ -1,31 +1,61 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calibre: 4.12.0 -> 4.13.0
-Date: Sun, 05 Apr 2020 17:26:51 +0000
-Message-ID: <84370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [WIP] {help wanted} calibre: 4.12.0 -> 4.13.0
+Date: Sun, 05 Apr 2020 17:26:52 +0000
+Message-ID: <84370.patch.d811d6a0dcca@nixpkgs.nixlore.dev>
+In-Reply-To: <84370@nixpkgs.nixlore.dev>
+References: <84370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84370/commits/d811d6a0dcca49d24c12befc70b2e86e848b9106
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84370
-base-commit: 2da253a7ded5942283049b3a83388123adc27ab6
+ pkgs/applications/misc/calibre/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index afd602f60884..81fcc64de72e 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -16,7 +16,7 @@
+ , hyphen
+ , unrarSupport ? false
+ , chmlib
+-, python2Packages
++, python3Packages
+ , libusb1
+ , libmtp
+ , xdg_utils
+@@ -25,16 +25,15 @@
+ }:
+ 
+ let
+-  pypkgs = python2Packages;
+-
++  pypkgs = python3Packages;
+ in
+ mkDerivation rec {
+   pname = "calibre";
+-  version = "4.12.0";
++  version = "4.13.0";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "144vl5p0adcywcqaarrriq5zd8q5i934yfjg9himiq1vdp9vy4fi";
++    sha256 = "1xp1fvpdizk6g74diam4nd59s6fhcvp086y1brm6r9wy9zm7sn7r";
+   };
+ 
+   patches = [
+@@ -171,8 +170,7 @@ mkDerivation rec {
+     description = "Comprehensive e-book software";
+     homepage = "https://calibre-ebook.com";
+     license = with licenses; if unrarSupport then unfreeRedistributable else gpl3;
+-    maintainers = with maintainers; [ domenkozar pSub AndersonTorres ];
++    maintainers = with maintainers; [ domenkozar pSub ];
+     platforms = platforms.linux;
+-    inherit version;
+   };
+ }
