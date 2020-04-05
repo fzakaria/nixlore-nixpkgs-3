@@ -1,12 +1,12 @@
 From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sun, 05 Apr 2020 13:11:18 +0000
-Message-ID: <83896.rc403700023@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 13:29:08 +0000
+Message-ID: <83896.rc403702068@nixpkgs.nixlore.dev>
 In-Reply-To: <83896.rc401378257@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev> <83896.rc401378257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403700023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403702068
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > -
 
-Pthreads builds now for me on php72 and php73 but not php74. And it is archived by upstream: https://github.com/krakjoe/pthreads
-
-So it doesn't seem to be supported or updated anymore. So I'll drop that one for now unless you have a patch for it that works on all versions.
+Ok, added it as dccccab1e24 and marked it as broken for php74. Now it's back to how it was before :)
