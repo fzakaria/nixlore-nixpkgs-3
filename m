@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Sun, 05 Apr 2020 09:19:08 +0000
-Message-ID: <84043.c609385126@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Sun, 05 Apr 2020 09:36:29 +0000
+Message-ID: <83896.c609387667@nixpkgs.nixlore.dev>
+In-Reply-To: <83896@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-609385126
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-609387667
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, so far the most common impurity you get (on "desktop use", unless messing with things like `$LD_LIBRARY_PATH` yourself) comes from OpenGL, i.e. the `/run/opengl-driver*` path.  At least that's my limited perception.
+Since we have approval from several people that care about this ecosystem and addressed the concerns by people that care about similar ecosystems within nixpkgs I think we can call this good to merge as it is.
+
+So if nobody speaks up before 20:00 (CEST) today (that is in 8:25 from the time of this posting) unless someone speaks up before then or just merge it themself before that, I'll just merge it then :-)
