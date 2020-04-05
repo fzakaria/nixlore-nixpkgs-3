@@ -1,37 +1,53 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: 3.24.14 -> 3.24.17
-Date: Sun, 05 Apr 2020 17:01:35 +0000
-Message-ID: <84367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: 3.24.14 -> 3.24.17
+Date: Sun, 05 Apr 2020 17:01:36 +0000
+Message-ID: <84367.patch.7f76d8b9d497@nixpkgs.nixlore.dev>
+In-Reply-To: <84367@nixpkgs.nixlore.dev>
+References: <84367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84367/commits/7f76d8b9d4971e96cbe25e25cf04de0a314784cd
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hopefully fixes clipboard related crashes on wayland (I'm still seeing firefox/evince crash sometimes).
-
-news: https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.17/NEWS
-
-###### Things done
-
-Built on top of staging next.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84367
-base-commit: d7e7130f64138f6382fd648398547bff12091642
+ pkgs/development/libraries/gtk/3.x.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index ac5a944334e6..48b89c51772f 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -48,7 +48,7 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+-  version = "3.24.14";
++  version = "3.24.17";
+ 
+   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
+   outputBin = "dev";
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk+/${stdenv.lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "120yz5gxqbv7sgdbcy4i0b6ixm8jpjzialdrqs0gv15q7bwnjk8w";
++    sha256 = "1h5snvqz8f6zgwpmq7pblvfwj5dphfckj8bv7vdz1c0w49dja47j";
+   };
+ 
+   patches = [
+@@ -70,11 +70,7 @@ stdenv.mkDerivation rec {
+       url = "https://bug757142.bugzilla-attachments.gnome.org/attachment.cgi?id=344123";
+       sha256 = "0g6fhqcv8spfy3mfmxpyji93k8d4p4q4fz1v9a1c1cgcwkz41d7p";
+     })
+-    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/1528
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/3c28751dee115e969a58a733f2f19e71062b9d2d.patch";
+-      sha256 = "1rqrmymwd22dsiy7agjw13mcyic3by6020rxyaw7zslnmyzfiwc3";
+-    })
++
+     # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1002
+     ./patches/01-build-Fix-path-handling-in-pkgconfig.patch
+   ] ++ optionals stdenv.isDarwin [
