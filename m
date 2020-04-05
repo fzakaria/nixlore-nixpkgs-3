@@ -1,27 +1,25 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sun, 05 Apr 2020 14:24:31 +0000
-Message-ID: <83896.rc403708962@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401378257@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401378257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
+Date: Sun, 05 Apr 2020 14:47:14 +0000
+Message-ID: <83909.c609427598@nixpkgs.nixlore.dev>
+In-Reply-To: <83909@nixpkgs.nixlore.dev>
+References: <83909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403708962
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-609427598
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -592,41 +583,17 @@ let
-> [...]
-> -      repo = "pthreads";
-> -      rev = "4d1c2483ceb459ea4284db4eb06646d5715e7154";
-> -      sha256 = "07kdxypy0bgggrfav2h1ccbv67lllbvpa3s3zsaqci0gq4fyi830";
-> -    };
-> -
-> -    buildInputs = with pkgs; [ pcre2.dev ];
-> -  };
-> -
+Fixed 23 packages this morning. That's more like it!
 
-I propose to do this in a followup PR. No need to delay this PR any further :-)
+3 due to a removed patches
+4 due to updating adjacent metadata
+8 generated files updated (generated with bareURLs)
+3 files removed entirely
+3 due to marking package as broken or partially broken
+1 due to the URL directly changing
+1 due to whitespace differences (indenting fixed)
+
+Additionally, 5 pkgs that were either just added or previously correct had bare URLs introduced, they were also fixed.
