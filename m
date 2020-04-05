@@ -1,13 +1,13 @@
-From: "bhougland18" <bhougland18@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] windowchef: init at 0.5.0
-Date: Sun, 05 Apr 2020 03:20:05 +0000
-Message-ID: <84305.rc403642833@nixpkgs.nixlore.dev>
+Date: Sun, 05 Apr 2020 03:25:24 +0000
+Message-ID: <84305.rc403643195@nixpkgs.nixlore.dev>
 In-Reply-To: <84305.rc403641956@nixpkgs.nixlore.dev>
 References: <84305@nixpkgs.nixlore.dev> <84305.rc403641956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84305#discussion_r403642833
-X-GitHub-Login: bhougland18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84305#discussion_r403643195
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/tudurom/windowchef";
 > +    maintainers = with maintainers; [ bhougland18 ];
 
-Should I do a separate commit for the service module similar to https://github.com/NixOS/nixpkgs/blob/release-19.09/nixos/modules/services/x11/window-managers/spectrwm.nix
+If you want to add it a service for it, it should definitely be a separate commit, IMO.
