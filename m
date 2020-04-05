@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.28 -> 7.2.29, 7.3.15 -> 7.3.16, 7.4.3 -> 7.4.4
-Date: Sun, 05 Apr 2020 20:39:19 +0000
-Message-ID: <84389.c609478975@nixpkgs.nixlore.dev>
-In-Reply-To: <84389@nixpkgs.nixlore.dev>
-References: <84389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hactool: init at 1.3.2
+Date: Sun, 05 Apr 2020 20:43:35 +0000
+Message-ID: <84390.c609479581@nixpkgs.nixlore.dev>
+In-Reply-To: <84390@nixpkgs.nixlore.dev>
+References: <84390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84389#issuecomment-609478975
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84390#issuecomment-609479581
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php72 php73 php74 nixosTests.php nixosTests.nextcloud
+Apologies, this was not ready yet. Opened on accident
