@@ -1,45 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpsprune: 19.2 -> 20
-Date: Sun, 05 Apr 2020 18:51:06 +0000
-Message-ID: <84378.patch.56f807e7a174@nixpkgs.nixlore.dev>
-In-Reply-To: <84378@nixpkgs.nixlore.dev>
-References: <84378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: fix https://hydra.nixos.org/build/116132269
+Date: Sun, 05 Apr 2020 18:54:05 +0000
+Message-ID: <84369.r387849208@nixpkgs.nixlore.dev>
+In-Reply-To: <84369@nixpkgs.nixlore.dev>
+References: <84369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84378/commits/56f807e7a1742e87bb9adf6948e9e4bbdd7ddaa7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84369#pullrequestreview-387849208
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpsprune/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/gpsprune/default.nix b/pkgs/applications/misc/gpsprune/default.nix
-index 9c0dc48d42ee..a7ac2a06660f 100644
---- a/pkgs/applications/misc/gpsprune/default.nix
-+++ b/pkgs/applications/misc/gpsprune/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpsprune";
--  version = "19.2";
-+  version = "20";
- 
-   src = fetchurl {
-     url = "https://activityworkshop.net/software/gpsprune/gpsprune_${version}.jar";
--    sha256 = "1q2kpkkh75b9l1x7fkmv88s8k84gzcdnrg5sgf8ih0zrp49lawg9";
-+    sha256 = "1i9p6h98azgradrrkcwx18zwz4c6zkxp4bfykpa2imi1z3ry5q2b";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Application for viewing, editing and converting GPS coordinate data";
--    homepage = https://activityworkshop.net/software/gpsprune/;
-+    homepage = "https://activityworkshop.net/software/gpsprune/";
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.rycee ];
-     platforms = platforms.all;
+:+1:, thanks, I'm new to writing nix derivations and didn't realize I couldn't use `with import <nixpkgs> {}` for nixpkgs.
+
+Reviewed-by: euank <euank@users.noreply.github.com>
