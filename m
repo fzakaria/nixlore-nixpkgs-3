@@ -1,48 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] byacc: 20191125 -> 20200330
-Date: Sun, 05 Apr 2020 11:44:35 +0000
-Message-ID: <84340.patch.17b5600bf70e@nixpkgs.nixlore.dev>
-In-Reply-To: <84340@nixpkgs.nixlore.dev>
-References: <84340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin 20.03 backports
+Date: Sun, 05 Apr 2020 11:46:17 +0000
+Message-ID: <84332.c609403372@nixpkgs.nixlore.dev>
+In-Reply-To: <84332@nixpkgs.nixlore.dev>
+References: <84332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84340/commits/17b5600bf70e83723ee72e745876e48a9f207077
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84332#issuecomment-609403372
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/byacc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
-index 79e171d5fd73..be526085b757 100644
---- a/pkgs/development/tools/parsing/byacc/default.nix
-+++ b/pkgs/development/tools/parsing/byacc/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "byacc";
--  version = "20191125";
-+  version = "20200330";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.invisible-island.net/byacc/${pname}-${version}.tgz"
-       "https://invisible-mirror.net/archives/byacc/${pname}-${version}.tgz"
-     ];
--    sha256 = "1phw8410ly3msv03dmjfi8xkmrl1lrrk928fp1489amg6sz2w707";
-+    sha256 = "1c0zyn6v286i09jlc8gx6jyaa5438qyy985rqsd76kb8ibfy56g0";
-   };
- 
-   configureFlags = [
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Berkeley YACC";
--    homepage = https://invisible-island.net/byacc/byacc.html;
-+    homepage = "https://invisible-island.net/byacc/byacc.html";
-     license = licenses.publicDomain;
-     platforms = platforms.unix;
-   };
+@veprbl That one doesn't apply cleanly anymore so it was skipped.
