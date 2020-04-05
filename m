@@ -1,36 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bacula: 9.6.2 -> 9.6.3
-Date: Sun, 05 Apr 2020 09:05:56 +0000
-Message-ID: <84326.patch.5d7089ed9fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <84326@nixpkgs.nixlore.dev>
-References: <84326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Icecream support
+Date: Sun, 05 Apr 2020 09:08:47 +0000
+Message-ID: <84324.rc403672298@nixpkgs.nixlore.dev>
+In-Reply-To: <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
+References: <84324@nixpkgs.nixlore.dev> <84324.patch.733181d7664c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84326/commits/5d7089ed9fc9844f0b8b5118e51a68be7edab23a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84324#discussion_r403672298
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/bacula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
+> @@ -0,0 +1,165 @@
+> [...]
+> +        '';
+> +      };
+> +
+> +      baseDir = mkOption {
+> +        type = types.path;
+> +        default = "/var/tmp/icecc-daemon";
+> +        description = ''
+> +          Maximum size in Megabytes of cache used to store compile environments of compile clients.
 
-diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
-index f40d54adfc85..a9fd2f19b897 100644
---- a/pkgs/tools/backup/bacula/default.nix
-+++ b/pkgs/tools/backup/bacula/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, sqlite, postgresql, zlib, acl, ncurses, openssl, readline }:
- 
- stdenv.mkDerivation rec {
--  name = "bacula-9.6.2";
-+  name = "bacula-9.6.3";
- 
-   src = fetchurl {
-     url    = "mirror://sourceforge/bacula/${name}.tar.gz";
--    sha256 = "0hw7wvgh7ymyyar5diqjn9kflhcb8a9kjgz6phb0x9r06j8yahaw";
-+    sha256 = "02jvijwfw8nqrq61pyr5b9d5zjpmrsimkg6dq42rbd71g2k6a4zc";
-   };
- 
-   buildInputs = [ postgresql sqlite zlib ncurses openssl readline ]
+It does not look like the right description.
+Does this path really need to be customizable ? For example I expect the command will break if this contains spaces.
