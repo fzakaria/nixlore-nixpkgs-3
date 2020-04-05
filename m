@@ -1,22 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: rebuild does not change adminpass
-Date: Sun, 05 Apr 2020 12:14:57 +0000
-Message-ID: <84256.c609406860@nixpkgs.nixlore.dev>
-In-Reply-To: <84256@nixpkgs.nixlore.dev>
-References: <84256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sound-of-sorting: 2015-07-21 -> 2017-12-23
+Date: Sun, 05 Apr 2020 12:24:31 +0000
+Message-ID: <84345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-609406860
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84345
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We really shouldn't interpolate the password into the nix store
+###### Motivation for this change
 
-Agreed, my proposal would apply for `adminpassFile` as well :) 
+###### Things done
 
-> I think it would be possible with occ. There is a specific command occ user:resetpassword admin
-with the option to get the password from env.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-:-1: from me. This occ-based setup has caused enough headaches in the past. If something goes wrong during such an update, we might mess up people's databases I'm afraid.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84345
+base-commit: f5b4c91be54700a65ec45be0bc5f6942d93d4a0f
