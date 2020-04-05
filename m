@@ -1,29 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sun, 05 Apr 2020 13:33:44 +0000
-Message-ID: <83896.rc403702599@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc401378257@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc401378257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
+Date: Sun, 05 Apr 2020 13:55:32 +0000
+Message-ID: <83851.rc403705301@nixpkgs.nixlore.dev>
+In-Reply-To: <83851.patch.114c950a1131@nixpkgs.nixlore.dev>
+References: <83851@nixpkgs.nixlore.dev> <83851.patch.114c950a1131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403702599
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851#discussion_r403705301
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -592,41 +583,17 @@ let
+> diff --git a/pkgs/applications/blockchains/whirlpool-gui/default.nix b/pkgs/applications/blockchains/whirlpool-gui/default.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> -      repo = "pthreads";
-> -      rev = "4d1c2483ceb459ea4284db4eb06646d5715e7154";
-> -      sha256 = "07kdxypy0bgggrfav2h1ccbv67lllbvpa3s3zsaqci0gq4fyi830";
-> -    };
-> -
-> -    buildInputs = with pkgs; [ pcre2.dev ];
-> -  };
-> -
+> +    extraEntries = ''
+> +      StartupWMClass=whrilpool-gui
+> +    '';
+> +  };
+> +
+> +  meta = {
+> +    description = "Desktop GUI for Whirlpool by Samourai-Wallet";
+> +    homepage = https://www.samouraiwallet.com/whirlpool;
 
-> Pthreads builds now for me on php72 and php73 but not php74. And it is archived by upstream: https://github.com/krakjoe/pthreads
-
-On php 7.4 package pthreads replaced to https://github.com/krakjoe/parallel
+Quote for https://github.com/NixOS/rfcs/pull/45
