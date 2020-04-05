@@ -1,47 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yad: 5.0 -> 6.0
-Date: Sun, 05 Apr 2020 07:25:55 +0000
-Message-ID: <84322.patch.f8a998688b74@nixpkgs.nixlore.dev>
-In-Reply-To: <84322@nixpkgs.nixlore.dev>
-References: <84322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stig: fix build
+Date: Sun, 05 Apr 2020 07:47:34 +0000
+Message-ID: <84301.rc403663690@nixpkgs.nixlore.dev>
+In-Reply-To: <84301.patch.5b17f17f7962@nixpkgs.nixlore.dev>
+References: <84301@nixpkgs.nixlore.dev> <84301.patch.5b17f17f7962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84322/commits/f8a998688b74f1deeab43ba1c583e6565aff3552
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84301#discussion_r403663690
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
+> @@ -44,7 +44,9 @@ python3.pkgs.buildPythonApplication rec {
+>    ];
+>  
+>    checkPhase = ''
+> -    pytest tests
+> +    LC_ALL=en_US.utf8 pytest tests \
+> +      --deselect=tests/commands_test/misc_cmds_test.py::TestSetCmd::test_setting_with_eval \
 
-diff --git a/pkgs/tools/misc/yad/default.nix b/pkgs/tools/misc/yad/default.nix
-index d6b1b423ae2f..d00d737c17ce 100644
---- a/pkgs/tools/misc/yad/default.nix
-+++ b/pkgs/tools/misc/yad/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yad";
--  version = "5.0";
-+  version = "6.0";
- 
-   src = fetchFromGitHub {
-     owner = "v1cont";
-     repo = "yad";
-     rev = "v${version}";
--    sha256 = "07rd61hvilsxxrj7lf8c9k0a8glj07s48m7ya8d45030r90g3lvc";
-+    sha256 = "07myjv0g0iwgclc6q9wkj25myhlc86ahy2lqma8vgv9i3rgy03p7";
-   };
- 
-   configureFlags = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://sourceforge.net/projects/yad-dialog/;
-+    homepage = "https://sourceforge.net/projects/yad-dialog/";
-     description = "GUI dialog tool for shell scripts";
-     longDescription = ''
-       Yad (yet another dialog) is a GUI dialog tool for shell scripts. It is a
+I had all the tests pass without these `--deselect` flags - on NixOS. Did you disable them for Darwin?
