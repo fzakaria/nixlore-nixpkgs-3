@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dict: 1.12.1 -> 1.13.0
-Date: Sun, 05 Apr 2020 12:14:22 +0000
-Message-ID: <84344.patch.002b16d965bf@nixpkgs.nixlore.dev>
-In-Reply-To: <84344@nixpkgs.nixlore.dev>
-References: <84344@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: rebuild does not change adminpass
+Date: Sun, 05 Apr 2020 12:14:57 +0000
+Message-ID: <84256.c609406860@nixpkgs.nixlore.dev>
+In-Reply-To: <84256@nixpkgs.nixlore.dev>
+References: <84256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84344/commits/002b16d965bf4e097167a2077566299e5e96ab2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84256#issuecomment-609406860
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> We really shouldn't interpolate the password into the nix store
 
-diff --git a/pkgs/servers/dict/default.nix b/pkgs/servers/dict/default.nix
-index b4ad70f8277f..c96f3b5c477a 100644
---- a/pkgs/servers/dict/default.nix
-+++ b/pkgs/servers/dict/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dictd";
--  version = "1.12.1";
-+  version = "1.13.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/dict/dictd-${version}.tar.gz";
--    sha256 = "0min6v60b6z5mrymyjfwzx8nv6rdm8pd8phlwl6v2jl5vkngcdx2";
-+    sha256 = "1r413a78sa3mcrgddgdj1za34dj6mnd4dg66csqv2yz8fypm3fpf";
-   };
- 
-   buildInputs = [ libmaa zlib ];
+Agreed, my proposal would apply for `adminpassFile` as well :) 
+
+> I think it would be possible with occ. There is a specific command occ user:resetpassword admin
+with the option to get the password from env.
+
+:-1: from me. This occ-based setup has caused enough headaches in the past. If something goes wrong during such an update, we might mess up people's databases I'm afraid.
