@@ -1,27 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Sun, 05 Apr 2020 14:59:16 +0000
-Message-ID: <83896.rc403713399@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc403502861@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc403502861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whirlpool-gui: init at 0.10.1
+Date: Sun, 05 Apr 2020 15:04:42 +0000
+Message-ID: <83851.rc403714071@nixpkgs.nixlore.dev>
+In-Reply-To: <83851.rc403705481@nixpkgs.nixlore.dev>
+References: <83851@nixpkgs.nixlore.dev> <83851.rc403705481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r403713399
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83851#discussion_r403714071
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -6,27 +6,27 @@ let
+> diff --git a/pkgs/applications/blockchains/whirlpool-gui/default.nix b/pkgs/applications/blockchains/whirlpool-gui/default.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> -  phpPackages = pkgs.php73Packages;
-> +  phpPackage = pkgs.php74.buildEnv {
-> +    exts = pp: with pp; [
-> +      bcmath calendar curl exif ftp filter gd gettext gmp intl json ldap
-> +      mysqlnd opcache openssl pcntl pdo pdo_mysql pdo_odbc pdo_pgsql
-> +      pdo_sqlite pgsql readline session soap sodium sqlite3 zip zlib mbstring
-> +      posix ctype dom simplexml xmlreader xmlwriter
-> +      apcu redis memcached imagick
+> +
+> +    # Fixup "resolved"-entries in yarn.lock to match our offline cache
+> +    fixup_yarn_lock yarn.lock
+> +
+> +    # install build dependencies and patch shebangs
+> +    yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
+> +    patchShebangs node_modules/
+> +  '';
 
-I've added an `enabledExtensions` attribute and documentation about its use. I think this should be passed as an additional argument to `withExtensions` and `buildEnv.extensions`, optimally, but that would need much more work and this should suffice for now.
+I have tried and it does not fit this package, as I just need to build statics and install only production dependencies
