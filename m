@@ -1,37 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add peertube
-Date: Sun, 05 Apr 2020 12:04:01 +0000
-Message-ID: <84189.c609405455@nixpkgs.nixlore.dev>
-In-Reply-To: <84189@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 2020-03-29 -> 2020-04-03
+Date: Sun, 05 Apr 2020 12:06:19 +0000
+Message-ID: <84187.merged.1586088379@nixpkgs.nixlore.dev>
+In-Reply-To: <84187@nixpkgs.nixlore.dev>
+References: <84187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-609405455
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84187
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@immae you're okay with me adding this to the PR:
-
-```patch
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f0a00b4e39e..667819252db 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3184,6 +3184,12 @@
-     githubId = 4085046;
-     name = "Imuli";
-   };
-+  immae = {
-+    email = REDACTED;
-+    github = "immae";
-+    githubId = 510202;
-+    name = "Immae";
-+  };
-   infinisil = {
-     email = REDACTED;
-     github = "infinisil";
-```
-
-(I redacted the mails to not leak stuff here)
+Merged into master as 7c345bb6943fdb4e4306bbc8064d10956038b0c9.
