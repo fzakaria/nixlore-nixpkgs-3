@@ -1,67 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/50] gnuradio.plugins.ais: format inputs and args
-Date: Sun, 05 Apr 2020 21:49:14 +0000
-Message-ID: <84401.patch.06a149d3bcd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/50] gnuradio.plugins.ais: make it incompatible with gnuradio not 3.7
+Date: Sun, 05 Apr 2020 21:49:15 +0000
+Message-ID: <84401.patch.e6f02ce1b82a@nixpkgs.nixlore.dev>
 In-Reply-To: <84401@nixpkgs.nixlore.dev>
 References: <84401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/06a149d3bcd81ac48ba69d7797d92258c419b827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84401/commits/e6f02ce1b82a9d861448446a957f38a0c30cb321
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../radio/gnuradio/plugins/ais.nix            | 33 +++++++++++++++----
- 1 file changed, 27 insertions(+), 6 deletions(-)
+ pkgs/applications/radio/gnuradio/plugins/ais.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/radio/gnuradio/plugins/ais.nix b/pkgs/applications/radio/gnuradio/plugins/ais.nix
-index 30c2638a72f8..0cc1ebe5570f 100644
+index 0cc1ebe5570f..a3313dbfe0c9 100644
 --- a/pkgs/applications/radio/gnuradio/plugins/ais.nix
 +++ b/pkgs/applications/radio/gnuradio/plugins/ais.nix
-@@ -1,6 +1,15 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, gnuradio
--, makeWrapper, cppunit, gr-osmosdr
--, pythonSupport ? true, python, swig
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkgconfig
-+, boost
-+, gnuradio
-+, makeWrapper
-+, cppunit
-+, gr-osmosdr
-+, pythonSupport ? true
-+, python
-+, swig
- }:
+@@ -14,6 +14,8 @@
  
  assert pythonSupport -> python != null && swig != null;
-@@ -17,10 +26,22 @@ stdenv.mkDerivation {
-     sha256 = "1b9j0kc74cw12a7jv4lii77dgzqzg2s8ndzp4xmisxksgva1qfvh";
-   };
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+  ];
-   buildInputs = [
--    cmake boost gnuradio makeWrapper cppunit gr-osmosdr
--  ] ++ stdenv.lib.optionals pythonSupport [ python swig ];
-+    cmake
-+    boost
-+    gnuradio
-+    makeWrapper
-+    cppunit
-+    gr-osmosdr
-+  ]
-+    ++ stdenv.lib.optionals pythonSupport [
-+      python
-+      swig
-+    ]
-+  ;
- 
-   postInstall = ''
-     for prog in "$out"/bin/*; do
++assert stdenv.lib.asserts.assertMsg (gnuradio.branch == "3.7") "gnuradio.plugins.ais is not supported by a gnuradio version other then 3.7";
++
+ stdenv.mkDerivation {
+   pname = "gr-ais";
+   version = "2015-12-20";
