@@ -1,21 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "akhramov" <akhramov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Mon, 06 Apr 2020 09:28:33 +0000
-Message-ID: <84449.rc403951280@nixpkgs.nixlore.dev>
-In-Reply-To: <84449.rc403892632@nixpkgs.nixlore.dev>
-References: <84449@nixpkgs.nixlore.dev> <84449.rc403892632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rockbox-utility: add wrapQtAppsHook
+Date: Mon, 06 Apr 2020 09:28:35 +0000
+Message-ID: <84450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r403951280
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84450
+X-GitHub-Login: akhramov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
-> @@ -1,5 +1,5 @@
->  { config, stdenv, fetchurl, intltool, pkgconfig
-> -, gtk3, portaudio, SDL2, ffmpeg, udev, libusb1, libv4l, alsaLib, gsl
-> +, gtk3-x11, portaudio, SDL2, ffmpeg, udev, libusb1, libv4l, alsaLib, gsl, wrapGAppsHook
+It seems like all QT apps which use dynamic plugins should be wrapped
+with `wrapQtAppsHook`. However, rockbox-utility is still not wrapped,
+therefore fails to launch.
 
-You were right. `gtk3` and `gtk3-x11` seems to be the same for me as `nix-build -A` had to do nothing with this change.
+This change adds `qt5.wrapQtAppsHook` to nativeBuildInputs of
+rockbox-utility.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84450
+base-commit: 1af2f1163305f1c6c5c8f66815bad825cbb12fd4
