@@ -1,31 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ase: 3.19.0 -> 3.19.1
-Date: Mon, 06 Apr 2020 19:13:23 +0000
-Message-ID: <84463.r388542227@nixpkgs.nixlore.dev>
-In-Reply-To: <84463@nixpkgs.nixlore.dev>
-References: <84463@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Mon, 06 Apr 2020 19:16:17 +0000
+Message-ID: <84283.c609985452@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84463#pullrequestreview-388542227
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609985452
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-[11 built (2 failed), 75 copied (990.9 MiB), 207.4 MiB DL]
-error: build of '/nix/store/8fwv5bj1f8xyhn0hrqmcbb2qnyi1jlxk-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/84463
-4 packages failed to build:
-python37Packages.dftfit python37Packages.lammps-cython python38Packages.dftfit python38Packages.lammps-cython
-
-4 packages built:
-python37Packages.ase python37Packages.boltztrap2 python38Packages.ase python38Packages.boltztrap2
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've ran `creduce` on an example crashing file and got it down to a reasonable 1216 bytes of .. bytes, though i'm not entirely sure how much of this is necessary to reproduce it, as it's not 100% reliable. https://gist.github.com/puckipedia/31f2cb955274a173dddc6817cb91ba71 contains both the reduced test-case and the command i used to reproduce it (in blank environment). It takes a few tries, but eventually crashes with `free(): invalid pointer`
