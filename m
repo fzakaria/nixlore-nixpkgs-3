@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: 2.0.51 -> 2.0.59
-Date: Mon, 06 Apr 2020 12:43:54 +0000
-Message-ID: <84443.r388211177@nixpkgs.nixlore.dev>
-In-Reply-To: <84443@nixpkgs.nixlore.dev>
-References: <84443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy: 3.0.1 -> 3.0.2
+Date: Mon, 06 Apr 2020 12:45:23 +0000
+Message-ID: <84444.merged.1586177123@nixpkgs.nixlore.dev>
+In-Reply-To: <84444@nixpkgs.nixlore.dev>
+References: <84444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84443#pullrequestreview-388211177
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84444
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The change looks good, but I don't have time to test it.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as e7403bee022ea04f4ecc93971f3f0a6ec4e11bf0.
