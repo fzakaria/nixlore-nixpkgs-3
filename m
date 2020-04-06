@@ -1,36 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postman: 7.20.0 -> 7.21.2
-Date: Mon, 06 Apr 2020 15:53:49 +0000
-Message-ID: <84487.patch.1c98a86e13e9@nixpkgs.nixlore.dev>
-In-Reply-To: <84487@nixpkgs.nixlore.dev>
-References: <84487@nixpkgs.nixlore.dev>
+Subject: linphone broken
+Date: Mon, 06 Apr 2020 15:55:02 +0000
+Message-ID: <84488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84487/commits/1c98a86e13e9343c5f5b486de36110cdfc1b8bbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84488
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/postman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nix-shell -p linphone
 
-diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
-index aea451ff8ae4..ba304972d9a1 100644
---- a/pkgs/development/web/postman/default.nix
-+++ b/pkgs/development/web/postman/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "postman";
--  version = "7.20.0";
-+  version = "7.21.2";
- 
-   src = fetchurl {
-     url = "https://dl.pstmn.io/download/version/${version}/linux64";
--    sha256 = "1al0kl2snbxzmprn13vbna4wyd72dya5lyfkhjgqabm4b7mign6c";
-+    sha256 = "18lb8csfmy5j97zdg3c5l23aaw9hjg04qhfc1sz9pgi7xhwz5g1b";
-     name = "${pname}.tar.gz";
-   };
- 
+fails with
+
+   test_suite_x509parse
+   FAILED (401 / 426 tests (2 skipped))
+cc @jluttine 
+
+**Expected behavior**
+linphone should build without error
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.113, NixOS, 19.09.2350.d011e474945 (Loris)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - nixpkgs: `/nix/store/69abb9my2y6nybxxmhr5bn6sil4715d9-1ifhiyh91n0f3cswkh837f7xavi2lmbk-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84488
