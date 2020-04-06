@@ -1,17 +1,49 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running nginx master process as root no longer works correctly
-Date: Mon, 06 Apr 2020 10:36:59 +0000
-Message-ID: <84391.c609715073@nixpkgs.nixlore.dev>
-In-Reply-To: <84391@nixpkgs.nixlore.dev>
-References: <84391@nixpkgs.nixlore.dev>
+Subject: Pidgin does not find purple plugins
+Date: Mon, 06 Apr 2020 11:00:05 +0000
+Message-ID: <84452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84391#issuecomment-609715073
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84452
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way the tmpfile rules are currently written is that the `${cfg.group}` group doesn't have write, only read access to `${cfg.stateDir}`. So it doesn't really work well with running the nginx master process as root, and then drop permissions to a regular user. I assume you also don't want to run worker processes as root either :laughing:…
+**Describe the bug**
+Pidgin does not find purple plugins.
 
-I'm not sure how to properly approach this problem. Can you elaborate a bit on what's your usecase as running the master process as root?
+**To Reproduce**
+1. Add `pidgin` and `purple-facebook`, `purple-hangouts` and `purple-matrix` to `systemPackages`.
+2. `nixos-rebuild switch`
+3. Open Pidgin and got to `Accounts` (Ctrl-A)
+
+**Expected behavior**
+You are allowed to choose "Facebook", "Hangouts" or "Matrix" as protocol.
+Instead, they are not shown.
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.28, NixOS, 20.03beta874.b0c285807d6 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03beta874.b0c285807d6, nixos-unstable-20.09pre218613.ae6bdcc5358"`
+ - channels(raskolnikov): `"nixpkgs-19.09pre187222.002b853782e"`
+ - nixpkgs: `/home/raskolnikov/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - pidgin
+  - purple-facebook
+  - purple-hangouts
+  - purple-matrix
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84452
