@@ -1,24 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: make all plugins optional
-Date: Mon, 06 Apr 2020 08:00:48 +0000
-Message-ID: <84433.rc403898287@nixpkgs.nixlore.dev>
-In-Reply-To: <84433.rc403855449@nixpkgs.nixlore.dev>
-References: <84433@nixpkgs.nixlore.dev> <84433.rc403855449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 44.0.0 -> 45.0.0
+Date: Mon, 06 Apr 2020 08:04:04 +0000
+Message-ID: <84440.r388016237@nixpkgs.nixlore.dev>
+In-Reply-To: <84440@nixpkgs.nixlore.dev>
+References: <84440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84433#discussion_r403898287
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84440#pullrequestreview-388016237
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -325,16 +318,75 @@ in {
->          '';
->        };
->  
-> +      enableFortiSSL = mkOption {
+Approved.
 
-If it doesn't get too verbose to use, I'd also prefer having a list like `network-manager.[packages|plugins]` over adding tons of options.
+Built and tested with nix-review. Look all good.
 
-:+1: on @jtojnar - we can ship less plugins by defaults, if it's properly covered in the release notes.
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
