@@ -1,15 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/52] Merge branch 'staging-next' into staging
-Date: Mon, 06 Apr 2020 06:55:28 +0000
-Message-ID: <84442.patch.5d4c6f7bdae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/52] gnutls: 3.6.12 -> 3.6.13
+Date: Mon, 06 Apr 2020 06:55:29 +0000
+Message-ID: <84442.patch.7cb24f9a8f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/5d4c6f7bdae4ad01411d535d8c852cdf1d065af7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/7cb24f9a8f8e8155eed55ef27abff8f0894bdd99
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5d4c6f7bdae4ad01411d535d8c852cdf1d065af7 is a merge and has no patch of its own.]
+Fixes CVE-2020-11501.
+
+Changes: https://lists.gnupg.org/pipermail/gnutls-help/2020-March/004642.html
+---
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index cde8587acc37..09cb217cb058 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -8,7 +8,7 @@
+ 
+ assert guileBindings -> guile != null;
+ let
+-  version = "3.6.12";
++  version = "3.6.13";
+ 
+   # XXX: Gnulib's `test-select' fails on FreeBSD:
+   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
+-    sha256 = "0jvca1qahn9lrwv6f5kfs95icirc15b2a8x9fzczyj996ipg3b5z";
++    sha256 = "0f1gnm0756qms5cpx6yn6xb8d3imc2gkqmygf12n9x6r8zs1s11j";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
