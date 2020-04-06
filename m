@@ -1,27 +1,18 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Mon, 06 Apr 2020 16:05:13 +0000
-Message-ID: <83447.rc404209615@nixpkgs.nixlore.dev>
-In-Reply-To: <83447.rc403449029@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev> <83447.rc403449029@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 16:09:36 +0000
+Message-ID: <83447.c609888623@nixpkgs.nixlore.dev>
+In-Reply-To: <83447@nixpkgs.nixlore.dev>
+References: <83447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#discussion_r404209615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-609888623
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace "pyscf; sys_platform == 'linux' or (python_version < '3.8' and sys_platform != 'win32')" ""
-> +
-> +    # Add ImportWarning when running qiskit.chemistry (pyscf is a chemistry package) that pyscf is not included
-> +    echo -e "\nimport warnings\ntry: import pyscf;\nexcept:\n    " \
-> +      "warnings.warn('pyscf is not supported on Nixpkgs so some qiskit features will fail." \
-> +        "You must install it yourself via pip or add it to your environment from the Nix User Repository.', ImportWarning)\n" \
+@GrahamcOfBorg build python37Packages.qiskit-aqua python38Packages.qiskit-aqua
+Left ``python3Packages.pyscf`` discussions "unresolved" above, even though they're actually resolved, as future notes for anyone who finds this issue linked in description.
 
-Ack. Mentioned both in comments, this in the user-facing text.
+Traced failing build to ``pythonPackages.qiskit-aer`` which had original unfree dependency and so couldn't test against ``aarch64`` on ofborg. Left notes about what the issue is; fully resolving it would require packaging https://github.com/beltoforion/muparserx, which I'll leave for another day.
