@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_wrapper: 1.1.10 -> 1.1.11
-Date: Mon, 06 Apr 2020 06:04:15 +0000
-Message-ID: <84435.patch.b60dc46142fc@nixpkgs.nixlore.dev>
-In-Reply-To: <84435@nixpkgs.nixlore.dev>
-References: <84435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: make all plugins optional
+Date: Mon, 06 Apr 2020 06:06:10 +0000
+Message-ID: <84433.rc403847747@nixpkgs.nixlore.dev>
+In-Reply-To: <84433.patch.095beda2839a@nixpkgs.nixlore.dev>
+References: <84433@nixpkgs.nixlore.dev> <84433.patch.095beda2839a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84435/commits/b60dc46142fc56f26640e523b8eccdb33f6a7638
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84433#discussion_r403847747
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss_wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -337,6 +330,71 @@ in {
+> [...]
+> +        default = false;
+> +        description = ''
+> +          Enable the FortiSSL plugin.
+> +          </para><para>
+> +          If you enable this option the
+> +          <literal>networkmanager_fortisslvpn</literal> plugin will be added to
+> +          the <option>networking.networkmanager.packages</option> option
+> +          so you don't need to to that yourself.
 
-diff --git a/pkgs/development/libraries/nss_wrapper/default.nix b/pkgs/development/libraries/nss_wrapper/default.nix
-index e79ef1a0cded..c03b09447789 100644
---- a/pkgs/development/libraries/nss_wrapper/default.nix
-+++ b/pkgs/development/libraries/nss_wrapper/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, cmake, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  name = "nss_wrapper-1.1.10";
-+  name = "nss_wrapper-1.1.11";
- 
-   src = fetchurl {
-     url = "mirror://samba/cwrap/${name}.tar.gz";
--    sha256 = "1fifl3allz4hwl331j6fwacc4z2fqwyxdnnkadv518ir8nza3xl8";
-+    sha256 = "1q5l6w69yc71ly8gcbnkrcbnq6b64cbiiv99m0z5vn5lgwp36igv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Maybe something like:
+```suggestion
+          If you enable this option, the
+          <literal>networkmanager_fortisslvpn</literal> plugin will be added to
+          <option>networking.networkmanager.packages</option> for you.
+```
+(mimic however you decide to reorganize this in all the other options as well)
