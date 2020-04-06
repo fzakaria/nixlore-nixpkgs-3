@@ -1,41 +1,36 @@
-From: "Emily" <vcs@emily.moe>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] nixos/release-combined: add {,latestKernel.}hardened
-Date: Mon, 06 Apr 2020 23:21:21 +0000
-Message-ID: <84522.patch.2e31fb407eee@nixpkgs.nixlore.dev>
-In-Reply-To: <84522@nixpkgs.nixlore.dev>
-References: <84522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio-{,headless}-experimental: 17.79 -> 18.26
+Date: Mon, 06 Apr 2020 23:22:48 +0000
+Message-ID: <84523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522/commits/2e31fb407eeea4ffb8428634f3c5695b747b7ec5
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84523
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These now depend on an external patch set; add them to the release tests
-to ensure that the build doesn't break silently as new kernel updates
-are merged.
----
- nixos/release-combined.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 9d16c013f464..87783c660953 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -75,6 +75,7 @@ in rec {
-         (onFullSupported "nixos.tests.fontconfig-default-fonts")
-         (onFullSupported "nixos.tests.gnome3")
-         (onFullSupported "nixos.tests.gnome3-xorg")
-+        (onFullSupported "nixos.tests.hardened")
-         (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
-         (onFullSupported "nixos.tests.i3wm")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSimple")
-@@ -96,6 +97,7 @@ in rec {
-         (onFullSupported "nixos.tests.keymap.dvp")
-         (onFullSupported "nixos.tests.keymap.neo")
-         (onFullSupported "nixos.tests.keymap.qwertz")
-+        (onFullSupported "nixos.tests.latestKernel.hardened")
-         (onFullSupported "nixos.tests.latestKernel.login")
-         (onFullSupported "nixos.tests.lightdm")
-         (onFullSupported "nixos.tests.login")
+###### Motivation for this change
+
+`18.17` is the current experimental version on the [factorio website](https://factorio.com/).
+
+###### Things done
+
+Added some libraries that were missing when I started the game. Also added myself as maintainer.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84523
+base-commit: fe58ddb043854f75c8a270056595358a69a15533
