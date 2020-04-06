@@ -1,31 +1,28 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
-Date: Mon, 06 Apr 2020 15:12:10 +0000
-Message-ID: <83888.c609855189@nixpkgs.nixlore.dev>
-In-Reply-To: <83888@nixpkgs.nixlore.dev>
-References: <83888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] atari800: 4.0.0 -> 4.2.0
+Date: Mon, 06 Apr 2020 15:35:03 +0000
+Message-ID: <83821.rc404187290@nixpkgs.nixlore.dev>
+In-Reply-To: <83821.rc403833073@nixpkgs.nixlore.dev>
+References: <83821@nixpkgs.nixlore.dev> <83821.rc403833073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#issuecomment-609855189
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83821#discussion_r404187290
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > No, they need to use the generic name if you are using the generic "blas" or "lapack". But, you can still directly depend on openblas or mkl if you want and use the directly.
-> 
-> This confuses me. So, we use the default `blas` and `lapack` everywhere, but then in one package I choose an different `blas`, so I pass in e.g. `blas = mkl;`. Then the `-lblas` that is introduced here won't function and `-lmkl` (don't know if that's the right name) would have to be added. Is that correct?
+> diff --git a/pkgs/misc/emulators/atari800/default.nix b/pkgs/misc/emulators/atari800/default.nix
+> @@ -1,16 +1,20 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "mirror://sourceforge/atari800/atari800/${version}/${pname}-${version}.tar.gz";
+> -    sha256 = "1dcynsf8i52y7zyg62bkbhl3rdd22ss95zs2s9jm4y5jvn4vks88";
+> +  src = fetchFromGitHub {
+> +    owner = "atari800";
+> +    repo = "atari800";
+> +    rev = "ATARI800_4_2_0";
 
-Yes, you wouldn't be able to do this because neither mkl, or openblas provide a "libblas" or "liblapack.
-
-> And to work-around that issue, one needs to wrap it first and pass in the wrapped blas.
-> 
-> ```nix
-> let
->   my_blas = blas.override {blasProvider = mkl;};
-> in numpy.override {blas = my_blas;}
-> ```
-> 
-> It's a trivial operation but makes me think we should maybe have a `mkl-unwrapped` and `mkl` and same for others blas and lapack implementations so we can just do
-
-I think better than a wrapper would be just providing a symlink in mkl and openblas for this. I think this would actually make some other logic simpler.
+I was thinking about it! But I am not an expert on string substitution functions in Nix language yet.
+Otherwise, it looks a good idea to me.
