@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: 25.0.2 -> 25.0.3
-Date: Mon, 06 Apr 2020 07:24:29 +0000
-Message-ID: <84445.patch.1faeb8ca2958@nixpkgs.nixlore.dev>
-In-Reply-To: <84445@nixpkgs.nixlore.dev>
-References: <84445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wordpress: nginx support
+Date: Mon, 06 Apr 2020 07:27:11 +0000
+Message-ID: <84446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84445/commits/1faeb8ca29580189227cd15bd4c446154323432a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84446
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index fd292304cfec..be2a323943d0 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -37,13 +37,13 @@ let
-   inherit (stdenv.lib) optional optionals;
- in mkDerivation rec {
-   pname = "obs-studio";
--  version = "25.0.2";
-+  version = "25.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
-     rev = version;
--    sha256 = "12c2p179fijz5606h3bp4g88479gwgr7d5f8vk6j2n0rlzs76nsn";
-+    sha256 = "11hl3lxvbsm7ackl7qhzgy2x0jsz2dfpi2qxsf8pkp908lrh3b3r";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+To be able to combine worpress with other modules that are using nginx.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84446
+base-commit: 694f513cd1711bc0feedf81acf423cf10c736fda
