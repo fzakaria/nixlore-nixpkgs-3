@@ -1,30 +1,31 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pidgin does not find purple plugins
-Date: Mon, 06 Apr 2020 19:05:11 +0000
-Message-ID: <84452.c609980229@nixpkgs.nixlore.dev>
-In-Reply-To: <84452@nixpkgs.nixlore.dev>
-References: <84452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
+Date: Mon, 06 Apr 2020 19:09:19 +0000
+Message-ID: <84466.rc404324471@nixpkgs.nixlore.dev>
+In-Reply-To: <84466.patch.a95aaa617429@nixpkgs.nixlore.dev>
+References: <84466@nixpkgs.nixlore.dev> <84466.patch.a95aaa617429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84452#issuecomment-609980229
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466#discussion_r404324471
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot!
+> diff --git a/pkgs/development/python-modules/psycopg2cffi/default.nix b/pkgs/development/python-modules/psycopg2cffi/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0yc0cxxkfr35kd959wsagxfhy6ikbix71rp9x0rmn858fxa4vapw";
+> +  };
+> +
+> +  buildInputs = lib.optional stdenv.isDarwin openssl;
+> +  nativeBuildInputs = [ postgresql ];
+> +
 
-Emmanuel Rosa <notifications@github.com> writes:
+```suggestion
+  nativeBuildInputs = [ cffi postgresql ];
+  propagatedBuildInputs = [ six ];
 
-> Pidgin will not see the plugins when they are installed directly via `systemPackages`. Instead, put this expression in `systemPackages`:
->
-> `(pidgin.override { plugins = [ purple-hangouts purple-facebook purple-matrix ]; })`
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/issues/84452#issuecomment-609792998
-
---
-∿∿∿  https://sinusoid.al
-∿∿∿  https://sinusoid.es
+```
