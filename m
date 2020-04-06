@@ -1,45 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmediainfo: 19.09 -> 20.03
-Date: Mon, 06 Apr 2020 00:37:01 +0000
-Message-ID: <84411.patch.b1c742ae42fa@nixpkgs.nixlore.dev>
-In-Reply-To: <84411@nixpkgs.nixlore.dev>
-References: <84411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Linux 5.6 compatibility
+Date: Mon, 06 Apr 2020 00:38:05 +0000
+Message-ID: <84303.rc403781484@nixpkgs.nixlore.dev>
+In-Reply-To: <84303.rc403691793@nixpkgs.nixlore.dev>
+References: <84303@nixpkgs.nixlore.dev> <84303.rc403691793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84411/commits/b1c742ae42fadad9ed46e3b17a2598f0ede8acb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84303#discussion_r403781484
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmediainfo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -170,28 +173,38 @@ let
+> [...]
+> +      # $ git checkout zfs-0.8.3
+> +      # $ git log --oneline --grep='Linux 5.6 compat' master
+> +      # (...cherry-pick, fix conflicts...)
+> +      # $ git format-patch -o ~/src/nixpkgs/pkgs/os-specific/linux/zfs zfs-0.8.3
+> +      ./0001-Linux-5.6-compat-struct-proc_ops.patch
+> +      ./0002-Linux-5.6-compat-timestamp_truncate.patch
+> +      ./0003-Linux-5.6-compat-ktime_get_raw_ts64.patch
+> +      ./0004-Linux-5.6-compat-time_t.patch
 
-diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
-index 92fe81c73f40..ab7bb7e6cb9f 100644
---- a/pkgs/development/libraries/libmediainfo/default.nix
-+++ b/pkgs/development/libraries/libmediainfo/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, zlib }:
- 
- stdenv.mkDerivation rec {
--  version = "19.09";
-+  version = "20.03";
-   pname = "libmediainfo";
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
--    sha256 = "13j7by2czapzi6qznxj4nmn3hwiyglcf2ypja4n6zgnz96jf21pz";
-+    sha256 = "0wkzj5s34m8dvy7hif4h8f90q8ncrzd930gij1zzw3h5nw732j38";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Shared library for mediainfo";
--    homepage = https://mediaarea.net/;
-+    homepage = "https://mediaarea.net/";
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.devhell ];
+@emilazy This is fine then.
