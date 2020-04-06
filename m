@@ -1,32 +1,32 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: fix build on darwin
-Date: Mon, 06 Apr 2020 12:33:44 +0000
-Message-ID: <84458.rc404054681@nixpkgs.nixlore.dev>
-In-Reply-To: <84458.patch.c47c86511b28@nixpkgs.nixlore.dev>
-References: <84458@nixpkgs.nixlore.dev> <84458.patch.c47c86511b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbluray: fix build on darwin
+Date: Mon, 06 Apr 2020 12:35:19 +0000
+Message-ID: <84461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84458#discussion_r404054681
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84461
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-> @@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" "installedTests" ];
->  
-> -  buildInputs = [ libxml2 bzip2 pango libintl ];
-> +  buildInputs = [ libxml2 bzip2 pango libintl ]
-> +    ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ];
-> +
-> +  NIX_LDFLAGS = if stdenv.isDarwin then "-lobjc" else null;
+###### Motivation for this change
+https://hydra.nixos.org/job/nixpkgs/trunk/libbluray.x86_64-darwin
 
-A bit hacky / confusing but rewriting this as
+###### Things done
 
-```
-  ${if stdenv.hostPlatform.isDarwin then "NIX_LDFLAGS" else null } = "-lobjc";
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-should avoid a Linux rebuild for now if that's a concern here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84461
+base-commit: b2aa0bbf4627a02654e45c412d5669922d3601d6
