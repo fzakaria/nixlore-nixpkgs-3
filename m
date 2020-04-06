@@ -1,19 +1,33 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Mon, 06 Apr 2020 04:23:40 +0000
-Message-ID: <61923.c609557387@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 14:55:08 +0000
+Message-ID: <61923.c609845030@nixpkgs.nixlore.dev>
 In-Reply-To: <61923@nixpkgs.nixlore.dev>
 References: <61923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-609557387
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-609845030
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't want to argue about the meaning of words, it's counterproductive.
+@pvgoran I don't mean to come off as troublesome, but I really can't stress enough how you have been mislead by this module to think it was reproducible. As soon as you set `createDatabase` to `true` all reproducibility went out the window. Please do not rely on options like `createDatabase` for anything more than mere convenience.
 
-The problem is, the configuration `user = "git"; database.user = "gitea"; database.createDatabase = true;` makes sense, it worked before (with all its flaws that I'm well aware of), and it doesn't work now.
+For example, take this config:
+```
+database = {
+  passwordFile = pkgs.writeText "password" "first-password";
+  createDatabase = true;
+};
+```
+And replace it with this configuration:
+```
+database = {
+  passwordFile = pkgs.writeText "password" "second-password";
+  createDatabase = true;
+};
+```
+You have lost all reproducibility. I **really** **really** **really** want to stress these types of options lead to systems which are **not** reproducible. Documenting this and trying to bring a better understanding of the issue to the attention of our users and developers has been something @grahamc, @flokli and myself have been discussing over the past few months.
 
-The requirement for `user` to be the same as `database.user` is just an implementation detail, it isn't logically necessary. So I say that it shouldn't be forced on users (who have a previously working configuration) just because it allows to simplify the implementation.
+See https://github.com/NixOS/nixpkgs/blob/f53bdf3dda32ebdfc4609e81a3aaa919d9d2514e/nixos/modules/services/misc/gitea.nix#L336 for specifics if required.
