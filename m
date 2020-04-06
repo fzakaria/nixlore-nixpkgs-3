@@ -1,38 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/52] graphite2: 1.3.13 -> 1.3.14
-Date: Mon, 06 Apr 2020 06:55:23 +0000
-Message-ID: <84442.patch.bcd9b9b84749@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/52] pythonPackages.click: 7.0 -> 7.1.1
+Date: Mon, 06 Apr 2020 06:55:24 +0000
+Message-ID: <84442.patch.4588e6a0cd24@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/bcd9b9b84749cf1c9820698797ad326b56a19c93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/4588e6a0cd249a1358d99388d4f6a0725de96f99
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/silgraphite/graphite2.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/click/default.nix          | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index 6b1c4ca97ba6..564c32bf10db 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pkgconfig, freetype, cmake, python }:
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 9951b1711b39..ac96ef32618c 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -1,31 +1,23 @@
+-{ lib, buildPythonPackage, fetchPypi, locale, pytest }:
++{ lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook }:
  
- stdenv.mkDerivation rec {
--  version = "1.3.13";
-+  version = "1.3.14";
-   pname = "graphite2";
+ buildPythonPackage rec {
+   pname = "click";
+-  version = "7.0";
++  version = "7.1.1";
  
-   src = fetchurl {
-     url = "https://github.com/silnrsi/graphite/releases/download/"
-       + "${version}/graphite2-${version}.tgz";
--    sha256 = "01jzhwnj1c3d68dmw15jdxly0hwkmd8ja4kw755rbkykn1ly2qyx";
-+    sha256 = "1790ajyhk0ax8xxamnrk176gc9gvhadzy78qia4rd8jzm89ir7gr";
+   src = fetchPypi {
+-    pname = "Click";
+-    inherit version;
+-    sha256 = "5b94b49521f6456670fdb30cd82a4eca9412788a93fa6dd6df72c94d5a8ff2d7";
++    inherit pname version;
++    sha256 = "1k60i2fvxf8rxazlv04mnsmlsjrj5i5sda3x1ifhr0nqi7mb864a";
    };
  
-   nativeBuildInputs = [ pkgconfig cmake ];
+   postPatch = ''
+-    substituteInPlace click/_unicodefun.py \
++    substituteInPlace src/click/_unicodefun.py \
+       --replace "'locale'" "'${locale}/bin/locale'"
+   '';
+ 
+-  buildInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    py.test tests
+-  '';
+-
+-  # https://github.com/pallets/click/issues/823
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {
+-    homepage = http://click.pocoo.org/;
++    homepage = "https://click.palletsprojects.com/";
+     description = "Create beautiful command line interfaces in Python";
+     longDescription = ''
+       A Python package for creating beautiful command line interfaces in a
