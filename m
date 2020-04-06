@@ -1,35 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/33] libcddb: force malloc and realloc
-Date: Mon, 06 Apr 2020 01:51:24 +0000
-Message-ID: <84415.patch.bedd47ed4baa@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/33] ftgl: add --with-ft-prefix for finding freetype
+Date: Mon, 06 Apr 2020 01:51:25 +0000
+Message-ID: <84415.patch.7887d50ae499@nixpkgs.nixlore.dev>
 In-Reply-To: <84415@nixpkgs.nixlore.dev>
 References: <84415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415/commits/bedd47ed4baaa227a7caa919044d3e929f6617ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415/commits/7887d50ae4990cf1e8187d5c036535bd796a2de2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be set to avoid having undefined malloc symbol.
+freetype-config is not in PATH when cross-compiling. We need to
+provide our own.
 ---
- pkgs/development/libraries/libcddb/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/ftgl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libcddb/default.nix b/pkgs/development/libraries/libcddb/default.nix
-index 591369df83f1..9911ea7625ff 100644
---- a/pkgs/development/libraries/libcddb/default.nix
-+++ b/pkgs/development/libraries/libcddb/default.nix
-@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/ftgl/default.nix b/pkgs/development/libraries/ftgl/default.nix
+index a99228efcf4d..dd99d60a689b 100644
+--- a/pkgs/development/libraries/ftgl/default.nix
++++ b/pkgs/development/libraries/ftgl/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation {
+       [ libGL libGLU ])
+     ;
  
-   buildInputs = stdenv.lib.optional stdenv.isDarwin libiconv;
- 
-+  configureFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "ac_cv_func_malloc_0_nonnull=yes"
-+    "ac_cv_func_realloc_0_nonnull=yes"
-+  ];
++  configureFlags = [ "--with-ft-prefix=${stdenv.lib.getDev freetype}" ];
 +
-   doCheck = false; # fails 3 of 5 tests with locale errors
+   enableParallelBuilding = true;
  
-   meta = with stdenv.lib; {
+   meta = {
