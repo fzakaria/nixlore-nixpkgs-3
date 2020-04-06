@@ -1,108 +1,35 @@
-From: "Louis Blin" <45168934+lbpdt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-problem-detector: init at 0.8.1
-Date: Mon, 06 Apr 2020 07:38:20 +0000
-Message-ID: <84448.patch.511cb624b79e@nixpkgs.nixlore.dev>
-In-Reply-To: <84448@nixpkgs.nixlore.dev>
-References: <84448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] guvcview: fix gsettings filechooser errors
+Date: Mon, 06 Apr 2020 07:38:48 +0000
+Message-ID: <84449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84448/commits/511cb624b79e859cbf7f463e3e55112ad0bdcf24
-X-GitHub-Login: lbpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package is missing, built from Golang sources on GitHub.
----
- maintainers/maintainer-list.nix               |  6 +++
- .../cluster/node-problem-detector/default.nix | 50 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/node-problem-detector/default.nix
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ac2b51881aa0..8f65aa877811 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4162,6 +4162,12 @@
-     githubId = 32152;
-     name = "Luka Blaskovic";
-   };
-+  lbpdt = {
-+    email = "nix@pdtpartners.com";
-+    github = "lbpdt";
-+    githubId = 45168934;
-+    name = "Louis Blin";
-+  };
-   ldelelis = {
-     email = "ldelelis@est.frba.utn.edu.ar";
-     github = "ldelelis";
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-new file mode 100644
-index 000000000000..a7a98de6d39b
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, buildGoModule, fetchFromGitHub, systemd }:
-+
-+buildGoModule rec {
-+  pname = "node-problem-detector";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "kubernetes";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "02avknglmkr9k933a64hkw0rjfxvyh4sc3x70p41b8q2g6vzv2gs";
-+  };
-+
-+  # Project upstream recommends building through vendoring
-+  overrideModAttrs = (_: {
-+    buildCommand = ''
-+      echo "Skipping go.mod, using vendoring instead." && touch $out
-+    '';
-+  });
-+
-+  modSha256 = "0ip26j2h11n1kgkz36rl4akv694yz65hr72q4kv4b3lxcbi65b3p";
-+
-+  # Optionally, a log counter binary can be created to parse journald logs.
-+  # The binary is dynamically linked against systemd libraries, making it a
-+  # Linux-only feature. See 'ENABLE_JOURNALD' upstream:
-+  # https://github.com/kubernetes/node-problem-detector/blob/master/Makefile
-+  subPackages = [ "cmd/nodeproblemdetector" ] ++
-+    stdenv.lib.optionals stdenv.isLinux [ "cmd/logcounter" ];
-+
-+  preBuild = ''
-+    export CGO_ENABLED=${if stdenv.isLinux then "1" else "0"}
-+  '';
-+
-+  buildInputs = stdenv.lib.optionals stdenv.isLinux [ systemd ];
-+
-+  buildFlags = "-mod vendor" +
-+    stdenv.lib.optionalString stdenv.isLinux " -tags journald";
-+
-+  buildFlagsArray = [
-+    "-ldflags="
-+    "-X k8s.io/${pname}/pkg/version.version=v${version}"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Various problem detectors running on the Kubernetes nodes";
-+    homepage = "https://github.com/kubernetes/node-problem-detector";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ lbpdt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6f4df97b0ae8..3dbd038c4828 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20767,6 +20767,8 @@ in
-     geoip = geoipWithDatabase;
-   };
- 
-+  node-problem-detector = callPackage ../applications/networking/cluster/node-problem-detector { };
-+
-   notion = callPackage ../applications/window-managers/notion { };
- 
-   nootka = qt5.callPackage ../applications/audio/nootka { };
+Fix this error:
+```
+(guvcview:8975): GLib-GIO-ERROR **: 10:38:24.106: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84449
+base-commit: fcf547d0e23b4be19fdd877a1e31dff0d0b0498d
