@@ -1,19 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riot-desktop: wrap with wrapGAppsHook
-Date: Mon, 06 Apr 2020 07:39:37 +0000
-Message-ID: <84285.r388000103@nixpkgs.nixlore.dev>
-In-Reply-To: <84285@nixpkgs.nixlore.dev>
-References: <84285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: make all plugins optional
+Date: Mon, 06 Apr 2020 07:40:42 +0000
+Message-ID: <84433.rc403887212@nixpkgs.nixlore.dev>
+In-Reply-To: <84433.rc403860297@nixpkgs.nixlore.dev>
+References: <84433@nixpkgs.nixlore.dev> <84433.rc403860297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84285#pullrequestreview-388000103
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84433#discussion_r403887212
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -195,7 +183,12 @@ in {
+>          description = ''
+>            Extra packages that provide NetworkManager plugins.
+>          '';
+> -        apply = list: basePackages ++ list;
+> +        apply = list: with pkgs; [
+> +          crda
 
-Looks good. Thank you for fixing my original PR.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Done, thank you :)
