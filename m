@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tams" <tams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package vagrant broken: camlp4 is not available for OCaml 4.09.1
-Date: Mon, 06 Apr 2020 12:05:12 +0000
-Message-ID: <84416.c609753056@nixpkgs.nixlore.dev>
-In-Reply-To: <84416@nixpkgs.nixlore.dev>
-References: <84416@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Mon, 06 Apr 2020 12:11:39 +0000
+Message-ID: <84283.c609755797@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84416#issuecomment-609753056
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609755797
+X-GitHub-Login: tams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for breaking `vagrant`.
-
-Thanks for reporting this issue; PR #84457 should fix it.
+Build does not fail on a Ryzen 3900X.
