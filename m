@@ -1,21 +1,15 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdc: init at 9.3.0
-Date: Sun, 05 Apr 2020 14:06:19 +0000
-Message-ID: <69144.c609421991@nixpkgs.nixlore.dev>
-In-Reply-To: <69144@nixpkgs.nixlore.dev>
-References: <69144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openems: init at 0.35.0
+Date: Mon, 06 Apr 2020 17:27:05 +0000
+Message-ID: <69262.c609930211@nixpkgs.nixlore.dev>
+In-Reply-To: <69262@nixpkgs.nixlore.dev>
+References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69144#issuecomment-609421991
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-609930211
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to see that merged into master.
-GDC might be used to bootstrap LDC and for this alone it's very valuable.
-I don't see any reasons why to hold this back for any longer if it is working. It can be improved over time but for now it's better to have something instead of nothing.
-
-Can the eval errors be fixed?
-
-Thanks a lot for your work @SFrijters.
+@jonringer I've fixed the merge conflicts and got the package working with some other package updates that occurred since the original PR. Please let me know any issues etc. Thanks!
