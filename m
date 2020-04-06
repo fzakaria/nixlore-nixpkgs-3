@@ -1,44 +1,27 @@
-From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkl: 2020.0.166 -> 2020.1.217
-Date: Mon, 06 Apr 2020 10:02:27 +0000
-Message-ID: <84451.patch.488527eaa6e5@nixpkgs.nixlore.dev>
-In-Reply-To: <84451@nixpkgs.nixlore.dev>
-References: <84451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.create-elm-app: init at 4.2.4
+Date: Mon, 06 Apr 2020 10:11:52 +0000
+Message-ID: <84276.rc403977498@nixpkgs.nixlore.dev>
+In-Reply-To: <84276.rc403964877@nixpkgs.nixlore.dev>
+References: <84276@nixpkgs.nixlore.dev> <84276.rc403964877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84451/commits/488527eaa6e5b28e2c5ec328d66ee39d49cabc16
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84276#discussion_r403977498
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/mkl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+> @@ -106,6 +106,18 @@ let
+> [...]
+>            '';
+>          };
+> +
+> +      create-elm-app = patchBinwrap [elm] (nodePkgs.create-elm-app.override {
+> +        preRebuild = ''
+> +          # This should not be needed (thanks to binwrap* being nooped) but for some reason it still needs to be done
+> +          # in case of just this package
+> +          sed 's/\"install\".*/\"install\":\"echo no-op\",/g' --in-place node_modules/elmi-to-json/package.json
 
-diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-index 82109b4ba342..3def5e5b403c 100644
---- a/pkgs/development/libraries/science/math/mkl/default.nix
-+++ b/pkgs/development/libraries/science/math/mkl/default.nix
-@@ -11,8 +11,8 @@ let
-   # Darwin is pinned to 2019.3 because the DMG does not unpack; see here for details:
-   # https://github.com/matthewbauer/undmg/issues/4
-   year = if stdenvNoCC.isDarwin then "2019" else "2020";
--  spot = if stdenvNoCC.isDarwin then "3" else "0";
--  rel = if stdenvNoCC.isDarwin then "199" else "166";
-+  spot = if stdenvNoCC.isDarwin then "3" else "1";
-+  rel = if stdenvNoCC.isDarwin then "199" else "217";
- 
-   rpm-ver = "${year}.${spot}-${rel}-${year}.${spot}-${rel}";
- 
-@@ -32,8 +32,8 @@ in stdenvNoCC.mkDerivation {
-       })
-     else
-       (fetchurl {
--        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16318/l_mkl_${version}.tgz";
--        sha256 = "1q4ab87qzraksn8mm4117vj7l3sgpdi2qszj7nx122zi7zmjvngn";
-+        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16533/l_mkl_${version}.tgz";
-+        sha256 = "0v86hrqg15mbc78m9qk8dbkaaq3mlwashgbf9n79kxpl1gilnah8";
-       });
- 
-   nativeBuildInputs = if stdenvNoCC.isDarwin
+elm compiler doesn't use `binwrap` package but own custom script in `install.js`.
