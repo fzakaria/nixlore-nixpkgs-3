@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyx: use python3 by default
-Date: Mon, 06 Apr 2020 17:17:31 +0000
-Message-ID: <84498.c609925242@nixpkgs.nixlore.dev>
-In-Reply-To: <84498@nixpkgs.nixlore.dev>
-References: <84498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
+Date: Mon, 06 Apr 2020 17:17:57 +0000
+Message-ID: <84449.r388458133@nixpkgs.nixlore.dev>
+In-Reply-To: <84449@nixpkgs.nixlore.dev>
+References: <84449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84498#issuecomment-609925242
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#pullrequestreview-388458133
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @offline.
+Approved.
+
+I ran nix-review, and checked that the file dialog in guvcview works. If you feel brave, qstopmotion (a reverse dependency) is in need of `wrapQTappsHook`.
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>
