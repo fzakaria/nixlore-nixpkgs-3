@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: minor spelling and stylistic fixes
-Date: Mon, 06 Apr 2020 00:39:24 +0000
-Message-ID: <84395.c609513154@nixpkgs.nixlore.dev>
-In-Reply-To: <84395@nixpkgs.nixlore.dev>
-References: <84395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gnome2.gnome_icon_theme: 2.91.93 -> 3.12.0
+Date: Mon, 06 Apr 2020 00:43:13 +0000
+Message-ID: <84230.c609513811@nixpkgs.nixlore.dev>
+In-Reply-To: <84230@nixpkgs.nixlore.dev>
+References: <84230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84395#issuecomment-609513154
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84230#issuecomment-609513811
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also backported to 20.03: 2444e3c4180bd8dafb11cc2a6e4e64ca8b402456
+Could you also move it out of `gnome2` attribute set, then? I intend to get rid of it this cycle.
