@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: 1.27.1 -> 1.28.0
-Date: Mon, 06 Apr 2020 02:59:09 +0000
-Message-ID: <84156.merged.1586141949@nixpkgs.nixlore.dev>
-In-Reply-To: <84156@nixpkgs.nixlore.dev>
-References: <84156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: 0.18.0 -> 0.19.0
+Date: Mon, 06 Apr 2020 03:01:00 +0000
+Message-ID: <84413.c609541213@nixpkgs.nixlore.dev>
+In-Reply-To: <84413@nixpkgs.nixlore.dev>
+References: <84413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84156
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84413#issuecomment-609541213
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 415e26531d6fb2ce1613c7859a841bee24fade7e.
+Thanks for the update. @r-ryantm the bot already submitted a pr. https://github.com/NixOS/nixpkgs/pull/84338
