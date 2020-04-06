@@ -1,92 +1,193 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qm-dsp: init at 1.7.1
-Date: Mon, 06 Apr 2020 13:37:26 +0000
-Message-ID: <84470.patch.1ff54d019ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ardour: clean up the expression
+Date: Mon, 06 Apr 2020 13:37:27 +0000
+Message-ID: <84470.patch.3f7515cb8c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <84470@nixpkgs.nixlore.dev>
 References: <84470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84470/commits/1ff54d019ffaced7f6998bc279842f5603f2dc9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84470/commits/3f7515cb8c1df47278afba776fa0933d764000ba
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* Remove unneeded dependencies
+* Stop vendoring other dependencies (fluidsynth, hidapi, libltc, qm-dsp)
+* Fix using incorrect libusb version (libusb package is just a legacy compat layer)
+* Move build-time dependencies to nativeBuildInputs
+* Install freedesktop files & man page
+* Drop libintl replacement that no longer applies
 ---
- .../libraries/audio/qm-dsp/default.nix        | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/libraries/audio/qm-dsp/default.nix
+ pkgs/applications/audio/ardour/default.nix | 85 ++++++++++------------
+ pkgs/top-level/all-packages.nix            |  4 +-
+ 2 files changed, 41 insertions(+), 48 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/qm-dsp/default.nix b/pkgs/development/libraries/audio/qm-dsp/default.nix
-new file mode 100644
-index 000000000000..d363a559042b
---- /dev/null
-+++ b/pkgs/development/libraries/audio/qm-dsp/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, kissfft
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qm-dsp";
-+  version = "1.7.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "c4dm";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "e1PtCIzp7zIz+KKRxEGlAXTNqZ35vPgQ4opJKHIPa+4=";
-+  };
-+
-+  patches = [
-+    # Make installable
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/qm-dsp/raw/6eb385e2f970c4150f9c8eba73b558318475ed15/f/qm-dsp-install.patch";
-+      sha256 = "7JDg9yOECWG7Ql5lIoC4L++R1gUlKfztvED5Ey4YLxw=";
-+    })
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/qm-dsp/raw/6eb385e2f970c4150f9c8eba73b558318475ed15/f/qm-dsp-flags.patch";
-+      sha256 = "2HRSbSFxC8DPXOgcflyBYeJI3NwO/1CFmyRdvYo09og=";
-+      postFetch = ''
-+        sed -i 's~/Makefile~/build/linux/Makefile.linux32~g' "$out"
-+      '';
-+    })
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index c47375d59380..a17f4aa16486 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -13,26 +13,24 @@
+ , graphviz
+ , gtkmm2
+ , libjack2
+-, libgnomecanvas
+-, libgnomecanvasmm
+ , liblo
+-, libmad
+ , libogg
+-, librdf_raptor
+-, librdf_rasqal
+ , libsamplerate
+ , libsigcxx
+ , libsndfile
+-, libusb
+-, libuuid
++, libusb1
++, fluidsynth_1
++, hidapi
++, libltc
++, qm-dsp
+ , libxml2
+-, libxslt
+ , lilv
+ , lrdf
+ , lv2
+ , makeWrapper
+ , perl
+-, pkgconfig
++, pkg-config
++, itstool
+ , python2
+ , rubberband
+ , serd
+@@ -68,6 +66,13 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     wafHook
++    makeWrapper
++    pkg-config
++    itstool
++    doxygen
++    graphviz # for dot
++    perl
++    python2
+   ];
+ 
+   buildInputs = [
+@@ -76,37 +81,28 @@ in stdenv.mkDerivation rec {
+     boost
+     cairomm
+     curl
+-    doxygen
+     dbus
+     fftw
+     fftwSinglePrec
+     flac
+     glibmm
+-    graphviz
+     gtkmm2
+     libjack2
+-    libgnomecanvas
+-    libgnomecanvasmm
+     liblo
+-    libmad
+     libogg
+-    librdf_raptor
+-    librdf_rasqal
+     libsamplerate
+     libsigcxx
+     libsndfile
+-    libusb
+-    libuuid
++    libusb1
++    fluidsynth_1
++    hidapi
++    libltc
++    qm-dsp
+     libxml2
+-    libxslt
+     lilv
+     lrdf
+     lv2
+-    makeWrapper
+     pango
+-    perl
+-    pkgconfig
+-    python2
+     rubberband
+     serd
+     sord
+@@ -117,36 +113,35 @@ in stdenv.mkDerivation rec {
+     libarchive
+   ];
+ 
++  wafConfigureFlags = [
++    "--optimize"
++    "--docs"
++    "--use-external-libs"
++    "--freedesktop"
++    "--with-backends=jack,alsa,dummy"
 +  ];
 +
-+  buildInputs = [
-+    kissfft
-+  ];
++  NIX_CFLAGS_COMPILE = "-I${qm-dsp}/include/qm-dsp";
 +
-+  makefile = "build/linux/Makefile.linux32";
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+    "LIBDIR=${placeholder "out"}/lib"
-+  ];
-+
-+  NIX_CFLAGS_COMPILE = "-I${kissfft}/include/kissfft";
-+
-+  meta = with stdenv.lib; {
-+    description = "A C++ library of functions for DSP and Music Informatics purposes";
-+    homepage = "https://code.soundsoftware.ac.uk/projects/qm-dsp";
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.goibhniu ];
-+    platforms = platforms.linux;
-+  };
-+}
+   # ardour's wscript has a "tarball" target but that required the git revision
+   # be available. Since this is an unzipped tarball fetched from github we
+   # have to do that ourself.
+-  patchPhase = ''
++  postPatch = ''
+     printf '#include "libs/ardour/ardour/revision.h"\nnamespace ARDOUR { const char* revision = \"${tag}-${builtins.substring 0 8 src.rev}\"; }\n' > libs/ardour/revision.cc
+-    sed 's|/usr/include/libintl.h|${glibc.dev}/include/libintl.h|' -i wscript
+     patchShebangs ./tools/
+   '';
+ 
+-  wafConfigureFlags = [
+-    "--optimize"
+-    "--docs"
+-    "--with-backends=jack,alsa,dummy"
+-  ];
+-
+   postInstall = ''
+-    # Install desktop file
+-    mkdir -p "$out/share/applications"
+-    cat > "$out/share/applications/ardour.desktop" << EOF
+-    [Desktop Entry]
+-    Name=Ardour 5
+-    GenericName=Digital Audio Workstation
+-    Comment=Multitrack harddisk recorder
+-    Exec=$out/bin/ardour5
+-    Icon=$out/share/ardour5/resources/Ardour-icon_256px.png
+-    Terminal=false
+-    Type=Application
+-    X-MultipleArgs=false
+-    Categories=GTK;Audio;AudioVideoEditing;AudioVideo;Video;
+-    EOF
++    # wscript does not install these for some reason
++    install -vDm 644 "build/gtk2_ardour/ardour.xml" \
++      -t "$out/share/mime/packages"
++    install -vDm 644 "build/gtk2_ardour/ardour5.desktop" \
++      -t "$out/share/applications"
++    for size in 16 22 32 48 256 512; do
++      install -vDm 644 "gtk2_ardour/resources/Ardour-icon_''${size}px.png" \
++        "$out/share/icons/hicolor/''${size}x''${size}/apps/ardour5.png"
++    done
++    install -vDm 644 "ardour.1"* -t "$out/share/man/man1"
+   '';
+ 
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b100d4b293ae..ffb4b1c85e4e 100644
+index ffb4b1c85e4e..64eee32b5aa0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14212,6 +14212,8 @@ in
+@@ -18405,9 +18405,7 @@ in
  
-   lvtk = callPackage ../development/libraries/audio/lvtk { };
+   aqemu = libsForQt5.callPackage ../applications/virtualization/aqemu { };
  
-+  qm-dsp = callPackage ../development/libraries/audio/qm-dsp { };
-+
-   qradiolink = callPackage ../applications/radio/qradiolink { };
+-  ardour = callPackage ../applications/audio/ardour {
+-    inherit (gnome2) libgnomecanvas libgnomecanvasmm;
+-  };
++  ardour = callPackage ../applications/audio/ardour { };
  
-   qrupdate = callPackage ../development/libraries/qrupdate { };
+   arelle = with python3Packages; toPythonApplication arelle;
+ 
