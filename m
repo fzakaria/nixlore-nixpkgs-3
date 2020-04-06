@@ -1,55 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/33] retroarch: add wayland dependency and fix cross
-Date: Mon, 06 Apr 2020 01:50:58 +0000
-Message-ID: <84415.patch.7d278d7e33df@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/33] git: fix cross compilation
+Date: Mon, 06 Apr 2020 01:50:59 +0000
+Message-ID: <84415.patch.d0dbdfea4f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <84415@nixpkgs.nixlore.dev>
 References: <84415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415/commits/7d278d7e33dfe8f9f8dbe690648b06916e2f55a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415/commits/d0dbdfea4f4d3b5444a154f67e0b5215196d0c34
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Need custom pkg-config setting
-- add wayland & libxkbcommon
 ---
- pkgs/misc/emulators/retroarch/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../version-management/git-and-tools/git/default.nix            | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
-index 02d098654321..812b9eabc5a4 100644
---- a/pkgs/misc/emulators/retroarch/default.nix
-+++ b/pkgs/misc/emulators/retroarch/default.nix
-@@ -15,6 +15,8 @@
- , enableNvidiaCgToolkit ? false, nvidia_cg_toolkit ? null
- , withVulkan ? stdenv.isLinux, vulkan-loader ? null
- , fetchurl
-+, wayland
-+, libxkbcommon
- }:
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 02df27e745f4..2e8be30ac496 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -80,6 +80,8 @@ stdenv.mkDerivation {
+   configureFlags = stdenv.lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "ac_cv_fread_reads_directories=yes"
+     "ac_cv_snprintf_returns_bogus=no"
++    "ac_cv_iconv_omits_bom=no"
++    "ac_cv_prog_CURL_CONFIG=${curl.dev}/bin/curl-config"
+   ];
  
- with stdenv.lib;
-@@ -30,7 +32,7 @@ stdenv.mkDerivation rec {
-     rev = "v${version}";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ]
-+  nativeBuildInputs = [ pkgconfig wayland ]
-                       ++ optional withVulkan makeWrapper;
- 
-   buildInputs = [ ffmpeg freetype libxml2 libGLU libGL python3 SDL2 which ]
-@@ -38,7 +40,11 @@ stdenv.mkDerivation rec {
-                 ++ optional withVulkan vulkan-loader
-                 ++ optionals stdenv.isDarwin [ libobjc AppKit Foundation ]
-                 ++ optionals stdenv.isLinux [ alsaLib libdrm libpulseaudio libv4l libX11
--                                              libXdmcp libXext libXxf86vm mesa udev ];
-+                                              libXdmcp libXext libXxf86vm mesa udev
-+                                              wayland libxkbcommon ];
-+
-+  # we use prefix-less pkg-config
-+  PKG_CONF_PATH = "pkg-config";
- 
-   enableParallelBuilding = true;
- 
+   preBuild = ''
