@@ -1,21 +1,19 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
-Date: Mon, 06 Apr 2020 18:01:30 +0000
-Message-ID: <84283.c609948407@nixpkgs.nixlore.dev>
-In-Reply-To: <84283@nixpkgs.nixlore.dev>
-References: <84283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add peertube
+Date: Mon, 06 Apr 2020 18:03:28 +0000
+Message-ID: <84189.c609949404@nixpkgs.nixlore.dev>
+In-Reply-To: <84189@nixpkgs.nixlore.dev>
+References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609948407
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-609949404
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I've seen this fail on another build server which is an AMD EPYC. I've
-> > tested it on an `Intel Xeon E3-1275v6`, and that doesn't fail.
+> Would we benefit from something like this: [matthiasbeyer@7e72019](https://github.com/matthiasbeyer/nixpkgs/commit/7e72019aba61b1badbe757a768239e8ea51e2963)
 > 
-> Can you tell us which EPYC it was?  (Try lscpu.)
-> 
+> ???
 
-It's an EPYC 7401P.
+The idea is good, but I think it’s too much. You should have a look at this nice RFC: https://github.com/NixOS/rfcs/blob/e719102ace17c2b4a8b98efe0f08e344a7713dec/rfcs/0042-config-option.md to find a balance between "too much options" and "nothing configurable"
