@@ -1,22 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.cbor2: 5.0.1 -> 5.1.0
-Date: Mon, 06 Apr 2020 18:45:23 +0000
-Message-ID: <84473.r388522545@nixpkgs.nixlore.dev>
-In-Reply-To: <84473@nixpkgs.nixlore.dev>
-References: <84473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Cross compilation fixes [april 2020]
+Date: Mon, 06 Apr 2020 18:46:59 +0000
+Message-ID: <84415.rc404311618@nixpkgs.nixlore.dev>
+In-Reply-To: <84415.rc404172998@nixpkgs.nixlore.dev>
+References: <84415@nixpkgs.nixlore.dev> <84415.rc404172998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84473#pullrequestreview-388522545
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415#discussion_r404311618
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -88,7 +90,7 @@ stdenv.mkDerivation {
+>  
+>    makeFlags = [
+>      "prefix=\${out}"
+> -    "SHELL_PATH=${stdenv.shell}"
+> +    "SHELL_PATH=${if (stdenv.hostPlatform != stdenv.buildPlatform) then "/bin/sh" else stdenv.shell}"
 
-LGTM
+Yeah - patch-shebangs.sh bails out when the path is in the nix store.
 
-Result of nixpkgs-review pr 84473 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.cbor2  - python37Packages.cbor2  - python38Packages.cbor2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I'll leave this change out of this set for now. Using /bin/sh is definitely not good, so some other fix is needed. Git will still build, you just can't run some of its shell scripts.
