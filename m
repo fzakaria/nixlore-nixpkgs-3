@@ -1,84 +1,92 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kissft: init at 131
-Date: Mon, 06 Apr 2020 13:37:25 +0000
-Message-ID: <84470.patch.602bf811c1a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] qm-dsp: init at 1.7.1
+Date: Mon, 06 Apr 2020 13:37:26 +0000
+Message-ID: <84470.patch.1ff54d019ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <84470@nixpkgs.nixlore.dev>
 References: <84470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84470/commits/602bf811c1a55aa2887db9b41cbcad6012578450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84470/commits/1ff54d019ffaced7f6998bc279842f5603f2dc9a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/kissfft/default.nix | 45 +++++++++++++++++++
+ .../libraries/audio/qm-dsp/default.nix        | 53 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/kissfft/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/libraries/audio/qm-dsp/default.nix
 
-diff --git a/pkgs/development/libraries/kissfft/default.nix b/pkgs/development/libraries/kissfft/default.nix
+diff --git a/pkgs/development/libraries/audio/qm-dsp/default.nix b/pkgs/development/libraries/audio/qm-dsp/default.nix
 new file mode 100644
-index 000000000000..614a52370054
+index 000000000000..d363a559042b
 --- /dev/null
-+++ b/pkgs/development/libraries/kissfft/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/libraries/audio/qm-dsp/default.nix
+@@ -0,0 +1,53 @@
 +{ stdenv
 +, fetchFromGitHub
 +, fetchpatch
++, kissfft
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "kissfft";
-+  version = "131";
++  pname = "qm-dsp";
++  version = "1.7.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "mborgerding";
++    owner = "c4dm";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "4lmRyBzW4H5wXb0EpgAp/hbaE2SslB6rAJyyLLbCtSs=";
++    sha256 = "e1PtCIzp7zIz+KKRxEGlAXTNqZ35vPgQ4opJKHIPa+4=";
 +  };
 +
 +  patches = [
-+    # Allow installation into our prefix
-+    # Fix installation on Darwin
-+    # Create necessary directories
-+    # Make datatype configurable
++    # Make installable
 +    (fetchpatch {
-+      url = "https://github.com/mborgerding/kissfft/pull/38.patch";
-+      sha256 = "Rsrob1M+lxwEag6SV5FqaTeyiJaOpspZxVtkeihX4TI=";
++      url = "https://src.fedoraproject.org/rpms/qm-dsp/raw/6eb385e2f970c4150f9c8eba73b558318475ed15/f/qm-dsp-install.patch";
++      sha256 = "7JDg9yOECWG7Ql5lIoC4L++R1gUlKfztvED5Ey4YLxw=";
 +    })
-+    # Install headers as well
 +    (fetchpatch {
-+      url = "https://github.com/mborgerding/kissfft/commit/71df949992d2dbbe15ce707cf56c3fa1e43b1080.patch";
-+      sha256 = "9ap6ZWyioBiut9UQM3v6W1Uv+iP3Kmt27xWhIfWfBI4=";
++      url = "https://src.fedoraproject.org/rpms/qm-dsp/raw/6eb385e2f970c4150f9c8eba73b558318475ed15/f/qm-dsp-flags.patch";
++      sha256 = "2HRSbSFxC8DPXOgcflyBYeJI3NwO/1CFmyRdvYo09og=";
++      postFetch = ''
++        sed -i 's~/Makefile~/build/linux/Makefile.linux32~g' "$out"
++      '';
 +    })
 +  ];
++
++  buildInputs = [
++    kissfft
++  ];
++
++  makefile = "build/linux/Makefile.linux32";
 +
 +  makeFlags = [
 +    "PREFIX=${placeholder "out"}"
-+    "DATATYPE=double"
++    "LIBDIR=${placeholder "out"}/lib"
 +  ];
 +
++  NIX_CFLAGS_COMPILE = "-I${kissfft}/include/kissfft";
++
 +  meta = with stdenv.lib; {
-+    description = "A mixed-radix Fast Fourier Transform based up on the KISS principle";
-+    homepage = "https://github.com/mborgerding/kissfft";
-+    license = licenses.bsd3;
++    description = "A C++ library of functions for DSP and Music Informatics purposes";
++    homepage = "https://code.soundsoftware.ac.uk/projects/qm-dsp";
++    license = licenses.gpl2Plus;
 +    maintainers = [ maintainers.goibhniu ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39db9e9e04fe..b100d4b293ae 100644
+index b100d4b293ae..ffb4b1c85e4e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14182,6 +14182,8 @@ in
+@@ -14212,6 +14212,8 @@ in
  
-   readosm = callPackage ../development/libraries/readosm { };
+   lvtk = callPackage ../development/libraries/audio/lvtk { };
  
-+  kissfft = callPackage ../development/libraries/kissfft { };
++  qm-dsp = callPackage ../development/libraries/audio/qm-dsp { };
 +
-   lambdabot = callPackage ../development/tools/haskell/lambdabot {
-     haskellLib = haskell.lib;
-   };
+   qradiolink = callPackage ../applications/radio/qradiolink { };
+ 
+   qrupdate = callPackage ../development/libraries/qrupdate { };
