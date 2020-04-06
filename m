@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobmoji: Init at 2019-06-14-Emoji-12
-Date: Wed, 05 Feb 2020 00:11:53 +0000
-Message-ID: <65507.closed.1580861513@nixpkgs.nixlore.dev>
-In-Reply-To: <65507@nixpkgs.nixlore.dev>
-References: <65507@nixpkgs.nixlore.dev>
+Subject: Re: nix store on nilfs2 does not work out of the box
+Date: Mon, 06 Apr 2020 16:23:40 +0000
+Message-ID: <65548.c609896456@nixpkgs.nixlore.dev>
+In-Reply-To: <65548@nixpkgs.nixlore.dev>
+References: <65548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65507
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/65548#issuecomment-609896456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/github-was-purchased-by-microsoft/313/57
