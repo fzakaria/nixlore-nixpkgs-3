@@ -1,40 +1,40 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/34] pantheon.elementary-calendar: 5.0.3 -> 5.0.4
-Date: Mon, 06 Apr 2020 02:29:38 +0000
-Message-ID: <84418.patch.3434b85c751c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/34] pantheon.elementary-camera: 1.0.5 -> 1.0.6
+Date: Mon, 06 Apr 2020 02:29:39 +0000
+Message-ID: <84418.patch.802a803ec097@nixpkgs.nixlore.dev>
 In-Reply-To: <84418@nixpkgs.nixlore.dev>
 References: <84418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/3434b85c751c0e16c7ec969e093fb7cf90b27e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/802a803ec097305c049b0667b6db543541b6d976
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/apps/elementary-calendar/default.nix | 4 ++--
+ pkgs/desktops/pantheon/apps/elementary-camera/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-index 5a70fa94c5ee..c7e36d090226 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+index 7c95d88053dd..eb456df6d167 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+@@ -23,7 +23,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-calendar";
--  version = "5.0.3";
-+  version = "5.0.4";
+   pname = "elementary-camera";
+-  version = "1.0.5";
++  version = "1.0.6";
  
-   repoName = "calendar";
+   repoName = "camera";
  
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
      repo = repoName;
      rev = version;
--    sha256 = "1dqcmh585fjib4m8bs7qy23fv429s7q9nbcqnn0vvmy1n36fic4m";
-+    sha256 = "0ywk9w6d6nw7ir3f11xc13fr08ifvzpavq1c3x48kmmf69ywprdk";
+-    sha256 = "05amcljvc3w77a1b0c76y6rha8g0zm6lqflvg1g7jzz00jchx9d4";
++    sha256 = "13jg224h2436swd6kdkfs22icg0ja9lshvxwg5bqnb5fshspkjba";
    };
  
    passthru = {
