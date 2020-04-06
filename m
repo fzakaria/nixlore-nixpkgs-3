@@ -1,19 +1,27 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins: upgrade all to latest
-Date: Mon, 06 Apr 2020 15:50:18 +0000
-Message-ID: <84414.r388385219@nixpkgs.nixlore.dev>
-In-Reply-To: <84414@nixpkgs.nixlore.dev>
-References: <84414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Cross compilation fixes [april 2020]
+Date: Mon, 06 Apr 2020 15:50:28 +0000
+Message-ID: <84415.rc404198934@nixpkgs.nixlore.dev>
+In-Reply-To: <84415.rc404194605@nixpkgs.nixlore.dev>
+References: <84415@nixpkgs.nixlore.dev> <84415.rc404194605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84414#pullrequestreview-388385219
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415#discussion_r404198934
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+> @@ -20,14 +24,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    mkdir -p .cargo
+> +    cat >> .cargo/config <<'EOF'
+> +    [target."${toRustTarget stdenv.buildPlatform}"]
+> +    "linker" = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
+> +    [target."${toRustTarget stdenv.hostPlatform}"]
+> +    "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+> +    EOF
+> +  '';
 
-Thanks!  This works for my two plugins (ctrlw and plumb)
-
-Reviewed-by: eraserhd <eraserhd@users.noreply.github.com>
+Some setup hook would be nice if it is not possible to hard code this during compilation.
