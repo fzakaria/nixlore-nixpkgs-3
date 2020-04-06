@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] atari800: 4.0.0 -> 4.2.0
-Date: Mon, 06 Apr 2020 15:35:03 +0000
-Message-ID: <83821.rc404187290@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 16:56:18 +0000
+Message-ID: <83821.rc404244241@nixpkgs.nixlore.dev>
 In-Reply-To: <83821.rc403833073@nixpkgs.nixlore.dev>
 References: <83821@nixpkgs.nixlore.dev> <83821.rc403833073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83821#discussion_r404187290
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83821#discussion_r404244241
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "atari800";
 > +    rev = "ATARI800_4_2_0";
 
-I was thinking about it! But I am not an expert on string substitution functions in Nix language yet.
-Otherwise, it looks a good idea to me.
+```suggestion
+    rev = "ATARI800_${replaceChars ["."] ["_"] version}";
+```
