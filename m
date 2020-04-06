@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: 1.0.3151 -> 1.0.3627
-Date: Mon, 06 Apr 2020 01:00:48 +0000
-Message-ID: <84410.merged.1586134848@nixpkgs.nixlore.dev>
-In-Reply-To: <84410@nixpkgs.nixlore.dev>
-References: <84410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stig: fix build
+Date: Mon, 06 Apr 2020 01:02:13 +0000
+Message-ID: <84301.rc403784742@nixpkgs.nixlore.dev>
+In-Reply-To: <84301.rc403663690@nixpkgs.nixlore.dev>
+References: <84301@nixpkgs.nixlore.dev> <84301.rc403663690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84410
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84301#discussion_r403784742
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 720b3eaf2bc4dda7c14cfb519ab0ce10a974e0c0.
+> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
+> @@ -44,7 +44,9 @@ python3.pkgs.buildPythonApplication rec {
+>    ];
+>  
+>    checkPhase = ''
+> -    pytest tests
+> +    LC_ALL=en_US.utf8 pytest tests \
+> +      --deselect=tests/commands_test/misc_cmds_test.py::TestSetCmd::test_setting_with_eval \
+
+I've removed the deselect of`test_setting_with_eval` and added a comment about `test_string__month_day_hour_minute_second`
