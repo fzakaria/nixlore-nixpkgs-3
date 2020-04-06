@@ -1,117 +1,139 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/34] pantheon.cerbere: remove
-Date: Mon, 06 Apr 2020 02:30:04 +0000
-Message-ID: <84418.patch.5e12c6403d63@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/34] pantheon.elementary-dock: init at 2020-02-28
+Date: Mon, 06 Apr 2020 02:30:05 +0000
+Message-ID: <84418.patch.2c4c02510754@nixpkgs.nixlore.dev>
 In-Reply-To: <84418@nixpkgs.nixlore.dev>
 References: <84418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/5e12c6403d63e9c8f037eed8b872814fc14bf6be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/2c4c02510754a2200a0a40878375556a99c504ea
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It seems Pantheon has forked Plank.
 ---
- .../x11/desktop-managers/pantheon.nix         |  1 -
- pkgs/desktops/pantheon/default.nix            |  4 +-
- .../pantheon/services/cerbere/default.nix     | 58 -------------------
- 3 files changed, 2 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/services/cerbere/default.nix
+ .../x11/desktop-managers/pantheon.nix         |  2 +-
+ .../pantheon/apps/elementary-dock/default.nix | 78 +++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |  2 +
+ 3 files changed, 81 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/desktops/pantheon/apps/elementary-dock/default.nix
 
 diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-index 869c66944897..882f3a8e8c4d 100644
+index 882f3a8e8c4d..9782b950dad6 100644
 --- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
-@@ -206,7 +206,6 @@ in
-         })
+@@ -181,7 +181,6 @@ in
+         hicolor-icon-theme
+         lightlocker
+         onboard
+-        plank
+         qgnomeplatform
+         shared-mime-info
+         sound-theme-freedesktop
+@@ -195,6 +194,7 @@ in
  
-         # Services
--        cerbere
-         elementary-capnet-assist
-         elementary-dpms-helper
-         elementary-settings-daemon
+         # Desktop
+         elementary-default-settings
++        elementary-dock
+         elementary-session-settings
+         elementary-shortcut-overlay
+         gala
+diff --git a/pkgs/desktops/pantheon/apps/elementary-dock/default.nix b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+new file mode 100644
+index 000000000000..ee9df9955f40
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/elementary-dock/default.nix
+@@ -0,0 +1,78 @@
++{ stdenv
++, fetchFromGitHub
++, vala
++, atk
++, cairo
++, dconf
++, glib
++, gtk3
++, libwnck3
++, libX11
++, libXfixes
++, libXi
++, pango
++, gettext
++, pkgconfig
++, libxml2
++, bamf
++, gdk-pixbuf
++, libdbusmenu-gtk3
++, gnome-menus
++, libgee
++, wrapGAppsHook
++, pantheon
++, meson
++, ninja
++}:
++
++stdenv.mkDerivation rec {
++  pname = "elementary-dock";
++  version = "unstable-2020-02-28";
++
++  outputs = [ "out" "dev" ];
++
++  repoName = "dock";
++
++  src = fetchFromGitHub {
++    owner = "elementary";
++    repo = repoName;
++    rev = "ac87d9063dc9c81d90f42f3002ad9c5b49460a82";
++    sha256 = "0lhjzd370fza488dav8n155ss486wqv6y7ldkahwg0c3zvlsvha7";
++  };
++
++  nativeBuildInputs = [
++    gettext
++    meson
++    ninja
++    libxml2 # xmllint
++    pkgconfig
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    atk
++    bamf
++    cairo
++    gdk-pixbuf
++    glib
++    gnome-menus
++    dconf
++    gtk3
++    libX11
++    libXfixes
++    libXi
++    libdbusmenu-gtk3
++    libgee
++    libwnck3
++    pango
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Elegant, simple, clean dock";
++    homepage = "https://github.com/elementary/dock";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ davidak ] ++ pantheon.maintainers;
++  };
++}
 diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index d4e6b192f200..8f9110c154b0 100644
+index 8f9110c154b0..b545a69e4247 100644
 --- a/pkgs/desktops/pantheon/default.nix
 +++ b/pkgs/desktops/pantheon/default.nix
-@@ -99,8 +99,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -47,6 +47,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   #### SERVICES
+   elementary-code = callPackage ./apps/elementary-code { };
  
--  cerbere = callPackage ./services/cerbere { };
--
-   contractor = callPackage ./services/contractor { };
- 
-   elementary-capnet-assist = callPackage ./services/elementary-capnet-assist { };
-@@ -200,4 +198,6 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   inherit (pkgs) vala; # added 2019-10-10
- 
-+  cerbere = throw "Cerbere is now obsolete https://github.com/elementary/cerbere/releases/tag/2.5.1.";
++  elementary-dock = callPackage ./apps/elementary-dock { };
 +
- })
-diff --git a/pkgs/desktops/pantheon/services/cerbere/default.nix b/pkgs/desktops/pantheon/services/cerbere/default.nix
-deleted file mode 100644
-index a911440fa5de..000000000000
---- a/pkgs/desktops/pantheon/services/cerbere/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{ stdenv
--, fetchFromGitHub
--, pantheon
--, pkgconfig
--, meson
--, python3
--, ninja
--, glib
--, libgee
--, vala
--, wrapGAppsHook
--}:
--
--stdenv.mkDerivation rec {
--  pname = "cerbere";
--  version = "2.5.0";
--
--  src = fetchFromGitHub {
--    owner = "elementary";
--    repo = pname;
--    rev = version;
--    sha256 = "12y6gg4vyc1rhdm2c7pr7bgmdrah7ddphyh25fgh3way8l9gh7vw";
--  };
--
--  passthru = {
--    updateScript = pantheon.updateScript {
--      attrPath = "pantheon.${pname}";
--    };
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkgconfig
--    python3
--    vala
--    wrapGAppsHook
--  ];
--
--  buildInputs = [
--    glib
--    libgee
--  ];
--
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
--  meta = with stdenv.lib; {
--    description = "A simple service to ensure uptime of essential processes";
--    homepage = https://github.com/elementary/cerbere;
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = pantheon.maintainers;
--  };
--
--}
+   elementary-files = callPackage ./apps/elementary-files { };
+ 
+   elementary-feedback = callPackage ./apps/elementary-feedback { };
