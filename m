@@ -1,31 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xfce: add update script
-Date: Mon, 06 Apr 2020 14:49:59 +0000
-Message-ID: <84292.c609841747@nixpkgs.nixlore.dev>
-In-Reply-To: <84292@nixpkgs.nixlore.dev>
-References: <84292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.sedlex: fix dependencies
+Date: Mon, 06 Apr 2020 14:50:58 +0000
+Message-ID: <84481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84292#issuecomment-609841747
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84481
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently running update.nix will generate a .drv per package. That isn't very fast.
-> 
-> If you make `update.nix` return a list we can avoid this.
-> 
-> Look how gnome3's update script takes all the arguments the nix expression needs:
-> 
->     * https://github.com/NixOS/nixpkgs/blob/e41a9d21c1c121d41a6b29e0f9e1027f84b87f60/pkgs/desktops/gnome-3/update.nix#L9
-> 
-> 
-> and then puts them into a list:
-> 
->     * https://github.com/NixOS/nixpkgs/blob/e41a9d21c1c121d41a6b29e0f9e1027f84b87f60/pkgs/desktops/gnome-3/update.nix#L16
-> 
-> 
-> now it will just have a list of commands to run.
+###### Motivation for this change
 
-Done.
+Using this library as a dependency could fail at Dune files internal to Sedlex.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84481
+base-commit: a737f030cfb0455a0d67e4f368b9285b7b334d5b
