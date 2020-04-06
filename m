@@ -1,15 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Pantheon use mutter334
-Date: Mon, 06 Apr 2020 04:08:25 +0000
-Message-ID: <73906.c609554130@nixpkgs.nixlore.dev>
-In-Reply-To: <73906@nixpkgs.nixlore.dev>
-References: <73906@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 04:16:22 +0000
+Message-ID: <73906.rc403821218@nixpkgs.nixlore.dev>
+In-Reply-To: <73906.patch.7281bc7617b5@nixpkgs.nixlore.dev>
+References: <73906@nixpkgs.nixlore.dev> <73906.patch.7281bc7617b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#issuecomment-609554130
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73906#discussion_r403821218
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test pantheon
+> diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+> @@ -70,6 +70,7 @@ stdenv.mkDerivation rec {
+>  
+>    patches = [
+>      ./plugins-dir.patch
+> +    ./use-new-notifications-default.patch
+
+Can't we use the override here as well?
