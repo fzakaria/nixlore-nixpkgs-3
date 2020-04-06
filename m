@@ -1,32 +1,35 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
-Date: Mon, 06 Apr 2020 13:18:25 +0000
-Message-ID: <84466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add bqv
+Date: Mon, 06 Apr 2020 13:18:26 +0000
+Message-ID: <84466.patch.f93e3ee28119@nixpkgs.nixlore.dev>
+In-Reply-To: <84466@nixpkgs.nixlore.dev>
+References: <84466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466/commits/f93e3ee28119e9f33f66298b7f9b185628577ee8
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-psycopg2cffi for pypy3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84466
-base-commit: 1e0b28af55f553c5a34c1ca2ae7637beb88584aa
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3551ef849ed0..a780e246515f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1067,6 +1067,12 @@
+     githubId = 3465841;
+     name = "Boris Sukholitko";
+   };
++  bqv = {
++    email = "nixpkgs@fron.io";
++    github = "bqv";
++    githubId = 822863;
++    name = "Tony Olagbaiye";
++  };
+   bradediger = {
+     email = "brad@bradediger.com";
+     github = "bradediger";
