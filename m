@@ -1,31 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] linux_*_hardened: don't set FORTIFY_SOURCE
-Date: Mon, 06 Apr 2020 23:21:08 +0000
-Message-ID: <84522.patch.7fdfe5381d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] nixos/hardened: don't set slab_nomerge
+Date: Mon, 06 Apr 2020 23:21:09 +0000
+Message-ID: <84522.patch.3b32cd2a5b95@nixpkgs.nixlore.dev>
 In-Reply-To: <84522@nixpkgs.nixlore.dev>
 References: <84522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522/commits/7fdfe5381d338c6f8fae6752b69055401e170627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522/commits/3b32cd2a5b951a82e37c2d8f9069ac3f12d62868
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstreamed in anthraxx/linux-hardened@d12c0d5f0c43f299634af7268f63929c1aaa10ee.
+Upstreamed in anthraxx/linux-hardened@df29f9248c6b2459dcaae216dc6f4751fab4ff3b.
 ---
- pkgs/os-specific/linux/kernel/hardened-config.nix | 3 ---
+ nixos/modules/profiles/hardened.nix | 3 ---
  1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
-index 63ed2219f48e..95510fe218e3 100644
---- a/pkgs/os-specific/linux/kernel/hardened-config.nix
-+++ b/pkgs/os-specific/linux/kernel/hardened-config.nix
-@@ -82,7 +82,4 @@ assert (versionAtLeast version "4.9");
-   CC_STACKPROTECTOR_REGULAR = whenOlder "4.18" no;
-   CC_STACKPROTECTOR_STRONG  = whenOlder "4.18" yes;
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index 35743d83134b..49cd3504aa0f 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -37,9 +37,6 @@ with lib;
+     # Slab/slub sanity checks, redzoning, and poisoning
+     "slub_debug=FZP"
  
--  # Enable compile/run-time buffer overflow detection ala glibc's _FORTIFY_SOURCE
--  FORTIFY_SOURCE = whenAtLeast "4.13" yes;
+-    # Disable slab merging to make certain heap overflow attacks harder
+-    "slab_nomerge"
 -
- }
+     # Overwrite free'd memory
+     "page_poison=1"
+ 
