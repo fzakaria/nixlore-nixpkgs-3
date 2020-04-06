@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 440.59 -> 440.64
-Date: Mon, 06 Apr 2020 22:24:28 +0000
-Message-ID: <84163.merged.1586211868@nixpkgs.nixlore.dev>
-In-Reply-To: <84163@nixpkgs.nixlore.dev>
-References: <84163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
+Date: Mon, 06 Apr 2020 22:36:37 +0000
+Message-ID: <84158.c610072732@nixpkgs.nixlore.dev>
+In-Reply-To: <84158@nixpkgs.nixlore.dev>
+References: <84158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84163
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#issuecomment-610072732
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b0d2f3fd153167b0c8ce84bb71e766a39ed4c9d.
+> Not sure what's actually needed in stage-1 for this to run as early as possible.
+
+I believe from the people I've talked to about this, it would be https://github.com/NixOS/nixpkgs/pull/74842/.
