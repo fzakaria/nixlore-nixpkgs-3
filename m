@@ -1,84 +1,54 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] qstopmotion: format inputs and arguments
-Date: Mon, 06 Apr 2020 07:38:54 +0000
-Message-ID: <84449.patch.f04b40ae4be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] guvcview: use libsForQt5.callPackage
+Date: Mon, 06 Apr 2020 07:38:55 +0000
+Message-ID: <84449.patch.59588b68cd18@nixpkgs.nixlore.dev>
 In-Reply-To: <84449@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449/commits/f04b40ae4be7cb0790839d4539baf636639edbed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449/commits/59588b68cd185a21b917daabc057dcd42a6803d8
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/qstopmotion/default.nix             | 50 ++++++++++++++++---
- 1 file changed, 43 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/guvcview/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
-index 4a6d2a05a670..ec1df91bbfc3 100644
---- a/pkgs/applications/video/qstopmotion/default.nix
-+++ b/pkgs/applications/video/qstopmotion/default.nix
-@@ -1,6 +1,22 @@
--{ mkDerivation, stdenv, fetchurl, qt5, ffmpeg, guvcview, cmake, ninja, libxml2
--, gettext, pkgconfig, libgphoto2, gphoto2, v4l-utils, libv4l, pcre
--, qwt, extra-cmake-modules }:
-+{ stdenv
-+, mkDerivation
-+, fetchurl
-+, qt5
-+, ffmpeg
-+, guvcview
-+, cmake
-+, ninja
-+, libxml2
-+, gettext
-+, pkgconfig
-+, libgphoto2
-+, gphoto2
-+, v4l-utils
-+, libv4l
-+, pcre
-+, qwt
-+, extra-cmake-modules
-+}:
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+index 0efdbcede483..d780cade7865 100644
+--- a/pkgs/os-specific/linux/guvcview/default.nix
++++ b/pkgs/os-specific/linux/guvcview/default.nix
+@@ -16,7 +16,7 @@
+ , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
+ , libpulseaudio ? null
+ , useQt ? false
+-, qt5 ? null
++, qtbase ? null
+ , wrapQtAppsHook ? null
+ # can be turned off if used as a library
+ , useGtk ? true
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+     ++ stdenv.lib.optionals (pulseaudioSupport) [ libpulseaudio ]
+     ++ stdenv.lib.optionals (useGtk) [ gtk3 ]
+     ++ stdenv.lib.optionals (useQt) [
+-      qt5.qtbase
++      qtbase
+     ]
+   ;
+   configureFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a05c25bd861..5b773bf5929a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19848,7 +19848,7 @@ in
  
- mkDerivation rec {
-   pname = "qstopmotion";
-@@ -11,11 +27,31 @@ mkDerivation rec {
-     sha256 = "03r6jxyq0bak2vsy2b78nk27m7fm96hnl8cx11l3l17704j4iglh";
-   };
+   gvisor-containerd-shim = callPackage ../applications/virtualization/gvisor/containerd-shim.nix { };
  
--  buildInputs = with qt5; [ v4l-utils libv4l pcre qtbase qtmultimedia ffmpeg guvcview
--                            qwt qtquickcontrols qtimageformats qtxmlpatterns ];
-+  buildInputs = with qt5; [
-+    v4l-utils
-+    libv4l
-+    pcre
-+    qtbase
-+    qtmultimedia
-+    ffmpeg
-+    guvcview
-+    qwt
-+    qtquickcontrols
-+    qtimageformats
-+    qtxmlpatterns
-+  ];
+-  guvcview = callPackage ../os-specific/linux/guvcview { };
++  guvcview = libsForQt5.callPackage ../os-specific/linux/guvcview { };
  
--  nativeBuildInputs = [ pkgconfig cmake extra-cmake-modules ninja
--                        gettext libgphoto2 gphoto2 libxml2 libv4l ];
-+  nativeBuildInputs = [
-+    pkgconfig
-+    cmake
-+    extra-cmake-modules
-+    ninja
-+    gettext
-+    libgphoto2
-+    gphoto2
-+    libxml2
-+    libv4l
-+  ];
+   gxmessage = callPackage ../applications/misc/gxmessage { };
  
-   patchPhase = ''
-     substituteInPlace CMakeLists.txt \
