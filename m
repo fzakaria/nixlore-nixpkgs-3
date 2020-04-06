@@ -1,84 +1,47 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/34] pantheon.switchboard-plug-network: 2.2.0 -> 2.3.0
-Date: Mon, 06 Apr 2020 02:29:49 +0000
-Message-ID: <84418.patch.d63add451686@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/34] pantheon.switchboard-plug-notifications: 2.1.5 -> 2.1.6
+Date: Mon, 06 Apr 2020 02:29:50 +0000
+Message-ID: <84418.patch.9f4e21ff3ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <84418@nixpkgs.nixlore.dev>
 References: <84418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/d63add451686b67631b4bc194801f515faabd928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84418/commits/9f4e21ff3ed0785cee11aa490aff12e14179dcaf
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../switchboard-plugs/network/default.nix     |  4 ++--
- .../switchboard-plugs/network/fix-paths.patch | 23 ++++++-------------
- 2 files changed, 9 insertions(+), 18 deletions(-)
+ .../apps/switchboard-plugs/notifications/default.nix        | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-index 6e050c92d805..33048b35e5b0 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+index bd7fee51d8dc..781aaf2fad2c 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/notifications/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-network";
--  version = "2.2.0";
-+  version = "2.3.0";
+   pname = "switchboard-plug-notifications";
+-  version = "2.1.5";
++  version = "2.1.6";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "0zg4bxrrw1nmm91yp8ymji7mha2wcjrwljcnpcvxq7lf8f2k0145";
-+    sha256 = "0pqkr7swjgla8klcjdcwgk2fipiwvylk8m71l1fymazvzwxrbxw6";
+-    sha256 = "0p0aj3bbjrh6x8wajqqb5yqm2iqfnj7kp16zf4hdr4siw0sx5p8n";
++    sha256 = "1ikq058svdan0whg4ks35m50apvbmzcz7h2wznxdbsimczzvj5sz";
    };
  
    passthru = {
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
-index e2d7a6d49705..b99f59fb2684 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/fix-paths.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/Views/VPNPage.vala b/src/Views/VPNPage.vala
--index 82e7826..cf00145 100644
-+index ba9dc22..a12871a 100644
- --- a/src/Views/VPNPage.vala
- +++ b/src/Views/VPNPage.vala
--@@ -265,7 +265,7 @@ public class Network.VPNPage : Network.Widgets.Page {
-+@@ -264,7 +264,7 @@ public class Network.VPNPage : Network.Widgets.Page {
-      private void try_connection_editor (string args) {
-          try {
-              var appinfo = AppInfo.create_from_commandline (
-@@ -12,24 +12,15 @@ index 82e7826..cf00145 100644
-                  GLib.AppInfoCreateFlags.NONE
-              );
- diff --git a/src/Widgets/SettingsButton.vala b/src/Widgets/SettingsButton.vala
--index ed36b38..bc71c0c 100644
-+index 5849b69..7bbd172 100644
- --- a/src/Widgets/SettingsButton.vala
- +++ b/src/Widgets/SettingsButton.vala
--@@ -24,7 +24,7 @@
--             clicked.connect (() => {
--                 try {
--                     var appinfo = AppInfo.create_from_commandline (
---                        "nm-connection-editor",
--+                        "@networkmanagerapplet@/bin/nm-connection-editor",
--                         null,
--                         AppInfoCreateFlags.NONE
--                     );
--@@ -71,7 +71,7 @@
--         private void edit_connection_uuid (string uuid) {
-+@@ -55,7 +55,7 @@ public class Network.Widgets.SettingsButton : Gtk.Button {
-+         clicked.connect (() => {
-              try {
-                  var appinfo = AppInfo.create_from_commandline (
---                    "nm-connection-editor --edit=%s".printf (uuid), null, AppInfoCreateFlags.NONE
--+                    "@networkmanagerapplet@/bin/nm-connection-editor --edit=%s".printf (uuid), null, AppInfoCreateFlags.NONE
-+-                    "nm-connection-editor %s".printf (args), null, AppInfoCreateFlags.NONE
-++                    "@networkmanagerapplet@/bin/nm-connection-editor %s".printf (args), null, AppInfoCreateFlags.NONE
-                  );
-  
-                  appinfo.launch (null, null);
+@@ -42,8 +42,6 @@ stdenv.mkDerivation rec {
+     switchboard
+   ];
+ 
+-  PKG_CONFIG_SWITCHBOARD_2_0_PLUGSDIR = "${placeholder "out"}/lib/switchboard";
+-
+   meta = with stdenv.lib; {
+     description = "Switchboard Notifications Plug";
+     homepage = https://github.com/elementary/switchboard-plug-notifications;
