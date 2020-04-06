@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/release-combined.nix: fix tested/supportedSystems (master version of #82886)
-Date: Mon, 06 Apr 2020 14:32:36 +0000
-Message-ID: <83249.c609831779@nixpkgs.nixlore.dev>
-In-Reply-To: <83249@nixpkgs.nixlore.dev>
-References: <83249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
+Date: Mon, 06 Apr 2020 16:05:13 +0000
+Message-ID: <83447.rc404209615@nixpkgs.nixlore.dev>
+In-Reply-To: <83447.rc403449029@nixpkgs.nixlore.dev>
+References: <83447@nixpkgs.nixlore.dev> <83447.rc403449029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83249#issuecomment-609831779
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#discussion_r404209615
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/qiskit-aqua/default.nix b/pkgs/development/python-modules/qiskit-aqua/default.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace "pyscf; sys_platform == 'linux' or (python_version < '3.8' and sys_platform != 'win32')" ""
+> +
+> +    # Add ImportWarning when running qiskit.chemistry (pyscf is a chemistry package) that pyscf is not included
+> +    echo -e "\nimport warnings\ntry: import pyscf;\nexcept:\n    " \
+> +      "warnings.warn('pyscf is not supported on Nixpkgs so some qiskit features will fail." \
+> +        "You must install it yourself via pip or add it to your environment from the Nix User Repository.', ImportWarning)\n" \
 
-https://discourse.nixos.org/t/nixos-unstable-hasnt-been-updated-in-a-month/6584/1
+Ack. Mentioned both in comments, this in the user-facing text.
