@@ -1,10 +1,12 @@
-From: "akhramov" <akhramov@users.noreply.github.com>
+From: "Artem Khramov" <akhramov@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rockbox-utility: add wrapQtAppsHook
-Date: Mon, 06 Apr 2020 09:28:35 +0000
-Message-ID: <84450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rockbox-utility: add wrapQtAppsHook
+Date: Mon, 06 Apr 2020 09:28:36 +0000
+Message-ID: <84450.patch.861df8abd574@nixpkgs.nixlore.dev>
+In-Reply-To: <84450@nixpkgs.nixlore.dev>
+References: <84450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84450/commits/861df8abd5743ba2056737fbc6dba55c6fde6475
 X-GitHub-Login: akhramov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,28 @@ therefore fails to launch.
 
 This change adds `qt5.wrapQtAppsHook` to nativeBuildInputs of
 rockbox-utility.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84450
-base-commit: 1af2f1163305f1c6c5c8f66815bad825cbb12fd4
+ pkgs/tools/misc/rockbox-utility/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/rockbox-utility/default.nix b/pkgs/tools/misc/rockbox-utility/default.nix
+index 232949b7dace..06a6c27d7c5e 100644
+--- a/pkgs/tools/misc/rockbox-utility/default.nix
++++ b/pkgs/tools/misc/rockbox-utility/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, libusb1
+ , qtbase, qttools, makeWrapper, qmake
+-, withEspeak ? false, espeak ? null }:
++, withEspeak ? false, espeak ? null, qt5 }:
+ 
+ let inherit (stdenv.lib) getDev; in
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation  rec {
+ 
+   buildInputs = [ libusb1 qtbase qttools ]
+     ++ stdenv.lib.optional withEspeak espeak;
+-  nativeBuildInputs = [ makeWrapper pkgconfig qmake ];
++  nativeBuildInputs = [ makeWrapper pkgconfig qmake qt5.wrapQtAppsHook ];
+ 
+   postPatch = ''
+     sed -i rbutil/rbutilqt/rbutilqt.pro \
