@@ -1,29 +1,30 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: gitlab-pages
-Date: Mon, 06 Apr 2020 23:40:36 +0000
-Message-ID: <84525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] linux_*_hardened: use linux-hardened patch set
+Date: Mon, 06 Apr 2020 23:40:43 +0000
+Message-ID: <84522.c610092051@nixpkgs.nixlore.dev>
+In-Reply-To: <84522@nixpkgs.nixlore.dev>
+References: <84522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84525
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522#issuecomment-610092051
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[gitlab-pages](https://docs.gitlab.com/ce/administration/pages/index.html) is a part of gitlab that allows static hosting of sites built by gitlab-ci. It seems like a fairly simple daemon to build and run.
+Tests pass on `aarch64-linux` after applying the following diff:
 
-
-Will take a look at making this work soon myself. But if anyone has more time on their hands and wants to submit a PR don't hesitate!
-
-This would also need to be integrated into the nixos module.
-
-**Metadata**
-
-* homepage URL: https://about.gitlab.com/stages-devops-lifecycle/pages/
-* source URL: https://gitlab.com/gitlab-org/gitlab-pages
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84525
+```diff
+diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
+index be32a74ea45..5a788a0b7f0 100644
+--- a/pkgs/development/libraries/graphene-hardened-malloc/default.nix
++++ b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
+@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ ris ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" ];
+   };
+ }
+```
