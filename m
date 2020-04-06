@@ -1,24 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stig: fix build
-Date: Mon, 06 Apr 2020 01:02:13 +0000
-Message-ID: <84301.rc403784742@nixpkgs.nixlore.dev>
-In-Reply-To: <84301.rc403663690@nixpkgs.nixlore.dev>
-References: <84301@nixpkgs.nixlore.dev> <84301.rc403663690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmsh: 4.5.4 -> 4.5.6
+Date: Mon, 06 Apr 2020 01:03:06 +0000
+Message-ID: <84383.merged.1586134986@nixpkgs.nixlore.dev>
+In-Reply-To: <84383@nixpkgs.nixlore.dev>
+References: <84383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84301#discussion_r403784742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84383
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-> @@ -44,7 +44,9 @@ python3.pkgs.buildPythonApplication rec {
->    ];
->  
->    checkPhase = ''
-> -    pytest tests
-> +    LC_ALL=en_US.utf8 pytest tests \
-> +      --deselect=tests/commands_test/misc_cmds_test.py::TestSetCmd::test_setting_with_eval \
-
-I've removed the deselect of`test_setting_with_eval` and added a comment about `test_string__month_day_hour_minute_second`
+Merged into master as c9ce292597fc430914195e2d20d4a4e7552d8e0b.
