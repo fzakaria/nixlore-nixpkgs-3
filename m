@@ -1,37 +1,58 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "jakobrs" <jakobrs100@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add terminus_font to installation isos' console.packages
-Date: Mon, 06 Apr 2020 14:36:37 +0000
-Message-ID: <84476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer: Add terminus_font to installation_iso_base
+Date: Mon, 06 Apr 2020 14:36:38 +0000
+Message-ID: <84476.patch.34f242c13d6a@nixpkgs.nixlore.dev>
+In-Reply-To: <84476@nixpkgs.nixlore.dev>
+References: <84476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84476/commits/34f242c13d6aa02e21caeeb74d2c6016c53ca863
 X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-On some modern HiDPI laptop displays (in particular, Apple's Retina displays), the default font is absolutely tiny due to the high DPI. This adds `pkgs.terminus_font` to `console.packages` in `installation-cd-base.nix` to make more font sizes of the default Terminus font available.
-
-###### Things done
-
-Built using `nix build -f nixos/release.nix iso_image_new_kernel.x86_64-linux`.
-
-**Note**: I have tested the changes on nixpkgs-channels:nixos-20.03 (specifically, 0bb35152be89) instead of master not to have to compile the entire Linux kernel.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] ~~Tested execution of all binary files (usually in `./result/bin/`)~~ (N/A)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-   - Closure size increased by ~2.1 MiB
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84476
-base-commit: 924e5cdc556fe94103920a7d8fb8c7d1597e9391
+ nixos/doc/manual/installation/installing.xml            | 5 +++++
+ nixos/modules/installer/cd-dvd/installation-cd-base.nix | 5 ++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
+index 0dbfb39c32b2..673df8f2e4c4 100644
+--- a/nixos/doc/manual/installation/installing.xml
++++ b/nixos/doc/manual/installation/installing.xml
+@@ -41,6 +41,11 @@
+    neo</command>!)
+   </para>
+ 
++  <para>
++   If the text is too small to be legible, try <command>setfont ter-132n</command>
++   to increase the font size.
++  </para>
++
+   <section xml:id="sec-installation-booting-networking">
+    <title>Networking in the installer</title>
+ 
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+index 24070a786945..cfd06a2b3b1e 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-base.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+@@ -1,7 +1,7 @@
+ # This module contains the basic configuration for building a NixOS
+ # installation CD.
+ 
+-{ config, lib, pkgs, ... }:
++{ config, lib, options, pkgs, ... }:
+ 
+ with lib;
+ 
+@@ -15,6 +15,9 @@ with lib;
+       ../../profiles/installation-device.nix
+     ];
+ 
++  # Adds terminus_font for people with HiDPI displays
++  console.packages = options.console.packages.default ++ [ pkgs.terminus_font ];
++
+   # ISO naming.
+   isoImage.isoName = "${config.isoImage.isoBaseName}-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.iso";
+ 
