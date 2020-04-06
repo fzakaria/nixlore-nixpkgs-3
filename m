@@ -1,27 +1,29 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Vim node packages
-Date: Mon, 06 Apr 2020 23:34:28 +0000
-Message-ID: <84225.c610090191@nixpkgs.nixlore.dev>
-In-Reply-To: <84225@nixpkgs.nixlore.dev>
-References: <84225@nixpkgs.nixlore.dev>
+Subject: Package Request: gitlab-pages
+Date: Mon, 06 Apr 2020 23:40:36 +0000
+Message-ID: <84525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84225#issuecomment-610090191
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84525
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> really wish we had a good node vendoring solution, I'm not a big fan of the large deps.nix:
-> 
-> ```
->  11,712 pkgs/misc/vim-plugins/node-packages.nix 
-> ```
+**Project description**
+[gitlab-pages](https://docs.gitlab.com/ce/administration/pages/index.html) is a part of gitlab that allows static hosting of sites built by gitlab-ci. It seems like a fairly simple daemon to build and run.
 
-Nobody is, but his is what node is all about :)
 
-This PR only moved vim specific packages from common place to vim in order to make it easier to update.
+Will take a look at making this work soon myself. But if anyone has more time on their hands and wants to submit a PR don't hesitate!
 
-I should also have said I'm using this for the last 10 days and everything related to coc looks to be working.
+This would also need to be integrated into the nixos module.
 
-@jonringer do you have any other objections? ok to include few changes in one PR?
+**Metadata**
+
+* homepage URL: https://about.gitlab.com/stages-devops-lifecycle/pages/
+* source URL: https://gitlab.com/gitlab-org/gitlab-pages
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84525
