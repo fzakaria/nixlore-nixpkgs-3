@@ -1,10 +1,12 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchelf: Fix homepage URL
-Date: Mon, 06 Apr 2020 12:31:19 +0000
-Message-ID: <84460@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchelf: Fix homepage URL
+Date: Mon, 06 Apr 2020 12:31:20 +0000
+Message-ID: <84460.patch.2c40ba774d83@nixpkgs.nixlore.dev>
+In-Reply-To: <84460@nixpkgs.nixlore.dev>
+References: <84460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84460/commits/2c40ba774d83206b57bbbaed8fbf332b134351e4
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Since this commit on nixos-homepage, the homepage was 404-ing:
 https://github.com/NixOS/nixos-homepage/commit/179733c176c1f625bb18d4eba38480b888471a7a
-
-NOTE: This is untested, I don't even use Nix. I just felt that it would be more productive to send a PR than an issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84460
-base-commit: b2aa0bbf4627a02654e45c412d5669922d3601d6
+ doc/stdenv/multiple-output.xml                    | 2 +-
+ pkgs/development/tools/misc/patchelf/default.nix  | 2 +-
+ pkgs/development/tools/misc/patchelf/unstable.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/stdenv/multiple-output.xml b/doc/stdenv/multiple-output.xml
+index 83275bb2fbd1..51e1cc2e024a 100644
+--- a/doc/stdenv/multiple-output.xml
++++ b/doc/stdenv/multiple-output.xml
+@@ -106,7 +106,7 @@
+    </para>
+ 
+    <para>
+-    The reason for why <literal>glibc</literal> deviates from the convention is because referencing a library provided by <literal>glibc</literal> is a very common operation among Nix packages. For instance, third-party executables packaged by Nix are typically patched and relinked with the relevant version of <literal>glibc</literal> libraries from Nix packages (please see the documentation on <link xlink:href="https://nixos.org/patchelf.html">patchelf</link> for more details).
++    The reason for why <literal>glibc</literal> deviates from the convention is because referencing a library provided by <literal>glibc</literal> is a very common operation among Nix packages. For instance, third-party executables packaged by Nix are typically patched and relinked with the relevant version of <literal>glibc</literal> libraries from Nix packages (please see the documentation on <link xlink:href="https://github.com/NixOS/patchelf/blob/master/README">patchelf</link> for more details).
+    </para>
+   </section>
+ 
+diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+index 77d03f299f4a..778d30794716 100644
+--- a/pkgs/development/tools/misc/patchelf/default.nix
++++ b/pkgs/development/tools/misc/patchelf/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://nixos.org/patchelf.html;
++    homepage = https://github.com/NixOS/patchelf/blob/master/README;
+     license = licenses.gpl3;
+     description = "A small utility to modify the dynamic linker and RPATH of ELF executables";
+     maintainers = [ maintainers.eelco ];
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index f5ff1c74bcc9..349c6a4e1eba 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://nixos.org/patchelf.html;
++    homepage = https://github.com/NixOS/patchelf/blob/master/README;
+     license = licenses.gpl3;
+     description = "A small utility to modify the dynamic linker and RPATH of ELF executables";
+     maintainers = [ maintainers.eelco ];
