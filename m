@@ -1,33 +1,40 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.sedlex: fix dependencies
-Date: Mon, 06 Apr 2020 14:50:58 +0000
-Message-ID: <84481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.sedlex: fix dependencies
+Date: Mon, 06 Apr 2020 14:50:59 +0000
+Message-ID: <84481.patch.77901a96dab5@nixpkgs.nixlore.dev>
+In-Reply-To: <84481@nixpkgs.nixlore.dev>
+References: <84481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84481/commits/77901a96dab5aca29aabdb547ba79ab700d5e77b
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using this library as a dependency could fail at Dune files internal to Sedlex.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84481
-base-commit: a737f030cfb0455a0d67e4f368b9285b7b334d5b
+ pkgs/development/ocaml-modules/sedlex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
+index 653f45325857..e9b3721bc682 100644
+--- a/pkgs/development/ocaml-modules/sedlex/default.nix
++++ b/pkgs/development/ocaml-modules/sedlex/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, ocaml, findlib, gen, ppx_tools_versioned }:
++{ stdenv, fetchzip, ocaml, findlib, gen, ppx_tools_versioned, ocaml-migrate-parsetree }:
+ 
+ if !stdenv.lib.versionAtLeast ocaml.version "4.02"
+ then throw "sedlex is not available for OCaml ${ocaml.version}"
+@@ -13,9 +13,9 @@ stdenv.mkDerivation rec {
+     sha256 = "0phnqyn6mpv5byr1kkphl24y9q9fb2k3xg9yb457h5816q6ya72n";
+   };
+ 
+-  buildInputs = [ ocaml findlib ppx_tools_versioned ];
++  buildInputs = [ ocaml findlib ];
+ 
+-  propagatedBuildInputs = [ gen ];
++  propagatedBuildInputs = [ gen ocaml-migrate-parsetree ppx_tools_versioned ];
+ 
+   buildFlags = [ "all" "opt" ];
+ 
