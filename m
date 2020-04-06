@@ -1,15 +1,32 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-auth-ldap: 2.1.0 -> 2.1.1
-Date: Mon, 06 Apr 2020 16:54:44 +0000
-Message-ID: <84493.merged.1586192084@nixpkgs.nixlore.dev>
-In-Reply-To: <84493@nixpkgs.nixlore.dev>
-References: <84493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hactool: init at 1.3.3
+Date: Mon, 06 Apr 2020 16:58:43 +0000
+Message-ID: <84494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84493
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84494
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e7d382a825d2718ee05acc00262b8ed08bcc080.
+###### Motivation for this change
+Adds [hactool](https://github.com/SciresM/hactool)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84494
+base-commit: e5c8002bd118fb6cd77bd7ec03d943be9f0030d3
