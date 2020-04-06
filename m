@@ -1,19 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Mon, 06 Apr 2020 17:17:57 +0000
-Message-ID: <84449.r388458133@nixpkgs.nixlore.dev>
-In-Reply-To: <84449@nixpkgs.nixlore.dev>
-References: <84449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_hardened.chipsec: 1.4.7 -> 1.4.9
+Date: Mon, 06 Apr 2020 17:21:22 +0000
+Message-ID: <84282.r388460707@nixpkgs.nixlore.dev>
+In-Reply-To: <84282@nixpkgs.nixlore.dev>
+References: <84282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#pullrequestreview-388458133
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84282#pullrequestreview-388460707
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I ran nix-review, and checked that the file dialog in guvcview works. If you feel brave, qstopmotion (a reverse dependency) is in need of `wrapQTappsHook`.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
