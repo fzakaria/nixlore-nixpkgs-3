@@ -1,56 +1,39 @@
-From: "volth" <volth@volth.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/52] perl: 5.30.1 -> 5.30.2
-Date: Mon, 06 Apr 2020 06:55:40 +0000
-Message-ID: <84442.patch.5bea90df8104@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/52] curl: 7.68.0 -> 7.69.1
+Date: Mon, 06 Apr 2020 06:55:41 +0000
+Message-ID: <84442.patch.e4df9d6b5494@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/5bea90df81040136b1df2af1f85eb209d9b33d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/e4df9d6b54945bd3cbd1f9d1778c81f7f4705d70
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/perl/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 8f8b63a261e5..0f9bee05946e 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -170,11 +170,11 @@ let
-       priority = 6; # in `buildEnv' (including the one inside `perl.withPackages') the library files will have priority over files in `perl`
-     };
-   } // optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
--    crossVersion = "ba90816ef2c24dc06fd6cd2c854abcfa1aae00a3"; # Nov 22, 2019
-+    crossVersion = "1.3.2"; # Mar 21, 2020
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index a732ddcb89ea..0d8c90d57627 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -28,14 +28,14 @@ assert brotliSupport -> brotli != null;
+ assert gssSupport -> libkrb5 != null;
  
-     perl-cross-src = fetchurl {
-       url = "https://github.com/arsv/perl-cross/archive/${crossVersion}.tar.gz";
--      sha256 = "19jq5fz6l64s0v6j64n5mkk5v2srpyfn9sc09hwbpkp9n74q82j4";
-+      sha256 = "1283crdjsyi45mgdiak4jmy907mqn09frxzxp21b18hvxmfn4smq";
-     };
+ stdenv.mkDerivation rec {
+-  name = "curl-7.68.0";
++  name = "curl-7.69.1";
  
-     depsBuildBuild = [ buildPackages.stdenv.cc makeWrapper ];
-@@ -202,15 +202,15 @@ in {
-   perl530 = common {
-     perl = pkgs.perl530;
-     buildPerl = buildPackages.perl530;
--    version = "5.30.1";
--    sha256 = "0r7r8a7pkgxp3w5lza559ahxczw6hzpwvhkpc4c99vpi3xbjagdz";
-+    version = "5.30.2";
-+    sha256 = "128nfdxcvxfn5kq55qcfrx2851ys8hv794dcdxbyny8rm7w7vnv6";
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${name}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
+     ];
+-    sha256 = "1fgf4f33wj25jk6lkpxmrvmfnnxvc66z3k3561rxr8nngn8m8zr0";
++    sha256 = "1s2ddjjif1wkp69vx25nzxklhimgqzaazfzliyl6mpvsa2yybx9g";
    };
  
-   # the latest Devel version
-   perldevel = common {
-     perl = pkgs.perldevel;
-     buildPerl = buildPackages.perldevel;
--    version = "5.31.6";
--    sha256 = "08n3c8xm1brxpckqy8i1xgjrpl4afrhcva9bhxswr938n675x71k";
-+    version = "5.31.10";
-+    sha256 = "1gvv5zs54gzb947x7ryjkaalm9rbqf8l8hwjwdm9lbfgkpg07kny";
-   };
- }
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
