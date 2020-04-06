@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzen: 0.4.37 -> 0.4.38
-Date: Mon, 06 Apr 2020 04:20:54 +0000
-Message-ID: <84423.patch.8b1deffc7178@nixpkgs.nixlore.dev>
-In-Reply-To: <84423@nixpkgs.nixlore.dev>
-References: <84423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions: update 7
+Date: Mon, 06 Apr 2020 04:24:23 +0000
+Message-ID: <84424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84423/commits/8b1deffc7178772048084d855da3ff794f26cc0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84424
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libzen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
-index fbbfb5364b0a..80a570dd697f 100644
---- a/pkgs/development/libraries/libzen/default.nix
-+++ b/pkgs/development/libraries/libzen/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  version = "0.4.37";
-+  version = "0.4.38";
-   pname = "libzen";
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
--    sha256 = "1hcsrmn85b0xp0mp33aazk7g071q1v3f163nnhv8b0mv9c4bgsfn";
-+    sha256 = "1nkygc17sndznpcf71fdrhwpm8z9a3hc9csqlafwswh49axhfkjr";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Shared library for libmediainfo and mediainfo";
--    homepage = https://mediaarea.net/;
-+    homepage = "https://mediaarea.net/";
-     license = licenses.bsd2;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.devhell ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84424
+base-commit: 28d8bc7251377852015116130df9ad64660953a2
