@@ -1,37 +1,37 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/52] cmake: 3.16.5 -> 3.17.0
-Date: Mon, 06 Apr 2020 06:55:11 +0000
-Message-ID: <84442.patch.b18e7e5b6add@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/52] apacheHttpd: 2.4.41 -> 2.4.43
+Date: Mon, 06 Apr 2020 06:55:12 +0000
+Message-ID: <84442.patch.f26b2afb938b@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/b18e7e5b6addc7c66500971a5905ee1e0f1c4015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/f26b2afb938b2c6b094354f9995ffb741e1d0104
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/cmake/default.nix | 4 ++--
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index 0a6335a3eb72..ac41394e6a83 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -19,12 +19,12 @@ stdenv.mkDerivation rec {
-           + lib.optionalString useNcurses "-cursesUI"
-           + lib.optionalString withQt5 "-qt5UI"
-           + lib.optionalString useQt4 "-qt4UI";
--  version = "3.16.5";
-+  version = "3.17.0";
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 252365098ddc..2fba3c03e707 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.41";
++  version = "2.4.43";
+   pname = "apache-httpd";
  
    src = fetchurl {
-     url = "${meta.homepage}files/v${lib.versions.majorMinor version}/cmake-${version}.tar.gz";
-     # compare with https://cmake.org/files/v${lib.versions.majorMinor version}/cmake-${version}-SHA-256.txt
--    sha256 = "1z4bb8z6b4dvq5hrvajrf1hyybqay3xybyimf71w1jgcp180nxjz";
-+    sha256 = "0iq8y1rb5dqnzrwy4lssr76hbnnvh54q2ympl97wrshma6shak5p";
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "0h7a31yxwyh7h521frnmlppl0h7sh9icc3ka6vlmlcg5iwllhg8k";
++    sha256 = "0hqgw47r3p3521ygkkqs8s30s5crm683081avj6330gwncm6b5x4";
    };
  
-   patches = [
+   # FIXME: -dev depends on -doc
