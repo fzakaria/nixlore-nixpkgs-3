@@ -1,51 +1,50 @@
-From: "Burke Libbey" <burke@libbey.me>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/52] itstool: fix double-shebang issue on macOS
-Date: Mon, 06 Apr 2020 06:55:21 +0000
-Message-ID: <84442.patch.da7ac56575d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/52] itstool: use wrapPython to fix double shebang on macOS
+Date: Mon, 06 Apr 2020 06:55:22 +0000
+Message-ID: <84442.patch.2bec129116d0@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/da7ac56575d266942308f8ac1b4abc684894f0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/2bec129116d04db2fc817eb5ccb28638e6bdc7b7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/misc/itstool/default.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ .../tools/misc/itstool/default.nix            | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/itstool/default.nix b/pkgs/development/tools/misc/itstool/default.nix
-index a5c3623b699c..6ad76b1dfcd0 100644
+index 6ad76b1dfcd0..e503aac5a28a 100644
 --- a/pkgs/development/tools/misc/itstool/default.nix
 +++ b/pkgs/development/tools/misc/itstool/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python3 }:
-+{ stdenv, lib, fetchurl, python3 }:
+@@ -8,22 +8,12 @@ stdenv.mkDerivation rec {
+     sha256 = "1acjgf8zlyk7qckdk19iqaca4jcmywd7vxjbcs1mm6kaf8icqcv2";
+   };
  
- stdenv.mkDerivation rec {
-   name = "itstool-2.0.6";
-@@ -10,6 +10,22 @@ stdenv.mkDerivation rec {
+-  buildInputs = [ (python3.withPackages(ps: with ps; [ libxml2 ])) ];
++  pythonPath = [ python3.pkgs.libxml2 ];
++  buildInputs = [ python3 python3.pkgs.libxml2 ];
++  nativeBuildInputs = [ python3.pkgs.wrapPython ];
  
-   buildInputs = [ (python3.withPackages(ps: with ps; [ libxml2 ])) ];
+-  # bin/itstool's shebang is "#!${python3.withPackages(...)/bin/python} -s"
+-  # withPackages' shebang is "#!#{bash}/bin/bash -e
+-  #
+-  # macOS won't allow the target of a shebang to be an interpreted script,
+-  # causing bin/itstool to get interpreted as bash.
+-  #
+-  # By prefixing /usr/bin/env to the shebang, we have env fork/exec the python
+-  # wrapper, which is perfectly happy to execute an interpreted script.
+-  #
+-  # However, we don't want to do this on Linux, which only allows one argument
+-  # in a shebang.
+-  postFixup = lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace $out/bin/itstool \
+-      --replace "#!/" "#!/usr/bin/env /"
++  postFixup = ''
++    wrapPythonPrograms
+   '';
  
-+  # bin/itstool's shebang is "#!${python3.withPackages(...)/bin/python} -s"
-+  # withPackages' shebang is "#!#{bash}/bin/bash -e
-+  #
-+  # macOS won't allow the target of a shebang to be an interpreted script,
-+  # causing bin/itstool to get interpreted as bash.
-+  #
-+  # By prefixing /usr/bin/env to the shebang, we have env fork/exec the python
-+  # wrapper, which is perfectly happy to execute an interpreted script.
-+  #
-+  # However, we don't want to do this on Linux, which only allows one argument
-+  # in a shebang.
-+  postFixup = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace $out/bin/itstool \
-+      --replace "#!/" "#!/usr/bin/env /"
-+  '';
-+
    meta = {
-     homepage = http://itstool.org/;
-     description = "XML to PO and back again";
