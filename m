@@ -1,45 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/52] bison: 3.5.1 -> 3.5.2
-Date: Mon, 06 Apr 2020 06:55:44 +0000
-Message-ID: <84442.patch.d7e7130f6413@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/52] Merge pull request #81024 from ggreif/master
+Date: Mon, 06 Apr 2020 06:55:45 +0000
+Message-ID: <84442.patch.5811d0c4b15a@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/d7e7130f64138f6382fd648398547bff12091642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/5811d0c4b15adaef3457e6573510a48432c689e7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/bison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index 41d28173da35..0fbf6a49b2f5 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bison";
--  version = "3.5.1";
-+  version = "3.5.2";
- 
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "09bg544pavpsivwh175ghgm7y3mkvdxfbwq41lfbwlb7v4i27vsc";
-+    sha256 = "1ylls1ba8y62q78vnzawy4ajpjkk5580crgi8krvfk8g13fvdnxl";
-   };
- 
-   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   doInstallCheck = false; # fails
- 
-   meta = {
--    homepage = https://www.gnu.org/software/bison/;
-+    homepage = "https://www.gnu.org/software/bison/";
-     description = "Yacc-compatible parser generator";
-     license = stdenv.lib.licenses.gpl3Plus;
- 
+[nixlore: commit 5811d0c4b15adaef3457e6573510a48432c689e7 is a merge and has no patch of its own.]
