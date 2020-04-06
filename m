@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openems: init at 0.35.0
-Date: Mon, 06 Apr 2020 19:30:14 +0000
-Message-ID: <69262.c609992241@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 20:02:59 +0000
+Message-ID: <69262.c610007639@nixpkgs.nixlore.dev>
 In-Reply-To: <69262@nixpkgs.nixlore.dev>
 References: <69262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-609992241
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/69262#issuecomment-610007639
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would break this PR apart into many. As it stands, it would take a lot to review and I think the process would be painful for the both of us.
+Sure, more than happy to structure this in a way that's easier on you all. How do you suggest I break it up? Roughly, each of those commits should be a separate PR? What's the best way to reference that all these changes are made to support the addition of openems? Just state that and link to the openems webpage? My only concern is that the need for some of these changes may seem less apparent outside the context of openems.
