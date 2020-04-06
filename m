@@ -1,15 +1,16 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-gazelle: init at 0.20.0
-Date: Mon, 06 Apr 2020 17:42:54 +0000
-Message-ID: <84222.merged.1586194974@nixpkgs.nixlore.dev>
-In-Reply-To: <84222@nixpkgs.nixlore.dev>
-References: <84222@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Mon, 06 Apr 2020 17:43:57 +0000
+Message-ID: <84283.c609939113@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84222
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609939113
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e6fa6d8e08bc97df5c94a943767fe6f7123317.
+Building Firefox from source on the same EPYC as before in a Fedora
+container worked for me, so looks like maybe something to do with us?
