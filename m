@@ -1,44 +1,15 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/52] ghc883: fix structuredAttrs build
-Date: Mon, 06 Apr 2020 06:55:35 +0000
-Message-ID: <84442.patch.fb015f809a26@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/52] Merge master into staging-next
+Date: Mon, 06 Apr 2020 06:55:36 +0000
+Message-ID: <84442.patch.c44bd49ced16@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/fb015f809a2614bccad7b45e3f9d6f8462c52f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/c44bd49ced1619e672e005d020648630e2a65216
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.8.3.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
-index e4ece9b8d8c1..237b03080f51 100644
---- a/pkgs/development/compilers/ghc/8.8.3.nix
-+++ b/pkgs/development/compilers/ghc/8.8.3.nix
-@@ -73,7 +73,7 @@ let
-   '';
- 
-   # Splicer will pull out correct variations
--  libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
-+  libDeps = platform: stdenv.lib.optional enableTerminfo ncurses
-     ++ [libffi]
-     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
-     ++ stdenv.lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
-@@ -158,10 +158,10 @@ stdenv.mkDerivation (rec {
-     "--with-system-libffi"
-     "--with-ffi-includes=${targetPackages.libffi.dev}/include"
-     "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
--  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && !enableIntegerSimple) [
-+  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && !enableIntegerSimple) [
-     "--with-gmp-includes=${targetPackages.gmp.dev}/include"
-     "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
--  ] ++ stdenv.lib.optional (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-+  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
-     "--with-iconv-includes=${libiconv}/include"
-     "--with-iconv-libraries=${libiconv}/lib"
-   ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
+[nixlore: commit c44bd49ced1619e672e005d020648630e2a65216 is a merge and has no patch of its own.]
