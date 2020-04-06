@@ -1,18 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.qiskit-aqua: init at 0.6.5
-Date: Mon, 06 Apr 2020 16:09:36 +0000
-Message-ID: <83447.c609888623@nixpkgs.nixlore.dev>
-In-Reply-To: <83447@nixpkgs.nixlore.dev>
-References: <83447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gn: 20190403 -> 2020-03-09
+Date: Mon, 06 Apr 2020 16:18:05 +0000
+Message-ID: <83290.c609893430@nixpkgs.nixlore.dev>
+In-Reply-To: <83290@nixpkgs.nixlore.dev>
+References: <83290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83447#issuecomment-609888623
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83290#issuecomment-609893430
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.qiskit-aqua python38Packages.qiskit-aqua
-Left ``python3Packages.pyscf`` discussions "unresolved" above, even though they're actually resolved, as future notes for anyone who finds this issue linked in description.
-
-Traced failing build to ``pythonPackages.qiskit-aer`` which had original unfree dependency and so couldn't test against ``aarch64`` on ofborg. Left notes about what the issue is; fully resolving it would require packaging https://github.com/beltoforion/muparserx, which I'll leave for another day.
+@NixOS/backports I just realized that I'll need this change on `20.03` as well to update Chromium (version 83 should be released on May 19). Should I backport this PR or write a specific patch for `20.03` to override `gn` for `chromium`?
