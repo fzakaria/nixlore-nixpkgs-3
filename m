@@ -1,15 +1,23 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
-Date: Mon, 06 Apr 2020 19:16:17 +0000
-Message-ID: <84283.c609985452@nixpkgs.nixlore.dev>
-In-Reply-To: <84283@nixpkgs.nixlore.dev>
-References: <84283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonmail-bridge: 1.2.3-1 -> 1.2.6-1
+Date: Mon, 06 Apr 2020 19:19:39 +0000
+Message-ID: <84430.rc404330255@nixpkgs.nixlore.dev>
+In-Reply-To: <84430.patch.78ad7b1a3fb1@nixpkgs.nixlore.dev>
+References: <84430@nixpkgs.nixlore.dev> <84430.patch.78ad7b1a3fb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609985452
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#discussion_r404330255
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've ran `creduce` on an example crashing file and got it down to a reasonable 1216 bytes of .. bytes, though i'm not entirely sure how much of this is necessary to reproduce it, as it's not 100% reliable. https://gist.github.com/puckipedia/31f2cb955274a173dddc6817cb91ba71 contains both the reduced test-case and the command i used to reproduce it (in blank environment). It takes a few tries, but eventually crashes with `free(): invalid pointer`
+> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+> @@ -55,7 +55,7 @@ in mkDerivation {
+>        --set-rpath "${rpath}" \
+>        $out/lib/protonmail-bridge
+>  
+> -    substituteInPlace $out/share/applications/ProtonMail_Bridge.desktop \
+> +    substituteInPlace $out/share/applications/protonmail_bridge.desktop \
+
+`s/protonmail_bridge/protonmail-bridge/`
