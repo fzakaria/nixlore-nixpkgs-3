@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone broken
-Date: Mon, 06 Apr 2020 16:08:37 +0000
-Message-ID: <84488.c609888049@nixpkgs.nixlore.dev>
-In-Reply-To: <84488@nixpkgs.nixlore.dev>
-References: <84488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash-completion: 2.9 -> 2.10
+Date: Mon, 06 Apr 2020 16:15:04 +0000
+Message-ID: <84485.c609891758@nixpkgs.nixlore.dev>
+In-Reply-To: <84485@nixpkgs.nixlore.dev>
+References: <84485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84488#issuecomment-609888049
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84485#issuecomment-609891758
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the broken library is mbedtls-1.3.22
+Seems like gcc completions assume x86 CPU.
