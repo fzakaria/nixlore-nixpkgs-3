@@ -1,22 +1,19 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Wine series3
-Date: Mon, 06 Apr 2020 23:30:24 +0000
-Message-ID: <71216.rc404449138@nixpkgs.nixlore.dev>
-In-Reply-To: <71216.patch.e1a097829ad3@nixpkgs.nixlore.dev>
-References: <71216@nixpkgs.nixlore.dev> <71216.patch.e1a097829ad3@nixpkgs.nixlore.dev>
+Date: Mon, 06 Apr 2020 23:31:31 +0000
+Message-ID: <71216.rc404449462@nixpkgs.nixlore.dev>
+In-Reply-To: <71216.patch.6d0436c79b49@nixpkgs.nixlore.dev>
+References: <71216@nixpkgs.nixlore.dev> <71216.patch.6d0436c79b49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#discussion_r404449138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/71216#discussion_r404449462
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-> @@ -12,6 +12,31 @@ let fetchurl = args@{url, sha256, ...}:
->    pkgs.fetchFromGitHub { inherit owner repo rev sha256; } // args;
->  in rec {
->  
-> +  series3 = fetchurl rec {
+> diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+> @@ -62,6 +62,8 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+>    ++ lib.optionals stdenv.isDarwin (with pkgs.buildPackages.darwin.apple_sdk.frameworks; [
 
-Are you not going to add it to pkgs/top-level/wine-packages.nix?
+Please, drop this commit and the next one
