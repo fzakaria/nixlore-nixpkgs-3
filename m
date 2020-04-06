@@ -1,17 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.28 -> 7.2.29, 7.3.15 -> 7.3.16, 7.4.3 -> 7.4.4
-Date: Mon, 06 Apr 2020 16:24:17 +0000
-Message-ID: <84389.c609896778@nixpkgs.nixlore.dev>
-In-Reply-To: <84389@nixpkgs.nixlore.dev>
-References: <84389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash-completion: 2.9 -> 2.10
+Date: Mon, 06 Apr 2020 16:25:44 +0000
+Message-ID: <84485.c609897522@nixpkgs.nixlore.dev>
+In-Reply-To: <84485@nixpkgs.nixlore.dev>
+References: <84485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84389#issuecomment-609896778
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84485#issuecomment-609897522
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently preparing the backport :)
-
-I hope it doesn't conflict too badly, because if it does it will continue doing so for the next 6 months :D
+Chances are this is broken on macOS, and this is an important package, can somebody run this on Darwin?
