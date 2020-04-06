@@ -1,43 +1,38 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/52] gnutls: 3.6.12 -> 3.6.13
-Date: Mon, 06 Apr 2020 06:55:29 +0000
-Message-ID: <84442.patch.7cb24f9a8f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/52] gobject-introspection: Clean libregress symlink
+Date: Mon, 06 Apr 2020 06:55:30 +0000
+Message-ID: <84442.patch.52f82285f681@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/7cb24f9a8f8e8155eed55ef27abff8f0894bdd99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/52f82285f68116aa2d4559ef9628ebfd90b8f336
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-11501.
-
-Changes: https://lists.gnupg.org/pipermail/gnutls-help/2020-March/004642.html
+Adding phases to preInstallPhases is not possible in preBuild since by that time, phases is already populated.
 ---
- pkgs/development/libraries/gnutls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/gobject-introspection/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index cde8587acc37..09cb217cb058 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
+index f754756f768b..cf889c282043 100644
+--- a/pkgs/development/libraries/gobject-introspection/default.nix
++++ b/pkgs/development/libraries/gobject-introspection/default.nix
+@@ -62,10 +62,10 @@ stdenv.mkDerivation rec {
+     # We are using a symlink that we will delete before installation.
+     mkdir -p $out/lib
+     ln -s $PWD/tests/scanner/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary} $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+-    cleanLibregressSymlink() {
+-      rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+-    }
+-    preInstallPhases="$preInstallPhases cleanLibregressSymlink"
++  '';
++
++  preInstall = ''
++    rm $out/lib/libregress-1.0${stdenv.targetPlatform.extensions.sharedLibrary}
+   '';
  
- assert guileBindings -> guile != null;
- let
--  version = "3.6.12";
-+  version = "3.6.13";
- 
-   # XXX: Gnulib's `test-select' fails on FreeBSD:
-   # http://hydra.nixos.org/build/2962084/nixlog/1/raw .
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v3.6/gnutls-${version}.tar.xz";
--    sha256 = "0jvca1qahn9lrwv6f5kfs95icirc15b2a8x9fzczyj996ipg3b5z";
-+    sha256 = "0f1gnm0756qms5cpx6yn6xb8d3imc2gkqmygf12n9x6r8zs1s11j";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   passthru = {
