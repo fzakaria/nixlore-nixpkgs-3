@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tut: init at 0.0.2
-Date: Mon, 06 Apr 2020 10:36:06 +0000
-Message-ID: <84218.merged.1586169366@nixpkgs.nixlore.dev>
-In-Reply-To: <84218@nixpkgs.nixlore.dev>
-References: <84218@nixpkgs.nixlore.dev>
+Subject: Re: Running nginx master process as root no longer works correctly
+Date: Mon, 06 Apr 2020 10:36:59 +0000
+Message-ID: <84391.c609715073@nixpkgs.nixlore.dev>
+In-Reply-To: <84391@nixpkgs.nixlore.dev>
+References: <84391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84218
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84391#issuecomment-609715073
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c392599be39337a618048f9ae2b9a69f4e543926.
+The way the tmpfile rules are currently written is that the `${cfg.group}` group doesn't have write, only read access to `${cfg.stateDir}`. So it doesn't really work well with running the nginx master process as root, and then drop permissions to a regular user. I assume you also don't want to run worker processes as root either :laughing:…
+
+I'm not sure how to properly approach this problem. Can you elaborate a bit on what's your usecase as running the master process as root?
