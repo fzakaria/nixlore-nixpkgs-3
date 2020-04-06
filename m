@@ -1,19 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml=5Fgettext:_0.3.8_=E2=86=92_?= =?utf-8?q?0.4.1?=
-Date: Mon, 06 Apr 2020 19:10:57 +0000
-Message-ID: <84457.r388540548@nixpkgs.nixlore.dev>
-In-Reply-To: <84457@nixpkgs.nixlore.dev>
-References: <84457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deprecated: 1.2.7 -> 1.2.8
+Date: Mon, 06 Apr 2020 19:11:21 +0000
+Message-ID: <84482.r388540816@nixpkgs.nixlore.dev>
+In-Reply-To: <84482@nixpkgs.nixlore.dev>
+References: <84482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84457#pullrequestreview-388540548
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84482#pullrequestreview-388540816
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me.
+LGTM
 
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+Result of nixpkgs-review pr 84482 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+- cligh  - python27Packages.deprecated  - python37Packages.PyGithub  - python37Packages.deprecated  - python38Packages.PyGithub  - python38Packages.deprecated  - sourcehut.dispatchsrht
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
