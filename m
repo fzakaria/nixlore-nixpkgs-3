@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.6.2 -> 1.6.3
-Date: Mon, 06 Apr 2020 04:52:46 +0000
-Message-ID: <84428.patch.ea3ee17f316b@nixpkgs.nixlore.dev>
-In-Reply-To: <84428@nixpkgs.nixlore.dev>
-References: <84428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drm_info: 2.1.0 -> 2.2.0
+Date: Mon, 06 Apr 2020 04:53:28 +0000
+Message-ID: <84341.rc403828932@nixpkgs.nixlore.dev>
+In-Reply-To: <84341.rc403745886@nixpkgs.nixlore.dev>
+References: <84341@nixpkgs.nixlore.dev> <84341.rc403745886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84428/commits/ea3ee17f316b66cb773fe7b50c22e09c0add53f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84341#discussion_r403828932
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/memcached/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/drm_info/default.nix b/pkgs/development/tools/drm_info/default.nix
+> @@ -1,25 +1,25 @@
+> [...]
+>  
+>    nativeBuildInputs = [ meson ninja pkgconfig ];
+> -  buildInputs = [ libdrm json_c ];
+> +  buildInputs = [ libdrm json_c pciutils ];
+>  
+>    meta = with stdenv.lib; {
+>      description = "Small utility to dump info about DRM devices.";
+> -    homepage = "https://github.com/ascent12/drm_info";
 
-diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index 0449144b07a2..416ea1f4cd38 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, cyrus_sasl, libevent}:
- 
- stdenv.mkDerivation rec {
--  version = "1.6.2";
-+  version = "1.6.3";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "12qn8m0jdvdckz53m2akrvixbrn64g5kv6r4hl5vx286qhc02wh6";
-+    sha256 = "0h0mlg3xz1y889xj6lcsb4sz9bar1birc2wzjf7x4ig31qib6r0w";
-   };
- 
-   configureFlags = [
+I agree, but the general move on derivations fetched from github seems to be to move to the inherit, to reduce duplicate information.
