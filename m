@@ -1,18 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change of acme certificate from simp_le to lego breaks workflow
-Date: Mon, 06 Apr 2020 15:44:15 +0000
-Message-ID: <84409.c609873828@nixpkgs.nixlore.dev>
-In-Reply-To: <84409@nixpkgs.nixlore.dev>
-References: <84409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Cross compilation fixes [april 2020]
+Date: Mon, 06 Apr 2020 15:44:47 +0000
+Message-ID: <84415.rc404194605@nixpkgs.nixlore.dev>
+In-Reply-To: <84415@nixpkgs.nixlore.dev>
+References: <84415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84409#issuecomment-609873828
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415#discussion_r404194605
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks reasonable. @Mic92, could you file a PR?
-With this applied, will it re-request certificates entirely from scratch?
+> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+> @@ -20,14 +24,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    mkdir -p .cargo
+> +    cat >> .cargo/config <<'EOF'
+> +    [target."${toRustTarget stdenv.buildPlatform}"]
+> +    "linker" = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
+> +    [target."${toRustTarget stdenv.hostPlatform}"]
+> +    "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+> +    EOF
+> +  '';
 
-IMHO, this is a regression that should also be fixed for 20.03.
+Can we share this with the other places we do this?
