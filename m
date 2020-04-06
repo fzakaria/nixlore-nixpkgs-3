@@ -1,56 +1,38 @@
 From: "Rostislav Benes" <r.dee.b.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/52] alsa-ucm-conf: init at 1.2.2
-Date: Mon, 06 Apr 2020 06:55:06 +0000
-Message-ID: <84442.patch.4acda90e5aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/52] alsa-topology-conf: init at 1.2.2
+Date: Mon, 06 Apr 2020 06:55:07 +0000
+Message-ID: <84442.patch.f0a6dfcbdf78@nixpkgs.nixlore.dev>
 In-Reply-To: <84442@nixpkgs.nixlore.dev>
 References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/4acda90e5acaff1379c06fbd856f82118e4b1c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442/commits/f0a6dfcbdf78ebc1fb30797d0ef0012a0acef837
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 ++++
- .../linux/alsa-ucm-conf/default.nix           | 36 +++++++++++++++++++
+ .../linux/alsa-topology-conf/default.nix      | 36 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/os-specific/linux/alsa-ucm-conf/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/alsa-topology-conf/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8e8c9f2fb107..7fde51d8210f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6305,6 +6305,12 @@
-       fingerprint = "92B2 904F D293 C94D C4C9  3E6B BFBA F4C9 75F7 6450";
-     }];
-   };
-+  roastiek = {
-+    email = "r.dee.b.b@gmail.com";
-+    github = "roastiek";
-+    githubId = 422802;
-+    name = "Rostislav Beneš";
-+  };
-   rob = {
-     email = "rob.vermaas@gmail.com";
-     github = "rbvermaa";
-diff --git a/pkgs/os-specific/linux/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
+diff --git a/pkgs/os-specific/linux/alsa-topology-conf/default.nix b/pkgs/os-specific/linux/alsa-topology-conf/default.nix
 new file mode 100644
-index 000000000000..6f2766ef9ff2
+index 000000000000..26febf0daa7a
 --- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
++++ b/pkgs/os-specific/linux/alsa-topology-conf/default.nix
 @@ -0,0 +1,36 @@
 +{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "alsa-ucm-conf-${version}";
++  name = "alsa-topology-conf-${version}";
 +  version = "1.2.2";
 +
 +  src = fetchurl {
 +    url = "mirror://alsa/lib/${name}.tar.bz2";
-+    sha256 = "0364fgzdm2qrsqvgqri25gzscbma7yqlv31wz8b1z9c5phlxkgvy";
++    sha256 = "09cls485ckdjsp4azhv3nw7chyg3r7zrqgald6yp70f7cysxcwml";
 +  };
 +
 +  dontBuild = true;
@@ -59,14 +41,14 @@ index 000000000000..6f2766ef9ff2
 +    runHook preInstall
 +
 +    mkdir -p $out/share/alsa
-+    cp -r ucm ucm2 $out/share/alsa
++    cp -r topology $out/share/alsa
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with stdenv.lib; {
 +    homepage = http://www.alsa-project.org/;
-+    description = "ALSA Use Case Manager configuration";
++    description = "ALSA topology configuration files";
 +
 +    longDescription = ''
 +      The Advanced Linux Sound Architecture (ALSA) provides audio and
@@ -79,14 +61,14 @@ index 000000000000..6f2766ef9ff2
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3a7715b317f..0d7f4e690704 100644
+index 0d7f4e690704..7ce8a77d0bc9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16251,6 +16251,8 @@ in
-   alsaOss = callPackage ../os-specific/linux/alsa-oss { };
-   alsaTools = callPackage ../os-specific/linux/alsa-tools { };
+@@ -16253,6 +16253,8 @@ in
  
-+  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-ucm-conf { };
+   alsa-ucm-conf = callPackage ../os-specific/linux/alsa-ucm-conf { };
+ 
++  alsa-topology-conf = callPackage ../os-specific/linux/alsa-topology-conf { };
 +
    inherit (callPackage ../misc/arm-trusted-firmware {})
      buildArmTrustedFirmware
