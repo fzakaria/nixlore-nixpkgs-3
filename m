@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: mac 3.15.3621 -> 3.16.3630
-Date: Mon, 06 Apr 2020 19:21:55 +0000
-Message-ID: <84491.c609988224@nixpkgs.nixlore.dev>
-In-Reply-To: <84491@nixpkgs.nixlore.dev>
-References: <84491@nixpkgs.nixlore.dev>
+Subject: Re: firefox fails to build on latest master if compiled with a AMD EPYC 7401P CPU
+Date: Mon, 06 Apr 2020 19:23:18 +0000
+Message-ID: <84283.c609988921@nixpkgs.nixlore.dev>
+In-Reply-To: <84283@nixpkgs.nixlore.dev>
+References: <84283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84491#issuecomment-609988224
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84283#issuecomment-609988921
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp, sorry for the force push >.<, figured it was a good time to fix the whitespace before backporting. Don't know why ofborg requested a third review though.
+I can reproduce this on a threadripper 1920x with linux 5.4.28.
