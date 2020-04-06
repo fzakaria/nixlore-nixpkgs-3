@@ -1,26 +1,32 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "coderobe" <coderobe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stig: fix build
-Date: Mon, 06 Apr 2020 00:43:47 +0000
-Message-ID: <84301.rc403782255@nixpkgs.nixlore.dev>
-In-Reply-To: <84301.rc403663690@nixpkgs.nixlore.dev>
-References: <84301@nixpkgs.nixlore.dev> <84301.rc403663690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] acme.sh: add bind.dnsutils to PATH
+Date: Mon, 06 Apr 2020 00:46:54 +0000
+Message-ID: <84412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84301#discussion_r403782255
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84412
+X-GitHub-Login: coderobe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-> @@ -44,7 +44,9 @@ python3.pkgs.buildPythonApplication rec {
->    ];
->  
->    checkPhase = ''
-> -    pytest tests
-> +    LC_ALL=en_US.utf8 pytest tests \
-> +      --deselect=tests/commands_test/misc_cmds_test.py::TestSetCmd::test_setting_with_eval \
+###### Motivation for this change
+This is required for nsupdate functionality.
 
-that is weird, for me `test_setting_with_eval` was failing on NixOS, and `test_string__month_day_hour_minute_second` was only failing on Darwin.
+###### Things done
 
-I'm going to see if `test_setting_with_eval` fails on OfBorg and update accordingly
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84412
+base-commit: 3da7656ad9eb8e0514e34e3a62c722f24c5047cd
