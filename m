@@ -1,19 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: 7.2.28 -> 7.2.29, 7.3.15 -> 7.3.16, 7.4.3 -> 7.4.4
-Date: Mon, 06 Apr 2020 16:29:10 +0000
-Message-ID: <84389.c609899422@nixpkgs.nixlore.dev>
-In-Reply-To: <84389@nixpkgs.nixlore.dev>
-References: <84389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wire-desktop: mac 3.15.3621 -> 3.16.3630
+Date: Mon, 06 Apr 2020 16:37:18 +0000
+Message-ID: <84491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84389#issuecomment-609899422
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84491
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 865abba6e98f378ff8af02821e07cedb4fb05a53, 185b6844256e143e472a97baa62683c98be4a927, 84926c9480c818f3628d9b47719df7f2d5d25d65
+###### Motivation for this change
 
-> I hope it doesn't conflict too badly, because if it does it will continue doing so for the next 6 months :D
+Here's the bump I said I was expecting in the previous PR : )
 
-Wasn't too bad IMHO :)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84491
+base-commit: 3e7d382a825d2718ee05acc00262b8ed08bcc080
