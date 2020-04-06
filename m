@@ -1,36 +1,40 @@
-From: "JJJollyjim" <JJJollyjim@users.noreply.github.com>
+From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-loki: 1.3.0 -> 1.4.0
-Date: Mon, 06 Apr 2020 06:44:57 +0000
-Message-ID: <84439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-loki: 1.3.0 -> 1.4.0
+Date: Mon, 06 Apr 2020 06:44:58 +0000
+Message-ID: <84439.patch.e6c14aef79f1@nixpkgs.nixlore.dev>
+In-Reply-To: <84439@nixpkgs.nixlore.dev>
+References: <84439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84439/commits/e6c14aef79f13d11cccb9856b71751672fca8f27
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/grafana/loki/releases/tag/v1.4.0
-
-###### Things done
-
-Just updated :)
-
-This update requires a config change in certain circumstances, do I need to document that somewhere? https://github.com/grafana/loki/blob/master/docs/operations/upgrade.md
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84439
-base-commit: b256b2253c7e915be607595cdddeba458dfe0a19
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index b5e63a3aed42..a4117d923e37 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, makeWrapper, systemd }:
+ 
+ buildGoPackage rec {
+-  version = "1.3.0";
++  version = "1.4.0";
+   pname = "grafana-loki";
+   goPackagePath = "github.com/grafana/loki";
+ 
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "loki";
+-    sha256 = "0b1dpb3vh5i18467qk8kpb5ic14p4p1dfyr8hjkznf6bs7g8ka1q";
++    sha256 = "0dz0icbkwpmysl5jyljmj783xdzrbbxbfxfkizw7gcs8jjxbqvfl";
+   };
+ 
+   postPatch = ''
