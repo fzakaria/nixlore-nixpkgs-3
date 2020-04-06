@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.lark-parser: 0.8.2 -> 0.8.5
-Date: Mon, 06 Apr 2020 20:35:30 +0000
-Message-ID: <84504.r388596732@nixpkgs.nixlore.dev>
-In-Reply-To: <84504@nixpkgs.nixlore.dev>
-References: <84504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Cross compilation fixes [april 2020]
+Date: Mon, 06 Apr 2020 20:36:54 +0000
+Message-ID: <84415.rc404372371@nixpkgs.nixlore.dev>
+In-Reply-To: <84415.rc404194605@nixpkgs.nixlore.dev>
+References: <84415@nixpkgs.nixlore.dev> <84415.rc404194605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84504#pullrequestreview-388596732
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84415#discussion_r404372371
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+> @@ -20,14 +24,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    mkdir -p .cargo
+> +    cat >> .cargo/config <<'EOF'
+> +    [target."${toRustTarget stdenv.buildPlatform}"]
+> +    "linker" = "${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
+> +    [target."${toRustTarget stdenv.hostPlatform}"]
+> +    "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
+> +    EOF
+> +  '';
 
-LGTM
-
-Result of nixpkgs-review pr 84504 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.lark-parser  - python37Packages.lark-parser  - python38Packages.lark-parser
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Yeah a better solution would be nice.
