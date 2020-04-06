@@ -1,31 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] mednafen: 1.22.2 -> 1.24.1
-Date: Mon, 06 Apr 2020 22:44:45 +0000
-Message-ID: <84518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgit2: 0.99.0 -> 1.0.0
+Date: Mon, 06 Apr 2020 22:45:15 +0000
+Message-ID: <84306.r388669973@nixpkgs.nixlore.dev>
+In-Reply-To: <84306@nixpkgs.nixlore.dev>
+References: <84306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84518
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84306#pullrequestreview-388669973
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Approved.
 
-###### Things done
+LGTM
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/84306
+1 package marked as broken and skipped:
+blsd
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/84518
-base-commit: 7e07846d99bed4bd7272b1626038e77a78aa36f6
+10 packages failed to build:
+fritzing gitAndTools.git-annex-metadata-gui jucipp julia julia_07 julia_11 julia_13 python37Packages.git-annex-adapter python38Packages.git-annex-adapter subsurface
+
+61 packages built:
+akregator amarok amp cargo-raze cargo-update dolphin dragon git-series gitAndTools.gitstatus gitfs gitg gitless gnome-builder libgit2-glib haskellPackages.gi-ggit kate kde-cli-tools kdeApplications.dolphin-plugins kdeApplications.kdepim-addons kig kmail kdeApplications.kmail-account-wizard kompare ktouch kdeApplications.pim-data-exporter kdeApplications.rocs libsForQt5.ktexteditor kdeplasma-addons kdev-php kdev-python kdevelop kdevelop-unwrapped kexi kile kmenuedit krohnkite kwin-tiling libgit2 plasma5.khotkeys pantheon.elementary-code pantheon.elementary-files pharo pharo-launcher pharo-spur32 pharo-spur64 plasma-desktop plasma-workspace powerdevil systemsettings powerline-rs python37Packages.powerline python37Packages.pygit2 python38Packages.powerline python38Packages.pygit2 sourcehut.gitsrht sourcehut.listssrht sourcehut.mansrht stagit swift wacomtablet zsh-powerlevel10k
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
