@@ -1,27 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
-Date: Mon, 06 Apr 2020 19:09:38 +0000
-Message-ID: <84466.rc404324648@nixpkgs.nixlore.dev>
-In-Reply-To: <84466.patch.a95aaa617429@nixpkgs.nixlore.dev>
-References: <84466@nixpkgs.nixlore.dev> <84466.patch.a95aaa617429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocaml=5Fgettext:_0.3.8_=E2=86=92_?= =?utf-8?q?0.4.1?=
+Date: Mon, 06 Apr 2020 19:10:32 +0000
+Message-ID: <84457.rc404325154@nixpkgs.nixlore.dev>
+In-Reply-To: <84457.rc404248166@nixpkgs.nixlore.dev>
+References: <84457@nixpkgs.nixlore.dev> <84457.rc404248166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466#discussion_r404324648
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84457#discussion_r404325154
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psycopg2cffi/default.nix b/pkgs/development/python-modules/psycopg2cffi/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  buildInputs = lib.optional stdenv.isDarwin openssl;
-> +  nativeBuildInputs = [ postgresql ];
+> diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
+> @@ -0,0 +1,14 @@
+> +{ lib, buildDunePackage, ocaml_gettext, ounit }:
 > +
-> +  doCheck = false;
+> +buildDunePackage rec {
 > +
-> +  meta = with lib; {
-> +    description = "PostgreSQL database adapter for the Python programming language";
-> +    license = with licenses; [ lgpl3 ];
+> +  pname = "gettext-stub";
 
-please add homepage, and yourself as a maintainer
+Oh, I didn't expect the `pname` to have an impact on the build result. Sorry for the noise. I'm not familiar with ocaml, only reviewing this to speed up the progress :)
