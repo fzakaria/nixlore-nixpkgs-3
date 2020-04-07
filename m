@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: 4.0.0 -> 4.0.1
-Date: Tue, 07 Apr 2020 09:23:47 +0000
-Message-ID: <84532.merged.1586251427@nixpkgs.nixlore.dev>
-In-Reply-To: <84532@nixpkgs.nixlore.dev>
-References: <84532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
+Date: Tue, 07 Apr 2020 09:30:37 +0000
+Message-ID: <84466.c610281341@nixpkgs.nixlore.dev>
+In-Reply-To: <84466@nixpkgs.nixlore.dev>
+References: <84466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84532
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466#issuecomment-610281341
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0b28af55f553c5a34c1ca2ae7637beb88584aa.
+> ```
+> undefined variable 'cffi'
+> ```
+My bad, added now. I forgot hydra doesn't compile with pypy by default so this is supposedly mergeable now.
