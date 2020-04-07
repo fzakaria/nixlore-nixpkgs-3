@@ -1,36 +1,69 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault: disable_mlock option
-Date: Tue, 07 Apr 2020 12:54:34 +0000
-Message-ID: <84601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault: disable_mlock option
+Date: Tue, 07 Apr 2020 12:54:35 +0000
+Message-ID: <84601.patch.caf8206b5003@nixpkgs.nixlore.dev>
+In-Reply-To: <84601@nixpkgs.nixlore.dev>
+References: <84601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84601/commits/caf8206b5003aa48488dc469a0da66f0d1abfb4d
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Implements a disable_mlock configuration option and sets capabilities based on whether it's set.
-Motivated by official documentation: https://www.vaultproject.io/docs/configuration/#disable_mlock
-
-Not sure if this is the best/right way to do this, but I'm still new to nix :sweat_smile:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since setcap is only necessary if disable_mlock is not enabled, now
+we're only setting it with that option set to false.
+See https://www.vaultproject.io/docs/configuration/#disable_mlock
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84601
-base-commit: d7b98129fea1ed08a645096b16c424e3cabf77e5
+ nixos/modules/services/security/vault.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
+index 6a8a3a93327e..d237bb0fc5f7 100644
+--- a/nixos/modules/services/security/vault.nix
++++ b/nixos/modules/services/security/vault.nix
+@@ -25,6 +25,9 @@ let
+           ${cfg.telemetryConfig}
+         }
+       ''}
++    ${optionalString (cfg.disableMlock == true) ''
++    disable_mlock = true
++      ''}
+     ${cfg.extraConfig}
+   '';
+ in
+@@ -93,6 +96,12 @@ in
+         description = "Telemetry configuration";
+       };
+ 
++      disableMlock = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Disables the server from executing the mlock syscall.";
++      };
++
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+@@ -140,7 +149,11 @@ in
+         PrivateTmp = true;
+         ProtectSystem = "full";
+         ProtectHome = "read-only";
+-        AmbientCapabilities = "cap_ipc_lock";
++        AmbientCapabilities =
++          if cfg.disableMlock == false then
++            "cap_ipc_lock"
++          else 
++            "";
+         NoNewPrivileges = true;
+         KillSignal = "SIGINT";
+         TimeoutStopSec = "30s";
+@@ -151,6 +164,7 @@ in
+ 
+       unitConfig.RequiresMountsFor = optional (cfg.storagePath != null) cfg.storagePath;
+     };
++
+   };
+ 
+ }
