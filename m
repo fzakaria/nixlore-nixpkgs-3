@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
-Date: Tue, 07 Apr 2020 21:01:47 +0000
-Message-ID: <83909.c610618485@nixpkgs.nixlore.dev>
-In-Reply-To: <83909@nixpkgs.nixlore.dev>
-References: <83909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
+Date: Tue, 07 Apr 2020 22:43:05 +0000
+Message-ID: <83896.rc405156130@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-610618485
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r405156130
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: who could review this — @Infinisil by comparing with the automated version, I guess. 
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -243,57 +144,121 @@ let
+> [...]
+> +            name = "php-with-extensions-${version}";
+> +            inherit (php) version dev;
+> +            nativeBuildInputs = [ makeWrapper ];
+> +            passthru = {
+> +              inherit buildEnv withExtensions enabledExtensions;
+> +              inherit (php-packages) packages extensions;
+> +            };
+> +            paths = [ php ];
 
-Thanks a lot for detailed and frequent reports on merge conflicts. With just the automated tool, we were never sure how much merge churn there is
+@etu It seems this currently causes the phpBase  to be considered (and used) when patching shebangs in CLI tools - see `${arcanist}/bin/arcanist --help`.
