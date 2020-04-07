@@ -1,31 +1,61 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tcsh: 6.21.00 -> 6.22.02
-Date: Tue, 07 Apr 2020 13:26:11 +0000
-Message-ID: <84605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tcsh: 6.21.00 -> 6.22.02
+Date: Tue, 07 Apr 2020 13:26:12 +0000
+Message-ID: <84605.patch.43177bec10d7@nixpkgs.nixlore.dev>
+In-Reply-To: <84605@nixpkgs.nixlore.dev>
+References: <84605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84605/commits/43177bec10d733271816d2b9641101721c2926d4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84605
-base-commit: d7b98129fea1ed08a645096b16c424e3cabf77e5
+ pkgs/shells/tcsh/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
+index 110beb828042..e22811828fcd 100644
+--- a/pkgs/shells/tcsh/default.nix
++++ b/pkgs/shells/tcsh/default.nix
+@@ -1,9 +1,10 @@
+ { stdenv, fetchurl, fetchpatch
+ , ncurses }:
+ 
++with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "tcsh";
+-  version = "6.21.00";
++  version = "6.22.02";
+ 
+   src = fetchurl {
+     urls = [
+@@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+       "ftp://ftp.astron.com/pub/tcsh/${pname}-${version}.tar.gz"
+       "ftp://ftp.funet.fi/pub/unix/shells/tcsh/${pname}-${version}.tar.gz"
+     ];
+-    sha256 = "0wp9cqkzdj5ahfyg9bn5z1wnyblqyv9vz4sc5aqmj7rp91a34f64";
++    sha256 = "0nw8prz1n0lmr82wnpyhrzmki630afn7p9cfgr3vl00vr9c72a7d";
+   };
+ 
+   buildInputs = [ ncurses ];
+@@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
+       sha256 = "1qc6ydxhdfizsbkaxhpn3wib8sfphrw10xnnsxx2prvzg9g2zp67";
+     });
+ 
+-  meta = with stdenv.lib;{
++  meta = {
+     description = "An enhanced version of the Berkeley UNIX C shell (csh)";
+     longDescription = ''
+       tcsh is an enhanced but completely compatible version of the
+@@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
+       - history mechanism
+       - job control
+     '';
+-    homepage = https://www.tcsh.org/;
++    homepage = "https://www.tcsh.org/";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.linux ++ platforms.darwin;
