@@ -1,13 +1,13 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Tue, 07 Apr 2020 14:10:57 +0000
-Message-ID: <82920.rc404839596@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 14:14:20 +0000
+Message-ID: <82920.rc404842298@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.rc404839596@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.rc404839596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r404839596
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r404842298
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    ./services/networking/iwd.nix
 > +  ./services/networking/jitsi-meet.nix
 
-I was wondering if perhaps services/web-apps might be a better place? I mean I know it's also more than just a web-app, e.g. prosody is in services/networking...
+Separate PR? Let's get this merged ASAP, it's important these days...
