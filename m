@@ -1,31 +1,31 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Nipy ecosystem: quote homepage urls
-Date: Tue, 07 Apr 2020 18:16:31 +0000
-Message-ID: <84643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.nipy: quote homepage URL
+Date: Tue, 07 Apr 2020 18:16:32 +0000
+Message-ID: <84643.patch.e31f63b45a3e@nixpkgs.nixlore.dev>
+In-Reply-To: <84643@nixpkgs.nixlore.dev>
+References: <84643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84643/commits/e31f63b45a3eb6779e5334a0f444ee6e25431a3f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84643
-base-commit: 0d62914bcd4c64bfde2f5ad5f33278adc8a9f0e8
+ pkgs/development/python-modules/nipy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nipy/default.nix b/pkgs/development/python-modules/nipy/default.nix
+index 5b8c1e5185da..fef24e837d1b 100644
+--- a/pkgs/development/python-modules/nipy/default.nix
++++ b/pkgs/development/python-modules/nipy/default.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = with stdenv.lib; {
+-    homepage = https://nipy.org/nipy/;
++    homepage = "https://nipy.org/nipy";
+     description = "Software for structural and functional neuroimaging analysis";
+     license = licenses.bsd3;
+   };
