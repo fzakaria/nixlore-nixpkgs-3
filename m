@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bhougland18" <bhougland18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyx: use python3 by default
-Date: Tue, 07 Apr 2020 01:48:50 +0000
-Message-ID: <84498.merged.1586224130@nixpkgs.nixlore.dev>
-In-Reply-To: <84498@nixpkgs.nixlore.dev>
-References: <84498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] babashka: 0.0.78 -> 0.0.89
+Date: Tue, 07 Apr 2020 02:03:06 +0000
+Message-ID: <84350.c610130827@nixpkgs.nixlore.dev>
+In-Reply-To: <84350@nixpkgs.nixlore.dev>
+References: <84350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84498
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84350#issuecomment-610130827
+X-GitHub-Login: bhougland18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3567e1f6cc204f3b999431ce9e182a86e115976f.
+Any possibility to bump it to 0.0.8 instead?
