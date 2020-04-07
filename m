@@ -1,31 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] weboob: quote url
-Date: Tue, 07 Apr 2020 19:36:42 +0000
-Message-ID: <84659.patch.7a2920e91034@nixpkgs.nixlore.dev>
-In-Reply-To: <84659@nixpkgs.nixlore.dev>
-References: <84659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.cryptography: add missing ipaddress dependency
+Date: Tue, 07 Apr 2020 19:38:07 +0000
+Message-ID: <84660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84659/commits/7a2920e91034a5792e917e4c0ffbf76706db414d
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84660
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weboob/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+noticed it was broken when reviewing #84437
 
-diff --git a/pkgs/development/python-modules/weboob/default.nix b/pkgs/development/python-modules/weboob/default.nix
-index 11898274b26e..7c3d25068e30 100644
---- a/pkgs/development/python-modules/weboob/default.nix
-+++ b/pkgs/development/python-modules/weboob/default.nix
-@@ -77,7 +77,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
--    homepage = http://weboob.org;
-+    homepage = "http://weboob.org";
-     description = "Collection of applications and APIs to interact with websites without requiring the user to open a browser";
-     license = lib.licenses.agpl3;
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84660
+base-commit: 84867e44bfb072ea03ed8f7c290a1a577441f509
