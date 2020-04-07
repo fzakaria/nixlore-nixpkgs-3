@@ -1,31 +1,42 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "Souvik Sen" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.FileMap and dep
-Date: Tue, 07 Apr 2020 12:48:33 +0000
-Message-ID: <84600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.PerlIOLayers: init at 0.011
+Date: Tue, 07 Apr 2020 12:48:34 +0000
+Message-ID: <84600.patch.41b4ca53d59d@nixpkgs.nixlore.dev>
+In-Reply-To: <84600@nixpkgs.nixlore.dev>
+References: <84600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84600/commits/41b4ca53d59d381a2b114bc1929fc96dffbb2fff
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84600
-base-commit: 8e13daea7b2fc53a763ff56aea13190f339d848f
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index eb66bc88e7cb..682b0447125d 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14819,6 +14819,19 @@ let
+     };
+   };
+ 
++  PerlIOLayers = buildPerlModule rec {
++    pname = "PerlIO-Layers";
++    version = "0.011";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/L/LE/LEONT/${pname}-${version}.tar.gz";
++      sha256 = "1d77e164aa5d5d24699a5479a423abdc1b07973fbe5a22d304fef2c560254b42";
++    };
++    meta = {
++      description = "Querying your filehandle's capabilities";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   PerlIOutf8_strict = buildPerlPackage {
+     pname = "PerlIO-utf8_strict";
+     version = "0.007";
