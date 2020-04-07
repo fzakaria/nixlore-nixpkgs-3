@@ -1,33 +1,31 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/32] qstopmotion: use qt5's mkDerivation
-Date: Tue, 07 Apr 2020 22:21:33 +0000
-Message-ID: <84673.patch.e036261b1575@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/32] qmediathekview: use qt5's mkDerivation
+Date: Tue, 07 Apr 2020 22:21:34 +0000
+Message-ID: <84673.patch.5f70a209da8e@nixpkgs.nixlore.dev>
 In-Reply-To: <84673@nixpkgs.nixlore.dev>
 References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/e036261b1575740839aa1180a4d1aca4b1766b9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/5f70a209da8ee8732a622a87af428b6ae5b312fb
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/qstopmotion/default.nix | 4 ++--
+ pkgs/applications/video/qmediathekview/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
-index e2243797a3bc..4a6d2a05a670 100644
---- a/pkgs/applications/video/qstopmotion/default.nix
-+++ b/pkgs/applications/video/qstopmotion/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, qt5, ffmpeg, guvcview, cmake, ninja, libxml2
-+{ mkDerivation, stdenv, fetchurl, qt5, ffmpeg, guvcview, cmake, ninja, libxml2
- , gettext, pkgconfig, libgphoto2, gphoto2, v4l-utils, libv4l, pcre
- , qwt, extra-cmake-modules }:
+diff --git a/pkgs/applications/video/qmediathekview/default.nix b/pkgs/applications/video/qmediathekview/default.nix
+index 160066688462..7556727a80d3 100644
+--- a/pkgs/applications/video/qmediathekview/default.nix
++++ b/pkgs/applications/video/qmediathekview/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchFromGitHub, qtbase, qttools, xz, boost, qmake, pkgconfig }:
++{ mkDerivation, stdenv, fetchFromGitHub, qtbase, qttools, xz, boost, qmake, pkgconfig }:
  
 -stdenv.mkDerivation rec {
 +mkDerivation rec {
-   pname = "qstopmotion";
-   version = "2.4.1";
+   pname = "QMediathekView";
+   version = "2019-01-06";
  
