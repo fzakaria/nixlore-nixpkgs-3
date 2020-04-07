@@ -1,19 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] notmuch: set emacs off by default
-Date: Tue, 07 Apr 2020 19:47:22 +0000
-Message-ID: <84610.c610585311@nixpkgs.nixlore.dev>
-In-Reply-To: <84610@nixpkgs.nixlore.dev>
-References: <84610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fparser: init at 4.5.1
+Date: Tue, 07 Apr 2020 19:50:17 +0000
+Message-ID: <84654.rc405070532@nixpkgs.nixlore.dev>
+In-Reply-To: <84654.rc405054206@nixpkgs.nixlore.dev>
+References: <84654@nixpkgs.nixlore.dev> <84654.rc405054206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84610#issuecomment-610585311
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r405070532
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar in your case, the build still failed because `share/` wasn't empty after moving docs - as the emacs lisp stuff still was inside.
+> diff --git a/pkgs/applications/science/electronics/fparser/default.nix b/pkgs/applications/science/electronics/fparser/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "fparser";
+> +  version = "4.5.1";
 
-In fact, you can tell notmuch to put emacs lisp files into another location by the `--emacslispdir` `configureFlag`. If you then also move `notmuch-emacs-mua`, you end up eliminating all references to emacs in the `out` derivation.
-
-I pushed a commit doing that, and cherry-picking the bash completion commit to https://github.com/flokli/nixpkgs/tree/notmuch-multiple-output.
+if taking from a revision, the current pratice is take the commit date, so `version = unstable-2015-09-25` in this case
