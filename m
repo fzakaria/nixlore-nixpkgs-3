@@ -1,21 +1,22 @@
-From: "evelant" <evelant@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] virtualbox: 6.0.14 -> 6.1.4
-Date: Tue, 07 Apr 2020 13:37:07 +0000
-Message-ID: <82693.c610391272@nixpkgs.nixlore.dev>
-In-Reply-To: <82693@nixpkgs.nixlore.dev>
-References: <82693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Tue, 07 Apr 2020 14:10:57 +0000
+Message-ID: <82920.rc404839596@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.patch.8e8a3d7e12fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82693#issuecomment-610391272
-X-GitHub-Login: evelant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r404839596
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VBoxClient doesn't appear to work anymore on nixos-unstable.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -633,6 +633,7 @@
+>    ./services/networking/iperf3.nix
+>    ./services/networking/ircd-hybrid/default.nix
+>    ./services/networking/iwd.nix
+> +  ./services/networking/jitsi-meet.nix
 
-`Process 1272 (VBoxClient) of user 1000 dumped core.`
-
-Not sure how to get more information or diagnose this further, but it isn't possible to do a graphical login anymore on nixos-unstable. Display manager shows up but upon logging in screen is blank and these core dump messages show up.
-
-edit: I can log in with VBoxVGA as adapter, but desktop resizing behaves strangely, it only resizes if I switch to a vt and back.
+I was wondering if perhaps services/web-apps might be a better place? I mean I know it's also more than just a web-app, e.g. prosody is in services/networking...
