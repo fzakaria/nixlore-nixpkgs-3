@@ -1,15 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Tue, 07 Apr 2020 13:17:53 +0000
-Message-ID: <25311.c610381065@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: matplotlib is missing GSettings
+Date: Tue, 07 Apr 2020 13:27:19 +0000
+Message-ID: <25351.c610386107@nixpkgs.nixlore.dev>
+In-Reply-To: <25351@nixpkgs.nixlore.dev>
+References: <25351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-610381065
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25351#issuecomment-610386107
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is, unless someone beats me to it (hint, hint)
+@doronbehar Sadly there is no way, yet. The situation will hopefully change once structured attributes are enabled in nixpkgs and declarative wrappers are implemented. See this issue #72074.
+
+> what exactly would we wrap? #83321 is exactly what we need.
+
+Yes, I tried implementing a temporary solution with #83321 because this will take a while before it's usable. It needs some feedback and a lot of testing but it should be working.
