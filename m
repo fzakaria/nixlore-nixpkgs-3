@@ -1,17 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Tue, 07 Apr 2020 20:48:50 +0000
-Message-ID: <77714.c610612776@nixpkgs.nixlore.dev>
-In-Reply-To: <77714@nixpkgs.nixlore.dev>
-References: <77714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Added the option to enable Gitlab Container Registry
+Date: Tue, 07 Apr 2020 22:08:49 +0000
+Message-ID: <77639.rc405142587@nixpkgs.nixlore.dev>
+In-Reply-To: <77639.patch.45c2a9890bde@nixpkgs.nixlore.dev>
+References: <77639@nixpkgs.nixlore.dev> <77639.patch.45c2a9890bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-610612776
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77639#discussion_r405142587
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generally try to mitigate breakages as much as possible
+> diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+> @@ -32,6 +32,94 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : with lib; {
+>          databasePasswordFile = pkgs.writeText "dbPassword" "xo0daiF4";
+>          initialRootPasswordFile = pkgs.writeText "rootPassword" initialRootPassword;
+>          smtp.enable = true;
+> +        registry = {
+> +          enable = true;
+> +          certFile = pkgs.writeText "registry.crt" ''
 
-some breakages will be unrelated to your changes, and they can be left broken
+can you create certs on the fly, like in `taskserver.nix`? This should be way more readable  than dumping ~80lines here ;-)
