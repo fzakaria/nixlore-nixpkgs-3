@@ -1,15 +1,15 @@
-From: "ZanderBrown" <ZanderBrown@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dia:_2017-06-22_=E2=86=92_2020-04-07?=
-Date: Tue, 07 Apr 2020 21:10:27 +0000
-Message-ID: <84555.c610622487@nixpkgs.nixlore.dev>
-In-Reply-To: <84555@nixpkgs.nixlore.dev>
-References: <84555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9080 -> 11.1.0.9126
+Date: Tue, 07 Apr 2020 21:16:07 +0000
+Message-ID: <84438.closed.1586294167@nixpkgs.nixlore.dev>
+In-Reply-To: <84438@nixpkgs.nixlore.dev>
+References: <84438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555#issuecomment-610622487
-X-GitHub-Login: ZanderBrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84438
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking: Your shipping this as unstable/testing/devel right?
+Closed without merging.
