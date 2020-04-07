@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beluga: 20180403 -> unstable-2020-03-11
-Date: Tue, 07 Apr 2020 16:58:55 +0000
-Message-ID: <84535.c610504590@nixpkgs.nixlore.dev>
-In-Reply-To: <84535@nixpkgs.nixlore.dev>
-References: <84535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biblesync: 1.1.2 -> 2.0.1
+Date: Tue, 07 Apr 2020 17:16:17 +0000
+Message-ID: <84280.c610513439@nixpkgs.nixlore.dev>
+In-Reply-To: <84280@nixpkgs.nixlore.dev>
+References: <84280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535#issuecomment-610504590
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84280#issuecomment-610513439
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JeffLabonte -- updated the PR so as not to touch `sedlex`, fixing the build.
+Superceded by  #84631
