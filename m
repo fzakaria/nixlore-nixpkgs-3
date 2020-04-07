@@ -1,31 +1,31 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/32] calaos_installer: use qt5's mkDerivation
-Date: Tue, 07 Apr 2020 22:21:26 +0000
-Message-ID: <84673.patch.5858162f5e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/32] caneda: use qt5's mkDerivation
+Date: Tue, 07 Apr 2020 22:21:27 +0000
+Message-ID: <84673.patch.7d1c2c05c52c@nixpkgs.nixlore.dev>
 In-Reply-To: <84673@nixpkgs.nixlore.dev>
 References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/5858162f5e62c9a643e5d7c3f38365eb68b230ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/7d1c2c05c52c6a717d19a6498c22beea1c15631b
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/calaos/installer/default.nix | 4 ++--
+ pkgs/applications/science/electronics/caneda/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/calaos/installer/default.nix b/pkgs/misc/calaos/installer/default.nix
-index 81f00d59f698..6254c9c24f4b 100644
---- a/pkgs/misc/calaos/installer/default.nix
-+++ b/pkgs/misc/calaos/installer/default.nix
+diff --git a/pkgs/applications/science/electronics/caneda/default.nix b/pkgs/applications/science/electronics/caneda/default.nix
+index 6f832013e8ca..c90ceac6788f 100644
+--- a/pkgs/applications/science/electronics/caneda/default.nix
++++ b/pkgs/applications/science/electronics/caneda/default.nix
 @@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, qmake, qttools, qtbase }:
-+{ mkDerivation, stdenv, fetchFromGitHub, qmake, qttools, qtbase }:
+-{stdenv, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt }:
++{ mkDerivation, stdenv, fetchFromGitHub, cmake, qtbase, qttools, qtsvg, qwt }:
  
 -stdenv.mkDerivation rec {
 +mkDerivation rec {
-   name = "calaos_installer-3.1";
-   version = "3.1";
+   pname = "caneda";
+   version = "0.3.1";
  
