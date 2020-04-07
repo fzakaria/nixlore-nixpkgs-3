@@ -1,15 +1,15 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "jjwatt" <jjwatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: 11.1.0.9080 -> 11.1.0.9126
-Date: Tue, 07 Apr 2020 21:16:07 +0000
-Message-ID: <84438.closed.1586294167@nixpkgs.nixlore.dev>
-In-Reply-To: <84438@nixpkgs.nixlore.dev>
-References: <84438@nixpkgs.nixlore.dev>
+Subject: Re: Python 3 support for Hy
+Date: Tue, 07 Apr 2020 21:35:41 +0000
+Message-ID: <84510.c610632770@nixpkgs.nixlore.dev>
+In-Reply-To: <84510@nixpkgs.nixlore.dev>
+References: <84510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84438
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84510#issuecomment-610632770
+X-GitHub-Login: jjwatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Oh wow. I feel dumb. I just had a thought that maybe the tests weren't there in the source distribution from PyPI, and so I downloaded the actuall tar.gz and looked inside it. Sure enough, no tests! I'm not sure if in this situation it would be better to build from git instead of PyPI in order to get the tests or if we should prefer the PyPI source.
