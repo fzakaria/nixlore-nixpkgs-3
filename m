@@ -1,29 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ftfy: Fix dependencies
-Date: Tue, 07 Apr 2020 04:10:58 +0000
-Message-ID: <84528.r388770365@nixpkgs.nixlore.dev>
-In-Reply-To: <84528@nixpkgs.nixlore.dev>
-References: <84528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxc: 4.0.0 -> 4.0.1
+Date: Tue, 07 Apr 2020 04:12:58 +0000
+Message-ID: <84532.c610162992@nixpkgs.nixlore.dev>
+In-Reply-To: <84532@nixpkgs.nixlore.dev>
+References: <84532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84528#pullrequestreview-388770365
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84532#issuecomment-610162992
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/84528
-2 packages failed to build:
-python37Packages.wordfreq python38Packages.wordfreq
-
-2 packages built:
-python37Packages.ftfy python38Packages.ftfy
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This built for me.
