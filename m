@@ -1,84 +1,46 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] notmuch: improve deps handling
-Date: Tue, 07 Apr 2020 14:03:59 +0000
-Message-ID: <84610.patch.090e61915341@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] notmuch: Remove split outputs and fix install targets
+Date: Tue, 07 Apr 2020 14:04:00 +0000
+Message-ID: <84610.patch.7d2a4ed21255@nixpkgs.nixlore.dev>
 In-Reply-To: <84610@nixpkgs.nixlore.dev>
 References: <84610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84610/commits/090e619153417f2b6dce6c9107e43fb8c9247084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84610/commits/7d2a4ed212556d788cdd7b958da6e5f501c9c1e7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-perl & python are build inputs only, emacs & ruby are runtime dependency
-if you want to use this feature.
+splitted outputs don't work now from some reason, but it's not that
+important as user who wishes not to have the documentation installed can
+use the attribute `notmuch-lib`.
 ---
- .../mailreaders/notmuch/default.nix           | 34 ++++++++++++-------
- 1 file changed, 21 insertions(+), 13 deletions(-)
+ .../networking/mailreaders/notmuch/default.nix             | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 570640283cd2..8787dbdb58f2 100644
+index 8787dbdb58f2..6d47253cf451 100644
 --- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
 +++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -1,12 +1,15 @@
- { fetchurl, stdenv
- , pkgconfig, gnupg
- , xapian, gmime, talloc, zlib
--, doxygen, perl, texinfo
--, pythonPackages
--, emacs
--, ruby
- , which, dtach, openssl, bash, gdb, man
--, withEmacs ? false
-+, texinfo
-+, perl
-+, python3
-+, withDocs ? true
-+, withRuby ? true
-+, ruby ? null
-+, withEmacs ? true
-+, emacs ? null
- }:
+@@ -71,9 +71,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   makeFlags = [ "V=1" ];
  
- with stdenv.lib;
-@@ -27,16 +30,18 @@ stdenv.mkDerivation rec {
+-
+-  outputs = [ "out" "man" "info" ];
+-
+   preCheck = let
+     test-database = fetchurl {
+       url = "https://notmuchmail.org/releases/test-databases/database-v1.tar.xz";
+@@ -89,7 +86,9 @@ stdenv.mkDerivation rec {
+     gdb man emacs
+   ];
  
-   nativeBuildInputs = [
-     pkgconfig
--    texinfo                   # (optional) documentation -> doc/INSTALL
--  ] ++ optional withEmacs [ emacs ];
-+    python3
-+    perl
-+    texinfo
-+  ];
- 
-   buildInputs = [
-     gnupg                     # undefined dependencies
-     xapian gmime talloc zlib  # dependencies described in INSTALL
--    perl
--    pythonPackages.python
--    ruby
--  ];
-+  ]
-+    ++ optional withRuby [ ruby ]
-+    ++ optional withEmacs [ emacs ]
+-  installTargets = [ "install" "install-man" "install-info" ];
++  installTargets = [ "install" ]
++  ++ optionals (withDocs) [ "install-man" "install-info" ]
 +  ;
  
-   postPatch = ''
-     patchShebangs configure
-@@ -54,8 +59,11 @@ stdenv.mkDerivation rec {
-     "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
-     "--bashcompletiondir=${placeholder "out"}/share/bash-completion/completions"
-     "--infodir=${placeholder "info"}"
--  ] ++ optional (!withEmacs) "--without-emacs"
--    ++ optional (isNull ruby) "--without-ruby";
-+  ]
-+    ++ optionals (!withEmacs) [ "--without-emacs" ]
-+    ++ optionals (!withDocs) [ "--without-docs" ]
-+    ++ optionals (!withRuby) [ "--without-ruby" ]
-+  ;
+   dontGzipMan = true; # already compressed
  
-   # Notmuch doesn't use autoconf and consequently doesn't tag --bindir and
-   # friends
