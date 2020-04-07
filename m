@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smbnetfs: 0.6.1 -> 0.6.2
-Date: Tue, 07 Apr 2020 20:36:00 +0000
-Message-ID: <84624.merged.1586291760@nixpkgs.nixlore.dev>
-In-Reply-To: <84624@nixpkgs.nixlore.dev>
-References: <84624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notmuch: add separate `emacs` output
+Date: Tue, 07 Apr 2020 20:36:59 +0000
+Message-ID: <84663.r389471075@nixpkgs.nixlore.dev>
+In-Reply-To: <84663@nixpkgs.nixlore.dev>
+References: <84663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84624
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84663#pullrequestreview-389471075
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cf0d517c8fbeefde3891387fbb03c98bee011cb.
+Approved.
+
+I tested the build of it and `nix-store -q --references $(nix-build -A notmuch)` doesn't mention emacs. Great!
+
+Do you know @flokli why it works? This kind of issues have been bothering me since my early days in NixOS so I'm very curios.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
