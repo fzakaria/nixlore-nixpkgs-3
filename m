@@ -1,15 +1,17 @@
 From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.0.71 -> 0.0.78
-Date: Tue, 07 Apr 2020 11:43:11 +0000
-Message-ID: <84284.c610338398@nixpkgs.nixlore.dev>
-In-Reply-To: <84284@nixpkgs.nixlore.dev>
-References: <84284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2020.03.20 -> 2020.04.05
+Date: Tue, 07 Apr 2020 11:48:19 +0000
+Message-ID: <84354.c610340458@nixpkgs.nixlore.dev>
+In-Reply-To: <84354@nixpkgs.nixlore.dev>
+References: <84354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84284#issuecomment-610338398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84354#issuecomment-610340458
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this!
+It looks good to me. Unfortunately, graalvm8 is broken on master:
+https://hydra.nixos.org/job/nixpkgs/trunk/graalvm8.x86_64-linux
+I was able to build it with `graalvm11-ee`, I think it should work with `graalvm8` once it is fixed.
