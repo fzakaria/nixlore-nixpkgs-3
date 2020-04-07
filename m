@@ -1,13 +1,13 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fparser: init at 4.5.1
-Date: Tue, 07 Apr 2020 19:22:45 +0000
-Message-ID: <84654.rc405055449@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 19:24:39 +0000
+Message-ID: <84654.rc405056572@nixpkgs.nixlore.dev>
 In-Reply-To: <84654.rc405054206@nixpkgs.nixlore.dev>
 References: <84654@nixpkgs.nixlore.dev> <84654.rc405054206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r405055449
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r405056572
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "fparser";
 > +  version = "4.5.1";
 
-It's buried a bit. See [here](https://github.com/thliebig/fparser/blob/a59e1f51e32096bfe2a0a2640d5dffc7ae6ba37b/docs/fparser.html#L10).
+Should probably be `2015-09-25` since that's the date of the revision you're pinning to. I don't know if it needs an `unstable-` prefix -- @jonringer?
