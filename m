@@ -1,33 +1,56 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] beluga: 20180403 -> unstable-2020-03-11
-Date: Tue, 07 Apr 2020 01:31:29 +0000
-Message-ID: <84535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.dune-build-info: init at 2.4.0
+Date: Tue, 07 Apr 2020 01:31:30 +0000
+Message-ID: <84535.patch.261d7c2f665a@nixpkgs.nixlore.dev>
+In-Reply-To: <84535@nixpkgs.nixlore.dev>
+References: <84535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535/commits/261d7c2f665a079a53146cdc941d308ce90d961f
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update a package and perform some necesary dependency updates.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84535
-base-commit: 916aa568a220ef61dd4f66b8c59f6c67564f4b58
+ .../ocaml-modules/dune-build-info/default.nix   | 17 +++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix               |  2 ++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/dune-build-info/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/dune-build-info/default.nix b/pkgs/development/ocaml-modules/dune-build-info/default.nix
+new file mode 100644
+index 000000000000..3c828ebdcdb9
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/dune-build-info/default.nix
+@@ -0,0 +1,17 @@
++{ lib, buildDunePackage, dune_2 }:
++
++buildDunePackage rec {
++  pname = "dune-build-info";
++  inherit (dune_2) src version;
++
++  useDune2 = true;
++
++  dontAddPrefix = true;
++
++  meta = with lib; {
++    inherit (dune_2.meta) homepage;
++    description = "Embed build information inside executables";
++    maintainers = [ maintainers.bcdarwin ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index fd863e428aff..5983110ceae2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -230,6 +230,8 @@ let
+ 
+     dune_2 = callPackage ../development/tools/ocaml/dune/2.nix { };
+ 
++    dune-build-info = callPackage ../development/ocaml-modules/dune-build-info { };
++
+     dune-configurator = callPackage ../development/ocaml-modules/dune-configurator { };
+ 
+     dune-private-libs = callPackage ../development/ocaml-modules/dune-private-libs { };
