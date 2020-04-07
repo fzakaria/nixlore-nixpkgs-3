@@ -1,31 +1,44 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "Souvik Sen" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.AuthenKrb5Admin and dep
-Date: Tue, 07 Apr 2020 07:01:48 +0000
-Message-ID: <84562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.AuthenKrb5: init at 1.905
+Date: Tue, 07 Apr 2020 07:01:49 +0000
+Message-ID: <84562.patch.e9d4298cc2fe@nixpkgs.nixlore.dev>
+In-Reply-To: <84562@nixpkgs.nixlore.dev>
+References: <84562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84562/commits/e9d4298cc2fe8060b713d7e14b33b483ba9de196
 X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84562
-base-commit: 88d690d2175859b22d14e1880311815e983f4e4a
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index eb66bc88e7cb..ab5a94714d47 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -799,6 +799,21 @@ let
+     };
+   };
+ 
++  AuthenKrb5 = buildPerlModule {
++    pname = "Authen-Krb5";
++    version = "1.905";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/I/IO/IOANR/Authen-Krb5-1.905.tar.gz";
++      sha256 = "0kgpl0x1qxq1p2ccxy8qqkrvqba2gq6aq6p931qnz9812nxh0yyp";
++    };
++    perlPreHook = "export LD=$CC";
++    propagatedBuildInputs = [ pkgs.libkrb5 DevelChecklib FileWhich PkgConfig ];
++    meta = {
++      description = "XS bindings for Kerberos 5";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   AuthenModAuthPubTkt = buildPerlPackage {
+     pname = "Authen-ModAuthPubTkt";
+     version = "0.1.1";
