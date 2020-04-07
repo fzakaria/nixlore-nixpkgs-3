@@ -1,70 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] firefox: prepare for version 75
-Date: Tue, 07 Apr 2020 11:46:31 +0000
-Message-ID: <84591.patch.8aa68345259b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] firefox: 74.0.1 -> 75.0
+Date: Tue, 07 Apr 2020 11:46:32 +0000
+Message-ID: <84591.patch.37e814ba7599@nixpkgs.nixlore.dev>
 In-Reply-To: <84591@nixpkgs.nixlore.dev>
 References: <84591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84591/commits/8aa68345259bc598d29487c5960844fc5b9bd838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84591/commits/37e814ba759999d06b054a9b567dfc723864bde6
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9de3c9749c9d92d94a3b193e708a2e5bde61ceef)
+(cherry picked from commit 4a41fd7a1e2fa37a4d046467ca2ee91fa46c40d7)
 ---
- .../networking/browsers/firefox/common.nix           | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 7d504a6271fb..125e3676a3a5 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -6,7 +6,8 @@
- , libjpeg, zlib, dbus, dbus-glib, bzip2, xorg
- , freetype, fontconfig, file, nspr, nss, libnotify
- , yasm, libGLU, libGL, sqlite, unzip, makeWrapper
--, hunspell, libXdamage, libevent, libstartup_notification, libvpx
-+, hunspell, libXdamage, libevent, libstartup_notification
-+, libvpx, libvpx_1_8
- , icu, libpng, jemalloc, glib
- , autoconf213, which, gnused, cargo, rustc, llvmPackages
- , rust-cbindgen, nodejs, nasm, fetchpatch
-@@ -121,8 +122,8 @@ stdenv.mkDerivation ({
-     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
-     libnotify xorg.pixman yasm libGLU libGL
-     xorg.libXScrnSaver xorg.xorgproto
--    xorg.libXext sqlite_pkg unzip makeWrapper
--    libevent libstartup_notification libvpx /* cairo */
-+    xorg.libXext unzip makeWrapper
-+    libevent libstartup_notification /* cairo */
-     icu libpng jemalloc glib
-     nasm
-     # >= 66 requires nasm for the AV1 lib dav1d
-@@ -131,7 +132,8 @@ stdenv.mkDerivation ({
-     # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
-     nspr nss_pkg
-   ]
--
-+  ++ lib.optionals  (lib.versionOlder ffversion "75") [ libvpx sqlite ]
-+  ++ lib.optional  (lib.versionAtLeast ffversion "75.0") libvpx_1_8
-   ++ lib.optional  alsaSupport alsaLib
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
-   ++ lib.optional  gtk3Support gtk3
-@@ -219,7 +221,6 @@ stdenv.mkDerivation ({
-     "--with-system-icu"
-     "--enable-system-ffi"
-     "--enable-system-pixman"
--    "--enable-system-sqlite"
-     #"--enable-system-cairo"
-     "--enable-startup-notification"
-     #"--enable-content-sandbox" # TODO: probably enable after 54
-@@ -234,6 +235,7 @@ stdenv.mkDerivation ({
-     "--with-system-nspr"
-     "--with-system-nss"
-   ]
-+  ++ lib.optional (lib.versionOlder ffversion "75") "--enable-system-sqlite"
-   ++ lib.optional (stdenv.isDarwin) "--disable-xcode-checks"
-   ++ lib.optionals (lib.versionOlder ffversion "69") [
-     "--enable-webrender=build"
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index e132b758d5ff..41c1a2f9eaf3 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "74.0.1";
++    ffversion = "75.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "3aycj3wllsz97x30dxngpbwryqss209cisj91vs1yfgspp8nbl148fk37id6bgl33hga1irc4zxx7glmymibymkfkrmy0xx803w8dy4";
++      sha512 = "0m3ibm6dy9cpvsxkzkzwj7na5rm5qz7sm3bpx604ibay9pccvgv59jxapisvmswzmlz2nv02l6p2gxlz3b0lbcg7rd5zasia92y7j99";
+     };
+ 
+     patches = [
