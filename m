@@ -1,57 +1,36 @@
-From: "Souvik Sen" <nixpkgs-commits@deshaw.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.FileMap: init at 0.67
-Date: Tue, 07 Apr 2020 12:48:35 +0000
-Message-ID: <84600.patch.0dd5e9f11a5a@nixpkgs.nixlore.dev>
-In-Reply-To: <84600@nixpkgs.nixlore.dev>
-References: <84600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: disable_mlock option
+Date: Tue, 07 Apr 2020 12:54:34 +0000
+Message-ID: <84601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84600/commits/0dd5e9f11a5a5a1910d143d88e6b584fc9a1125a
-X-GitHub-Login: invokesus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84601
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 682b0447125d..ba26e776b9a4 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7205,6 +7205,21 @@ let
-     propagatedBuildInputs = [ HTTPDate ];
-   };
- 
-+  FileMap = buildPerlModule rec {
-+    pname = "File-Map";
-+    version = "0.67";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/${pname}-${version}.tar.gz";
-+      sha256 = "1hpv4aprgypjxjx1kzbjnf6r29a98rw7mndlinixzk62vyz5sy0j";
-+    };
-+    buildInputs = [ TestFatal TestWarnings ];
-+    propagatedBuildInputs = [ PerlIOLayers SubExporterProgressive ];
-+    meta = {
-+      description = "Memory mapping made simple and safe";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   FileMimeInfo = buildPerlPackage {
-     pname = "File-MimeInfo";
-     version = "0.29";
-@@ -14821,10 +14836,10 @@ let
- 
-   PerlIOLayers = buildPerlModule rec {
-     pname = "PerlIO-Layers";
--    version = "0.011";
-+    version = "0.012";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/L/LE/LEONT/${pname}-${version}.tar.gz";
--      sha256 = "1d77e164aa5d5d24699a5479a423abdc1b07973fbe5a22d304fef2c560254b42";
-+      sha256 = "1psaq3kwlk7g9rxvgsacfjk2mh6cscqf4xl7ggfkzfrnz91aabal";
-     };
-     meta = {
-       description = "Querying your filehandle's capabilities";
+Implements a disable_mlock configuration option and sets capabilities based on whether it's set.
+Motivated by official documentation: https://www.vaultproject.io/docs/configuration/#disable_mlock
+
+Not sure if this is the best/right way to do this, but I'm still new to nix :sweat_smile:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84601
+base-commit: d7b98129fea1ed08a645096b16c424e3cabf77e5
