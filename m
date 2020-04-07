@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.jupyterlab_server: 1.0.7 -> 1.1.0
-Date: Tue, 07 Apr 2020 06:50:56 +0000
-Message-ID: <84533.c610208956@nixpkgs.nixlore.dev>
-In-Reply-To: <84533@nixpkgs.nixlore.dev>
-References: <84533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ddcci-driver: 0.3.2 -> 0.3.3
+Date: Tue, 07 Apr 2020 07:31:57 +0000
+Message-ID: <84161.closed.1586244717@nixpkgs.nixlore.dev>
+In-Reply-To: <84161@nixpkgs.nixlore.dev>
+References: <84161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84533#issuecomment-610208956
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84161
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-suppose it works now because jupyterlab was upgraded as well
+Closed without merging.
