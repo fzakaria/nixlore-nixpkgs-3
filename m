@@ -1,15 +1,22 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_server: 3.11.0 -> 3.12.1
-Date: Tue, 07 Apr 2020 18:59:37 +0000
-Message-ID: <84641.c610563816@nixpkgs.nixlore.dev>
-In-Reply-To: <84641@nixpkgs.nixlore.dev>
-References: <84641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.sqlmap: 1.4.3 -> 1.4.4
+Date: Tue, 07 Apr 2020 19:00:02 +0000
+Message-ID: <84649.r389404989@nixpkgs.nixlore.dev>
+In-Reply-To: <84649@nixpkgs.nixlore.dev>
+References: <84649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84641#issuecomment-610563816
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84649#pullrequestreview-389404989
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be closed in favor of https://github.com/NixOS/nixpkgs/pull/84650
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 84649 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- python27Packages.sqlmap  - sqlmap (python37Packages.sqlmap)  - python38Packages.sqlmap
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
