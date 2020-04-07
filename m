@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Tue, 07 Apr 2020 22:43:05 +0000
-Message-ID: <83896.rc405156130@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.patch.ca8b8a26e9b2@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 22:55:51 +0000
+Message-ID: <83896.rc405161023@nixpkgs.nixlore.dev>
+In-Reply-To: <83896.rc405156130@nixpkgs.nixlore.dev>
+References: <83896@nixpkgs.nixlore.dev> <83896.rc405156130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r405156130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r405161023
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            };
 > +            paths = [ php ];
 
-@etu It seems this currently causes the phpBase  to be considered (and used) when patching shebangs in CLI tools - see `${arcanist}/bin/arcanist --help`.
+See for an example before and after: https://pastebin.com/JX1N07dv
