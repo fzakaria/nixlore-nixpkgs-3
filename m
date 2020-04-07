@@ -1,32 +1,59 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "Frank Doepper" <github@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [nixos-20.03] haskellPackages.amqp-utils: fix amqp-0.19 dependency
-Date: Tue, 07 Apr 2020 08:27:08 +0000
-Message-ID: <84571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.amqp-utils: fix amqp-0.19 dependency
+Date: Tue, 07 Apr 2020 08:27:09 +0000
+Message-ID: <84571.patch.6570f2aec57c@nixpkgs.nixlore.dev>
+In-Reply-To: <84571@nixpkgs.nixlore.dev>
+References: <84571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84571/commits/6570f2aec57c8e78e9d0902affc2e97562925b43
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport #80509 for the case nixos-20.03 does not ship with Haskell LTS-15
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84571
-base-commit: 29eddfc36d720dcc4822581175217543b387b1e8
+ pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
+ .../haskell-modules/configuration-hackage2nix.yaml           | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 120167a874ca..fb35448561ba 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1416,4 +1416,9 @@ self: super: {
+   # Therefore we jailbreak it.
+   hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
+ 
++  # amqp-utils depends on amqp >= 0.19
++  amqp-utils = super.amqp-utils.override {
++    amqp = dontCheck super.amqp_0_19_1;
++  };
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 45c5fe9e7188..9f9f42c603c1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2916,7 +2916,6 @@ broken-packages:
+   - AMI
+   - ampersand
+   - amqp-conduit
+-  - amqp-utils
+   - analyze
+   - analyze-client
+   - anansi-pandoc
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 309fdd479e2c..21decd6b5e53 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -28412,8 +28412,6 @@ self: {
+        ];
+        description = "Generic Haskell AMQP tools";
+        license = stdenv.lib.licenses.gpl3;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "amqp-worker" = callPackage
