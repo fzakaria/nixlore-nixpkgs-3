@@ -1,45 +1,35 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] powerdevil: update patches
-Date: Tue, 07 Apr 2020 03:04:38 +0000
-Message-ID: <84542.patch.24ebfb1e021b@nixpkgs.nixlore.dev>
-In-Reply-To: <84542@nixpkgs.nixlore.dev>
-References: <84542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xfce: add update script
+Date: Tue, 07 Apr 2020 03:05:00 +0000
+Message-ID: <84292.c610147156@nixpkgs.nixlore.dev>
+In-Reply-To: <84292@nixpkgs.nixlore.dev>
+References: <84292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542/commits/24ebfb1e021b60ffa7ccb9970e5d9f0f664faa10
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84292#issuecomment-610147156
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/powerdevil.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+This updater can be made general enough to work for several other packages.
 
-diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
-index 47cfd644ad76..e70d18621a93 100644
---- a/pkgs/desktops/plasma-5/powerdevil.nix
-+++ b/pkgs/desktops/plasma-5/powerdevil.nix
-@@ -21,16 +21,16 @@ mkDerivation {
-   patches = [
-     # This fixes an issue where 'DDCA_Feature_List*' cannot be converted to
-     # 'DDCA_Feature_List'.
--    # This can be dropped with the next release.
-     # https://bugs.kde.org/show_bug.cgi?id=423605
-     (fetchpatch {
-       url = "https://invent.kde.org/plasma/powerdevil/-/commit/fcb26be2fb279e6ad3b7b814d26a5921d16201eb.patch";
-       sha256 = "0gdyaa0nd1c1d6x2h0m933lascm8zm5sikd99wxmkf7hhaby6k2s";
-     })
--    # This is a backport of
--    # https://invent.kde.org/plasma/powerdevil/-/commit/c7590f9065ec9547b7fabad77a548bbc0c693113.patch,
--    # which doesn't apply cleanly to 5.17.5.  It should make it into 5.20, so
--    # this patch can be removed when we upgrade to 5.20.
--    ./patches/0001-Add-a-logging-category-config-file.patch
-+
-+    # Reduce log message spam by setting the default log level to Warning.
-+    (fetchpatch {
-+      url = "https://invent.kde.org/plasma/powerdevil/-/commit/c7590f9065ec9547b7fabad77a548bbc0c693113.patch";
-+      sha256 = "0vj70mhx6qhvbh4vn9qk9ir5w4s2m76hw2lsxmh3ibgsydz4yilz";
-+    })
-   ];
- }
+It basically does the following:
+
+1. collect the available versions from the source repository
+2. print the collected versions (for debugging)
+3. (optionally) apply some transformation to the collected versions to make them compatible with the versions used in nixpkgs (for instance, tags in the Xfce git repository may be prefixed with the package name, and the prefix need to be removed)
+4. sort the available versions in decreasing order
+5. choose the first version that pass validation:
+    - check if the version may be a development version
+    - if the version IS unstable, skip it and give a warning about skipping a development version (for debugging)
+    - if the version COULD BE unstable, take it and give a warning about taking a potential development version (for debugging)
+    - if the version IS stable, take it
+6. update the version and check sum in the nix expression for the package
+7. print the git commands for adding and committing the modified files
+
+Arguments may be used to parameterize the updater with options that would allow for instance choosing the method of collecting source versions, transforming the version, or checking if a version is unstable.
+
+The updater could be moved to `maintainers/scripts` and it could be added to `all-packages.nix`. It wold be useful to update several packages.
+
+@worldofpeace what is your opinion on this?
