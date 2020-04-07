@@ -1,27 +1,30 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waitron: init at 2020-01-24
-Date: Tue, 07 Apr 2020 12:32:39 +0000
-Message-ID: <84572.r389068019@nixpkgs.nixlore.dev>
-In-Reply-To: <84572@nixpkgs.nixlore.dev>
-References: <84572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shfmt: 3.0.2 -> 3.1.0
+Date: Tue, 07 Apr 2020 12:36:15 +0000
+Message-ID: <84594.rc404773375@nixpkgs.nixlore.dev>
+In-Reply-To: <84594.patch.190f3a6c060d@nixpkgs.nixlore.dev>
+References: <84594@nixpkgs.nixlore.dev> <84594.patch.190f3a6c060d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84572#pullrequestreview-389068019
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84594#discussion_r404773375
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "1q0gazh87y7sl5sl5m046a83d64aas9xnbg2d1d1h2vwcqdaccp2";
+> +    sha256 = "1k0bq4b4rv6wrh24jvcnpg1mfqrzqhl90zg4zibxzv3zkhjdskzh";
+>    };
+>  
+> -  modSha256 = "1ll2cxhgf8hh19wzdykgc81c4yfcp8bzmfaif08nvvb63rhjdb5y";
+> +  modSha256 = "080k8d5rp8kyg0x7vjxm758b9ya9z336yd4rcqws7yhqawxiv55z";
+>    subPackages = ["cmd/shfmt"];
 
-- [x] checked license
-- [x] build package
-```$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/phoenix/.cache/nixpkgs-review/pr-84572/build.nix
-[7 built, 4 copied (3.6 MiB), 1.1 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/84572
-1 package built:
-waitron
+would you mind adding the following?
 ```
-- [x] binary works as far as outputting the help text
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+```
