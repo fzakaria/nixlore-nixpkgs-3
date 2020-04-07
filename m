@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
-Date: Mon, 06 Apr 2020 23:46:30 +0000
-Message-ID: <83474.c610093803@nixpkgs.nixlore.dev>
-In-Reply-To: <83474@nixpkgs.nixlore.dev>
-References: <83474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortwave: init at 1.0.1
+Date: Tue, 07 Apr 2020 00:44:58 +0000
+Message-ID: <83163.c610109981@nixpkgs.nixlore.dev>
+In-Reply-To: <83163@nixpkgs.nixlore.dev>
+References: <83163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-610093803
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83163#issuecomment-610109981
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @Ma27 @mweinelt :)
+Thanks for the test! I just force pushed a new commit that moves `glib` from `buildInputs` to `nativeBuildInputs`. This seems to resolve the issue.
