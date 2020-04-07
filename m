@@ -1,31 +1,31 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.nibabel: quote homepage URL
-Date: Tue, 07 Apr 2020 18:16:33 +0000
-Message-ID: <84643.patch.8073255e471e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.nilearn: quote homepage URL
+Date: Tue, 07 Apr 2020 18:16:34 +0000
+Message-ID: <84643.patch.7e2f26ea051d@nixpkgs.nixlore.dev>
 In-Reply-To: <84643@nixpkgs.nixlore.dev>
 References: <84643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84643/commits/8073255e471eacd2e7b21ea91250263f84b28d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84643/commits/7e2f26ea051d06fa2ba14687acbcb53eddab8f30
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nibabel/default.nix | 2 +-
+ pkgs/development/python-modules/nilearn/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-index 3a907bc8ca02..751cc1395483 100644
---- a/pkgs/development/python-modules/nibabel/default.nix
-+++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   '';
+diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+index 4a92ec7109d1..1e58aee503b2 100644
+--- a/pkgs/development/python-modules/nilearn/default.nix
++++ b/pkgs/development/python-modules/nilearn/default.nix
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+   ];
  
-   meta = with lib; {
--    homepage = https://nipy.org/nibabel/;
-+    homepage = "https://nipy.org/nibabel";
-     description = "Access a multitude of neuroimaging data formats";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ashgillman ];
+   meta = with stdenv.lib; {
+-    homepage = http://nilearn.github.io;
++    homepage = "http://nilearn.github.io";
+     description = "A module for statistical learning on neuroimaging data";
+     license = licenses.bsd3;
+   };
