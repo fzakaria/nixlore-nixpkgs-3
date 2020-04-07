@@ -1,34 +1,72 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notmuch: add separate `emacs` output
-Date: Tue, 07 Apr 2020 20:05:39 +0000
-Message-ID: <84663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notmuch: make emacs a separate output
+Date: Tue, 07 Apr 2020 20:05:40 +0000
+Message-ID: <84663.patch.d0dd8e6cca3f@nixpkgs.nixlore.dev>
+In-Reply-To: <84663@nixpkgs.nixlore.dev>
+References: <84663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84663/commits/d0dd8e6cca3f4663373451b8f779cfd58a801107
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Emacs takes around 150Mb in closure size. `neomutt` is a package which uses notmuch as a library and users that don't use Emacs don't need this feature enabled. Hence to reduce closure size, while still supporting Emacs users of notmuch the emacs-related binary and emacs lisp files were moved to a `notmuch.emacs` output.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Supersedes #84610.
-
+This puts all emacs-related binaries and code to a separate output,
+removing emacs from the runtime closure of neomutt.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84663
-base-commit: c824f1ec1e425f0c5ad2080d4cf05d5ab9ff9b01
+ nixos/doc/manual/release-notes/rl-2009.xml                | 8 +++++++-
+ .../networking/mailreaders/notmuch/default.nix            | 7 ++++++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 0d90d2b5f790..f875cef1cc34 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -215,7 +215,13 @@ environment.systemPackages = [
+ 
+   <itemizedlist>
+    <listitem>
+-    <para />
++    <para>
++     The <package>notmuch</package> package move its emacs-related binaries and
++     emacs lisp files to a separate output. They're not part
++     of the default <literal>out<literal> output anymore - if you relied on the
++     <literal>notmuch-emacs-mua</literal> binary or the emacs lisp files, access them via
++     the <literal>notmuch.emacs</literal> output.
++    </para>
+    </listitem>
+   </itemizedlist>
+  </section>
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index 4e31f2b99968..35e7a9be4277 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+     "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
+     "--infodir=${placeholder "info"}"
+   ] ++ optional (!withEmacs) "--without-emacs"
++    ++ optional (withEmacs) "--emacslispdir=${placeholder "emacs"}/share/emacs/site-lisp"
+     ++ optional (isNull ruby) "--without-ruby";
+ 
+   # Notmuch doesn't use autoconf and consequently doesn't tag --bindir and
+@@ -67,7 +68,7 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "V=1" ];
+ 
+ 
+-  outputs = [ "out" "man" "info" ];
++  outputs = [ "out" "man" "info" ] ++ stdenv.lib.optional withEmacs "emacs";
+ 
+   preCheck = let
+     test-database = fetchurl {
+@@ -86,6 +87,10 @@ stdenv.mkDerivation rec {
+ 
+   installTargets = [ "install" "install-man" "install-info" ];
+ 
++  postInstall = stdenv.lib.optionalString withEmacs ''
++    moveToOutput bin/notmuch-emacs-mua $emacs
++  '';
++
+   dontGzipMan = true; # already compressed
+ 
+   meta = {
