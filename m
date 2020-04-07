@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to enable serial console tty
-Date: Tue, 07 Apr 2020 14:07:14 +0000
-Message-ID: <84105.c610407930@nixpkgs.nixlore.dev>
-In-Reply-To: <84105@nixpkgs.nixlore.dev>
-References: <84105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
+Date: Tue, 07 Apr 2020 14:12:01 +0000
+Message-ID: <84122.rc404840444@nixpkgs.nixlore.dev>
+In-Reply-To: <84122@nixpkgs.nixlore.dev>
+References: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84105#issuecomment-610407930
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r404840444
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to look at https://github.com/NixOS/nixpkgs/issues/30760#issuecomment-416093820 and the references there.
+> diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
+> @@ -39,17 +39,15 @@ with lib;
+> [...]
+>      # Enable the normal (non-aliased) option.
+> -    ( { config, lib, ... }:
+> +    ({ config, lib, ... }:
+>        {
+>          enable = true;
+> -      }
+> -    )
+> +      })
+
+Shouldn't get wrapped
