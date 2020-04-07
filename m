@@ -1,36 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] firefox: 74.0.1 -> 75.0
-Date: Tue, 07 Apr 2020 11:38:15 +0000
-Message-ID: <84590.patch.5f4b02f3958c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] firefox-esr-68: 68.6.1esr -> 68.7.0esr
+Date: Tue, 07 Apr 2020 11:38:16 +0000
+Message-ID: <84590.patch.0280d8832750@nixpkgs.nixlore.dev>
 In-Reply-To: <84590@nixpkgs.nixlore.dev>
 References: <84590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/5f4b02f3958ce1a337dae3a168c4d227fe4bdb15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/0280d8832750a0d86216b106c0a5ff8c15910736
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a41fd7a1e2fa37a4d046467ca2ee91fa46c40d7)
+(cherry picked from commit f56ea6cdd73d71d49b9e70a3091076b9d25a10a0)
 ---
  pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 06fb6b38637b..9f7390fc48d8 100644
+index 9f7390fc48d8..5b350ee83b4a 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -16,10 +16,10 @@ in
- rec {
-   firefox = common rec {
-     pname = "firefox";
--    ffversion = "74.0.1";
-+    ffversion = "75.0";
+@@ -99,10 +99,10 @@ rec {
+ 
+   firefox-esr-68 = common rec {
+     pname = "firefox-esr";
+-    ffversion = "68.6.1esr";
++    ffversion = "68.7.0esr";
      src = fetchurl {
        url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3aycj3wllsz97x30dxngpbwryqss209cisj91vs1yfgspp8nbl148fk37id6bgl33hga1irc4zxx7glmymibymkfkrmy0xx803w8dy4";
-+      sha512 = "0m3ibm6dy9cpvsxkzkzwj7na5rm5qz7sm3bpx604ibay9pccvgv59jxapisvmswzmlz2nv02l6p2gxlz3b0lbcg7rd5zasia92y7j99";
+-      sha512 = "1xg2hdk50ys9np5a0jdwr2wb543sq8ibmvr05h9apmb4yn1hhz3ml9yq9r4v2di4hnb3s181zvq4np5srka2v6aqz8rk7cq46096fls";
++      sha512 = "29qbcc78hz1rsnz735a5miwfj0c3r1c5qm2043vyd9qz879vsh4ab82k7wncm3xa04kqdff26zh1rpbbjmdr7gwn4q8nmjzzs7wzpd3";
      };
  
      patches = [
