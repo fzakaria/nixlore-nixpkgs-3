@@ -1,47 +1,31 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virtualbox kernel drivers broken on latest master with latest kernel
-Date: Tue, 07 Apr 2020 10:46:12 +0000
-Message-ID: <84586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ppsspp: 1.9.3 -> 1.9.4
+Date: Tue, 07 Apr 2020 11:13:42 +0000
+Message-ID: <84587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84586
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84587
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Virtualbox kernel drivers don't build with latest kernel.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Things done
 
-**on latest master, channel hasn't updated yet**
-
-1. `d=(import /home/maciej/Projekte/nix { configuration = {pkgs, ...}: { boot.kernelPackages = pkgs.linuxPackages_latest; virtualisation.virtualbox.host.enable = true; }; }).vm   
-`
-2. `:b d`
-
-**Expected behavior**
-Builds
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.13, NixOS, 20.09pre-git (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4`
- - channels(root): `"nixos-20.09pre218613.ae6bdcc5358"`
- - channels(maciej): `"nixpkgs-20.09pre218717.05f0934825c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84586
+GitHub: https://github.com/NixOS/nixpkgs/pull/84587
+base-commit: 9910e46d8e3bfdd123c1541af97b9ae96f6c0b73
