@@ -1,30 +1,32 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/32] pro-office-calculator: use qt5's mkDerivation
-Date: Tue, 07 Apr 2020 22:21:47 +0000
-Message-ID: <84673.patch.ec922277e486@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/32] iannix: use qt5's mkDerivation
+Date: Tue, 07 Apr 2020 22:21:48 +0000
+Message-ID: <84673.patch.9384f488604e@nixpkgs.nixlore.dev>
 In-Reply-To: <84673@nixpkgs.nixlore.dev>
 References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/ec922277e4865676297408f18b0ba836749f66e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/9384f488604e8686311810301bb0c28a3c65fdff
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/pro-office-calculator/default.nix | 4 ++--
+ pkgs/applications/audio/iannix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/pro-office-calculator/default.nix b/pkgs/games/pro-office-calculator/default.nix
-index bbdcd3f58502..7a0e3bec78d4 100644
---- a/pkgs/games/pro-office-calculator/default.nix
-+++ b/pkgs/games/pro-office-calculator/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, tinyxml-2, cmake, qtbase, qtmultimedia }:
--stdenv.mkDerivation rec {
-+{ mkDerivation, stdenv, fetchFromGitHub, tinyxml-2, cmake, qtbase, qtmultimedia }:
-+mkDerivation rec {
-   version = "1.0.13";
-   pname = "pro-office-calculator";
+diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
+index 2d4a2e9265a3..fa779a7f0f4e 100644
+--- a/pkgs/applications/audio/iannix/default.nix
++++ b/pkgs/applications/audio/iannix/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchFromGitHub, alsaLib, pkgconfig, qtbase, qtscript, qmake
++{ mkDerivation, stdenv, fetchFromGitHub, alsaLib, pkgconfig, qtbase, qtscript, qmake
+ }:
  
+-stdenv.mkDerivation {
++mkDerivation {
+   pname = "iannix";
+   version = "2016-01-31";
+   src = fetchFromGitHub {
