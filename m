@@ -1,15 +1,31 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: type_traits not found
-Date: Tue, 07 Apr 2020 04:47:46 +0000
-Message-ID: <84552.closed.1586234866@nixpkgs.nixlore.dev>
-In-Reply-To: <84552@nixpkgs.nixlore.dev>
-References: <84552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timezonemap: init at 0.4.5
+Date: Tue, 07 Apr 2020 04:55:11 +0000
+Message-ID: <84545.rc404534560@nixpkgs.nixlore.dev>
+In-Reply-To: <84545.patch.903f310795b5@nixpkgs.nixlore.dev>
+References: <84545@nixpkgs.nixlore.dev> <84545.patch.903f310795b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84552
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84545#discussion_r404534560
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/timezonemap/default.nix b/pkgs/development/libraries/timezonemap/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    autoreconfHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    gtk3
+> +    glib
+> +    gobject-introspection
+> +    json_glib
+
+```suggestion
+    json-glib
+```
+
+Missed this one.
