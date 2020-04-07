@@ -1,34 +1,48 @@
-From: "wd15" <wd15@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fastapi: 0.49.0 -> 0.54.0
-Date: Tue, 07 Apr 2020 18:14:01 +0000
-Message-ID: <84642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python37Packages.starlette: 0.12.9 -> 0.13.2
+Date: Tue, 07 Apr 2020 18:14:02 +0000
+Message-ID: <84642.patch.782a198e7899@nixpkgs.nixlore.dev>
+In-Reply-To: <84642@nixpkgs.nixlore.dev>
+References: <84642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84642/commits/782a198e7899e4fe22e0cddca619e5a9c701c400
 X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Fastapi to work with lastest version of Starlette, see #84566
-
-closes #84566
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84642
-base-commit: 28d8bc7251377852015116130df9ad64660953a2
+ pkgs/development/python-modules/starlette/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index a6d93465ffc2..cad0aa79705f 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -26,14 +26,14 @@ buildPythonPackage rec {
+   # https://github.com/tiangolo/fastapi/issues/683. Please update when
+   # possible. FastAPI is currently Starlette's only dependent.
+ 
+-  version = "0.12.9";
++  version = "0.13.2";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "0w44s8ynzy8w8dgm755c8jina9i4dd87vqkcv7jc1kwkg384w9i5";
++    sha256 = "1ls8d121zyyhry5ji7gf7vjvhyqdpr4za3qx1llq48943fmaxxpq";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -59,7 +59,7 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = https://www.starlette.io/;
++    homepage = "https://www.starlette.io/";
+     description = "The little ASGI framework that shines";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ wd15 ];
