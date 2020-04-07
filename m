@@ -1,22 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python27Packages.patch-ng: 1.17.2 -> 1.17.4
-Date: Tue, 07 Apr 2020 17:50:54 +0000
-Message-ID: <84560.r389353859@nixpkgs.nixlore.dev>
-In-Reply-To: <84560@nixpkgs.nixlore.dev>
-References: <84560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memcached: add nixos tests to passthru
+Date: Tue, 07 Apr 2020 17:55:19 +0000
+Message-ID: <84639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84560#pullrequestreview-389353859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84639
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+noticed in #84428 that the nixos tests aren't already declared.
 
-LGTM
+This just makes it easier for CI to run the tests
 
-Result of nixpkgs-review pr 84560 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- conan  - python27Packages.patch-ng  - python37Packages.patch-ng  - python38Packages.patch-ng
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84639
+base-commit: c5c3fc974cc0222d866dfbc44f2da9c61cf46a69
