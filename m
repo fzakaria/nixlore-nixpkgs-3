@@ -1,40 +1,38 @@
-From: "Jeff Labonte" <jeff.labonte12@gmail.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.5.115 -> 1.5.123
-Date: Tue, 07 Apr 2020 02:27:38 +0000
-Message-ID: <84536.patch.528b5b689a4e@nixpkgs.nixlore.dev>
-In-Reply-To: <84536@nixpkgs.nixlore.dev>
-References: <84536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.5.115 -> 1.5.123
+Date: Tue, 07 Apr 2020 02:31:57 +0000
+Message-ID: <84537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84536/commits/528b5b689a4e806268bf94ee0d1359671bfa652a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84537
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the checksum and the version of Brave package.
+Updated the checksum and the version of the brave package.
 
 (cherry picked from commit 7a80ead781153ff40ab35ca02aef9d732e74f7e6)
-Reason: Browsers must be kept up-to-date
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reason: The browser must be kept up-to-date
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 073cc23e5ccf..bab24d014567 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -82,11 +82,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.5.115";
-+  version = "1.5.123";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "04zyv5amqxax1z0da4bcgxwsq596zfs416nshg6ffg4ci9nfbiab";
-+    sha256 = "1yv6hfjqzcd60b0bjpfbj8d4s2yf10swanxhbmnslcqp6ajb2nqr";
-   };
- 
-   dontConfigure = true;
+###### Motivation for this change
+
+Backport PR #84151
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84537
+base-commit: 29eddfc36d720dcc4822581175217543b387b1e8
