@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pam: init at 1.8.4
-Date: Tue, 07 Apr 2020 04:07:25 +0000
-Message-ID: <84544.r388769435@nixpkgs.nixlore.dev>
-In-Reply-To: <84544@nixpkgs.nixlore.dev>
-References: <84544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.numpy-stl: 2.10.1 -> 2.11.0
+Date: Tue, 07 Apr 2020 04:08:07 +0000
+Message-ID: <84547.r388769635@nixpkgs.nixlore.dev>
+In-Reply-To: <84547@nixpkgs.nixlore.dev>
+References: <84547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84544#pullrequestreview-388769435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84547#pullrequestreview-388769635
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,9 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff LGTM
+LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/84544
-25 package marked as broken and skipped:
-gdata-sharp iterm2 linuxPackages_hardkernel_4_14.bcc linuxPackages_hardkernel_4_14.can-isotp linuxPackages_hardkernel_4_14.chipsec linuxPackages_hardkernel_4_14.digimend linuxPackages_hardkernel_4_14.evdi linuxPackages_hardkernel_4_14.mba6x_bl linuxPackages_hardkernel_4_14.nvidia_x11 linuxPackages_hardkernel_4_14.nvidia_x11_legacy390 linuxPackages_hardkernel_4_14.nvidiabl linuxPackages_hardkernel_4_14.prl-tools linuxPackages_hardkernel_4_14.rtl8821ce nix-linter octave-jit octoprint php74Extensions.couchbase php74Extensions.pthreads python27Packages.caffe python27Packages.habanero python27Packages.handout python27Packages.hass-nabucasa python37Packages.pyblock python38Packages.pyblock synfigstudio
-
-3 package built:
-python27Packages.pam python37Packages.pam python38Packages.pam
-```
+Result of nixpkgs-review pr 84547 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- cura  - python27Packages.numpy-stl  - python37Packages.numpy-stl  - python38Packages.numpy-stl
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
