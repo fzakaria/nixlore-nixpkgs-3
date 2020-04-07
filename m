@@ -1,26 +1,37 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fparser: init at 4.5.1
-Date: Tue, 07 Apr 2020 19:24:39 +0000
-Message-ID: <84654.rc405056572@nixpkgs.nixlore.dev>
-In-Reply-To: <84654.rc405054206@nixpkgs.nixlore.dev>
-References: <84654@nixpkgs.nixlore.dev> <84654.rc405054206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbass: fix sha
+Date: Tue, 07 Apr 2020 19:25:46 +0000
+Message-ID: <84657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r405056572
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84657
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/fparser/default.nix b/pkgs/applications/science/electronics/fparser/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "fparser";
-> +  version = "4.5.1";
+###### Motivation for this change
+noticed it was broken when reviewing #84423
 
-Should probably be `2015-09-25` since that's the date of the revision you're pinning to. I don't know if it needs an `unstable-` prefix -- @jonringer?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/84657
+3 package built:
+libbass ultrastar-creator ultrastar-manager
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84657
+base-commit: d6d2007e7c90eeb635353071f4ab29a16720f59a
