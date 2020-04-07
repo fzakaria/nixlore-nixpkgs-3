@@ -1,225 +1,68 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] libvpx_1_8: init at 1.8.2
-Date: Tue, 07 Apr 2020 11:38:12 +0000
-Message-ID: <84590.patch.832d4e998e39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] firefox: prepare for version 75
+Date: Tue, 07 Apr 2020 11:38:13 +0000
+Message-ID: <84590.patch.70bca493f1d5@nixpkgs.nixlore.dev>
 In-Reply-To: <84590@nixpkgs.nixlore.dev>
 References: <84590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/832d4e998e39c582c7862ea456cc3db7feddf7f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/70bca493f1d5857805216573cfc4553c95173a15
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this as a new attribute as software is likely going to break when
-we switch the default from the 1.7 branch to 1.8.
-
-(cherry picked from commit 1859b5a5aee9b39db2120685a36f1d60e0236394)
+(cherry picked from commit 9de3c9749c9d92d94a3b193e708a2e5bde61ceef)
 ---
- pkgs/development/libraries/libvpx/1_8.nix | 183 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   1 +
- 2 files changed, 184 insertions(+)
- create mode 100644 pkgs/development/libraries/libvpx/1_8.nix
+ .../networking/browsers/firefox/common.nix             | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvpx/1_8.nix b/pkgs/development/libraries/libvpx/1_8.nix
-new file mode 100644
-index 000000000000..14a6719533bb
---- /dev/null
-+++ b/pkgs/development/libraries/libvpx/1_8.nix
-@@ -0,0 +1,183 @@
-+{ stdenv, fetchFromGitHub, perl, yasm
-+, vp8DecoderSupport ? true # VP8 decoder
-+, vp8EncoderSupport ? true # VP8 encoder
-+, vp9DecoderSupport ? true # VP9 decoder
-+, vp9EncoderSupport ? true # VP9 encoder
-+, extraWarningsSupport ? false # emit non-fatal warnings
-+, werrorSupport ? false # treat warnings as errors (not available with all compilers)
-+, debugSupport ? false # debug mode
-+, gprofSupport ? false # gprof profiling instrumentation
-+, gcovSupport ? false # gcov coverage instrumentation
-+, sizeLimitSupport ? true # limit max size to allow in the decoder
-+, optimizationsSupport ? true # compiler optimization flags
-+, runtimeCpuDetectSupport ? true # detect cpu capabilities at runtime
-+, thumbSupport ? false # build arm assembly in thumb mode
-+, examplesSupport ? true # build examples (vpxdec & vpxenc are part of examples)
-+, debugLibsSupport ? false # include debug version of each library
-+, postprocSupport ? true # postprocessing
-+, multithreadSupport ? true # multithreaded decoding & encoding
-+, internalStatsSupport ? false # output of encoder internal stats for debug, if supported (encoders)
-+, spatialResamplingSupport ? true # spatial sampling (scaling)
-+, realtimeOnlySupport ? false # build for real-time encoding
-+, ontheflyBitpackingSupport ? false # on-the-fly bitpacking in real-time encoding
-+, errorConcealmentSupport ? false # decoder conceals losses
-+, smallSupport ? false # favor smaller binary over speed
-+, postprocVisualizerSupport ? false # macro block/block level visualizers
-+, unitTestsSupport ? false, curl ? null, coreutils ? null # unit tests
-+, webmIOSupport ? true # input from and output to webm container
-+, libyuvSupport ? true # libyuv
-+, decodePerfTestsSupport ? false # build decoder perf tests with unit tests
-+, encodePerfTestsSupport ? false # build encoder perf tests with unit tests
-+, multiResEncodingSupport ? false # multiple-resolution encoding
-+, temporalDenoisingSupport ? true # use temporal denoising instead of spatial denoising
-+, coefficientRangeCheckingSupport ? false # decoder checks if intermediate transform coefficients are in valid range
-+, vp9HighbitdepthSupport ? true # 10/12 bit color support in VP9
-+# Experimental features
-+, experimentalSpatialSvcSupport ? false # Spatial scalable video coding
-+, experimentalFpMbStatsSupport ? false
-+, experimentalEmulateHardwareSupport ? false
-+}:
-+
-+let
-+  inherit (stdenv) is64bit isMips isDarwin isCygwin;
-+  inherit (stdenv.lib) enableFeature optional optionals;
-+in
-+
-+assert vp8DecoderSupport || vp8EncoderSupport || vp9DecoderSupport || vp9EncoderSupport;
-+assert internalStatsSupport && (vp9DecoderSupport || vp9EncoderSupport) -> postprocSupport;
-+/* If spatialResamplingSupport not enabled, build will fail with undeclared variable errors.
-+   Variables called in vpx_scale/generic/vpx_scale.c are declared by vpx_scale/vpx_scale_rtcd.pl,
-+   but is only executed if spatialResamplingSupport is enabled */
-+assert spatialResamplingSupport;
-+assert postprocVisualizerSupport -> postprocSupport;
-+assert unitTestsSupport -> curl != null && coreutils != null;
-+assert vp9HighbitdepthSupport -> (vp9DecoderSupport || vp9EncoderSupport);
-+assert isCygwin -> unitTestsSupport && webmIOSupport && libyuvSupport;
-+
-+stdenv.mkDerivation rec {
-+  pname = "libvpx";
-+  version = "1.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "webmproject";
-+    repo = "libvpx";
-+    rev = "v${version}";
-+    sha256 = "0gyq4fkbd2fv7m1mm9xrvn6rk6f4jsmbv8bnlhingmnrvyncnmnr";
-+  };
-+
-+  patches = [
-+#    ./CVE-2019-9232.CVE-2019-9325.CVE-2019-9371.CVE-2019-9433.patch
-+  ];
-+
-+  postPatch = ''patchShebangs .'';
-+
-+  outputs = [ "bin" "dev" "out" ];
-+  setOutputFlags = false;
-+
-+  configurePlatforms = [];
-+  configureFlags = [
-+    (enableFeature (vp8EncoderSupport || vp8DecoderSupport) "vp8")
-+    (enableFeature vp8EncoderSupport "vp8-encoder")
-+    (enableFeature vp8DecoderSupport "vp8-decoder")
-+    (enableFeature (vp9EncoderSupport || vp9DecoderSupport) "vp9")
-+    (enableFeature vp9EncoderSupport "vp9-encoder")
-+    (enableFeature vp9DecoderSupport "vp9-decoder")
-+    (enableFeature extraWarningsSupport "extra-warnings")
-+    (enableFeature werrorSupport "werror")
-+    "--disable-install-docs"
-+    (enableFeature examplesSupport "install-bins")
-+    "--enable-install-libs"
-+    "--disable-install-srcs"
-+    (enableFeature debugSupport "debug")
-+    (enableFeature gprofSupport "gprof")
-+    (enableFeature gcovSupport "gcov")
-+    # Required to build shared libraries
-+    (enableFeature (!isCygwin) "pic")
-+    (enableFeature optimizationsSupport "optimizations")
-+    (enableFeature runtimeCpuDetectSupport "runtime-cpu-detect")
-+    (enableFeature thumbSupport "thumb")
-+    "--enable-libs"
-+    (enableFeature examplesSupport "examples")
-+    "--disable-docs"
-+    "--as=yasm"
-+    # Limit default decoder max to WHXGA
-+    (if sizeLimitSupport then "--size-limit=5120x3200" else null)
-+    "--disable-codec-srcs"
-+    (enableFeature debugLibsSupport "debug-libs")
-+    (enableFeature isMips "dequant-tokens")
-+    (enableFeature isMips "dc-recon")
-+    (enableFeature postprocSupport "postproc")
-+    (enableFeature (postprocSupport && (vp9DecoderSupport || vp9EncoderSupport)) "vp9-postproc")
-+    (enableFeature multithreadSupport "multithread")
-+    (enableFeature internalStatsSupport "internal-stats")
-+    (enableFeature spatialResamplingSupport "spatial-resampling")
-+    (enableFeature realtimeOnlySupport "realtime-only")
-+    (enableFeature ontheflyBitpackingSupport "onthefly-bitpacking")
-+    (enableFeature errorConcealmentSupport "error-concealment")
-+    # Shared libraries are only supported on ELF platforms
-+    (if isDarwin || isCygwin then
-+       "--enable-static --disable-shared"
-+     else
-+       "--enable-shared")
-+    (enableFeature smallSupport "small")
-+    (enableFeature postprocVisualizerSupport "postproc-visualizer")
-+    (enableFeature unitTestsSupport "unit-tests")
-+    (enableFeature webmIOSupport "webm-io")
-+    (enableFeature libyuvSupport "libyuv")
-+    (enableFeature decodePerfTestsSupport "decode-perf-tests")
-+    (enableFeature encodePerfTestsSupport "encode-perf-tests")
-+    (enableFeature multiResEncodingSupport "multi-res-encoding")
-+    (enableFeature temporalDenoisingSupport "temporal-denoising")
-+    (enableFeature (temporalDenoisingSupport && (vp9DecoderSupport || vp9EncoderSupport)) "vp9-temporal-denoising")
-+    (enableFeature coefficientRangeCheckingSupport "coefficient-range-checking")
-+    (enableFeature (vp9HighbitdepthSupport && is64bit) "vp9-highbitdepth")
-+    (enableFeature (experimentalSpatialSvcSupport ||
-+                    experimentalFpMbStatsSupport ||
-+                    experimentalEmulateHardwareSupport) "experimental")
-+  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    #"--extra-cflags="
-+    #"--extra-cxxflags="
-+    #"--prefix="
-+    #"--libc="
-+    #"--libdir="
-+    "--enable-external-build"
-+    # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
-+    # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
-+    # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
-+    "--force-target=${stdenv.hostPlatform.config}${
-+            if stdenv.hostPlatform.isDarwin then
-+              if      stdenv.hostPlatform.osxMinVersion == "10.10" then "14"
-+              else if stdenv.hostPlatform.osxMinVersion == "10.9"  then "13"
-+              else if stdenv.hostPlatform.osxMinVersion == "10.8"  then "12"
-+              else if stdenv.hostPlatform.osxMinVersion == "10.7"  then "11"
-+              else if stdenv.hostPlatform.osxMinVersion == "10.6"  then "10"
-+              else if stdenv.hostPlatform.osxMinVersion == "10.5"  then "9"
-+              else "8"
-+            else ""}-gcc"
-+    (if stdenv.hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
-+  ] # Experimental features
-+    ++ optional experimentalSpatialSvcSupport "--enable-spatial-svc"
-+    ++ optional experimentalFpMbStatsSupport "--enable-fp-mb-stats"
-+    ++ optional experimentalEmulateHardwareSupport "--enable-emulate-hardware";
-+
-+  nativeBuildInputs = [ perl yasm ];
-+
-+  buildInputs = [ ]
-+    ++ optionals unitTestsSupport [ coreutils curl ];
-+
-+  NIX_LDFLAGS = [
-+    "-lpthread" # fixes linker errors
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = ''moveToOutput bin "$bin" '';
-+
-+  meta = with stdenv.lib; {
-+    description = "WebM VP8/VP9 codec SDK";
-+    homepage    = https://www.webmproject.org/;
-+    license     = licenses.bsd3;
-+    maintainers = with maintainers; [ codyopel ];
-+    platforms   = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 043a5f0ec068..1ae417072cb5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12512,6 +12512,7 @@ in
-   libviper = callPackage ../development/libraries/libviper { };
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 631df2861923..c0693dbe9e3a 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -8,7 +8,8 @@
+ , libjpeg, zlib, dbus, dbus-glib, bzip2, xorg
+ , freetype, fontconfig, file, nspr, nss, libnotify
+ , yasm, libGLU_combined, sqlite, unzip, makeWrapper
+-, hunspell, libXdamage, libevent, libstartup_notification, libvpx
++, hunspell, libXdamage, libevent, libstartup_notification
++, libvpx, libvpx_1_8
+ , icu, libpng, jemalloc, glib
+ , autoconf213, which, gnused, cargo, rustc, llvmPackages
+ , rust-cbindgen, nodejs, nasm, fetchpatch
+@@ -151,7 +152,7 @@ stdenv.mkDerivation (rec {
+     libnotify xorg.pixman yasm libGLU_combined
+     xorg.libXScrnSaver xorg.xorgproto
+     xorg.libXext sqlite_pkg unzip makeWrapper
+-    libevent libstartup_notification libvpx /* cairo */
++    libevent libstartup_notification /* cairo */
+     icu libpng jemalloc glib
+   ]
+   ++ lib.optionals (!isTorBrowserLike) [ nspr_pkg nss_pkg ]
+@@ -163,6 +164,8 @@ stdenv.mkDerivation (rec {
+   # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+   # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
+   ++ lib.optional (lib.versionAtLeast ffversion "66") nasm
++  ++ lib.optionals  (lib.versionOlder ffversion "75") [ libvpx sqlite ]
++  ++ lib.optional  (lib.versionAtLeast ffversion "75.0") libvpx_1_8
+   ++ lib.optional  alsaSupport alsaLib
+   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
+   ++ lib.optional  gtk3Support gtk3
+@@ -255,7 +258,6 @@ stdenv.mkDerivation (rec {
+     "--with-system-icu"
+     "--enable-system-ffi"
+     "--enable-system-pixman"
+-    "--enable-system-sqlite"
+     #"--enable-system-cairo"
+     "--enable-startup-notification"
+     #"--enable-content-sandbox" # TODO: probably enable after 54
+@@ -276,6 +278,8 @@ stdenv.mkDerivation (rec {
+   ++ lib.optionals (lib.versionAtLeast ffversion "57" && lib.versionOlder ffversion "69") [
+     "--enable-webrender=build"
+   ]
++  ++ lib.optional (lib.versionOlder ffversion "75") "--enable-system-sqlite"
++  ++ lib.optional (stdenv.isDarwin) "--disable-xcode-checks"
  
-   libvpx = callPackage ../development/libraries/libvpx { };
-+  libvpx_1_8 = callPackage ../development/libraries/libvpx/1_8.nix { };
- 
-   libvterm = callPackage ../development/libraries/libvterm { };
-   libvterm-neovim = callPackage ../development/libraries/libvterm-neovim { };
+   # TorBrowser patches these
+   ++ lib.optionals (!isTorBrowserLike) [
