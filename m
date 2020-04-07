@@ -1,62 +1,33 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/32] bomi: use qt5's mkDerivation
-Date: Tue, 07 Apr 2020 22:21:41 +0000
-Message-ID: <84673.patch.98f126615f64@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/32] bibletime: use qt5's mkDerivation
+Date: Tue, 07 Apr 2020 22:21:42 +0000
+Message-ID: <84673.patch.eae808331c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <84673@nixpkgs.nixlore.dev>
 References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/98f126615f64aa22eb0fd4886b377eff8d8cfbf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/eae808331c0faca21f6c6ec51388d5c8538ea8bc
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap Qt program manually, remove makeWrapper from nativeBuildInputs.
 ---
- pkgs/applications/video/bomi/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/bibletime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/bomi/default.nix b/pkgs/applications/video/bomi/default.nix
-index 7ba37936c686..d812ac488742 100644
---- a/pkgs/applications/video/bomi/default.nix
-+++ b/pkgs/applications/video/bomi/default.nix
-@@ -1,7 +1,7 @@
--{ config, stdenv, fetchFromGitHub
-+{ mkDerivation, config, stdenv, fetchFromGitHub
- , fetchpatch, pkgconfig, perl, python, which
- , libX11, libxcb, libGLU, libGL
--, qtbase, qtdeclarative, qtquickcontrols, qttools, qtx11extras, qmake, makeWrapper
-+, qtbase, qtdeclarative, qtquickcontrols, qttools, qtx11extras, qmake
- , libchardet
- , ffmpeg
- 
-@@ -29,7 +29,7 @@ assert pulseSupport -> libpulseaudio != null;
- assert cddaSupport -> libcdda != null;
- assert youtubeSupport -> youtube-dl != null;
+diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
+index 9489bfa0016b..cfac79bef4bd 100644
+--- a/pkgs/applications/misc/bibletime/default.nix
++++ b/pkgs/applications/misc/bibletime/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchurl, cmake, pkgconfig, sword, boost, clucene_core
++{ mkDerivation, stdenv, fetchurl, cmake, pkgconfig, sword, boost, clucene_core
+ , qtbase, qttools, qtsvg, qtwebkit
+ }:
  
 -stdenv.mkDerivation rec {
 +mkDerivation rec {
-   pname = "bomi";
-   version = "0.9.11";
  
-@@ -90,8 +90,9 @@ stdenv.mkDerivation rec {
-     patchShebangs build-mpv
-   '';
+   version = "2.11.2";
  
-+  dontWrapQtApps = true;
-   postInstall = ''
--    wrapProgram $out/bin/bomi \
-+    wrapQtApp $out/bin/bomi \
-       ${optionalString youtubeSupport "--prefix PATH ':' '${youtube-dl}/bin'"}
-   '';
- 
-@@ -105,7 +106,7 @@ stdenv.mkDerivation rec {
-                    ++ optional cddaSupport "--enable-cdda"
-                    ;
- 
--  nativeBuildInputs = [ makeWrapper pkgconfig perl python which qttools qmake ];
-+  nativeBuildInputs = [ pkgconfig perl python which qttools qmake ];
- 
-   meta = with stdenv.lib; {
-     description = "Powerful and easy-to-use multimedia player";
