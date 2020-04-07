@@ -1,16 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
-Date: Tue, 07 Apr 2020 02:26:07 +0000
-Message-ID: <83485.c610137072@nixpkgs.nixlore.dev>
-In-Reply-To: <83485@nixpkgs.nixlore.dev>
-References: <83485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortwave: init at 1.0.1
+Date: Tue, 07 Apr 2020 02:36:37 +0000
+Message-ID: <83163.rc404501912@nixpkgs.nixlore.dev>
+In-Reply-To: <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
+References: <83163@nixpkgs.nixlore.dev> <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#issuecomment-610137072
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83163#discussion_r404501912
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I managed to build (took a while to compile firefox) and run the VM with your configuration.
-I tried both jitsi meet and a webRTC test but the screen sharing doesn't seem to work: I can only see a black screen and there are no errors in the javascript console or on the stderr.
+> diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "13lhlh75vw02vkcknl4nvy0yvpdf0qx811mmyja8bzs4rj1j9kr8";
+> +  };
+> +
+> +  cargoSha256 = "0aph5z54a6i5p8ga5ghhx1c9hjc8zdw5pkv9inmanca0bq3hkdlh";
+> +
+> +  nativeBuildInputs = [
+> +    cargo desktop-file-utils gettext glib meson ninja pkgconfig
+
+```suggestion
+    cargo desktop-file-utils gettext meson ninja pkgconfig
+    glib # for glib-compile-schemas
+```
