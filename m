@@ -1,37 +1,62 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] dfasma: use qt5's mkDerivation
-Date: Tue, 07 Apr 2020 22:21:40 +0000
-Message-ID: <84673.patch.21d3ce58879c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] bomi: use qt5's mkDerivation
+Date: Tue, 07 Apr 2020 22:21:41 +0000
+Message-ID: <84673.patch.98f126615f64@nixpkgs.nixlore.dev>
 In-Reply-To: <84673@nixpkgs.nixlore.dev>
 References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/21d3ce58879cbcdd7cd3392a43b665ba5101d734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673/commits/98f126615f64aa22eb0fd4886b377eff8d8cfbf8
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Wrap Qt program manually, remove makeWrapper from nativeBuildInputs.
 ---
- pkgs/applications/audio/dfasma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/bomi/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/dfasma/default.nix b/pkgs/applications/audio/dfasma/default.nix
-index 7965cbd83fdb..6df4679d1d5f 100644
---- a/pkgs/applications/audio/dfasma/default.nix
-+++ b/pkgs/applications/audio/dfasma/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fftw, libsndfile, qtbase, qtmultimedia, qmake }:
-+{ mkDerivation, stdenv, fetchFromGitHub, fftw, libsndfile, qtbase, qtmultimedia, qmake }:
+diff --git a/pkgs/applications/video/bomi/default.nix b/pkgs/applications/video/bomi/default.nix
+index 7ba37936c686..d812ac488742 100644
+--- a/pkgs/applications/video/bomi/default.nix
++++ b/pkgs/applications/video/bomi/default.nix
+@@ -1,7 +1,7 @@
+-{ config, stdenv, fetchFromGitHub
++{ mkDerivation, config, stdenv, fetchFromGitHub
+ , fetchpatch, pkgconfig, perl, python, which
+ , libX11, libxcb, libGLU, libGL
+-, qtbase, qtdeclarative, qtquickcontrols, qttools, qtx11extras, qmake, makeWrapper
++, qtbase, qtdeclarative, qtquickcontrols, qttools, qtx11extras, qmake
+ , libchardet
+ , ffmpeg
  
- let
+@@ -29,7 +29,7 @@ assert pulseSupport -> libpulseaudio != null;
+ assert cddaSupport -> libcdda != null;
+ assert youtubeSupport -> youtube-dl != null;
  
-@@ -26,7 +26,7 @@ let
-     };
-   };
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   pname = "bomi";
+   version = "0.9.11";
  
--in stdenv.mkDerivation rec {
-+in mkDerivation rec {
-   pname = "dfasma";
-   version = "1.4.5";
+@@ -90,8 +90,9 @@ stdenv.mkDerivation rec {
+     patchShebangs build-mpv
+   '';
  
++  dontWrapQtApps = true;
+   postInstall = ''
+-    wrapProgram $out/bin/bomi \
++    wrapQtApp $out/bin/bomi \
+       ${optionalString youtubeSupport "--prefix PATH ':' '${youtube-dl}/bin'"}
+   '';
+ 
+@@ -105,7 +106,7 @@ stdenv.mkDerivation rec {
+                    ++ optional cddaSupport "--enable-cdda"
+                    ;
+ 
+-  nativeBuildInputs = [ makeWrapper pkgconfig perl python which qttools qmake ];
++  nativeBuildInputs = [ pkgconfig perl python which qttools qmake ];
+ 
+   meta = with stdenv.lib; {
+     description = "Powerful and easy-to-use multimedia player";
