@@ -1,34 +1,101 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_dia:_2017-06-22_=E2=86=92_2020-04-07?=
-Date: Tue, 07 Apr 2020 06:26:23 +0000
-Message-ID: <84555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dia: format with nixpkgs-fmt
+Date: Tue, 07 Apr 2020 06:26:24 +0000
+Message-ID: <84555.patch.c06918fb2fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <84555@nixpkgs.nixlore.dev>
+References: <84555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555/commits/c06918fb2fe696f6c8d3b4858b5e009eecdda8aa
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Getting rid of GNOME 2 package set https://github.com/NixOS/nixpkgs/issues/39976
-
-cc @viric
-
-###### Things done
-
-- [ x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+and reorder the attributes
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84555
-base-commit: 7c8d21790de1daa806a2d4652d02276c0fbbddb8
+ pkgs/applications/graphics/dia/default.nix | 62 +++++++++++++++++-----
+ 1 file changed, 50 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
+index 3984cfc17ca5..bd2ac68d8c6a 100644
+--- a/pkgs/applications/graphics/dia/default.nix
++++ b/pkgs/applications/graphics/dia/default.nix
+@@ -1,7 +1,24 @@
+-{ stdenv, fetchgit, autoconf, automake, libtool, gtk2, pkgconfig, perlPackages,
+-libxml2, gettext, python, libxml2Python, docbook5, docbook_xsl,
+-libxslt, intltool, libart_lgpl, withGNOME ? false, libgnomeui,
+-gtk-mac-integration-gtk2 }:
++{ stdenv
++, fetchgit
++, autoconf
++, automake
++, libtool
++, gtk2
++, pkgconfig
++, perlPackages
++, libxml2
++, gettext
++, python
++, libxml2Python
++, docbook5
++, docbook_xsl
++, libxslt
++, intltool
++, libart_lgpl
++, withGNOME ? false
++, libgnomeui
++, gtk-mac-integration-gtk2
++}:
+ 
+ stdenv.mkDerivation {
+   pname = "dia";
+@@ -13,19 +30,40 @@ stdenv.mkDerivation {
+     sha256 = "1fyxfrzdcs6blxhkw3bcgkksaf3byrsj4cbyrqgb4869k3ynap96";
+   };
+ 
+-  buildInputs =
+-    [ gtk2 libxml2 gettext python libxml2Python docbook5
+-      libxslt docbook_xsl libart_lgpl ]
+-      ++ stdenv.lib.optional withGNOME libgnomeui
+-      ++ stdenv.lib.optional stdenv.isDarwin gtk-mac-integration-gtk2;
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    pkgconfig
++    intltool
++  ] ++ (with perlPackages; [
++    perl
++    XMLParser
++  ]);
+ 
+-  nativeBuildInputs = [ autoconf automake libtool pkgconfig intltool ]
+-    ++ (with perlPackages; [ perl XMLParser ]);
++  buildInputs = [
++    gtk2
++    libxml2
++    gettext
++    python
++    libxml2Python
++    docbook5
++    libxslt
++    docbook_xsl
++    libart_lgpl
++  ] ++ stdenv.lib.optionals withGNOME [
++    libgnomeui
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [
++    gtk-mac-integration-gtk2
++  ];
++
++  configureFlags = stdenv.lib.optionals withGNOME [
++    "--enable-gnome"
++  ];
+ 
+   preConfigure = ''
+     NOCONFIGURE=1 ./autogen.sh # autoreconfHook is not enough
+   '';
+-  configureFlags = stdenv.lib.optional withGNOME "--enable-gnome";
+ 
+   hardeningDisable = [ "format" ];
+ 
