@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: automatically create the .snapshots subvolume with correct permissions
-Date: Sat, 04 Apr 2020 12:59:41 +0000
-Message-ID: <78046.c609025009@nixpkgs.nixlore.dev>
-In-Reply-To: <78046@nixpkgs.nixlore.dev>
-References: <78046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Tue, 07 Apr 2020 19:49:36 +0000
+Message-ID: <77752.c610586387@nixpkgs.nixlore.dev>
+In-Reply-To: <77752@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78046#issuecomment-609025009
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-610586387
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-friendly bump @ck3d
+@oxalica 1.42 is in master, you should be able to update this now I think.
+
+Pinging @jonringer for a review.
