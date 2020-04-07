@@ -1,15 +1,16 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-5,kde,kde-frameworks: update
-Date: Tue, 07 Apr 2020 16:37:56 +0000
-Message-ID: <83435.c610493560@nixpkgs.nixlore.dev>
-In-Reply-To: <83435@nixpkgs.nixlore.dev>
-References: <83435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
+Date: Tue, 07 Apr 2020 23:12:31 +0000
+Message-ID: <83485.c610664622@nixpkgs.nixlore.dev>
+In-Reply-To: <83485@nixpkgs.nixlore.dev>
+References: <83485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83435#issuecomment-610493560
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#issuecomment-610664622
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg No worries, I'm actually glad somebody more experienced takes over, I can look over their shoulders.
+I don't think we could backport pipewire_0_3 as a new package either.
+We'd have to update the consumer packages to use the new api, I think.
