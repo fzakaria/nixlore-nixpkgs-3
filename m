@@ -1,31 +1,45 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mksh: 57 -> 58
-Date: Tue, 07 Apr 2020 02:38:10 +0000
-Message-ID: <84539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mksh: 57 -> 58
+Date: Tue, 07 Apr 2020 02:38:11 +0000
+Message-ID: <84539.patch.5afd69827162@nixpkgs.nixlore.dev>
+In-Reply-To: <84539@nixpkgs.nixlore.dev>
+References: <84539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84539/commits/5afd69827162b0fea6e7b14cfa9a39cff6e9caa4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84539
-base-commit: e2d4435bb9c125d1019c8d124792ce9912ea8e60
+ pkgs/shells/mksh/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/mksh/default.nix b/pkgs/shells/mksh/default.nix
+index d817ade9eb61..b2f50c62dc48 100644
+--- a/pkgs/shells/mksh/default.nix
++++ b/pkgs/shells/mksh/default.nix
+@@ -2,17 +2,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mksh";
+-  version = "57";
++  version = "58";
+ 
+   src = fetchurl {
+     urls = [
+       "https://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
+       "http://pub.allbsd.org/MirOS/dist/mir/mksh/mksh-R${version}.tgz"
+     ];
+-    sha256 = "0xdykm1z710wriwd6nc8s8lwk2dwjl63dq96xxaawlid31a1241x";
++    sha256 = "1337zjvzh14yncg9igdry904a3ns52l8rnm1kcq262w7f5xyp2v0";
+   };
+ 
+-  buildPhase = ''sh ./Build.sh -r -c lto'';
++  dontConfigure = true;
++
++  buildPhase = ''sh ./Build.sh -r'';
+ 
+   installPhase = ''
+     install -D -m 755 mksh $out/bin/mksh
