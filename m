@@ -1,40 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TheEvilSkeleton" <TheEvilSkeleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: 2.2.0 -> 2.2.1
-Date: Tue, 07 Apr 2020 18:38:34 +0000
-Message-ID: <84646.patch.78f97a997a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <84646@nixpkgs.nixlore.dev>
-References: <84646@nixpkgs.nixlore.dev>
+Subject: Too many Lutris packages
+Date: Tue, 07 Apr 2020 18:43:24 +0000
+Message-ID: <84647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84646/commits/78f97a997a8a0bda7f49e0d4cac2bf9bfc50f189
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84647
+X-GitHub-Login: TheEvilSkeleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Not really the bug, but it is still an issue. There are a lot of Lutris packages in nixpkgs/nix for no reason. Not really sure which one to choose.
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index 32102dd48b5a..73b0a57b694a 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -1,7 +1,7 @@
- {stdenv, fetchFromGitHub, python }:
- 
- stdenv.mkDerivation rec {
--  version = "2.2.0";
-+  version = "2.2.1";
-   pname = "Tautulli";
- 
-   pythonPath = [ python.pkgs.setuptools ];
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     owner = "Tautulli";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10ahmgm4pr7lz39qcmgjqzlp435i2dasd6y47zpi1c5fy62jq4is";
-+    sha256 = "0vcm9xjywy0c8lb37vdrn9payn80isij09lqkam37j08v5y64ln7";
-   };
- 
-   buildPhase = ":";
+**To Reproduce**
+1. Execute `nix search lutris`.
+
+**Expected behavior**
+It should just have one Lutris package.
+
+**Screenshots**
+
+![image](https://user-images.githubusercontent.com/50847364/78706863-4eaa5200-78ff-11ea-98ec-03cc24ab4337.png)
+
+**Additional context**
+It is a bit frustrating how I want to game, but I am unable to do so because there different versions of Lutris, and do not know which one to choose. I know I can just try all of them, but it is still an issue altogether.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84647
