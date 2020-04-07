@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-boxes: unable to use ISO installation media
-Date: Tue, 07 Apr 2020 23:08:24 +0000
-Message-ID: <84637.c610663408@nixpkgs.nixlore.dev>
-In-Reply-To: <84637@nixpkgs.nixlore.dev>
-References: <84637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: fix bash completion
+Date: Tue, 07 Apr 2020 23:09:54 +0000
+Message-ID: <84581.merged.1586300994@nixpkgs.nixlore.dev>
+In-Reply-To: <84581@nixpkgs.nixlore.dev>
+References: <84581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84637#issuecomment-610663408
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84581
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli We're about to update GNOME to the point release, that involves updating gnome-boxes. @hedning @jtojnar  and I probably would have found this out anyway (I actually tested boxes yesterday and figured this out).
+Merged into master as 3e7348b4d6e3c1041762577b73648f517f48113c.
