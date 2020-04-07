@@ -1,36 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.pymupdf: 1.16.12 -> 1.16.16
-Date: Tue, 07 Apr 2020 03:01:49 +0000
-Message-ID: <84541.patch.d87875c07f34@nixpkgs.nixlore.dev>
-In-Reply-To: <84541@nixpkgs.nixlore.dev>
-References: <84541@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] [WIP] plasma5: 5.17.5 -> 5.18.5
+Date: Tue, 07 Apr 2020 03:04:22 +0000
+Message-ID: <84542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84541/commits/d87875c07f34af5e07c14e51fb58b5c8e9f5d70e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymupdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index a3286b31461e..2ab33fb18381 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPythonPackage, fetchPypi, mupdf, swig }:
- buildPythonPackage rec {
-   pname = "PyMuPDF";
--  version = "1.16.12";
-+  version = "1.16.16";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0mywnhn8ylm9xy23yfgnxiq4akk1rq3n7bl1m7pw6imsgbdhzrwg";
-+    sha256 = "1rw4wjbsp8pnkkqcn097psjd6qinv70pjzvrbns04maybhn4ni6v";
-   };
- 
-   patchPhase = ''
+###### Todo list:
+
+- [x] port patches / fix broken behaviour in these packages
+  - [x] plasma-workspace
+    - [x] 0001-startkde.patch
+    - [x] 0002-absolute-wallpaper-install-dir.patch
+  - [x] kde-gtk-config
+    - [ ] follow-symlinks.patch
+    - [x] gsettings.patch
+  - [x] sddm plasma theme
+    - [x] fix background image
+
+- [x] fix broken packages:
+  - [x] deepin.dde-kwin
+  - [x] deepin.startdde
+  - [x] kdecoration-viewer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84542
+base-commit: f12217c366cedaf69ec7b1cb51c0be10c16f4dcd
