@@ -1,37 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palp: correct metadata for repology
-Date: Tue, 07 Apr 2020 22:47:05 +0000
-Message-ID: <84666.c610657206@nixpkgs.nixlore.dev>
-In-Reply-To: <84666@nixpkgs.nixlore.dev>
-References: <84666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnome-remote-desktop: enable pipewire
+Date: Tue, 07 Apr 2020 22:47:56 +0000
+Message-ID: <84675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84666#issuecomment-610657206
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84675
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunately, it is not possible:
+We need the pipewire service to actually use this.
+Tested with g-c-c Sharing.
 
-master:
-```
-  "palp": {
-    "name": "palp-6d-2.1",
-    "pname": "palp",
-    "version": "6d-2.1",
-```
-using pname + version + name:
-```
-  "palp": {
-    "name": "palp-6d-2.1",
-    "pname": "palp",
-    "version": "6d-2.1",
-```
-using pname+version only (this PR):
-```
-  "palp": {
-    "name": "palp-2.1",
-    "pname": "palp",
-    "version": "2.1",
-```
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84675
+base-commit: 25c3d0da53ffae6201e6333f763074d02b2d00e4
