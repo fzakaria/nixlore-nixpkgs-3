@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-boxes: unable to use ISO installation media
-Date: Tue, 07 Apr 2020 22:02:03 +0000
-Message-ID: <84637.c610642426@nixpkgs.nixlore.dev>
-In-Reply-To: <84637@nixpkgs.nixlore.dev>
-References: <84637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palp: correct metadata for repology
+Date: Tue, 07 Apr 2020 22:03:42 +0000
+Message-ID: <84666.c610643056@nixpkgs.nixlore.dev>
+In-Reply-To: <84666@nixpkgs.nixlore.dev>
+References: <84666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84637#issuecomment-610642426
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84666#issuecomment-610643056
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't fully read everything on the linked issues, but this reads to me like "get the proposed fix into libvirt and ask for a release" and "bump gnome-boxes to 3.36.2".
-
-If it's not feasible to get a libvirt release soon, and the patch is applied in other distros as well, we could `fetchpatch` the patch inside our nix derivation and apply it to libvirt.
-
-Do you want to file 2 PRs doing this? ;-)
+Mh, I do think that having the number of dimensions in the derivation name is valuable. Can we maybe set `pname` to `palp` but still define a custom `name` with the dimensions included?
