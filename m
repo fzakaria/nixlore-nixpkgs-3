@@ -1,43 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python27Packages.patch-ng: 1.17.2 -> 1.17.4
-Date: Tue, 07 Apr 2020 06:46:40 +0000
-Message-ID: <84560.patch.11551eb14281@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] conan: 1.23.0 -> 1.24.0
+Date: Tue, 07 Apr 2020 06:46:41 +0000
+Message-ID: <84560.patch.3582461288e5@nixpkgs.nixlore.dev>
 In-Reply-To: <84560@nixpkgs.nixlore.dev>
 References: <84560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84560/commits/11551eb14281daaab3d54d6ca3ba3cad7d6c7627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84560/commits/3582461288e5a2e23fdd5fd3921cb3de9335f509
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/patch-ng/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/build-managers/conan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/patch-ng/default.nix b/pkgs/development/python-modules/patch-ng/default.nix
-index 726df160929d..7cab25707984 100644
---- a/pkgs/development/python-modules/patch-ng/default.nix
-+++ b/pkgs/development/python-modules/patch-ng/default.nix
-@@ -1,15 +1,15 @@
- { stdenv
- , buildPythonPackage
--, fetchurl
-+, fetchPypi
- }:
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index 5990208b645b..114cdc634c8e 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -39,12 +39,12 @@ let newPython = python3.override {
+ };
  
- buildPythonPackage rec {
--  version = "1.17.2"; # note: `conan` package may require a hardcoded one
-+  version = "1.17.4"; # note: `conan` package may require a hardcoded one
-   pname = "patch-ng";
+ in newPython.pkgs.buildPythonApplication rec {
+-  version = "1.23.0";
++  version = "1.24.0";
+   pname = "conan";
  
--  src = fetchurl {
--    url = "mirror://pypi/p/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "02nadk70sk51liv0qav88kx8rzfdjc1x52023zayanz44kkcjl2i";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1kja1nn08w0k8k6j4kad48k581hh9drvjjb8x60v9j13sxdvqyk2";
+   src = newPython.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "06jnmgvzdyxjpcmyj1804mlq6b842jvvbsngsamdy976sqws870g";
++    sha256 = "0nkh4f6plamijwcfw536ydm0i04y74qmkh5l1nanyb8p0c3z3x0y";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = with newPython.pkgs; [
