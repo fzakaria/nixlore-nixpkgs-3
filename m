@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shortwave: init at 1.0.1
-Date: Tue, 07 Apr 2020 02:39:18 +0000
-Message-ID: <83163.rc404502622@nixpkgs.nixlore.dev>
-In-Reply-To: <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
-References: <83163@nixpkgs.nixlore.dev> <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 02:43:15 +0000
+Message-ID: <83163.rc404503506@nixpkgs.nixlore.dev>
+In-Reply-To: <83163.rc404502141@nixpkgs.nixlore.dev>
+References: <83163@nixpkgs.nixlore.dev> <83163.rc404502141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83163#discussion_r404502622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83163#discussion_r404503506
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
 > @@ -0,0 +1,52 @@
 > [...]
+> +    rev = version;
+> +    sha256 = "13lhlh75vw02vkcknl4nvy0yvpdf0qx811mmyja8bzs4rj1j9kr8";
+> +  };
+> +
+> +  cargoSha256 = "0aph5z54a6i5p8ga5ghhx1c9hjc8zdw5pkv9inmanca0bq3hkdlh";
 > +
 > +  nativeBuildInputs = [
 > +    cargo desktop-file-utils gettext glib meson ninja pkgconfig
-> +    python3 rustc wrapGAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    dbus gdk-pixbuf gtk3 libhandy openssl sqlite
 
-It works because gtk3 propagates `glib` but `glib` should be here as well:
-
-https://gitlab.gnome.org/World/Shortwave/-/blob/c3b47d7fcd5b2f0f1324f6668c58db843cc8e6bb/meson.build#L12-13
+It would be also nicer to format the dependencies one per line to make the future diffs cleaner.
