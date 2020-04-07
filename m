@@ -1,27 +1,19 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beluga: 20180403 -> unstable-2020-03-11
-Date: Tue, 07 Apr 2020 02:51:28 +0000
-Message-ID: <84535.rc404505408@nixpkgs.nixlore.dev>
-In-Reply-To: <84535.rc404504079@nixpkgs.nixlore.dev>
-References: <84535@nixpkgs.nixlore.dev> <84535.rc404504079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.4.0 -> 1.4.1
+Date: Tue, 07 Apr 2020 02:54:27 +0000
+Message-ID: <84529.r388750711@nixpkgs.nixlore.dev>
+In-Reply-To: <84529@nixpkgs.nixlore.dev>
+References: <84529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535#discussion_r404505408
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84529#pullrequestreview-388750711
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/sedlex/default.nix b/pkgs/development/ocaml-modules/sedlex/default.nix
-> @@ -1,33 +1,32 @@
-> [...]
-> -
-> -  createFindlibDestdir = true;
-> -
-> -  dontStrip = true;
-> +  doCheck = true;
->  
->    meta = {
->      homepage = https://github.com/ocaml-community/sedlex;
+Approved.
 
-Done.
+It builds and it runs! LGTM
+
+Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
