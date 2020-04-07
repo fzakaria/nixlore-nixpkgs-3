@@ -1,47 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] firefox: use nodejs-12_x for firefox >= 75
-Date: Tue, 07 Apr 2020 11:38:14 +0000
-Message-ID: <84590.patch.0ffd59abd821@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] firefox: 74.0.1 -> 75.0
+Date: Tue, 07 Apr 2020 11:38:15 +0000
+Message-ID: <84590.patch.5f4b02f3958c@nixpkgs.nixlore.dev>
 In-Reply-To: <84590@nixpkgs.nixlore.dev>
 References: <84590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/0ffd59abd82174e186e3406238845ecbc847fad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84590/commits/5f4b02f3958ce1a337dae3a168c4d227fe4bdb15
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4a41fd7a1e2fa37a4d046467ca2ee91fa46c40d7)
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index c0693dbe9e3a..01bf071d79bb 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -21,6 +21,7 @@
- , rustc_1_41
- , cargo_1_41
- , rust-cbindgen_0_1_13
-+, nodejs-12_x
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 06fb6b38637b..9f7390fc48d8 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -16,10 +16,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "74.0.1";
++    ffversion = "75.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "3aycj3wllsz97x30dxngpbwryqss209cisj91vs1yfgspp8nbl148fk37id6bgl33hga1irc4zxx7glmymibymkfkrmy0xx803w8dy4";
++      sha512 = "0m3ibm6dy9cpvsxkzkzwj7na5rm5qz7sm3bpx604ibay9pccvgv59jxapisvmswzmlz2nv02l6p2gxlz3b0lbcg7rd5zasia92y7j99";
+     };
  
- , debugBuild ? false
- 
-@@ -129,6 +130,7 @@ let
-   rustc_pkg = if lib.versionAtLeast ffversion "73" then rustc_1_41 else rustc;
-   cargo_pkg = if lib.versionAtLeast ffversion "73" then cargo_1_41 else cargo;
-   cbindgen_pkg = if lib.versionAtLeast ffversion "73" then rust-cbindgen_0_1_13 else rust-cbindgen;
-+  nodejs_pkg = if lib.versionAtLeast ffversion "75" then nodejs-12_x else nodejs;
- 
- in
- 
-@@ -194,7 +196,7 @@ stdenv.mkDerivation (rec {
-     ++ lib.optional gtk3Support wrapGAppsHook
-     ++ lib.optionals stdenv.isDarwin [ xcbuild rsync ]
-     ++ lib.optional  (lib.versionAtLeast ffversion "61.0") [ python3 ]
--    ++ lib.optionals (lib.versionAtLeast ffversion "63.0") [ cbindgen_pkg nodejs ]
-+    ++ lib.optionals (lib.versionAtLeast ffversion "63.0") [ cbindgen_pkg nodejs_pkg ]
-     ++ lib.optionals (lib.versionAtLeast ffversion "67.0") [ llvmPackages.llvm ] # llvm-objdump is required in version >=67.0
-     ++ extraNativeBuildInputs;
- 
+     patches = [
