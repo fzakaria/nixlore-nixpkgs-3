@@ -1,34 +1,33 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python2Packges.jaraco_classes: disable for python2
-Date: Tue, 07 Apr 2020 01:21:19 +0000
-Message-ID: <84534.patch.6e397a8e3791@nixpkgs.nixlore.dev>
-In-Reply-To: <84534@nixpkgs.nixlore.dev>
-References: <84534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] beluga: 20180403 -> unstable-2020-03-11
+Date: Tue, 07 Apr 2020 01:31:29 +0000
+Message-ID: <84535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84534/commits/6e397a8e3791e49f72e84e1d83164118a431fbd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoned by upstream
----
- pkgs/development/python-modules/jaraco_classes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/jaraco_classes/default.nix b/pkgs/development/python-modules/jaraco_classes/default.nix
-index e6dbf0bdcc0b..c9ce6915d2ec 100644
---- a/pkgs/development/python-modules/jaraco_classes/default.nix
-+++ b/pkgs/development/python-modules/jaraco_classes/default.nix
-@@ -1,8 +1,9 @@
--{ buildPythonPackage, fetchPypi, setuptools_scm, six, more-itertools }:
-+{ buildPythonPackage, fetchPypi, isPy27, setuptools_scm, six, more-itertools }:
- 
- buildPythonPackage rec {
-   pname = "jaraco.classes";
-   version = "3.1.0";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
+Update a package and perform some necesary dependency updates.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84535
+base-commit: 916aa568a220ef61dd4f66b8c59f6c67564f4b58
