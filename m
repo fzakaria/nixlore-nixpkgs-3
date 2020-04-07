@@ -1,29 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeFrameworks: 5.66 -> 5.68
-Date: Tue, 07 Apr 2020 17:09:50 +0000
-Message-ID: <84622.c610510232@nixpkgs.nixlore.dev>
-In-Reply-To: <84622@nixpkgs.nixlore.dev>
-References: <84622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] josm: 15937 -> 16239
+Date: Tue, 07 Apr 2020 17:10:15 +0000
+Message-ID: <84630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84622#issuecomment-610510232
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84630
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-review report:
+###### Motivation for this change
+[Changelog (2020-04-06: Stable release 16239)](https://josm.openstreetmap.de/wiki/Changelog#stable-release-20.03)
 
-```
-https://github.com/NixOS/nixpkgs/pull/84622
-2 package marked as broken and skipped:
-i-score k9copy
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1 package failed to build:
-bcompare
-
-350 package built:
-akonadi akregator amarok ark bluedevil breeze-gtk breeze-icons breeze-plymouth breeze-qt5 calamares colord-kde deepin.dde-control-center deepin.dde-file-manager deepin.dde-kwin deepin.deepin-editor deepin.startdde dfilemanager digikam discover dolphin dragon drawpile drawpile-server-headless elisa extra-cmake-modules falkon fcitx fcitx-configtool fcitx-engines.anthy fcitx-engines.chewing fcitx-engines.cloudpinyin fcitx-engines.hangul fcitx-engines.libpinyin fcitx-engines.m17n fcitx-engines.mozc fcitx-engines.rime fcitx-engines.skk fcitx-engines.table-extra fcitx-engines.table-other fcitx-engines.unikey ffmpegthumbs filelight frameworkintegration gmic-qt-krita gwenview heaptrack hotspot k3b kactivitymanagerd kaddressbook kapidox kate kcachegrind kcalc kcharselect kcolorchooser kdbg kde-cli-tools kde-gtk-config kde2-decoration kdeApplications.akonadi-calendar kdeApplications.akonadi-contacts kdeApplications.akonadi-import-wizard kdeApplications.akonadi-mime kdeApplications.akonadi-notes kdeApplications.akonadi-search kdeApplications.akonadiconsole kdeApplications.baloo-widgets kdeApplications.calendarsupport kdeApplications.dolphin-plugins kdeApplications.eventviews kdeApplications.grantleetheme kdeApplications.incidenceeditor kdeApplications.kalarm kdeApplications.kalarmcal kdeApplications.kcalutils kdeApplications.kdav kdeApplications.kdebugsettings kdeApplications.kdegraphics-mobipocket kdeApplications.kdegraphics-thumbnailers kdeApplications.kdenetwork-filesharing kdenlive kdeApplications.kdepim-addons kdeApplications.kdepim-apps-libs kdeApplications.kdepim-runtime kdf kdialog keditbookmarks kfind kdeApplications.kgeography kget kgpg khelpcenter kdeApplications.kidentitymanagement kig kdeApplications.kimap kdeApplications.kio-extras kdeApplications.kipi-plugins kitinerary kdeApplications.kldap kleopatra kdeApplications.kmahjongg kmail kdeApplications.kmail-account-wizard kdeApplications.kmailtransport kdeApplications.kmbox kdeApplications.kmime kmix kmplot kdeApplications.knotes kdeApplications.kolf kolourpaint kompare kdeApplications.konqueror kdeApplications.konquest konsole kontact kdeApplications.kontactinterface korganizer kdeApplications.kpat kdeApplications.kpimtextedit kpkpass kdeApplications.kqtquickcharts krdc krfb kdeApplications.kruler kdeApplications.ksmtp kdeApplications.ksudoku ksystemlog kdeApplications.ktnef ktouch kwalletmanager kdeApplications.libgravatar kdeApplications.libkcddb libsForQt5.libkdcraw kdeApplications.libkdegames kdeApplications.libkdepim libsForQt5.libkexiv2 kdeApplications.libkgapi libsForQt5.libkipi kdeApplications.libkleo kdeApplications.libkmahjongg libsForQt5.libkomparediff2 libsForQt5.libksane kdeApplications.libksieve kdeApplications.mailcommon kdeApplications.mailimporter marble kdeApplications.mbox-importer kdeApplications.messagelib minuet okteta okular kdeApplications.pim-data-exporter kdeApplications.pim-sieve-editor kdeApplications.pimcommon kdeApplications.print-manager kdeApplications.rocs spectacle yakuake libsForQt5.attica libsForQt5.baloo libsForQt5.bluez-qt libsForQt5.kactivities libsForQt5.kactivities-stats libsForQt5.karchive libsForQt5.kauth libsForQt5.kbookmarks libsForQt5.kcalendarcore libsForQt5.kcmutils libsForQt5.kcodecs libsForQt5.kcompletion libsForQt5.kconfig libsForQt5.kconfigwidgets libsForQt5.kcontacts libsForQt5.kcoreaddons libsForQt5.kcrash libsForQt5.kdbusaddons libsForQt5.kdeclarative kded libsForQt5.kdelibs4support libsForQt5.kdesignerplugin kdesu kdeFrameworks.kdewebkit libsForQt5.kdnssd kdoctools libsForQt5.kemoticons libsForQt5.kfilemetadata libsForQt5.kglobalaccel libsForQt5.kguiaddons libsForQt5.kholidays libsForQt5.khtml libsForQt5.ki18n libsForQt5.kiconthemes libsForQt5.kidletime libsForQt5.kimageformats kinit libsForQt5.kio libsForQt5.kirigami2 libsForQt5.kitemmodels libsForQt5.kitemviews libsForQt5.kjobwidgets libsForQt5.kjs libsForQt5.kjsembed libsForQt5.kmediaplayer libsForQt5.knewstuff libsForQt5.knotifications libsForQt5.knotifyconfig libsForQt5.kpackage libsForQt5.kparts libsForQt5.kpeople libsForQt5.kplotting libsForQt5.kpty libsForQt5.kpurpose libsForQt5.kross libsForQt5.krunner libsForQt5.kservice libsForQt5.ktexteditor libsForQt5.ktextwidgets libsForQt5.kunitconversion libsForQt5.kwallet libsForQt5.kwayland libsForQt5.kwidgetsaddons libsForQt5.kwindowsystem libsForQt5.kxmlgui libsForQt5.kxmlrpcclient libsForQt5.modemmanager-qt libsForQt5.networkmanager-qt oxygen-icons5 libsForQt5.plasma-framework libsForQt5.prison libsForQt5.solid libsForQt5.sonnet libsForQt5.syndication libsForQt5.syntax-highlighting libsForQt5.threadweaver kdeconnect kdecoration-viewer kdeplasma-addons kdev-php kdev-python kdevelop kdevelop-pg-qt kdevelop-unwrapped kdiff3 kexi kf5gpgmepp kgamma5 kgraphviewer kid3 kile kinfocenter kmenuedit kmplayer kmymoney konversation krename krita krohnkite kronometer krunner-pass krusader kscreen kscreenlocker ksshaskpass ksysguard ktimetracker ktorrent kwallet-pam kwalletcli kwayland-integration kwin kwin-tiling kwrited latte-dock libsForQt5.alkimia libsForQt5.fcitx-qt5 libsForQt5.kdb plasma5.kdecoration libsForQt5.kdiagram plasma5.khotkeys libsForQt5.kpmcore libsForQt5.kproperty libsForQt5.kreport plasma5.libkscreen plasma5.libksysguard libsForQt5.libktorrent libsForQt5.libqtav libsForQt5.phonon libsForQt5.phonon-backend-gstreamer libsForQt5.phonon-backend-vlc libsForQt5.qtstyleplugin-kvantum lxqt.liblxqt lxqt.lxqt-about lxqt.lxqt-admin lxqt.lxqt-config lxqt.lxqt-globalkeys lxqt.lxqt-notificationd lxqt.lxqt-openssh-askpass lxqt.lxqt-panel lxqt.lxqt-policykit lxqt.lxqt-powermanagement lxqt.lxqt-runner lxqt.lxqt-session lxqt.lxqt-sudo lxqt.screengrab maia-icon-theme massif-visualizer milou minitube nm-tray oxygen partition-manager peruse photoqt plasma-applet-volumewin7mixer plasma-browser-integration plasma-desktop plasma-integration plasma-nm plasma-pa plasma-vault plasma-workspace plasma-workspace-wallpapers polkit-kde-agent powerdevil sddm-kcm systemsettings user-manager xdg-desktop-portal-kde playbar2 qstopmotion qtcurve quassel quasselClient redshift-plasma-applet rsibreak sddm skanlite skrooge soundkonverter syncthingtray tora trebleshot trojita virt-manager-qt wacomtablet x2goclient zanshin zeal
-```
-
-The bcompare failure is also present on master, so no issue here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84630
+base-commit: b37114b2f61ea0fd2598ba2315e7c25c559038c7
