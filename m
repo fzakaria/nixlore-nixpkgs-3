@@ -1,46 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] notmuch: remove bash-completion and just specify path
-Date: Tue, 07 Apr 2020 20:05:41 +0000
-Message-ID: <84663.patch.028fcf96439a@nixpkgs.nixlore.dev>
-In-Reply-To: <84663@nixpkgs.nixlore.dev>
-References: <84663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] notmuch: set emacs off by default
+Date: Tue, 07 Apr 2020 20:06:16 +0000
+Message-ID: <84610.c610593912@nixpkgs.nixlore.dev>
+In-Reply-To: <84610@nixpkgs.nixlore.dev>
+References: <84610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84663/commits/028fcf96439a9df0b4a495097f12358c1bd2b1c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84610#issuecomment-610593912
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 35e7a9be4277..e4a09ec5a161 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -3,7 +3,6 @@
- , xapian, gmime, talloc, zlib
- , doxygen, perl, texinfo
- , pythonPackages
--, bash-completion
- , emacs
- , ruby
- , which, dtach, openssl, bash, gdb, man
-@@ -31,7 +30,6 @@ stdenv.mkDerivation rec {
-     doxygen                   # (optional) api docs
-     pythonPackages.sphinx     # (optional) documentation -> doc/INSTALL
-     texinfo                   # (optional) documentation -> doc/INSTALL
--    bash-completion           # (optional) dependency to install bash completion
-   ] ++ optional withEmacs [ emacs ];
- 
-   buildInputs = [
-@@ -56,6 +54,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--zshcompletiondir=${placeholder "out"}/share/zsh/site-functions"
-+    "--bashcompletiondir=${placeholder "out"}/share/bash-completion/completions"
-     "--infodir=${placeholder "info"}"
-   ] ++ optional (!withEmacs) "--without-emacs"
-     ++ optional (withEmacs) "--emacslispdir=${placeholder "emacs"}/share/emacs/site-lisp"
+I added some release notes and opened https://github.com/NixOS/nixpkgs/pull/84663, PTAL.
