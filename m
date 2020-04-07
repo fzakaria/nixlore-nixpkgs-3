@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.numpy-stl: 2.10.1 -> 2.11.0
-Date: Tue, 07 Apr 2020 04:08:07 +0000
-Message-ID: <84547.r388769635@nixpkgs.nixlore.dev>
-In-Reply-To: <84547@nixpkgs.nixlore.dev>
-References: <84547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.pymupdf: 1.16.12 -> 1.16.16
+Date: Tue, 07 Apr 2020 04:09:03 +0000
+Message-ID: <84541.r388769891@nixpkgs.nixlore.dev>
+In-Reply-To: <84541@nixpkgs.nixlore.dev>
+References: <84541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84547#pullrequestreview-388769635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84541#pullrequestreview-388769891
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 84547 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- cura  - python27Packages.numpy-stl  - python37Packages.numpy-stl  - python38Packages.numpy-stl
+Result of nixpkgs-review pr 84541 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- python27Packages.pymupdf  - python37Packages.pymupdf  - python38Packages.pymupdf
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
