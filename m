@@ -1,19 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use upstream tmpfiles.d
-Date: Fri, 04 Oct 2019 19:03:37 +0000
-Message-ID: <40594.c538522990@nixpkgs.nixlore.dev>
-In-Reply-To: <40594@nixpkgs.nixlore.dev>
-References: <40594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: fix cross compiling for v4, v5, v6.
+Date: Tue, 07 Apr 2020 00:16:44 +0000
+Message-ID: <40604.c610102692@nixpkgs.nixlore.dev>
+In-Reply-To: <40604@nixpkgs.nixlore.dev>
+References: <40604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40594#issuecomment-538522990
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40604#issuecomment-610102692
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree this should be done in `systemd.packages` - we recently (#65376) moved support for generators into `systemd.packages` too.
-
-We might also want to add `example/tmpfiles.d` to the list of paths (#69295), or move the systemd tmpfiles to an appropriate location during install.
-
-possible usages: https://github.com/NixOS/nixpkgs/pull/66856
+This has been fixed elsewhere.
