@@ -1,25 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-nspawn: reload or restart machines on config change
-Date: Tue, 07 Apr 2020 14:24:09 +0000
-Message-ID: <84608.c610417166@nixpkgs.nixlore.dev>
-In-Reply-To: <84608@nixpkgs.nixlore.dev>
-References: <84608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] notmuch: set emacs off by default
+Date: Tue, 07 Apr 2020 14:24:48 +0000
+Message-ID: <84610.c610417532@nixpkgs.nixlore.dev>
+In-Reply-To: <84610@nixpkgs.nixlore.dev>
+References: <84610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84608#issuecomment-610417166
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84610#issuecomment-610417532
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One problem with that I see now is that change of one nspawn container will trigger restart
-
-Can you explain why? This doesn't restart everything from `systemd-nspawn@.service`, right?
-
-> Using systemd.services.<name>.restartTriggers = environment.etc."systemd/nspawn".source ?
-
-But that wouldn't cover the reload, right?
-
-> This is blocked on the systemd bump, which is blocked on some of the tests failing currently (more context in #nixos-systemd)
-
-That's fine, I'll change it accordingly as soon as the bump is out. I don't expect this to get merged too soon, I mainly wanted to get some feedback for now :)
+Would it be possible instead to add a `lib` output to notmuch? In theory (I haven't tried) it should remove Emacs from the runtime closure for consumers that only use the library component itself.
