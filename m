@@ -1,27 +1,17 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qcad: init at v3.24.2.1
-Date: Tue, 07 Apr 2020 21:15:11 +0000
-Message-ID: <81209.rc405117501@nixpkgs.nixlore.dev>
-In-Reply-To: <81209.patch.1e44e651e7b3@nixpkgs.nixlore.dev>
-References: <81209@nixpkgs.nixlore.dev> <81209.patch.1e44e651e7b3@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 21:15:42 +0000
+Message-ID: <81209.r389494001@nixpkgs.nixlore.dev>
+In-Reply-To: <81209@nixpkgs.nixlore.dev>
+References: <81209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81209#discussion_r405117501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81209#pullrequestreview-389494001
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    qt5.qtxmlpatterns
-> +  ];
-> +
-> +  nativeBuildInputs = [
-> +    pkgconfig
-> +    qt5.qmake
-> +    qt5.qttools
-> +  ];
+nice!
 
-In general the build inputs are located after the `src` attribute because they are used in subsequent steps. FYI
+Just left a few comments
