@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.moviepy: 1.0.1 -> 1.0.2
-Date: Tue, 07 Apr 2020 06:28:10 +0000
-Message-ID: <84557.patch.50a535c52fa3@nixpkgs.nixlore.dev>
-In-Reply-To: <84557@nixpkgs.nixlore.dev>
-References: <84557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] perlPackages.CryptRandom and its dependencies
+Date: Tue, 07 Apr 2020 06:32:52 +0000
+Message-ID: <84558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84557/commits/50a535c52fa3ec2e70701c21b946de40945bbe3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84558
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/moviepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/moviepy/default.nix b/pkgs/development/python-modules/moviepy/default.nix
-index d6b8b16cda9d..2daabf22d9e7 100644
---- a/pkgs/development/python-modules/moviepy/default.nix
-+++ b/pkgs/development/python-modules/moviepy/default.nix
-@@ -25,13 +25,13 @@ assert advancedProcessing -> (
- 
- buildPythonPackage rec {
-   pname = "moviepy";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   disabled = !(pythonAtLeast "3.4");
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1vgi9k1r4f5s9hzfzlhmmc574n80aq713ahv8cnbj3jci070lnwx";
-+    sha256 = "0ajw2xmcd962qw2kxxnbp08l5vgk5k78sls9bb227lw8aa51ln80";
-   };
- 
-   # No tests, require network connection
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84558
+base-commit: 88d690d2175859b22d14e1880311815e983f4e4a
