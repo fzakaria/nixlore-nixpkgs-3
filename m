@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "robx" <robx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cached-nix-shell: init at 0.1.2
-Date: Tue, 07 Apr 2020 16:06:15 +0000
-Message-ID: <81919.merged.1586275575@nixpkgs.nixlore.dev>
-In-Reply-To: <81919@nixpkgs.nixlore.dev>
-References: <81919@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.postgrest broken
+Date: Tue, 07 Apr 2020 19:32:42 +0000
+Message-ID: <81801.c610578706@nixpkgs.nixlore.dev>
+In-Reply-To: <81801@nixpkgs.nixlore.dev>
+References: <81801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81919
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81801#issuecomment-610578706
+X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0382ea83024034f36f91211c79b3c52f06312a01.
+PostgREST 7.0.0 has made it to hackage, and it builds fine there with GHC 8.8. So this could now be fixed in nixpkgs (or is it fixed automatically?).
