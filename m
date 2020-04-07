@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] [WIP] plasma5: 5.17.5 -> 5.18.5
-Date: Tue, 07 Apr 2020 03:17:43 +0000
-Message-ID: <84542.rc404511662@nixpkgs.nixlore.dev>
-In-Reply-To: <84542@nixpkgs.nixlore.dev>
-References: <84542@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 03:19:01 +0000
+Message-ID: <84542.rc404511997@nixpkgs.nixlore.dev>
+In-Reply-To: <84542.rc404511662@nixpkgs.nixlore.dev>
+References: <84542@nixpkgs.nixlore.dev> <84542.rc404511662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#discussion_r404511662
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#discussion_r404511997
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      src = fetchFromGitHub {
 > +        owner = "annulen";
 
-Just want to make sure you don't forget: https://github.com/NixOS/nixpkgs/pull/84232#discussion_r403618251
+Yes thanks, I haven't marked it as resolved yet so I won't forget :)
