@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-5,kde,kde-frameworks: update
-Date: Tue, 07 Apr 2020 13:12:51 +0000
-Message-ID: <83435.c610378395@nixpkgs.nixlore.dev>
-In-Reply-To: <83435@nixpkgs.nixlore.dev>
-References: <83435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-wlr: init at 0.1.0
+Date: Tue, 07 Apr 2020 13:14:35 +0000
+Message-ID: <83485.c610379257@nixpkgs.nixlore.dev>
+In-Reply-To: <83485@nixpkgs.nixlore.dev>
+References: <83485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83435#issuecomment-610378395
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83485#issuecomment-610379257
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just closing this may seem a bit ungrateful - sorry if it seemed that way @bachp.
-
-Thanks for doing this but I suggest you help out on the linked PR instead.
+@rnhmjoj did you apply https://github.com/NixOS/nixpkgs/pull/84233 as well to this?
