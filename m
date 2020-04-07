@@ -1,27 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
-Date: Tue, 07 Apr 2020 09:48:49 +0000
-Message-ID: <84466.rc404680492@nixpkgs.nixlore.dev>
-In-Reply-To: <84466.rc404679525@nixpkgs.nixlore.dev>
-References: <84466@nixpkgs.nixlore.dev> <84466.rc404679525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-{,headless}-experimental: 17.79 -> 18.26
+Date: Tue, 07 Apr 2020 09:54:37 +0000
+Message-ID: <84523.rc404684013@nixpkgs.nixlore.dev>
+In-Reply-To: <84523.rc404454894@nixpkgs.nixlore.dev>
+References: <84523@nixpkgs.nixlore.dev> <84523.rc404454894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466#discussion_r404680492
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84523#discussion_r404684013
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psycopg2cffi/default.nix b/pkgs/development/python-modules/psycopg2cffi/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  version = "2.8.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0yc0cxxkfr35kd959wsagxfhy6ikbix71rp9x0rmn858fxa4vapw";
-> +  };
-> +
-> +  buildInputs = [ six ] ++ lib.optional stdenv.isDarwin openssl;
+> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+> @@ -186,6 +186,9 @@ let
+>          libXrandr
+>          libXi
+>          libGL
+> +        xlibs.libSM
+> +        xlibs.libICE
+> +        xlibs.libXext
 
-Same with openssl. With cffi one opens a library, so its important the Python library knows where to find it. Often it needs to be hardcoded.
+Yeah, that works. Thanks also for the hint regarding aliases, didn't know that!
