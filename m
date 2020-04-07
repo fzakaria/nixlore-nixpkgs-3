@@ -1,49 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.txtorcon: 19.1.0 -> 20.0.0
-Date: Tue, 07 Apr 2020 06:58:01 +0000
-Message-ID: <84561.patch.f81722c0cb66@nixpkgs.nixlore.dev>
-In-Reply-To: <84561@nixpkgs.nixlore.dev>
-References: <84561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.AuthenKrb5Admin and dep
+Date: Tue, 07 Apr 2020 07:01:48 +0000
+Message-ID: <84562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84561/commits/f81722c0cb666128296391ac7cecaee96591315b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84562
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txtorcon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/txtorcon/default.nix b/pkgs/development/python-modules/txtorcon/default.nix
-index 3b60c63d964d..01a7cd3d87ac 100644
---- a/pkgs/development/python-modules/txtorcon/default.nix
-+++ b/pkgs/development/python-modules/txtorcon/default.nix
-@@ -4,7 +4,7 @@
- 
- buildPythonPackage rec {
-   pname = "txtorcon";
--  version = "19.1.0";
-+  version = "20.0.0";
- 
-   checkInputs = [ pytest mock lsof GeoIP ];
-   propagatedBuildInputs = [
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "19ayn5w9ayxbb1m84l1s9qlb6kv7sz6sg34mzy8bnidc7qnfbn15";
-+    sha256 = "0yipb41w2icbj50d3z1j92d8w6xhbqd1rnmd31vzb5k3g20x0b0j";
-   };
- 
-   # zope.interface issue
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Twisted-based Tor controller client, with state-tracking and configuration abstractions";
--    homepage = https://github.com/meejah/txtorcon;
-+    homepage = "https://github.com/meejah/txtorcon";
-     maintainers = with lib.maintainers; [ jluttine ];
-     # Currently broken on Python 2.7. See
-     # https://github.com/NixOS/nixpkgs/issues/71826
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84562
+base-commit: 88d690d2175859b22d14e1880311815e983f4e4a
