@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyhcl: 0.4.1 -> 0.4.2
-Date: Tue, 07 Apr 2020 04:10:12 +0000
-Message-ID: <84540.r388770177@nixpkgs.nixlore.dev>
-In-Reply-To: <84540@nixpkgs.nixlore.dev>
-References: <84540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ftfy: Fix dependencies
+Date: Tue, 07 Apr 2020 04:10:58 +0000
+Message-ID: <84528.r388770365@nixpkgs.nixlore.dev>
+In-Reply-To: <84528@nixpkgs.nixlore.dev>
+References: <84528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84540#pullrequestreview-388770177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84528#pullrequestreview-388770365
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +18,12 @@ LGTM
 
 failures are broken on target branch
 ```
-error: build of '/nix/store/k4wxiv4nl3rxwa7jgp2gf2kjqz2hwyrw-env.drv' failed
-https://github.com/NixOS/nixpkgs/pull/84540
-1 package failed to build:
-fluidasserts
+https://github.com/NixOS/nixpkgs/pull/84528
+2 packages failed to build:
+python37Packages.wordfreq python38Packages.wordfreq
 
 2 packages built:
-python37Packages.pyhcl python38Packages.pyhcl
+python37Packages.ftfy python38Packages.ftfy
 ```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
