@@ -1,22 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.numpy-stl: 2.10.1 -> 2.11.0
-Date: Tue, 07 Apr 2020 03:54:44 +0000
-Message-ID: <84547.r388766124@nixpkgs.nixlore.dev>
-In-Reply-To: <84547@nixpkgs.nixlore.dev>
-References: <84547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonmail-bridge: 1.2.3-1 -> 1.2.6-1
+Date: Tue, 07 Apr 2020 03:56:33 +0000
+Message-ID: <84430.c610159324@nixpkgs.nixlore.dev>
+In-Reply-To: <84430@nixpkgs.nixlore.dev>
+References: <84430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84547#pullrequestreview-388766124
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#issuecomment-610159324
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 84547 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-- cura  - python27Packages.numpy-stl  - python37Packages.numpy-stl  - python38Packages.numpy-stl
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Now awaiting an update for the qt package to update.
+(#74355 )
