@@ -1,27 +1,27 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pam: init at 1.8.4
-Date: Tue, 07 Apr 2020 03:27:35 +0000
-Message-ID: <84544.rc404514035@nixpkgs.nixlore.dev>
+Date: Tue, 07 Apr 2020 03:27:39 +0000
+Message-ID: <84544.rc404514058@nixpkgs.nixlore.dev>
 In-Reply-To: <84544.patch.d60191172216@nixpkgs.nixlore.dev>
 References: <84544@nixpkgs.nixlore.dev> <84544.patch.d60191172216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84544#discussion_r404514035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84544#discussion_r404514058
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pam/default.nix b/pkgs/development/python-modules/pam/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    sed "s|find_library(\"pam\")|\"${pam}/lib/libpam.so\"|g" -i pam.py
-> +  '';
-> +
-> +  meta = {
-> +    description = "Python pam module supporting py3 (and py2)";
-> +    homepage = https://github.com/FirefighterBlu3/python-pam;
-> +    license = lib.licenses.mit;
-> +  };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3097,6 +3097,10 @@ in {
+>  
+>    oyaml = callPackage ../development/python-modules/oyaml { };
+>  
+> +  pam = callPackage ../development/python-modules/pam {
+> +    pam = pkgs.pam;
 
-This needs a maintainer.
+Could also be written as:
+
+```suggestion
+    inherit (pkgs) pam;
+```
