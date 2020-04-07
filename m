@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE wallet crashes on start (plasma5)
-Date: Sun, 05 Apr 2020 15:26:14 +0000
-Message-ID: <77290.c609434298@nixpkgs.nixlore.dev>
-In-Reply-To: <77290@nixpkgs.nixlore.dev>
-References: <77290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: add passthru.providedSessions
+Date: Tue, 07 Apr 2020 07:32:00 +0000
+Message-ID: <77410.closed.1586244720@nixpkgs.nixlore.dev>
+In-Reply-To: <77410@nixpkgs.nixlore.dev>
+References: <77410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77290#issuecomment-609434298
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77410
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe @ttuegel mentioned in the GO / NO-GO that it's likely fixed in a plasma update (think it was said it works on master).
-
-Sorry, someone said that it worked on `master`, and I said _if_ it works on `master`, then it was the Plasma version bump because nothing addressing this issue has been merged.
+Closed without merging.
