@@ -1,17 +1,33 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] beluga: 20180403 -> unstable-2020-03-11
-Date: Tue, 07 Apr 2020 03:21:23 +0000
-Message-ID: <84535.c610151191@nixpkgs.nixlore.dev>
-In-Reply-To: <84535@nixpkgs.nixlore.dev>
-References: <84535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timezonemap: init at 0.4.5
+Date: Tue, 07 Apr 2020 03:23:47 +0000
+Message-ID: <84545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84535#issuecomment-610151191
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84545
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I thought `ocamlPackages.iri` (hence `ocamlPackages.xtmpl` and hence `stog`) were previously broken but that doesn't seem to be the case.
+###### Motivation for this change
 
-I guess the best solution here is to add a `sedlex/1.x` expression? [edit: there's already a 2.nix]
+Needed for cinnamon
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84545
+base-commit: 2b11c907b13cfda419115533ea8e4d56e2e6e637
