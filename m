@@ -1,34 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memcached: add nixos tests to passthru
-Date: Tue, 07 Apr 2020 17:55:19 +0000
-Message-ID: <84639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memcached: add nixos tests to passthru
+Date: Tue, 07 Apr 2020 17:55:20 +0000
+Message-ID: <84639.patch.efc01e881ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <84639@nixpkgs.nixlore.dev>
+References: <84639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84639/commits/efc01e881ddd12efd101f1bc72f9f3275d004b27
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed in #84428 that the nixos tests aren't already declared.
-
-This just makes it easier for CI to run the tests
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84639
-base-commit: c5c3fc974cc0222d866dfbc44f2da9c61cf46a69
+ pkgs/servers/memcached/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
+index 0449144b07a2..30620e29b367 100644
+--- a/pkgs/servers/memcached/default.nix
++++ b/pkgs/servers/memcached/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, cyrus_sasl, libevent}:
++{stdenv, fetchurl, cyrus_sasl, libevent, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.6.2";
+@@ -27,4 +27,7 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.coconnor ];
+     platforms = platforms.linux ++ platforms.darwin;
+   };
++  passthru.tests = {
++    smoke-tests = nixosTests.memcached;
++  };
+ }
