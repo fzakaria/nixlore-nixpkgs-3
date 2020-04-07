@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change of acme certificate from simp_le to lego breaks workflow
-Date: Tue, 07 Apr 2020 12:12:56 +0000
-Message-ID: <84409.c610350539@nixpkgs.nixlore.dev>
-In-Reply-To: <84409@nixpkgs.nixlore.dev>
-References: <84409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2020-03-24 -> 2020-04-07
+Date: Tue, 07 Apr 2020 12:14:40 +0000
+Message-ID: <84501.c610351381@nixpkgs.nixlore.dev>
+In-Reply-To: <84501@nixpkgs.nixlore.dev>
+References: <84501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84409#issuecomment-610350539
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84501#issuecomment-610351381
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `/var/lib/acme/.lego/`
-
-I think this is really ugly. The system certificates are installed in a well-known path (`/var/lib/acme`) and they shouldn't be in a hidden directory, even worse, whose name dependes on an implementation detail (the name of the acme client). This will break again next time the acme client will be changed.
-
-Can we get rid of it somehow?
+Before merging, we should discuss though if we want to provide an older version of Hydra without flake-support, at least for 20.03 since this feature isn't stabilized or officially accepted.
