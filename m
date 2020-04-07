@@ -1,15 +1,25 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "rudolph9" <rudolph9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding vlan support in openvswitch
-Date: Thu, 19 Mar 2020 18:02:44 +0000
-Message-ID: <34851.c601330843@nixpkgs.nixlore.dev>
-In-Reply-To: <34851@nixpkgs.nixlore.dev>
-References: <34851@nixpkgs.nixlore.dev>
+Subject: Re: firefox has broken U2F support
+Date: Tue, 07 Apr 2020 21:09:39 +0000
+Message-ID: <34747.c610622161@nixpkgs.nixlore.dev>
+In-Reply-To: <34747@nixpkgs.nixlore.dev>
+References: <34747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34851#issuecomment-601330843
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34747#issuecomment-610622161
+X-GitHub-Login: rudolph9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-merged in upstream nixpkgs
+For those who stumbled on this trying to get a yubikey to work with firefox on nixOS adding:
+```
+hardware.u2f.enable = true;
+```
+to `/etc/nixos/configuration.nix` then running:
+```
+# nixos-rebuild switch
+```
+then logging out and logging in again should get it working.
+
+I'm on 19.09.
