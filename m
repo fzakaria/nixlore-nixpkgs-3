@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sequoia fails at checkPhase
-Date: Mon, 06 Apr 2020 15:31:25 +0000
-Message-ID: <70646.c609866438@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 03:43:46 +0000
+Message-ID: <70646.c610735311@nixpkgs.nixlore.dev>
 In-Reply-To: <70646@nixpkgs.nixlore.dev>
 References: <70646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-609866438
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70646#issuecomment-610735311
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace sequoia [doesn't fail anymore](https://hydra.nixos.org/build/116125412), but it hasn't tried 0.16.0 yet - https://github.com/NixOS/nixpkgs/pull/84464 .
+Yep, we need to fix it for python 38 though https://hydra.nixos.org/build/116149675
