@@ -1,117 +1,31 @@
-From: "Adam Sandberg Ericsson" <adam@sandbergericsson.se>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc: don't use ld.gold with musl libc (fixes #84670)
-Date: Wed, 08 Apr 2020 18:05:11 +0000
-Message-ID: <84741.patch.acfccf7f5ba8@nixpkgs.nixlore.dev>
-In-Reply-To: <84741@nixpkgs.nixlore.dev>
-References: <84741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dasm: init at 2.20.13
+Date: Wed, 08 Apr 2020 18:18:55 +0000
+Message-ID: <84739.rc405722346@nixpkgs.nixlore.dev>
+In-Reply-To: <84739.patch.43b23b59bb20@nixpkgs.nixlore.dev>
+References: <84739@nixpkgs.nixlore.dev> <84739.patch.43b23b59bb20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84741/commits/acfccf7f5ba83ce4ec279ce4416e5de5edca2fb7
-X-GitHub-Login: adamse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84739#discussion_r405722346
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ld.gold doesn't play well with musl as is documented in #49071 and
-https://sourceware.org/bugzilla/show_bug.cgi?id=23856
----
- pkgs/development/compilers/ghc/8.10.1.nix | 2 +-
- pkgs/development/compilers/ghc/8.4.4.nix  | 2 +-
- pkgs/development/compilers/ghc/8.6.5.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.1.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.2.nix  | 2 +-
- pkgs/development/compilers/ghc/8.8.3.nix  | 2 +-
- pkgs/development/compilers/ghc/head.nix   | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/compilers/dasm/default.nix b/pkgs/development/compilers/dasm/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +	pname = "dasm";
+> +	version = "2.20.13";
+> +
+> +	src = fetchFromGitHub {
+> +		owner = "dasm-assembler";
+> +		repo = "dasm";
+> +		rev = "2.20.13";
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index 9198d08cef45..4440d3688c6c 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -84,7 +84,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index 57d6a108de09..814da732248e 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -79,7 +79,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
-index e276d9b12b93..a9c1a9f0a80b 100644
---- a/pkgs/development/compilers/ghc/8.6.5.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5.nix
-@@ -84,7 +84,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
-index cc9dab51df73..c498d6c2bbe3 100644
---- a/pkgs/development/compilers/ghc/8.8.1.nix
-+++ b/pkgs/development/compilers/ghc/8.8.1.nix
-@@ -84,7 +84,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
-index 0f9fd7731d32..24650f366a83 100644
---- a/pkgs/development/compilers/ghc/8.8.2.nix
-+++ b/pkgs/development/compilers/ghc/8.8.2.nix
-@@ -84,7 +84,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
-index e4ece9b8d8c1..a628489de7a6 100644
---- a/pkgs/development/compilers/ghc/8.8.3.nix
-+++ b/pkgs/development/compilers/ghc/8.8.3.nix
-@@ -84,7 +84,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 2dd7d5f30c4d..a4cbe277e65e 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -85,7 +85,7 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false);
-+  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
- stdenv.mkDerivation (rec {
+```suggestion
+		rev = version;
+```
+
+I meant literally put the variable here. This way you don't need to change two variables when updating `dasm`, only the first one.
