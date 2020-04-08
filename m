@@ -1,18 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Wed, 08 Apr 2020 13:32:22 +0000
-Message-ID: <77752.c610961736@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 13:36:31 +0000
+Message-ID: <77752.c610964159@nixpkgs.nixlore.dev>
 In-Reply-To: <77752@nixpkgs.nixlore.dev>
 References: <77752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-610961736
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#issuecomment-610964159
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bqv 
-> ... it would be better to have the extension as an output of the main package then?
-
-The extension is a node package but `rust-analyzer` itself is a rust package. We cannot mix them together.
+In that case I would suggest refer to the source twice, once in each derivation/commit (unless anyone thinks that's a bad idea)
