@@ -1,15 +1,15 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-10_x: 10.19.0 -> 10.20.0
-Date: Wed, 08 Apr 2020 21:35:21 +0000
-Message-ID: <84742.c611207197@nixpkgs.nixlore.dev>
-In-Reply-To: <84742@nixpkgs.nixlore.dev>
-References: <84742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Automatically restart netdata on failures
+Date: Wed, 08 Apr 2020 21:45:46 +0000
+Message-ID: <84748.merged.1586382346@nixpkgs.nixlore.dev>
+In-Reply-To: <84748@nixpkgs.nixlore.dev>
+References: <84748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84742#issuecomment-611207197
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84748
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked for me on NixOS.
+Merged into master as 3f5dcd52324fed2c3e67886ca2ae3f686545f871.
