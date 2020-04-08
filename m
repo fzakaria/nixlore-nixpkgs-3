@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 08 Apr 2020 14:14:18 +0000
-Message-ID: <83896.rc405557749@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc405156130@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc405156130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.starman: add shortenPerlShebang on darwin
+Date: Wed, 08 Apr 2020 15:38:30 +0000
+Message-ID: <83858.merged.1586360310@nixpkgs.nixlore.dev>
+In-Reply-To: <83858@nixpkgs.nixlore.dev>
+References: <83858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r405557749
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83858
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -243,57 +144,121 @@ let
-> [...]
-> +            name = "php-with-extensions-${version}";
-> +            inherit (php) version dev;
-> +            nativeBuildInputs = [ makeWrapper ];
-> +            passthru = {
-> +              inherit buildEnv withExtensions enabledExtensions;
-> +              inherit (php-packages) packages extensions;
-> +            };
-> +            paths = [ php ];
-
-I've opened #84721 for the fix.
+Merged into master as b3ba16771d075a5945da0c17c040b2b249f04a8e.
