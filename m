@@ -1,36 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] libsecret: 0.20.1 -> 0.20.2
-Date: Wed, 08 Apr 2020 07:57:22 +0000
-Message-ID: <84695.patch.34a014707249@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] glib-networking: 2.64.0 -> 2.64.1
+Date: Wed, 08 Apr 2020 07:57:23 +0000
+Message-ID: <84695.patch.29f47af27390@nixpkgs.nixlore.dev>
 In-Reply-To: <84695@nixpkgs.nixlore.dev>
 References: <84695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/34a0147072498354d9ff5dfcdad74c6c2d498569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/29f47af27390a0ea5b6739515c315e5993bef55c
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsecret/default.nix | 4 ++--
+ pkgs/development/libraries/glib-networking/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
-index a756caea8efc..8235b2e0d6b4 100644
---- a/pkgs/development/libraries/libsecret/default.nix
-+++ b/pkgs/development/libraries/libsecret/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/libraries/glib-networking/default.nix b/pkgs/development/libraries/glib-networking/default.nix
+index 0eb5cb4225d3..6b684fb7db9c 100644
+--- a/pkgs/development/libraries/glib-networking/default.nix
++++ b/pkgs/development/libraries/glib-networking/default.nix
+@@ -18,13 +18,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libsecret";
--  version = "0.20.1";
-+  version = "0.20.2";
+   pname = "glib-networking";
+-  version = "2.64.0";
++  version = "2.64.1";
+ 
+   outputs = [ "out" "installedTests" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0ir4ynpf8b64xss1azvsi5x6697lik7hkf3z0xxa2qv2xja3xxsp";
-+    sha256 = "1hzz34gmsxxf1jm1b7qin390rkwbg8sx198xdkwxqp3q6cw19sc1";
+-    sha256 = "1fm1462v7z556qivlwflvc3qpz36jwpzqxxvsihh45j7aka2gnjw";
++    sha256 = "0wmg5n2h0r1rcdmp4w48akqlsbpjrjrj6p59g5ylc5yqyzg4dhx4";
    };
  
-   postPatch = ''
+   patches = [
