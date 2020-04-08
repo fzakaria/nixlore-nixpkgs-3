@@ -1,33 +1,36 @@
-From: "vladdy" <vladdy@users.noreply.github.com>
+From: "Vlad Artamonov" <742047+vladdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go_1_14: 1.14 -> 1.14.1
-Date: Wed, 08 Apr 2020 16:29:27 +0000
-Message-ID: <84735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_14: 1.14 -> 1.14.1
+Date: Wed, 08 Apr 2020 16:29:28 +0000
+Message-ID: <84735.patch.840163db492e@nixpkgs.nixlore.dev>
+In-Reply-To: <84735@nixpkgs.nixlore.dev>
+References: <84735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84735/commits/840163db492ee1e42aba74ffb2cd97bffb98e97c
 X-GitHub-Login: vladdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New minor release https://github.com/golang/go/releases/tag/go1.14.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84735
-base-commit: b955b22b2222fedc9133b992ce4f70863e1edebf
+ pkgs/development/compilers/go/1.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index b8038a5d9dd0..28a680f8d76e 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -30,11 +30,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.14";
++  version = "1.14.1";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "12a3nzj4k4p5ica447sjfva9pvvj84a03b4xlg3mhl2nmm33wr3d";
++    sha256 = "0xkna02clggcdgl5xxwani62krnf64x6p3hk9k5v9ldh2lhmglia";
+   };
+ 
+   # perl is used for testing go vet
