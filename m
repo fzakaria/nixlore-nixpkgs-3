@@ -1,17 +1,15 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hy: 0.17.0 -> 0.18.0
-Date: Wed, 08 Apr 2020 13:34:32 +0000
-Message-ID: <84661.r389978931@nixpkgs.nixlore.dev>
-In-Reply-To: <84661@nixpkgs.nixlore.dev>
-References: <84661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined.nix: test hibernate only on x86_64
+Date: Wed, 08 Apr 2020 13:41:00 +0000
+Message-ID: <84717.merged.1586353260@nixpkgs.nixlore.dev>
+In-Reply-To: <84717@nixpkgs.nixlore.dev>
+References: <84717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84661#pullrequestreview-389978931
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84717
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nixy <nixy@users.noreply.github.com>
+Merged into release-20.03 as 99cbf968fd58aa5aef5e6778496a8eeef6aeccdb.
