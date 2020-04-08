@@ -1,27 +1,23 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
-Date: Wed, 08 Apr 2020 02:30:19 +0000
-Message-ID: <84122.rc405223032@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 02:31:32 +0000
+Message-ID: <84122.c610717511@nixpkgs.nixlore.dev>
 In-Reply-To: <84122@nixpkgs.nixlore.dev>
 References: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r405223032
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#issuecomment-610717511
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/option-usages.nix b/nixos/maintainers/option-usages.nix
-> @@ -143,36 +142,33 @@ let
-> [...]
-> -        '') usedBy
-> -      ) displayOptionsGraph;
-> -
-> +    concatMapStrings ({ usedBy, ... }:
-> +      concatMapStrings (user: ''
-> +        ${user}
-> +      '') usedBy
-> +    ) displayOptionsGraph;
+Went through all in the packages I maintain (`rg 'maintainers.+jtojnar|teams.gnome|teams.freedesktop|gnome3.maintainers' -l`) + few extra and did not notice anything jarring except for the indentation on https://github.com/numtide/nixpkgs/blob/f5d7b025e3e52f9be222909dab7a79418efef955/pkgs/development/compilers/vala/default.nix#L20-L25
 
-I need to reconsider on how nixpkgs-fmt approach this syntax.
+And it looks like it is no longer breaking apart `fetchpatch` from parentheses. Great job!
+
+I also found these weird indentations:
+
+https://github.com/numtide/nixpkgs/blob/f5d7b025e3e52f9be222909dab7a79418efef955/maintainers/scripts/update.nix#L74-L76
+https://github.com/numtide/nixpkgs/blob/f5d7b025e3e52f9be222909dab7a79418efef955/maintainers/scripts/update.nix#L62-L65
+https://github.com/numtide/nixpkgs/blob/f5d7b025e3e52f9be222909dab7a79418efef955/nixos/modules/services/x11/xserver.nix#L804-L824
