@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [nixos-20.03] haskellPackages.amqp-utils: fix amqp-0.19 dependency
-Date: Wed, 08 Apr 2020 01:39:47 +0000
-Message-ID: <84571.merged.1586309987@nixpkgs.nixlore.dev>
-In-Reply-To: <84571@nixpkgs.nixlore.dev>
-References: <84571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shfmt: 3.0.2 -> 3.1.0
+Date: Wed, 08 Apr 2020 01:42:31 +0000
+Message-ID: <84594.rc405210171@nixpkgs.nixlore.dev>
+In-Reply-To: <84594.rc404773375@nixpkgs.nixlore.dev>
+References: <84594@nixpkgs.nixlore.dev> <84594.rc404773375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84571
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84594#discussion_r405210171
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 0b1657a27810f0f39db56b635eb792b6d397e6b2.
+> diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "1q0gazh87y7sl5sl5m046a83d64aas9xnbg2d1d1h2vwcqdaccp2";
+> +    sha256 = "1k0bq4b4rv6wrh24jvcnpg1mfqrzqhl90zg4zibxzv3zkhjdskzh";
+>    };
+>  
+> -  modSha256 = "1ll2cxhgf8hh19wzdykgc81c4yfcp8bzmfaif08nvvb63rhjdb5y";
+> +  modSha256 = "080k8d5rp8kyg0x7vjxm758b9ya9z336yd4rcqws7yhqawxiv55z";
+>    subPackages = ["cmd/shfmt"];
+
+Thanks for humor me. I must recognize that I barely know Golang, and you are probably right about this being a upstream issue
