@@ -1,29 +1,19 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.qiskit: 0.14.0 -> 0.17.0
-Date: Wed, 08 Apr 2020 01:44:12 +0000
-Message-ID: <78772.c610704762@nixpkgs.nixlore.dev>
-In-Reply-To: <78772@nixpkgs.nixlore.dev>
-References: <78772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Add Mastodon package and module
+Date: Wed, 08 Apr 2020 10:00:15 +0000
+Message-ID: <78810.c610867636@nixpkgs.nixlore.dev>
+In-Reply-To: <78810@nixpkgs.nixlore.dev>
+References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78772#issuecomment-610704762
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-610867636
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I know. My apologies about the long journey and many messages. Thanks
-for your help!
+I made a daily systemd timer to prune old medias: https://github.com/nyanloutre/nixpkgs/commit/a8c4d12580506a3bad376c1ae77a45a2bc145386
 
-On Tue, Apr 7, 2020, 9:41 PM Jon <notifications@github.com> wrote:
+By default it delete medias from remote server older than 7 days (maybe add an option to configure this ?)
 
-> it only took two months, but we did it :)
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/78772#issuecomment-610704025>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ACNZYI2ZSXUE6H66NNE3HSTRLPI5LANCNFSM4KNFNTDQ>
-> .
->
+Without it the media folder can grow pretty quickly.
