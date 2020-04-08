@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-applet-volumewin7mixer fix missing dependency
-Date: Thu, 02 Apr 2020 12:55:58 +0000
-Message-ID: <79088.closed.1585832158@nixpkgs.nixlore.dev>
-In-Reply-To: <79088@nixpkgs.nixlore.dev>
-References: <79088@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.03 highlights
+Date: Wed, 08 Apr 2020 21:37:28 +0000
+Message-ID: <79180.c611208019@nixpkgs.nixlore.dev>
+In-Reply-To: <79180@nixpkgs.nixlore.dev>
+References: <79180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79088
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79180#issuecomment-611208019
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/19
