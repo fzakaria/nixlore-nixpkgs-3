@@ -1,17 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 3.0.7 -> 3.0.8
-Date: Wed, 08 Apr 2020 04:20:31 +0000
-Message-ID: <84681.r389642420@nixpkgs.nixlore.dev>
-In-Reply-To: <84681@nixpkgs.nixlore.dev>
-References: <84681@nixpkgs.nixlore.dev>
+Subject: Re: Could the default hash value of `fetchGit` be something of the correct length?
+Date: Wed, 08 Apr 2020 05:11:08 +0000
+Message-ID: <84625.c610754695@nixpkgs.nixlore.dev>
+In-Reply-To: <84625@nixpkgs.nixlore.dev>
+References: <84625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84681#pullrequestreview-389642420
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84625#issuecomment-610754695
+X-GitHub-Login: kylesferrazza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  "what if a file has a 000..000 hash?"
 
-Reviewed-by: offlinehacker <offlinehacker@users.noreply.github.com>
+Seems like this could easily be avoided by changing the error message for a blank string to output the correct hash instead of relying on filling in zeroes to get to the error message.
