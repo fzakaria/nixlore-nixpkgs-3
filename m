@@ -1,42 +1,33 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: builder for '/nix/store/.../...-hg-archive.drv' failed
-Date: Wed, 08 Apr 2020 11:56:08 +0000
-Message-ID: <84710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matcha: 2020-04-03 -> 2020-04-08
+Date: Wed, 08 Apr 2020 12:04:49 +0000
+Message-ID: <84711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84710
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84711
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-After upgrading to the latest `nixos-unstable`, I get:
+Update to version [2020-04-08](https://github.com/vinceliuice/Matcha-gtk-theme/releases/tag/2020-04-08)
 
-```
-abort: HTTP Error 404: Not Found
-builder for '/nix/store/hnba9816829ka9n42ylqjgacnirfl2gc-hg-archive.drv' failed with exit code 255
-cannot build derivation '/nix/store/0crv5jqipjq4a0b04g7d2rivadr4p6f0-emacs-openwith-20120531.2136.drv': 1 dependencies couldn't be built
-```
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.28, NixOS, 20.09pre218482.3320a06049f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(philipp): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/lcr3p8f33ksljpzmdk2x06m0ak95bah4-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/84710
+GitHub: https://github.com/NixOS/nixpkgs/pull/84711
+base-commit: f3cf0f074a16b7a758e399e93f79e2037f329dc4
