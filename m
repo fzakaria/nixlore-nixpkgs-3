@@ -1,39 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] librsvg: 2.48.0 -> 2.48.2
-Date: Wed, 08 Apr 2020 07:57:21 +0000
-Message-ID: <84695.patch.95abd75a5940@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] libsecret: 0.20.1 -> 0.20.2
+Date: Wed, 08 Apr 2020 07:57:22 +0000
+Message-ID: <84695.patch.34a014707249@nixpkgs.nixlore.dev>
 In-Reply-To: <84695@nixpkgs.nixlore.dev>
 References: <84695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/95abd75a5940e2e066bbe6ced2cdb9300a722607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/34a0147072498354d9ff5dfcdad74c6c2d498569
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/librsvg/default.nix | 4 ++--
+ pkgs/development/libraries/libsecret/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
-index 9767ea4fdeb5..3aef4f8e7723 100644
---- a/pkgs/development/libraries/librsvg/default.nix
-+++ b/pkgs/development/libraries/librsvg/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/development/libraries/libsecret/default.nix b/pkgs/development/libraries/libsecret/default.nix
+index a756caea8efc..8235b2e0d6b4 100644
+--- a/pkgs/development/libraries/libsecret/default.nix
++++ b/pkgs/development/libraries/libsecret/default.nix
+@@ -4,11 +4,11 @@
  
- let
-   pname = "librsvg";
--  version = "2.48.0";
-+  version = "2.48.2";
- in
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   pname = "libsecret";
+-  version = "0.20.1";
++  version = "0.20.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "19ndf9l99wcrmkwcrk20vd1ggrwgldksfz1kkj786ljcrxv8nd2a";
-+    sha256 = "1jmxd03fs8vkwycxpmx69kdfmgq52g64bhv82gmj3kjgw2h5h9i7";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ir4ynpf8b64xss1azvsi5x6697lik7hkf3z0xxa2qv2xja3xxsp";
++    sha256 = "1hzz34gmsxxf1jm1b7qin390rkwbg8sx198xdkwxqp3q6cw19sc1";
    };
  
-   outputs = [ "out" "dev" "installedTests" ];
+   postPatch = ''
