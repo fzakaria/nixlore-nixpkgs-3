@@ -1,15 +1,27 @@
-From: "ZanderBrown" <ZanderBrown@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_dia:_2017-06-22_=E2=86=92_2020-04-07?=
-Date: Wed, 08 Apr 2020 15:26:47 +0000
-Message-ID: <84555.c611024954@nixpkgs.nixlore.dev>
-In-Reply-To: <84555@nixpkgs.nixlore.dev>
-References: <84555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
+Date: Wed, 08 Apr 2020 15:54:54 +0000
+Message-ID: <84158.rc405631967@nixpkgs.nixlore.dev>
+In-Reply-To: <84158.patch.6502fffaddbc@nixpkgs.nixlore.dev>
+References: <84158@nixpkgs.nixlore.dev> <84158.patch.6502fffaddbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555#issuecomment-611024954
-X-GitHub-Login: ZanderBrown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#discussion_r405631967
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah well until we figure out the cairo issue libart_lgpl is sticking around, for libgnomeui just `--disable` it, isn't needed
+> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+> @@ -1,61 +1,81 @@
+> [...]
+>      "--with-background-end-color-stop=0x000000"
+> -    "--with-release-file=/etc/os-release"
+> -    "--without-system-root-install"
+> +
+>      "--without-rhgb-compat-link"
+> +    "--without-system-root-install"
+> +
+> +    "--enable-drm"
+
+Could you split clean ups and functional changes into a separate commit? It is hard to review otherwise.
