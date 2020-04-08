@@ -1,31 +1,82 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pjsip: enable and fix darwin build
-Date: Wed, 08 Apr 2020 20:02:37 +0000
-Message-ID: <84750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pjsip: enable and fix darwin build
+Date: Wed, 08 Apr 2020 20:02:38 +0000
+Message-ID: <84750.patch.7e23a6021d7b@nixpkgs.nixlore.dev>
+In-Reply-To: <84750@nixpkgs.nixlore.dev>
+References: <84750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84750/commits/7e23a6021d7bcab107d826e2241e268de519fcfa
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84750
-base-commit: 0510d599013c41fbc832eae1bfb6923b8b76a8ea
+ .../applications/networking/pjsip/default.nix | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 6ac2e89cf40e..7319dd4a44fa 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, openssl, libsamplerate, alsaLib }:
++{ stdenv, fetchFromGitHub, openssl, libsamplerate, alsaLib, AppKit }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pjsip";
+@@ -11,12 +11,19 @@ stdenv.mkDerivation rec {
+     sha256 = "1aklicpgwc88578k03i5d5cm5h8mfm7hmx8vfprchbmaa2p8f4z0";
+   };
+ 
+-  patches = [ ./fix-aarch64.patch ];
++  patches = [
++    ./fix-aarch64.patch
++  ];
+ 
+-  buildInputs = [ openssl libsamplerate alsaLib ];
++  buildInputs = [ openssl libsamplerate ]
++    ++ stdenv.lib.optional stdenv.isLinux alsaLib
++    ++ stdenv.lib.optional stdenv.isDarwin AppKit;
+ 
+   preConfigure = ''
+     export LD=$CC
++  '' # Fixed on master, remove with 2.11
++     + stdenv.lib.optionalString stdenv.isDarwin ''
++    NIX_CFLAGS_COMPILE+=" -framework Security"
+   '';
+ 
+   postInstall = ''
+@@ -29,11 +36,11 @@ stdenv.mkDerivation rec {
+   # We need the libgcc_s.so.1 loadable (for pthread_cancel to work)
+   dontPatchELF = true;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "A multimedia communication library written in C, implementing standard based protocols such as SIP, SDP, RTP, STUN, TURN, and ICE";
+     homepage = "https://pjsip.org/";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    maintainers = with stdenv.lib.maintainers; [olynch];
+-    platforms = with stdenv.lib.platforms; linux;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ olynch ];
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ed077889041..f07162a0e1a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25764,7 +25764,9 @@ in
+ 
+   physlock = callPackage ../misc/screensavers/physlock { };
+ 
+-  pjsip = callPackage ../applications/networking/pjsip { };
++  pjsip = callPackage ../applications/networking/pjsip {
++    inherit (darwin.apple_sdk.frameworks) AppKit;
++  };
+ 
+   pounce = callPackage ../servers/pounce { };
+ 
