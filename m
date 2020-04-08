@@ -1,40 +1,39 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] atk: 2.35.1 -> 2.36.0
-Date: Wed, 08 Apr 2020 07:57:20 +0000
-Message-ID: <84695.patch.cd00bc2ccd32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] librsvg: 2.48.0 -> 2.48.2
+Date: Wed, 08 Apr 2020 07:57:21 +0000
+Message-ID: <84695.patch.95abd75a5940@nixpkgs.nixlore.dev>
 In-Reply-To: <84695@nixpkgs.nixlore.dev>
 References: <84695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/cd00bc2ccd329744228be9ef3f979258947ccf4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/95abd75a5940e2e066bbe6ced2cdb9300a722607
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/atk/default.nix | 4 ++--
+ pkgs/development/libraries/librsvg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
-index 10009c26d828..7dfb78bd575d 100644
---- a/pkgs/development/libraries/atk/default.nix
-+++ b/pkgs/development/libraries/atk/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/libraries/librsvg/default.nix b/pkgs/development/libraries/librsvg/default.nix
+index 9767ea4fdeb5..3aef4f8e7723 100644
+--- a/pkgs/development/libraries/librsvg/default.nix
++++ b/pkgs/development/libraries/librsvg/default.nix
+@@ -4,14 +4,14 @@
  
  let
-   pname = "atk";
--  version = "2.35.1";
-+  version = "2.36.0";
+   pname = "librsvg";
+-  version = "2.48.0";
++  version = "2.48.2";
  in
- 
  stdenv.mkDerivation rec {
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "111qajn7kxwmh40drc8i6jc3hnril2rp63n207q92pl47zx614xy";
-+    sha256 = "1217cmmykjgkkim0zr1lv5j13733m4w5vipmy4ivw0ll6rz28xpv";
+-    sha256 = "19ndf9l99wcrmkwcrk20vd1ggrwgldksfz1kkj786ljcrxv8nd2a";
++    sha256 = "1jmxd03fs8vkwycxpmx69kdfmgq52g64bhv82gmj3kjgw2h5h9i7";
    };
  
-   outputs = [ "out" "dev" ];
+   outputs = [ "out" "dev" "installedTests" ];
