@@ -1,42 +1,43 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [19.09] chromium: 80.0.3987.163 -> 81.0.4044.92 (backport)
-Date: Wed, 08 Apr 2020 11:31:31 +0000
-Message-ID: <84709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] chromium: Ignore unknown warning options
+Date: Wed, 08 Apr 2020 11:31:32 +0000
+Message-ID: <84709.patch.82de063d2d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <84709@nixpkgs.nixlore.dev>
+References: <84709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84709/commits/82de063d2d1e2e362494528bf604e28e7a32ceba
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This can e.g. save around 150k lines of unnecessary log messages which
+take up around 66% of the total lines (based on a log of 80.0.3987.100):
+29527 warning: unknown warning option '-Wno-bitwise-conditional-parentheses'; did you mean '-Wno-bitwise-op-parentheses'? [-Wunknown-warning-option]
+29527 warning: unknown warning option '-Wno-builtin-assume-aligned-alignment' [-Wunknown-warning-option]
+29527 warning: unknown warning option '-Wno-deprecated-copy'; did you mean '-Wno-deprecated'? [-Wunknown-warning-option]
+29527 warning: unknown warning option '-Wno-final-dtor-non-final-class'; did you mean '-Wno-abstract-final-class'? [-Wunknown-warning-option]
+29527 warning: unknown warning option '-Wno-implicit-int-float-conversion'; did you mean '-Wno-implicit-float-conversion'? [-Wunknown-warning-option]
 
-Backport of #84671.
-
-##### Testing status
-
-| platform | attribute | status | tester |
-| --- | --- | --- | --- |
-| x86_64 | chromium | :heavy_check_mark: | @Frostman  |
-| x86_64 | nixosTests.chromium | :heavy_check_mark: | @Frostman |
-| x86_64 | google-chrome | :heavy_check_mark: | @primeos |
-| aarch64 | chromium | - | - |
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9f3914824de00943f215a996c0a056635d55ceee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84709
-base-commit: 16d0add2fd0e630f3fefa9748572a0b032f3c594
+ pkgs/applications/networking/browsers/chromium/common.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 45b2fd5223a3..661897da2e19 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -268,6 +268,11 @@ let
+       runHook postConfigure
+     '';
+ 
++    # Don't spam warnings about unknown warning options. This is useful because
++    # our Clang is always older than Chromium's and the build logs have a size
++    # of approx. 25 MB without this option (and this saves e.g. 66 %).
++    NIX_CFLAGS_COMPILE = "-Wno-unknown-warning-option";
++
+     buildPhase = let
+       # Build paralelism: on Hydra the build was frequently running into memory
+       # exhaustion, and even other users might be running into similar issues.
