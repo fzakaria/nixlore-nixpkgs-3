@@ -1,27 +1,27 @@
 From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
-Date: Wed, 08 Apr 2020 03:05:19 +0000
-Message-ID: <84122.rc405231862@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 03:11:34 +0000
+Message-ID: <84122.rc405233350@nixpkgs.nixlore.dev>
 In-Reply-To: <84122@nixpkgs.nixlore.dev>
 References: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r405231862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r405233350
 X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -365,82 +361,88 @@ rec {
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -317,58 +326,58 @@ rec {
 > [...]
-> -      # minGW. So it's easier to make gnu* the default for the MinGW, but
-> -      # hack-in MSVC for the non-MinGW case right here.
-> +      then { cpu = elemAt l 0; kernel = "windows"; abi = "cygnus"; }
-> +        # MSVC ought to be the default ABI so this case isn't needed. But then it
-> +        # becomes difficult to handle the gnu* variants for Aarch32 correctly for
-> +        # minGW. So it's easier to make gnu* the default for the MinGW, but
-> +        # hack-in MSVC for the non-MinGW case right here.
->        else if elemAt l 1 == "windows"
+>      let
+>        # Add in the default value for this option, if any.
+>        defs' =
+> -          (optional (opt ? default)
+> -            { file = head opt.declarations; value = mkOptionDefault opt.default; }) ++ defs;
+> +        (optional (opt ? default)
+> +        { file = head opt.declarations; value = mkOptionDefault opt.default; }
+> +        ) ++ defs;
 
-Comment should aligned with the `if ... then ... else` token
+the attribute set should be indented to distinct between the function name and function arguments. the last `)` is already fixed in the latest `nixpkgs-fmt` commit.
