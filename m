@@ -1,38 +1,36 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/47] geocode-glib: 3.26.1 -> 3.26.2
-Date: Wed, 08 Apr 2020 07:51:43 +0000
-Message-ID: <84694.patch.a17a64d79138@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/47] gtksourceview4: 4.4.0 -> 4.6.0
+Date: Wed, 08 Apr 2020 07:51:44 +0000
+Message-ID: <84694.patch.a215f184f9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <84694@nixpkgs.nixlore.dev>
 References: <84694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/a17a64d7913871d921d451cec5c25c5722e3cf31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/a215f184f9c800810c589a22ea4beaa55079873c
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geocode-glib/default.nix | 4 ++--
+ pkgs/development/libraries/gtksourceview/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/geocode-glib/default.nix b/pkgs/development/libraries/geocode-glib/default.nix
-index c1d0d7e8a4f1..89c00308dd74 100644
---- a/pkgs/development/libraries/geocode-glib/default.nix
-+++ b/pkgs/development/libraries/geocode-glib/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index d3a7d849062e..57ba5a26685c 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "geocode-glib";
--  version = "3.26.1";
-+  version = "3.26.2";
- 
-   outputs = [ "out" "dev" "devdoc" "installedTests" ];
+   pname = "gtksourceview";
+-  version = "4.4.0";
++  version = "4.6.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/geocode-glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "076ydfpyc4n5c9dbqmf26i4pilfi5jpw6cjcgrbgrjbndavnmajv";
-+    sha256 = "1l8g0f13xgkrk335afr9w8k46mziwb2jnyhl07jccl5yl37q9zh1";
+     url = "mirror://gnome/sources/gtksourceview/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "16k8kqw9w775f1ijsk898hp210an5mv4yfyrmik9m8khxx593nwx";
++    sha256 = "11csdnb5xj1gkn1shynp3jdsfhhi7ks3apgmavfan0p6n85f64sc";
    };
  
-   nativeBuildInputs = [ meson ninja pkgconfig gettext gtk-doc docbook_xsl gobject-introspection ];
+   propagatedBuildInputs = [
