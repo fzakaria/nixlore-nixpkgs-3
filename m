@@ -1,45 +1,47 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] ocamlPackages.mirage-device: init at 2.0.0
-Date: Wed, 08 Apr 2020 06:48:26 +0000
-Message-ID: <84691.patch.96f117019b1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] ocamlPackages.mirage-flow: init at 2.0.1
+Date: Wed, 08 Apr 2020 06:48:27 +0000
+Message-ID: <84691.patch.ad03b7c4f242@nixpkgs.nixlore.dev>
 In-Reply-To: <84691@nixpkgs.nixlore.dev>
 References: <84691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/96f117019b1bc915dc1042fdeacba36ebb96d05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/ad03b7c4f24262bebe7e2ba9f1c6761cc796496b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-device/default.nix   | 22 +++++++++++++++++++
+ .../ocaml-modules/mirage-flow/default.nix     | 24 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-device/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-flow/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-device/default.nix b/pkgs/development/ocaml-modules/mirage-device/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-flow/default.nix b/pkgs/development/ocaml-modules/mirage-flow/default.nix
 new file mode 100644
-index 000000000000..d86d133dedb6
+index 000000000000..25bb5e0f32d4
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-device/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildDunePackage, fetchurl, fmt, ocaml_lwt }:
++++ b/pkgs/development/ocaml-modules/mirage-flow/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildDunePackage, fetchurl, cstruct, fmt, ocaml_lwt }:
 +
 +buildDunePackage rec {
-+  pname = "mirage-device";
-+  version = "2.0.0";
++  pname = "mirage-flow";
++  version = "2.0.1";
++
++  minimumOCamlVersion = "4.05";
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/mirage-device/releases/download/v${version}/mirage-device-v${version}.tbz";
-+    sha256 = "18alxyi6wlxqvb4lajjlbdfkgcajsmklxi9xqmpcz07j51knqa04";
++    url = "https://github.com/mirage/mirage-flow/releases/download/v${version}/mirage-flow-v${version}.tbz";
++    sha256 = "13v05x34six0z6bc2is8qhvbxk4knxh80ardi5x4rl738vlq3mn9";
 +  };
 +
-+  propagatedBuildInputs = [ fmt ocaml_lwt ];
++  propagatedBuildInputs = [ cstruct fmt ocaml_lwt ];
 +
 +  meta = {
-+    description = "Abstract devices for MirageOS";
-+    homepage = "https://github.com/mirage/mirage-device";
++    description = "Flow implementations and combinators for MirageOS";
++    homepage = "https://github.com/mirage/mirage-flow";
 +    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.vbgl ];
 +  };
@@ -47,14 +49,14 @@ index 000000000000..d86d133dedb6
 +
 +
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8669b2c7f20c..377a8965aa43 100644
+index 377a8965aa43..1baba178d3dd 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -536,6 +536,8 @@ let
+@@ -538,6 +538,8 @@ let
  
-     mirage-clock = callPackage ../development/ocaml-modules/mirage-clock { };
+     mirage-device = callPackage ../development/ocaml-modules/mirage-device { };
  
-+    mirage-device = callPackage ../development/ocaml-modules/mirage-device { };
++    mirage-flow = callPackage ../development/ocaml-modules/mirage-flow { };
 +
      mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
  
