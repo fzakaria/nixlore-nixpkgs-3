@@ -1,23 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] lib: introduce binPath
-Date: Sat, 28 Mar 2020 10:08:32 +0000
-Message-ID: <67392.c605423741@nixpkgs.nixlore.dev>
-In-Reply-To: <67392@nixpkgs.nixlore.dev>
-References: <67392@nixpkgs.nixlore.dev>
+Subject: Re: cache.nixos.org download speed is unacceptable in China after switch to fastly
+Date: Wed, 08 Apr 2020 07:29:23 +0000
+Message-ID: <67082.c610798563@nixpkgs.nixlore.dev>
+In-Reply-To: <67082@nixpkgs.nixlore.dev>
+References: <67082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67392#issuecomment-605423741
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67082#issuecomment-610798563
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flakes are introducing a similar idea so maybe it's worth resurrecting this.
-
-```nix
-{ drv, name ? drv.pname or drv.name, exePath ? "/bin/${name}" }:
-{
-   type = "app";
-   program = "${drv}${exePath}";
-}
-```
+@yuchangyuan Can you tell us what IPs are viable?
