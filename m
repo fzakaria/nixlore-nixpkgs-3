@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.acpi-call: switch to nix-community fork
-Date: Wed, 08 Apr 2020 09:39:37 +0000
-Message-ID: <84597.rc405393465@nixpkgs.nixlore.dev>
-In-Reply-To: <84597.rc405094440@nixpkgs.nixlore.dev>
-References: <84597@nixpkgs.nixlore.dev> <84597.rc405094440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx-sso: 0.24.0 -> 0.24.1
+Date: Wed, 08 Apr 2020 09:40:07 +0000
+Message-ID: <84699.r389813169@nixpkgs.nixlore.dev>
+In-Reply-To: <84699@nixpkgs.nixlore.dev>
+References: <84699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84597#discussion_r405393465
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84699#pullrequestreview-389813169
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/acpi-call/default.nix b/pkgs/os-specific/linux/acpi-call/default.nix
-> @@ -1,43 +1,31 @@
-> [...]
-> +  name = "acpi-call-2020-04-07-${kernel.version}";
->  
-> -  src = fetchgit {
-> -    url = "git://github.com/mkottman/acpi_call.git";
-> -    rev = "ac67445bc75ec4fcf46ceb195fb84d74ad350d51";
-> -    sha256 = "0jl19irz9x9pxab2qp4z8c3jijv2m30zhmnzi6ygbrisqqlg4c75";
-> +  src = fetchFromGitHub {
-> +    owner = "Mic92";
+Approved.
 
-Good catch. Let me fix it!
+Reviewed-by: delroth <delroth@users.noreply.github.com>
