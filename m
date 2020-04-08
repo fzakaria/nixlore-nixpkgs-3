@@ -1,38 +1,30 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.18.9.2578 -> 1.19.1.2630
-Date: Wed, 08 Apr 2020 19:28:27 +0000
-Message-ID: <84747.patch.d9b010cdbb49@nixpkgs.nixlore.dev>
-In-Reply-To: <84747@nixpkgs.nixlore.dev>
-References: <84747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwallet-pam: just provide plugin path for qtbase
+Date: Wed, 08 Apr 2020 19:51:05 +0000
+Message-ID: <84689.c611159092@nixpkgs.nixlore.dev>
+In-Reply-To: <84689@nixpkgs.nixlore.dev>
+References: <84689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84747/commits/d9b010cdbb490e03a7f7aac9f20f71e5b885784d
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84689#issuecomment-611159092
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The build fails for me:
+> 
+> ```
+> Builder called die: makeWrapper doesn't understand the arg QT_PLUGIN_PATH
+> Backtrace:
+> 105 makeWrapper /nix/store/akb1l64z5f8w0k473zzwyvc5y6jlaqks-hook/nix-support/setup-hook
+> 145 wrapProgram /nix/store/akb1l64z5f8w0k473zzwyvc5y6jlaqks-hook/nix-support/setup-hook
+> 81 _callImplicitHook /nix/store/izwfky32fcnz4gg9vj6yl35x0x4x2g4v-stdenv-linux/setup
+> 98 _eval /nix/store/izwfky32fcnz4gg9vj6yl35x0x4x2g4v-stdenv-linux/setup
+> 41 runHook /nix/store/izwfky32fcnz4gg9vj6yl35x0x4x2g4v-stdenv-linux/setup
+> 1189 fixupPhase /nix/store/izwfky32fcnz4gg9vj6yl35x0x4x2g4v-stdenv-linux/setup
+> 1299 genericBuild /nix/store/izwfky32fcnz4gg9vj6yl35x0x4x2g4v-stdenv-linux/setup
+> 2 main /nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh
+> ```
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index cf1c16c5de5b..0b259f9c7535 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -8,13 +8,13 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.18.9.2578-513b381af";
-+  version = "1.19.1.2630-72c16a276";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
--    sha256 = "00g4xgsmxr0ic1amgnm2jrnqf488w05i538j0nh06dd78yszzjn6";
-+    sha256 = "0mjw7qx94p5avvzmbz5rkxdmvddn48s1l84d91lnvwvcdc7smj58";
-   };
- 
-   outputs = [ "out" "basedb" ];
+Updated with a fix for this - I was just passing in wrong args to wrapProgram.
