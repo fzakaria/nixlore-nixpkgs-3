@@ -1,60 +1,59 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] ocamlPackages.randomconv: init at 0.1.3
-Date: Wed, 08 Apr 2020 06:48:24 +0000
-Message-ID: <84691.patch.cf0427993906@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] ocamlPackages.mirage-clock: init at 3.0.1
+Date: Wed, 08 Apr 2020 06:48:25 +0000
+Message-ID: <84691.patch.ca9e3d2662cd@nixpkgs.nixlore.dev>
 In-Reply-To: <84691@nixpkgs.nixlore.dev>
 References: <84691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/cf0427993906a6fda1330ed6eb60de0d22e031f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/ca9e3d2662cde1225e4cf8be9cbdf8ca2e04aced
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/randomconv/default.nix      | 21 +++++++++++++++++++
+ .../ocaml-modules/mirage-clock/default.nix    | 20 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/randomconv/default.nix
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-clock/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/randomconv/default.nix b/pkgs/development/ocaml-modules/randomconv/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-clock/default.nix b/pkgs/development/ocaml-modules/mirage-clock/default.nix
 new file mode 100644
-index 000000000000..7abb153b9be3
+index 000000000000..c5f0b1fc93c1
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/randomconv/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildDunePackage, fetchurl, cstruct }:
++++ b/pkgs/development/ocaml-modules/mirage-clock/default.nix
+@@ -0,0 +1,20 @@
++{ lib, buildDunePackage, fetchurl }:
 +
 +buildDunePackage rec {
-+  pname = "randomconv";
-+  version = "0.1.3";
++  pname = "mirage-clock";
++  version = "3.0.1";
 +
 +  src = fetchurl {
-+    url = "https://github.com/hannesm/randomconv/releases/download/v${version}/randomconv-v${version}.tbz";
-+    sha256 = "1iv3r0s5kqxs893b0d55f0r62k777haiahfkkvvfbqwgqsm6la4v";
++    url = "https://github.com/mirage/mirage-clock/releases/download/v${version}/mirage-clock-v${version}.tbz";
++    sha256 = "12m2dph69r843clrbcgfjj2gcxmq2kdb7g5d91kfj16g13b0vsa3";
 +  };
 +
-+  propagatedBuildInputs = [ cstruct ];
-+
 +  meta = {
-+    homepage = "https://github.com/hannesm/randomconv";
-+    description = "Convert from random bytes to random native numbers";
++    description = "Libraries and module types for portable clocks";
++    homepage = "https://github.com/mirage/mirage-clock";
 +    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.vbgl ];
 +  };
-+
 +}
++
++
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f3c7f4654f2e..e513b8619e48 100644
+index e513b8619e48..8669b2c7f20c 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -829,6 +829,8 @@ let
+@@ -534,6 +534,8 @@ let
  
-     qtest = callPackage ../development/ocaml-modules/qtest { };
+     minisat = callPackage ../development/ocaml-modules/minisat { };
  
-+    randomconv = callPackage ../development/ocaml-modules/randomconv { };
++    mirage-clock = callPackage ../development/ocaml-modules/mirage-clock { };
 +
-     re = callPackage ../development/ocaml-modules/re { };
+     mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
  
-     react = callPackage ../development/ocaml-modules/react { };
+     mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
