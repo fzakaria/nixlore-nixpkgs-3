@@ -1,34 +1,32 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manual/rl-2009.xml: Fix literal closing tag
-Date: Wed, 08 Apr 2020 16:18:26 +0000
-Message-ID: <84733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manual/rl-2009.xml: Fix literal closing tag
+Date: Wed, 08 Apr 2020 16:18:27 +0000
+Message-ID: <84733.patch.beae5a9caf03@nixpkgs.nixlore.dev>
+In-Reply-To: <84733@nixpkgs.nixlore.dev>
+References: <84733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84733/commits/beae5a9caf03fa7c3c0a5bedc8edd392d5349fa3
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Building the manual fails due to non-closed tag, introduced in d0dd8e6cca3f4663373451b8f779cfd58a801107
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 Cc: @flokli
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84733
-base-commit: b955b22b2222fedc9133b992ce4f70863e1edebf
+ nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index f875cef1cc34..cf7946ffb807 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -218,7 +218,7 @@ environment.systemPackages = [
+     <para>
+      The <package>notmuch</package> package move its emacs-related binaries and
+      emacs lisp files to a separate output. They're not part
+-     of the default <literal>out<literal> output anymore - if you relied on the
++     of the default <literal>out</literal> output anymore - if you relied on the
+      <literal>notmuch-emacs-mua</literal> binary or the emacs lisp files, access them via
+      the <literal>notmuch.emacs</literal> output.
+     </para>
