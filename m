@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediainfo: 19.09 -> 20.03
-Date: Wed, 08 Apr 2020 02:21:42 +0000
-Message-ID: <84411.r389611406@nixpkgs.nixlore.dev>
-In-Reply-To: <84411@nixpkgs.nixlore.dev>
-References: <84411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
+Date: Wed, 08 Apr 2020 02:26:05 +0000
+Message-ID: <84122.rc405221975@nixpkgs.nixlore.dev>
+In-Reply-To: <84122@nixpkgs.nixlore.dev>
+References: <84122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84411#pullrequestreview-389611406
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r405221975
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -3,18 +3,16 @@ pkgs: with pkgs.lib;
+> [...]
+>  
+>    # Escape a path according to the systemd rules, e.g. /dev/xyzzy
+>    # becomes dev-xyzzy.  FIXME: slow.
+>    escapeSystemdPath = s:
+> -   replaceChars ["/" "-" " "] ["-" "\\x2d" "\\x20"]
+> -   (removePrefix "/" s);
+> +    replaceChars [ "/" "-" " " ] [ "-" "\\x2d" "\\x20" ]
+> +      (removePrefix "/" s);
 
-LGTM
-
-Result of nixpkgs-review pr 84411 [1](https://github.com/Mic92/nixpkgs-review)  14 packages built:
-- libmediainfo  - lidarr  - mediainfo  - mediainfo-gui  - megacmd  - megasync  - python27Packages.pymediainfo  - python37Packages.pymediainfo  - python38Packages.pymediainfo  - radarr  - rapid-photo-downloader  - sonarr  - ultrastar-manager  - ums
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+even though the developer put `removePrefix` align with function, this got indented. I somehowe agree to distinct between the function and function argument.
