@@ -1,30 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_testing_bcachefs.fwts-efi-runtime: remove failing patch
-Date: Wed, 08 Apr 2020 02:35:41 +0000
-Message-ID: <84687.patch.09d38115bf9e@nixpkgs.nixlore.dev>
-In-Reply-To: <84687@nixpkgs.nixlore.dev>
-References: <84687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamspeak_server: 3.11.0 -> 3.12.1
+Date: Wed, 08 Apr 2020 02:37:21 +0000
+Message-ID: <84650.r389615878@nixpkgs.nixlore.dev>
+In-Reply-To: <84650@nixpkgs.nixlore.dev>
+References: <84650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84687/commits/09d38115bf9ea72c0fab2dd7f4cbc7740085d8ea
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84650#pullrequestreview-389615878
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e318a23f719d..ea9de2f8a0aa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16681,7 +16681,6 @@ in
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
--        kernelPatches.modinst_arg_list_too_long
-       ];
-   };
- 
+LGTM
+
+It builds!
+
+Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
