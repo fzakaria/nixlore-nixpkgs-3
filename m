@@ -1,15 +1,15 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: yuzu
-Date: Thu, 02 Apr 2020 15:52:58 +0000
-Message-ID: <58176.c607930895@nixpkgs.nixlore.dev>
-In-Reply-To: <58176@nixpkgs.nixlore.dev>
-References: <58176@nixpkgs.nixlore.dev>
+Subject: Re: Can't execute Meshroom
+Date: Wed, 08 Apr 2020 01:52:02 +0000
+Message-ID: <58389.c610706915@nixpkgs.nixlore.dev>
+In-Reply-To: <58389@nixpkgs.nixlore.dev>
+References: <58389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58176#issuecomment-607930895
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/58389#issuecomment-610706915
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packaged yuzu-mainline in #84117
+Did this get any farther?
