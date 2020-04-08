@@ -1,31 +1,51 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cheat: 3.8.0 -> 3.9.0
-Date: Wed, 08 Apr 2020 09:12:17 +0000
-Message-ID: <84701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cheat: 3.8.0 -> 3.9.0
+Date: Wed, 08 Apr 2020 09:12:18 +0000
+Message-ID: <84701.patch.9902849e660e@nixpkgs.nixlore.dev>
+In-Reply-To: <84701@nixpkgs.nixlore.dev>
+References: <84701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84701/commits/9902849e660e0715e10e1c0cd859a1a328a5a64b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84701
-base-commit: e71c0d80a16b13110c5884d2976a8f4245177b17
+ pkgs/applications/misc/cheat/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/cheat/default.nix b/pkgs/applications/misc/cheat/default.nix
+index ffe2759a5e76..b4765c0aae32 100644
+--- a/pkgs/applications/misc/cheat/default.nix
++++ b/pkgs/applications/misc/cheat/default.nix
+@@ -1,18 +1,25 @@
+-{ stdenv, fetchFromGitHub, buildGoModule }:
++{ stdenv, fetchFromGitHub
++, buildGoModule, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "cheat";
+-  version = "3.8.0";
++  version = "3.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cheat";
+     repo = "cheat";
+     rev = version;
+-    sha256 = "062dlc54x9qwb3hsxp20h94dpwsa1nzpjln9cqmvwjhvp434l97r";
++    sha256 = "0jbqflkcfdrinx1lk45klm8ml0n4cgp43nzls1376cd3hfayby1y";
+   };
+ 
+   subPackages = [ "cmd/cheat" ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion scripts/cheat.{bash,fish,zsh}
++  '';
++
+   modSha256 = "1is19qca5wgzya332rmpk862nnivxzgxchkllv629f5fwwdvdgmg";
+ 
+   meta = with stdenv.lib; {
