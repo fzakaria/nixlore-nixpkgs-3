@@ -1,38 +1,24 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha: 2020-04-03 -> 2020-04-08
-Date: Wed, 08 Apr 2020 12:04:50 +0000
-Message-ID: <84711.patch.bc18fd290fa7@nixpkgs.nixlore.dev>
-In-Reply-To: <84711@nixpkgs.nixlore.dev>
-References: <84711@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Update Haskell package set to LTS 15.7 (plus other fixes)
+Date: Wed, 08 Apr 2020 12:13:19 +0000
+Message-ID: <84712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84711/commits/bc18fd290fa7a31d6c05a98094905dd55c8c0e76
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84712
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-04-10 [20:00 CET](http://www.thetimezoneconverter.com/?t=20:00&tz=Berlin). You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index 75d31acb83fb..d45c759f8808 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha";
--  version = "2020-04-03";
-+  version = "2020-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "0arnc12zsbypv550dv5j22z4hkc58yncxqhc03xcmxjw1h8lzrwv";
-+    sha256 = "0gmdscw9gv19k80ciai6zziih2nccr5snz5na48gr4k5rhq9mzqx";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
+## TODO
+
+- [ ] Split-out a minimal `nix` docker image: https://github.com/NixOS/docker/pull/13
+- [ ] Run `krank` on our override files and collect a TODO list of possibly outdated items.
+- [ ] Update `all-cabal-hashes` reference.
+- [ ] Merge r-updates, too, if there's time: https://github.com/NixOS/nixpkgs/pull/81307
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84712
+base-commit: 145074047012801910307c10a3caab8a5afeef32
