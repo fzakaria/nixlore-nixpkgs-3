@@ -1,67 +1,60 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] ocamlPackages.dns: init at 4.4.1
-Date: Wed, 08 Apr 2020 06:48:23 +0000
-Message-ID: <84691.patch.5b9ec5da9bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] ocamlPackages.randomconv: init at 0.1.3
+Date: Wed, 08 Apr 2020 06:48:24 +0000
+Message-ID: <84691.patch.cf0427993906@nixpkgs.nixlore.dev>
 In-Reply-To: <84691@nixpkgs.nixlore.dev>
 References: <84691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/5b9ec5da9bcd6207fd2989a4dc8cf961fa6c7c7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84691/commits/cf0427993906a6fda1330ed6eb60de0d22e031f6
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/dns/default.nix | 28 +++++++++++++++++++
+ .../ocaml-modules/randomconv/default.nix      | 21 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/dns/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/randomconv/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/dns/default.nix b/pkgs/development/ocaml-modules/dns/default.nix
+diff --git a/pkgs/development/ocaml-modules/randomconv/default.nix b/pkgs/development/ocaml-modules/randomconv/default.nix
 new file mode 100644
-index 000000000000..e2aac3367bfa
+index 000000000000..7abb153b9be3
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/dns/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildDunePackage, fetchurl, alcotest
-+, cstruct, domain-name, duration, gmap, ipaddr, logs, lru, metrics, ptime, rresult
-+}:
++++ b/pkgs/development/ocaml-modules/randomconv/default.nix
+@@ -0,0 +1,21 @@
++{ lib, buildDunePackage, fetchurl, cstruct }:
 +
 +buildDunePackage rec {
-+  pname = "dns";
-+  version = "4.4.1";
-+
-+  minimumOCamlVersion = "4.07";
++  pname = "randomconv";
++  version = "0.1.3";
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/ocaml-dns/releases/download/v${version}/dns-v${version}.tbz";
-+    sha256 = "18c09jf0kicv2xz40n367y774rg8qs07rr1vdk8bx8f7hnaa9cn8";
++    url = "https://github.com/hannesm/randomconv/releases/download/v${version}/randomconv-v${version}.tbz";
++    sha256 = "1iv3r0s5kqxs893b0d55f0r62k777haiahfkkvvfbqwgqsm6la4v";
 +  };
 +
-+  propagatedBuildInputs = [ cstruct domain-name duration gmap ipaddr logs lru metrics ptime rresult ];
-+
-+  doCheck = true;
-+  checkInputs = lib.optional doCheck alcotest;
++  propagatedBuildInputs = [ cstruct ];
 +
 +  meta = {
-+    description = "An Domain Name System (DNS) library";
-+    homepage = "https://github.com/mirage/ocaml-dns";
-+    license = lib.licenses.bsd2;
++    homepage = "https://github.com/hannesm/randomconv";
++    description = "Convert from random bytes to random native numbers";
++    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.vbgl ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a4b6889ac901..f3c7f4654f2e 100644
+index f3c7f4654f2e..e513b8619e48 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -214,6 +214,8 @@ let
+@@ -829,6 +829,8 @@ let
  
-     dispatch =  callPackage ../development/ocaml-modules/dispatch { };
+     qtest = callPackage ../development/ocaml-modules/qtest { };
  
-+    dns =  callPackage ../development/ocaml-modules/dns { };
++    randomconv = callPackage ../development/ocaml-modules/randomconv { };
 +
-     dolmen =  callPackage ../development/ocaml-modules/dolmen { };
+     re = callPackage ../development/ocaml-modules/re { };
  
-     dolog = callPackage ../development/ocaml-modules/dolog { };
+     react = callPackage ../development/ocaml-modules/react { };
