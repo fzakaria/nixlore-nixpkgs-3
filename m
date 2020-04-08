@@ -1,29 +1,15 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: librsvg broken on darwin
-Date: Wed, 08 Apr 2020 05:19:21 +0000
-Message-ID: <84690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 80.0.3987.163 -> 81.0.4044.92
+Date: Wed, 08 Apr 2020 05:47:10 +0000
+Message-ID: <84671.c610764067@nixpkgs.nixlore.dev>
+In-Reply-To: <84671@nixpkgs.nixlore.dev>
+References: <84671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84690
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84671#issuecomment-610764067
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The latest channel update to `nixos-unstable` seems to have broken `librsvg` on darwin.
-
-See my build output here:
-https://github.com/kylesferrazza/nix/runs/569661756?check_suite_focus=true#step:5:643
-
-Hydra job:
-https://hydra.nixos.org/job/nixpkgs/trunk/librsvg.x86_64-darwin
-
-Maintainer information:
-```yaml
-attribute:
-- librsvg
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84690
+LGTM on aarch64, briefly tested browsing and youtube.
