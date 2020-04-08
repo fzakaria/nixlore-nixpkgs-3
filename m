@@ -1,39 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vocal: add missing glib-networking
-Date: Wed, 08 Apr 2020 15:37:25 +0000
-Message-ID: <84728.patch.cbf0e0518db6@nixpkgs.nixlore.dev>
-In-Reply-To: <84728@nixpkgs.nixlore.dev>
-References: <84728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep-all: 0.9.3 -> 0.9.5
+Date: Wed, 08 Apr 2020 15:41:04 +0000
+Message-ID: <84714.r390096574@nixpkgs.nixlore.dev>
+In-Reply-To: <84714@nixpkgs.nixlore.dev>
+References: <84714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84728/commits/cbf0e0518db6ef0d9aeaca1573bb7c37415f9398
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84714#pullrequestreview-390096574
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise https is disabled
----
- pkgs/applications/audio/vocal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/audio/vocal/default.nix b/pkgs/applications/audio/vocal/default.nix
-index c928962c983c..8b94450f8bda 100644
---- a/pkgs/applications/audio/vocal/default.nix
-+++ b/pkgs/applications/audio/vocal/default.nix
-@@ -7,6 +7,7 @@
- , pantheon
- , gtk3
- , glib
-+, glib-networking
- , libxml2
- , webkitgtk
- , clutter-gtk
-@@ -56,6 +57,7 @@ stdenv.mkDerivation rec {
-     pantheon.granite
-     sqlite
-     webkitgtk
-+    glib-networking
-   ];
- 
-   passthru = {
+- [x] build on NixOS unstable:
+```
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/phoenix/.cache/nixpkgs-review/pr-84714/build.nix
+[4 built, 60 copied (3427.9 MiB), 507.7 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/84714
+1 package built:
+ripgrep-all
+```
+- [x] grepped through a rather large PDF file, works fine.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
