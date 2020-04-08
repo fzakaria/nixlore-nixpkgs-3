@@ -1,84 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/47] gnome3.gnome-color-manager: format with nixpkgs-fmt
-Date: Wed, 08 Apr 2020 07:51:50 +0000
-Message-ID: <84694.patch.d11fa281ede1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_44/47]_python3.pkgs.pyatspi:_2.34.0_=E2=86=92_2.36.0?=
+Date: Wed, 08 Apr 2020 07:51:51 +0000
+Message-ID: <84694.patch.a5c5a74c96b3@nixpkgs.nixlore.dev>
 In-Reply-To: <84694@nixpkgs.nixlore.dev>
 References: <84694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/d11fa281ede133c185d7542a73bca84f49babb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/a5c5a74c96b3407749527b72684bb6c0f6f3540b
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://ftp.gnome.org/pub/GNOME/sources/pyatspi/2.36/pyatspi-2.36.0.news
 ---
- .../core/gnome-color-manager/default.nix      | 47 ++++++++++++++++---
- 1 file changed, 40 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyatspi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome-3/core/gnome-color-manager/default.nix
-index 200d038d0fbf..341fd13bfa73 100644
---- a/pkgs/desktops/gnome-3/core/gnome-color-manager/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-color-manager/default.nix
-@@ -1,21 +1,54 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, gettext, itstool, desktop-file-utils, gnome3, glib, gtk3, libexif, libtiff, colord, colord-gtk, libcanberra-gtk3, lcms2, vte, exiv2 }:
-+{ stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkgconfig
-+, gettext
-+, itstool
-+, desktop-file-utils
-+, gnome3
-+, glib
-+, gtk3
-+, libexif
-+, libtiff
-+, colord
-+, colord-gtk
-+, libcanberra-gtk3
-+, lcms2
-+, vte
-+, exiv2
-+}:
+diff --git a/pkgs/development/python-modules/pyatspi/default.nix b/pkgs/development/python-modules/pyatspi/default.nix
+index 3f427e340022..8e6678a42b96 100644
+--- a/pkgs/development/python-modules/pyatspi/default.nix
++++ b/pkgs/development/python-modules/pyatspi/default.nix
+@@ -2,12 +2,12 @@
  
--let
-+stdenv.mkDerivation rec {
-   pname = "gnome-color-manager";
-   version = "3.32.0";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
+ buildPythonPackage rec {
+   pname = "pyatspi";
+-  version = "2.34.0";
++  version = "2.36.0";
+   format = "other";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "1vpxa2zjz3lkq9ldjg0fl65db9s6b4kcs8nyaqfz3jygma7ifg3w";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0j3f75j0zd6ca8msg7yr19qsfirqkn9fk8pqbjnlhqrpri455g4p";
++    sha256 = "UTbBv5GeEB1OyQGiduhupg5Ygaj/d2PjVvGYQOX/4d0=";
    };
  
-   nativeBuildInputs = [
--    meson ninja pkgconfig gettext itstool desktop-file-utils
-+    meson
-+    ninja
-+    pkgconfig
-+    gettext
-+    itstool
-+    desktop-file-utils
-   ];
- 
--  buildInputs = [ glib gtk3 libexif libtiff colord colord-gtk libcanberra-gtk3 lcms2 vte exiv2 ];
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libexif
-+    libtiff
-+    colord
-+    colord-gtk
-+    libcanberra-gtk3
-+    lcms2
-+    vte
-+    exiv2
-+  ];
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
+   nativeBuildInputs = [ pkgconfig ];
