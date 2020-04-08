@@ -1,37 +1,90 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] gn: 20190403 -> 2020-03-09 (backport)
-Date: Wed, 08 Apr 2020 12:27:52 +0000
-Message-ID: <84713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gn: 20190403 -> 2020-03-09
+Date: Wed, 08 Apr 2020 12:27:53 +0000
+Message-ID: <84713.patch.4424442dc886@nixpkgs.nixlore.dev>
+In-Reply-To: <84713@nixpkgs.nixlore.dev>
+References: <84713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84713/commits/4424442dc886986e956d10dfa763657186900b17
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This updates gn to the required version for chromiumDev (the recommended
+version for the stable release of Chromium isn't sufficient [0]).
 
-Backport of #83290, required for Chromium M83 (see https://github.com/NixOS/nixpkgs/pull/83290#issuecomment-609893430).
+[0]: The Chromium build fails during the configuration phase:
+ERROR at //mojo/public/tools/bindings/mojom.gni:393:16: Undefined identifier
+               "cpp_typemaps",
+               ^-------------
 
-~~I could repeat the testing of #83290 for `20.03`.~~ -> Done
-
-~~**Edit:** Please also note that the build of `chromiumDev` should still fail as `staging-20.03` doesn't contain 224a5e5b05a5521bd6d061009cb18122e138fbae and 3cfa78fe304a59d3f7ced2638b83e2e602059448.~~
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a1b4bfe34f8ed53b6e19dd6e7a70b7326e3e4646)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84713
-base-commit: a1119e22395fb8971648df9acc090bcccca2de64
+ .../tools/build-managers/gn/default.nix       | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
+index d8557bfcbc27..599e10af1a9a 100644
+--- a/pkgs/development/tools/build-managers/gn/default.nix
++++ b/pkgs/development/tools/build-managers/gn/default.nix
+@@ -1,31 +1,37 @@
+ { stdenv, lib, fetchgit, darwin, writeText
+-, git, ninja, python3 }:
++, ninja, python3
++}:
+ 
+ let
+-  rev = "64b846c96daeb3eaf08e26d8a84d8451c6cb712b";
+-  sha256 = "1v2kzsshhxn0ck6gd5w16gi2m3higwd9vkyylmsczxfxnw8skgpy";
++  # Note: Please use the recommended version for Chromium, e.g.:
++  # https://git.archlinux.org/svntogit/packages.git/tree/trunk/chromium-gn-version.sh?h=packages/gn
++  rev = "fd3d768bcfd44a8d9639fe278581bd9851d0ce3a";
++  revNum = "1718"; # git describe HEAD --match initial-commit | cut -d- -f3
++  version = "2020-03-09";
++  sha256 = "1asc14y8by7qcn10vbk467hvx93s30pif8r0brissl0sihsaqazr";
+ 
+-  shortRev = builtins.substring 0 7 rev;
++  revShort = builtins.substring 0 7 rev;
+   lastCommitPosition = writeText "last_commit_position.h" ''
+     #ifndef OUT_LAST_COMMIT_POSITION_H_
+     #define OUT_LAST_COMMIT_POSITION_H_
+ 
+-    #define LAST_COMMIT_POSITION "(${shortRev})"
++    #define LAST_COMMIT_POSITION_NUM ${revNum}
++    #define LAST_COMMIT_POSITION "${revNum} (${revShort})"
+ 
+     #endif  // OUT_LAST_COMMIT_POSITION_H_
+   '';
+ 
+-in
+-stdenv.mkDerivation {
+-  pname = "gn";
+-  version = "20190403";
++in stdenv.mkDerivation {
++  pname = "gn-unstable";
++  inherit version;
+ 
+   src = fetchgit {
++    # Note: The TAR-Archives (+archive/${rev}.tar.gz) are not deterministic!
+     url = "https://gn.googlesource.com/gn";
+     inherit rev sha256;
+   };
+ 
+-  nativeBuildInputs = [ ninja python3 git ];
++  nativeBuildInputs = [ ninja python3 ];
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin; with apple_sdk.frameworks; [
+     libobjc
+     cctools
+@@ -49,8 +55,8 @@ stdenv.mkDerivation {
+   setupHook = ./setup-hook.sh;
+ 
+   meta = with lib; {
+-    description = "A meta-build system that generates NinjaBuild files";
+-    homepage = https://gn.googlesource.com/gn;
++    description = "A meta-build system that generates build files for Ninja";
++    homepage = "https://gn.googlesource.com/gn";
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ stesie matthewbauer ];
