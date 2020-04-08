@@ -1,23 +1,17 @@
-From: "LutzCle" <LutzCle@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Wed, 08 Apr 2020 07:03:29 +0000
-Message-ID: <82920.c610788452@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 07:07:21 +0000
+Message-ID: <82920.c610789890@nixpkgs.nixlore.dev>
 In-Reply-To: <82920@nixpkgs.nixlore.dev>
 References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-610788452
-X-GitHub-Login: LutzCle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-610789890
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@betaboon @ArdaXi I tried to replicate your configuration. It works fine up until Jitsi requests the meeting host to log in. However, the login hangs indefinitely.
+@LutzCle Assuming you have `authentication = "internal_plain"` in `services.prosody.virtualHosts.<hostName>.extraConfig`, you _should_ be able to run `prosodyctl register <username> ${services.prosody.virtualHosts.<hostName>.domain} <password>`. Note that this config _has_ to be applied before the command can be run.
 
-I noticed that I cannot create users for my domain (let's use `jitsi-meet.example.com` for demonstration) with the command:
-```
-prosodyctl register <username> jitsi-meet.example.com <password>
-```
-This command fails with `Error: Account creation/modification not supported.`. Instead, I was able to create accounts with the subdomain `auth.jitsi-meet.example.com`.
-
-Is that the expected way to create accounts, or am I missing something?
+That error usually occurs when the Prosody host is _not_ set up with `authentication = "internal_plain"` yet.
