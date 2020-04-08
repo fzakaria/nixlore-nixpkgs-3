@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jjwatt" <jjwatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.3.4 -> 1.4.0
-Date: Wed, 08 Apr 2020 01:54:03 +0000
-Message-ID: <84679.r389603118@nixpkgs.nixlore.dev>
-In-Reply-To: <84679@nixpkgs.nixlore.dev>
-References: <84679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 0.17.0 -> 0.18.0
+Date: Wed, 08 Apr 2020 02:00:44 +0000
+Message-ID: <84661.c610709416@nixpkgs.nixlore.dev>
+In-Reply-To: <84661@nixpkgs.nixlore.dev>
+References: <84661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84679#pullrequestreview-389603118
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84661#issuecomment-610709416
+X-GitHub-Login: jjwatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 84679 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- vault
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I don't need to make any more changes unless suggested by reviewers. It works for me, too! I do see other Nix python applications that skip running the tests because they're not there in the PyPI source distribution. I just wasn't sure what the best practice was.
