@@ -1,40 +1,15 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-sso: 0.24.0 -> 0.24.1
-Date: Wed, 08 Apr 2020 09:00:18 +0000
-Message-ID: <84699.patch.0e087981ec1e@nixpkgs.nixlore.dev>
-In-Reply-To: <84699@nixpkgs.nixlore.dev>
-References: <84699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qalculate-gtk: 3.8.0 -> 3.8.0a
+Date: Wed, 08 Apr 2020 09:01:33 +0000
+Message-ID: <84583.merged.1586336493@nixpkgs.nixlore.dev>
+In-Reply-To: <84583@nixpkgs.nixlore.dev>
+References: <84583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84699/commits/0e087981ec1e720be4c244a5df2608942725be51
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84583
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nginx-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index 10a0c99996d7..cee4b3f4356b 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   pname = "nginx-sso";
--  version = "0.24.0";
-+  version = "0.24.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/Luzifer/nginx-sso";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "Luzifer";
-     repo = "nginx-sso";
--    sha256 = "0jkmd1hdr40i1wd3001ixjv1nminsxmwhvnhcgfqcdn5gnaradwn";
-+    sha256 = "1wij0a5ban2l6ahfra4n4dji7i5ndkqk1mgrblwm2ski7bl8yszx";
-   };
- 
-   postInstall = ''
+Merged into master as e71c0d80a16b13110c5884d2976a8f4245177b17.
