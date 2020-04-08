@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ZanderBrown" <ZanderBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_dia:_2017-06-22_=E2=86=92_2020-04-07?=
-Date: Wed, 08 Apr 2020 15:25:34 +0000
-Message-ID: <84555.c611024186@nixpkgs.nixlore.dev>
+Date: Wed, 08 Apr 2020 15:26:47 +0000
+Message-ID: <84555.c611024954@nixpkgs.nixlore.dev>
 In-Reply-To: <84555@nixpkgs.nixlore.dev>
 References: <84555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555#issuecomment-611024186
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555#issuecomment-611024954
+X-GitHub-Login: ZanderBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libart_lgpl` and `libgnomeui`
+Ah well until we figure out the cairo issue libart_lgpl is sticking around, for libgnomeui just `--disable` it, isn't needed
