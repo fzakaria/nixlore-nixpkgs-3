@@ -1,27 +1,59 @@
-From: "jjwatt" <jjwatt@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dasm: init at 2.20.13
-Date: Wed, 08 Apr 2020 17:46:57 +0000
-Message-ID: <84739.rc405703491@nixpkgs.nixlore.dev>
-In-Reply-To: <84739.rc405685508@nixpkgs.nixlore.dev>
-References: <84739@nixpkgs.nixlore.dev> <84739.rc405685508@nixpkgs.nixlore.dev>
+Subject: The hyperswarm js library cannot find the other nodes in a nixos test.
+Date: Wed, 08 Apr 2020 18:01:41 +0000
+Message-ID: <84740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84739#discussion_r405703491
-X-GitHub-Login: jjwatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84740
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dasm/default.nix b/pkgs/development/compilers/dasm/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +	pname = "dasm";
-> +	version = "2.20.13";
-> +
-> +	src = fetchFromGitHub {
-> +		owner = "dasm-assembler";
-> +		repo = "dasm";
-> +		rev = "38c66afbb1773844c8e1bfedc1411d5863edcc49";
+**Describe the bug**
+The `hyperswarm` js library cannot find the other nodes in a nixos test.
 
-Ah of course. Forgot I could refer to tags on github like that, Makes sense cus they're git refs. Thanks.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `git clone https://github.com/pasqui23/hackerchat`
+2. `nix-build test.nix -A t.driver`
+3. `./result/bin/nixos-run-vms`
+4. In the qemu terminals spawned run `hackerchat`
+
+**Expected behavior**
+In each terminal `hackerchat`,using `hyperswarm`,would find the other nodes and print 
+```
+✅  Your network is hole-punchable!
+🎉 new friend 0!
+```
+
+
+**Screenshots**
+![20200408_194326-1](https://user-images.githubusercontent.com/6931743/78817269-74e4f600-79c2-11ea-8d63-6b778fab4e86.png)
+**Additional context**
+`hyperswarm` is a node.js library to build p2p applications and `hackerchat` is a trivial chat app built on top.
+To note that `npx hackerchat` work normally with a true NixOS laptop connected to the internet.
+Also pinging to the other vms works with the ip address inserted manually
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.5.13, NixOS, 20.09pre218613.ae6bdcc5358 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200220_4a4521f`
+ - channels(root): `"nixos-20.09pre218613.ae6bdcc5358, home-manager"`
+ - channels(paki): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84740
