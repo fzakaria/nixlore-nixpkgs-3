@@ -1,93 +1,96 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] relfs: drop
-Date: Wed, 08 Apr 2020 08:22:02 +0000
-Message-ID: <84698.patch.ba2b0bdc7db7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_lingot:_0.9.1_=E2=86=92_1.0.1?=
+Date: Wed, 08 Apr 2020 08:22:03 +0000
+Message-ID: <84698.patch.14be4ca20a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <84698@nixpkgs.nixlore.dev>
 References: <84698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84698/commits/ba2b0bdc7db7548d427fdde03a6a09720e1d9df0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84698/commits/14be4ca20a3c336d0bf17de154219bf84e6a27cb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends on old cruft and was broken for over four years.
+https://savannah.nongnu.org/forum/forum.php?forum_id=9190
 ---
- pkgs/tools/filesystems/relfs/default.nix | 51 ------------------------
- pkgs/top-level/all-packages.nix          |  4 --
- 2 files changed, 55 deletions(-)
- delete mode 100644 pkgs/tools/filesystems/relfs/default.nix
+ pkgs/applications/audio/lingot/default.nix | 42 ++++++++++++++++------
+ pkgs/top-level/all-packages.nix            |  4 +--
+ 2 files changed, 32 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/relfs/default.nix b/pkgs/tools/filesystems/relfs/default.nix
-deleted file mode 100644
-index c99a95714c09..000000000000
---- a/pkgs/tools/filesystems/relfs/default.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{ stdenv, fetchcvs, ocaml, fuse, postgresql, pcre
--, libuuid, gnome_vfs, pkgconfig, GConf }:
--
+diff --git a/pkgs/applications/audio/lingot/default.nix b/pkgs/applications/audio/lingot/default.nix
+index d2ec92e0654a..bf45a466d30d 100644
+--- a/pkgs/applications/audio/lingot/default.nix
++++ b/pkgs/applications/audio/lingot/default.nix
+@@ -1,25 +1,45 @@
+-{ stdenv, fetchurl, pkgconfig, intltool, gtk2, alsaLib, libglade }:
++{ stdenv
++, fetchurl
++, pkg-config
++, intltool
++, gtk3
++, wrapGAppsHook
++, alsaLib
++, libpulseaudio
++, fftw
++}:
+ 
 -stdenv.mkDerivation {
--	name = "relfs-2008.03.05";
--
--	src = fetchcvs {
--		cvsRoot = ":pserver:anonymous@relfs.cvs.sourceforge.net:/cvsroot/relfs";
--		module = "relfs";
--		date = "2008-03-05";
--		sha256 = "949f8eff7e74ff2666cccf8a1efbfcce8d54bc41bec6ad6db8c029de7ca832a3";
--	};
--
+-  name = "lingot-0.9.1";
++stdenv.mkDerivation rec {
++  pname = "lingot";
++  version = "1.0.1";
+ 
+   src = fetchurl {
+-    url = mirror://savannah/lingot/lingot-0.9.1.tar.gz;
+-    sha256 = "0ygras6ndw2fylwxx86ac11pcr2y2bcfvvgiwrh92z6zncx254gc";
++    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "cbjHe7mI6DhKDsv0yGHYOPe5hShKjhj3VTKrmBbGoA8=";
+   };
+ 
+-  hardeningDisable = [ "format" ];
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++    wrapGAppsHook
++  ];
+ 
 -  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ocaml fuse postgresql pcre libuuid gnome_vfs GConf ];
--
--  buildPhase = ''
--    cd deps
--		sed -e 's/^CPP/#&/ ; s/^# CPP=gcc/CPP=gcc/' -i Makefile.camlidl
--		make
--		cd ../src
--		sed -e 's/NULL\\|FALSE/0/g' -i Mimetype_lib.c
--		sed -e 's@/usr/local/@'\$out/'@' -i Makefile
--		sed -e '/install:/a\\\tmkdir -p '\$out'/share' -i Makefile
--		make
--		mkdir -p \$out/bin
--		echo '
--		  createuser -A -D \$1
--			dropdb relfs_\$1 ;
--			rm -rf /tmp/relfs-\$1-tmp;
--			mkdir /tmp/relfs-\$1-tmp;
--			USER=\$1 relfs -f -s /tmp/relfs-\$1-tmp  &
--			sleep 1 &&
--			kill -15 \''${!};
--			rm -rf /tmp/relfs-\$1-tmp ;
--			psql -d relfs_\$1 <<< \"ALTER DATABASE relfs_\$1 OWNER TO \$1;
--				ALTER TABLE obj OWNER TO \$1;
--				ALTER TABLE obj_mimetype OWNER TO \$1;
--				ALTER TABLE membership OWNER TO \$1;\"' > \$out/bin/relfs_grant;
--		chmod a+x \$out/bin/relfs_grant;
--  '';
--
--	meta = with stdenv.lib; {
--		description = "A relational filesystem on top of FUSE";
--    homepage = http://relfs.sourceforge.net;
--    license = licenses.gpl2;
--    maintainers = [ maintainers.raskin ];
--    platforms = platforms.linux;
--    broken = true;
--	};
--}
+-  buildInputs = [ intltool gtk2 alsaLib libglade ];
++  buildInputs = [
++    gtk3
++    alsaLib
++    libpulseaudio
++    fftw
++  ];
+ 
+-  configureFlags = [ "--disable-jack" ];
++  configureFlags = [
++    "--disable-jack"
++  ];
+ 
+   meta = {
+     description = "Not a Guitar-Only tuner";
+-    homepage = https://www.nongnu.org/lingot/;
++    homepage = "https://www.nongnu.org/lingot/";
+     license = stdenv.lib.licenses.gpl2Plus;
+     platforms = with stdenv.lib.platforms; linux;
+-    maintainers = with stdenv.lib.maintainers; [viric];
++    maintainers = with stdenv.lib.maintainers; [ viric ];
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a34e5de61f33..45b7f923bd5b 100644
+index 45b7f923bd5b..1b74f1d41d6a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6219,10 +6219,6 @@ in
+@@ -20313,9 +20313,7 @@ in
+     portaudio = portaudio2014;
+   };
  
-   reiserfsprogs = callPackage ../tools/filesystems/reiserfsprogs { };
- 
--  relfs = callPackage ../tools/filesystems/relfs {
--    inherit (gnome2) gnome_vfs GConf;
+-  lingot = callPackage ../applications/audio/lingot {
+-    inherit (gnome2) libglade;
 -  };
--
-   remarkjs = callPackage ../development/web/remarkjs { };
++  lingot = callPackage ../applications/audio/lingot { };
  
-   alarm-clock-applet = callPackage ../tools/misc/alarm-clock-applet { };
+   linuxband = callPackage ../applications/audio/linuxband { };
+ 
