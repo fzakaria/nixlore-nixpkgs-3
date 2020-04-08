@@ -1,15 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-combined.nix: test hibernate only on x86_64
-Date: Wed, 08 Apr 2020 13:41:00 +0000
-Message-ID: <84717.merged.1586353260@nixpkgs.nixlore.dev>
-In-Reply-To: <84717@nixpkgs.nixlore.dev>
-References: <84717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Gnome 3.36.1 staging
+Date: Wed, 08 Apr 2020 13:41:19 +0000
+Message-ID: <84695.r389985043@nixpkgs.nixlore.dev>
+In-Reply-To: <84695@nixpkgs.nixlore.dev>
+References: <84695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84717
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695#pullrequestreview-389985043
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 99cbf968fd58aa5aef5e6778496a8eeef6aeccdb.
+Changes look okay.
+
+BTW extended the supported link formats https://github.com/jtojnar/what-changed/commit/9a2d29cd8d68c03d1fa96dbaf423c9fd11e51a76
