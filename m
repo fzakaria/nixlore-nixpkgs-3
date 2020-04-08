@@ -1,15 +1,36 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] device-tree_rpi: fix platforms
-Date: Wed, 08 Apr 2020 16:43:31 +0000
-Message-ID: <84732.merged.1586364211@nixpkgs.nixlore.dev>
-In-Reply-To: <84732@nixpkgs.nixlore.dev>
-References: <84732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 7.0.1 -> 7.0.2
+Date: Wed, 08 Apr 2020 16:46:24 +0000
+Message-ID: <84737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84732
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84737
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab931c607b3c351c2bbd8a1ad9a30b75a51d5e50.
+###### Motivation for this change
+https://dbeaver.io/2020/04/05/dbeaver-7-0-2/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/w6797ad9r32iqynl0mqn67hk1akgpfdz-dbeaver-ce-7.0.1	 1215741952
+/nix/store/7l5sm77p7bwgi9xmck5bghsr5cl47rpx-dbeaver-ce-7.0.2	 1215962424
+```
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84737
+base-commit: 72cb7f81fd5a46548590a18cd11e2ecc9a889605
