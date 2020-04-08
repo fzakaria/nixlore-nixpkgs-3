@@ -1,22 +1,17 @@
-From: "TheEvilSkeleton" <TheEvilSkeleton@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many Lutris packages
-Date: Wed, 08 Apr 2020 22:25:11 +0000
-Message-ID: <84647.c611225917@nixpkgs.nixlore.dev>
-In-Reply-To: <84647@nixpkgs.nixlore.dev>
-References: <84647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: default nix.maxJobs to auto
+Date: Wed, 08 Apr 2020 22:35:50 +0000
+Message-ID: <84570.r390378121@nixpkgs.nixlore.dev>
+In-Reply-To: <84570@nixpkgs.nixlore.dev>
+References: <84570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84647#issuecomment-611225917
-X-GitHub-Login: TheEvilSkeleton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84570#pullrequestreview-390378121
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does `nix-channel --list` output anything different if ran as root? That
-may be the reason :/
+Approved.
 
-Same output both as root and user.
-
-> If you don't mind, may we take the discussion somewhere else? For the sake of keeping the issue from stockpiling irrelevant/tangent info.
-
-Sure, I have created an account. You can just send me the link of the chat you have created.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
