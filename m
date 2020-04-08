@@ -1,36 +1,46 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gobject-introspection: 1.64.0 -> 1.64.1
-Date: Wed, 08 Apr 2020 07:57:24 +0000
-Message-ID: <84695.patch.247bddd31169@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gtk3: various upstreaom fixes for wayland
+Date: Wed, 08 Apr 2020 07:57:25 +0000
+Message-ID: <84695.patch.0dbcdd857b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <84695@nixpkgs.nixlore.dev>
 References: <84695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/247bddd3116917c00470c4da296f1c1c2fd38136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84695/commits/0dbcdd857b7b4df087aaf11eaada07c9849c34b8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- fix invisible dialogs
+- fix resizing custom surfaces (eg. panels like gtk-layer-shell)
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/gtk/3.x.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index cf889c282043..d2988b5e6a97 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -10,11 +10,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "gobject-introspection";
--  version = "1.64.0";
-+  version = "1.64.1";
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index 48b89c51772f..892e97f4069a 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -73,6 +73,21 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "10pwykfnk7pw8k9k8iz3p72phxvyrh5q4d7gr3ysv08w15immh7a";
-+    sha256 = "19vz7vp10h0zj3f491yk72dp89bix6rgkzxg4qcm4d6151ksxgl0";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+     # https://gitlab.gnome.org/GNOME/gtk/merge_requests/1002
+     ./patches/01-build-Fix-path-handling-in-pkgconfig.patch
++
++    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/1634
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/79732da1ed8cb167440fb047c72cfc0d888a187b.patch";
++      sha256 = "1ynrx81dkwjfqhvg80q28qbb6jabg4x73fkbrnligzgkzimfjpx3";
++    })
++    # https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/1633
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/12fc9a45efcbb546eb7de13c5c4d3183f2f5a3b8.patch";
++      sha256 = "00zrm77qk39p1hgn207az82cgvqiyp6is7dk0ssjxkc34403r78v";
++    })
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/5a52af20cba76474e631b2a7548963bcad22d66d.patch";
++      sha256 = "0sbzzwa0si1w83m5abyf312f4w445wwlms53m5hb7kdgkjbhaa3f";
++    })
+   ] ++ optionals stdenv.isDarwin [
+     # X11 module requires <gio/gdesktopappinfo.h> which is not installed on Darwin
+     # let’s drop that dependency in similar way to how other parts of the library do it
