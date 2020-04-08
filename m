@@ -1,63 +1,35 @@
-From: "Troels Henriksen" <athas@sigkill.dk>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlkit: init at 4.5.0
-Date: Wed, 08 Apr 2020 15:51:06 +0000
-Message-ID: <84730.patch.0ffeccd89fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <84730@nixpkgs.nixlore.dev>
-References: <84730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Olive snapshot
+Date: Wed, 08 Apr 2020 15:53:07 +0000
+Message-ID: <84731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84730/commits/0ffeccd89fd1d1aaeb1285827362179a3b9a4451
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84731
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mlkit/default.nix | 24 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/compilers/mlkit/default.nix
+Not for merge, only to share the changes needed to build latest master and try it out.
 
-diff --git a/pkgs/development/compilers/mlkit/default.nix b/pkgs/development/compilers/mlkit/default.nix
-new file mode 100644
-index 000000000000..6fa581452507
---- /dev/null
-+++ b/pkgs/development/compilers/mlkit/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, mlton }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mlkit";
-+  version = "4.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "melsman";
-+    repo = "mlkit";
-+    rev = "v${version}";
-+    sha256 = "0fc0y40qphn02857fv2dvhwzzsvgixzchx9i6i0x80xfv7z68fbh";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook mlton ];
-+
-+  buildFlags = ["mlkit" "mlkit_libs"];
-+
-+  meta = with stdenv.lib; {
-+    description = "Standard ML Compiler and Toolkit";
-+    homepage = "https://elsman.com/mlkit/";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ athas ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c95d210ffe5d..314f23b07b77 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9041,6 +9041,8 @@ in
- 
-   mkcl = callPackage ../development/compilers/mkcl {};
- 
-+  mlkit = callPackage ../development/compilers/mlkit {};
-+
-   inherit (callPackage ../development/compilers/mlton {})
-     mlton20130715
-     mlton20180207Binary
+Master has a number of interesting improvements, but also crashes sometimes ;).
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84731
+base-commit: 955b44b3bdcb50d19b94117233a19552aebbb90e
