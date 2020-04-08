@@ -1,40 +1,62 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/47] gnome3.gnome-notes: 3.36.0 -> 3.36.1
-Date: Wed, 08 Apr 2020 07:51:48 +0000
-Message-ID: <84694.patch.6629a6733187@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/47] networkmanager-openvpn: 1.8.10 -> 1.8.12
+Date: Wed, 08 Apr 2020 07:51:49 +0000
+Message-ID: <84694.patch.ad68703e1475@nixpkgs.nixlore.dev>
 In-Reply-To: <84694@nixpkgs.nixlore.dev>
 References: <84694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/6629a6733187d8b12cf2a3b7f81daf68d2248e80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/ad68703e147570d746a9cc525d93061bae05b3cb
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- libnm-glib is now disabled by default
 ---
- pkgs/desktops/gnome-3/apps/gnome-notes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/network-manager/openvpn/default.nix   | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-index 7812ce52cbf0..5f47cd1fd0cf 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-notes/default.nix
-@@ -23,7 +23,7 @@
- }:
+diff --git a/pkgs/tools/networking/network-manager/openvpn/default.nix b/pkgs/tools/networking/network-manager/openvpn/default.nix
+index 13f7eab5cc78..79435a9e5e8b 100644
+--- a/pkgs/tools/networking/network-manager/openvpn/default.nix
++++ b/pkgs/tools/networking/network-manager/openvpn/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchurl, substituteAll, openvpn, intltool, libxml2, pkgconfig, file, networkmanager, libsecret
+-, gtk3, withGnome ? true, gnome3, kmod, fetchpatch, libnma }:
++, gtk3, withGnome ? true, gnome3, kmod, libnma }:
  
  let
--  version = "3.36.0";
-+  version = "3.36.1";
- in
- stdenv.mkDerivation {
-   pname = "gnome-notes";
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
+   pname = "NetworkManager-openvpn";
+-  version = "1.8.10";
++  version = "1.8.12";
+ in stdenv.mkDerivation {
+   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/bijiben/${stdenv.lib.versions.majorMinor version}/bijiben-${version}.tar.xz";
--    sha256 = "1pz53hdd888si7vfy6d9h8cwarsdm4wwn7ni7f3az9638h3ilmfv";
-+    sha256 = "0421g9czdahk2w2kv7zg4gd9b4q8g1hl483jsfrxy5y7saincbr1";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1vri49yff4lj13dnzkpq9nx3a4z1bmbrv807r151plj8m1mwhg5g";
++    sha256 = "062kh4zj7jfbwy4zzcwpq2m457bzbpm3l18s0ysnw3mgia3siz8f";
    };
  
-   doCheck = true;
+   patches = [
+@@ -17,11 +17,6 @@ in stdenv.mkDerivation {
+       src = ./fix-paths.patch;
+       inherit kmod openvpn;
+     })
+-    # Don't use etc/dbus-1/system.d
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/NetworkManager-openvpn/merge_requests/13.patch";
+-      sha256 = "06cvqi28v72dd53fw8ix95mqj885xhwi8qcs2q7hvm5bvnhwn704";
+-    })
+   ];
+ 
+   buildInputs = [ openvpn networkmanager ]
+@@ -30,7 +25,6 @@ in stdenv.mkDerivation {
+   nativeBuildInputs = [ intltool pkgconfig file libxml2 ];
+ 
+   configureFlags = [
+-    "--without-libnm-glib"
+     "--with-gnome=${if withGnome then "yes" else "no"}"
+     "--localstatedir=/" # needed for the management socket under /run/NetworkManager
+     "--enable-absolute-paths"
