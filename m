@@ -1,21 +1,32 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update biblesync+sword
-Date: Wed, 08 Apr 2020 16:30:31 +0000
-Message-ID: <84631.rc405656115@nixpkgs.nixlore.dev>
-In-Reply-To: <84631.rc404992645@nixpkgs.nixlore.dev>
-References: <84631@nixpkgs.nixlore.dev> <84631.rc404992645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] broadcom_sta: fix build on 5.6
+Date: Wed, 08 Apr 2020 16:38:10 +0000
+Message-ID: <84736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84631#discussion_r405656115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84736
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sword/default.nix b/pkgs/development/libraries/sword/default.nix
-> @@ -1,13 +1,14 @@
->  { stdenv, fetchurl, pkgconfig, icu, clucene_core, curl }:
->  
-> +with stdenv.lib;
+###### Motivation for this change
+necessary on my 8 year old macbook. I haven't rebooted yet hence the draft status.
 
-the 'with' prevents from running some checks and thus can hide errors. It s very conveninent but better let it close to a minimal scope: I am not bikeshedding.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84736
+base-commit: b955b22b2222fedc9133b992ce4f70863e1edebf
