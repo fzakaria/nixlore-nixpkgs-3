@@ -1,17 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
-Date: Wed, 08 Apr 2020 01:15:14 +0000
-Message-ID: <83433.c610697850@nixpkgs.nixlore.dev>
-In-Reply-To: <83433@nixpkgs.nixlore.dev>
-References: <83433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shortwave: init at 1.0.1
+Date: Wed, 08 Apr 2020 02:34:54 +0000
+Message-ID: <83163.rc405224176@nixpkgs.nixlore.dev>
+In-Reply-To: <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
+References: <83163@nixpkgs.nixlore.dev> <83163.patch.a74ecff70a39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-610697850
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83163#discussion_r405224176
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @grahamc @worldofpeace just to avoid some misunderstandings: the actual blocker was the backport PR (due it's security implications) and the license thing is something to be discussed, right? So, this is something that isn't blocking the release anymore and we could remove the blocker label now, right? (as far as I can tell after re-watching our discussion from last Friday).
+> diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  ] ++ (
+> +    with gst_all_1; [
+> +      gstreamer
+> +      gst-plugins-base
+> +      gst-plugins-good
+> +      gst-plugins-bad
+> +    ]
+> +  );
 
-Yep. I believe that was it.
+No need to expand this (should be fixed in next version of nixpkgs-fmt).
+
+```suggestion
+  ] ++ (with gst_all_1; [
+    gstreamer
+    gst-plugins-base
+    gst-plugins-good
+    gst-plugins-bad
+  ]);
+```
