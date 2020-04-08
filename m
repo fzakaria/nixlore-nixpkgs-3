@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 08 Apr 2020 11:45:34 +0000
-Message-ID: <83896.rc405461892@nixpkgs.nixlore.dev>
-In-Reply-To: <83896.rc405156130@nixpkgs.nixlore.dev>
-References: <83896@nixpkgs.nixlore.dev> <83896.rc405156130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citra: update to 2020-03-28
+Date: Wed, 08 Apr 2020 11:53:30 +0000
+Message-ID: <83758.c610914033@nixpkgs.nixlore.dev>
+In-Reply-To: <83758@nixpkgs.nixlore.dev>
+References: <83758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#discussion_r405461892
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83758#issuecomment-610914033
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -243,57 +144,121 @@ let
-> [...]
-> +            name = "php-with-extensions-${version}";
-> +            inherit (php) version dev;
-> +            nativeBuildInputs = [ makeWrapper ];
-> +            passthru = {
-> +              inherit buildEnv withExtensions enabledExtensions;
-> +              inherit (php-packages) packages extensions;
-> +            };
-> +            paths = [ php ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@Ma27, @aanderse , could you take a look?
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/138
