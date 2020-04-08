@@ -1,29 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ZanderBrown" <ZanderBrown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 0.39.0 -> 0.39.2
-Date: Wed, 08 Apr 2020 14:48:50 +0000
-Message-ID: <84398.rc405582880@nixpkgs.nixlore.dev>
-In-Reply-To: <84398.rc405318814@nixpkgs.nixlore.dev>
-References: <84398@nixpkgs.nixlore.dev> <84398.rc405318814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_dia:_2017-06-22_=E2=86=92_2020-04-07?=
+Date: Wed, 08 Apr 2020 15:09:03 +0000
+Message-ID: <84555.c611014690@nixpkgs.nixlore.dev>
+In-Reply-To: <84555@nixpkgs.nixlore.dev>
+References: <84555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84398#discussion_r405582880
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84555#issuecomment-611014690
+X-GitHub-Login: ZanderBrown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-> @@ -20,17 +20,16 @@ pythonPackages.buildPythonApplication rec {
-> [...]
-> +      useful to store any piece of information, from tables and links to
-> +      pictures and even entire documents. All those little bits of information
-> +      you have scattered around your hard drive can be conveniently placed into
-> +      a Cherrytree document where you can easily find it.
->      '';
->      homepage = "http://www.giuspen.com/cherrytree";
->      license = licenses.gpl3;
-> -    maintainers = with maintainers; [ AndersonTorres ];
+Most likely, interestingly Windows & X11 haven't had an issue like that with rendering the canvas
 
-Well, now I am using Emacs org mode for those things :) and I don't see any reason to maintain or use it nowadays.
+However as of a few days ago line/arrow chooser in the properties dialogue do, except that code hasn't changed in months
 
-The fact I am the only maintainer of it is a bit sad, though.
+It seems when rendering goes wrong in gtk2 it goes really wrong
