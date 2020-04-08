@@ -1,32 +1,71 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monolith: init at 2.2.2
-Date: Wed, 08 Apr 2020 12:41:22 +0000
-Message-ID: <84715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monolith: init at 2.2.2
+Date: Wed, 08 Apr 2020 12:41:23 +0000
+Message-ID: <84715.patch.457900c7c8eb@nixpkgs.nixlore.dev>
+In-Reply-To: <84715@nixpkgs.nixlore.dev>
+References: <84715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84715/commits/457900c7c8eb1cf915ccd4b4fb0394c3854c7612
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Y2Z/monolith/releases/tag/v2.2.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84715
-base-commit: 4b2e85edc5067b6c4a420fb4c3ea98f0eae0c342
+ pkgs/tools/backup/monolith/default.nix | 32 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/backup/monolith/default.nix
+
+diff --git a/pkgs/tools/backup/monolith/default.nix b/pkgs/tools/backup/monolith/default.nix
+new file mode 100644
+index 000000000000..5d086abf7807
+--- /dev/null
++++ b/pkgs/tools/backup/monolith/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "monolith";
++  version = "2.2.2";
++
++  src = fetchFromGitHub {
++    owner = "Y2Z";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "08xbpn6kdfiyvz5pwx9hkzbgb40z6dicmiry7frclw0aibal9avi";
++  };
++
++  cargoSha256 = "10zwyg54f05m6ldpnchqzxjkb6rlpcl80crdnk8s6wkf18qny4i3";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++
++  checkPhase = "cargo test -- --skip tests::cli";
++
++  meta = with stdenv.lib; {
++    description = "Bundle any web page into a single HTML file";
++    homepage = "https://github.com/Y2Z/monolith";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b72f851a2f0b..3261e0679e6f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5186,6 +5186,8 @@ in
+ 
+   monit = callPackage ../tools/system/monit { };
+ 
++  monolith = callPackage ../tools/backup/monolith { };
++
+   moreutils = callPackage ../tools/misc/moreutils {
+     docbook-xsl = docbook_xsl;
+   };
