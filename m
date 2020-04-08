@@ -1,25 +1,22 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
-Date: Wed, 08 Apr 2020 02:07:14 +0000
-Message-ID: <84122.rc405216771@nixpkgs.nixlore.dev>
-In-Reply-To: <84122@nixpkgs.nixlore.dev>
-References: <84122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flrig: 1.3.49 -> 1.3.50
+Date: Wed, 08 Apr 2020 02:19:40 +0000
+Message-ID: <84372.r389610809@nixpkgs.nixlore.dev>
+In-Reply-To: <84372@nixpkgs.nixlore.dev>
+References: <84372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r405216771
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84372#pullrequestreview-389610809
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/jquery.nix b/nixos/lib/testing/jquery.nix
-> @@ -23,8 +24,8 @@ stdenv.mkDerivation rec {
->        mkdir -p "$out/js"
->        cp -v "$src" "$out/js/jquery.js"
->        ${optionalString compressed ''
-> -        (cd "$out/js" && ln -s jquery.js jquery.min.js)
-> -      ''}
-> +      (cd "$out/js" && ln -s jquery.js jquery.min.js)
-> +    ''}
+Approved.
 
-should be indented
+LGTM
+
+Result of nixpkgs-review pr 84372 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- flrig
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
