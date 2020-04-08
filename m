@@ -1,17 +1,17 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftshader: init at 2020-03-31
-Date: Wed, 08 Apr 2020 17:29:23 +0000
-Message-ID: <83874.r390183799@nixpkgs.nixlore.dev>
-In-Reply-To: <83874@nixpkgs.nixlore.dev>
-References: <83874@nixpkgs.nixlore.dev>
+Subject: Re: Mark failing to build packages in 20.03 as broken
+Date: Wed, 08 Apr 2020 21:37:27 +0000
+Message-ID: <83805.c611208015@nixpkgs.nixlore.dev>
+In-Reply-To: <83805@nixpkgs.nixlore.dev>
+References: <83805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83874#pullrequestreview-390183799
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83805#issuecomment-611208015
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/19
