@@ -1,15 +1,19 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "adamse" <adamse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: init at 4.5.0
-Date: Wed, 08 Apr 2020 17:38:05 +0000
-Message-ID: <84730.c611093818@nixpkgs.nixlore.dev>
-In-Reply-To: <84730@nixpkgs.nixlore.dev>
-References: <84730@nixpkgs.nixlore.dev>
+Subject: Re: GHC does not compile on pkgsMusl after the ld.gold change
+Date: Wed, 08 Apr 2020 17:46:06 +0000
+Message-ID: <84670.c611097708@nixpkgs.nixlore.dev>
+In-Reply-To: <84670@nixpkgs.nixlore.dev>
+References: <84670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84730#issuecomment-611093818
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-611097708
+X-GitHub-Login: adamse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the prompt review!  Replacing the `buildPhase` with `makeFlags` unfortunately doesn't work, likely because the Makefile has imperfect dependencies.  `make mlkit` must finish completely before running `make mlkib_libs`.
+If #49071 is still current it we should use -fpie (for compiling C) and -pie for linking? Or should we disable ld.gold whith musl libc?
+
+Disabling ld.gold for musl seems like the simplest and least invasive option.
+
+Thoughts?
