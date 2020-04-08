@@ -1,26 +1,15 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.2.0 -> 2.2.1
-Date: Wed, 08 Apr 2020 02:58:02 +0000
-Message-ID: <84646.r389621512@nixpkgs.nixlore.dev>
-In-Reply-To: <84646@nixpkgs.nixlore.dev>
-References: <84646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 3.0.7 -> 3.0.8
+Date: Wed, 08 Apr 2020 04:09:08 +0000
+Message-ID: <84681.c610740561@nixpkgs.nixlore.dev>
+In-Reply-To: <84681@nixpkgs.nixlore.dev>
+References: <84681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84646#pullrequestreview-389621512
-X-GitHub-Login: JeffLabonte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84681#issuecomment-610740561
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/84646
-1 package built:
-tautulli
-
-```
-
-Reviewed-by: JeffLabonte <JeffLabonte@users.noreply.github.com>
+Seems to work for me.
