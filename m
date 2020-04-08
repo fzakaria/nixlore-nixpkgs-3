@@ -1,38 +1,49 @@
-From: "Alexander Tomokhov" <alexoundos@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-viewer: 3.3.0 -> 3.7.5
-Date: Wed, 08 Apr 2020 14:37:33 +0000
-Message-ID: <84723.patch.52ad14bbee1c@nixpkgs.nixlore.dev>
-In-Reply-To: <84723@nixpkgs.nixlore.dev>
-References: <84723@nixpkgs.nixlore.dev>
+Subject: Re: Doc: Clearify filesystem support
+Date: Wed, 08 Apr 2020 14:37:45 +0000
+Message-ID: <84722.c610997232@nixpkgs.nixlore.dev>
+In-Reply-To: <84722@nixpkgs.nixlore.dev>
+References: <84722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84723/commits/52ad14bbee1c44688acdffc6a3ac595b80adca15
-X-GitHub-Login: AleXoundOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84722#issuecomment-610997232
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The instructions don't work with btrfs. So say "example instructions for ext4, other fs might differ slightly"
 
-diff --git a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-index 6a3ed466e8f7..ea05ecd299da 100644
---- a/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-+++ b/pkgs/development/perl-modules/WWW-YoutubeViewer/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPerlPackage rec {
-   pname = "WWW-YoutubeViewer";
--  version = "3.3.0";
-+  version = "3.7.5";
- 
-   src = fetchFromGitHub {
-     owner  = "trizen";
-     repo   = "youtube-viewer";
-     rev    = version;
--    sha256 = "15xyrwv08fw8jmpydwzks26ipxnzliwddgyjcfqiaj0p7lwlhmx1";
-+    sha256 = "1caz56sxy554avz2vdv9gm7gyqcq0gyixzrh5v9ixmg6vxif5d4f";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
+```
+[root@nixos:~]# mkfs.btrfs -L nixos /dev/sda1 -f
+btrfs-progs v5.2.1 
+See http://btrfs.wiki.kernel.org for more information.
+
+Detected a SSD, turning off metadata duplication.  Mkfs with -m dup if you want to force metadata duplication.
+Label:              nixos
+UUID:               b4dc1e38-69bc-47db-86af-29702a83b6ca
+Node size:          16384
+Sector size:        4096
+Filesystem size:    66.03GiB
+Block group profiles:
+  Data:             single            8.00MiB
+  Metadata:         single            8.00MiB
+  System:           single            4.00MiB
+SSD detected:       yes
+Incompat features:  extref, skinny-metadata
+Number of devices:  1
+Devices:
+   ID        SIZE  PATH
+    1    66.03GiB  /dev/sda1
+```
+
+label is shown there, but can't be used
+
+```
+[root@nixos:~]# ll /dev/disk/by-uuid/
+1234-5678                             19256dd7-44fe-4a6a-938c-665c8fc50ab0  1970-01-01-00-00-01-00                F901-760B
+```
+
+so do:
+
+`[root@nixos:~]# mount /dev/sda1 /mnt`
