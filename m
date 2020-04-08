@@ -1,115 +1,57 @@
-From: "Adam Sandberg Ericsson" <adam@sandbergericsson.se>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] ghc: mention why ld.gold is disabled for musl libc
-Date: Wed, 08 Apr 2020 12:13:29 +0000
-Message-ID: <84712.patch.08a9d51699f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] haskell-tensorflow: fix evalution errors
+Date: Wed, 08 Apr 2020 12:13:30 +0000
+Message-ID: <84712.patch.6ec9d95a86db@nixpkgs.nixlore.dev>
 In-Reply-To: <84712@nixpkgs.nixlore.dev>
 References: <84712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84712/commits/08a9d51699f275c2e183e4e40879f28b05b19673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84712/commits/6ec9d95a86db4446f219678165b51630a4a5bf78
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.10.1.nix | 2 ++
- pkgs/development/compilers/ghc/8.4.4.nix  | 2 ++
- pkgs/development/compilers/ghc/8.6.5.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.1.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.2.nix  | 2 ++
- pkgs/development/compilers/ghc/8.8.3.nix  | 2 ++
- pkgs/development/compilers/ghc/head.nix   | 2 ++
- 7 files changed, 14 insertions(+)
+The configuration-tensorflow.nix file specified several overrides for version
+0.2.x packages, but those packages are no longer included in our package set
+because they are so old. (Current versions seem to be in the range of 0.6.x.)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.1.nix b/pkgs/development/compilers/ghc/8.10.1.nix
-index 0a1777f937dd..01e10b04d270 100644
---- a/pkgs/development/compilers/ghc/8.10.1.nix
-+++ b/pkgs/development/compilers/ghc/8.10.1.nix
-@@ -84,6 +84,8 @@ let
+I fixed the evalution errors, but I did not verify whether these packages
+actually build with the newer versions.
+---
+ .../haskell-modules/configuration-tensorflow.nix    | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+index eb98a385034e..7aba8e3a574b 100644
+--- a/pkgs/development/haskell-modules/configuration-tensorflow.nix
++++ b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+@@ -14,22 +14,21 @@ let
  
-   targetCC = builtins.head toolsForTarget;
+   setSourceRoot = dir: drv: drv.overrideAttrs (_oldAttrs: {sourceRoot = "source/${dir}";});
  
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
+-  proto-lens = self.proto-lens_0_2_2_0;
+-  proto-lens-protoc = self.proto-lens-protoc_0_2_2_3;
+-  proto-lens-protobuf-types = self.proto-lens-protobuf-types_0_2_2_0;
++  proto-lens = self.proto-lens;
++  proto-lens-protoc = self.proto-lens-protoc;
++  proto-lens-protobuf-types = self.proto-lens-protobuf-types;
+   mainland-pretty = self.mainland-pretty_0_6_2;
  in
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index befe8f2e632a..e63f82078309 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -79,6 +79,8 @@ let
+ {
+-  proto-lens_0_2_2_0 = appendPatch super.proto-lens_0_2_2_0 ./patches/proto-lens-0.2.2.0.patch;
++  proto-lens = appendPatch super.proto-lens ./patches/proto-lens-0.2.2.0.patch;
+   proto-lens-descriptors = doJailbreak (super.proto-lens-descriptors.override {
+     inherit proto-lens;
+     lens-labels = self.lens-labels_0_1_0_2;
+   });
+-  proto-lens-protoc_0_2_2_3 = appendPatch (addBuildDepend (super.proto-lens-protoc_0_2_2_3.override {
++  proto-lens-protoc = appendPatch (addBuildDepend (super.proto-lens-protoc.override {
+     inherit proto-lens;
+-    haskell-src-exts = self.haskell-src-exts_1_19_1;
+   }) self.semigroups) ./patches/proto-lens-protoc-0.2.2.3.patch;
+-  proto-lens-protobuf-types_0_2_2_0 = doJailbreak (super.proto-lens-protobuf-types_0_2_2_0.override {
++  proto-lens-protobuf-types = doJailbreak (super.proto-lens-protobuf-types.override {
+     inherit proto-lens proto-lens-protoc;
+   });
  
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.6.5.nix b/pkgs/development/compilers/ghc/8.6.5.nix
-index c02be9086038..e746c6bfcbae 100644
---- a/pkgs/development/compilers/ghc/8.6.5.nix
-+++ b/pkgs/development/compilers/ghc/8.6.5.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
-index 9156efe16f6f..9ebce6bdd48d 100644
---- a/pkgs/development/compilers/ghc/8.8.1.nix
-+++ b/pkgs/development/compilers/ghc/8.8.1.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.2.nix b/pkgs/development/compilers/ghc/8.8.2.nix
-index ae8f56df95e6..9039b1fa7467 100644
---- a/pkgs/development/compilers/ghc/8.8.2.nix
-+++ b/pkgs/development/compilers/ghc/8.8.2.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/8.8.3.nix b/pkgs/development/compilers/ghc/8.8.3.nix
-index 37c3fcf21355..9462835cbdb3 100644
---- a/pkgs/development/compilers/ghc/8.8.3.nix
-+++ b/pkgs/development/compilers/ghc/8.8.3.nix
-@@ -84,6 +84,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
-diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index 52845a05ce19..be8fd73a6be0 100644
---- a/pkgs/development/compilers/ghc/head.nix
-+++ b/pkgs/development/compilers/ghc/head.nix
-@@ -85,6 +85,8 @@ let
- 
-   targetCC = builtins.head toolsForTarget;
- 
-+  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-+  # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
- 
- in
