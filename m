@@ -1,22 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.python-baseconv: init at 1.2.2
-Date: Wed, 08 Apr 2020 17:49:37 +0000
-Message-ID: <83275.r390198287@nixpkgs.nixlore.dev>
-In-Reply-To: <83275@nixpkgs.nixlore.dev>
-References: <83275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.varint: init at 1.0.2
+Date: Wed, 08 Apr 2020 18:03:38 +0000
+Message-ID: <83197.rc405713374@nixpkgs.nixlore.dev>
+In-Reply-To: <83197.patch.5f5453db37a7@nixpkgs.nixlore.dev>
+References: <83197@nixpkgs.nixlore.dev> <83197.patch.5f5453db37a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83275#pullrequestreview-390198287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83197#discussion_r405713374
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/varint/default.nix b/pkgs/development/python-modules/varint/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "varint";
+> +  version = "1.0.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version ;
+> +    sha256 = "a6ecc02377ac5ee9d65a6a8ad45c9ff1dac8ccee19400a5950fb51d594214ca5";
+> +  };
 
-LGTM
+```suggestion
+  };
 
-Result of nixpkgs-review pr 83275 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-- python27Packages.python-baseconv  - python37Packages.python-baseconv  - python38Packages.python-baseconv
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```
