@@ -1,40 +1,38 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/47] gnome3.gnome-panel: 3.36.0 -> 3.36.1
-Date: Wed, 08 Apr 2020 07:51:39 +0000
-Message-ID: <84694.patch.fe8798333cce@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/47] gnome3.libgnome-games-support: 1.6.0.1 -> 1.6.1
+Date: Wed, 08 Apr 2020 07:51:40 +0000
+Message-ID: <84694.patch.b6475af77bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <84694@nixpkgs.nixlore.dev>
 References: <84694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/fe8798333ccea74b07a586106e42ddad2c0a9def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/b6475af77bfd80808acc52899e3250517c92ee7b
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-index c73d551cdc51..a69331f2e8b6 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+index c4c280fa7333..a1f4a7427547 100644
+--- a/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
++++ b/pkgs/desktops/gnome-3/misc/libgnome-games-support/default.nix
+@@ -3,13 +3,13 @@
  
  let
-   pname = "gnome-panel";
--  version = "3.36.0";
-+  version = "3.36.1";
+   pname = "libgnome-games-support";
+-  version = "1.6.0.1";
++  version = "1.6.1";
  in stdenv.mkDerivation rec {
    name = "${pname}-${version}";
  
-@@ -30,7 +30,7 @@ in stdenv.mkDerivation rec {
- 
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "08x0xjrg36h6x5c68w5jf8gg57767p2m3ljgzyglx2ij0nfbpc8d";
-+    sha256 = "1lxba8syy9gb50zxdk13gr1f62dfphwbb7njg6p26x9rvlkbf88y";
+-    sha256 = "0xifkj5dg4n3cy0hi76zy1ixyssxxpgy4yi4li7iq39cqbnkc9d8";
++    sha256 = "1gq8p38k92lsr6dbav6pgmw0adnzzhcs06jqdkr37p145vv6ls7v";
    };
  
-   # make .desktop Exec absolute
+   nativeBuildInputs = [ meson ninja pkgconfig gettext vala ];
