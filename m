@@ -1,43 +1,114 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chromium: Ignore unknown warning options
-Date: Wed, 08 Apr 2020 11:31:32 +0000
-Message-ID: <84709.patch.82de063d2d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] chromiumDev: Remove a patch that is already applied
+Date: Wed, 08 Apr 2020 11:31:33 +0000
+Message-ID: <84709.patch.631a5ef15a71@nixpkgs.nixlore.dev>
 In-Reply-To: <84709@nixpkgs.nixlore.dev>
 References: <84709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84709/commits/82de063d2d1e2e362494528bf604e28e7a32ceba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84709/commits/631a5ef15a719f7e3147a06eda7633528b888939
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can e.g. save around 150k lines of unnecessary log messages which
-take up around 66% of the total lines (based on a log of 80.0.3987.100):
-29527 warning: unknown warning option '-Wno-bitwise-conditional-parentheses'; did you mean '-Wno-bitwise-op-parentheses'? [-Wunknown-warning-option]
-29527 warning: unknown warning option '-Wno-builtin-assume-aligned-alignment' [-Wunknown-warning-option]
-29527 warning: unknown warning option '-Wno-deprecated-copy'; did you mean '-Wno-deprecated'? [-Wunknown-warning-option]
-29527 warning: unknown warning option '-Wno-final-dtor-non-final-class'; did you mean '-Wno-abstract-final-class'? [-Wunknown-warning-option]
-29527 warning: unknown warning option '-Wno-implicit-int-float-conversion'; did you mean '-Wno-implicit-float-conversion'? [-Wunknown-warning-option]
+This fixes the patch phase.
+I missed this problem in #83956.
 
-(cherry picked from commit 9f3914824de00943f215a996c0a056635d55ceee)
+(cherry picked from commit 36c712370912b808b52879a40dbb0d62e88cef23)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../networking/browsers/chromium/common.nix   |  5 +-
+ .../chromium/patches/webrtc-pulse.patch       | 61 -------------------
+ 2 files changed, 3 insertions(+), 63 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/webrtc-pulse.patch
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 45b2fd5223a3..661897da2e19 100644
+index 661897da2e19..b8497c811388 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -268,6 +268,11 @@ let
-       runHook postConfigure
-     '';
- 
-+    # Don't spam warnings about unknown warning options. This is useful because
-+    # our Clang is always older than Chromium's and the build logs have a size
-+    # of approx. 25 MB without this option (and this saves e.g. 66 %).
-+    NIX_CFLAGS_COMPILE = "-Wno-unknown-warning-option";
-+
-     buildPhase = let
-       # Build paralelism: on Hydra the build was frequently running into memory
-       # exhaustion, and even other users might be running into similar issues.
+@@ -129,8 +129,6 @@ let
+       ./patches/no-build-timestamps.patch
+       ./patches/widevine-79.patch
+       ./patches/dont-use-ANGLE-by-default.patch
+-      # fix race condition in the interaction with pulseaudio
+-      ./patches/webrtc-pulse.patch
+       # Unfortunately, chromium regularly breaks on major updates and
+       # then needs various patches backported in order to be compiled with GCC.
+       # Good sources for such patches and other hints:
+@@ -139,6 +137,9 @@ let
+       # - https://github.com/chromium/chromium/search?q=GCC&s=committer-date&type=Commits
+       #
+       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
++    ] ++ optionals (versionRange "80" "82.0.4076.0") [
++      # fix race condition in the interaction with pulseaudio
++      (githubPatch "704dc99bd05a94eb61202e6127df94ddfd571e85" "0nzwzfwliwl0959j35l0gn94sbsnkghs3dh1b9ka278gi7q4648z")
+     ] ++ optionals (useVaapi) [
+       # source: https://aur.archlinux.org/cgit/aur.git/tree/vaapi-fix.patch?h=chromium-vaapi
+       ./patches/vaapi-fix.patch
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/webrtc-pulse.patch b/pkgs/applications/networking/browsers/chromium/patches/webrtc-pulse.patch
+deleted file mode 100644
+index cf24e2704191..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/webrtc-pulse.patch
++++ /dev/null
+@@ -1,61 +0,0 @@
+-From 704dc99bd05a94eb61202e6127df94ddfd571e85 Mon Sep 17 00:00:00 2001
+-From: Dale Curtis <dalecurtis@chromium.org>
+-Date: Mon, 02 Mar 2020 22:12:22 +0000
+-Subject: [PATCH] Hold PulseAudio mainloop lock while querying input device info.
+-
+-a22cc23955cb3d58b7525c5103314226b3ce0137 moved this section out of
+-UpdateNativeAudioHardwareInfo(), but forgot to bring the lock along.
+-
+-R=guidou
+-
+-Bug: 1043040
+-Change-Id: I5b17a2cf0ad55d61c0811db1dae7045af4a91370
+-Reviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/2083814
+-Commit-Queue: Dale Curtis <dalecurtis@chromium.org>
+-Commit-Queue: Guido Urdaneta <guidou@chromium.org>
+-Reviewed-by: Guido Urdaneta <guidou@chromium.org>
+-Auto-Submit: Dale Curtis <dalecurtis@chromium.org>
+-Cr-Commit-Position: refs/heads/master@{#746115}
+----
+-
+-diff --git a/media/audio/pulse/audio_manager_pulse.cc b/media/audio/pulse/audio_manager_pulse.cc
+-index 90e9317..829846f 100644
+---- a/media/audio/pulse/audio_manager_pulse.cc
+-+++ b/media/audio/pulse/audio_manager_pulse.cc
+-@@ -104,22 +104,27 @@
+- 
+- AudioParameters AudioManagerPulse::GetInputStreamParameters(
+-     const std::string& device_id) {
+--  int user_buffer_size = GetUserBufferSize();
+--  int buffer_size =
+--      user_buffer_size ? user_buffer_size : kDefaultInputBufferSize;
+--
+-   UpdateNativeAudioHardwareInfo();
+--  auto* operation = pa_context_get_source_info_by_name(
+--      input_context_, default_source_name_.c_str(), DefaultSourceInfoCallback,
+--      this);
+--  WaitForOperationCompletion(input_mainloop_, operation, input_context_);
+-+
+-+  {
+-+    AutoPulseLock auto_lock(input_mainloop_);
+-+    auto* operation = pa_context_get_source_info_by_name(
+-+        input_context_, default_source_name_.c_str(), DefaultSourceInfoCallback,
+-+        this);
+-+    WaitForOperationCompletion(input_mainloop_, operation, input_context_);
+-+  }
+- 
+-   // We don't want to accidentally open a monitor device, so return invalid
+--  // parameters for those.
+-+  // parameters for those. Note: The value of |default_source_is_monitor_|
+-+  // depends on the the call to pa_context_get_source_info_by_name() above.
+-   if (device_id == AudioDeviceDescription::kDefaultDeviceId &&
+-       default_source_is_monitor_) {
+-     return AudioParameters();
+-   }
+-+
+-+  const int user_buffer_size = GetUserBufferSize();
+-+  const int buffer_size =
+-+      user_buffer_size ? user_buffer_size : kDefaultInputBufferSize;
+-   return AudioParameters(AudioParameters::AUDIO_PCM_LOW_LATENCY,
+-                          CHANNEL_LAYOUT_STEREO,
+-                          native_input_sample_rate_ ? native_input_sample_rate_
