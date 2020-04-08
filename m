@@ -1,33 +1,33 @@
-From: "Nejc Zupan" <nejc.zupan@gmail.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Automatically restart netdata on failures
-Date: Wed, 08 Apr 2020 19:58:55 +0000
-Message-ID: <84748.patch.479c521af98a@nixpkgs.nixlore.dev>
-In-Reply-To: <84748@nixpkgs.nixlore.dev>
-References: <84748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcsc-cyberjack: 3.99.5_SP12 -> 3.99.5_SP13
+Date: Wed, 08 Apr 2020 20:01:49 +0000
+Message-ID: <84749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84748/commits/479c521af98ade85b5910a87db5177443467c370
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84749
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had Netdata crash on me sometimes. Rarely but more than once. And I lost days of data before I noticed.
+Unfortunately, the upstream changelog consists of just the following:
 
-Let's be nice and restart it on failures by default.
+  * Update to the Reiner-SCT repository rev cyberJack@1374
+
+This is not very helpful since I haven't found a public SVN (I assume, since it's using integer revisions) repository, so I decided to diff the tarball against the old one, here's what I've found:
+
+  * No longer ship generated files from autotools
+  * Add support for REINER SCT cyberJack comfort PL
+  * Add support for tanJack USB
+  * Allow to override secoder information
+  * Lots of whitespace and coding style changes
+
+As mentioned above, the autotools-generated files are no longer shipped, so I've added `autoreconfHook` to `nativeBuildInputs`.
+
+I also verified the source tarball using the upstream hashes found here:
+
+http://downloads.reiner-sct.de/LINUX/Hashwerte/Hashwerte.txt
+
 ---
- nixos/modules/services/monitoring/netdata.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index e43241eea894..a5233a46e341 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -154,6 +154,7 @@ in {
-         ExecStart = "${cfg.package}/bin/netdata -P /run/netdata/netdata.pid -D -c ${configFile}";
-         ExecReload = "${pkgs.utillinux}/bin/kill -s HUP -s USR1 -s USR2 $MAINPID";
-         TimeoutStopSec = 60;
-+        Restart = "on-failure";
-         # User and group
-         User = cfg.user;
-         Group = cfg.group;
+GitHub: https://github.com/NixOS/nixpkgs/pull/84749
+base-commit: 05f3d961a986569f462d7e9989e8ac5c223c35aa
