@@ -1,27 +1,15 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "exFalso" <exFalso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam / steam-run: make it possible / document how to override steamrt dependencies
-Date: Fri, 03 Apr 2020 17:11:43 +0000
-Message-ID: <32881.c608557588@nixpkgs.nixlore.dev>
-In-Reply-To: <32881@nixpkgs.nixlore.dev>
-References: <32881@nixpkgs.nixlore.dev>
+Subject: Re: fetchurl: warn on GitHub/GitLab ref archives
+Date: Wed, 08 Apr 2020 16:05:41 +0000
+Message-ID: <32999.c611046739@nixpkgs.nixlore.dev>
+In-Reply-To: <32999@nixpkgs.nixlore.dev>
+References: <32999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32881#issuecomment-608557588
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32999#issuecomment-611046739
+X-GitHub-Login: exFalso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fghibellini that didn't work for me, but
-```
-#!/bin/bash
-
-(
-	cd "$( dirname "${BASH_SOURCE[0]}" )"
-	export LD_PRELOAD=
-	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:.
-	./deadcells detect.hl
-	./deadcells
-)
-```
-did work.
+Just saw this warning, why is fetchFromGitHub preferred? I'm currently using fetchurl because it's simply faster, especially with repos with many commits
