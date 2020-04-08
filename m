@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: add passthru.providedSessions
-Date: Tue, 07 Apr 2020 07:32:00 +0000
-Message-ID: <77410.closed.1586244720@nixpkgs.nixlore.dev>
-In-Reply-To: <77410@nixpkgs.nixlore.dev>
-References: <77410@nixpkgs.nixlore.dev>
+Subject: Re: KDE wallet crashes on start (plasma5)
+Date: Wed, 08 Apr 2020 05:18:48 +0000
+Message-ID: <77290.c610756549@nixpkgs.nixlore.dev>
+In-Reply-To: <77290@nixpkgs.nixlore.dev>
+References: <77290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77410
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/77290#issuecomment-610756549
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A fix is available at https://github.com/NixOS/nixpkgs/pull/84689. If someone else can verify it works, I think we can merge it to master and then release-20.03.
