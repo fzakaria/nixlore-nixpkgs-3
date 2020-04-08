@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] Revert "perlPackages.XMLParser: 2.46 -> 2.44"
-Date: Wed, 08 Apr 2020 01:48:35 +0000
-Message-ID: <84683.c610705937@nixpkgs.nixlore.dev>
-In-Reply-To: <84683@nixpkgs.nixlore.dev>
-References: <84683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.15 -> 0.9.16
+Date: Wed, 08 Apr 2020 01:53:14 +0000
+Message-ID: <84678.r389602907@nixpkgs.nixlore.dev>
+In-Reply-To: <84678@nixpkgs.nixlore.dev>
+References: <84678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84683#issuecomment-610705937
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84678#pullrequestreview-389602907
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 84678 [1](https://github.com/Mic92/nixpkgs-review)  1 package blacklisted:
+- tests.nixos-functions.nixos-test  1 package built:
+- xonsh
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
