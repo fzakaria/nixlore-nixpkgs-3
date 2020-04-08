@@ -1,74 +1,40 @@
 From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/47] gnome3.gnome-flashback: 3.36.0 -> 3.36.1
-Date: Wed, 08 Apr 2020 07:51:38 +0000
-Message-ID: <84694.patch.929db6184bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/47] gnome3.gnome-panel: 3.36.0 -> 3.36.1
+Date: Wed, 08 Apr 2020 07:51:39 +0000
+Message-ID: <84694.patch.fe8798333cce@nixpkgs.nixlore.dev>
 In-Reply-To: <84694@nixpkgs.nixlore.dev>
 References: <84694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/929db6184bced160044f2ddf5c95ab67d3eb2a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84694/commits/fe8798333ccea74b07a586106e42ddad2c0a9def
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/misc/gnome-flashback/default.nix  | 29 ++-----------------
- 1 file changed, 2 insertions(+), 27 deletions(-)
+ pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-index 3d8196f12f41..123261330e90 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , autoreconfHook
- , fetchurl
--, fetchpatch
- , gettext
- , glib
- , gnome-bluetooth
-@@ -31,7 +30,7 @@
+diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+index c73d551cdc51..a69331f2e8b6 100644
+--- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
++++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
+@@ -22,7 +22,7 @@
  
  let
-   pname = "gnome-flashback";
+   pname = "gnome-panel";
 -  version = "3.36.0";
 +  version = "3.36.1";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
-   # From data/sessions/Makefile.am
-   requiredComponentsCommon = [
-@@ -62,33 +61,9 @@ let
+@@ -30,7 +30,7 @@ in stdenv.mkDerivation rec {
  
-     src = fetchurl {
-       url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--      sha256 = "qwlTFs4wn6PpB7uZkpvnmECsSTa62OQMpgiIXoZoMRk=";
-+      sha256 = "16gknn5mj29i8svlncarj92qi0swdlziggxpg9rryqslsy896a2x";
-     };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "08x0xjrg36h6x5c68w5jf8gg57767p2m3ljgzyglx2ij0nfbpc8d";
++    sha256 = "1lxba8syy9gb50zxdk13gr1f62dfphwbb7njg6p26x9rvlkbf88y";
+   };
  
--    patches = [
--      # Fix locking screen from log out dialogue
--      # https://gitlab.gnome.org/GNOME/gnome-flashback/issues/43
--      (fetchpatch {
--        url = "https://gitlab.gnome.org/GNOME/gnome-flashback/-/commit/7b151e0a947e4b49e1cee80097c1f8946ba46af9.patch";
--        sha256 = "pJcJb6EGlInlWpLbbBajWydBtbiWK3AMHzsFQ26bmwA=";
--      })
--
--      # Hide GNOME Shell Extensions manager from menu
--      # https://gitlab.gnome.org/GNOME/gnome-flashback/issues/42
--      (fetchpatch {
--        url = "https://gitlab.gnome.org/GNOME/gnome-flashback/-/commit/75f95379779c24d42d1e72cdcd4c16a9c6db7657.patch";
--        sha256 = "cwKZSQTFi0f/T1Ld6vJceQFHBsikOhkp//J1IY5aMKA=";
--      })
--      (fetchpatch {
--        url = "https://gitlab.gnome.org/GNOME/gnome-flashback/-/commit/12cacf25b1190d9c9bba42f085e54895de7a076e.patch";
--        sha256 = "mx37kLs3x/e9RJCGN6z8/7b5Tz6yzxeN/14NFi8IWfA=";
--      })
--      (fetchpatch {
--        url = "https://gitlab.gnome.org/GNOME/gnome-flashback/-/commit/7954376f32348028a3bdba0ea182b0000c4fcb0a.patch";
--        sha256 = "ZEQcg9OoIOIMh/yUYQ9R1Ky8DElteaDQrSdwFtA4Yno=";
--      })
--    ];
--
-     # make .desktop Execs absolute
-     postPatch = ''
-       patch -p0 <<END_PATCH
+   # make .desktop Exec absolute
