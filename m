@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: init at 4.5.0
-Date: Wed, 08 Apr 2020 16:05:56 +0000
-Message-ID: <84730.r390117221@nixpkgs.nixlore.dev>
-In-Reply-To: <84730@nixpkgs.nixlore.dev>
-References: <84730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update biblesync+sword
+Date: Wed, 08 Apr 2020 16:11:58 +0000
+Message-ID: <84631.rc405643635@nixpkgs.nixlore.dev>
+In-Reply-To: <84631.rc404992645@nixpkgs.nixlore.dev>
+References: <84631@nixpkgs.nixlore.dev> <84631.rc404992645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84730#pullrequestreview-390117221
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84631#discussion_r405643635
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/sword/default.nix b/pkgs/development/libraries/sword/default.nix
+> @@ -1,13 +1,14 @@
+>  { stdenv, fetchurl, pkgconfig, icu, clucene_core, curl }:
+>  
+> +with stdenv.lib;
+
+It's just not that common, unless you have a good reason to do that... If you insist on using `with stdenv.lib`, then why not use `mkDerivation`? These are unnecessary changes for a mere update.
