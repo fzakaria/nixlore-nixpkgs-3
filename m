@@ -1,33 +1,49 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "Mike Sperber" <sperber@deinprogramm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Unbreak tensorflow haskell 1
-Date: Wed, 08 Apr 2020 13:48:02 +0000
-Message-ID: <84720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.tensorflow: Update dependencies
+Date: Wed, 08 Apr 2020 13:48:03 +0000
+Message-ID: <84720.patch.88578ec3e98f@nixpkgs.nixlore.dev>
+In-Reply-To: <84720@nixpkgs.nixlore.dev>
+References: <84720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84720/commits/88578ec3e98f35809faa77946f75bd972945fb0b
 X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-haskellPackages.tensorflow is currently badly broken. I have things working, and will submit the associated pull requests successively. First, I need updates to the various dependencies - this is this pull request.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is the first step towards unbreaking the tensorflow packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84720
-base-commit: 8e87b4ad958e7ffc055af92ce91127e9e52b916a
+ .../haskell-modules/configuration-hackage2nix.yaml    | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 959d51473528..fba50b2d5ca3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -2385,8 +2385,9 @@ extra-packages:
+   - http-conduit ^>= 2.2                # pre-lts-11.x versions neeed by git-annex 6.20180227
+   - inline-c < 0.6                      # required on GHC 8.0.x
+   - inline-c-cpp < 0.2                  # required on GHC 8.0.x
++  - lens-family ==1.2.3                 # required for tensorflow
++  - lens-family-core ==1.2.3            # required for tensorflow
+   - lens-labels == 0.1.*                # required for proto-lens-descriptors
+-  - mainland-pretty == 0.6.2.*          # required for tensorflow-opgen-0.1.0.0
+   - megaparsec >= 7.0.4 && < 8          # required for idris: https://github.com/idris-lang/Idris-dev/issues/4826
+   - mtl < 2.2                           # newer versions require transformers > 0.4.x, which we cannot provide in GHC 7.8.x
+   - mtl-prelude < 2                     # required for to build postgrest on mtl 2.1.x platforms
+@@ -2399,9 +2400,11 @@ extra-packages:
+   - persistent-sqlite < 2.7             # pre-lts-11.x versions neeed by git-annex 6.20180227
+   - prettyprinter == 1.6.1              # required by ghc 8.8.x, and dhall-1.29.0
+   - primitive == 0.5.1.*                # required to build alex with GHC 6.12.3
+-  - proto-lens == 0.2.*                 # required for tensorflow-proto-0.1.x on GHC 8.2.x
+-  - proto-lens-protobuf-types == 0.2.*  # required for tensorflow-proto-0.1.x on GHC 8.2.x
+-  - proto-lens-protoc == 0.2.*          # required for tensorflow-proto-0.1.x on GHC 8.2.x
++  - proto-lens == 0.5.*                 # required for tensorflow-proto
++  - proto-lens-protobuf-types == 0.5.*  # required for tensorflow-proto
++  - proto-lens-protoc == 0.5.*          # required for tensorflow-proto
++  - proto-lens-runtime == 0.5.*         # required for tensorflow-proto
++  - proto-lens-setup == 0.4.0.2         # required for tensorflow-proto
+   - QuickCheck < 2                      # required by test-framework-quickcheck and its users
+   - resolv == 0.1.1.2                   # required to build cabal-install-3.0.0.0 with pre ghc-8.8.x
+   - resourcet ==1.1.*                   # pre-lts-11.x versions neeed by git-annex 6.20180227
