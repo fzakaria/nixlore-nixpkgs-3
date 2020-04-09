@@ -1,45 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 5.4.1 -> 5.6
-Date: Thu, 09 Apr 2020 10:57:21 +0000
-Message-ID: <84800.patch.3028846cda54@nixpkgs.nixlore.dev>
-In-Reply-To: <84800@nixpkgs.nixlore.dev>
-References: <84800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.14.1 -> 1.14.2
+Date: Thu, 09 Apr 2020 10:58:12 +0000
+Message-ID: <84801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84800/commits/3028846cda54f3410f244d87f0e18f6e17b97a96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84801
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/btrfs-progs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index e3545315d6f7..5c73ee945c79 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btrfs-progs";
--  version = "5.4.1";
-+  version = "5.6";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    sha256 = "0scxg9p6z0wss92gmv5a8yxdmr8x449kb5v3bfnvs26n92r7zq7k";
-+    sha256 = "0srg276yccfmqz0skmmga3vbqx4wiqsk1l6h86n6ryhxa9viqcm1";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Utilities for the btrfs filesystem";
--    homepage = https://btrfs.wiki.kernel.org/;
-+    homepage = "https://btrfs.wiki.kernel.org/";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ raskin ];
-     platforms = platforms.linux;
+https://golang.org/doc/devel/release.html#go1.14.minor
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84801
+base-commit: 18a6a7783bde81ce166be250835fd3e3914dd004
