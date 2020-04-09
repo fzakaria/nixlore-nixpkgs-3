@@ -1,37 +1,31 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.SysVirt: 6.1.0 -> 6.2.0
-Date: Thu, 09 Apr 2020 14:20:34 +0000
-Message-ID: <84817.patch.02c5c39c30ae@nixpkgs.nixlore.dev>
-In-Reply-To: <84817@nixpkgs.nixlore.dev>
-References: <84817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode, vscodium: 1.43.2 -> 1.44.0
+Date: Thu, 09 Apr 2020 14:21:11 +0000
+Message-ID: <84818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84817/commits/02c5c39c30ae99aea6f4ceb56e7570ad84b5ba02
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84818
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 07af85d17366..ad041cb4f0ce 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17393,11 +17393,11 @@ let
- 
-   SysVirt = buildPerlModule rec {
-     pname = "Sys-Virt";
--    version = "6.1.0";
-+    version = "6.2.0";
-     src = assert version == pkgs.libvirt.version; pkgs.fetchgit {
-       url = git://libvirt.org/libvirt-perl.git;
--      rev = "v${version}";
--      sha256 = "00w4fmki7ff7i9bi39w2w15mvv38b5ifwk3zib90ny536r3n63sb";
-+      rev = "799b243230163ff4f8dde6293da8a0e31e7c900e";
-+      sha256 = "1k38d1ycx3ibgfzcr1iym7cvpwvygh6a2i5548m4qjb47vfi12rz";
-     };
-     nativeBuildInputs = [ pkgs.pkgconfig ];
-     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84818
+base-commit: 0d62914bcd4c64bfde2f5ad5f33278adc8a9f0e8
