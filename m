@@ -1,44 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 8.0.5 -> 8.0.7
-Date: Thu, 09 Apr 2020 23:39:19 +0000
-Message-ID: <84862.patch.6743b118b9c1@nixpkgs.nixlore.dev>
-In-Reply-To: <84862@nixpkgs.nixlore.dev>
-References: <84862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.03] iso-image: normalize volumeID
+Date: Thu, 09 Apr 2020 23:39:38 +0000
+Message-ID: <84863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84862/commits/6743b118b9c1cfea21fe3217fa5749b115930811
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/schollz/croc/releases/tag/v8.0.6
-https://github.com/schollz/croc/releases/tag/v8.0.7
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+I want https://gitlab.com/libosinfo/osinfo-db/-/merge_requests/107 to recognize 20.03.
+https://gitlab.com/libosinfo/osinfo-db/-/merge_requests/107#note_313094852
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 20c9fe714511..b4a74b620035 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "8.0.5";
-+  version = "8.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1qc7na1c0c5i2r19vg54ggvcmnkyz024hqlbzgix2v5n6wlpk0fc";
-+    sha256 = "06iwb2wm9wwcwl88rqhwbrky2ab0kbcyzmcv89vw533glknycw04";
-   };
- 
--  modSha256 = "1y6qfb71vaard2l9fv83alprwpvii0pbzl8b3damd4j9x158hk7b";
-+  modSha256 = "1gjigbc9511h3qd12j9ypdnmb5ia4x9f2mk7mxasy9p2xkcfyhpg";
- 
-   subPackages = [ "." ];
- 
+Backports https://github.com/NixOS/nixpkgs/pull/83551, see that thread also.
+
+###### How to test
+Build the iso. Does the OS recognize the iso with the new volume ID?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84863
+base-commit: a74e7092b0761f177a2bdb84693e1859de78950d
