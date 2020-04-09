@@ -1,47 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yafaray-core: 3.3.0 -> 3.4.1
-Date: Thu, 09 Apr 2020 10:03:09 +0000
-Message-ID: <84795.patch.fe72fe28d750@nixpkgs.nixlore.dev>
-In-Reply-To: <84795@nixpkgs.nixlore.dev>
-References: <84795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark: 3.2.2 -> 3.2.3
+Date: Thu, 09 Apr 2020 10:04:50 +0000
+Message-ID: <84796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84795/commits/fe72fe28d7503ad8888ef418f36090a3c8bfdd17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84796
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/yafaray-core/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.wireshark.org/docs/relnotes/wireshark-3.2.3.html
 
-diff --git a/pkgs/tools/graphics/yafaray-core/default.nix b/pkgs/tools/graphics/yafaray-core/default.nix
-index 6dd0b2068784..be8b20fd052c 100644
---- a/pkgs/tools/graphics/yafaray-core/default.nix
-+++ b/pkgs/tools/graphics/yafaray-core/default.nix
-@@ -7,13 +7,13 @@
- stdenv.mkDerivation rec {
- 
-     pname = "yafaray-core";
--    version = "3.3.0";
-+    version = "3.4.1";
- 
-     src = fetchFromGitHub {
-       owner  = "YafaRay";
-       repo   = "Core";
-       rev    = "v${version}";
--      sha256 = "04p3nlg1rv617qf8v1nzjl6f0w43rvi8w9j6l6ck4bvl77v6cjp6";
-+      sha256 = "0ipkrgn5siad6y8naw1pgxkxas70l09g97vabyfbx1k67xrr4ldp";
-     };
- 
-     preConfigure = ''
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-     meta = with stdenv.lib; {
-       description = "A free, open source raytracer";
--      homepage = http://www.yafaray.org;
-+      homepage = "http://www.yafaray.org";
-       maintainers = with maintainers; [ hodapp ];
-       license = licenses.lgpl21;
-       platforms = platforms.linux;
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84796
+base-commit: 6cbc9c82e6addf4afc0588409aa6eec2b2a049d7
