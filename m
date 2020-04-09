@@ -1,28 +1,34 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Brscan4 scanimage segfault
-Date: Thu, 09 Apr 2020 15:10:49 +0000
-Message-ID: <84819.c611581587@nixpkgs.nixlore.dev>
-In-Reply-To: <84819@nixpkgs.nixlore.dev>
-References: <84819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subsurface: 4.8.2 -> 4.9.3
+Date: Thu, 09 Apr 2020 15:11:14 +0000
+Message-ID: <84822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84819#issuecomment-611581587
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84822
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to work when using `brscan4`:
-```
-LD_LIBRARY_PATH="/nix/store/qrjn0dxx0qls6ddzdgw5hgd4d4wjj2kb-libusb-1.0.23/lib:$LD_LIBRARY_PATH" scanimage -L
-device `brother4:net1;dev0' is a Brother *tijl MFC-6490CW
-device `v4l:/dev/video0' is a Noname Integrated Camera: Integrated C virtual device
-```
-But not when using `brscan3` (which I'm ~writing~ packaging atm because brscan4 doesn't support my scanner model, see https://github.com/NixOS/nixpkgs/issues/84802):
-```
- LD_LIBRARY_PATH="/nix/store/qrjn0dxx0qls6ddzdgw5hgd4d4wjj2kb-libusb-1.0.23/lib:$LD_LIBRARY_PATH" scanimage -L
-bugchk_free(ptr=(nil))@brother_modelinf.c(473)
-[1]    23948 abort (core dumped)  LD_LIBRARY_PATH= scanimage -L
-```
+This bumps subsurface to the latest release, and applies a patch to make
+it work with libgit2 v1.0.
 
-That means that I can go on from here, but brscan4 is still broken for me too.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84822
+base-commit: afd2e244c47b75e01aa81fd7da7e8fd2864b1e41
