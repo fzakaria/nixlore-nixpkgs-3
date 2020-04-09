@@ -1,15 +1,15 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.6.0 -> 68.7.0
-Date: Thu, 09 Apr 2020 06:15:12 +0000
-Message-ID: <84773.c611349622@nixpkgs.nixlore.dev>
-In-Reply-To: <84773@nixpkgs.nixlore.dev>
-References: <84773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: do not use ld.gold with musl libc #84670
+Date: Thu, 09 Apr 2020 06:40:59 +0000
+Message-ID: <84741.c611358076@nixpkgs.nixlore.dev>
+In-Reply-To: <84741@nixpkgs.nixlore.dev>
+References: <84741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84773#issuecomment-611349622
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84741#issuecomment-611358076
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thunderbird-bin worked through some general usage testing
+I think we also need to backport to 20.03
