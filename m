@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsd: 0.16.0 -> 0.17.0
-Date: Thu, 09 Apr 2020 11:40:31 +0000
-Message-ID: <84794.merged.1586432431@nixpkgs.nixlore.dev>
-In-Reply-To: <84794@nixpkgs.nixlore.dev>
-References: <84794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weboob: 1.5 -> 2.0
+Date: Thu, 09 Apr 2020 11:42:40 +0000
+Message-ID: <84659.merged.1586432560@nixpkgs.nixlore.dev>
+In-Reply-To: <84659@nixpkgs.nixlore.dev>
+References: <84659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84794
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84659
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8cf8a31c68ea8bb135b3846192de96b97f89de7.
+Merged into master as a0bfecdd78339223d2478a5fbe264f630d11982b.
