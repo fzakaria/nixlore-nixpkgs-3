@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.107.7 -> 0.108.2
-Date: Thu, 09 Apr 2020 12:41:09 +0000
-Message-ID: <84724.c611505922@nixpkgs.nixlore.dev>
-In-Reply-To: <84724@nixpkgs.nixlore.dev>
-References: <84724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papirus-icon-theme: 20200301 -> 20200405
+Date: Thu, 09 Apr 2020 12:42:49 +0000
+Message-ID: <84780.merged.1586436169@nixpkgs.nixlore.dev>
+In-Reply-To: <84780@nixpkgs.nixlore.dev>
+References: <84780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84724#issuecomment-611505922
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84780
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed now.
+Merged into master as b1e0766c73961b117bd3a56867fe2189fc18ac75.
