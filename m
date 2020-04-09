@@ -1,30 +1,35 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lsd: add filalex77 to maintainers
-Date: Thu, 09 Apr 2020 09:52:42 +0000
-Message-ID: <84794.patch.41bcd8652dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <84794@nixpkgs.nixlore.dev>
-References: <84794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: create certificates in subdirectory
+Date: Thu, 09 Apr 2020 09:53:03 +0000
+Message-ID: <84781.c611439942@nixpkgs.nixlore.dev>
+In-Reply-To: <84781@nixpkgs.nixlore.dev>
+References: <84781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84794/commits/41bcd8652dc1a153a3a0b17c9e7322f15211f1c7
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611439942
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lsd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+One can add the following snippet to their configuration.nix to add the migration code:
 
-diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
-index e59a1d80a7d5..4e2b3a91a069 100644
---- a/pkgs/tools/misc/lsd/default.nix
-+++ b/pkgs/tools/misc/lsd/default.nix
-@@ -26,6 +26,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = https://github.com/Peltoche/lsd;
-     description = "The next gen ls command";
-     license = licenses.asl20;
--    maintainers = [ maintainers.marsam ];
-+    maintainers = with maintainers; [ filalex77 marsam ];
-   };
- }
+```
+  systemd.services = lib.mapAttrs' (cert: data:  {
+    name = "acme-${cert}";
+    value = {
+      preStart = ''
+        if [ -d /var/lib/acme/.lego/accounts -a -! -d /var/lib/acme/.lego/${cert}/accounts ]; then
+          cp -a /var/lib/acme/.lego/accounts /var/lib/acme/.lego/${cert}/accounts
+        fi
+        if [ -d /var/lib/acme/.lego/certificates -a -! -d /var/lib/acme/.lego/${cert}/certificates ]; then
+          mkdir -p /var/lib/acme/.lego/${cert}/certificates
+          cp -a /var/lib/acme/.lego/certificates/${data.domain}.* /var/lib/acme/.lego/${cert}/certificates/
+        fi
+        chown -R ${data.user}:${data.group} /var/lib/acme/.lego/${cert}/
+      '';
+    };
+  }) config.security.acme.certs;
+```
+
+I might announce that in a discourse post.
