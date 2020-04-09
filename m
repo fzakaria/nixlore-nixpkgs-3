@@ -1,43 +1,47 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] iso-image: make sure volumeID is less than 32 chars
-Date: Thu, 09 Apr 2020 23:39:41 +0000
-Message-ID: <84863.patch.0a634109d495@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] iso-image: make $ARCH shorter
+Date: Thu, 09 Apr 2020 23:39:42 +0000
+Message-ID: <84863.patch.17d67c00c92a@nixpkgs.nixlore.dev>
 In-Reply-To: <84863@nixpkgs.nixlore.dev>
 References: <84863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863/commits/0a634109d495f6cfa36b1a5083e9631f38c2cb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863/commits/17d67c00c92aa4a20b72da2c9e7add277660c4b0
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 591e8d5708b5c245d4349479828f4c05a45979e8)
+we use stdenv.hostPlatform.uname.processor, which I believe is just like
+`uname -p`.
+
+Example values:
+```
+(import <nixpkgs> { system = "x86_64-linux"; }).stdenv.hostPlatform.uname.processor
+"x86_64"
+
+(import <nixpkgs> { system = "aarch64-linux"; }).stdenv.hostPlatform.uname.processor
+aarch64
+
+(import <nixpkgs> { system = "armv7l-linux"; }).stdenv.hostPlatform.uname.processor
+"armv7l"
+```
+
+(cherry picked from commit df8c30fa25637f7ae6fe427dc6d55536707a5e92)
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ nixos/modules/installer/cd-dvd/iso-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 58589b6b8247..b85f20bb09bc 100644
+index b85f20bb09bc..5243a8aa747b 100644
 --- a/nixos/modules/installer/cd-dvd/iso-image.nix
 +++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -524,6 +524,19 @@ in
-   };
+@@ -427,7 +427,7 @@ in
  
-   config = {
-+    assertions = [
-+      {
-+        assertion = !(stringLength config.isoImage.volumeID > 32);
-+        # https://wiki.osdev.org/ISO_9660#The_Primary_Volume_Descriptor
-+        # Volume Identifier can only be 32 bytes
-+        message = let
-+          length = stringLength config.isoImage.volumeID;
-+          howmany = toString length;
-+          toomany = toString (length - 32);
-+        in
-+        "isoImage.volumeID ${config.isoImage.volumeID} is ${howmany} characters. That is ${toomany} characters longer than the limit of 32.";
-+      }
-+    ];
- 
-     boot.loader.grub.version = 2;
- 
+     isoImage.volumeID = mkOption {
+       # nixos-$EDITION-$RELEASE-$ARCH
+-      default = "nixos${optionalString (config.isoImage.edition != "") "-${config.isoImage.edition}"}-${config.system.nixos.release}-${pkgs.stdenv.hostPlatform.system}";
++      default = "nixos${optionalString (config.isoImage.edition != "") "-${config.isoImage.edition}"}-${config.system.nixos.release}-${pkgs.stdenv.hostPlatform.uname.processor}";
+       description = ''
+         Specifies the label or volume ID of the generated ISO image.
+         Note that the label is used by stage 1 of the boot process to
