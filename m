@@ -1,19 +1,17 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddgr: 1.7 -> 1.8
-Date: Thu, 09 Apr 2020 19:06:25 +0000
-Message-ID: <84767.r391057767@nixpkgs.nixlore.dev>
-In-Reply-To: <84767@nixpkgs.nixlore.dev>
-References: <84767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] unit: 1.14.0 -> 1.16.0
+Date: Thu, 09 Apr 2020 19:08:29 +0000
+Message-ID: <84840.r391059146@nixpkgs.nixlore.dev>
+In-Reply-To: <84840@nixpkgs.nixlore.dev>
+References: <84840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84767#pullrequestreview-391057767
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84840#pullrequestreview-391059146
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me!
-
-Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
