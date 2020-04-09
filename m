@@ -1,36 +1,129 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/k3s: add initial k3s service
-Date: Thu, 09 Apr 2020 07:55:27 +0000
-Message-ID: <84783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/k3s: add initial k3s service
+Date: Thu, 09 Apr 2020 07:55:28 +0000
+Message-ID: <84783.patch.76eb5b61a3b4@nixpkgs.nixlore.dev>
+In-Reply-To: <84783@nixpkgs.nixlore.dev>
+References: <84783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84783/commits/76eb5b61a3b433e3535810ed23733309a9c73c2e
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I thought that others might find this service definition handy! I'll use it whether we land it in the tree or not.
-
-###### Things done
-
-I added a k3s service with a few options that I personally find handy.
-
-Note that this is my first nixos module, so it's _very_ likely I'm missing something I should do. I don't know if I need to do more for docs, or if there's more testing I need to do.
-
-I would definitely appreciate any pointers for stuff I might have missed or should do for a new module. If there's an exemplary pull request I could mimic, I'd be happy to take inspiration from that.
-
-###### Testing done
-I tested this on my nixos machine with the following config:
-```
-  services.k3s.enable = true;
-  services.k3s.role = "server";
-  services.k3s.docker = true;
-```
-With that configuration, running `sudo k3s kubectl get pod` and such worked as I'd expect.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84783
-base-commit: 1d20b2872ffac15ed363cef822ba72428a98b220
+ .../modules/services/cluster/k3s/default.nix  | 104 ++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 nixos/modules/services/cluster/k3s/default.nix
+
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+new file mode 100644
+index 000000000000..5ef5220e33b8
+--- /dev/null
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -0,0 +1,104 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let
++  cfg = config.services.k3s;
++in
++{
++  # interface
++  options.services.k3s = {
++    enable = mkEnableOption "k3s";
++
++    role = mkOption {
++      description = ''
++        Whether k3s should run as a server or agent.
++        Note that the server, by default, also runs as an agent.
++      '';
++      default = "server";
++      type = types.enum [ "server" "agent" ];
++    };
++
++    serverAddr = mkOption {
++      type = types.str;
++      description = "The k3s server to connect to. This option only makes sense for an agent.";
++      example = "https://10.0.0.10:6443";
++      default = "";
++    };
++    token = mkOption {
++      type = types.str;
++      description = "The k3s token to use when connecting to the server. This option only makes sense for an agent.";
++    };
++
++    docker = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Use docker to run containers rather than the built-in containerd.";
++    };
++
++    extraFlags = mkOption {
++      description = "Extra flags to pass to the k3s command.";
++      default = "";
++      example = "--no-deplooy traefik --cluster-cidr 10.24.0.0/16";
++    };
++
++    disableAgent = mkOption {
++      type = types.bool;
++      default = false;
++      description = "Only run the server. This option only makes sense for a server.";
++    };
++  };
++
++  # implementation
++  config = mkMerge [
++    (
++      mkIf (cfg.role == "server") {
++        services.k3s.serverAddr = "";
++        services.k3s.token = "";
++      }
++    )
++    (
++      mkIf cfg.docker {
++        virtualisation.docker = {
++          enable = mkDefault true;
++        };
++      }
++    )
++    (
++      mkIf cfg.enable {
++        systemd.services.k3s = let
++          flags = concatStrings (
++            intersperse " " (
++              remove "" [
++                (if cfg.docker then "--docker" else "")
++                (if (cfg.serverAddr != "") then "--server ${cfg.serverAddr}" else "")
++                (if (cfg.token != "") then "--token ${cfg.token}" else "")
++                (if cfg.disableAgent then "--disable-agent" else "")
++                cfg.extraFlags
++              ]
++            )
++          );
++        in
++          {
++            description = "k3s service";
++            after = if cfg.docker then [ "docker.service" ] else [];
++            wantedBy = [ "multi-user.target" ];
++            serviceConfig = {
++              # Taken from https://github.com/rancher/k3s/blob/v1.17.4+k3s1/contrib/ansible/roles/k3s/node/templates/k3s.service.j2
++              Type = "notify";
++              KillMode = "process";
++              Delegate = "yes";
++              LimitNOFILE = "infinity";
++              LimitNPROC = "infinity";
++              LimitCORE = "infinity";
++              TasksMax = "infinity";
++              Restart = "always";
++              RestartSec = "5s";
++              ExecStart = "${pkgs.k3s}/bin/k3s ${cfg.role} ${flags}";
++            };
++          };
++
++        environment.systemPackages = [ pkgs.k3s ] ++ (if cfg.docker then [ pkgs.docker ] else []);
++      }
++    )
++  ];
++}
