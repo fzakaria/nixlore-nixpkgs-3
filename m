@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 2020-03-24 -> 2020-04-07
-Date: Thu, 09 Apr 2020 12:14:27 +0000
-Message-ID: <84501.c611495337@nixpkgs.nixlore.dev>
-In-Reply-To: <84501@nixpkgs.nixlore.dev>
-References: <84501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.41 -> 2.4.43 [20.03]
+Date: Thu, 09 Apr 2020 12:42:52 +0000
+Message-ID: <84293.merged.1586436172@nixpkgs.nixlore.dev>
+In-Reply-To: <84293@nixpkgs.nixlore.dev>
+References: <84293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84501#issuecomment-611495337
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84293
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp backported as c25e25f46f696c851ed9fd58f4542d9ca9d06e4e. If you want to use it now, you may need some patience though, I had to compile rustc, cargo and nix locally.
+Merged into release-20.03 as 0ef4da1ea1429efc0aae45f6c65885bd44de8e73.
