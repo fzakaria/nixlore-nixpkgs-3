@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Thu, 09 Apr 2020 16:34:00 +0000
-Message-ID: <82753.rc406330523@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.patch.1e343d1638aa@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.patch.1e343d1638aa@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2020 19:16:00 +0000
+Message-ID: <82753.rc406421637@nixpkgs.nixlore.dev>
+In-Reply-To: <82753.rc406330523@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev> <82753.rc406330523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r406330523
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r406421637
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extension=${phpExtensions.pdo_mysql}/lib/php/extensions/pdo_mysql.so
 > +  '';
 
-There are two functions which do this automatically for you - `php.withExtensions` and `php.buildEnv`; please use them instead. You can find the documentation in `doc/languages-frameworks/php.section.md`.
+Using this you shouldn't need to wrap `migrate` below with the env variable `PHP_INI_SCAN_DIR` because it will interfere with the wrapper.
