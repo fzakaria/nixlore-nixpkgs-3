@@ -1,41 +1,19 @@
-From: "Mike Sperber" <sperber@deinprogramm.de>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: Unbreak on macOS
-Date: Thu, 09 Apr 2020 08:19:35 +0000
-Message-ID: <84785.patch.076f221a0bce@nixpkgs.nixlore.dev>
-In-Reply-To: <84785@nixpkgs.nixlore.dev>
-References: <84785@nixpkgs.nixlore.dev>
+Subject: Re: gnome-boxes: unable to use ISO installation media
+Date: Thu, 09 Apr 2020 08:20:00 +0000
+Message-ID: <84637.c611398468@nixpkgs.nixlore.dev>
+In-Reply-To: <84637@nixpkgs.nixlore.dev>
+References: <84637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84785/commits/076f221a0bce289985f8b8b08f85932aff7c44b5
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84637#issuecomment-611398468
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport an unexec fix.
----
- pkgs/applications/editors/emacs/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Boxes update is now in https://github.com/NixOS/nixpkgs/pull/84694 
 
-diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-index 2b40eb77e2cf..ecf1e8d16485 100644
---- a/pkgs/applications/editors/emacs/default.nix
-+++ b/pkgs/applications/editors/emacs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, ncurses, xlibsWrapper, libXaw, libXpm
-+{ stdenv, lib, fetchurl, fetchpatch, ncurses, xlibsWrapper, libXaw, libXpm
- , Xaw3d, libXcursor,  pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
- , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
- , alsaLib, cairo, acl, gpm, AppKit, GSS, ImageIO, m17n_lib, libotf
-@@ -44,6 +44,11 @@ stdenv.mkDerivation rec {
-   patches = [
-     ./clean-env.patch
-     ./tramp-detect-wrapped-gvfsd.patch
-+    # unbreak macOS unexec
-+    (fetchpatch {
-+      url = https://github.com/emacs-mirror/emacs/commit/888ffd960c06d56a409a7ff15b1d930d25c56089.patch;
-+      sha256 = "08q3ygdigqwky70r47rcgzlkc5jy82xiq8am5kwwy891wlpl7frw";
-+    })
-   ];
- 
-   postPatch = lib.optionalString srcRepo ''
+The libvirt patch is actually included upstream - https://gitlab.com/libvirt/libvirt/-/commit/3918dbd84e4951b43f93fbf50ef52be00274850c 
+
+From what I see it's part of 6.2.0 release with NixOS / nixpkgs currently shipping 6.1.0. I could test the version bump locally instead of patching 6.1.0 but I'm hestitant to submit an update myself as I know next to nothing about libvirt stuff so would prefer to leave it to someone else.
