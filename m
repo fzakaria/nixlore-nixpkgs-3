@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cppo:_1.6.5_=E2=86=92_1.6.6?=
-Date: Thu, 09 Apr 2020 08:03:00 +0000
-Message-ID: <84076.merged.1586419380@nixpkgs.nixlore.dev>
-In-Reply-To: <84076@nixpkgs.nixlore.dev>
-References: <84076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: add pipewire patch for wayland users
+Date: Thu, 09 Apr 2020 08:12:06 +0000
+Message-ID: <84233.rc406031196@nixpkgs.nixlore.dev>
+In-Reply-To: <84233.rc403510406@nixpkgs.nixlore.dev>
+References: <84233@nixpkgs.nixlore.dev> <84233.rc403510406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84076
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84233#discussion_r406031196
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cf775aee93760b1107a1aa87dbd2a5883fa9e64.
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -94,6 +94,7 @@ stdenv.mkDerivation ({
+>    patches = [
+>      ./env_var_for_system_dir.patch
+>    ]
+> +  ++ lib.optional waylandSupport ./fedora-pipewire.patch
+
+Yeah, use `https://github.com/xhorak/firefox-devedition-flatpak/raw/303388734fb213a9c4e5836f5017a4a849372bdb/org.mozilla.FirefoxNightly/firefox-pipewire.patch` then.
