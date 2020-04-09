@@ -1,45 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] img2pdf: 0.3.3 -> 0.3.4
-Date: Thu, 09 Apr 2020 20:25:18 +0000
-Message-ID: <84844.patch.29d73d321aac@nixpkgs.nixlore.dev>
-In-Reply-To: <84844@nixpkgs.nixlore.dev>
-References: <84844@nixpkgs.nixlore.dev>
+Subject: gst-plugins-bad: consider disabling zbar by default
+Date: Thu, 09 Apr 2020 20:25:20 +0000
+Message-ID: <84845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84844/commits/29d73d321aacf6915faf866f80108073b176a0fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84845
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/img2pdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While packaging a gtk application depending on gst-plugins-bad (it needs the hls decoder), I discovered that gst-plugins-bad by default pulls in qtbase and qtx11extras because of the default dependency on zbar.
+This unnecessarily increases the dependency size for gtk applications hugely. gstreamer is a media framework used accross different UI toolkits, so IMHO it should depend on UI toolkit specific stuff as little as possible.
+I could just disable zbar support for my build, but honestly I assume that *not* needing zbar support is the default case rather then the other way around.
 
-diff --git a/pkgs/applications/misc/img2pdf/default.nix b/pkgs/applications/misc/img2pdf/default.nix
-index 902e9268f722..972e3b7e7b60 100644
---- a/pkgs/applications/misc/img2pdf/default.nix
-+++ b/pkgs/applications/misc/img2pdf/default.nix
-@@ -4,11 +4,11 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "img2pdf";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ksn33j9d9df04n4jx7dli70d700rafbm37gjaz6lwsswrzc2xwx";
-+    sha256 = "0jgfk191vvxn2r6bbdknvw5v510mx9g0xrgnmcghaxkv65zjnj0b";
-   };
- 
-   doCheck = false; # needs pdfrw
-@@ -19,7 +19,7 @@ buildPythonApplication rec {
- 
-   meta = with stdenv.lib; {
-     description = "Convert images to PDF via direct JPEG inclusion";
--    homepage = https://gitlab.mister-muffin.de/josch/img2pdf;
-+    homepage = "https://gitlab.mister-muffin.de/josch/img2pdf";
-     license = licenses.lgpl2;
-     platforms = platforms.unix;
-     maintainers = [ maintainers.veprbl ];
+Alternatively, the zbar expression could be refactored a bit: Enabling video support pulls in *both* qt and gtk3, as it build widgets for both of them. It might be possible to split these 2 widgets up. But then we'd need to somehow pass through gstreamer what toolkit we actually need now.
+
+What do you think of that?
+
+/cc-ing maintainers:
+@matthewbauer for gst-plugins-bad
+@delroth @7c6f434c for zbar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84845
