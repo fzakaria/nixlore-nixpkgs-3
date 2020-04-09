@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Too many Lutris packages
-Date: Thu, 09 Apr 2020 12:16:11 +0000
-Message-ID: <84647.c611495955@nixpkgs.nixlore.dev>
-In-Reply-To: <84647@nixpkgs.nixlore.dev>
-References: <84647@nixpkgs.nixlore.dev>
+Subject: Scanimage segfault
+Date: Thu, 09 Apr 2020 12:22:54 +0000
+Message-ID: <84806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84647#issuecomment-611495955
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84806
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-https://discourse.nixos.org/t/types-of-package-duplication-in-nix-search/6631/1
+With
+```
+hardware.sane.enable = true;
+```
+
+I get:
+
+```
+scanimage -L  
+scanimage: error while loading libusb-1.0.so.0 from libusb-0.1.so.4: libusb-1.0.so.0: cannot open shared object file: No such file or directory
+[1]    22999 segmentation fault (core dumped)  scanimage -L
+```
+
+This blocks me from working on https://github.com/NixOS/nixpkgs/issues/84802
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84806
