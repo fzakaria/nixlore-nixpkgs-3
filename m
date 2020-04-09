@@ -1,73 +1,68 @@
 From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.nsenter: init at 0.2.0
-Date: Thu, 09 Apr 2020 09:52:38 +0000
-Message-ID: <84793.patch.d70977dc29e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pylxd: init at 2.2.10
+Date: Thu, 09 Apr 2020 09:52:39 +0000
+Message-ID: <84793.patch.d9403f5a9d64@nixpkgs.nixlore.dev>
 In-Reply-To: <84793@nixpkgs.nixlore.dev>
 References: <84793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793/commits/d70977dc29e581642f39ba82f172446e7cb7e5ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793/commits/d9403f5a9d64b56e041d195d7e86ffda61983321
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nsenter/default.nix        | 34 +++++++++++++++++++
+ .../python-modules/pylxd/default.nix          | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/nsenter/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pylxd/default.nix
 
-diff --git a/pkgs/development/python-modules/nsenter/default.nix b/pkgs/development/python-modules/nsenter/default.nix
+diff --git a/pkgs/development/python-modules/pylxd/default.nix b/pkgs/development/python-modules/pylxd/default.nix
 new file mode 100644
-index 000000000000..56d1c35179b7
+index 000000000000..36dbf188abd0
 --- /dev/null
-+++ b/pkgs/development/python-modules/nsenter/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, buildPythonPackage, fetchPypi, contextlib2, flake8, pathlib, pythonOlder, pythonAtLeast }:
++++ b/pkgs/development/python-modules/pylxd/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, pbr, dateutil, ws4py, requests-unixsocket, requests-toolbelt }:
 +
 +buildPythonPackage rec {
-+  pname = "nsenter";
-+  version = "0.2";
++  pname = "pylxd";
++  version = "2.2.10";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jr5592pshzn0ck75xb4f8dmcya8vb7x8byp9j7991fy0g5ihsl7";
++    sha256 = "0apzvqa6wavn4b7ajj8xdvrd76dg8a5fr7kjv77mymsaqpy1a54v";
 +  };
 +
 +  propagatedBuildInputs = [
-+    contextlib2
-+    flake8
-+  ] ++ lib.optional (pythonOlder "3.4") [
-+    pathlib
++    pbr
++    dateutil
++    ws4py
++    requests-unixsocket
++    requests-toolbelt
 +  ];
 +
-+  prePatch = lib.optionalString (pythonAtLeast "3.4") ''
-+    sed '/^pathlib$/d' -i requirements.txt # included in std since python 3.4
-+  '' + ''
-+    sed '/^argparse$/d' -i requirements.txt # included in std with python 2 and 3 for some time
-+  '';
-+
-+  # there are none
++  # tests require an old version of requests-mock that we do not have a package for
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Enter kernel namespaces from Python";
-+    homepage = "https://github.com/zalando/python-nsenter";
++    description = "A Python library for interacting with the LXD REST API";
++    homepage = "https://pylxd.readthedocs.io/en/latest/";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ petabyteboy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b47ce382bc8..98a4feb176a7 100644
+index 98a4feb176a7..390ddc80e4ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -975,6 +975,8 @@ in {
+@@ -1204,6 +1204,8 @@ in {
  
-   ntlm-auth = callPackage ../development/python-modules/ntlm-auth { };
+   pylev = callPackage ../development/python-modules/pylev { };
  
-+  nsenter = callPackage ../development/python-modules/nsenter { };
++  pylxd = callPackage ../development/python-modules/pylxd { };
 +
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+   pymatgen = callPackage ../development/python-modules/pymatgen { };
  
-   numericalunits = callPackage ../development/python-modules/numericalunits { };
+   pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
