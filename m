@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] linux_*_hardened: use linux-hardened patch set
-Date: Thu, 09 Apr 2020 05:59:48 +0000
-Message-ID: <84522.rc405972884@nixpkgs.nixlore.dev>
-In-Reply-To: <84522.rc405972733@nixpkgs.nixlore.dev>
-References: <84522@nixpkgs.nixlore.dev> <84522.rc405972733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: 2020-03-24 -> 2020-04-07
+Date: Thu, 09 Apr 2020 06:27:56 +0000
+Message-ID: <84501.c611353775@nixpkgs.nixlore.dev>
+In-Reply-To: <84501@nixpkgs.nixlore.dev>
+References: <84501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522#discussion_r405972884
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84501#issuecomment-611353775
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -249,6 +249,11 @@ mapAliases ({
->    links = links2; # added 2016-01-31
->    linux_rpi0 = linux_rpi1;
->    linuxPackages_rpi0 = linuxPackages_rpi1;
-> +
-> +  # added 2020-04-04
-> +  linuxPackages_testing_hardened = throw "linuxPackages_testing_hardened has been removed, please use linuxPackages_latest_hardened";
-> +  linux_testing_hardened = throw "linux_testing_hardened has been removed, please use linux_latest_hardened";
-
-Nevermind. Did not check the filename properly.
+We'll also need this on stable: https://hydra.nixos.org/job/nixos/release-20.03/nixos.tests.hydra.hydra-unstable.x86_64-linux #80379
