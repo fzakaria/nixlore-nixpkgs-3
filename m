@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 6.1.0 -> 6.2.0
-Date: Thu, 09 Apr 2020 18:38:42 +0000
-Message-ID: <84817.merged.1586457522@nixpkgs.nixlore.dev>
-In-Reply-To: <84817@nixpkgs.nixlore.dev>
-References: <84817@nixpkgs.nixlore.dev>
+Subject: Re: gnome-boxes: unable to use ISO installation media
+Date: Thu, 09 Apr 2020 18:38:49 +0000
+Message-ID: <84637.closed.1586457529@nixpkgs.nixlore.dev>
+In-Reply-To: <84637@nixpkgs.nixlore.dev>
+References: <84637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84637
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 939fcdcbddf5713552a9a4ed61389f13f4a88188.
+Closed.
