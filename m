@@ -1,26 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libvirt: 6.1.0 -> 6.2.0
-Date: Thu, 09 Apr 2020 18:09:50 +0000
-Message-ID: <84817.r391019473@nixpkgs.nixlore.dev>
-In-Reply-To: <84817@nixpkgs.nixlore.dev>
-References: <84817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fparser: init at 4.5.1
+Date: Thu, 09 Apr 2020 18:15:57 +0000
+Message-ID: <84654.rc406388799@nixpkgs.nixlore.dev>
+In-Reply-To: <84654.rc406150651@nixpkgs.nixlore.dev>
+References: <84654@nixpkgs.nixlore.dev> <84654.rc406150651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84817#pullrequestreview-391019473
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r406388799
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/fparser/default.nix b/pkgs/applications/science/electronics/fparser/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "fparser";
+> +    rev = "a59e1f51e32096bfe2a0a2640d5dffc7ae6ba37b";
+> +    sha256 = "0wayml1mlyi922gp6am3fsidhzsilziksdn5kbnpcln01h8555ad";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  enableParallelBuilding = true;
 
-diff LGTM
-commits LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/84817
-33 package built:
-collectd collectd-data docker-machine-kvm docker-machine-kvm2 gnome3.gnome-boxes haskellPackages.libvirt-hs libguestfs libguestfs-with-appliance libvirt libvirt-glib libvmi minikube minishift perl528Packages.SysVirt perl530Packages.SysVirt python27Packages.guestfs python37Packages.guestfs python37Packages.libvirt python38Packages.guestfs python38Packages.libvirt rubyPackages.ruby-libvirt rubyPackages_2_5.ruby-libvirt rubyPackages_2_7.ruby-libvirt terraform-full terraform-providers.libvirt terraform_0_11-full terragrunt vagrant virt-manager virt-manager-qt virt-top virt-viewer virtlyst
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Good catch, I've removed that line.
