@@ -1,17 +1,31 @@
-From: "jjwatt" <jjwatt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dasm: init at 2.20.13
-Date: Thu, 09 Apr 2020 02:00:18 +0000
-Message-ID: <84739.c611285206@nixpkgs.nixlore.dev>
-In-Reply-To: <84739@nixpkgs.nixlore.dev>
-References: <84739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pglast: 1.8 -> 1.10
+Date: Thu, 09 Apr 2020 02:00:23 +0000
+Message-ID: <84766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84739#issuecomment-611285206
-X-GitHub-Login: jjwatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84766
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't know that I could do that in a review/pull-request! I appreciate your time and feedback! I don't consider them nits. I haven't worked this deeply with github before and am used to gerrit, plus I'm new to nix committing, so this is a learning experience.
+###### Motivation for this change
 
-er, I assume by splitting and squashing you mean with a good ol' git rebase. I'll try that and push it and see if it works.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84766
+base-commit: a2669234d60f4a30f4302570e059b8230158330d
