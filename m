@@ -1,31 +1,67 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode, vscodium: 1.43.2 -> 1.44.0
-Date: Thu, 09 Apr 2020 14:21:11 +0000
-Message-ID: <84818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode, vscodium: 1.43.2 -> 1.44.0
+Date: Thu, 09 Apr 2020 14:21:12 +0000
+Message-ID: <84818.patch.14a5d942a141@nixpkgs.nixlore.dev>
+In-Reply-To: <84818@nixpkgs.nixlore.dev>
+References: <84818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84818/commits/14a5d942a141e2b93050c7a580917e634497ef15
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84818
-base-commit: 0d62914bcd4c64bfde2f5ad5f33278adc8a9f0e8
+ pkgs/applications/editors/vscode/vscode.nix   | 6 +++---
+ pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 70ba6762b745..765520ea9a4c 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "1vaga9ykib8b1rp502wpkq5hhsj6a0f0a4akkd3bs6wc4m74ff4g";
+-    x86_64-darwin = "1dql0pnkqrsdhyz00flksb7mx4ryk7rzgwn359sg55bf8yhyrbfn";
++    x86_64-linux = "0q1fk5a4ymndnyxzps8960y1rl657q95i2rydbqyjl37y79wmllx";
++    x86_64-darwin = "02ybgp6v1ray4a867hihp2fvc872ilqla6z52qv90dfjx69g77ib";
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+@@ -21,7 +21,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.43.2";
++    version = "1.44.0";
+     pname = "vscode";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index 390bca4af656..23a320ccce93 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "1w7vry3lvjf847qbjqc4xv6hcyspki366k8wmyfvzyw6c9m7yzwm";
+-    x86_64-darwin = "13wg015qsh4qayamd9jppk2abqpnakx2mhf41z3nyb3zfng62pza";
++    x86_64-linux = "1prv4rzr5z905s6jnmkmd97zr5kz8nn4m9bil483bnx4wqr2k10g";
++    x86_64-darwin = "1p0a94i80s7fq6ars01bvr41qxiq35s0r6crfv857ma01g9ia7k3";
+   }.${system};
+ 
+   sourceRoot = {
+@@ -27,7 +27,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.43.2";
++    version = "1.44.0";
+     pname = "vscodium";
+ 
+     executableName = "codium";
