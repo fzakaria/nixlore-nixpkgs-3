@@ -1,38 +1,33 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.03] iso-image: normalize volumeID
-Date: Thu, 09 Apr 2020 23:39:38 +0000
-Message-ID: <84863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] make-iso9660-image.sh: enable joliet extension
+Date: Thu, 09 Apr 2020 23:39:39 +0000
+Message-ID: <84863.patch.84b906d5c44c@nixpkgs.nixlore.dev>
+In-Reply-To: <84863@nixpkgs.nixlore.dev>
+References: <84863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863/commits/84b906d5c44c0cd666b1f0ea28a9d1114e97a1b9
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want https://gitlab.com/libosinfo/osinfo-db/-/merge_requests/107 to recognize 20.03.
-https://gitlab.com/libosinfo/osinfo-db/-/merge_requests/107#note_313094852
+This is per the advice of the osinfo-db maintainers https://gitlab.com/libosinfo/osinfo-db/-/merge_requests/107#note_313094852
 
-Backports https://github.com/NixOS/nixpkgs/pull/83551, see that thread also.
-
-###### How to test
-Build the iso. Does the OS recognize the iso with the new volume ID?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f59aa66fc154e2c9995ed51715ec6e5515f77be4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84863
-base-commit: a74e7092b0761f177a2bdb84693e1859de78950d
+ nixos/lib/make-iso9660-image.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/lib/make-iso9660-image.sh b/nixos/lib/make-iso9660-image.sh
+index b7b1ab52a637..d4633d2c8d16 100644
+--- a/nixos/lib/make-iso9660-image.sh
++++ b/nixos/lib/make-iso9660-image.sh
+@@ -107,6 +107,7 @@ xorriso="xorriso
+  -publisher nixos
+  -graft-points
+  -full-iso9660-filenames
++ -joliet
+  ${isoBootFlags}
+  ${usbBootFlags}
+  ${efiBootFlags}
