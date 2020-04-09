@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "adamse" <adamse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20200301 -> 20200405
-Date: Thu, 09 Apr 2020 12:42:49 +0000
-Message-ID: <84780.merged.1586436169@nixpkgs.nixlore.dev>
-In-Reply-To: <84780@nixpkgs.nixlore.dev>
-References: <84780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc: mention why ld.gold is disabled for musl libc
+Date: Thu, 09 Apr 2020 12:45:07 +0000
+Message-ID: <84809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84780
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84809
+X-GitHub-Login: adamse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1e0766c73961b117bd3a56867fe2189fc18ac75.
+Followup to https://github.com/NixOS/nixpkgs/pull/84741
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84809
+base-commit: 2b9dc727bf258598ee42db6f4ff18db98ab27d0c
