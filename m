@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acme: create certificates in subdirectory
-Date: Thu, 09 Apr 2020 07:29:53 +0000
-Message-ID: <84781.c611376811@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2020 07:31:01 +0000
+Message-ID: <84781.c611377261@nixpkgs.nixlore.dev>
 In-Reply-To: <84781@nixpkgs.nixlore.dev>
 References: <84781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611376811
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611377261
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/20
+Unstable and 20.03 tester will suffer from this one, because their ssl keys/certificates are recreated but I want to avoid adding migration logic for those cases to keep complexity low.
