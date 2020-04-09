@@ -1,23 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running nginx master process as root no longer works correctly
-Date: Thu, 09 Apr 2020 00:59:19 +0000
-Message-ID: <84391.c611269766@nixpkgs.nixlore.dev>
-In-Reply-To: <84391@nixpkgs.nixlore.dev>
-References: <84391@nixpkgs.nixlore.dev>
+Subject: Re: package request: KMonad
+Date: Thu, 09 Apr 2020 02:14:20 +0000
+Message-ID: <84550.c611288901@nixpkgs.nixlore.dev>
+In-Reply-To: <84550@nixpkgs.nixlore.dev>
+References: <84550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84391#issuecomment-611269766
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84550#issuecomment-611288901
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've gone ahead and tested the above configuration snippet. I had to make a few tweaks and ended up with this as the required configuration to get `nginx` to run with `root` as the master process but `nginx` as the child processes:
-```
-services.nginx.appendConfig = let cfg = config.services.nginx; in ''user ${cfg.user} ${cfg.group};'';
-systemd.services.ngnix.serviceConfig.User = lib.mkForce "root";
-```
+@evertedsphere The first step here would be packaging KMonad in the Haskell package set.  That way you could install it like `nix-env -iA nixos.haskellPackages.kmonad`.
 
-@nh2 can you please describe your requirement to run the master process as `root`? I'm not familiar with `nginx` so I have a hard time judging whether your case is an edge case or not.
+The easiest way to do this would be to get the maintainer to upload it Hackage.  Nixpkgs (and other Linux distributions) have an automatic way of building and distributing packages that are on Hackage, so if the maintainer just uploads KMonad to Hackage, it will be easier for distros to support it.  (Even better would be if the author is willing to get it in Stackage.)  In fact, you would likely not have to do anything at all for this, because the process is entirely automatic here in nixpkgs.
 
-@flokli depending on the answer from @nh2 we need to make a decision about whether we need to simply improve documentation, or improve documentation **and** modify the module code to make this use case better supported. I'm currently leaning toward this being a documentation only thing, but let's wait to hear what @nh2 has to say.
+Once KMonad is available in the Hackage package set, you will need to actually create a NixOS module for it.  Maybe provide an option like `services.kmonad.enable`, and when that is enabled, it sets the kernel modules and udev extra rules that you've discovered.
