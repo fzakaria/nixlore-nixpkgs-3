@@ -1,37 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] herbstluftwm: 0.7.2 -> 0.8.1
-Date: Thu, 09 Apr 2020 22:14:22 +0000
-Message-ID: <84853.rc406507168@nixpkgs.nixlore.dev>
-In-Reply-To: <84853.patch.2af9e07c0850@nixpkgs.nixlore.dev>
-References: <84853@nixpkgs.nixlore.dev> <84853.patch.2af9e07c0850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
+Date: Thu, 09 Apr 2020 22:15:04 +0000
+Message-ID: <84793.rc406507428@nixpkgs.nixlore.dev>
+In-Reply-To: <84793.rc406350210@nixpkgs.nixlore.dev>
+References: <84793@nixpkgs.nixlore.dev> <84793.rc406350210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84853#discussion_r406507168
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793#discussion_r406507428
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/herbstluftwm/default.nix b/pkgs/applications/window-managers/herbstluftwm/default.nix
-> @@ -1,23 +1,22 @@
+> diff --git a/pkgs/development/python-modules/argparse/default.nix b/pkgs/development/python-modules/argparse/default.nix
+> @@ -0,0 +1,11 @@
 > [...]
-> -    substituteInPlace config.mk \
-> -      --replace "/usr/local" "$out" \
-> -      --replace "/etc" "$out/etc" \
-> -      --replace "/zsh/functions/Completion/X" "/zsh/site-functions" \
-> -      --replace "/usr/share" "\$(PREFIX)/share"
-> +  outputs = [ "out" "doc" "man" ];
+> +  pname = "argparse";
+> +  version = "1.4.0";
 > +
-> +  preConfigure = ''
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1r6nznp64j68ih1k537wms7h57nvppq0szmwsaf99n71bfjqkc32";
+> +  };
+> +}
 
-I think it's more idiomatic to do the following:
-
-```nix
-cmakeFlags = [
-    "-DCMAKE_INSTALL_SYSCONF_PREFIX=${placeholder "out"}/etc"
-];
-```
-
-(Make sure it actually does what it should, though; I could be wrong.)
-
-EDIT: changed to `placeholder "out"` because cmakeFlags ~~might~~ does not expand bash variables.
+Has been removed from the PR
