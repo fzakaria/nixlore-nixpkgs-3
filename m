@@ -1,27 +1,37 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fparser: init at 4.5.1
-Date: Thu, 09 Apr 2020 18:15:57 +0000
-Message-ID: <84654.rc406388799@nixpkgs.nixlore.dev>
-In-Reply-To: <84654.rc406150651@nixpkgs.nixlore.dev>
-References: <84654@nixpkgs.nixlore.dev> <84654.rc406150651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.variants: fix tests
+Date: Thu, 09 Apr 2020 18:21:46 +0000
+Message-ID: <84839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84654#discussion_r406388799
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84839
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/fparser/default.nix b/pkgs/applications/science/electronics/fparser/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "fparser";
-> +    rev = "a59e1f51e32096bfe2a0a2640d5dffc7ae6ba37b";
-> +    sha256 = "0wayml1mlyi922gp6am3fsidhzsilziksdn5kbnpcln01h8555ad";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  enableParallelBuilding = true;
+###### Motivation for this change
+noticed it failing when reviewing #83203
 
-Good catch, I've removed that line.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+https://github.com/NixOS/nixpkgs/pull/84839
+1 package built:
+python27Packages.variants
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84839
+base-commit: c6fbd527d063f0e60c68dcd90f1170858c2d2854
