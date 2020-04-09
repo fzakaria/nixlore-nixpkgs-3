@@ -1,13 +1,13 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Thu, 09 Apr 2020 14:45:44 +0000
-Message-ID: <82753.rc406258004@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2020 14:51:40 +0000
+Message-ID: <82753.rc406262489@nixpkgs.nixlore.dev>
 In-Reply-To: <82753.rc393454125@nixpkgs.nixlore.dev>
 References: <82753@nixpkgs.nixlore.dev> <82753.rc393454125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r406258004
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r406262489
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "01wra7li7n5kn1l6xkrmw4vlvvyqh089zs43qzn98hj0mw8gw7ai";
 > +    extraPostFetch = "chmod -R a-w $out";
 
-So do we want to keep it in extraPostFetch, or move it to somewhere else?
+Maybe add a comment about why it's necessary, but I don't see a way around using extraPostFetch.
