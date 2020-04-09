@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] acme: create certificates in subdirectory
-Date: Thu, 09 Apr 2020 07:28:48 +0000
-Message-ID: <84781.c611376352@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2020 07:29:53 +0000
+Message-ID: <84781.c611376811@nixpkgs.nixlore.dev>
 In-Reply-To: <84781@nixpkgs.nixlore.dev>
 References: <84781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611376352
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611376811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @immae
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/20
