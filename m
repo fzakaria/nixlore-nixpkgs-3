@@ -1,23 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] linux_*_hardened: use linux-hardened patch set
-Date: Thu, 09 Apr 2020 21:33:42 +0000
-Message-ID: <84522.rc406490284@nixpkgs.nixlore.dev>
-In-Reply-To: <84522.patch.10dd3f3de0b3@nixpkgs.nixlore.dev>
-References: <84522@nixpkgs.nixlore.dev> <84522.patch.10dd3f3de0b3@nixpkgs.nixlore.dev>
+Date: Thu, 09 Apr 2020 21:46:35 +0000
+Message-ID: <84522.c611768406@nixpkgs.nixlore.dev>
+In-Reply-To: <84522@nixpkgs.nixlore.dev>
+References: <84522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522#discussion_r406490284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522#issuecomment-611768406
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/graphene-hardened-malloc/default.nix b/pkgs/development/libraries/graphene-hardened-malloc/default.nix
-> @@ -2,11 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "graphene-hardened-malloc";
-> -  version = "2";
-> +  version = "QQ2A.200405.005.2020.04.07.10";
-
-Has the versioning policy changed? Integer releases used to be for standalone releases, while the others were more closely tied to grapheneos.
+LGTM.  I'm not in favour of removing sysctls and boot parameters that have been "upstreamed". The reason for not relying on them to be set by the kernel config to begin with was to better support using e.g., vanilla kernels with the profile, and to generally avoid making too many assumptions about the chosen `linuxPackage`.  I'm personally hesistant to rely on third-party patchsets of this nature, they tend to become unmaintained without notice.
