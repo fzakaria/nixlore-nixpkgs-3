@@ -1,15 +1,16 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.4.5 -> 0.5.10
-Date: Thu, 09 Apr 2020 12:26:46 +0000
-Message-ID: <84770.c611500079@nixpkgs.nixlore.dev>
-In-Reply-To: <84770@nixpkgs.nixlore.dev>
-References: <84770@nixpkgs.nixlore.dev>
+Subject: Re: Brscan3 as well
+Date: Thu, 09 Apr 2020 12:27:09 +0000
+Message-ID: <84802.c611500225@nixpkgs.nixlore.dev>
+In-Reply-To: <84802@nixpkgs.nixlore.dev>
+References: <84802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84770#issuecomment-611500079
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84802#issuecomment-611500225
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@filalex77, Thanks for the suggestions!!
+I think I got most of the way there, but I got blocked by #84806 and there's another issue;
+brscan3 puts/expects files in `/usr/local/Brother/sane` while brscan4 puts/expects files in `/etc/opt/brother/scanner/brscan4`. The former is not under `/etc`, so I can't just use `environment.etc` and I'm not sure what to do with that.
