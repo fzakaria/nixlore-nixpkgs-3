@@ -1,29 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bjumblr: init at 0.2
-Date: Thu, 09 Apr 2020 16:01:09 +0000
-Message-ID: <84241.rc406310309@nixpkgs.nixlore.dev>
-In-Reply-To: <84241.patch.f2402e5047f6@nixpkgs.nixlore.dev>
-References: <84241@nixpkgs.nixlore.dev> <84241.patch.f2402e5047f6@nixpkgs.nixlore.dev>
+Subject: Re: Running nginx master process as root no longer works correctly
+Date: Thu, 09 Apr 2020 16:01:11 +0000
+Message-ID: <84391.c611608674@nixpkgs.nixlore.dev>
+In-Reply-To: <84391@nixpkgs.nixlore.dev>
+References: <84391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84241#discussion_r406310309
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84391#issuecomment-611608674
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bjumblr/default.nix b/pkgs/applications/audio/bjumblr/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  buildInputs = [
-> +    xorg.libX11 cairo lv2 libsndfile
-> +  ];
-> +
-> +  installFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/sjaehn/BJumblr;
+@aanderse I think your suggestion is good, I will try it today for our setup and report back.
 
-```suggestion
-    homepage = "https://github.com/sjaehn/BJumblr";
-```
+If it works, then I agree that it is sufficient to document your approach in the release notes (and perhaps as a description in one of the config options (probably the one for `.user` is best).
+
+On my use case, it is:
+
+* being able to configure nginx the same way it was running on 19.09 for smoother migration, also so that
+* one can upgrade to 20.03 already before fixing all the other things one's nginx uses that may rely on the master running as root
