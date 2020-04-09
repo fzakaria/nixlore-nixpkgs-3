@@ -1,49 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmail: 6.4.2 -> 6.4.3
-Date: Thu, 09 Apr 2020 15:09:15 +0000
-Message-ID: <84821.patch.2058a22a4ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <84821@nixpkgs.nixlore.dev>
-References: <84821@nixpkgs.nixlore.dev>
+Subject: Re: Brscan4 scanimage segfault
+Date: Thu, 09 Apr 2020 15:10:49 +0000
+Message-ID: <84819.c611581587@nixpkgs.nixlore.dev>
+In-Reply-To: <84819@nixpkgs.nixlore.dev>
+References: <84819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84821/commits/2058a22a4ce74c5e7584af417e2e2343d44e70e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84819#issuecomment-611581587
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/fetchmail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This seems to work when using `brscan4`:
+```
+LD_LIBRARY_PATH="/nix/store/qrjn0dxx0qls6ddzdgw5hgd4d4wjj2kb-libusb-1.0.23/lib:$LD_LIBRARY_PATH" scanimage -L
+device `brother4:net1;dev0' is a Brother *tijl MFC-6490CW
+device `v4l:/dev/video0' is a Noname Integrated Camera: Integrated C virtual device
+```
+But not when using `brscan3` (which I'm ~writing~ packaging atm because brscan4 doesn't support my scanner model, see https://github.com/NixOS/nixpkgs/issues/84802):
+```
+ LD_LIBRARY_PATH="/nix/store/qrjn0dxx0qls6ddzdgw5hgd4d4wjj2kb-libusb-1.0.23/lib:$LD_LIBRARY_PATH" scanimage -L
+bugchk_free(ptr=(nil))@brother_modelinf.c(473)
+[1]    23948 abort (core dumped)  LD_LIBRARY_PATH= scanimage -L
+```
 
-diff --git a/pkgs/applications/misc/fetchmail/default.nix b/pkgs/applications/misc/fetchmail/default.nix
-index 07691b26b75b..9e3790090272 100644
---- a/pkgs/applications/misc/fetchmail/default.nix
-+++ b/pkgs/applications/misc/fetchmail/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, openssl }:
- 
- let
--  version = "6.4.2";
-+  version = "6.4.3";
- in
- stdenv.mkDerivation {
-   pname = "fetchmail";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fetchmail/fetchmail-${version}.tar.xz";
--    sha256 = "0c563if3kribnj771l14aj06irmrlhm61dc68w6dp7zj4qrnn7z2";
-+    sha256 = "1r6k14m40ni9114i3j1lr6zwpxky6k89mycgxxg0cpdap4a0wdmh";
-   };
- 
-   buildInputs = [ openssl ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
-   configureFlags = [ "--with-ssl=${openssl.dev}" ];
- 
-   meta = {
--    homepage = https://www.fetchmail.info/;
-+    homepage = "https://www.fetchmail.info/";
-     description = "A full-featured remote-mail retrieval and forwarding utility";
-     longDescription = ''
-       A full-featured, robust, well-documented remote-mail retrieval and
+That means that I can go on from here, but brscan4 is still broken for me too.
