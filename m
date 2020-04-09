@@ -1,17 +1,20 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddgr: 1.7 -> 1.8
-Date: Thu, 09 Apr 2020 04:39:03 +0000
-Message-ID: <84767.c611323841@nixpkgs.nixlore.dev>
-In-Reply-To: <84767@nixpkgs.nixlore.dev>
-References: <84767@nixpkgs.nixlore.dev>
+Subject: python3Packages.vtk: can't be used to satisfy a dep on vtk due to missing packaging metadata
+Date: Thu, 09 Apr 2020 04:48:22 +0000
+Message-ID: <84774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84767#issuecomment-611323841
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84774
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me.
-Binaries slightly tested. 
-Interesting idea implementing a search engine, this way.
+`python3Packages.vtk` works in the sense that `import vtk` succeeds, but any Python package which lists `vtk` as a dependency (currently there are none in Nixpkgs) fails to install with `ERROR: Could not find a version that satisfies the requirement vtk`, probably since `lib/python3.7/site-packages` directory contains no `vtk-7.1.1.dist-info` or similar.
+
+Also see #75125 - `z3` has a similar issue and is packaged in a similar way via `toPythonModule`.
+
+@knedlsepp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84774
