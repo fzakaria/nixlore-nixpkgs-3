@@ -1,31 +1,36 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: create certificates in subdirectory
-Date: Thu, 09 Apr 2020 07:51:06 +0000
-Message-ID: <84781.c611385708@nixpkgs.nixlore.dev>
-In-Reply-To: <84781@nixpkgs.nixlore.dev>
-References: <84781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nixos/k3s: add initial k3s service
+Date: Thu, 09 Apr 2020 07:55:27 +0000
+Message-ID: <84783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84781#issuecomment-611385708
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84783
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the job @Mic92 
+###### Motivation for this change
 
-About the suffering, I simply did something like that in startPre (please test it for typos, since I rewrite it from memory, I didn’t keep the hack after applying it):
+I thought that others might find this service definition handy! I'll use it whether we land it in the tree or not.
+
+###### Things done
+
+I added a k3s service with a few options that I personally find handy.
+
+Note that this is my first nixos module, so it's _very_ likely I'm missing something I should do. I don't know if I need to do more for docs, or if there's more testing I need to do.
+
+I would definitely appreciate any pointers for stuff I might have missed or should do for a new module. If there's an exemplary pull request I could mimic, I'd be happy to take inspiration from that.
+
+###### Testing done
+I tested this on my nixos machine with the following config:
 ```
-if [ -d /var/lib/acme/.lego/accounts -a ! -d /var/lib/acme/.lego/${cert}/accounts ]; then
-  cp -a /var/lib/acme/.lego/accounts /var/lib/acme/.lego/${cert}/accounts
-fi
-if [ -d /var/lib/acme/.lego/certificates -a ! -d /var/lib/acme/.lego/${cert}/certificates ]; then
-  mkdir -p /var/lib/acme/.lego/${cert}/certificates
-  cp -a /var/lib/acme/.lego/certificates/${data.domain}.* /var/lib/acme/.lego/${cert}/certificates/
-fi
-chown -R ${data.user}:${data.group} /var/lib/acme/.lego/${cert}/
+  services.k3s.enable = true;
+  services.k3s.role = "server";
+  services.k3s.docker = true;
 ```
+With that configuration, running `sudo k3s kubectl get pod` and such worked as I'd expect.
 
-Also note that, since we have to separate the directories anyway, I decided to use `/var/lib/acme/${cert}/.lego` rather than `/var/lib/acme/.lego/${cert}` to keep everything related to a certificate in a single directory. You might want to change your code considering that...
-
-EDIT: I missed part of your message that you didn’t want migration logic. The second paragraph still stands though
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84783
+base-commit: 1d20b2872ffac15ed363cef822ba72428a98b220
