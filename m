@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages: 4.19 -> 5.4
-Date: Wed, 08 Apr 2020 21:37:30 +0000
-Message-ID: <78713.c611208045@nixpkgs.nixlore.dev>
-In-Reply-To: <78713@nixpkgs.nixlore.dev>
-References: <78713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Add Mastodon package and module
+Date: Thu, 09 Apr 2020 06:45:31 +0000
+Message-ID: <78810.c611359768@nixpkgs.nixlore.dev>
+In-Reply-To: <78810@nixpkgs.nixlore.dev>
+References: <78810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78713#issuecomment-611208045
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78810#issuecomment-611359768
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I made a daily systemd timer to prune old medias: [...]
+> By default it delete medias from remote server older than 7 days (maybe add an option to configure this ?)
 
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/19
+I would love to see this in this PR (not sure about others though). I would recommend making this configurable. Not only the time period, but other things as well (don't know whether there are flags for `tootctl` maybe to limit the prune to run for 30 mins or something like that...).
