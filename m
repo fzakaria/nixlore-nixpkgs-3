@@ -1,27 +1,15 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactoring nixpkgs using nixpkgs-fmt
-Date: Thu, 09 Apr 2020 08:00:13 +0000
-Message-ID: <84122.rc406024407@nixpkgs.nixlore.dev>
-In-Reply-To: <84122.rc405223032@nixpkgs.nixlore.dev>
-References: <84122@nixpkgs.nixlore.dev> <84122.rc405223032@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.cppo:_1.6.5_=E2=86=92_1.6.6?=
+Date: Thu, 09 Apr 2020 08:03:00 +0000
+Message-ID: <84076.merged.1586419380@nixpkgs.nixlore.dev>
+In-Reply-To: <84076@nixpkgs.nixlore.dev>
+References: <84076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84122#discussion_r406024407
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84076
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/option-usages.nix b/nixos/maintainers/option-usages.nix
-> @@ -143,36 +142,33 @@ let
-> [...]
-> -        '') usedBy
-> -      ) displayOptionsGraph;
-> -
-> +    concatMapStrings ({ usedBy, ... }:
-> +      concatMapStrings (user: ''
-> +        ${user}
-> +      '') usedBy
-> +    ) displayOptionsGraph;
-
-the `graphToText` is fine, but the previous change that caused some weird result (`graphToDot')
+Merged into master as 4cf775aee93760b1107a1aa87dbd2a5883fa9e64.
