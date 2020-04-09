@@ -1,27 +1,17 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "winterdeaf" <winterdeaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
-Date: Thu, 09 Apr 2020 08:28:18 +0000
-Message-ID: <82860.rc406040686@nixpkgs.nixlore.dev>
-In-Reply-To: <82860.rc405633169@nixpkgs.nixlore.dev>
-References: <82860@nixpkgs.nixlore.dev> <82860.rc405633169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] virtualbox: 6.0.14 -> 6.1.4
+Date: Thu, 09 Apr 2020 12:45:18 +0000
+Message-ID: <82693.c611507718@nixpkgs.nixlore.dev>
+In-Reply-To: <82693@nixpkgs.nixlore.dev>
+References: <82693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#discussion_r406040686
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82693#issuecomment-611507718
+X-GitHub-Login: winterdeaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "Alcaro";
-> +    repo = "Flips";
-> +    rev = "24e6c77eb8d1ed6d0eb6da400c67ea229eca2278";
-> +    sha256 = "17b9mbpj59w6n5nin9g98rz4q9nz42m5wdir53jaw8cglz9xmsyp";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
-> +  buildInputs = [ gtk3 ];
+@AndrewMorsillo you are right, it appears to be an upstream bug: [https://www.virtualbox.org/ticket/19336](https://www.virtualbox.org/ticket/19336). A mitigation is to use the the old guest additions -- they still work fine with the current VBox.
 
-Probably, will look into that.
+I'll put this on hold until VBox 6.1.5 is released, the problem is solved in the current nightly builds.
