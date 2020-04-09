@@ -1,33 +1,48 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python2Packages.traitsui: remove optional wxPython dependency
-Date: Thu, 09 Apr 2020 16:49:39 +0000
-Message-ID: <84829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python2Packages.traitsui: remove optional wxPython dependency
+Date: Thu, 09 Apr 2020 16:49:40 +0000
+Message-ID: <84829.patch.84245a8f32f2@nixpkgs.nixlore.dev>
+In-Reply-To: <84829@nixpkgs.nixlore.dev>
+References: <84829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84829/commits/84245a8f32f2f275bf8f5931033723d61ace25eb
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Steps to get things working with Python 3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84829
-base-commit: 74bedf27a96e6d3224891cbc3c0b4e58f22200b0
+ pkgs/development/python-modules/traitsui/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/traitsui/default.nix b/pkgs/development/python-modules/traitsui/default.nix
+index 8e7a5643d70e..617ba227c41e 100644
+--- a/pkgs/development/python-modules/traitsui/default.nix
++++ b/pkgs/development/python-modules/traitsui/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchPypi, buildPythonPackage
+-, traits, pyface, wxPython
++{ lib, fetchPypi, buildPythonPackage
++, traits, pyface, six
+ }:
+ 
+ buildPythonPackage rec {
+@@ -11,14 +11,14 @@ buildPythonPackage rec {
+     sha256 = "0kw1xy5ax6l0lzmk7pfzjw6qs0idv78k3118my7cbvw1n5iiff28";
+   };
+ 
+-  propagatedBuildInputs = [ traits pyface wxPython ];
++  propagatedBuildInputs = [ traits pyface six ];
+ 
+   doCheck = false; # Needs X server
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Traits-capable windowing framework";
+     homepage = "https://github.com/enthought/traitsui";
+-    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
++    maintainers = with maintainers; [ knedlsepp ];
+     license = licenses.bsdOriginal;
+   };
+ }
