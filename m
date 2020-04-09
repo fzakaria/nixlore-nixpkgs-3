@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fira-code: 2 -> 3
-Date: Thu, 09 Apr 2020 21:50:12 +0000
-Message-ID: <84850.closed.1586469012@nixpkgs.nixlore.dev>
-In-Reply-To: <84850@nixpkgs.nixlore.dev>
-References: <84850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
+Date: Thu, 09 Apr 2020 22:04:32 +0000
+Message-ID: <84793.c611775223@nixpkgs.nixlore.dev>
+In-Reply-To: <84793@nixpkgs.nixlore.dev>
+References: <84793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84850
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793#issuecomment-611775223
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I copy-pasted this from a private repo where I had packaged it a long time ago. I should have been more careful while doing that.
