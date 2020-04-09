@@ -1,32 +1,32 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] vscode: fix build on darwin
-Date: Thu, 09 Apr 2020 20:30:11 +0000
-Message-ID: <84846.patch.d6209e540c21@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] vscode: add backports notice
+Date: Thu, 09 Apr 2020 20:30:12 +0000
+Message-ID: <84846.patch.de5269a3ffa1@nixpkgs.nixlore.dev>
 In-Reply-To: <84846@nixpkgs.nixlore.dev>
 References: <84846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84846/commits/d6209e540c21c65e203f6faf88fb98f07d393471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84846/commits/de5269a3ffa162b8f2fe94ce4bb969c6bd64ba75
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be80721e747b3ea3d89b3a945cb85669f4f8ddce)
+(cherry picked from commit c9fd76de7512adab77ba7af6b40ac4fd1b715262)
 ---
- pkgs/applications/editors/vscode/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/editors/vscode/vscode.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index ace4bbe9cdc7..a573c518b5d6 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -62,7 +62,7 @@ in
-       else [ gtk2 at-spi2-atk wrapGAppsHook ] ++ atomEnv.packages)
-         ++ [ libsecret libXScrnSaver ];
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 967cd45946fe..306bb115ef43 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -19,6 +19,8 @@ in
+     # The update script doesn't correctly change the hash for darwin, so please:
+     # nixpkgs-update: no auto update
  
--    runtimeDependencies = [ systemd.lib fontconfig.lib ];
-+    runtimeDependencies = lib.optional (stdenv.isLinux) [ systemd.lib fontconfig.lib ];
- 
-     nativeBuildInputs = lib.optional (!stdenv.isDarwin) autoPatchelfHook;
++    # Please backport all compatible updates to the stable release.
++    # This is important for the extension ecosystem.
+     version = "1.43.0";
+     pname = "vscode";
  
