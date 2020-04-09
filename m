@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olive-editor 0.1.1 -> 0.1.2
-Date: Thu, 09 Apr 2020 11:56:48 +0000
-Message-ID: <84727.c611488579@nixpkgs.nixlore.dev>
-In-Reply-To: <84727@nixpkgs.nixlore.dev>
-References: <84727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremc: init at 0.9.1
+Date: Thu, 09 Apr 2020 11:59:20 +0000
+Message-ID: <84718.c611489570@nixpkgs.nixlore.dev>
+In-Reply-To: <84718@nixpkgs.nixlore.dev>
+References: <84718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84727#issuecomment-611488579
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84718#issuecomment-611489570
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build olive-editor
+I'm running unstable.
