@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] axel: 2.17.7 -> 2.17.8
-Date: Thu, 09 Apr 2020 00:40:48 +0000
-Message-ID: <84758.patch.6eee5229c551@nixpkgs.nixlore.dev>
-In-Reply-To: <84758@nixpkgs.nixlore.dev>
-References: <84758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-12_x: 12.16.1 -> 12.16.2
+Date: Thu, 09 Apr 2020 01:00:25 +0000
+Message-ID: <84759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84758/commits/6eee5229c551b9a476609502fb8402bc3dcb4d38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84759
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/axel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/axel/default.nix b/pkgs/tools/networking/axel/default.nix
-index 161148f46270..3f5a7612d16b 100644
---- a/pkgs/tools/networking/axel/default.nix
-+++ b/pkgs/tools/networking/axel/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "axel";
--  version = "2.17.7";
-+  version = "2.17.8";
- 
-   src = fetchFromGitHub {
-     owner = "axel-download-accelerator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0z20d2fkf69v35d4pkba95vnk7yq7393kwikmb64y7cjyz4m2ngk";
-+    sha256 = "05hispf152ywlf7i29cc7alxal8lc7lfzx82r42zncdb9v78pdc8";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig autoconf-archive txt2man ];
+###### Motivation for this change
+Changelog: https://github.com/nodejs/node/releases/tag/v12.16.2
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84759
+base-commit: d92cc0f25bedf0d2e7bd578c782d2fa604d79e50
