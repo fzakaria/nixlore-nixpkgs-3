@@ -1,45 +1,22 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fira-code: 2 -> 3
-Date: Thu, 09 Apr 2020 20:59:49 +0000
-Message-ID: <84850.patch.fb1c3ad16cc5@nixpkgs.nixlore.dev>
-In-Reply-To: <84850@nixpkgs.nixlore.dev>
-References: <84850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: Review installation upgrade warning wording
+Date: Thu, 09 Apr 2020 21:01:49 +0000
+Message-ID: <84849.rc406475175@nixpkgs.nixlore.dev>
+In-Reply-To: <84849.patch.a1efbdb6009c@nixpkgs.nixlore.dev>
+References: <84849@nixpkgs.nixlore.dev> <84849.patch.a1efbdb6009c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84850/commits/fb1c3ad16cc54c6fd5288190385eb954f04fe7c9
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84849#discussion_r406475175
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tonsky/FiraCode/releases/tag/3
----
- pkgs/data/fonts/fira-code/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -322,12 +322,21 @@ in {
+>            Please migrate your configuration to config.services.nextcloud.poolSettings.
+>          '')
+>          ++ (optional (versionOlder cfg.package.version "18") ''
+> +          A legacy Nextcloud install (from before NixOS 20.03) may be installed.
 
-diff --git a/pkgs/data/fonts/fira-code/default.nix b/pkgs/data/fonts/fira-code/default.nix
-index 46149b0781b5..71057639f978 100644
---- a/pkgs/data/fonts/fira-code/default.nix
-+++ b/pkgs/data/fonts/fira-code/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchzip }:
- 
- let
--  version = "2";
-+  version = "3";
- in fetchzip {
-   name = "fira-code-${version}";
- 
-@@ -13,10 +13,10 @@ in fetchzip {
-     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
-   '';
- 
--  sha256 = "0kg9lrrjr6wrd4r96y0rnslnaw2276558a369qdvalwb3q1gi8d2";
-+  sha256 = "19kcqqd6c61v137q88zsvf2ra154n009sbqh6zs7l8f7r5bbipj2";
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/tonsky/FiraCode;
-+    homepage = "https://github.com/tonsky/FiraCode";
-     description = "Monospace font with programming ligatures";
-     longDescription = ''
-       Fira Code is a monospace font extending the Fira Mono font with
+I don't like the wording "legacy Nextcloud install" as it kinda says "legacy nextcloud", but it's "our old kind of setup". Any proposals?
