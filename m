@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resolv_wrapper: 1.1.5 -> 1.1.6
-Date: Thu, 09 Apr 2020 17:26:48 +0000
-Message-ID: <83578.r390989967@nixpkgs.nixlore.dev>
-In-Reply-To: <83578@nixpkgs.nixlore.dev>
-References: <83578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mednafen: 1.22.2 -> 1.24.1
+Date: Thu, 09 Apr 2020 17:38:34 +0000
+Message-ID: <83740.r390997958@nixpkgs.nixlore.dev>
+In-Reply-To: <83740@nixpkgs.nixlore.dev>
+References: <83740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83578#pullrequestreview-390989967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83740#pullrequestreview-390997958
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 83578 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- resolv_wrapper
+Result of nixpkgs-review pr 83740 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- mednafen  - mednaffe
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
