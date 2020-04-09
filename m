@@ -1,16 +1,25 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.6.0 -> 68.7.0
-Date: Thu, 09 Apr 2020 06:42:38 +0000
-Message-ID: <84773.c611358674@nixpkgs.nixlore.dev>
-In-Reply-To: <84773@nixpkgs.nixlore.dev>
-References: <84773@nixpkgs.nixlore.dev>
+Subject: Brother MFC6490CW
+Date: Thu, 09 Apr 2020 06:49:02 +0000
+Message-ID: <84779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84773#issuecomment-611358674
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84779
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thunderbird: Same as -bin version.
-Works just like I'm use to.
+**Project description**
+
+I'm trying to use my printer: a Brother MFC6490CW so I'm trying to package its driver.
+I'm looking at examples here: 
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/misc/cups/drivers
+But I have no idea how they were made so it's not working out great.
+
+**Metadata**
+
+* homepage URL: https://support.brother.com/g/b/producttop.aspx?c=us_ot&lang=en&prod=mfc6490cw_all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84779
