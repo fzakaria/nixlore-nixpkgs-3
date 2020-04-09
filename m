@@ -1,171 +1,64 @@
 From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Brother MFC6490CW driver
-Date: Thu, 09 Apr 2020 10:44:22 +0000
-Message-ID: <84798.patch.93aeb2ac859f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Fixed the name and quotes for bash
+Date: Thu, 09 Apr 2020 10:44:23 +0000
+Message-ID: <84798.patch.dceb5bf7104f@nixpkgs.nixlore.dev>
 In-Reply-To: <84798@nixpkgs.nixlore.dev>
 References: <84798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84798/commits/93aeb2ac859fee9ce8781110f2b7eb4e708f3cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84798/commits/dceb5bf7104ff5dc0b9d68b94d638421e9391eee
 X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |   6 +
- .../drivers/brother/mfc6490cw/default.nix     | 115 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   3 +
- 3 files changed, 124 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/brother/mfc6490cw/default.nix
+ .../cups/drivers/brother/mfc6490cw/default.nix   | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index de397383568a..abec56d5d2eb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8420,4 +8420,10 @@
-     github = "cpcloud";
-     githubId = 417981;
-   };
-+  syd = {
-+    name = "Tom Sydney Kerckhove";
-+    email = "syd@cs-syd.eu";
-+    github = "NorfairKing";
-+    githubId = 3521180;
-+  };
- }
 diff --git a/pkgs/misc/cups/drivers/brother/mfc6490cw/default.nix b/pkgs/misc/cups/drivers/brother/mfc6490cw/default.nix
-new file mode 100644
-index 000000000000..041ff6d1a5b0
---- /dev/null
+index 041ff6d1a5b0..d8fd09de1d47 100644
+--- a/pkgs/misc/cups/drivers/brother/mfc6490cw/default.nix
 +++ b/pkgs/misc/cups/drivers/brother/mfc6490cw/default.nix
-@@ -0,0 +1,115 @@
-+{ pkgsi686Linux
-+, stdenv
-+, a2ps
-+, coreutils
-+, dpkg
-+, fetchurl
-+, file
-+, ghostscript
-+, gnugrep
-+, gnused
-+, lib
-+, makeWrapper
-+, perl
-+, psutils
-+, which
-+}:
-+
-+let
-+  model = "mfc6490cw";
-+  version = "1.1.2-2";
-+  reldir = "usr/local/Brother/Printer/${model}";
-+  filterFile = "lpd/filter${model}";
-+
-+in rec {
-+  driver = pkgsi686Linux.stdenv.mkDerivation rec {
-+    inherit version;
-+    src = fetchurl {
-+      url = "https://download.brother.com/welcome/dlf006180/${model}lpr-${version}.i386.deb";
-+      sha256 = "1p33aal3dv3r03v9nbafrzx2bhij34hrsg2d71kwm738a8n18vnj";
-+    };
-+    name = "${model}drv-${version}";
-+
-+    nativeBuildInputs = [ dpkg makeWrapper ];
-+
-+    unpackPhase = "dpkg-deb -x $src $out";
-+
-+    installPhase = ''
-+      dir="$out/${reldir}"
-+      file="$dir/${filterFile}"
-+      echo "Substituting $file"
-+      substituteInPlace "$file" \
-+        --replace "BR_PRT_PATH=" "BR_PRT_PATH=\"$dir\" #"
-+      wrapProgram "$file" \
-+        --prefix PATH : ${stdenv.lib.makeBinPath [
-+          coreutils ghostscript gnugrep gnused which a2ps file psutils
-+        ]}
-+      # need to use i686 glibc here, these are 32bit proprietary binaries
-+      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+        $dir/lpd/br${model}filter
-+    '';
-+
-+    meta = {
-+      description = "Brother ${lib.strings.toUpper model} driver";
-+      homepage = http://www.brother.com/;
-+      license = stdenv.lib.licenses.unfree;
-+      platforms = [ "x86_64-linux" "i686-linux" ];
-+      maintainers = [ stdenv.lib.maintainers.syd ];
-+    };
-+  };
-+
-+  cupswrapper = stdenv.mkDerivation rec {
-+    inherit version;
-+    src = fetchurl {
-+      url = "https://download.brother.com/welcome/dlf006182/${model}cupswrapper-${version}.i386.deb";
-+      sha256 = "sha256:1msj1hz7i1jn806gkd4nahwdc4rff030fzp37pfdxg9hjc88vfxi";
-+    };
-+    name = "${model}cupswrapper-${version}";
-+
-+    nativeBuildInputs = [ dpkg makeWrapper ];
-+
-+    unpackPhase = "dpkg-deb -x $src $out";
-+
-+    # In this package we produce two files:
-+    # - A ppd file
-+    # - A cups wrapper
-+    # Both of them are contained in a single file called cupswrapper${model}
-+    # using HEREDOCs
-+    # We get them out by running that file.
-+    # Note that we can chose the ppd filename, but the filename for the lpdwrapper comes from the contents
-+    # of the ppd file.
-+    installPhase = ''
-+      basedir=${driver}/${reldir}
-+      dir=$out/${reldir}
-+      file=$dir/cupswrapper/cupswrapper${model}
-+      echo "Substituting $file"
-+      mkdir -p $out/share/cups/model
-+      mkdir -p $out/lib/cups/filter
-+      substituteInPlace $file \
-+        --replace '/usr/local/Brother/''${device_model}/''${printer_model}/lpd/filter''${printer_model}' "$basedir/${filterFile}" \
-+        --replace /usr/share/cups/model "$out/share/cups/model" \
-+        --replace /usr/share/ppd "$out/share/ppd" \
-+        --replace /usr/lib/cups/filter "$out/lib/cups/filter" \
-+        --replace /usr/lib64/cups/filter "$out/lib64/cups/filter" \
-+        --replace /usr/lib/cups/backend "$out/lib/cups/backend" \
-+        --replace /usr/lib64/cups/backend "$out/lib64/cups/backend" \
-+        --replace '/usr/local/Brother/''${device_model}/''${printer_model}' "$dir" \
-+        --replace '/usr/bin/psnup' '${psutils}/bin/psnup'
-+      wrapProgram $file \
-+        --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils gnugrep gnused ghostscript]}
-+      echo "We expect something like \"lpinfo: not found\", this can be ignored."
-+      $file
-+      lpdwrapperfile="$out/lib/cups/filter/brlpdwrapper${model}"
-+      wrapProgram $lpdwrapperfile \
-+        --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils gnugrep gnused psutils ghostscript ]}
-+    '';
-+
-+    meta = {
-+      description = "Brother ${lib.strings.toUpper model} CUPS wrapper driver";
-+      homepage = http://www.brother.com/;
-+      license = stdenv.lib.licenses.gpl2;
-+      platforms = [ "x86_64-linux" "i686-linux" ];
-+      maintainers = [ stdenv.lib.maintainers.syd ];
-+    };
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5f5c7e4382b..cfd51e0d52a5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25790,6 +25790,9 @@ in
-   mfcl3770cdwlpr = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).driver;
-   mfcl3770cdwcupswrapper = (callPackage ../misc/cups/drivers/brother/mfcl3770cdw/default.nix { }).cupswrapper;
+@@ -28,7 +28,7 @@ in rec {
+       url = "https://download.brother.com/welcome/dlf006180/${model}lpr-${version}.i386.deb";
+       sha256 = "1p33aal3dv3r03v9nbafrzx2bhij34hrsg2d71kwm738a8n18vnj";
+     };
+-    name = "${model}drv-${version}";
++    name = "${model}lpr-${version}";
  
-+  mfc6490cwlpr = (callPackage ../misc/cups/drivers/brother/mfc6490cw/default.nix { }).driver;
-+  mfc6490cwcupswrapper = (callPackage ../misc/cups/drivers/brother/mfc6490cw/default.nix { }).cupswrapper;
-+
-   mfcl8690cdwcupswrapper = callPackage ../misc/cups/drivers/mfcl8690cdwcupswrapper { };
-   mfcl8690cdwlpr = callPackage ../misc/cups/drivers/mfcl8690cdwlpr { };
+     nativeBuildInputs = [ dpkg makeWrapper ];
+ 
+@@ -80,12 +80,12 @@ in rec {
+     # of the ppd file.
+     installPhase = ''
+       basedir=${driver}/${reldir}
+-      dir=$out/${reldir}
+-      file=$dir/cupswrapper/cupswrapper${model}
++      dir="$out/${reldir}"
++      file="$dir/cupswrapper/cupswrapper${model}"
+       echo "Substituting $file"
+-      mkdir -p $out/share/cups/model
+-      mkdir -p $out/lib/cups/filter
+-      substituteInPlace $file \
++      mkdir -p "$out/share/cups/model"
++      mkdir -p "$out/lib/cups/filter"
++      substituteInPlace "$file" \
+         --replace '/usr/local/Brother/''${device_model}/''${printer_model}/lpd/filter''${printer_model}' "$basedir/${filterFile}" \
+         --replace /usr/share/cups/model "$out/share/cups/model" \
+         --replace /usr/share/ppd "$out/share/ppd" \
+@@ -95,12 +95,12 @@ in rec {
+         --replace /usr/lib64/cups/backend "$out/lib64/cups/backend" \
+         --replace '/usr/local/Brother/''${device_model}/''${printer_model}' "$dir" \
+         --replace '/usr/bin/psnup' '${psutils}/bin/psnup'
+-      wrapProgram $file \
++      wrapProgram "$file" \
+         --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils gnugrep gnused ghostscript]}
+       echo "We expect something like \"lpinfo: not found\", this can be ignored."
+       $file
+       lpdwrapperfile="$out/lib/cups/filter/brlpdwrapper${model}"
+-      wrapProgram $lpdwrapperfile \
++      wrapProgram "$lpdwrapperfile" \
+         --prefix PATH : ${stdenv.lib.makeBinPath [ coreutils gnugrep gnused psutils ghostscript ]}
+     '';
  
