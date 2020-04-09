@@ -1,68 +1,32 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <mil@nyantec.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pylxd: init at 2.2.10
+Subject: [PATCH 0/3] lsd: 0.16.0 -> 0.17.0
 Date: Thu, 09 Apr 2020 09:52:39 +0000
-Message-ID: <84793.patch.d9403f5a9d64@nixpkgs.nixlore.dev>
-In-Reply-To: <84793@nixpkgs.nixlore.dev>
-References: <84793@nixpkgs.nixlore.dev>
+Message-ID: <84794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793/commits/d9403f5a9d64b56e041d195d7e86ffda61983321
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84794
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pylxd/default.nix          | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/pylxd/default.nix
+###### Motivation for this change
+https://github.com/Peltoche/lsd/releases/tag/0.17.0
 
-diff --git a/pkgs/development/python-modules/pylxd/default.nix b/pkgs/development/python-modules/pylxd/default.nix
-new file mode 100644
-index 000000000000..36dbf188abd0
---- /dev/null
-+++ b/pkgs/development/python-modules/pylxd/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonPackage, fetchPypi, pbr, dateutil, ws4py, requests-unixsocket, requests-toolbelt }:
-+
-+buildPythonPackage rec {
-+  pname = "pylxd";
-+  version = "2.2.10";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0apzvqa6wavn4b7ajj8xdvrd76dg8a5fr7kjv77mymsaqpy1a54v";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pbr
-+    dateutil
-+    ws4py
-+    requests-unixsocket
-+    requests-toolbelt
-+  ];
-+
-+  # tests require an old version of requests-mock that we do not have a package for
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A Python library for interacting with the LXD REST API";
-+    homepage = "https://pylxd.readthedocs.io/en/latest/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ petabyteboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98a4feb176a7..390ddc80e4ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1204,6 +1204,8 @@ in {
- 
-   pylev = callPackage ../development/python-modules/pylev { };
- 
-+  pylxd = callPackage ../development/python-modules/pylxd { };
-+
-   pymatgen = callPackage ../development/python-modules/pymatgen { };
- 
-   pymatgen-lammps = callPackage ../development/python-modules/pymatgen-lammps { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84794
+base-commit: b63aab9188662113deb57d05816626056e916c45
