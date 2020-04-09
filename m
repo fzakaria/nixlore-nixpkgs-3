@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change of acme certificate from simp_le to lego breaks workflow
-Date: Thu, 09 Apr 2020 09:59:13 +0000
-Message-ID: <84409.closed.1586426353@nixpkgs.nixlore.dev>
-In-Reply-To: <84409@nixpkgs.nixlore.dev>
-References: <84409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
+Date: Thu, 09 Apr 2020 10:31:18 +0000
+Message-ID: <84139.c611455875@nixpkgs.nixlore.dev>
+In-Reply-To: <84139@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84409
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#issuecomment-611455875
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Global `check_interval` and `concurrent` is now configurable.
