@@ -1,67 +1,38 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "DavidTruby" <DavidTruby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode, vscodium: 1.43.2 -> 1.44.0
-Date: Thu, 09 Apr 2020 11:46:52 +0000
-Message-ID: <84804.patch.939041bce412@nixpkgs.nixlore.dev>
-In-Reply-To: <84804@nixpkgs.nixlore.dev>
-References: <84804@nixpkgs.nixlore.dev>
+Subject: Gnome 3.36 multiple monitor DPI scaling disables displays with Nvidia driver
+Date: Thu, 09 Apr 2020 11:48:42 +0000
+Message-ID: <84805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84804/commits/939041bce41291161b90a0b633d82449cc1404aa
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84805
+X-GitHub-Login: DavidTruby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix   | 6 +++---
- pkgs/applications/editors/vscode/vscodium.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
+When using multiple 4k displays and setting the scaling in the Gnome settings Displays section, all my monitors are disabled. 
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 70ba6762b745..765520ea9a4c 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1vaga9ykib8b1rp502wpkq5hhsj6a0f0a4akkd3bs6wc4m74ff4g";
--    x86_64-darwin = "1dql0pnkqrsdhyz00flksb7mx4ryk7rzgwn359sg55bf8yhyrbfn";
-+    x86_64-linux = "0q1fk5a4ymndnyxzps8960y1rl657q95i2rydbqyjl37y79wmllx";
-+    x86_64-darwin = "02ybgp6v1ray4a867hihp2fvc872ilqla6z52qv90dfjx69g77ib";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.43.2";
-+    version = "1.44.0";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index 390bca4af656..23a320ccce93 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "1w7vry3lvjf847qbjqc4xv6hcyspki366k8wmyfvzyw6c9m7yzwm";
--    x86_64-darwin = "13wg015qsh4qayamd9jppk2abqpnakx2mhf41z3nyb3zfng62pza";
-+    x86_64-linux = "1prv4rzr5z905s6jnmkmd97zr5kz8nn4m9bil483bnx4wqr2k10g";
-+    x86_64-darwin = "1p0a94i80s7fq6ars01bvr41qxiq35s0r6crfv857ma01g9ia7k3";
-   }.${system};
- 
-   sourceRoot = {
-@@ -27,7 +27,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.43.2";
-+    version = "1.44.0";
-     pname = "vscodium";
- 
-     executableName = "codium";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Plug multiple 4k monitors into Nvidia graphics card
+2. Set scale to 200% in gnome settings
+
+**Expected behavior**
+Scale is set to 200% on all monitors.
+
+**Additional Context**
+The bug has been reported upstream and there is a patch to mutter that fixes this issue: https://gitlab.gnome.org/GNOME/mutter/-/issues/1128
+It seems to have been fixed by this commit: https://gitlab.gnome.org/verdre/mutter/-/commit/bcfb4b726a481783447dc29afd7b832aca4c6cd4
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84805
