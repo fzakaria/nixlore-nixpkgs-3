@@ -1,15 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode, vscodium: 1.43.2 -> 1.44.0
-Date: Thu, 09 Apr 2020 16:43:34 +0000
-Message-ID: <84818.closed.1586450614@nixpkgs.nixlore.dev>
-In-Reply-To: <84818@nixpkgs.nixlore.dev>
-References: <84818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.AuthenKrb5Admin and dep
+Date: Thu, 09 Apr 2020 16:43:38 +0000
+Message-ID: <84562.c611629693@nixpkgs.nixlore.dev>
+In-Reply-To: <84562@nixpkgs.nixlore.dev>
+References: <84562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84818
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84562#issuecomment-611629693
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks! Removed `ModuleBuild`.
