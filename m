@@ -1,32 +1,74 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pynwb: init at 1.3.0
-Date: Thu, 09 Apr 2020 22:56:08 +0000
-Message-ID: <84857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.hdmf: init at 1.6.1
+Date: Thu, 09 Apr 2020 22:56:09 +0000
+Message-ID: <84857.patch.cc984b763487@nixpkgs.nixlore.dev>
+In-Reply-To: <84857@nixpkgs.nixlore.dev>
+References: <84857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84857/commits/cc984b763487e7c789916885e789b4bd5cc59ed2
 X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-add package for working with Neurodata stored in the NWB format
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84857
-base-commit: 0888749180dfc957243024a7168759caef1a610e
+ .../python-modules/hdmf/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hdmf/default.nix
+
+diff --git a/pkgs/development/python-modules/hdmf/default.nix b/pkgs/development/python-modules/hdmf/default.nix
+new file mode 100644
+index 000000000000..04f037e18efb
+--- /dev/null
++++ b/pkgs/development/python-modules/hdmf/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, h5py
++, numpy
++, scipy
++, pandas
++, ruamel_yaml
++}:
++
++buildPythonPackage rec {
++  pname = "hdmf";
++  version = "1.6.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "97327af064d398f97b1ceaaee02cea872654dccf6dd2dce106dc2f3ec85bed38";
++  };
++
++  propagatedBuildInputs = [
++    h5py
++    numpy
++    scipy
++    pandas
++    ruamel_yaml
++  ];
++
++  meta = with lib; {
++    description = "A package for standardizing hierarchical object data";
++    homepage = "https://github.com/hdmf-dev/hdmf";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.tbenst ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 74c35edad8f6..01e00b1c917b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -672,6 +672,8 @@ in {
+ 
+   parver = callPackage ../development/python-modules/parver { };
+   arpeggio = callPackage ../development/python-modules/arpeggio { };
++  hdmf = callPackage ../development/python-modules/hdmf { };
++
+   invoke = callPackage ../development/python-modules/invoke { };
+ 
+   distorm3 = callPackage ../development/python-modules/distorm3 { };
