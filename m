@@ -1,31 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lean: 3.7.2 -> 3.8.0
-Date: Thu, 09 Apr 2020 21:05:20 +0000
-Message-ID: <84852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lean: 3.7.2 -> 3.8.0
+Date: Thu, 09 Apr 2020 21:05:21 +0000
+Message-ID: <84852.patch.8e537ad39138@nixpkgs.nixlore.dev>
+In-Reply-To: <84852@nixpkgs.nixlore.dev>
+References: <84852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84852/commits/8e537ad3913833dc205e49deec2dd500776f626f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84852
-base-commit: a3eaf6c88bf44cbfe6758b502e170566e1f6faa2
+ pkgs/applications/science/logic/lean/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index cfd645a3c732..594f596b5ef7 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lean";
+-  version = "3.7.2";
++  version = "3.8.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "leanprover-community";
+     repo   = "lean";
+     rev    = "v${version}";
+-    sha256 = "0d9lz0mbxyaaykkvk2p8w2hcif9cx0ksihgh7qhxf417bz6msgc1";
++    sha256 = "0frs2vhxlzdliyydb462c1886dn585zd7yp7hdxzsri2v6gdh89g";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
