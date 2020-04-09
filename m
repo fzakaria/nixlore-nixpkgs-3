@@ -1,38 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] unit: 1.14.0 -> 1.16.0
-Date: Thu, 09 Apr 2020 18:53:53 +0000
-Message-ID: <84840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unit: 1.14.0 -> 1.15.0
+Date: Thu, 09 Apr 2020 18:53:54 +0000
+Message-ID: <84840.patch.4efd728157c4@nixpkgs.nixlore.dev>
+In-Reply-To: <84840@nixpkgs.nixlore.dev>
+References: <84840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84840/commits/4efd728157c40d4a691c6022a46a7e1b3e6ae1e0
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unit fails to build on 20.03, but builds fine on master.
-The issues seems to be some ruby incompatibility, which was fixed upstream.
-The version upgrades are both picked from master.
-
-cc @Izorkin
-
-#80379
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3815de80c0e1b4d97d46bf181ffdd02aa68f1843)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84840
-base-commit: 5f6ba36fd289d06cef3b1a802232d26d99ffb6d1
+ pkgs/servers/http/unit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+index ab11481ccf32..8b36e7de69fd 100644
+--- a/pkgs/servers/http/unit/default.nix
++++ b/pkgs/servers/http/unit/default.nix
+@@ -17,14 +17,14 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.14.0";
++  version = "1.15.0";
+   pname = "unit";
+ 
+   src = fetchFromGitHub {
+     owner = "nginx";
+     repo = "unit";
+     rev = version;
+-    sha256 = "01anczfcdwd22hb0y4zw647f86ivk5zq8lcd13xfxjvkmnsnbj9w";
++    sha256 = "1dj21fcssrvbspppbhg8684vfcbn0m1abiy1r60h5fzb470k21jb";
+   };
+ 
+   patches = [
