@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "f4814" <f4814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citra: 2019-10-05 -> 2020-03-21
-Date: Thu, 09 Apr 2020 12:00:57 +0000
-Message-ID: <83193.c611490220@nixpkgs.nixlore.dev>
-In-Reply-To: <83193@nixpkgs.nixlore.dev>
-References: <83193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] razergenie: init at 0.8.1
+Date: Thu, 09 Apr 2020 13:18:44 +0000
+Message-ID: <83106.c611523243@nixpkgs.nixlore.dev>
+In-Reply-To: <83106@nixpkgs.nixlore.dev>
+References: <83106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83193#issuecomment-611490220
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83106#issuecomment-611523243
+X-GitHub-Login: f4814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is another PR (#83758) with a newer revision but, sadly, equally broken. You may want to join the efforts and/or close this one.
+Okay. This was not what I intended to to. I'll just close this PR and create a new clean one.
