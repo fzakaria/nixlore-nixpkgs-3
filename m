@@ -1,47 +1,26 @@
-From: "Andy Fowlston" <andy@fabbdev.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 9.0.7 -> 9.0.9
-Date: Thu, 09 Apr 2020 18:03:21 +0000
-Message-ID: <84838.patch.85e4f2d5541e@nixpkgs.nixlore.dev>
-In-Reply-To: <84838@nixpkgs.nixlore.dev>
-References: <84838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvirt: 6.1.0 -> 6.2.0
+Date: Thu, 09 Apr 2020 18:09:50 +0000
+Message-ID: <84817.r391019473@nixpkgs.nixlore.dev>
+In-Reply-To: <84817@nixpkgs.nixlore.dev>
+References: <84817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84838/commits/85e4f2d5541e490bdbfad8f545b3d351af60f50c
-X-GitHub-Login: andriokha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84817#pullrequestreview-391019473
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.torproject.org/new-release-tor-browser-909
-https://blog.torproject.org/new-release-tor-browser-908
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 8e1af9a5dccc..97a03ccbab5b 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -90,19 +90,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "9.0.7";
-+  version = "9.0.9";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "11pgafa2lgj35s6kacy1b7pnzjg3ckqjxg0pf0aywxvc2qr3syv1";
-+      sha256 = "0ws4s0jn559j1ih60wqspxvr5wpqww29kzk0xzzbr56wfyahp4fg";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "1mjz41n53gxpaxx7jdxk226f085v23kwr31m20vv4ar4vxfa42d8";
-+      sha256 = "0sv73jlv0qwlkxgqkmqg1flsa9lbkxa4yahny5wrfgsbw74xibkl";
-     };
-   };
- in
+diff LGTM
+commits LGTM
+
+```
+https://github.com/NixOS/nixpkgs/pull/84817
+33 package built:
+collectd collectd-data docker-machine-kvm docker-machine-kvm2 gnome3.gnome-boxes haskellPackages.libvirt-hs libguestfs libguestfs-with-appliance libvirt libvirt-glib libvmi minikube minishift perl528Packages.SysVirt perl530Packages.SysVirt python27Packages.guestfs python37Packages.guestfs python37Packages.libvirt python38Packages.guestfs python38Packages.libvirt rubyPackages.ruby-libvirt rubyPackages_2_5.ruby-libvirt rubyPackages_2_7.ruby-libvirt terraform-full terraform-providers.libvirt terraform_0_11-full terragrunt vagrant virt-manager virt-manager-qt virt-top virt-viewer virtlyst
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
