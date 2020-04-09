@@ -1,49 +1,38 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "shmish111" <shmish111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tremc: init at 0.9.1
-Date: Thu, 09 Apr 2020 10:20:24 +0000
-Message-ID: <84718.c611451286@nixpkgs.nixlore.dev>
-In-Reply-To: <84718@nixpkgs.nixlore.dev>
-References: <84718@nixpkgs.nixlore.dev>
+Subject: gyp: No Xcode or CLT version detected! when using nodePackages version of node-gyp
+Date: Thu, 09 Apr 2020 10:24:32 +0000
+Message-ID: <84797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84718#issuecomment-611451286
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84797
+X-GitHub-Login: shmish111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ```
-> > * [x]  checked license
-> >   The derivation says `gpl3Plus`, the project has GPL3 in `COPYING`, however the tremc file specifies ` version 3 of the License, or (at your option) any later version.`
-> > ```
->
-> So, what license should we specify?
+**Describe the bug**
+node-gyp causes `gyp: No Xcode or CLT version detected!` if you use the version in `nodePackages_10_x` but it works if you use the version in `nodejs-10_x`.
 
-IANAL, but IMO gpl3Plus is fine.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Build a derivation that uses the `node-gyp` command on an OSX machine
 
-> > ```
-> > * [x]  ran the binary, I get:
-> > ```
-> >
-> >
-> > ```
-> > Traceback (most recent call last):
-> >   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 3712, in <module>
-> >     Interface()
-> >   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 986, in __init__
-> >     self.run()
-> >   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 1080, in run
-> >     self.draw_stats()
-> >   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 2616, in draw_stats
-> >     self.draw_global_rates()
-> >   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 2695, in draw_global_rates
-> >     self.screen.addch(curses.ACS_UARROW, curses.A_REVERSE)
-> > _curses.error: addch() returned ERR
-> > ```
-> >
-> >
-> > when trying to run against a locally started transmission daemon
->
-> Hmm, it looks like an issue with ncurses struggling with your terminal emulator. I've tested it in Alacritty and a bare linux tty.
+**Expected behavior**
+Build succeeds
 
-I use alacritty too, are you running stable or unstable?
+**Additional context**
+The fix was added for the nodejs version here https://github.com/NixOS/nixpkgs/pull/57632/files but not for the nodePackages version. I have an example in my project here https://github.com/input-output-hk/plutus/pull/1961/files
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84797
