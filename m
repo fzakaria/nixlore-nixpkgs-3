@@ -1,19 +1,15 @@
-From: "killercup" <killercup@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.3.8 -> 2.5.0
-Date: Thu, 09 Apr 2020 10:58:36 +0000
-Message-ID: <84769.r390692245@nixpkgs.nixlore.dev>
-In-Reply-To: <84769@nixpkgs.nixlore.dev>
-References: <84769@nixpkgs.nixlore.dev>
+Subject: Re: Several issues in ACME certificates
+Date: Thu, 09 Apr 2020 10:59:27 +0000
+Message-ID: <84633.c611466941@nixpkgs.nixlore.dev>
+In-Reply-To: <84633@nixpkgs.nixlore.dev>
+References: <84633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84769#pullrequestreview-390692245
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84633#issuecomment-611466941
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested and confirmed working on macOS!
-
-Reviewed-by: killercup <killercup@users.noreply.github.com>
+I think we should probably revert https://github.com/NixOS/nixpkgs/pull/72056, and see if we can fix it differently.
