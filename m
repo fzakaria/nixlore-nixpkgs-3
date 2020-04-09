@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
-Date: Thu, 09 Apr 2020 17:11:14 +0000
-Message-ID: <84793.r390976841@nixpkgs.nixlore.dev>
-In-Reply-To: <84793@nixpkgs.nixlore.dev>
-References: <84793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinstpatch: 1.1.3 -> 1.1.4
+Date: Thu, 09 Apr 2020 17:25:03 +0000
+Message-ID: <84775.merged.1586453103@nixpkgs.nixlore.dev>
+In-Reply-To: <84775@nixpkgs.nixlore.dev>
+References: <84775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793#pullrequestreview-390976841
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84775
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as b417d51f272bb2e69a7e8adc21fd830e369dec57.
