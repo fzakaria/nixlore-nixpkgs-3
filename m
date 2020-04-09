@@ -1,15 +1,15 @@
-From: "f4814" <f4814@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] razergenie: init at 0.8.1
-Date: Thu, 09 Apr 2020 14:56:56 +0000
-Message-ID: <84812.c611573981@nixpkgs.nixlore.dev>
-In-Reply-To: <84812@nixpkgs.nixlore.dev>
-References: <84812@nixpkgs.nixlore.dev>
+Subject: Re: Brscan4 scanimage segfault
+Date: Thu, 09 Apr 2020 14:59:30 +0000
+Message-ID: <84819.c611575388@nixpkgs.nixlore.dev>
+In-Reply-To: <84819@nixpkgs.nixlore.dev>
+References: <84819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84812#issuecomment-611573981
-X-GitHub-Login: f4814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84819#issuecomment-611575388
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the style issues and moved the changes to the maintainers list to another commit.
+Is it possible you're attempting to use a usb connected scanner? If so, it might be that it attempts to dynamically load the libusb so. This is not something I tested when I added support for brscan4 as my scanner is connected via ethernet. This might not be be too hard to support. One first step would be to run scanimage with `LD_LIBRARY_PATH=/nix/store/path/to/libusb2/lib:$LD_LIBRARY_PATH scanimage -L` and see if it helps.
