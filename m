@@ -1,27 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.4.5 -> 0.5.10
-Date: Thu, 09 Apr 2020 10:11:11 +0000
-Message-ID: <84770.rc406100554@nixpkgs.nixlore.dev>
-In-Reply-To: <84770.patch.39ac8da86745@nixpkgs.nixlore.dev>
-References: <84770@nixpkgs.nixlore.dev> <84770.patch.39ac8da86745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremc: init at 0.9.1
+Date: Thu, 09 Apr 2020 10:14:06 +0000
+Message-ID: <84718.c611448719@nixpkgs.nixlore.dev>
+In-Reply-To: <84718@nixpkgs.nixlore.dev>
+References: <84718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84770#discussion_r406100554
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84718#issuecomment-611448719
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-> @@ -20,22 +20,50 @@ rustPlatform.buildRustPackage rec {
->      export USER=just-user
->      export USERNAME=just-user
->  
-> -    sed -i tests/integration.rs \
-> +    sed -i tests/*.rs \
+>     * [x]  checked license
+>       The derivation says `gpl3Plus`, the project has GPL3 in `COPYING`, however the tremc file specifies ` version 3 of the License, or (at your option) any later version.`
+So, what license should we specify?
+>     * [x]  ran the binary, I get:
+>
+>
+> ```
+> Traceback (most recent call last):
+>   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 3712, in <module>
+>     Interface()
+>   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 986, in __init__
+>     self.run()
+>   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 1080, in run
+>     self.draw_stats()
+>   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 2616, in draw_stats
+>     self.draw_global_rates()
+>   File "/nix/store/7s3dakw4mxb96q2zfhvflnai92d9axz5-tremc-0.9.1/bin/.tremc-wrapped", line 2695, in draw_global_rates
+>     self.screen.addch(curses.ACS_UARROW, curses.A_REVERSE)
+> _curses.error: addch() returned ERR
+> ```
+>
+> when trying to run against a locally started transmission daemon
 
-```suggestion
-    sed -i src/justfile.rs tests/*.rs \
-```
-
-Then the `sed -i src/justfile.rs` block can be removed.
+Hmm, it looks like an issue with ncurses struggling with your terminal emulator. I've tested it  in Alacritty and a bare linux tty.
