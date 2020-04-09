@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gnome shell 3.36.1
-Date: Thu, 09 Apr 2020 09:49:04 +0000
-Message-ID: <84792.rc406087718@nixpkgs.nixlore.dev>
-In-Reply-To: <84792.patch.b5fd24e70739@nixpkgs.nixlore.dev>
-References: <84792@nixpkgs.nixlore.dev> <84792.patch.b5fd24e70739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.{pyshark,pylxd,nsenter}: init
+Date: Thu, 09 Apr 2020 09:52:36 +0000
+Message-ID: <84793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84792#discussion_r406087718
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84793
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-> @@ -48,51 +50,19 @@ in stdenv.mkDerivation rec {
-> [...]
-> -
-> -    # Fix Telepathy chat integration.
-> -    # https://gitlab.gnome.org/GNOME/gnome-shell/issues/2449
-> -    (fetchpatch {
-> -      url = "https://gitlab.gnome.org/GNOME/gnome-shell/commit/766288eec1bd3bd50dfc4ddf410c2b507187e603.patch";
-> -      sha256 = "Cp6xLohCM0gmMxtyYjSukS2oV60Khmxf4iQd9EDAlIc=";
-> -    })
-> +    ./fix-bash-completion.patch
+###### Motivation for this change
 
-Do you have link to an upstream MR?
+This adds some general purpose python modules that I need to nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84793
+base-commit: d6d00885ea245da7789cc8534a5825dd78f433a3
