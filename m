@@ -1,54 +1,30 @@
-From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cvxpy: 1.0.25 -> 1.0.31
-Date: Thu, 09 Apr 2020 22:31:55 +0000
-Message-ID: <84855.patch.9fe0d579c2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <84855@nixpkgs.nixlore.dev>
-References: <84855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hobbits: init at 0.52.0
+Date: Thu, 09 Apr 2020 22:48:17 +0000
+Message-ID: <84856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84855/commits/9fe0d579c2e2cb158e977cb9920b8ad0ab165c11
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84856
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cvxpy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+#### Motivation for this change
+[Hobbits](https://github.com/Mahlet-Inc/hobbits) - A multi-platform GUI for bit-based analysis, processing, and visualization.
 
-diff --git a/pkgs/development/python-modules/cvxpy/default.nix b/pkgs/development/python-modules/cvxpy/default.nix
-index ccb51b059d6a..b0bab9c7ee03 100644
---- a/pkgs/development/python-modules/cvxpy/default.nix
-+++ b/pkgs/development/python-modules/cvxpy/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "cvxpy";
--  version = "1.0.25";
-+  version = "1.0.31";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "04zalvc8lckjfzm3i2ir32ib5pd6v7hxqqcnsnq6fw40vffm4dc5";
-+    sha256 = "17g6xcy99icrdcmb4pa793kqvzchbzl5lsw00xms9slwkr7pb65k";
-   };
- 
-   propagatedBuildInputs = [
-@@ -38,13 +38,13 @@ buildPythonPackage rec {
- 
-   checkInputs = [ nose ];
-   checkPhase = ''
--    nosetests
-+    nosetests cvxpy
-   '';
- 
-   meta = with lib; {
-     description = "A domain-specific language for modeling convex optimization problems in Python.";
-     homepage = "https://www.cvxpy.org/";
--    downloadPage = "https://github.com/cvxgrp/cvxpy/";
-+    downloadPage = "https://github.com/cvxgrp/cvxpy/releases";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ drewrisinger ];
-   };
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84856
+base-commit: 7a135abf604b0c9da0c964ac244880a593a6ecbe
