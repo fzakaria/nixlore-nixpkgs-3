@@ -1,33 +1,42 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_ocamlPackages.fmt:_0.8.5_=E2=86=92_0.8.6?=
-Date: Fri, 10 Apr 2020 06:39:33 +0000
-Message-ID: <84883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.ppx_blob: separate checkInputs
+Date: Fri, 10 Apr 2020 06:39:34 +0000
+Message-ID: <84883.patch.7c15d4b15ff7@nixpkgs.nixlore.dev>
+In-Reply-To: <84883@nixpkgs.nixlore.dev>
+References: <84883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84883/commits/7c15d4b15ff759831d848ac7c1af1e932cd65da8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needed to update alcotest
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84883
-base-commit: 84cf00f98031e93f389f1eb93c4a7374a33cc0a9
+ pkgs/development/ocaml-modules/ppx_blob/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_blob/default.nix b/pkgs/development/ocaml-modules/ppx_blob/default.nix
+index b6a451848c9a..cc106b70f42e 100644
+--- a/pkgs/development/ocaml-modules/ppx_blob/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_blob/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, buildDunePackage, alcotest, ocaml-migrate-parsetree }:
++{ lib, fetchurl, buildDunePackage, alcotest, ocaml-migrate-parsetree }:
+ 
+ buildDunePackage rec {
+   pname = "ppx_blob";
+@@ -9,10 +9,11 @@ buildDunePackage rec {
+     sha256 = "1xmslk1mwdzhy1bydgsjlcb7h544c39hvxa8lywp8w72gaggjl16";
+   };
+ 
+-  buildInputs = [ alcotest ocaml-migrate-parsetree ];
++  checkInputs = lib.optional doCheck alcotest;
++  buildInputs = [ ocaml-migrate-parsetree ];
+   doCheck = true;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = "https://github.com/johnwhitington/ppx_blob";
+     description = "OCaml ppx to include binary data from a file as a string";
+     license = licenses.unlicense;
