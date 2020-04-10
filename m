@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "uosis" <uosis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nnn: Fix configuration file
-Date: Fri, 10 Apr 2020 18:58:32 +0000
-Message-ID: <80878.merged.1586545112@nixpkgs.nixlore.dev>
-In-Reply-To: <80878@nixpkgs.nixlore.dev>
-References: <80878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: fix build on MacOS
+Date: Fri, 10 Apr 2020 19:15:31 +0000
+Message-ID: <80690.c612178178@nixpkgs.nixlore.dev>
+In-Reply-To: <80690@nixpkgs.nixlore.dev>
+References: <80690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80878
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80690#issuecomment-612178178
+X-GitHub-Login: uosis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 276a27b8f5fa0eeb91b8dabd0af8110caa3d5d60.
+https://github.com/NixOS/nixpkgs/pull/84858 is now merged so this is no longer needed.
