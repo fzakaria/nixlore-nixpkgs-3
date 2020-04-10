@@ -1,68 +1,22 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nose2: 0.9.1 -> 0.9.2 and fix build for ZHF
-Date: Fri, 10 Apr 2020 23:09:04 +0000
-Message-ID: <84950.patch.bb5bd4e8314d@nixpkgs.nixlore.dev>
-In-Reply-To: <84950@nixpkgs.nixlore.dev>
-References: <84950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: Fix path to krb5kdc
+Date: Fri, 10 Apr 2020 23:19:02 +0000
+Message-ID: <84951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84950/commits/bb5bd4e8314dd2ccd7f1bef72e9110f207afffde
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84951
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See inline comment; this is currently broken and not going to continue working
-on python2 without significant effort, so mark it python >= 3.6 only.
+This is supposed to be the path to the krb5 executable.
+Otherwise you'll get something like:
 
-https://hydra.nixos.org/build/114680648
-https://hydra.nixos.org/build/115518949
+`/nix/store/39g2c748b1y2ja98m1g9jwdg8xhzdzfi-krb5-1.17: Failed to exec child - Permission denied`
 
-CC @NixOS/nixos-release-managers
+cc @Izorkin
 
-ZHF: #80379
-(cherry picked from commit f9bc195430bac069d21ad0ae05aa253311c2f8c0)
 ---
- pkgs/development/python-modules/nose2/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
-index 749a4d4618b1..300ed80ca408 100644
---- a/pkgs/development/python-modules/nose2/default.nix
-+++ b/pkgs/development/python-modules/nose2/default.nix
-@@ -3,28 +3,29 @@
- , fetchPypi
- , six
- , pythonOlder
--, mock
- , coverage
- }:
- 
- buildPythonPackage rec {
-   pname = "nose2";
--  version = "0.9.1";
-+  version = "0.9.2";
-+
-+  # Requires mock 2.0.0 if python < 3.6, but NixPkgs has mock 3.0.5.
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "16drs4bc2wvgwwi1pf6pmk6c00pl16vs1v7djc4a8kwpsxpibphf";
-+    sha256 = "0pmbb6nk31yhgh4zkcblzxsznml7f7pf5q1ihgrwvbxv4mwzfql7";
-   };
- 
--  propagatedBuildInputs = [ six coverage ]
--    ++ stdenv.lib.optionals (pythonOlder "3.4") [ mock ];
-+  propagatedBuildInputs = [ six coverage ];
- 
-   # AttributeError: 'module' object has no attribute 'collector'
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "nose2 is the next generation of nicer testing for Python";
--    homepage = https://github.com/nose-devs/nose2;
-+    homepage = "https://github.com/nose-devs/nose2";
-     license = licenses.bsd0;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/84951
+base-commit: 5bca1a7664f1769678b2dd8ad0976581a86cda0a
