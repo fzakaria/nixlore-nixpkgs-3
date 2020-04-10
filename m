@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.HAP-python: init at 2.7.0
-Date: Fri, 10 Apr 2020 20:03:27 +0000
-Message-ID: <84895.r391634316@nixpkgs.nixlore.dev>
-In-Reply-To: <84895@nixpkgs.nixlore.dev>
-References: <84895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.jwcrypto: 0.6.0 -> 0.7
+Date: Fri, 10 Apr 2020 20:06:32 +0000
+Message-ID: <84936.r391635580@nixpkgs.nixlore.dev>
+In-Reply-To: <84936@nixpkgs.nixlore.dev>
+References: <84936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84895#pullrequestreview-391634316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84936#pullrequestreview-391635580
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 84895 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.HAP-python  - python38Packages.HAP-python
+Result of nixpkgs-review pr 84936 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+- python27Packages.glasgow  6 packages built:
+- python27Packages.github3_py  - python27Packages.jwcrypto  - python37Packages.github3_py  - python37Packages.jwcrypto  - python38Packages.github3_py  - python38Packages.jwcrypto
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
