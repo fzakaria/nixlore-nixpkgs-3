@@ -1,27 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyroma: init at 2.6
-Date: Fri, 10 Apr 2020 19:58:26 +0000
-Message-ID: <84932.rc406918074@nixpkgs.nixlore.dev>
-In-Reply-To: <84932.rc406916898@nixpkgs.nixlore.dev>
-References: <84932@nixpkgs.nixlore.dev> <84932.rc406916898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v4l2loopback: 0.12.3 -> 0.12.4
+Date: Fri, 10 Apr 2020 19:59:45 +0000
+Message-ID: <84929.c612193389@nixpkgs.nixlore.dev>
+In-Reply-To: <84929@nixpkgs.nixlore.dev>
+References: <84929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84932#discussion_r406918074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84929#issuecomment-612193389
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyroma/default.nix b/pkgs/development/python-modules/pyroma/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "2.6";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "00j1j81kiipi5yppmk385cbfccf2ih0xyapl7pw6nqhrf8vh1764";
-> +  };
-> +
-> +  buildInputs = [ docutils pygments ];
-
-otherwise PR LGTM
+blocked for me by #84687
