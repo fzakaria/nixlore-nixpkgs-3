@@ -1,27 +1,16 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "mehlon" <mehlon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Fri, 10 Apr 2020 15:06:48 +0000
-Message-ID: <82753.rc406799290@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.patch.fc4d6f4215b5@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.patch.fc4d6f4215b5@nixpkgs.nixlore.dev>
+Subject: Re: Tor Browser: doesn't show search engine thumbnails
+Date: Fri, 10 Apr 2020 15:14:24 +0000
+Message-ID: <82594.c612073052@nixpkgs.nixlore.dev>
+In-Reply-To: <82594@nixpkgs.nixlore.dev>
+References: <82594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r406799290
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82594#issuecomment-612073052
+X-GitHub-Login: mehlon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +    };
-> +    services.engelsystem.config.database = {
-> +      unix_socket = "/var/run/mysqld/mysqld.sock";
-> +      host = "localhost";
-> +      database = "engelsystem";
-> +      username = "engelsystem";
-> +      password = "";
-> +    };
-
-This is not necessary, since you're already setting all of this in the `default` section of `services.engelsystem.config`, and would cause conflicts if with the user's configuration if they changed any of these parameters.
+This worked in 9.0.5 but has stopped working since. In 9.0.9 there are no search engine thumbnails.
+Please reopen.  @flokli
