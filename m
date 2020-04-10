@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.create-elm-app: init at 4.2.4
-Date: Fri, 10 Apr 2020 19:24:23 +0000
-Message-ID: <84276.merged.1586546663@nixpkgs.nixlore.dev>
-In-Reply-To: <84276@nixpkgs.nixlore.dev>
-References: <84276@nixpkgs.nixlore.dev>
+Subject: Re: Behaviour of .env in regards to buildDepends changed in 20.03
+Date: Fri, 10 Apr 2020 19:26:00 +0000
+Message-ID: <84070.c612181979@nixpkgs.nixlore.dev>
+In-Reply-To: <84070@nixpkgs.nixlore.dev>
+References: <84070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84276
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84070#issuecomment-612181979
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0f0bcdd08964e0542aba0932ad889370b6fa1fc.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/23
