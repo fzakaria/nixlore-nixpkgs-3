@@ -1,15 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yafaray-core: 3.3.0 -> 3.4.1
-Date: Fri, 10 Apr 2020 19:21:58 +0000
-Message-ID: <84795.merged.1586546518@nixpkgs.nixlore.dev>
-In-Reply-To: <84795@nixpkgs.nixlore.dev>
-References: <84795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencl-clhpp: fix install directory
+Date: Fri, 10 Apr 2020 19:22:00 +0000
+Message-ID: <84924.r391617071@nixpkgs.nixlore.dev>
+In-Reply-To: <84924@nixpkgs.nixlore.dev>
+References: <84924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84795
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84924#pullrequestreview-391617071
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 622423781bbb17fb9da2347961bf4d5217100d3d.
+Approved.
+
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/84924
+3 package failed to build:
+arrayfire ethminer forge
+
+6 package built:
+clfft ethash luxcorerender mandelbulber opencl-clhpp opencl-info
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
