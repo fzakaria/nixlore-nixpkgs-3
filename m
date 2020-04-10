@@ -1,33 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Damien Cassou" <damien@cassou.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mono6: 6.0.0.313 -> 6.8.0.105
-Date: Fri, 10 Apr 2020 06:34:18 +0000
-Message-ID: <84882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mono6: 6.0.0.313 -> 6.8.0.105
+Date: Fri, 10 Apr 2020 06:34:19 +0000
+Message-ID: <84882.patch.de3380c7877d@nixpkgs.nixlore.dev>
+In-Reply-To: <84882@nixpkgs.nixlore.dev>
+References: <84882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84882/commits/de3380c7877dd81ea030d8c7c6c587af448d95d6
 X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
-
-Update mono6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (Fedora)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84882
-base-commit: 1d20b2872ffac15ed363cef822ba72428a98b220
+ pkgs/development/compilers/mono/6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/mono/6.nix b/pkgs/development/compilers/mono/6.nix
+index 0157fa7b7f68..cde6a88550bb 100644
+--- a/pkgs/development/compilers/mono/6.nix
++++ b/pkgs/development/compilers/mono/6.nix
+@@ -2,8 +2,8 @@
+ 
+ callPackage ./generic.nix ({
+   inherit Foundation libobjc;
+-  version = "6.0.0.313";
++  version = "6.8.0.105";
+   srcArchiveSuffix = "tar.xz";
+-  sha256 = "0l0cd6q5xh1vdm6zr78rkfqdsmrgzanjgpxvgig0pyd3glfyjim9";
++  sha256 = "0y11c7w6r96laqckfxnk1ya42hx2c1nfqvdgbpmsk1iw9k29k1sp";
+   enableParallelBuilding = true;
+ })
