@@ -1,47 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pyhomematic: 0.1.62 -> 0.1.65
-Date: Fri, 10 Apr 2020 23:28:15 +0000
-Message-ID: <84953.patch.4165276e2400@nixpkgs.nixlore.dev>
-In-Reply-To: <84953@nixpkgs.nixlore.dev>
-References: <84953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mnemosyne: Fix Qt related segfault and OpenGL warning
+Date: Fri, 10 Apr 2020 23:56:56 +0000
+Message-ID: <84954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84953/commits/4165276e2400f06895f85b349a0d79d3dfc51fbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84954
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhomematic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyhomematic/default.nix b/pkgs/development/python-modules/pyhomematic/default.nix
-index 33df2985cfc3..7d8fa826b0e7 100644
---- a/pkgs/development/python-modules/pyhomematic/default.nix
-+++ b/pkgs/development/python-modules/pyhomematic/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "pyhomematic";
--  version = "0.1.62";
-+  version = "0.1.65";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "3547ad176f287a9d3b4409692485b6fb456107d70350a32071423e13803cfdab";
-+    sha256 = "0a562dqxs2j9q0xyywrh43dlbpdqr3mhvrrk8abdpmgj6gl33zac";
-   };
- 
-   # PyPI tarball does not include tests/ directory
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Python 3 Interface to interact with Homematic devices";
--    homepage = https://github.com/danielperna84/pyhomematic;
-+    homepage = "https://github.com/danielperna84/pyhomematic";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-   };
+Mnemosyne fails to launch with:
+```
+Warning: Could not import OpenGL. Might cause a black screen on some Linux distributions. Try installing python3-opengl in that case.
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+abort (core dumped)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc #65399
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84954
+base-commit: 0516977e496b6ab5101a70f2f554c27d4e301989
