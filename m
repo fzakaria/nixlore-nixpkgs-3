@@ -1,32 +1,31 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nftables: fix typo in ruleset example
-Date: Fri, 10 Apr 2020 22:49:42 +0000
-Message-ID: <84946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nftables: fix typo in ruleset example
+Date: Fri, 10 Apr 2020 22:49:43 +0000
+Message-ID: <84946.patch.c1c9905aae95@nixpkgs.nixlore.dev>
+In-Reply-To: <84946@nixpkgs.nixlore.dev>
+References: <84946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84946/commits/c1c9905aae9517d937ac05182d11f2abd255c9f4
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Cosmetic
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84946
-base-commit: 5bca1a7664f1769678b2dd8ad0976581a86cda0a
+ nixos/modules/services/networking/nftables.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index ad7c013a5449..ec9d9753cfe2 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -52,7 +52,7 @@ in
+             ip protocol icmp icmp type { destination-unreachable, router-advertisement, time-exceeded, parameter-problem } accept
+ 
+             # allow "ping"
+-            ip6 nexthdr icmp icmpv6 type echo-request accept
++            ip6 nexthdr icmpv6 icmpv6 type echo-request accept
+             ip protocol icmp icmp type echo-request accept
+ 
+             # accept SSH connections (required for a server)
