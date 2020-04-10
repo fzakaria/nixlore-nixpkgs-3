@@ -1,41 +1,73 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] pantheon.switchboard-plug-security-privacy: 2.2.2 -> 2.2.3
-Date: Fri, 10 Apr 2020 17:07:10 +0000
-Message-ID: <84916.patch.e7d592edb6d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] pantheon.wingpanel-applications-menu: 2.5.0 -> 2.6.0
+Date: Fri, 10 Apr 2020 17:07:11 +0000
+Message-ID: <84916.patch.dd805599a929@nixpkgs.nixlore.dev>
 In-Reply-To: <84916@nixpkgs.nixlore.dev>
 References: <84916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/e7d592edb6d8b32e673a7a45de3be8cfcfa92088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/dd805599a92933e407489505f294cdd34c485559
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* gtk toolbar to actionbar
-
-https://github.com/elementary/switchboard-plug-security-privacy/releases/tag/2.2.3
+https://github.com/elementary/applications-menu/releases/tag/2.6.0
 ---
- .../apps/switchboard-plugs/security-privacy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications-menu/bc.patch                | 24 -------------------
+ .../applications-menu/default.nix             |  4 ++--
+ 2 files changed, 2 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-index 9d457aedc969..4e26137613a2 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/security-privacy/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
+deleted file mode 100644
+index 264a4a5b26da..000000000000
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git a/lib/synapse-plugins/calculator-plugin.vala b/lib/synapse-plugins/calculator-plugin.vala
+-index 1b5fa06..076c0c7 100644
+---- a/lib/synapse-plugins/calculator-plugin.vala
+-+++ b/lib/synapse-plugins/calculator-plugin.vala
+-@@ -51,9 +51,7 @@ namespace Synapse {
+-                                                                     _("Calculator"),
+-                                                                     _("Calculate basic expressions."),
+-                                                                     "accessories-calculator",
+--                                                                    register_plugin,
+--                                                                    Environment.find_program_in_path ("bc") != null,
+--                                                                    _("bc is not installed"));
+-+                                                                    register_plugin);
+-         }
+- 
+-         static construct {
+-@@ -90,7 +88,7 @@ namespace Synapse {
+-             if (matched) {
+-                 Pid pid;
+-                 int read_fd, write_fd;
+--                string[] argv = {"bc", "-l"};
+-+                string[] argv = {"@exec@", "-l"};
+-                 string? solution = null;
+- 
+-                 try {
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index 34c29c1b72ac..bd2c1c66f723 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -26,7 +26,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-security-privacy";
--  version = "2.2.2";
-+  version = "2.2.3";
+   pname = "wingpanel-applications-menu";
+-  version = "2.5.0";
++  version = "2.6.0";
  
-   src = fetchFromGitHub {
+   repoName = "applications-menu";
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "1dwq9rqswgnnglhrgcpvrp6shn3pb4x8f8f23x84sqakb430idp7";
-+    sha256 = "1rgbw2kfcq7cdpvl6sy6r6d4iprm1j2n3knbnbxy8sylfc83bwri";
+-    sha256 = "1zry9xvcljsn5fnl8qs21x7q8rpwv0sxvp2dmnx3ddqnvj4q2m7d";
++    sha256 = "16ki1x6697jmfqajynx2zvwqrpjpshnd08y7vf6g7xc7zwwh38c5";
    };
  
    passthru = {
