@@ -1,22 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: Review installation upgrade warning wording
-Date: Fri, 10 Apr 2020 23:06:58 +0000
-Message-ID: <84849.rc406977283@nixpkgs.nixlore.dev>
-In-Reply-To: <84849.rc406475175@nixpkgs.nixlore.dev>
-References: <84849@nixpkgs.nixlore.dev> <84849.rc406475175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nat: substitute iptables for compat under nftables
+Date: Fri, 10 Apr 2020 23:07:27 +0000
+Message-ID: <84949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84849#discussion_r406977283
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84949
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -322,12 +322,21 @@ in {
->            Please migrate your configuration to config.services.nextcloud.poolSettings.
->          '')
->          ++ (optional (versionOlder cfg.package.version "18") ''
-> +          A legacy Nextcloud install (from before NixOS 20.03) may be installed.
+###### Motivation for this change
+Currently, NAT will not work if you have nftables enabled (and therefore default firewall disabled (and therefore ip_tables unloaded/blacklisted)). This allows those using nftables to enable nat and have it work with minimal code change, thanks to the good work of those who created iptables-nftables-compat.
 
-What I'm thinking here is that the fault lies in **our setup** of Nextcloud, not in Nextcloud being of an older version.
+Debugging why my containers had no network access was a pain, this change fixed my issue, I'm using it right now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84949
+base-commit: 5bca1a7664f1769678b2dd8ad0976581a86cda0a
