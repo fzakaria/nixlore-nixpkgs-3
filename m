@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] pantheon.pantheon-agent-polkit: 1.0.0 -> 1.0.1
-Date: Fri, 10 Apr 2020 17:07:02 +0000
-Message-ID: <84916.patch.b810ce57f7d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] pantheon.elementary-capnet-assist: 2.2.4 -> 2.2.5
+Date: Fri, 10 Apr 2020 17:07:03 +0000
+Message-ID: <84916.patch.082d977eacb0@nixpkgs.nixlore.dev>
 In-Reply-To: <84916@nixpkgs.nixlore.dev>
 References: <84916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/b810ce57f7d23e43a5b5b4e1fea9a14b6ca25180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/082d977eacb07d7d01a5457e61109c1c265952b3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 just translations
 ---
- .../pantheon/services/pantheon-agent-polkit/default.nix       | 4 ++--
+ .../pantheon/services/elementary-capnet-assist/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-index f244e0e46371..52518a628f81 100644
---- a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-+++ b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+index d41750f8dfc0..ca597eccf966 100644
+--- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
+@@ -17,7 +17,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "pantheon-agent-polkit";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "elementary-capnet-assist";
+-  version = "2.2.4";
++  version = "2.2.5";
  
-   src = fetchFromGitHub {
+   repoName = "capnet-assist";
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = pname;
+     repo = repoName;
      rev = version;
--    sha256 = "1yybblprcn0cgcf9j76yckqcimm4h8l41cczxjvgp789p1pki3bn";
-+    sha256 = "137809mplrsff1isxwbwa2v2y9ixhwzm4khiijm4mmjchi75wpvx";
+-    sha256 = "0yz827gs1qv6csgv4v993rjmqzc6dbymbvznsy45ghlh19l4l7j1";
++    sha256 = "09pl1ynrmqjj844np4ww2i18z7kgx5kmj5ggfp8lqmxgsny7g8m3";
    };
  
    passthru = {
