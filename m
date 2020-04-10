@@ -1,47 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.pantheon-agent-polkit: 1.0.0 -> 1.0.1
-Date: Fri, 10 Apr 2020 05:37:38 +0000
-Message-ID: <84877.patch.07ad103c634b@nixpkgs.nixlore.dev>
-In-Reply-To: <84877@nixpkgs.nixlore.dev>
-References: <84877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.somajo: 2.0.4 -> 2.0.5
+Date: Fri, 10 Apr 2020 05:50:46 +0000
+Message-ID: <84878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84877/commits/07ad103c634b01f30cc13165b0db5fb6b02d4363
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84878
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/services/pantheon-agent-polkit/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-index f244e0e46371..3663ff2640dd 100644
---- a/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-+++ b/pkgs/desktops/pantheon/services/pantheon-agent-polkit/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pantheon-agent-polkit";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "1yybblprcn0cgcf9j76yckqcimm4h8l41cczxjvgp789p1pki3bn";
-+    sha256 = "137809mplrsff1isxwbwa2v2y9ixhwzm4khiijm4mmjchi75wpvx";
-   };
- 
-   passthru = {
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Polkit Agent for the Pantheon Desktop";
--    homepage = https://github.com/elementary/pantheon-agent-polkit;
-+    homepage = "https://github.com/elementary/pantheon-agent-polkit";
-     license = licenses.lgpl21Plus;
-     platforms = platforms.linux;
-     maintainers = pantheon.maintainers;
+Changelog:
+
+- Add heuristics for ambiguous quotation marks (issue #11).
+- Avoid false positives for emoticons that contain a space (issue
+  #12).
+- Correctly tokenize obfuscated email addresses that contain spaces.
+- Do not split tl;dr and its German variant zl;ng.
+
+https://github.com/tsproisl/SoMaJo/releases/tag/v2.0.5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84878
+base-commit: 4bf632f495a7bdd5fe46575b36d8e772ed804f8b
