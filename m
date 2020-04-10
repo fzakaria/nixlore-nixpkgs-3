@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Oro" <Oro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pianobar: 2019.02.14 -> 2020.04.05
-Date: Fri, 10 Apr 2020 11:55:06 +0000
-Message-ID: <84902.patch.4da86981e67d@nixpkgs.nixlore.dev>
-In-Reply-To: <84902@nixpkgs.nixlore.dev>
-References: <84902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.aioharmony: init at 0.2.1
+Date: Fri, 10 Apr 2020 12:23:14 +0000
+Message-ID: <84903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84902/commits/4da86981e67d04cf80d8997ebe522d3ea2a9e879
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84903
+X-GitHub-Login: Oro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pianobar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Harmony control via Home Assistant
 
-diff --git a/pkgs/applications/audio/pianobar/default.nix b/pkgs/applications/audio/pianobar/default.nix
-index 811952f845ff..28173d34b78d 100644
---- a/pkgs/applications/audio/pianobar/default.nix
-+++ b/pkgs/applications/audio/pianobar/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, pkgconfig, libao, json_c, libgcrypt, ffmpeg, curl }:
- 
- stdenv.mkDerivation rec {
--  name = "pianobar-2019.02.14";
-+  name = "pianobar-2020.04.05";
- 
-   src = fetchurl {
-     url = "http://6xq.net/projects/pianobar/${name}.tar.bz2";
--    sha256 = "07z21vmlqpmvb3294r384iqbx972rwcx6chrdlkfv4hlnc9h7gf0";
-+    sha256 = "1034f9ilj9xjw12d6n4vadhl5jzrx0jv8gq1w0rg9hfc55mkn5vc";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84903
+base-commit: 64b694de8637e4033836b6a10e7089181dbd3178
