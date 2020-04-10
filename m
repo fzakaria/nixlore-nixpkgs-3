@@ -1,15 +1,15 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono6: 6.0.0.313 -> 6.8.0.105
-Date: Fri, 10 Apr 2020 16:55:30 +0000
-Message-ID: <84882.c612119527@nixpkgs.nixlore.dev>
-In-Reply-To: <84882@nixpkgs.nixlore.dev>
-References: <84882@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.fmt:_0.8.5_=E2=86=92_0.8.6?=
+Date: Fri, 10 Apr 2020 16:56:14 +0000
+Message-ID: <84883.c612119841@nixpkgs.nixlore.dev>
+In-Reply-To: <84883@nixpkgs.nixlore.dev>
+References: <84883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84882#issuecomment-612119527
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84883#issuecomment-612119841
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My nix-review built.
+Thanks for our comments. I’ve applied your suggestions.
