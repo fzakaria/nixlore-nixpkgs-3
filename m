@@ -1,21 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openarena: add community map pack
-Date: Fri, 10 Apr 2020 00:42:47 +0000
-Message-ID: <84868.c611819469@nixpkgs.nixlore.dev>
-In-Reply-To: <84868@nixpkgs.nixlore.dev>
-References: <84868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.03] iso-image: normalize volumeID
+Date: Fri, 10 Apr 2020 00:44:18 +0000
+Message-ID: <84863.r391214006@nixpkgs.nixlore.dev>
+In-Reply-To: <84863@nixpkgs.nixlore.dev>
+References: <84863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#issuecomment-611819469
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863#pullrequestreview-391214006
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ideally users of this package could choose whether they want the community maps.
+Approved.
 
-The map pack needs to go into openarena's `baseoa` directory.
+Built the minimal ISO, tested installer, everything works as expected.
 
-What's a good pattern to support optionality here?
-
-Should the map pack be a separate derivation, and then copied into the openarena derivation? I think that'd make the openarena derivation large, and thus lose nix cache benefits. I couldn't find a way to configure openarena to look at multiple directories for game resources.
+Reviewed-by: mmilata <mmilata@users.noreply.github.com>
