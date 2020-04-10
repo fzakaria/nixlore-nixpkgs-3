@@ -1,33 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.9.16 -> 0.9.17
-Date: Fri, 10 Apr 2020 15:02:56 +0000
-Message-ID: <84911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.9.16 -> 0.9.17
+Date: Fri, 10 Apr 2020 15:02:57 +0000
+Message-ID: <84911.patch.e4e6a842eee6@nixpkgs.nixlore.dev>
+In-Reply-To: <84911@nixpkgs.nixlore.dev>
+References: <84911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84911/commits/e4e6a842eee6150484ccab81ec8b947135307f55
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/xonsh/xonsh/releases/tag/0.9.17
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84911
-base-commit: 87d321776199bdeb1febfffebac3d496644bd5db
+ pkgs/shells/xonsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index 2ae4abcb8ea8..dc0a45c3e523 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "xonsh";
+-  version = "0.9.16";
++  version = "0.9.17";
+ 
+   # fetch from github because the pypi package ships incomplete tests
+   src = fetchFromGitHub {
+     owner  = "xonsh";
+     repo   = "xonsh";
+     rev    = version;
+-    sha256 = "12k6flj9lzmriy7xhhsi2cgdk75p9mhvhdndwbn50mh2ff4wbkyj";
++    sha256 = "0ynfnphbp69am390m5zfzk5rzj1749vs7rzyq310f6mk7xdq6j4v";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
