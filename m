@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/release-notes/rl-2003.xml: add highlights
-Date: Fri, 10 Apr 2020 19:26:01 +0000
-Message-ID: <84930.c612181989@nixpkgs.nixlore.dev>
-In-Reply-To: <84930@nixpkgs.nixlore.dev>
-References: <84930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-command-configure: init at 4.2.0 with module
+Date: Fri, 10 Apr 2020 19:26:37 +0000
+Message-ID: <84926.rc406906882@nixpkgs.nixlore.dev>
+In-Reply-To: <84926.patch.1a15216f6c65@nixpkgs.nixlore.dev>
+References: <84926@nixpkgs.nixlore.dev> <84926.patch.1a15216f6c65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84930#issuecomment-612181989
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926#discussion_r406906882
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/hardware/dell-command-configure.nix b/nixos/modules/hardware/dell-command-configure.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +let
+> +  cfg = config.hardware.dellCommandConfigure;
+> +  
+> +  configFile = pkgs.writeTextFile {
+> +    name = "omreg.cfg";
+> +    text = ''
+> +hapi.omilcore.version=9.3.0
 
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/23
+would be nicer with some more indentation
