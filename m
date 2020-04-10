@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: init at 2.0.0
-Date: Fri, 10 Apr 2020 18:02:32 +0000
-Message-ID: <84898.c612147859@nixpkgs.nixlore.dev>
-In-Reply-To: <84898@nixpkgs.nixlore.dev>
-References: <84898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plan9port: 2019-02-25 -> 2020-01-08
+Date: Fri, 10 Apr 2020 18:03:32 +0000
+Message-ID: <84920.c612148343@nixpkgs.nixlore.dev>
+In-Reply-To: <84920@nixpkgs.nixlore.dev>
+References: <84920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84898#issuecomment-612147859
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84920#issuecomment-612148343
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems there are not native dialogs in the app, that's why I was not able to cause a crash.
+Looks like it doesn't support aarch64 either; let's mark `meta.platforms` with linux and darwin only?
