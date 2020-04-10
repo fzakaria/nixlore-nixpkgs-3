@@ -1,31 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone broken
-Date: Fri, 10 Apr 2020 07:20:27 +0000
-Message-ID: <84488.c611913823@nixpkgs.nixlore.dev>
-In-Reply-To: <84488@nixpkgs.nixlore.dev>
-References: <84488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowchef: init at 0.5.0
+Date: Fri, 10 Apr 2020 08:00:56 +0000
+Message-ID: <84305.r391319213@nixpkgs.nixlore.dev>
+In-Reply-To: <84305@nixpkgs.nixlore.dev>
+References: <84305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84488#issuecomment-611913823
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84305#pullrequestreview-391319213
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Michael Raskin <notifications@github.com> writes:
-> Hm. Does Linphone from `master` or unstable compile and work fine?
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the commits.
 
-$ nix build -f channel:nixos-unstable linphone
-
-ok, it does build on unstable
-
-but running it crashes:
-
-$ result/bin/linphone
-qt.qpa.xcb: could not connect to display
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstallin
-g the application may fix this problem.
-Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite
--glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-Aborted (core dumped)
+This can be done with:
+```
+git reset HEAD~7
+git add -- pkgs/
+git commit --amend --no-edit
+git push ... ... --force
+```
