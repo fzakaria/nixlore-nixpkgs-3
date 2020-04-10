@@ -1,15 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsurface: 4.8.2 -> 4.9.3
-Date: Fri, 10 Apr 2020 20:57:03 +0000
-Message-ID: <84822.c612213489@nixpkgs.nixlore.dev>
-In-Reply-To: <84822@nixpkgs.nixlore.dev>
-References: <84822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roundcube: use pspell for spellchecking
+Date: Fri, 10 Apr 2020 21:02:11 +0000
+Message-ID: <84940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84822#issuecomment-612213489
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84940
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to postpone this until https://github.com/Subsurface-divelog/subsurface/pull/2737 has been merged, and maybe a release has been done.
+By default, upstream enables a third party service in the cloud:
+https://github.com/roundcube/roundcubemail/blob/1.4.3/config/defaults.inc.php#L790-L798
+
+I only tried a semi-backport of this PR to 20.03, where the php stuff is completely different.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84940
+base-commit: 4e4e57bdd3bbfaaf27eab08c6502530c0f52d448
