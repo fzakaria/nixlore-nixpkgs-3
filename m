@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: 0.7.9 -> 0.8.0
-Date: Fri, 10 Apr 2020 15:12:50 +0000
-Message-ID: <84887.merged.1586531570@nixpkgs.nixlore.dev>
-In-Reply-To: <84887@nixpkgs.nixlore.dev>
-References: <84887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Brother MFC6490CW driver
+Date: Fri, 10 Apr 2020 15:22:44 +0000
+Message-ID: <84798.r391493461@nixpkgs.nixlore.dev>
+In-Reply-To: <84798@nixpkgs.nixlore.dev>
+References: <84798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84887
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84798#pullrequestreview-391493461
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 580304ea90d19024477fb5b4cd36db79a5abb8f8.
+Changes requested.
+
+I like this single file packaging. I see this is a hybrid in between the `pkgs/misc/cups/drivers/brother/mfcl3770cdw/default.nix` single nix file and other lpr / cupswrapper multi nix files packages.
+
+Only issue is with the lpr package name. Also, surround bash variable expansion with double quotes.
