@@ -1,15 +1,15 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ctypes: 0.15.1 -> 0.16.0
-Date: Fri, 10 Apr 2020 16:10:20 +0000
-Message-ID: <79573.c612100065@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2020 16:10:21 +0000
+Message-ID: <79573.closed.1586535021@nixpkgs.nixlore.dev>
 In-Reply-To: <79573@nixpkgs.nixlore.dev>
 References: <79573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79573#issuecomment-612100065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79573
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #84876
+Closed without merging.
