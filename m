@@ -1,101 +1,113 @@
 From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dell-command-configure: init at 4.2.0
-Date: Fri, 10 Apr 2020 18:45:01 +0000
-Message-ID: <84926.patch.3d3de0f68b31@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] module/dell-command-configure: init
+Date: Fri, 10 Apr 2020 18:45:02 +0000
+Message-ID: <84926.patch.1a15216f6c65@nixpkgs.nixlore.dev>
 In-Reply-To: <84926@nixpkgs.nixlore.dev>
 References: <84926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926/commits/3d3de0f68b31245dfe43c975c24342af895da65e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926/commits/1a15216f6c65aabce970ade280da5be223b41fbb
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As is, this matches how Dell Command Configure is distributed. If
-openmanage/srvadmin were to be packaged for NixOS, it would be more
-correct to pull srvadmin-hapi out and have it as a dependency, though I
-haven't done any testing on whether dcc depends specifically on the
-version it is distributed with. Latest version of srvadmin-hapi is 9.4.0
+Creates the necessary configuration file to launch cctk. The cfg file is
+mostly undocumented, and while cctk appears to run fine with just
+`hapi.vardatapath` set, but this is (approximately, minus nix-related
+changes) what is distributed with the package.
 
-The deb and rpm packages additionally come with a systemd service to
-preload some drivers, but when getting this to work, it was unnecessary
-to get things to work. As this service works via a complex oneshot shell
-script I opted to leave it out, but it might prove necessary for some
-combinations of systems.
-
-See:
-DCC https://www.dell.com/support/article/us/en/19/sln311302/dell-command-configure
-Documentation https://www.dell.com/support/home/us/en/dedhs1/product-support/product/command-configure-v4.2/docs
-Openmanage http://linux.dell.com/repo/hardware/omsa.html
+The program never actually wrote to those paths in my testing, and
+appears to operate just fine with only that one variable set, but I did
+not extensively test every single option, and certainly not across every
+system that is supported by the software.
 ---
- .../system/dell-command-configure/default.nix | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/tools/system/dell-command-configure/default.nix
+ .../hardware/dell-command-configure.nix       | 66 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 nixos/modules/hardware/dell-command-configure.nix
 
-diff --git a/pkgs/tools/system/dell-command-configure/default.nix b/pkgs/tools/system/dell-command-configure/default.nix
+diff --git a/nixos/modules/hardware/dell-command-configure.nix b/nixos/modules/hardware/dell-command-configure.nix
 new file mode 100644
-index 000000000000..38ad7de7e893
+index 000000000000..7750e50af36f
 --- /dev/null
-+++ b/pkgs/tools/system/dell-command-configure/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl, dpkg }:
++++ b/nixos/modules/hardware/dell-command-configure.nix
+@@ -0,0 +1,66 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "dell-command-configure";
-+  version = "4.2.0";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://downloads.dell.com/FOLDER05519670M/1/command-configure_4.2.0-553.ubuntu16_amd64.tar.gz";
-+    sha256 = "0bwmrgz335sm1mfh890pjylcqg30q98vmgazcc4vc45sj13fvry1";
++let
++  cfg = config.hardware.dellCommandConfigure;
++
++  configFile = pkgs.writeTextFile {
++    name = "omreg.cfg";
++    text = ''
++      hapi.omilcore.version=9.3.0
++      hapi.configtool=${pkgs.dell-command-configure}/bin/dchcfg
++      hapi.installpath=${pkgs.dell-command-configure}
++      hapi.logpath=${cfg.logpath}
++      hapi.vardatapath=${cfg.vardatapath}
++
++      openmanage.openipmi.kernel.2.4.x.ver_min_major=35
++      openmanage.openipmi.kernel.2.4.x.ver_min_minor=13
++      openmanage.openipmi.kernel.2.6.x.ver_min_major=33
++      openmanage.openipmi.kernel.2.6.x.ver_min_minor=13
++      openmanage.openipmi.kernel.ver_min_major=2
++      openmanage.openipmi.kernel.ver_min_minor=6
++      openmanage.openipmi.kernel.ver_min_patch=15
++      openmanage.openipmi.rhel3.ver_min_major=35
++      openmanage.openipmi.rhel3.ver_min_minor=13
++      openmanage.openipmi.rhel4.ver_min_major=33
++      openmanage.openipmi.rhel4.ver_min_minor=13
++    '';
++  };
++in
++
++{
++  options = {
++    hardware.dellCommandConfigure = {
++      enable = mkEnableOption "Dell Command Configure";
++
++      logpath = mkOption {
++        type = types.path;
++        default = "/var/log/openmanage";
++        description = "Log path.";
++      };
++
++      vardatapath = mkOption {
++        type = types.path;
++        default = "/var/lib/openmanage";
++        description = "Data directory path.";
++      };
++    };
 +  };
 +
-+  buildInputs = [ dpkg ];
-+  sourceRoot = pname;
-+  phases = [ "unpackPhase" "installPhase" ];
++  config = mkIf config.hardware.dellCommandConfigure.enable {
++    environment.systemPackages = [ pkgs.dell-command-configure ];
 +
-+  unpackPhase = ''
-+    mkdir ${pname}
-+    tar -C ${pname} -xzf ${src}
-+    dpkg-deb -x ${pname}/command-configure_4.2.0-553.ubuntu16_amd64.deb ${pname}/command-configure
-+    dpkg-deb -x ${pname}/srvadmin-hapi_9.3.0_amd64.deb ${pname}/srvadmin-hapi
-+  '';
++    system.activationScripts.dellCommandConfigure =
++      ''
++        mkdir -p /opt/dell/srvadmin/etc
++        ln -fs ${configFile} /opt/dell/srvadmin/etc/omreg.cfg
++        mkdir -p ${cfg.logpath}
++        mkdir -p ${cfg.vardatapath}
++      '';
++  };
 +
-+  installPhase = ''
-+    mkdir -p $out/bin $out/lib
-+
-+    install -t $out/lib -m755 -v command-configure/opt/dell/dcc/libhapiintf.so
-+    install -t $out/bin -m755 -v command-configure/opt/dell/dcc/cctk
-+    install -t $out/bin -m755 -v srvadmin-hapi/opt/dell/srvadmin/sbin/dchcfg
-+
-+    for lib in $(find srvadmin-hapi/opt/dell/srvadmin/lib64 -type l); do
-+        install -t $out/lib -m755 -v $lib
-+    done
-+
-+    patchelf --set-rpath ${stdenv.cc.cc.lib}/lib:$out/lib $out/lib/libhapiintf.so
-+    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath ${stdenv.cc.cc.lib}/lib:$out/lib $out/bin/cctk
-+    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath $out/lib $out/bin/dchcfg
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Configure BIOS settings on Dell laptops.";
-+    homepage = "https://www.dell.com/support/article/us/en/19/sln311302/dell-command-configure";
-+    license = licenses.unfree;
++  meta = {
 +    maintainers = with maintainers; [ maxeaubrey ];
-+    platforms = [ "x86_64-linux" ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57d1b5a87798..1949eae1f436 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -871,6 +871,8 @@ in
- 
-   cue = callPackage ../development/tools/cue { };
- 
-+  dell-command-configure = callPackage ../tools/system/dell-command-configure { };
-+
-   deltachat-electron = callPackage
-     ../applications/networking/instant-messengers/deltachat-electron { };
- 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c3d2bb85809e..66bdc7c3eb3c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -46,6 +46,7 @@
+   ./hardware/cpu/amd-microcode.nix
+   ./hardware/cpu/intel-microcode.nix
+   ./hardware/digitalbitbox.nix
++  ./hardware/dell-command-configure.nix
+   ./hardware/device-tree.nix
+   ./hardware/sensor/iio.nix
+   ./hardware/ksm.nix
