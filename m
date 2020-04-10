@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nerdfonts: make it easier to configure and build
-Date: Fri, 10 Apr 2020 05:58:40 +0000
-Message-ID: <84858.rc406615135@nixpkgs.nixlore.dev>
-In-Reply-To: <84858.patch.8771aa83b0cc@nixpkgs.nixlore.dev>
-References: <84858@nixpkgs.nixlore.dev> <84858.patch.8771aa83b0cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.4.5 -> 0.5.10
+Date: Fri, 10 Apr 2020 06:01:49 +0000
+Message-ID: <84770.c611892366@nixpkgs.nixlore.dev>
+In-Reply-To: <84770@nixpkgs.nixlore.dev>
+References: <84770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84858#discussion_r406615135
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84770#issuecomment-611892366
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
-> @@ -1,35 +1,69 @@
-> -{ stdenv, fetchFromGitHub, which, withFont ? "" }:
-> +{ stdenv
-> +, fetchurl
-> +, lib
-> +, unzip
-> +, breakpointHook
-
-TODO: remove this.
+@privateseabass, @filalex77, @Mic92 Thank you!!
