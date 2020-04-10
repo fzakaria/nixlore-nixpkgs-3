@@ -1,73 +1,26 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] pantheon.wingpanel-applications-menu: 2.5.0 -> 2.6.0
-Date: Fri, 10 Apr 2020 17:07:11 +0000
-Message-ID: <84916.patch.dd805599a929@nixpkgs.nixlore.dev>
-In-Reply-To: <84916@nixpkgs.nixlore.dev>
-References: <84916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.gmusicapi: 12.1.1 -> 13.0.0
+Date: Fri, 10 Apr 2020 17:08:45 +0000
+Message-ID: <84915.c612125157@nixpkgs.nixlore.dev>
+In-Reply-To: <84915@nixpkgs.nixlore.dev>
+References: <84915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/dd805599a92933e407489505f294cdd34c485559
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84915#issuecomment-612125157
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/applications-menu/releases/tag/2.6.0
----
- .../applications-menu/bc.patch                | 24 -------------------
- .../applications-menu/default.nix             |  4 ++--
- 2 files changed, 2 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
+Result of `nixpkgs-review pr 84915` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
-deleted file mode 100644
-index 264a4a5b26da..000000000000
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/bc.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/lib/synapse-plugins/calculator-plugin.vala b/lib/synapse-plugins/calculator-plugin.vala
--index 1b5fa06..076c0c7 100644
----- a/lib/synapse-plugins/calculator-plugin.vala
--+++ b/lib/synapse-plugins/calculator-plugin.vala
--@@ -51,9 +51,7 @@ namespace Synapse {
--                                                                     _("Calculator"),
--                                                                     _("Calculate basic expressions."),
--                                                                     "accessories-calculator",
---                                                                    register_plugin,
---                                                                    Environment.find_program_in_path ("bc") != null,
---                                                                    _("bc is not installed"));
--+                                                                    register_plugin);
--         }
-- 
--         static construct {
--@@ -90,7 +88,7 @@ namespace Synapse {
--             if (matched) {
--                 Pid pid;
--                 int read_fd, write_fd;
---                string[] argv = {"bc", "-l"};
--+                string[] argv = {"@exec@", "-l"};
--                 string? solution = null;
-- 
--                 try {
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-index 34c29c1b72ac..bd2c1c66f723 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
-@@ -26,7 +26,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wingpanel-applications-menu";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   repoName = "applications-menu";
- 
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "elementary";
-     repo = repoName;
-     rev = version;
--    sha256 = "1zry9xvcljsn5fnl8qs21x7q8rpwv0sxvp2dmnx3ddqnvj4q2m7d";
-+    sha256 = "16ki1x6697jmfqajynx2zvwqrpjpshnd08y7vf6g7xc7zwwh38c5";
-   };
- 
-   passthru = {
+  1 package failed to build:
+- mopidy-gmusic
+
+  4 package built:
+- beets
+  - python27Packages.gmusicapi
+  - python37Packages.gmusicapi
+  - python38Packages.gmusicapi
+
+Also looks like they dropped python27 support in 13.0.0 according to https://pypi.org/project/gmusicapi/
