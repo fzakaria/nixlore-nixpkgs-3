@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.sane: init at 2.8.2
-Date: Fri, 10 Apr 2020 20:11:08 +0000
-Message-ID: <84935.rc406922428@nixpkgs.nixlore.dev>
-In-Reply-To: <84935.patch.f92888912142@nixpkgs.nixlore.dev>
-References: <84935@nixpkgs.nixlore.dev> <84935.patch.f92888912142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dell-command-configure: init at 4.2.0 with module
+Date: Fri, 10 Apr 2020 20:13:29 +0000
+Message-ID: <84926.rc406923209@nixpkgs.nixlore.dev>
+In-Reply-To: <84926.rc406906882@nixpkgs.nixlore.dev>
+References: <84926@nixpkgs.nixlore.dev> <84926.rc406906882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84935#discussion_r406922428
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926#discussion_r406923209
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5608,6 +5608,10 @@ in {
->  
->    safe = callPackage ../development/python-modules/safe { };
->  
-> +  sane = callPackage ../development/python-modules/sane {
+> diff --git a/nixos/modules/hardware/dell-command-configure.nix b/nixos/modules/hardware/dell-command-configure.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +let
+> +  cfg = config.hardware.dellCommandConfigure;
+> +  
+> +  configFile = pkgs.writeTextFile {
+> +    name = "omreg.cfg";
+> +    text = ''
+> +hapi.omilcore.version=9.3.0
 
-this should probably match the pypi name, so it feels similar to a typical setup.py or requirements.txt
-```suggestion
-  python-sane = callPackage ../development/python-modules/python-sane {
-```
-
-cc @FRidh thoughts?
+Good point, fixed it up.
