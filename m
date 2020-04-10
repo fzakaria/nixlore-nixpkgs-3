@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "svenkeidel" <svenkeidel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: init at 2.0.0
-Date: Fri, 10 Apr 2020 15:59:01 +0000
-Message-ID: <84898.rc406822288@nixpkgs.nixlore.dev>
-In-Reply-To: <84898.rc406812683@nixpkgs.nixlore.dev>
-References: <84898@nixpkgs.nixlore.dev> <84898.rc406812683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] cataclysmDDA: add modding interface
+Date: Fri, 10 Apr 2020 16:01:43 +0000
+Message-ID: <84873.r391520301@nixpkgs.nixlore.dev>
+In-Reply-To: <84873@nixpkgs.nixlore.dev>
+References: <84873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84898#discussion_r406822288
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873#pullrequestreview-391520301
+X-GitHub-Login: svenkeidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +, lib
-> +, fetchurl
-> +, makeWrapper
-> +, electron_8
-> +, dpkg
-> +, gtk3
-> +, glib
-> +, gsettings-desktop-schemas
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/84913
+Reviewed-by: svenkeidel <svenkeidel@users.noreply.github.com>
