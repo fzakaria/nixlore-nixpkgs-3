@@ -1,47 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.breathe: 4.14.1 -> 4.14.2
-Date: Fri, 10 Apr 2020 13:59:50 +0000
-Message-ID: <84907.patch.64eacb2f5eec@nixpkgs.nixlore.dev>
-In-Reply-To: <84907@nixpkgs.nixlore.dev>
-References: <84907@nixpkgs.nixlore.dev>
+Subject: Re: Brscan4 scanimage segfault
+Date: Fri, 10 Apr 2020 14:21:14 +0000
+Message-ID: <84819.c612049948@nixpkgs.nixlore.dev>
+In-Reply-To: <84819@nixpkgs.nixlore.dev>
+References: <84819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84907/commits/64eacb2f5eecce5c3835ba1824474eebde71b6f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84819#issuecomment-612049948
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/breathe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Alright that's nice to hear. I'm still curious about this libusb issue you have with brscan4 as I am unable to reproduce.
 
-diff --git a/pkgs/development/python-modules/breathe/default.nix b/pkgs/development/python-modules/breathe/default.nix
-index c088199fda7b..842c8289f777 100644
---- a/pkgs/development/python-modules/breathe/default.nix
-+++ b/pkgs/development/python-modules/breathe/default.nix
-@@ -1,13 +1,13 @@
- { lib, fetchPypi, buildPythonPackage, docutils, six, sphinx, isPy3k, isPy27 }:
- 
- buildPythonPackage rec {
--  version = "4.14.1";
-+  version = "4.14.2";
-   pname = "breathe";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1ia9iq3kk0g8cqcsf03di3cnq295gfixriqfpp9wd38zf2wgq0l1";
-+    sha256 = "1vj2yylff07hh4l3sh3srhpnrk1q6pxznvwqzgmbplhn8gf5rimb";
-   };
- 
-   propagatedBuildInputs = [ docutils six sphinx ];
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   doCheck = !isPy3k;
- 
-   meta = {
--    homepage = https://github.com/michaeljones/breathe;
-+    homepage = "https://github.com/michaeljones/breathe";
-     license = lib.licenses.bsd3;
-     description = "Sphinx Doxygen renderer";
-     inherit (sphinx.meta) platforms;
+My config is:
+
+```nix
+  hardware.sane = {
+    enable = true;
+    brscan4.enable = true;
+
+    brscan4.netDevices = {
+      livingRoom = { model = "MFC-7860DW"; nodename = "BRW0080927AFBCE"; };
+    };
+  };
+
+  networking.extraHosts = ''
+    192.168.1.2 BRW0080927AFBCE
+  '';
+```
+
+On my 19.09 setup:
+
+```bash
+$ printenv | grep LD_L
+LD_LIBRARY_PATH=/nix/store/mz7caxfch1k5g0wxmrnl96shcyk0cmm1-sane-config/lib/sane:/run/opengl-driver/lib
+
+$ scanimage -L
+device `brother4:net1;dev0' is a Brother livingRoom MFC-7860DW
+device `v4l:/dev/video0' is a Noname UVC Camera (046d:081b) virtual device
+```
+
+Is it possible when you perform the `scanimage` the brscan3 is still part of the environment? See the above `LD_LIBRARY_PATH` which is introduced by the `hardware.sane` nixos module. A change in config might require at least a fresh terminal / potentially a session refresh. 
+
+You might verify that fromthe terminal itself:
+
+```bash
+$ printenv LD_LIBRARY_PATH | awk -F: '{ print $1 }' | xargs ls -la | grep libsane-br
+lrwxrwxrwx 1 root root    88 Dec 31  1969 libsane-brother4.so -> /nix/store/zbfkb1ijqyhlx97j4jg9435fdn969w4l-brscan4-0.4.8-1/lib/sane/libsane-brother4.so
+lrwxrwxrwx 1 root root    90 Dec 31  1969 libsane-brother4.so.1 -> /nix/store/zbfkb1ijqyhlx97j4jg9435fdn969w4l-brscan4-0.4.8-1/lib/sane/libsane-brother4.so.1
+lrwxrwxrwx 1 root root    94 Dec 31  1969 libsane-brother4.so.1.0.7 -> /nix/store/zbfkb1ijqyhlx97j4jg9435fdn969w4l-brscan4-0.4.8-1/lib/sane/libsane-brother4.so.1.0.7
+```
