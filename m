@@ -1,15 +1,22 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencl-clhpp: fix install directory
-Date: Fri, 10 Apr 2020 18:32:33 +0000
-Message-ID: <84924.c612159913@nixpkgs.nixlore.dev>
-In-Reply-To: <84924@nixpkgs.nixlore.dev>
-References: <84924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-rdbms: 2.1.0 -> 2.2.0
+Date: Fri, 10 Apr 2020 18:32:53 +0000
+Message-ID: <84901.r391594743@nixpkgs.nixlore.dev>
+In-Reply-To: <84901@nixpkgs.nixlore.dev>
+References: <84901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84924#issuecomment-612159913
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84901#pullrequestreview-391594743
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-arrayfire, forge, and ethminer are all broken on master.  On master, they fail instantly because this package's headers are in the wrong spot; in this PR, they fail much later on due to other issues.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 84901 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- azure-cli  - python27Packages.azure-mgmt-rdbms  - python37Packages.azure-mgmt-rdbms
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
