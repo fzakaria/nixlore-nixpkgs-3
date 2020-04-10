@@ -1,48 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aiosqlite: 0.11.0 -> 0.12.0
-Date: Fri, 10 Apr 2020 12:30:27 +0000
-Message-ID: <84904.patch.fe7cb6825c04@nixpkgs.nixlore.dev>
-In-Reply-To: <84904@nixpkgs.nixlore.dev>
-References: <84904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.19.1.2630-72c16a276 -> 1.19.1.2645-ccb6eb67e
+Date: Fri, 10 Apr 2020 12:48:08 +0000
+Message-ID: <84905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84904/commits/fe7cb6825c04f4a19fe4fd41e8bcc7911ea0943c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84905
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiosqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Plex's UI is very pushy about new updates.
 
-diff --git a/pkgs/development/python-modules/aiosqlite/default.nix b/pkgs/development/python-modules/aiosqlite/default.nix
-index 1032485e9801..e616a5363477 100644
---- a/pkgs/development/python-modules/aiosqlite/default.nix
-+++ b/pkgs/development/python-modules/aiosqlite/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "aiosqlite";
--  version = "0.11.0";
-+  version = "0.12.0";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "jreese";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0pmkp4iy738yv2sl08kvhd0ma6wjqbmfnwid72gvg4zqsr1hnn0z";
-+    sha256 = "090vdv210zfry0bms5b3lmm06yhiyjb8ga96996cqs611l7c2a2j";
-   };
- 
-   buildInputs = [
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Asyncio bridge to the standard sqlite3 module";
--    homepage = https://github.com/jreese/aiosqlite;
-+    homepage = "https://github.com/jreese/aiosqlite";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-   };
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] (NA) Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84905
+base-commit: a11e417754b01e28ee9ab37d81bae5a58b9b09e0
