@@ -1,39 +1,59 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] cataclysmDDA: add modding interface
-Date: Fri, 10 Apr 2020 02:45:38 +0000
-Message-ID: <84873@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] cataclysm-dda{,-git}: name -> pname and version
+Date: Fri, 10 Apr 2020 02:45:39 +0000
+Message-ID: <84873.patch.d6863de058d6@nixpkgs.nixlore.dev>
+In-Reply-To: <84873@nixpkgs.nixlore.dev>
+References: <84873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84873/commits/d6863de058d61a35bef6d6c9221171ed040fc075
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR adds a basic interface to package Cataclysm DDA mods, soundpacks, and tilesets. See [this](/NixOS/nixpkgs/pull/84261#issuecomment-609071853) and [this](/NixOS/nixpkgs/pull/84261#issuecomment-609604399) comments. It also adds UndeadPeople tileset, which was dropped in the latest version bump.
-
-Minor improvements:
-- Make `cataclysm-dda-git` to be overidden correctly
-- Support build of `cataclysmdda{,-git}` with `USE_XDG_DIR` flag
-- Apply the troublesome locale patch dynamically
-
-~~This PR should be merged after NixOS/nixpkgs/pull/84261.~~ DONE
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84873
-base-commit: 5da2d61bd4fc0f3d7829d132dc9c809ab15f8532
+ pkgs/games/cataclysm-dda/common.nix  | 2 ++
+ pkgs/games/cataclysm-dda/default.nix | 1 -
+ pkgs/games/cataclysm-dda/git.nix     | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/cataclysm-dda/common.nix b/pkgs/games/cataclysm-dda/common.nix
+index f904a3c0f354..bf071d62c67f 100644
+--- a/pkgs/games/cataclysm-dda/common.nix
++++ b/pkgs/games/cataclysm-dda/common.nix
+@@ -13,6 +13,8 @@ let
+     ++ optionals stdenv.isDarwin [ Cocoa ];
+ 
+   common = {
++    pname = "cataclysm-dda";
++
+     nativeBuildInputs = [ pkgconfig ];
+ 
+     buildInputs = cursesDeps ++ optionals tiles tilesDeps;
+diff --git a/pkgs/games/cataclysm-dda/default.nix b/pkgs/games/cataclysm-dda/default.nix
+index c046b0d3a2d8..490e5a45ac0c 100644
+--- a/pkgs/games/cataclysm-dda/default.nix
++++ b/pkgs/games/cataclysm-dda/default.nix
+@@ -10,7 +10,6 @@ in
+ 
+ stdenv.mkDerivation (common // rec {
+   version = "0.E-2";
+-  name = "cataclysm-dda-${version}";
+ 
+   src = fetchFromCleverRaven {
+     rev = version;
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index 8e3c3e33994f..d7b4bf4bde1d 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -10,8 +10,8 @@ let
+ in
+ 
+ stdenv.mkDerivation (common // rec {
++  pname = common.pname + "-git";
+   version = "2019-11-22";
+-  name = "cataclysm-dda-git-${version}";
+ 
+   src = fetchFromCleverRaven {
+     rev = "a6c8ece992bffeae3788425dd4b3b5871e66a9cd";
