@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.03] gitAndTools.gh: 0.5.3 -> 0.6.4
-Date: Fri, 10 Apr 2020 00:57:19 +0000
-Message-ID: <84707.c611822932@nixpkgs.nixlore.dev>
-In-Reply-To: <84707@nixpkgs.nixlore.dev>
-References: <84707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img2pdf: 0.3.3 -> 0.3.4
+Date: Fri, 10 Apr 2020 00:57:54 +0000
+Message-ID: <84844.merged.1586480274@nixpkgs.nixlore.dev>
+In-Reply-To: <84844@nixpkgs.nixlore.dev>
+References: <84844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84707#issuecomment-611822932
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84844
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq Thanks a lot :+1:
+Merged into master as 6ff181331874fa1004ef187d97367bd762dc8c46.
