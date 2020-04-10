@@ -1,15 +1,15 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "ashkan-leo" <ashkan-leo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.wsmatrix: new package
-Date: Wed, 08 Apr 2020 19:47:49 +0000
-Message-ID: <67876.c611157440@nixpkgs.nixlore.dev>
-In-Reply-To: <67876@nixpkgs.nixlore.dev>
-References: <67876@nixpkgs.nixlore.dev>
+Subject: Re: /boot/config.txt related questions for Raspberry Pi
+Date: Fri, 10 Apr 2020 02:38:02 +0000
+Message-ID: <67792.c611848322@nixpkgs.nixlore.dev>
+In-Reply-To: <67792@nixpkgs.nixlore.dev>
+References: <67792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67876#issuecomment-611157440
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67792#issuecomment-611848322
+X-GitHub-Login: ashkan-leo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this was added in #75123, so this PR should be closed.
+I can also reproduce this issue on my Raspberry Pi 3 and NixOS 19.09. The content of `config.txt` remains unchanged, and I have to modify it directly.
