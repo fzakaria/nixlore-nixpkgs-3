@@ -1,45 +1,33 @@
-From: "Philipp Middendorf" <middendorf@plapadoo.de>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quake3e: 2020-01-23 -> 2020-04-04
-Date: Fri, 10 Apr 2020 06:26:34 +0000
-Message-ID: <84881.patch.0bfd0200aede@nixpkgs.nixlore.dev>
-In-Reply-To: <84881@nixpkgs.nixlore.dev>
-References: <84881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mono6: 6.0.0.313 -> 6.8.0.105
+Date: Fri, 10 Apr 2020 06:34:18 +0000
+Message-ID: <84882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84881/commits/0bfd0200aede328b7e064e6c500d560e4ab67bc4
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84882
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/quake3/quake3e/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
-index 7d6ac0afe45d..b6401b1139f2 100644
---- a/pkgs/games/quake3/quake3e/default.nix
-+++ b/pkgs/games/quake3/quake3e/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "Quake3e";
--  version = "2020-01-23";
-+  version = "2020-04-04";
- 
-   src = fetchFromGitHub {
-     owner = "ec-";
-     repo = pname;
-     rev = version;
--    sha256 = "0crqn32nkqhlagamkp5nr0vl474ad4wx5ms7yr85s6zybpsk5jnz";
-+    sha256 = "1jvk8qd0mi0x8lslknhkfd8h6ridwca34c6qahsbmmpcgsvdv16s";
-   };
- 
-   buildInputs = [ curl libGL libX11 libXxf86dga alsaLib libXrandr libXxf86vm libXext ];
-@@ -34,5 +34,5 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ pmiddend ];
-     badPlatforms = [ platforms.aarch64 ];
--  };  
-+  };
- }
+Update mono6
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (Fedora)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84882
+base-commit: 1d20b2872ffac15ed363cef822ba72428a98b220
