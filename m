@@ -1,33 +1,72 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freerdp: 2.0.0-rc4 -> 2.0.0
-Date: Fri, 10 Apr 2020 17:19:38 +0000
-Message-ID: <84919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freerdp: 2.0.0-rc4 -> 2.0.0
+Date: Fri, 10 Apr 2020 17:19:39 +0000
+Message-ID: <84919.patch.feb04a0d6512@nixpkgs.nixlore.dev>
+In-Reply-To: <84919@nixpkgs.nixlore.dev>
+References: <84919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84919/commits/feb04a0d65124f5848f53ec8d5b739c505d1ee8d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84919
-base-commit: 84cf00f98031e93f389f1eb93c4a7374a33cc0a9
+ .../applications/networking/remote/freerdp/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+index 5963c6b6c950..bd8cadd58cf4 100644
+--- a/pkgs/applications/networking/remote/freerdp/default.nix
++++ b/pkgs/applications/networking/remote/freerdp/default.nix
+@@ -2,6 +2,7 @@
+ , alsaLib, ffmpeg, glib, openssl, pcre, zlib
+ , libX11, libXcursor, libXdamage, libXext, libXi, libXinerama, libXrandr, libXrender, libXv
+ , libxkbcommon, libxkbfile
++, libusb1
+ , wayland
+ , gstreamer, gst-plugins-base, gst-plugins-good, libunwind, orc
+ , libpulseaudio ? null
+@@ -14,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "freerdp";
+-  version = "2.0.0-rc4";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "FreeRDP";
+     repo   = "FreeRDP";
+     rev    = version;
+-    sha256 = "0546i0m2d4nz5jh84ngwzpcm3c43fp987jk6cynqspsmvapab6da";
++    sha256 = "0d2559v0z1jnq6jlrvsgdf8p6gd27m8kwdnxckl1x0ygaxs50bqc";
+   };
+ 
+   # outputs = [ "bin" "out" "dev" ];
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+     gstreamer gst-plugins-base gst-plugins-good libunwind orc
+     libX11 libXcursor libXdamage libXext libXi libXinerama libXrandr libXrender libXv
+     libxkbcommon libxkbfile
++    libusb1
+     wayland
+   ] ++ optional stdenv.isLinux systemd;
+ 
+@@ -51,8 +53,6 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  doCheck = false;
+-
+   cmakeFlags = with lib; [
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DWITH_CUNIT=OFF"
+@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
+       FreeRDP is a client-side implementation of the Remote Desktop Protocol (RDP)
+       following the Microsoft Open Specifications.
+     '';
+-    homepage = http://www.freerdp.com/;
++    homepage = "http://www.freerdp.com/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.unix;
