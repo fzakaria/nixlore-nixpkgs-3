@@ -1,41 +1,62 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] pantheon.elementary-capnet-assist: 2.2.4 -> 2.2.5
-Date: Fri, 10 Apr 2020 17:07:03 +0000
-Message-ID: <84916.patch.082d977eacb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] pantheon.wingpanel-indicators-bluetooth: 2.1.4 -> 2.1.5
+Date: Fri, 10 Apr 2020 17:07:04 +0000
+Message-ID: <84916.patch.ac2f83c1ad55@nixpkgs.nixlore.dev>
 In-Reply-To: <84916@nixpkgs.nixlore.dev>
 References: <84916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/082d977eacb07d7d01a5457e61109c1c265952b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/ac2f83c1ad55d878137eb2812b828c0c5c897362
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just translations
 ---
- .../pantheon/services/elementary-capnet-assist/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../desktop/wingpanel-indicators/bluetooth/default.nix     | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-index d41750f8dfc0..ca597eccf966 100644
---- a/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-capnet-assist/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+index 93ddb0e1dee2..8bd7b8a9315a 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+@@ -7,6 +7,7 @@
+ , ninja
+ , vala
+ , gtk3
++, glib
+ , granite
+ , libnotify
+ , wingpanel
+@@ -16,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-capnet-assist";
--  version = "2.2.4";
-+  version = "2.2.5";
+   pname = "wingpanel-indicator-bluetooth";
+-  version = "2.1.4";
++  version = "2.1.5";
  
-   repoName = "capnet-assist";
- 
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "elementary";
-     repo = repoName;
+     repo = pname;
      rev = version;
--    sha256 = "0yz827gs1qv6csgv4v993rjmqzc6dbymbvznsy45ghlh19l4l7j1";
-+    sha256 = "09pl1ynrmqjj844np4ww2i18z7kgx5kmj5ggfp8lqmxgsny7g8m3";
+-    sha256 = "05v3qy4rxi4l3g1ql99vcjylb01hz3galh19c2jc3lqc1mf1z1j1";
++    sha256 = "0ylbpai05b300h07b94xcmw9xi7qx13l1q38zlg2n95d3c5264dp";
    };
  
    passthru = {
+@@ -32,6 +33,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
++    glib # for glib-compile-schemas
+     libxml2
+     meson
+     ninja
+@@ -41,6 +43,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    glib
+     granite
+     gtk3
+     libgee
