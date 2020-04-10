@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Provide GHC builds with dwarf support enabled
-Date: Fri, 10 Apr 2020 21:05:28 +0000
-Message-ID: <51202.c612217488@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2020 21:42:56 +0000
+Message-ID: <51202.c612230921@nixpkgs.nixlore.dev>
 In-Reply-To: <51202@nixpkgs.nixlore.dev>
 References: <51202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51202#issuecomment-612217488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51202#issuecomment-612230921
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Also see this new blog post series about DWARF support and usage in GHC by @bgamari:
 
-https://discourse.nixos.org/t/ghc-with-libdw-support/6654/1
+http://www.well-typed.com/blog/2020/04/dwarf-1/
