@@ -1,36 +1,56 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: Fix path to krb5kdc
-Date: Fri, 10 Apr 2020 23:19:03 +0000
-Message-ID: <84951.patch.d391b1b529f4@nixpkgs.nixlore.dev>
-In-Reply-To: <84951@nixpkgs.nixlore.dev>
-References: <84951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/zoneminder: fix evaluation with new php refactor
+Date: Fri, 10 Apr 2020 23:19:16 +0000
+Message-ID: <84952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84951/commits/d391b1b529f408bb804a6d21657b28a8ff8c7e9a
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84952
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is supposed to be the path to the krb5 executable.
-Otherwise you'll get something like:
+###### Motivation for this change
 
-/nix/store/39g2c748b1y2ja98m1g9jwdg8xhzdzfi-krb5-1.17: Failed to exec
-child - Permission denied
+Zoneminder is currently broken in master, I believe as a result of recently merging https://github.com/NixOS/nixpkgs/pull/83896. In this PR I've fixed the evaluation and also added a test to hopefully catch regressions in the future.
+
+This PR should be ready to merge after #84993.
+
 ---
- pkgs/servers/samba/4.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Original issue (now fixed thanks to @talyz below):
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 1d6951bb8c1c..8caf7b5ac608 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -120,7 +120,7 @@ stdenv.mkDerivation rec {
-          else "--without-ad-dc")
-     ++ optionals enableKerberos [
-     "--with-system-mitkrb5"
--    "--with-system-mitkdc=${krb5Full}"
-+    "--with-system-mitkdc=${krb5Full}/bin/krb5kdc"
-   ] ++ optionals (!enableLDAP) [
-     "--without-ldap"
-     "--without-ads"
+However, the phpfm service still does not yet work.
+
+The included test fails with:
+```
+machine: must succeed: curl --fail http://localhost:8095/
+machine # [   15.334307] nginx[778]: 2020/04/10 19:14:14 [error] 779#779: *2 FastCGI sent in stderr: "PHP message: Unable to connect to ZM DB SQLSTATE[HY000] [2002] No such file or directoryPHP message: PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /nix/store/cj1xaxbwisjm3vj3nwnc408b50l7l7m8-zoneminder-1.34.3/share/zoneminder/www/includes/config.php:165
+machine # [   15.336875] nginx[778]: Stack trace:
+machine # [   15.337622] nginx[778]: curl: (22) The reque#0 /nix/store/cj1xaxbwisjm3vj3nwnc408b50l7l7m8-zoneminder-1.34.3/share/zoneminder/www/includes/config.php(140): loadConfig()
+machine # [   15.339833] sted URL returned enginx[778]: #1 /nix/store/cj1xaxbwisjm3vj3nwnc408b50l7l7m8-zoneminder-1.34.3/share/zoneminder/www/index.php(46): require_once('/nix/store/cj1x...')
+machine # [   15.342032] nginx[778]: #2 {main}
+machine # [   15.342566] nginx[778]:   thrown in /nix/store/cj1xaxbwisjm3vj3nwnc408b50l7l7m8-zoneminder-1.34.3/share/zoneminder/www/includes/config.php on line 165" while reading response header from upstream, client: 127.0.0.1, server: localhost, request: "GET / HTTP/1.1", upstream: "fastcgi://unix:/run/phpfpm/zoneminder.sock:", host: "localhost:8095"rror: 500 Internal Server Error
+```
+It appears to fail here:
+https://github.com/ZoneMinder/zoneminder/blob/689956bba738de157ebf31f2e9e22f02bc574686/web/includes/database.php#L59
+However, as far as I can tell, the DB connection parameters are set correctly.
+
+I'm not very familiar with PHP to properly debug this. I was hoping I could get some feedback from @etu or @talyz if they have any ideas if this is a result of their PR.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84952
+base-commit: 0e2a4780df77327adc2acb69d1468ba938278773
