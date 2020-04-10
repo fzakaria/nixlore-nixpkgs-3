@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [19.09] Unable to start kodi on aarch64 (rasbpberry pi 4)
-Date: Fri, 10 Apr 2020 02:47:11 +0000
-Message-ID: <84872.c611850476@nixpkgs.nixlore.dev>
-In-Reply-To: <84872@nixpkgs.nixlore.dev>
-References: <84872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.0.5 -> 8.0.7
+Date: Fri, 10 Apr 2020 02:57:01 +0000
+Message-ID: <84862.c611852943@nixpkgs.nixlore.dev>
+In-Reply-To: <84862@nixpkgs.nixlore.dev>
+References: <84862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84872#issuecomment-611850476
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84862#issuecomment-611852943
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master we have support for it I believe https://github.com/NixOS/nixpkgs/pull/75697.
-We can try to backport these commits to 20.03, which will have this working.
+Ok then, I'm assuming my issue is probably some local network issue. I won't file a bug report with croc.
