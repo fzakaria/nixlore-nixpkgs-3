@@ -1,97 +1,117 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.setuptools-rust: init at 0.10.6 (WIP)
-Date: Fri, 10 Apr 2020 22:05:30 +0000
-Message-ID: <84945.patch.39a4218af888@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.retworkx: convert to PyPi
+Date: Fri, 10 Apr 2020 22:05:31 +0000
+Message-ID: <84945.patch.8555157a97f1@nixpkgs.nixlore.dev>
 In-Reply-To: <84945@nixpkgs.nixlore.dev>
 References: <84945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84945/commits/39a4218af8889eb9e00005b59dbf60b192fb95ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84945/commits/8555157a97f1049788ec2fc582a48c83d9240e89
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setuptools-rust/default.nix               | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/setuptools-rust/default.nix
+ .../python-modules/retworkx/default.nix       | 67 ++++++++++---------
+ 1 file changed, 36 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-new file mode 100644
-index 000000000000..1f05eba4838b
---- /dev/null
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pkgs
-+  # Python Packages
-+, semantic-version
-+, toml
-+  # Check inputs
-+, pytest
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "setuptools-rust";
-+  version = "0.10.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "PyO3";
-+    repo = "setuptools-rust";
-+    rev = "v${version}";
-+    sha256 = "19q0b17n604ngcv8lq5imb91i37frr1gppi8rrg6s4f5aajsm5fm";
+diff --git a/pkgs/development/python-modules/retworkx/default.nix b/pkgs/development/python-modules/retworkx/default.nix
+index a9b01b7ce980..91aee3c5da22 100644
+--- a/pkgs/development/python-modules/retworkx/default.nix
++++ b/pkgs/development/python-modules/retworkx/default.nix
+@@ -2,49 +2,49 @@
+ , lib
+ , rustPlatform
+ , buildPythonPackage
+-, fetchFromGitHub
+-# , fetchPypi
++# , fetchFromGitHub
++, fetchPypi
+ # , setuptools-rust
+   # Check inputs
+ , pytestCheckHook
+ }:
+ 
+-let
+-  pn = "retworkx";
+-  v = "0.3.3";
+-  src-raw = fetchFromGitHub {
+-    owner = "Qiskit";
+-    repo = "retworkx";
+-    rev = v;
+-    sha256 = "160w5vkzrl5rzcrdwhjq820i5lmc527m6hg0kxx0k6n2bz9qn26g";
+-  };
++# let
++#   pn = "retworkx";
++#   v = "0.3.3";
++#   src-raw = fetchFromGitHub {
++#     owner = "Qiskit";
++#     repo = "retworkx";
++#     rev = v;
++#     sha256 = "160w5vkzrl5rzcrdwhjq820i5lmc527m6hg0kxx0k6n2bz9qn26g";
++#   };
+ 
+-  retworkx-rs = rustPlatform.buildRustPackage {
+-    pname = pn;
+-    version = v;
++#   retworkx-rs = rustPlatform.buildRustPackage {
++#     pname = pn;
++#     version = v;
+ 
+-    src = src-raw;
+-    cargoPatches = [ ./cargo-lock.patch ];
+-    cargoSha256 = "1hkidvyyw2p75x1xk98fl023sm1fpjihssqsg839bi5m09hj0sd4";
+-  };
++#     src = src-raw;
++#     cargoPatches = [ ./cargo-lock.patch ];
++#     cargoSha256 = "1hkidvyyw2p75x1xk98fl023sm1fpjihssqsg839bi5m09hj0sd4";
++#   };
+ 
+-in
++# in
+ buildPythonPackage rec {
+   pname = "retworkx";
+   version = "0.3.3";
+-  # format = "wheel";
++  format = "wheel";
+ 
+-  src = src-raw;
+-  # src = fetchPypi {
+-  #   inherit pname version format;
+-  #   python = "cp37";
+-  #   abi = "cp37m";
+-  #   platform = "manylinux2010_x86_64";
+-  #   sha256 = "1gbz7sh9i4h41xs9c40lixfdigmvfykkgxgzwsrs8v0smx20dczy";
+-  # };
++  # src = src-raw;
++  src = fetchPypi {
++    inherit pname version format;
++    python = "cp37";
++    # abi = "cp37m";
++    platform = "manylinux2010_x86_64";
++    sha256 = "1gbz7sh9i4h41xs9c40lixfdigmvfykkgxgzwsrs8v0smx20dczy";
 +  };
+ 
+   buildInputs = [
+-    retworkx-rs
++    # retworkx-rs
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -53,8 +53,13 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "retworkx" ];
+ 
+-  checkInputs = [ pytestCheckHook ];
+-  dontUseSetuptoolsCheck = true;
++  # checkInputs = [ pytestCheckHook ];
++  # dontUseSetuptoolsCheck = true;
 +
-+  # buildInputs = [
-+  #   pkgs.cargo
-+  #   pkgs.rustc
-+  # ];
-+
-+  propagatedBuildInputs = [
-+    # pkgs.cargo
-+    # pkgs.rustc  # permanent linking doesn't work as I hoped...
-+    semantic-version
-+    toml
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [ python pytest pkgs.rustc pkgs.cargo ];
-+  dontUseSetuptoolsCheck = true;
-+
-+  # From .travis.yml:
 +  checkPhase = ''
-+    # pushd example_tomlgen
-+    # DISTUTILS_DEBUG=1 python setup.py tomlgen_rust -w build
-+    # popd
-+
-+    pushd html-py-ever
-+    cp ../nix_run_setup .
-+    DISTUTILS_DEBUG=1 python nix_run_setup install --prefix="$out"
-+    pytest
++    python -c "import retworkx; retworkx.PyDAG()"
++    echo "Retworkx basic usage check succeeded"
 +  '';
-+
-+  meta = with lib; {
-+    description = "Setuptools plugin for Rust support.";
-+    homepage = "";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ drewrisinger ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 329abe493209..0d63c95089c2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3376,6 +3376,8 @@ in {
  
-   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
- 
-+  setuptools-rust = callPackage ../development/python-modules/setuptools-rust { };
-+
-   sievelib = callPackage ../development/python-modules/sievelib { };
- 
-   watchdog = callPackage ../development/python-modules/watchdog { };
+   meta = with lib; {
+     description = "A python graph library implemented in Rust.";
