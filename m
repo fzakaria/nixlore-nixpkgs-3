@@ -1,33 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maxscale: make broken package
-Date: Fri, 10 Apr 2020 06:53:46 +0000
-Message-ID: <84884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maxscale: make broken package
+Date: Fri, 10 Apr 2020 06:53:47 +0000
+Message-ID: <84884.patch.63d9ab069a58@nixpkgs.nixlore.dev>
+In-Reply-To: <84884@nixpkgs.nixlore.dev>
+References: <84884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84884/commits/63d9ab069a58377664969955ed1b6aaa9e85163a
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#80379
-Maxscale error build with mariadb-connector-c v3.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84884
-base-commit: 70d6f5cef296b00172711778c7e4e5f16141ae33
+ pkgs/tools/networking/maxscale/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/networking/maxscale/default.nix b/pkgs/tools/networking/maxscale/default.nix
+index 4288395cdac5..227c760d566b 100644
+--- a/pkgs/tools/networking/maxscale/default.nix
++++ b/pkgs/tools/networking/maxscale/default.nix
+@@ -83,5 +83,6 @@ stdenv.mkDerivation rec {
+      license = licenses.bsl11;
+      platforms = platforms.linux;
+      maintainers = with maintainers; [ izorkin ];
++     broken = true;
+  };
+ }
