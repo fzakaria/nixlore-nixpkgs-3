@@ -1,17 +1,22 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dell-command-configure: init at 4.2.0 with module
-Date: Fri, 10 Apr 2020 19:08:17 +0000
-Message-ID: <84926.r391609867@nixpkgs.nixlore.dev>
-In-Reply-To: <84926@nixpkgs.nixlore.dev>
-References: <84926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fire: 0.3.0 -> 0.3.1
+Date: Fri, 10 Apr 2020 19:10:44 +0000
+Message-ID: <84914.r391612188@nixpkgs.nixlore.dev>
+In-Reply-To: <84914@nixpkgs.nixlore.dev>
+References: <84914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926#pullrequestreview-391609867
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84914#pullrequestreview-391612188
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The `metadata.maintainers` field doesn't need the extra `lib.` but otherwise LGTM
+LGTM
+
+Result of nixpkgs-review pr 84914 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- python27Packages.fire  - python37Packages.fire  - python38Packages.fire
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
