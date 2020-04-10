@@ -1,39 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.azure-core: 1.3.0 -> 1.4.0
-Date: Fri, 10 Apr 2020 10:02:49 +0000
-Message-ID: <84894.patch.c297504c9d64@nixpkgs.nixlore.dev>
-In-Reply-To: <84894@nixpkgs.nixlore.dev>
-References: <84894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nerdfonts: make it easier to configure and build
+Date: Fri, 10 Apr 2020 10:04:33 +0000
+Message-ID: <84858.rc406693510@nixpkgs.nixlore.dev>
+In-Reply-To: <84858.rc406614853@nixpkgs.nixlore.dev>
+References: <84858@nixpkgs.nixlore.dev> <84858.rc406614853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84894/commits/c297504c9d6477fcf73ab457ef1138413c88e94b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84858#discussion_r406693510
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/nerdfonts/default.nix b/pkgs/data/fonts/nerdfonts/default.nix
+> @@ -1,35 +1,69 @@
+> [...]
+> -  buildInputs = [ which ];
+> -  patchPhase = ''
+> -    patchShebangs install.sh
+> -    sed -i -e 's|font_dir="\$HOME/.local/share/fonts|font_dir="$out/share/fonts/truetype|g' install.sh
+> +  nativeBuildInputs = [
+> +    unzip
+> +  ];
+> +  sourceRoot = "/build";
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index 2e87db4fb6ce..de3aab936c66 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -12,14 +12,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.3.0";
-+  version = "1.4.0";
-   pname = "azure-core";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "98d03a35845fe5b6abaa32f5961214da3e16c4c82b8c601926fc5e7f3a39549e";
-+    sha256 = "0vfcfpb01qsrqh9xg4xyfm153bczwjglkv59zpdvrn7x0rrdc1cc";
-   };
- 
-   propagatedBuildInputs = [
+I see that some expressions just use `sourceRoot = ".";`
