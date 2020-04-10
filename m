@@ -1,26 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: closure size: protobuf depends on C++ compiler
-Date: Thu, 09 Apr 2020 15:40:59 +0000
-Message-ID: <73919.c611597862@nixpkgs.nixlore.dev>
+Date: Fri, 10 Apr 2020 13:32:14 +0000
+Message-ID: <73919.c612029854@nixpkgs.nixlore.dev>
 In-Reply-To: <73919@nixpkgs.nixlore.dev>
 References: <73919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73919#issuecomment-611597862
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73919#issuecomment-612029854
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey all, on my system, I have protobuf in my store and:
+I would very much like to NOT disable `-g` builds, which would make `dontStrip` surprisingly not work.
 
-```
-$ nix-store -q --references /nix/store/n5h11njhx44x4hrl8zy4gbyq6z05i4sm-protobuf-3.7.1/ /nix/store/n687v0mblbkk0qi4lnw0vzbn01p5z2ln-protobuf-3.8.0/
-/nix/store/an6bdv4phxsz14q2sk57iscl2dc7bnj1-glibc-2.30
-/nix/store/jy89v2q2zv074mvw91jgqcvkmk7yqx69-gcc-9.3.0-lib
-/nix/store/zsr1dksfh97yvb49k3rni00q5lppd9pd-zlib-1.2.11
-/nix/store/n5h11njhx44x4hrl8zy4gbyq6z05i4sm-protobuf-3.7.1
-/nix/store/n687v0mblbkk0qi4lnw0vzbn01p5z2ln-protobuf-3.8.0
-```
+I have had various protobuf related crashes, and using `dontStrip` helps to quickly investigate that in production (especially due to protobufs reliance on 32-bit `int`s that can silently overflow and corrupt data, see https://github.com/protocolbuffers/protobuf/issues/5285 and https://github.com/google/proto-lens/issues/249). Making `dontStrip` work only sometimes would be detrimental in my opinion.
 
-gcc-lib is there but I don't think that's as bad as having clang there right?
+Alternative suggestion:
+
+Both the issue description and @doronbehar's post above suggest that this problem exists only on Darwin, and that on Linux the closure is not big. Could we make this change a Darwin-only workaroud?
