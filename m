@@ -1,15 +1,32 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maxscale: make broken package
-Date: Fri, 10 Apr 2020 19:42:45 +0000
-Message-ID: <84884.c612187614@nixpkgs.nixlore.dev>
-In-Reply-To: <84884@nixpkgs.nixlore.dev>
-References: <84884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyroma: init at 2.6
+Date: Fri, 10 Apr 2020 19:43:33 +0000
+Message-ID: <84932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84884#issuecomment-612187614
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84932
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in 59d50ed9db510d56a6fe95c58da08bf4ec45e997
+###### Motivation for this change
+Needed to bump Pillow from 7.0.0 -> 7.1.1 (see #77714)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84932
+base-commit: e9e9582986e638c0b0b38bf9b2bae29bcfbcac0e
