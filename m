@@ -1,15 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Fri, 10 Apr 2020 15:32:31 +0000
-Message-ID: <82753.r391480644@nixpkgs.nixlore.dev>
-In-Reply-To: <82753@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
+Date: Fri, 10 Apr 2020 17:42:00 +0000
+Message-ID: <82860.rc406865718@nixpkgs.nixlore.dev>
+In-Reply-To: <82860.rc405633169@nixpkgs.nixlore.dev>
+References: <82860@nixpkgs.nixlore.dev> <82860.rc405633169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#pullrequestreview-391480644
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#discussion_r406865718
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "Alcaro";
+> +    repo = "Flips";
+> +    rev = "24e6c77eb8d1ed6d0eb6da400c67ea229eca2278";
+> +    sha256 = "17b9mbpj59w6n5nin9g98rz4q9nz42m5wdir53jaw8cglz9xmsyp";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+> +  buildInputs = [ gtk3 ];
+
+Modified to use libdivsufsort.
