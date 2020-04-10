@@ -1,16 +1,29 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.0.25 -> 1.0.31
-Date: Fri, 10 Apr 2020 18:39:42 +0000
-Message-ID: <84855.c612162727@nixpkgs.nixlore.dev>
-In-Reply-To: <84855@nixpkgs.nixlore.dev>
-References: <84855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.azure-mgmt-resource: 8.0.1 -> 9.0.0
+Date: Fri, 10 Apr 2020 18:41:11 +0000
+Message-ID: <84900.r391598706@nixpkgs.nixlore.dev>
+In-Reply-To: <84900@nixpkgs.nixlore.dev>
+References: <84900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84855#issuecomment-612162727
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84900#pullrequestreview-391598706
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dueling borgs . . . here's one you can look at instead :D 
-https://github.com/NixOS/nixpkgs/pull/84924
+Approved.
+
+LGTM
+
+failures are broken on target branch
+```
+https://github.com/NixOS/nixpkgs/pull/84900
+1 package failed to build:
+fluidasserts
+
+3 packages built:
+azure-cli python27Packages.azure-mgmt-resource python37Packages.azure-mgmt-resource
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
