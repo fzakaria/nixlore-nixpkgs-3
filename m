@@ -1,22 +1,44 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud: Review installation upgrade warning wording
+Subject: [PATCH 1/1] python27Packages.gmusicapi: 12.1.1 -> 13.0.0
 Date: Fri, 10 Apr 2020 16:51:36 +0000
-Message-ID: <84849.rc406844265@nixpkgs.nixlore.dev>
-In-Reply-To: <84849.rc406475175@nixpkgs.nixlore.dev>
-References: <84849@nixpkgs.nixlore.dev> <84849.rc406475175@nixpkgs.nixlore.dev>
+Message-ID: <84915.patch.165a5c5853c1@nixpkgs.nixlore.dev>
+In-Reply-To: <84915@nixpkgs.nixlore.dev>
+References: <84915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84849#discussion_r406844265
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84915/commits/165a5c5853c1e28f3fddb90d1d54de669edebf95
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -322,12 +322,21 @@ in {
->            Please migrate your configuration to config.services.nextcloud.poolSettings.
->          '')
->          ++ (optional (versionOlder cfg.package.version "18") ''
-> +          A legacy Nextcloud install (from before NixOS 20.03) may be installed.
+---
+ pkgs/development/python-modules/gmusicapi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-`An older version of Nextcloud`?
+diff --git a/pkgs/development/python-modules/gmusicapi/default.nix b/pkgs/development/python-modules/gmusicapi/default.nix
+index 2b57ce37a7fc..deae0037bb2d 100644
+--- a/pkgs/development/python-modules/gmusicapi/default.nix
++++ b/pkgs/development/python-modules/gmusicapi/default.nix
+@@ -20,18 +20,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "gmusicapi";
+-  version = "12.1.1";
++  version = "13.0.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1cgjxqi4a18zp5dx7v71h6wiy3cvggyydkrs008dsfgyhg8s89d8";
++    sha256 = "14dqs64nhy84dykyyrdjmsirc7m169zsvwa8abh4v0xcm658lm5k";
+   };
+ 
+   propagatedBuildInputs = [ validictory decorator mutagen protobuf setuptools requests dateutil proboscis mock appdirs oauth2client pyopenssl gpsoauth MechanicalSoup future ];
+ 
+   meta = with stdenv.lib; {
+     description = "An unofficial API for Google Play Music";
+-    homepage = https://pypi.python.org/pypi/gmusicapi/;
++    homepage = "https://pypi.python.org/pypi/gmusicapi/";
+     license = licenses.bsd3;
+   };
+ }
