@@ -1,27 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [nixos-20.03] pingus: 0.7.6 -> unstable
-Date: Fri, 10 Apr 2020 22:06:45 +0000
-Message-ID: <84918.rc406963229@nixpkgs.nixlore.dev>
-In-Reply-To: <84918.rc406908536@nixpkgs.nixlore.dev>
-References: <84918@nixpkgs.nixlore.dev> <84918.rc406908536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome-remote-desktop: enable pipewire
+Date: Fri, 10 Apr 2020 22:09:02 +0000
+Message-ID: <84675.c612240133@nixpkgs.nixlore.dev>
+In-Reply-To: <84675@nixpkgs.nixlore.dev>
+References: <84675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84918#discussion_r406963229
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84675#issuecomment-612240133
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/pingus/default.nix b/pkgs/games/pingus/default.nix
-> @@ -1,34 +1,19 @@
-> [...]
-> +{stdenv, fetchgit, cmake, SDL2, SDL2_image, boost, libpng, SDL2_mixer
-> +, pkgconfig, libGLU, libGL, git, jsoncpp }:
-> +stdenv.mkDerivation rec {
-> +  pname = "pingus";
-> +  version = "unstable-0.7.6.0.20191104";
-> +
-> +  nativeBuildInputs = [ pkgconfig git ];
-> +  buildInputs = [ cmake SDL2 SDL2_image boost libpng SDL2_mixer libGLU libGL jsoncpp ];
-
-I've submitted one and cherry-picked it here.
+backported in c26487314f95eafe57dddddb45965b6d9fe29768
