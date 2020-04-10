@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.03] iso-image: normalize volumeID
-Date: Fri, 10 Apr 2020 00:51:46 +0000
-Message-ID: <84863.merged.1586479906@nixpkgs.nixlore.dev>
-In-Reply-To: <84863@nixpkgs.nixlore.dev>
-References: <84863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [20.03] gitAndTools.gh: 0.5.3 -> 0.6.4
+Date: Fri, 10 Apr 2020 00:57:10 +0000
+Message-ID: <84707.merged.1586480230@nixpkgs.nixlore.dev>
+In-Reply-To: <84707@nixpkgs.nixlore.dev>
+References: <84707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84707
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 9e50a36859d06f50b838d84c3f82cd5463f326e5.
+Merged into release-20.03 as d3d904c2f1cad614ead58b3c052d4de5c65fab6b.
