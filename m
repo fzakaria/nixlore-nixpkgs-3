@@ -1,19 +1,22 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Per RFC45, remove all unquoted URLs
-Date: Thu, 09 Apr 2020 18:58:33 +0000
-Message-ID: <83909.c611698103@nixpkgs.nixlore.dev>
-In-Reply-To: <83909@nixpkgs.nixlore.dev>
-References: <83909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.graspy: init at 0.2
+Date: Fri, 10 Apr 2020 07:08:41 +0000
+Message-ID: <83910.r391299140@nixpkgs.nixlore.dev>
+In-Reply-To: <83910@nixpkgs.nixlore.dev>
+References: <83910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83909#issuecomment-611698103
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83910#pullrequestreview-391299140
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed 8 conflicts: (Total commit size: 15410 -> 15387)
+Approved.
 
-2 due to updating adjacent metadata
-4 changed URLs
-2 due to simplified nix expressions on adjacent lines (cleanup)
+LGTM
+
+Result of nixpkgs-review pr 83910 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.graspy  - python38Packages.graspy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
