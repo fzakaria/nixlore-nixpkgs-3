@@ -1,23 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.jwcrypto: 0.6.0 -> 0.7
-Date: Fri, 10 Apr 2020 20:06:32 +0000
-Message-ID: <84936.r391635580@nixpkgs.nixlore.dev>
-In-Reply-To: <84936@nixpkgs.nixlore.dev>
-References: <84936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.sane: init at 2.8.2
+Date: Fri, 10 Apr 2020 20:09:01 +0000
+Message-ID: <84935.rc406921708@nixpkgs.nixlore.dev>
+In-Reply-To: <84935.patch.f92888912142@nixpkgs.nixlore.dev>
+References: <84935@nixpkgs.nixlore.dev> <84935.patch.f92888912142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84936#pullrequestreview-391635580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84935#discussion_r406921708
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sane/default.nix b/pkgs/development/python-modules/sane/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  buildInputs = [
+> +    saneBackends
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/python-pillow/Sane";
+> +    description = "Python interface to the SANE scanner and frame grabber ";
+> +    license = "https://github.com/python-pillow/Sane/blob/master/COPYING";
 
-LGTM
-
-Result of nixpkgs-review pr 84936 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-- python27Packages.glasgow  6 packages built:
-- python27Packages.github3_py  - python27Packages.jwcrypto  - python37Packages.github3_py  - python37Packages.jwcrypto  - python38Packages.github3_py  - python38Packages.jwcrypto
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+this is MIT-like, but some of the wording is slightly different.
+but a typical license usually has many attributes:
+```
+nix-repl> lib.licenses.mit
+{ fullName = "MIT License"; shortName = "mit"; spdxId = "MIT"; url = "http://spdx.org/licenses/MIT.html"; }
+```
