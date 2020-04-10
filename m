@@ -1,61 +1,96 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.qiskit-aer: 0.4.1 -> 0.5.0
-Date: Fri, 10 Apr 2020 21:42:47 +0000
-Message-ID: <84943.patch.aec8e04689ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.qiskit-ignis: 0.2.0 -> 0.3.0
+Date: Fri, 10 Apr 2020 21:42:48 +0000
+Message-ID: <84943.patch.88d49347f45b@nixpkgs.nixlore.dev>
 In-Reply-To: <84943@nixpkgs.nixlore.dev>
 References: <84943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943/commits/aec8e04689abdb9a60987e2f17195b6feb0928b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943/commits/88d49347f45bf48586a64bd1a2ddc85a472600d7
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/qiskit-aer/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/qiskit-ignis/default.nix   | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 7c36328f557b..70c5ba38fea5 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -18,16 +18,16 @@
+diff --git a/pkgs/development/python-modules/qiskit-ignis/default.nix b/pkgs/development/python-modules/qiskit-ignis/default.nix
+index 2f0a99dc0f82..a421b5f84adc 100644
+--- a/pkgs/development/python-modules/qiskit-ignis/default.nix
++++ b/pkgs/development/python-modules/qiskit-ignis/default.nix
+@@ -5,42 +5,37 @@
+ , fetchpatch
+ , numpy
+ , qiskit-terra
++, scikitlearn
+ , scipy
+   # Check Inputs
++, ddt
+ , pytestCheckHook
+ , qiskit-aer
+ }:
  
  buildPythonPackage rec {
-   pname = "qiskit-aer";
--  version = "0.4.1";
-+  version = "0.5.0";
+   pname = "qiskit-ignis";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-   disabled = pythonOlder "3.5";
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
  
+   # Pypi's tarball doesn't contain tests
    src = fetchFromGitHub {
      owner = "Qiskit";
 -    repo = pname;
-+    repo = "qiskit-aer";
++    repo = "qiskit-ignis";
      rev = version;
-     fetchSubmodules = true; # fetch muparserx and other required libraries
--    sha256 = "1j2pv6jx5dlzanjp1qnf32s53d8jrlpv96nvymznkcnjvqn60gv9";
-+    sha256 = "05lsirrdnnr5yqhwkgv08d9aib8xq4xpd6aq2pfqsi9qkii2fff1";
+-    sha256 = "08a60xk5dq5wmqc23r4hr2v2nsf9hs0ybz832vbnd6d80dl6izyc";
++    sha256 = "16h04n9hxw669nq2ii16l6h75x8afisvp3j062n4c62kcqci0x4x";
    };
  
-   nativeBuildInputs = [
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
+-  patches = [
+-    # Update tests for compatibility with qiskit-aer 0.4 (#342). Remove in version > 0.2.0
+-    (fetchpatch {
+-      url = "https://github.com/Qiskit/qiskit-ignis/commit/d78c494579f370058e68e360f10149db81b52477.patch";
+-      sha256 = "0ygkllf95c0jfvjg7gn399a5fd0wshsjpcn279kj7855m8j306h6";
+-    })
+-    # Fix statevector test over-eager validation (PR #333)
+-    (fetchpatch {
+-      url = "https://github.com/Qiskit/qiskit-ignis/commit/7cc8eb2e852b383ea429233fa43d3728931f1707.patch";
+-      sha256 = "0mdygykilg4qivdaa731z3y56l3ax4jp1sil9npqv0gn4p03c9g5";
+-    })
+-  ];
++  # Fixed qiskit-ignis PR #385, figured this is easier than fetchpatch
++  postPatch = ''
++    substituteInPlace qiskit/ignis/logging/ignis_logging.py --replace "self.configure_logger" "self._configure_logger"
++  '';
  
-   prePatch = ''
-     # remove dependency on PyPi cmake package, which isn't in Nixpkgs
--    substituteInPlace setup.py --replace "'cmake'" ""
-+    substituteInPlace setup.py --replace "'cmake!=3.17,!=3.17.0'" ""
-   '';
+   propagatedBuildInputs = [
+     numpy
+     qiskit-terra
++    scikitlearn
+     scipy
+   ];
  
-   dontUseCmakeConfigure = true;
-@@ -92,7 +92,8 @@ buildPythonPackage rec {
+@@ -49,13 +44,18 @@ buildPythonPackage rec {
+   dontUseSetuptoolsCheck = true;
+   preCheck = ''export HOME=$TMPDIR'';
+   checkInputs = [
++    ddt
+     pytestCheckHook
+     qiskit-aer
+   ];
++  # Test is in test/verification/test_entanglemet.py. test fails due to out-of-date calls & bad logic with this file since qiskit-ignis#328
++  # see qiskit-ignis#386 for all issues. Should be able to re-enable in future.
++  disabledTests = [ "TestEntanglement" ];
  
    meta = with lib; {
-     description = "High performance simulators for Qiskit";
--    homepage = "https://github.com/QISKit/qiskit-aer";
-+    homepage = "https://qiskit.org/aer";
-+    downloadPage = "https://github.com/QISKit/qiskit-aer/releases";
+     description = "Qiskit tools for quantum hardware verification, noise characterization, and error correction";
+-    homepage = "https://github.com/QISKit/qiskit-ignis";
++    homepage = "https://qiskit.org/ignis";
++    downloadPage = "https://github.com/QISKit/qiskit-ignis/releases";
      license = licenses.asl20;
      maintainers = with maintainers; [ drewrisinger ];
-     # Doesn't build on aarch64 (libmuparserx issue).
+   };
