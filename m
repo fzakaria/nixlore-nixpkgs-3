@@ -1,39 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] pantheon.switchboard-plug-about: 2.6.1 -> 2.6.2
-Date: Fri, 10 Apr 2020 17:07:05 +0000
-Message-ID: <84916.patch.45e3470ae478@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] pantheon.switchboard-plug-display: 2.2.0 -> 2.2.1
+Date: Fri, 10 Apr 2020 17:07:06 +0000
+Message-ID: <84916.patch.a86f2a18ad70@nixpkgs.nixlore.dev>
 In-Reply-To: <84916@nixpkgs.nixlore.dev>
 References: <84916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/45e3470ae478b90a6c6d00fdb2d9112ebb2906ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84916/commits/a86f2a18ad70bfd8e4c4e10caeb309445f7d9d99
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just translations
+https://github.com/elementary/switchboard-plug-display/releases/tag/2.2.1
 ---
- .../pantheon/apps/switchboard-plugs/about/default.nix         | 4 ++--
+ .../pantheon/apps/switchboard-plugs/display/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-index d501cba7c066..bec5c45386cb 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+index bd9669e24997..f81c0b76eb7b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/display/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-about";
--  version = "2.6.1";
-+  version = "2.6.2";
+   pname = "switchboard-plug-display";
+-  version = "2.2.0";
++  version = "2.2.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "1z58d21xrjghvjx0ng53pcxwdk2f5d00dvngcyjja0kf7sixba71";
-+    sha256 = "1cjhip0abc0y5w6cqnjcgi48bfrackp45gz7955l66hxhnm5wyw6";
+-    sha256 = "0mr89kyq034wffzixqlq6lmhyc4jry3dcgxrk306dhks2myindqh";
++    sha256 = "1racp0mxiaix9afx25ryskdcyi335fz8yh8nwgdxbqbm6jpyq4zs";
    };
  
    passthru = {
