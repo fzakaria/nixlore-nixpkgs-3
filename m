@@ -1,27 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flips: init at unstable-2020-10-02
-Date: Fri, 10 Apr 2020 17:42:00 +0000
-Message-ID: <82860.rc406865718@nixpkgs.nixlore.dev>
-In-Reply-To: <82860.rc405633169@nixpkgs.nixlore.dev>
-References: <82860@nixpkgs.nixlore.dev> <82860.rc405633169@nixpkgs.nixlore.dev>
+Subject: Re: Tor Browser: doesn't show search engine thumbnails
+Date: Fri, 10 Apr 2020 19:28:12 +0000
+Message-ID: <82594.c612182778@nixpkgs.nixlore.dev>
+In-Reply-To: <82594@nixpkgs.nixlore.dev>
+References: <82594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82860#discussion_r406865718
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82594#issuecomment-612182778
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "Alcaro";
-> +    repo = "Flips";
-> +    rev = "24e6c77eb8d1ed6d0eb6da400c67ea229eca2278";
-> +    sha256 = "17b9mbpj59w6n5nin9g98rz4q9nz42m5wdir53jaw8cglz9xmsyp";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
-> +  buildInputs = [ gtk3 ];
-
-Modified to use libdivsufsort.
+@mehlon if this was originally fixed by #82807, a new bug should be opened - the issue is likely a different one this time.
