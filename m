@@ -1,41 +1,44 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Renato Alves" <alves.rjc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mnemosyne: Fix Qt related segfault and OpenGL warning
-Date: Fri, 10 Apr 2020 23:56:56 +0000
-Message-ID: <84954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mnemosyne: Fix 'Could not find Qt' segfault
+Date: Fri, 10 Apr 2020 23:56:57 +0000
+Message-ID: <84954.patch.f6889aa21e99@nixpkgs.nixlore.dev>
+In-Reply-To: <84954@nixpkgs.nixlore.dev>
+References: <84954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84954/commits/f6889aa21e99b9bb729ce457cf9558713ab43ad7
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Mnemosyne fails to launch with:
-```
-Warning: Could not import OpenGL. Might cause a black screen on some Linux distributions. Try installing python3-opengl in that case.
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-abort (core dumped)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc #65399
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84954
-base-commit: 0516977e496b6ab5101a70f2f554c27d4e301989
+ pkgs/games/mnemosyne/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/mnemosyne/default.nix b/pkgs/games/mnemosyne/default.nix
+index 38763073ac8f..ca4ca3c1f10d 100644
+--- a/pkgs/games/mnemosyne/default.nix
++++ b/pkgs/games/mnemosyne/default.nix
+@@ -12,7 +12,7 @@ python.pkgs.buildPythonApplication rec {
+     sha256 = "0dhvg9cxc6m6kzk75h363h1g0bl80cqz11cijh0zpz9f4w6lnqsq";
+   };
+ 
+-  nativeBuildInputs = with python.pkgs; [ wrapPython pyqtwebengine.wrapQtAppsHook ];
++  nativeBuildInputs = with python.pkgs; [ pyqtwebengine.wrapQtAppsHook ];
+ 
+   buildInputs = [ anki ];
+ 
+@@ -43,9 +43,9 @@ python.pkgs.buildPythonApplication rec {
+ 
+   dontWrapQtApps = true;
+ 
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
++  makeWrapperArgs = [
++    "\${qtWrapperArgs[@]}"
++  ];
+ 
+   meta = {
+     homepage = "https://mnemosyne-proj.org/";
