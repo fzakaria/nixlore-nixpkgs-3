@@ -1,33 +1,32 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ethminer: mark as broken
-Date: Fri, 10 Apr 2020 18:45:32 +0000
-Message-ID: <84927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ethminer: mark as broken
+Date: Fri, 10 Apr 2020 18:45:33 +0000
+Message-ID: <84927.patch.7f453f18228b@nixpkgs.nixlore.dev>
+In-Reply-To: <84927@nixpkgs.nixlore.dev>
+References: <84927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84927/commits/7f453f18228b84bc400aba1979c91fc571361962
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84927
-base-commit: 4e4e57bdd3bbfaaf27eab08c6502530c0f52d448
+ pkgs/tools/misc/ethminer/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/misc/ethminer/default.nix b/pkgs/tools/misc/ethminer/default.nix
+index 8eb795c23830..d593d677cc32 100644
+--- a/pkgs/tools/misc/ethminer/default.nix
++++ b/pkgs/tools/misc/ethminer/default.nix
+@@ -71,6 +71,8 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ nand0p ];
+     license = licenses.gpl2;
++    # Doesn't build with gcc9, and if overlayed to use gcc8 stdenv fails on CUDA issues.
++    broken = true;
+   };
+ 
+ }
