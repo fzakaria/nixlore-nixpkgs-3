@@ -1,17 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/release-notes/rl-2003.xml: add highlights
-Date: Fri, 10 Apr 2020 19:33:57 +0000
-Message-ID: <84930.c612184786@nixpkgs.nixlore.dev>
-In-Reply-To: <84930@nixpkgs.nixlore.dev>
-References: <84930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update imapfilter.nix
+Date: Fri, 10 Apr 2020 19:37:51 +0000
+Message-ID: <84912.r391623625@nixpkgs.nixlore.dev>
+In-Reply-To: <84912@nixpkgs.nixlore.dev>
+References: <84912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84930#issuecomment-612184786
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84912#pullrequestreview-391623625
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This targets 20.03 now. Do we want to forward-port this to master, or should the PR go to master?
+To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
+```
+<pkg-name>: <subject-line>
+```
+for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
 
-I feel like, with release notes that are for a certain release and it's already branched, the way to do it is to forward port to master.
+if your case, the commit message should be:
+```
+imapfilter: add SSLCAFILE make flag
+```
+or something similar
