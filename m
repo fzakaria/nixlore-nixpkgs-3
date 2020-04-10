@@ -1,35 +1,68 @@
-From: "NilsIrl" <NilsIrl@users.noreply.github.com>
+From: =?utf-8?q?Nils_Andr=C3=A9-Chang?= <nils@nilsand.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: 9.1 -> 9.1.2
-Date: Fri, 10 Apr 2020 18:18:02 +0000
-Message-ID: <84925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: 9.1 -> 9.1.2
+Date: Fri, 10 Apr 2020 18:18:03 +0000
+Message-ID: <84925.patch.ec88246d1aae@nixpkgs.nixlore.dev>
+In-Reply-To: <84925@nixpkgs.nixlore.dev>
+References: <84925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84925/commits/ec88246d1aaed7f8614d8236ee2efd3ced92a56d
 X-GitHub-Login: NilsIrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update ghidra.
-
 Move icoutils from buildInputs to nativeBuildInputs because it is a
 compile time dependency.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84925
-base-commit: 9ddfde897796cf31c3ab56ee410300b682621a41
+ pkgs/tools/security/ghidra/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+index 63fbca8f4468..d31e1f2c2758 100644
+--- a/pkgs/tools/security/ghidra/default.nix
++++ b/pkgs/tools/security/ghidra/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, unzip, lib, makeWrapper, autoPatchelfHook
++{ stdenv, fetchzip, lib, makeWrapper, autoPatchelfHook
+ , openjdk11, pam, makeDesktopItem, icoutils
+ }: let
+ 
+@@ -16,23 +16,22 @@
+ 
+ in stdenv.mkDerivation {
+ 
+-  name = "ghidra-9.1";
++  name = "ghidra-9.1.2";
+ 
+-  src = fetchurl {
+-    url = "https://ghidra-sre.org/ghidra_9.1_PUBLIC_20191023.zip";
+-    sha256 = "0pl7s59008gvgwz4mxp7rz3xr3vaa12a6s5zvx2yr9jxx3gk1l99";
++  src = fetchzip {
++    url = "https://ghidra-sre.org/ghidra_9.1.2_PUBLIC_20200212.zip";
++    sha256 = "0j48pijypg44bw06azbrgfqjkigb13ljfdxib70sxwyqia3vkbbm";
+   };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     autoPatchelfHook
+-    unzip
++    icoutils
+   ];
+ 
+   buildInputs = [
+     stdenv.cc.cc.lib
+     pam
+-    icoutils
+   ];
+ 
+   dontStrip = true;
+@@ -42,7 +41,7 @@ in stdenv.mkDerivation {
+     mkdir -p "${pkg_path}" "$out/share/applications"
+     cp -a * "${pkg_path}"
+     ln -s ${desktopItem}/share/applications/* $out/share/applications
+-    
++
+     icotool -x "${pkg_path}/support/ghidra.ico"
+     rm ghidra_4_40x40x32.png
+     for f in ghidra_*.png; do
