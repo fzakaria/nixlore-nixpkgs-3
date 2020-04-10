@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.2.0 -> 2.2.1
-Date: Fri, 10 Apr 2020 21:33:32 +0000
-Message-ID: <84646.merged.1586554412@nixpkgs.nixlore.dev>
-In-Reply-To: <84646@nixpkgs.nixlore.dev>
-References: <84646@nixpkgs.nixlore.dev>
+Subject: Re: GHC does not compile on pkgsMusl after the ld.gold change
+Date: Fri, 10 Apr 2020 21:39:44 +0000
+Message-ID: <84670.c612229791@nixpkgs.nixlore.dev>
+In-Reply-To: <84670@nixpkgs.nixlore.dev>
+References: <84670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84646
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-612229791
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17c682b7a2786accf53d5c4c8676f301e1861dfa.
+Did you see that on my bug report on https://sourceware.org/bugzilla/show_bug.cgi?id=23856 somebody commented:
+
+> I've hit this on Alpine too and adding `-fPIE` to CFLAGS does indeed fix his.
+
+Perhaps we could try that as well (I think that's what was suggested [above](https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-611097708))?
+
+@bgamari do you have an opinion on that?
