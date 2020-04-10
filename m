@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "bash: /run/user/1000/env-vars: cannot overwrite existing file" when I start nix-shell
-Date: Thu, 09 Apr 2020 23:41:09 +0000
-Message-ID: <79651.c611804293@nixpkgs.nixlore.dev>
-In-Reply-To: <79651@nixpkgs.nixlore.dev>
-References: <79651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ctypes: 0.15.1 -> 0.16.0
+Date: Fri, 10 Apr 2020 16:10:20 +0000
+Message-ID: <79573.c612100065@nixpkgs.nixlore.dev>
+In-Reply-To: <79573@nixpkgs.nixlore.dev>
+References: <79573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79651#issuecomment-611804293
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79573#issuecomment-612100065
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay @matthewbauer , I also have this issue.
+ #84876
