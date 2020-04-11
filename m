@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 5.5 -> 5.6
-Date: Sat, 11 Apr 2020 11:42:15 +0000
-Message-ID: <84986.patch.e304f9d69b32@nixpkgs.nixlore.dev>
-In-Reply-To: <84986@nixpkgs.nixlore.dev>
-References: <84986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpsbabel-gui: init at 1.6.0
+Date: Sat, 11 Apr 2020 11:42:31 +0000
+Message-ID: <84987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84986/commits/e304f9d69b3219d9b879224dd33bd517583581f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84987
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Qt-based GUI for GPSBabel - https://www.gpsbabel.org/screenshots.html
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 80852274102e..e547fef46c4c 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "5.5";
-+  version = "5.6";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1zrhpzjlgfwfl8dd53llswmmharm5rbi0zch7lln5sjris69an4z";
-+    sha256 = "008v3xacgv8hw2gpqibacxs47j23161mmibf2qh9xv86mvp6i68q";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84987
+base-commit: afd2e244c47b75e01aa81fd7da7e8fd2864b1e41
