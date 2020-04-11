@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 68.6.0 -> 68.7.0
-Date: Sat, 11 Apr 2020 17:43:36 +0000
-Message-ID: <84773.c612474798@nixpkgs.nixlore.dev>
-In-Reply-To: <84773@nixpkgs.nixlore.dev>
-References: <84773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.PDL and dep
+Date: Sat, 11 Apr 2020 18:06:20 +0000
+Message-ID: <85013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84773#issuecomment-612474798
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated in all three active branches.  There's the security advisory now: https://www.mozilla.org/en-US/security/advisories/mfsa2020-14/
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Please merge/build after https://github.com/NixOS/nixpkgs/pull/84600 is merged. Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85013
+base-commit: d7357d08d500b65c32b61160174cafde95828d30
