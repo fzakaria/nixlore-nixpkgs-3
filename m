@@ -1,19 +1,17 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS services.gitlab-runner builds fail
-Date: Fri, 03 Apr 2020 12:06:43 +0000
-Message-ID: <53985.c608397143@nixpkgs.nixlore.dev>
-In-Reply-To: <53985@nixpkgs.nixlore.dev>
-References: <53985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] Python library wrappers
+Date: Sat, 11 Apr 2020 15:58:13 +0000
+Message-ID: <53816.c612452709@nixpkgs.nixlore.dev>
+In-Reply-To: <53816@nixpkgs.nixlore.dev>
+References: <53816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53985#issuecomment-608397143
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53816#issuecomment-612452709
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone's still hitting this issue:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`systemd.services.gitlab-runner.path = [ "/run/wrappers" ];`
-
-solves the problem.
+https://discourse.nixos.org/t/declarative-wrappers-another-idea/6661/1
