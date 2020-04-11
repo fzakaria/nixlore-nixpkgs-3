@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Sat, 11 Apr 2020 19:58:22 +0000
-Message-ID: <84139.rc407104580@nixpkgs.nixlore.dev>
-In-Reply-To: <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
-References: <84139@nixpkgs.nixlore.dev> <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2020 20:12:28 +0000
+Message-ID: <84139.rc407105901@nixpkgs.nixlore.dev>
+In-Reply-To: <84139.rc407104580@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev> <84139.rc407104580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407104580
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407105901
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        bash
 > +        docker-machine
 
-This can be conditional if there's any runner with the `docker` executor configured.
+It's not needed for `docker` executor, removed.
