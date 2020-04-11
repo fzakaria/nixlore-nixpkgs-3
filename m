@@ -1,21 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[20.03]_gpgconf_=E2=80=93_gpg-agent.conf_not_respected?=
-Date: Sat, 11 Apr 2020 07:07:44 +0000
-Message-ID: <81784.c612351092@nixpkgs.nixlore.dev>
-In-Reply-To: <81784@nixpkgs.nixlore.dev>
-References: <81784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glimpse: init at 0.1.2
+Date: Sat, 11 Apr 2020 22:05:31 +0000
+Message-ID: <81563.rc407115928@nixpkgs.nixlore.dev>
+In-Reply-To: <81563.patch.5c581ac9888a@nixpkgs.nixlore.dev>
+References: <81563@nixpkgs.nixlore.dev> <81563.patch.5c581ac9888a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81784#issuecomment-612351092
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81563#discussion_r407115928
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I query via `gpgconf`, I also see the overidden value:
-```
-gpgconf --list-options gpg-agent  | grep 601
-default-cache-ttl:24:0:expire cached PINs after N seconds:3:3:N:600::601
+> diff --git a/pkgs/applications/graphics/glimpse/default.nix b/pkgs/applications/graphics/glimpse/default.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +  # on Darwin,
+> +  # test-eevl.c:64:36: error: initializer element is not a compile-time constant
+> +  doCheck = !stdenv.isDarwin;
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    description = "Fork of the GNU Image Manipulation Program";
+
+```suggestion
+    description = "aN OPEN SOURCE IMAGE EDITOR BASED ON THE gnu iMAGE mANIPULATION pROGRAM";
+    longDescription = ''
+      Glimpse is an open source image editor based on the GNU Image Manipulation Program. The goal is to experiment with new ideas and expand the use of free software.
+    '';
 ```
 
-Can you explain what exactly doesn't work with your setup? I can't reproduce…
+maybe?
