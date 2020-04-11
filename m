@@ -1,102 +1,33 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qimgv: enable video support
-Date: Sat, 11 Apr 2020 02:36:11 +0000
-Message-ID: <84965.patch.a276d1220d80@nixpkgs.nixlore.dev>
-In-Reply-To: <84965@nixpkgs.nixlore.dev>
-References: <84965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttyd: 1.5.2 -> 1.6.0
+Date: Sat, 11 Apr 2020 02:42:09 +0000
+Message-ID: <84966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84965/commits/a276d1220d80a5b25ca70d85f1251f67fae7e179
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84966
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually went back and `strace`'d the binary when it complained about
-being unable to load the library it uses for playing videos. Turns out,
-it wasn't finding the library because it wasn't in any of its library
-paths. I added the lib path to `LD_LIBRARY_PATH` so it can find the
-library it uses to play videos, and now things are peachy.
+###### Motivation for this change
 
-There is a (seemingly innocuous) error that gets displayed from Exiv2
-being unable to determine its image type. Since it's actually a video, I
-think it's fine. Another issue that pops up in the output is missing
-`libcuda.so.1`, but that doesn't seem to affect functionality, and using
-`addOpenGLRunpath` on both the binary and libraries didn't silence it.
+This is just a regular version bump. The version which is currently in nixpkgs, 1.5.2, bundles a version of xterm.js which [causes noticeable lag](https://github.com/tsl0922/ttyd/issues/137). Thank you for packaging ttyd, your work is very much appreciated :-)
 
-Also did a little formatting.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/qimgv/default.nix | 44 ++++++++++++--------
- 1 file changed, 26 insertions(+), 18 deletions(-)
-
-diff --git a/pkgs/applications/graphics/qimgv/default.nix b/pkgs/applications/graphics/qimgv/default.nix
-index 6402868b9221..2756d659edf3 100644
---- a/pkgs/applications/graphics/qimgv/default.nix
-+++ b/pkgs/applications/graphics/qimgv/default.nix
-@@ -1,6 +1,15 @@
--{ mkDerivation, fetchFromGitHub, lib
--, pkgconfig, cmake
--, exiv2, qtbase, qtimageformats, qtsvg
-+{ mkDerivation
-+, lib
-+, fetchFromGitHub
-+
-+, cmake
-+, pkgconfig
-+
-+, exiv2
-+, mpv
-+, qtbase
-+, qtimageformats
-+, qtsvg
- }:
- 
- mkDerivation rec {
-@@ -14,33 +23,32 @@ mkDerivation rec {
-     sha256 = "0cmya06j466v0pirhxbzbj1vbz0346y7rbc1gbv4n9xcp6c6bln6";
-   };
- 
--  cmakeFlags = [
--    # Video support appears to be broken; the following gets printed upon
--    # attempting to view an mp4, webm, or mkv (and probably all video formats):
--    #
--    #   [VideoPlayerInitProxy] Error - could not load player library
--    #   "qimgv_player_mpv"
--    #
--    # GIFs are unaffected. If this ever gets addressed, all that is necessary is
--    # to add `mpv` to the arguments list and to `buildInputs`, and to remove
--    # `cmakeFlags`.
--    "-DVIDEO_SUPPORT=OFF"
--  ];
--
-   nativeBuildInputs = [
--    pkgconfig
-     cmake
-+    pkgconfig
-   ];
- 
-   buildInputs = [
-     exiv2
-+    mpv
-     qtbase
-     qtimageformats
-     qtsvg
-   ];
- 
-+  postPatch = ''
-+    sed -i "s@/usr/bin/mpv@${mpv}/bin/mpv@" \
-+      qimgv/settings.cpp
-+  '';
-+
-+  # Wrap the library path so it can see `libqimgv_player_mpv.so`, which is used
-+  # to play video files within qimgv itself.
-+  qtWrapperArgs = [
-+    "--prefix LD_LIBRARY_PATH : ${placeholder "out"}/lib"
-+  ];
-+
-   meta = with lib; {
--    description = "Qt5 image viewer with optional video support";
-+    description = "A Qt5 image viewer with optional video support";
-     homepage = "https://github.com/easymodo/qimgv";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
+GitHub: https://github.com/NixOS/nixpkgs/pull/84966
+base-commit: 1c2686af46a4c1e912c2ed0ba7561d7aade7542d
