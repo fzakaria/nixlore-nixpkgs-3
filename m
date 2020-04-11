@@ -1,107 +1,209 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] error-inject: init mce, edac and aer
-Date: Sat, 11 Apr 2020 22:54:59 +0000
-Message-ID: <85039.patch.7af4a4050ac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/rasdaemon: init module
+Date: Sat, 11 Apr 2020 22:55:00 +0000
+Message-ID: <85039.patch.f3e9d48fcc76@nixpkgs.nixlore.dev>
 In-Reply-To: <85039@nixpkgs.nixlore.dev>
 References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039/commits/7af4a4050ac2481e37ec59eaddb3ea69c1c51e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039/commits/f3e9d48fcc76183b6ccd5bd3d71a4a5c2f3002f6
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/error-inject/default.nix            | 68 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/os-specific/linux/error-inject/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/hardware/rasdaemon.nix | 171 ++++++++++++++++++
+ 2 files changed, 172 insertions(+)
+ create mode 100644 nixos/modules/services/hardware/rasdaemon.nix
 
-diff --git a/pkgs/os-specific/linux/error-inject/default.nix b/pkgs/os-specific/linux/error-inject/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9343f2dbc847..64a8456f0905 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -420,6 +420,7 @@
+   ./services/hardware/pcscd.nix
+   ./services/hardware/pommed.nix
+   ./services/hardware/power-profiles-daemon.nix
++  ./services/hardware/rasdaemon.nix
+   ./services/hardware/ratbagd.nix
+   ./services/hardware/sane.nix
+   ./services/hardware/sane_extra_backends/brscan4.nix
+diff --git a/nixos/modules/services/hardware/rasdaemon.nix b/nixos/modules/services/hardware/rasdaemon.nix
 new file mode 100644
-index 000000000000..87a40580deb7
+index 000000000000..b1efe0f18c88
 --- /dev/null
-+++ b/pkgs/os-specific/linux/error-inject/default.nix
-@@ -0,0 +1,68 @@
-+{ lib, stdenv, fetchgit
-+, bison, flex, rasdaemon
-+}:
++++ b/nixos/modules/services/hardware/rasdaemon.nix
+@@ -0,0 +1,171 @@
++{ config, lib, pkgs, ... }:
 +
++with lib;
++
++let
++
++  cfg = config.hardware.rasdaemon;
++
++in
 +{
-+  edac-inject = rasdaemon.inject;
++  options.hardware.rasdaemon = {
 +
-+  mce-inject = stdenv.mkDerivation rec {
-+    pname = "mce-inject";
-+    version = "4cbe46321b4a81365ff3aafafe63967264dbfec5";
++    enable = mkEnableOption "RAS logging daemon";
 +
-+    src = fetchgit {
-+      url = "git://git.kernel.org/pub/scm/utils/cpu/mce/mce-inject.git";
-+      rev = version;
-+      sha256 = "0gjapg2hrlxp8ssrnhvc19i3r1xpcnql7xv0zjgbv09zyha08g6z";
++    record = mkOption {
++      type = types.bool;
++      default = true;
++      description = "record events via sqlite3, required for ras-mc-ctl";
 +    };
 +
-+    nativeBuildInputs = [ bison flex ];
++    mainboard = mkOption {
++      type = types.lines;
++      default = "";
++      description = "Custom mainboard description, see <citerefentry><refentrytitle>ras-mc-ctl</refentrytitle><manvolnum>8</manvolnum></citerefentry> for more details.";
++      example = ''
++        vendor = ASRock
++        model = B450M Pro4
 +
-+    makeFlags = [ "destdir=${placeholder "out"}" ];
++        # it should default to such values from
++        # /sys/class/dmi/id/board_[vendor|name]
++        # alternatively one can supply a script
++        # that returns the same format as above
 +
-+    postInstall = ''
-+      mkdir $out/sbin
-+      mv $out/usr/sbin/mce-inject $out/sbin/mce-inject
++        script = <path to script>
++      '';
++    };
 +
-+      mkdir $out/test
-+      cp test/* $out/test/.
-+    '';
++    # TODO, accept `rasdaemon.labels = " ";` or `rasdaemon.labels = { dell = " "; asrock = " "; };'
 +
-+    meta = with lib; {
-+      description = "MCE error injection tool";
-+      license = licenses.gpl2Only;
-+      platforms = platforms.linux;
-+      maintainers = [ maintainers.evils ];
++    labels = mkOption {
++      type = types.lines;
++      default = "";
++      description = "Additional memory module label descriptions to be placed in /etc/ras/dimm_labels.d/labels";
++      example = ''
++        # vendor and model may be shown by 'ras-mc-ctl --mainboard'
++        vendor: ASRock
++          product: To Be Filled By O.E.M.
++          model: B450M Pro4
++            # these labels are names for the motherboard slots
++            # the numbers may be shown by `ras-mc-ctl --error-count`
++            # they are mc:csrow:channel
++            DDR4_A1: 0.2.0;  DDR4_B1: 0.2.1;
++            DDR4_A2: 0.3.0;  DDR4_B2: 0.3.1;
++      '';
++    };
++
++    config = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        rasdaemon configuration, currently only used for CE PFA
++        for details, read rasdaemon.outPath/etc/sysconfig/rasdaemon's comments
++      '';
++      example = ''
++        # defaults from included config
++        PAGE_CE_REFRESH_CYCLE="24h"
++        PAGE_CE_THRESHOLD="50"
++        PAGE_CE_ACTION="soft"
++      '';
++    };
++
++    extraModules = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      description = "extra kernel modules to load";
++      example = [ "i7core_edac" ];
++    };
++
++    testing = mkEnableOption "error injection infrastructure";
++  };
++
++  config = mkIf cfg.enable {
++
++    environment.etc = {
++      "ras/mainboard" = {
++        enable = cfg.mainboard != "";
++        text = cfg.mainboard;
++      };
++    # TODO, handle multiple cfg.labels.brand = " ";
++      "ras/dimm_labels.d/labels" = {
++        enable = cfg.labels != "";
++        text = cfg.labels;
++      };
++      "sysconfig/rasdaemon" = {
++        enable = cfg.config != "";
++        text = cfg.config;
++      };
++    };
++    environment.systemPackages = [ pkgs.rasdaemon ]
++      ++ optionals (cfg.testing) (with pkgs.error-inject; [
++        edac-inject
++        mce-inject
++        aer-inject
++      ]);
++
++    boot.initrd.kernelModules = cfg.extraModules
++      ++ optionals (cfg.testing) [
++        # edac_core and amd64_edac should get loaded automatically
++        # i7core_edac may not be, and may not be required, but should load successfully
++        "edac_core"
++        "amd64_edac"
++        "i7core_edac"
++        "mce-inject"
++        "aer-inject"
++      ];
++
++    boot.kernelPatches = optionals (cfg.testing) [{
++      name = "rasdaemon-tests";
++      patch = null;
++      extraConfig = ''
++        EDAC_DEBUG y
++        X86_MCE_INJECT y
++
++        PCIEPORTBUS y
++        PCIEAER y
++        PCIEAER_INJECT y
++      '';
++    }];
++
++    # i tried to set up a group for this
++    # but rasdaemon needs higher permissions?
++    # `rasdaemon: Can't locate a mounted debugfs`
++
++    # most of this taken from src/misc/
++    systemd.services = {
++      rasdaemon = {
++        description = "the RAS logging daemon";
++        documentation = [ "man:rasdaemon(1)" ];
++        wantedBy = [ "multi-user.target" ];
++        after = [ "syslog.target" ];
++
++        serviceConfig = {
++          StateDirectory = optionalString (cfg.record) "rasdaemon";
++
++          ExecStart = "${pkgs.rasdaemon}/bin/rasdaemon --foreground"
++            + optionalString (cfg.record) " --record";
++          ExecStop = "${pkgs.rasdaemon}/bin/rasdaemon --disable";
++          Restart = "on-abort";
++
++          # src/misc/rasdaemon.service.in shows this:
++          # ExecStartPost = ${pkgs.rasdaemon}/bin/rasdaemon --enable
++          # but that results in unpredictable existence of the database
++          # and everything seems to be enabled without this...
++        };
++      };
++      ras-mc-ctl = mkIf (cfg.labels != "") {
++        description = "register DIMM labels on startup";
++        documentation = [ "man:ras-mc-ctl(8)" ];
++        wantedBy = [ "multi-user.target" ];
++        serviceConfig = {
++          Type = "oneshot";
++          ExecStart = "${pkgs.rasdaemon}/bin/ras-mc-ctl --register-labels";
++          RemainAfterExit = true;
++        };
++      };
 +    };
 +  };
 +
-+  aer-inject = stdenv.mkDerivation rec {
-+    pname = "aer-inject";
-+    version = "9bd5e2c7886fca72f139cd8402488a2235957d41";
++  meta.maintainers = [ maintainers.evils ];
 +
-+    src = fetchgit {
-+      url = "git://git.kernel.org/pub/scm/linux/kernel/git/gong.chen/aer-inject.git";
-+      rev = version;
-+      sha256 = "0bh6mzpk2mr4xidkammmkfk21b4dbq793qjg25ryyxd1qv0c6cg4";
-+    };
-+
-+    nativeBuildInputs = [ bison flex ];
-+
-+    # how is this necessary?
-+    makeFlags = [ "DESTDIR=${placeholder "out"}" ];
-+
-+    postInstall = ''
-+      mkdir $out/bin
-+      mv $out/usr/local/aer-inject $out/bin/aer-inject
-+
-+      mkdir -p $out/examples
-+      cp examples/* $out/examples/.
-+    '';
-+
-+    meta = with lib; {
-+      description = "PCIE AER error injection tool";
-+      license = licenses.gpl2Only;
-+      platforms = platforms.linux;
-+      maintainers = [ maintainers.evils ];
-+    };
-+  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 486391e52263..98ceaf9dc9ad 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21733,6 +21733,8 @@ with pkgs;
- 
-   ebtables = callPackage ../os-specific/linux/ebtables { };
- 
-+  error-inject = callPackages ../os-specific/linux/error-inject { };
-+
-   extrace = callPackage ../os-specific/linux/extrace { };
- 
-   facetimehd-firmware = callPackage ../os-specific/linux/firmware/facetimehd-firmware { };
