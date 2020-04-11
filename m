@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts: update.sh: use releases api to generate shas
-Date: Sat, 11 Apr 2020 16:02:13 +0000
-Message-ID: <84979.c612453325@nixpkgs.nixlore.dev>
-In-Reply-To: <84979@nixpkgs.nixlore.dev>
-References: <84979@nixpkgs.nixlore.dev>
+Subject: Re: GHC does not compile on pkgsMusl after the ld.gold change
+Date: Sat, 11 Apr 2020 16:02:24 +0000
+Message-ID: <84670.c612453342@nixpkgs.nixlore.dev>
+In-Reply-To: <84670@nixpkgs.nixlore.dev>
+References: <84670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84979#issuecomment-612453325
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-612453342
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion! That's much more reliable I suppose - using the API and not the website's CSS...
+> For the PIE solution, wouldn't that mean all Haskell programs built by this GHC would have to be PIE too or we'd have to use a different linker when using GHC?
+
+I do not know the answer currently, but maybe somebody else does?
