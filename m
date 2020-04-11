@@ -1,79 +1,93 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] prevo-data: init at 2020-03-08
-Date: Sat, 11 Apr 2020 23:19:15 +0000
-Message-ID: <85040.patch.fdf828ca22e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] prevo: init at 0.2
+Date: Sat, 11 Apr 2020 23:19:16 +0000
+Message-ID: <85040.patch.905cf1555c59@nixpkgs.nixlore.dev>
 In-Reply-To: <85040@nixpkgs.nixlore.dev>
 References: <85040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040/commits/fdf828ca22e917ba9d4b19d347ab887602562468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040/commits/905cf1555c59411672c7581109d0d7921e80c47e
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prevo/data.nix | 41 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  1 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/misc/prevo/data.nix
+ pkgs/applications/misc/prevo/data.nix    |  2 +-
+ pkgs/applications/misc/prevo/default.nix | 27 ++++++++++++++++++++++++
+ pkgs/applications/misc/prevo/tools.nix   |  2 +-
+ pkgs/top-level/all-packages.nix          |  1 +
+ 4 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/misc/prevo/default.nix
 
 diff --git a/pkgs/applications/misc/prevo/data.nix b/pkgs/applications/misc/prevo/data.nix
-new file mode 100644
-index 000000000000..1539bc041d03
---- /dev/null
+index 1539bc041d03..7f61f60bf6ae 100644
+--- a/pkgs/applications/misc/prevo/data.nix
 +++ b/pkgs/applications/misc/prevo/data.nix
-@@ -0,0 +1,41 @@
-+{ stdenv, fetchFromGitHub, prevo-tools }:
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+       This package provides the ReVo database for the prevo command line application.
+     '';
+     homepage = "https://github.com/bpeel/revo";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     maintainers = [ maintainers.das-g ];
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/applications/misc/prevo/default.nix b/pkgs/applications/misc/prevo/default.nix
+new file mode 100644
+index 000000000000..1f299b15d409
+--- /dev/null
++++ b/pkgs/applications/misc/prevo/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, symlinkJoin, prevo-tools, prevo-data, makeWrapper }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "prevo-data";
-+  version = "2020-03-08";
++symlinkJoin rec {
++  name = "prevo-${version}";
++  inherit (prevo-tools) version;
 +
-+  src = fetchFromGitHub {
-+    owner = "bpeel";
-+    repo = "revo";
-+    rev = "1e8d7197c0bc831e2127909e77e64dfc26906bdd";
-+    sha256 = "1ldhzpi3d5cbssv8r7acsn7qwxcl8qpqi8ywpsp7cbgx3w7hhkyz";
-+  };
++  paths = [ prevo-tools ];
 +
-+  nativeBuildInputs = [ prevo-tools ];
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  dontUnpack = true;
-+
-+  buildPhase = ''
-+    prevodb -s -i $src -o prevo.db
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/prevo
-+    cp prevo.db $out/share/prevo/
++  postBuild = ''
++    wrapProgram $out/bin/prevo \
++      --prefix XDG_DATA_DIRS : "${prevo-data}/share"
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description =
-+      "data for offline version of the Esperanto dictionary Reta Vortaro";
++    description = "offline version of the Esperanto dictionary Reta Vortaro";
 +    longDescription = ''
 +      PReVo is the "portable" ReVo, i.e., the offline version
 +      of the Esperanto dictionary Reta Vortaro.
-+
-+      This package provides the ReVo database for the prevo command line application.
 +    '';
-+    homepage = "https://github.com/bpeel/revo";
-+    license = licenses.gpl2;
++    homepage = "https://github.com/bpeel/prevodb";
++    license = licenses.gpl2Only;
 +    maintainers = [ maintainers.das-g ];
 +    platforms = platforms.linux;
 +  };
 +}
+diff --git a/pkgs/applications/misc/prevo/tools.nix b/pkgs/applications/misc/prevo/tools.nix
+index 8dcf9701307b..6a85e73bf851 100644
+--- a/pkgs/applications/misc/prevo/tools.nix
++++ b/pkgs/applications/misc/prevo/tools.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+       database for this application or for the Android app of the same name.
+     '';
+     homepage = "https://github.com/bpeel/prevodb";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     maintainers = [ maintainers.das-g ];
+     platforms = platforms.linux;
+   };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b535abd164ad..dc0cee08e885 100644
+index dc0cee08e885..458c4cefdf78 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -21163,6 +21163,7 @@ in
      jre = openjdk11;
    };
  
-+  prevo-data = callPackage ../applications/misc/prevo/data.nix { };
++  prevo = callPackage ../applications/misc/prevo { };
+   prevo-data = callPackage ../applications/misc/prevo/data.nix { };
    prevo-tools = callPackage ../applications/misc/prevo/tools.nix { };
  
-   ptex = callPackage ../development/libraries/ptex {};
