@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Python library wrappers
-Date: Sat, 11 Apr 2020 15:58:13 +0000
-Message-ID: <53816.c612452709@nixpkgs.nixlore.dev>
-In-Reply-To: <53816@nixpkgs.nixlore.dev>
-References: <53816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: Sign systemd boot EFI images for secure booting.
+Date: Sat, 11 Apr 2020 18:15:37 +0000
+Message-ID: <53901.c612481616@nixpkgs.nixlore.dev>
+In-Reply-To: <53901@nixpkgs.nixlore.dev>
+References: <53901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53816#issuecomment-612452709
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53901#issuecomment-612481616
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/declarative-wrappers-another-idea/6661/1
+Friendly reminder to look at this again. :smiley:
