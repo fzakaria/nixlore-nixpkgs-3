@@ -1,77 +1,79 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] prevo-tools: init at 0.2
-Date: Sat, 11 Apr 2020 23:19:14 +0000
-Message-ID: <85040.patch.37cf577bbf7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] prevo-data: init at 2020-03-08
+Date: Sat, 11 Apr 2020 23:19:15 +0000
+Message-ID: <85040.patch.fdf828ca22e9@nixpkgs.nixlore.dev>
 In-Reply-To: <85040@nixpkgs.nixlore.dev>
 References: <85040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040/commits/37cf577bbf7b75e47d5f4fc9745bb1789efca69c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040/commits/fdf828ca22e917ba9d4b19d347ab887602562468
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/prevo/tools.nix | 38 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/misc/prevo/tools.nix
+ pkgs/applications/misc/prevo/data.nix | 41 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  1 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/misc/prevo/data.nix
 
-diff --git a/pkgs/applications/misc/prevo/tools.nix b/pkgs/applications/misc/prevo/tools.nix
+diff --git a/pkgs/applications/misc/prevo/data.nix b/pkgs/applications/misc/prevo/data.nix
 new file mode 100644
-index 000000000000..8dcf9701307b
+index 000000000000..1539bc041d03
 --- /dev/null
-+++ b/pkgs/applications/misc/prevo/tools.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, expat
-+, installShellFiles }:
++++ b/pkgs/applications/misc/prevo/data.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub, prevo-tools }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "prevo-tools";
-+  version = "0.2";
++  pname = "prevo-data";
++  version = "2020-03-08";
 +
 +  src = fetchFromGitHub {
 +    owner = "bpeel";
-+    repo = "prevodb";
-+    rev = version;
-+    sha256 = "1fyrc4g9qdq04nxs4g8x0krxfani5xady6v9m0qfqpbh4xk2ry2d";
++    repo = "revo";
++    rev = "1e8d7197c0bc831e2127909e77e64dfc26906bdd";
++    sha256 = "1ldhzpi3d5cbssv8r7acsn7qwxcl8qpqi8ywpsp7cbgx3w7hhkyz";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config installShellFiles ];
-+  buildInputs = [ glib expat ];
++  nativeBuildInputs = [ prevo-tools ];
 +
-+  postInstall = ''
-+    installShellCompletion --bash $out/etc/bash_completion.d/prevo-completion
++  dontUnpack = true;
++
++  buildPhase = ''
++    prevodb -s -i $src -o prevo.db
++  '';
++
++  installPhase = ''
++    mkdir -p $out/share/prevo
++    cp prevo.db $out/share/prevo/
 +  '';
 +
 +  meta = with stdenv.lib; {
 +    description =
-+      "CLI tools for the offline version of the Esperanto dictionary Reta Vortaro";
++      "data for offline version of the Esperanto dictionary Reta Vortaro";
 +    longDescription = ''
 +      PReVo is the "portable" ReVo, i.e., the offline version
 +      of the Esperanto dictionary Reta Vortaro.
 +
-+      This package provides the command line application prevo to query a local
-+      ReVo database, as well as the command line tool revodb to create such a
-+      database for this application or for the Android app of the same name.
++      This package provides the ReVo database for the prevo command line application.
 +    '';
-+    homepage = "https://github.com/bpeel/prevodb";
++    homepage = "https://github.com/bpeel/revo";
 +    license = licenses.gpl2;
 +    maintainers = [ maintainers.das-g ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc405432704d..b535abd164ad 100644
+index b535abd164ad..dc0cee08e885 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21163,6 +21163,8 @@ in
+@@ -21163,6 +21163,7 @@ in
      jre = openjdk11;
    };
  
-+  prevo-tools = callPackage ../applications/misc/prevo/tools.nix { };
-+
-   ptex = callPackage ../development/libraries/ptex {};
++  prevo-data = callPackage ../applications/misc/prevo/data.nix { };
+   prevo-tools = callPackage ../applications/misc/prevo/tools.nix { };
  
-   qbec = callPackage ../applications/networking/cluster/qbec { };
+   ptex = callPackage ../development/libraries/ptex {};
