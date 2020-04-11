@@ -1,31 +1,35 @@
-From: "Maxdamantus" <Maxdamantus@users.noreply.github.com>
+From: "Max Zerzouri" <maxdamantus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polyphone: init at 2.2.0
-Date: Sat, 11 Apr 2020 05:47:12 +0000
-Message-ID: <84975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maxdamantus
+Date: Sat, 11 Apr 2020 05:47:13 +0000
+Message-ID: <84975.patch.3171ef600bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <84975@nixpkgs.nixlore.dev>
+References: <84975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84975/commits/3171ef600bb8516cbac7cc8394202bdb3d9a9c2f
 X-GitHub-Login: Maxdamantus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84975
-base-commit: 0af01aa8d1f5be260c125d2568768ff86c088995
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a8b4cc852829..9767d41d3b2a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4703,6 +4703,12 @@
+     githubId = 136037;
+     name = "Matthew Maurer";
+   };
++  maxdamantus = {
++    email = "maxdamantus@gmail.com";
++    github = "Maxdamantus";
++    githubId = 502805;
++    name = "Max Zerzouri";
++  };
+   mbakke = {
+     email = "mbakke@fastmail.com";
+     github = "mbakke";
