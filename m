@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Sat, 11 Apr 2020 16:21:55 +0000
-Message-ID: <84139.rc407082138@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2020 16:23:25 +0000
+Message-ID: <84139.rc407082288@nixpkgs.nixlore.dev>
 In-Reply-To: <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
 References: <84139@nixpkgs.nixlore.dev> <84139.patch.3853c2711126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407082138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407082288
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
 > @@ -1,160 +1,423 @@
 > [...]
-> +            dockerImage = "alpine";
-> +            dockerVolumes = [
-> +              "/nix/store:/nix/store:ro"
-> +              "/nix/var/nix/db:/nix/var/nix/db:ro"
-> +              "/nix/var/nix/daemon-socket:/nix/var/nix/daemon-socket:ro"
-> +            ];
-> +            dockerDisableCache = true;
-> +            preBuildScript = pkgs.writeScript "setup-container" '''
+> +    REGISTERED_SERVICES=$(gitlab-runner list 2>&1 | grep 'Executor' | awk '{ print $1 }')
+> +
+> +    # difference between current and desired state
+> +    NEW_SERVICES=$(grep -vxF -f <(echo "$REGISTERED_SERVICES") <(echo "$NEEDED_SERVICES") || true)
+> +    OLD_SERVICES=$(grep -vxF -f <(echo "$NEEDED_SERVICES") <(echo "$REGISTERED_SERVICES") || true)
+> +
+> +    # register new services
+> +    ${concatStringsSep "\n" (mapAttrsToList (name: service: ''
 
-I can only imagine this makes sense with the `docker` executor, it'd be very scary with the `shell` executor.
-
-Do other executors provide the same command line options?
-
-We probably should see how a `shell` executor example would look like, to see how it works there - it might be very useful too.
-
-@arianvp, could you take a look?
+we should have some assertions only arguments valid for the given executor are passed - I doubt specifying `--docker-image` for the `shell` executor makes sense, it might just throw an error.
