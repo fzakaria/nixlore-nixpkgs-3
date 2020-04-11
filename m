@@ -1,39 +1,42 @@
-From: "jcpetruzza" <jcpetruzza@users.noreply.github.com>
+From: "Daniel Gorin" <jcpetruzza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apfs-fuse: Let mount find apfs-fuse
-Date: Sat, 11 Apr 2020 13:41:13 +0000
-Message-ID: <84997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apfs-fuse: Let mount find apfs-fuse
+Date: Sat, 11 Apr 2020 13:41:14 +0000
+Message-ID: <84997.patch.77db131e13da@nixpkgs.nixlore.dev>
+In-Reply-To: <84997@nixpkgs.nixlore.dev>
+References: <84997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84997/commits/77db131e13da220edbfacb4cb40bef9c37a0ffca
 X-GitHub-Login: jcpetruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-On other distros, using `fuse.apfs-fuse` as mount type should work since `mount.fuse` will then call `apfs-fuse`, but on nixos the `PATH` exposed to `mount.fuse` is restricted. The symlink makes this work directly, by having `mount` find `mount.fuse.apfs-fuse` in its `PATH`.
-
-In particular, this let's us use `fuse.apfs-fuse` as `fsType` when defining mounts in `nixos`. The
+We add a symlink `mount.fuse.apfs-fuse ~~> apfs-fuse`, so that we can specify
+`fuse.apfs-fuse` as `fsType` in `nixos` and have the device mounted. The
 current alternative is to specify: `fuse./run/current-system/sw/bin/apfs-fuse`
 as `fsType`.
 
-I'm following https://github.com/NixOS/nixpkgs/pull/14302 for this fix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+On other distros, using `fuse.apfs-fuse` should work since `mount.fuse`
+will just runs `apfs-fuse`, but on nixos the `PATH` of `mount.fuse` is
+restricted. The symlink makes it work directly, without having
+`mount.fuse` doing the dispatch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84997
-base-commit: ce419005bbc2e7e701519458916ef1cca54bc6ed
+ pkgs/tools/filesystems/apfs-fuse/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/filesystems/apfs-fuse/default.nix b/pkgs/tools/filesystems/apfs-fuse/default.nix
+index 2c7b1c271569..32cde83d749a 100644
+--- a/pkgs/tools/filesystems/apfs-fuse/default.nix
++++ b/pkgs/tools/filesystems/apfs-fuse/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation {
+   buildInputs = [ fuse3 bzip2 zlib attr ];
+   nativeBuildInputs = [ cmake ];
+ 
++  postFixup = ''
++    ln -s $out/bin/apfs-fuse $out/bin/mount.fuse.apfs-fuse
++  '';
++
+   meta = with stdenv.lib; {
+     homepage    = "https://github.com/sgan81/apfs-fuse";
+     description = "FUSE driver for APFS (Apple File System)";
