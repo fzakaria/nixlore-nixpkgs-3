@@ -1,27 +1,27 @@
 From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Sat, 11 Apr 2020 23:21:46 +0000
-Message-ID: <82920.rc407122088@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.rc407108702@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.rc407108702@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2020 23:22:19 +0000
+Message-ID: <82920.rc407122132@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.rc407108752@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.rc407108752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r407122088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r407122132
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +  };
-> +in
-> +stdenv.mkDerivation {
-> +  inherit pname version src;
 > +
-> +  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+> +  installPhase = ''
+> +    substituteInPlace usr/share/jitsi-videobridge/jvb.sh \
+> +      --replace "exec java" "exec ${jre_headless}/bin/java"
 > +
-> +  unpackPhase = ''
+> +    mkdir -p $out/{bin,share/jitsi-videobridge,etc/jitsi/videobridge}
+> +    mv etc/jitsi/videobridge/logging.properties $out/etc/jitsi/videobridge/
+> +    cp ${./logging.properties-journal} $out/etc/jitsi/videobridge/logging.properties-journal
 
-TIL. Changed it to `unpackCmd = "${dpkg}/bin/dpkg-deb -x $src debcontents";` to unpack into single directory.
+Unfortunately yes.
