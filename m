@@ -1,39 +1,66 @@
 From: "Griffin Smith" <root@gws.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add glittershark
-Date: Sat, 11 Apr 2020 04:36:25 +0000
-Message-ID: <84973.patch.0dccca9517ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.aadict: init at 0.2.3
+Date: Sat, 11 Apr 2020 04:36:26 +0000
+Message-ID: <84973.patch.a48804d24b5b@nixpkgs.nixlore.dev>
 In-Reply-To: <84973@nixpkgs.nixlore.dev>
 References: <84973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973/commits/0dccca9517ba1e0e0c8c97feb1cb8964714bcbe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973/commits/a48804d24b5b42277c23dcb75e13f00c57dfe3dd
 X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/aadict/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aadict/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b59199bc767c..4fe586f5d923 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2804,6 +2804,16 @@
-     githubId = 615606;
-     name = "Glenn Searby";
-   };
-+  glittershark = {
-+    name = "Griffin Smith";
-+    email = "root@gws.fyi";
-+    github = "glittershark";
-+    githubId = 1481027;
-+    keys = [{
-+      longkeyid = "rsa2048/0x44EF5B5E861C09A7";
-+      fingerprint = "0F11 A989 879E 8BBB FDC1  E236 44EF 5B5E 861C 09A7";
-+    }];
+diff --git a/pkgs/development/python-modules/aadict/default.nix b/pkgs/development/python-modules/aadict/default.nix
+new file mode 100644
+index 000000000000..2587260748f0
+--- /dev/null
++++ b/pkgs/development/python-modules/aadict/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, six
++, nose
++, coverage
++}:
++
++buildPythonPackage rec {
++  pname = "aadict";
++  version = "0.2.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "013pn9ii6mkql6khgdvsd1gi7zmya418fhclm5fp7dfvann2hwx7";
 +  };
-   gloaming = {
-     email = "ch9871@gmail.com";
-     github = "gloaming";
++
++  propagatedBuildInputs = [ six ];
++  checkInputs = [ nose coverage ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/metagriffin/aadict";
++    description = "An auto-attribute dict (and a couple of other useful dict functions).";
++    maintainers = with maintainers; [ glittershark ];
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b467ac523888..e0b7f1485d9b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -134,6 +134,8 @@ in {
+ 
+   pynamodb = callPackage ../development/python-modules/pynamodb { };
+ 
++  aadict = callPackage ../development/python-modules/aadict { };
++
+   absl-py = callPackage ../development/python-modules/absl-py { };
+ 
+   adb-homeassistant = callPackage ../development/python-modules/adb-homeassistant { };
