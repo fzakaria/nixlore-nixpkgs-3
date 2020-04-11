@@ -1,27 +1,64 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Undeprecate networking.useDHCP
-Date: Thu, 09 Apr 2020 23:07:10 +0000
-Message-ID: <75515.c611795501@nixpkgs.nixlore.dev>
-In-Reply-To: <75515@nixpkgs.nixlore.dev>
-References: <75515@nixpkgs.nixlore.dev>
+Subject: Re: Package request: libgccjit (for trying gccemacs)
+Date: Sat, 11 Apr 2020 23:52:05 +0000
+Message-ID: <75288.c612537821@nixpkgs.nixlore.dev>
+In-Reply-To: <75288@nixpkgs.nixlore.dev>
+References: <75288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75515#issuecomment-611795501
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/75288#issuecomment-612537821
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->If there is no carrier or no DHCP response, the interfaces will stay in the configuring state and will delay network-online.target until either all interfaces are configured or a timeout is reached. Then networking-online.target fails and thus all services depending on it, even if one link has a configured and working connection.
+Status update: I forked the entire gcc9 directory into my nixpkgs-user-repository, got
+libgccjit to compile, then worked on deleting a lot of the unnecessary
+components. There's still quite a bit more related to cross-compilation that I
+could prune, but at any rate the built artifact is not working, due to ld being
+unable to find crti.o, which is in glibc. It looks like there's an issue as well
+with the load path on gcc, which puts artifacts into:
 
-@fpletz isn't the normal behavior that the system tries to get an IP via DHCP and when it don't get one, assign itself a link local address?
+```
+${prefix}/gcc/lib/gcc/x86_64-unknown-linux-gnu/9.3.0/
+```
 
->Link local addresses allow machines to automatically have an IP address on a network if they haven't been manually configured or automatically configured by a special server on the network (DHCP). Before an address is chosen from that range, the machine sends out a special message (using ARP which stands for address resolution protocol) to the machines on the network around it (assuming that they also haven't been assigned an address manually or automatically) to find out if 169.254.1.1 is free. If it is, then the machine assigns that address to its network card. If that address is already in use by another machine on the same network, then it tries the next IP 169.254.1.2 and so on, until it finds a free address.
+Even adding this onto the RPath, I still get issues.
 
-Source: https://serverfault.com/a/118329
+Here's the code:
+https://github.com/bhipple/nur-packages/blob/master/default.nix#L27
 
-So, can we get that behavior with networkd?
+gccjit can be compiled from my NUR repository by adding the overlay:
+https://github.com/nix-community/NUR
 
-I'm always for sane defaults. Do what the user expects. So we can implement a blacklist logic for interfaces that are configured automatically by other programs, like docker0, tun0, vboxnet0.
+And then running:
+```
+nix-build -A nur.repos.bhipple.gccjit
+```
+This will pass the build, but fail at runtime, since the jitter doesn't work due to missing libs as mentioned.
 
-Someone can ask systemd if the features we need are supported **now**, or **if** they will implement them ever? With that information, we can make an informed decision how to proceed here to finish the release.
+Here's a minimal test case to reproduce:
+
+```
+#!/usr/bin/env nix-shell
+#! nix-shell -I nixpkgs=/home/bhipple/src/nixpkgs -p gccjit -i bash
+gcc hello.c \
+    -o hello \
+    -lgccjit
+
+./hello
+```
+
+where hello.c is the first file from the tutorial here:
+https://gcc.gnu.org/onlinedocs/jit/intro/tutorial01.html
+
+You'll see it immediately crash due to missing crti.o, even though I've made
+some effort to put those dirs into the binary RPaths.
+
+Not sure when I'll get more time to hack on it, so I figured I'd post some
+progress in case anyone else has ideas or sees something obvious. I'm quite keen
+to try out gccemacs though as the performance looks amazing, so maybe I'll hack
+on it again soon. 
+
+The actual emacs part will be trivial once we get the jitter going, and I'll
+build a cachix cache so others don't have to recompile it.
