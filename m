@@ -1,17 +1,30 @@
 From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qxw: init at 20190909
-Date: Sat, 11 Apr 2020 19:31:00 +0000
-Message-ID: <82175.r391793922@nixpkgs.nixlore.dev>
-In-Reply-To: <82175@nixpkgs.nixlore.dev>
-References: <82175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] disk-filltest: init at 0.8.1
+Date: Sat, 11 Apr 2020 19:36:50 +0000
+Message-ID: <82242.rc407102385@nixpkgs.nixlore.dev>
+In-Reply-To: <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
+References: <82242@nixpkgs.nixlore.dev> <82242.patch.a1582ae7555c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82175#pullrequestreview-391793922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#discussion_r407102385
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/disk-filltest/default.nix b/pkgs/tools/system/disk-filltest/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "disk-filltest";
+> +  version = "0.8.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bingmann";
+> +    repo = pname;
 
-Just one nitpick :)
+```suggestion
+    repo = "disk-filltest";
+```
+`repo` and `pname` are the same, but they don't necessarily change together.
