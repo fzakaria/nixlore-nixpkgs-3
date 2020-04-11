@@ -1,17 +1,17 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: 2018-07-01 -> 2020-02-15
-Date: Sat, 11 Apr 2020 23:25:48 +0000
-Message-ID: <83711.c612534327@nixpkgs.nixlore.dev>
-In-Reply-To: <83711@nixpkgs.nixlore.dev>
-References: <83711@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Sat, 11 Apr 2020 23:56:51 +0000
+Message-ID: <84043.c612538460@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83711#issuecomment-612534327
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-612538460
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EDIT: Turns out there is a different way to load libfive into guile, not sure if there is a `guile.withPackages` or something, to help with this.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The guile modules don't seem to have installed (nor in the original), https://github.com/libfive/libfive/issues/336
+https://discourse.nixos.org/t/glibc-problem-with-nixos-rebuild-when-switching-to-nixos-unstable-from-nixos-19-09/6664/1
