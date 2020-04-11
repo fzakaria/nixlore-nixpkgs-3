@@ -1,42 +1,32 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3.pkgs.pymc3: unbreak
-Date: Sat, 11 Apr 2020 20:13:05 +0000
-Message-ID: <85027.patch.b7b33e2c5df1@nixpkgs.nixlore.dev>
-In-Reply-To: <85027@nixpkgs.nixlore.dev>
-References: <85027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nym: init at 0.6.0
+Date: Sat, 11 Apr 2020 20:15:11 +0000
+Message-ID: <85028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85027/commits/b7b33e2c5df198dd46d47f8c673916c3a5307509
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85028
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The arviz and packaging dependencies are needed since the update to
-pymc3 3.8.
----
- pkgs/development/python-modules/pymc3/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+[Nym](https://nymtech.net/) just opened their public testnet, packaging it in Nix for easy installation is a good way to help this new but well-respected privacy technology grow.
 
-diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-index 922a8bb59c5a..0c99b501c3f2 100644
---- a/pkgs/development/python-modules/pymc3/default.nix
-+++ b/pkgs/development/python-modules/pymc3/default.nix
-@@ -9,6 +9,8 @@
- , tqdm
- , six
- , h5py
-+, arviz
-+, packaging
- , pytest
- , nose
- , parameterized
-@@ -37,6 +39,8 @@ buildPythonPackage rec {
-     tqdm
-     six
-     h5py
-+    arviz
-+    packaging
-   ];
- 
-   checkInputs = [
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85028
+base-commit: e26ec76d0d53f9ad7811396c60e97f7a574dcc94
