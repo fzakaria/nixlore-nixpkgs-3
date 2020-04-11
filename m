@@ -1,88 +1,153 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
-Date: Sat, 11 Apr 2020 20:10:03 +0000
-Message-ID: <85026@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] php.buildEnv: Make the exported php package overridable
+Date: Sat, 11 Apr 2020 20:10:04 +0000
+Message-ID: <85026.patch.a46326141570@nixpkgs.nixlore.dev>
+In-Reply-To: <85026@nixpkgs.nixlore.dev>
+References: <85026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026/commits/a46326141570098adc676cd66dc8030fa36d4998
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This does a few different, but related things to the PHP packaging:
-***
-It implements the override pattern for builds done with `withExtensions` / `buildEnv`, so that we can, for example, write
-```nix
+This implements the override pattern for builds done with buildEnv, so
+that we can, for example, write
+
 php.override { fpmSupport = false; }
-```
-and get a PHP package with the default extensions enabled, but PHP compiled without fpm support.
-***
-It reworks `withExtensions` / `buildEnv` to handle currently enabled extensions better and make them compatible with `override`. They now accept a function with the named arguments `enabled` and `all`, where `enabled` is a list of currently enabled extensions and `all` is the set of all extensions. This gives us several nice properties:
 
-- You always get the right version of the list of currently enabled extensions
-
-- Invocations chain
-
-- It works well with overridden PHP packages - you always get the correct versions of extensions
-
-As a contrived example of what's possible, you can add ImageMagick, then override the version and disable fpm, then disable cgi, and lastly remove the `zip` extension like this:
-```nix
-{ pkgs ? (import <nixpkgs>) {} }:
-with pkgs;
-
-let
-  phpWithImagick = php74.withExtensions ({ all, enabled }: enabled ++ [ all.imagick ]);
-
-  phpWithImagickWithoutFpm743 = phpWithImagick.override {
-    version = "7.4.3";
-    sha256 = "wVF7pJV4+y3MZMc6Ptx21PxQfEp6xjmYFYTMfTtMbRQ=";
-    fpmSupport = false;
-  };
-
-  phpWithImagickWithoutFpmZip743 = phpWithImagickWithoutFpm743.withExtensions (
-    { enabled, all }:
-      lib.filter (e: e != all.zip) enabled);
-
-  phpWithImagickWithoutFpmZipCgi743 = phpWithImagickWithoutFpmZip743.override {
-    cgiSupport = false;
-  };
-in
-  phpWithImagickWithoutFpmZipCgi743
-```
-***
-It automatically includes all needed internal dependencies when specifying extensions. Whereas earlier you had to manually include all extensions your wanted extension depended on:
-```nix
-php74.withExtensions ({all, ...}: with all; [ mysqlnd pdo pdo_mysql ])
-```
-now specifying the one you want should suffice:
-```nix
-php74.withExtensions ({all, ...}: with all; [ pdo_mysql ])
-```
-***
-It deprecates the last `config.php.*` options, since the affected parameters can now be set directly in the override.
-***
-It makes the wrapped php build and the `php.ini` available as attributes of a package built with `php.buildEnv` / `php.withExtensions`.
-***
-Note that a large portion of the diff is whitespace changes, so you'll probably want to view it with `Hide whitespace changes` checked.
-
-cc @aanderse @etu
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+and get a PHP package with the default extensions enabled, but PHP
+compiled without fpm support.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85026
-base-commit: 519b7d24f43a0ffbbd14f598e2b338dd1283cc2f
+ pkgs/development/interpreters/php/default.nix | 86 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 47 insertions(+), 41 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 1d6576b383cd..4a80f79deebb 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -148,55 +148,61 @@ let
+ 
+   generic' = { version, sha256, self, selfWithExtensions, ... }@args:
+     let
+-      php = generic (builtins.removeAttrs args [ "self" "selfWithExtensions" ]);
++      filteredArgs = builtins.removeAttrs args [ "self" "selfWithExtensions" ];
++      php = generic filteredArgs;
+ 
+       php-packages = (callPackage ../../../top-level/php-packages.nix {
+         php = self;
+         phpWithExtensions = selfWithExtensions;
+       });
+ 
+-      buildEnv = { extensions ? (_: []), extraConfig ? "" }:
+-        let
+-          getExtName = ext: lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
+-          enabledExtensions = extensions php-packages.extensions;
+-
+-          # Generate extension load configuration snippets from the
+-          # extension parameter. This is an attrset suitable for use
+-          # with textClosureList, which is used to put the strings in
+-          # the right order - if a plugin which is dependent on
+-          # another plugin is placed before its dependency, it will
+-          # fail to load.
+-          extensionTexts =
+-            lib.listToAttrs
+-              (map (ext:
+-                let
+-                  extName = getExtName ext;
+-                  type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
+-                in
+-                  lib.nameValuePair extName {
+-                    text = "${type}=${ext}/lib/php/extensions/${extName}.so";
+-                    deps = lib.optionals (ext ? internalDeps)
+-                      (map getExtName ext.internalDeps);
+-                  })
+-                enabledExtensions);
+-
+-          extNames = map getExtName enabledExtensions;
+-          extraInit = writeText "custom-php.ini" ''
++      buildEnv = lib.makeOverridable (
++        { extensions ? (_: []), extraConfig ? "", ... }@innerArgs:
++          let
++            filteredInnerArgs = builtins.removeAttrs innerArgs [ "extensions" "extraConfig" ];
++            allArgs = filteredArgs // filteredInnerArgs;
++            php = generic allArgs;
++
++            getExtName = ext: lib.removePrefix "php-" (builtins.parseDrvName ext.name).name;
++            enabledExtensions = extensions php-packages.extensions;
++
++            # Generate extension load configuration snippets from the
++            # extension parameter. This is an attrset suitable for use
++            # with textClosureList, which is used to put the strings in
++            # the right order - if a plugin which is dependent on
++            # another plugin is placed before its dependency, it will
++            # fail to load.
++            extensionTexts =
++              lib.listToAttrs
++                (map (ext:
++                  let
++                    extName = getExtName ext;
++                    type = "${lib.optionalString (ext.zendExtension or false) "zend_"}extension";
++                  in
++                    lib.nameValuePair extName {
++                      text = "${type}=${ext}/lib/php/extensions/${extName}.so";
++                      deps = lib.optionals (ext ? internalDeps)
++                        (map getExtName ext.internalDeps);
++                    })
++                  enabledExtensions);
++
++            extNames = map getExtName enabledExtensions;
++            extraInit = writeText "custom-php.ini" ''
+             ${lib.concatStringsSep "\n"
+               (lib.textClosureList extensionTexts extNames)}
+             ${extraConfig}
+           '';
+-        in
+-          symlinkJoin {
+-            name = "php-with-extensions-${version}";
+-            inherit (php) version;
+-            nativeBuildInputs = [ makeWrapper ];
+-            passthru = {
+-              inherit buildEnv withExtensions enabledExtensions;
+-              inherit (php-packages) packages extensions;
+-            };
+-            paths = [ php ];
+-            postBuild = ''
++          in
++            symlinkJoin {
++              name = "php-with-extensions-${version}";
++              inherit (php) version;
++              nativeBuildInputs = [ makeWrapper ];
++              passthru = {
++                inherit buildEnv withExtensions enabledExtensions;
++                inherit (php-packages) packages extensions;
++              };
++              paths = [ php ];
++              postBuild = ''
+               cp ${extraInit} $out/lib/custom-php.ini
+ 
+               wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
+@@ -205,7 +211,7 @@ let
+                  wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
+               fi
+             '';
+-          };
++            });
+ 
+       withExtensions = extensions: buildEnv { inherit extensions; };
+     in
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78f07dc3c166..7f2c34039b46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9494,7 +9494,7 @@ in
+   php73Extensions = recurseIntoAttrs php73.extensions;
+   php74Extensions = recurseIntoAttrs php74.extensions;
+ 
+-  inherit (callPackages ../development/interpreters/php {
++  inherit (callPackage ../development/interpreters/php {
+     stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
+   }) php74 php73 php72 php74base php73base php72base;
+ 
