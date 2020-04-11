@@ -1,36 +1,31 @@
-From: "process0" <process0@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Powerline git support is broken
-Date: Sat, 11 Apr 2020 19:43:13 +0000
-Message-ID: <85022@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
+Date: Sat, 11 Apr 2020 19:46:41 +0000
+Message-ID: <85023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85022
-X-GitHub-Login: process0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Update.
 
-Current python powerline package is missing python `powerline-gitstatus` module dependency. 
+###### Things done
 
-**To Reproduce**
-
-Installed powerline 
-```
-nix-env -iA nixos.python38Packages.powerline
-```
-
-Running `powerline-lint -d` returns 
-```
-failed to import module powerline_gitstatus
-  in "/home/user/.config/powerline/themes/shell/default_leftonly.json", line 13, column 18:
-    >--->--->--->---"function": "powerline_gitstatus.gitstatus",
-```
-
-**Expected behavior**
-
-No error about failing to import gitstatus module.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85022
+GitHub: https://github.com/NixOS/nixpkgs/pull/85023
+base-commit: f166a133aed61df30bbd8ab81c81a8a5f60dd904
