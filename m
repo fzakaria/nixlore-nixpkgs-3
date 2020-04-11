@@ -1,34 +1,17 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rl-2003: remove section on intel GPU workaround
-Date: Sat, 11 Apr 2020 04:02:01 +0000
-Message-ID: <84971.patch.da764d22ce3b@nixpkgs.nixlore.dev>
-In-Reply-To: <84971@nixpkgs.nixlore.dev>
-References: <84971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: Review installation upgrade warning wording
+Date: Sat, 11 Apr 2020 04:03:32 +0000
+Message-ID: <84849.c612318954@nixpkgs.nixlore.dev>
+In-Reply-To: <84849@nixpkgs.nixlore.dev>
+References: <84849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84971/commits/da764d22ce3b698707861d58824843ded87cbb0a
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84849#issuecomment-612318954
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to my analysis the last critical fix went into v5.4.23, I have
-confirmed this by running WebGL over night and haven't seen a single
-i915 GPU hang. Lets remove the notes from the release notes.
----
- nixos/doc/manual/release-notes/rl-2003.xml | 2 --
- 1 file changed, 2 deletions(-)
+Backported to 20.03
 
-diff --git a/nixos/doc/manual/release-notes/rl-2003.xml b/nixos/doc/manual/release-notes/rl-2003.xml
-index 1bb9aab90c06..0c12a797aa3d 100644
---- a/nixos/doc/manual/release-notes/rl-2003.xml
-+++ b/nixos/doc/manual/release-notes/rl-2003.xml
-@@ -41,8 +41,6 @@
-    <listitem>
-     <para>
-      Linux kernel is updated to branch 5.4 by default (from 4.19).
--     Users of Intel GPUs may prefer to explicitly set branch to 4.19 to avoid some regressions.
--     <programlisting>boot.kernelPackages = pkgs.linuxPackages_4_19;</programlisting>
-     </para>
-    </listitem>
-    <listitem>
+https://github.com/NixOS/nixpkgs/compare/806ddfb69650...f3a3c969fe27
