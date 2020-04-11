@@ -1,15 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freerdp: 2.0.0-rc4 -> 2.0.0
-Date: Sat, 11 Apr 2020 03:03:03 +0000
-Message-ID: <84885.merged.1586574183@nixpkgs.nixlore.dev>
-In-Reply-To: <84885@nixpkgs.nixlore.dev>
-References: <84885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mako: wrap with wrapGAppsHook
+Date: Sat, 11 Apr 2020 03:03:44 +0000
+Message-ID: <84969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84885
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84969
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 156ee198b2e39a2f1bf692fca2d0f54d021b89d2.
+mako wasn't finding the librsvg library and its gdk-pixbuf loader, the SVG icon support was broken for a long time.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84969
+base-commit: 0af01aa8d1f5be260c125d2568768ff86c088995
