@@ -1,50 +1,17 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild: stack overflow without trace
-Date: Sat, 11 Apr 2020 13:11:08 +0000
-Message-ID: <84995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zoneminder: fix evaluation with new php refactor
+Date: Sat, 11 Apr 2020 13:15:45 +0000
+Message-ID: <84952.c612418980@nixpkgs.nixlore.dev>
+In-Reply-To: <84952@nixpkgs.nixlore.dev>
+References: <84952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84995
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84952#issuecomment-612418980
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Thank you for fixing zoneminder and for supplying the test!
 
-My nixos-rebuild is failing and I don't know how to debug it because trace is empty.
-
-EDIT: There's something wrong in nixos-unstable. I get this error with nixos-unstable (commit `9b0d2f3fd15`) but not with a few weeks older commit `3320a06049f`.
-
-How can I debug this without trace?
-
-**To Reproduce**
-
-```
-$ sudo nixos-rebuild test --show-trace
-building Nix...
-building the system configuration...
-error: stack overflow (possible infinite recursion)
-```
-
-**Expected behavior**
-
-Successful rebuild or some informative trace.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Metadata**
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.28, NixOS, 20.09.git.3320a06049fM (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - nixpkgs: `/etc/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/84995
+The issue here is that the `pdo_mysql` driver doesn't know where the MySQL unix socket is located. I've opened #84993 to fix that. If you want a quick fix to continue testing before that's merged, you can set the socket location in the config with `services.zoneminder.database.host = "localhost:/run/mysqld/mysqld.sock"`.
