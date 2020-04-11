@@ -1,18 +1,17 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sonic-pi crashes at startup
-Date: Sun, 23 Feb 2020 15:12:56 +0000
-Message-ID: <41622.c590078537@nixpkgs.nixlore.dev>
-In-Reply-To: <41622@nixpkgs.nixlore.dev>
-References: <41622@nixpkgs.nixlore.dev>
+Subject: Re: `boot.initrd.secrets` is undocumented and appears broken
+Date: Sat, 11 Apr 2020 14:56:53 +0000
+Message-ID: <41608.c612439718@nixpkgs.nixlore.dev>
+In-Reply-To: <41608@nixpkgs.nixlore.dev>
+References: <41608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41622#issuecomment-590078537
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41608#issuecomment-612439718
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like they have moved some files around and changed their build process.
-I tried to figure out, but I haven't been successful.
+Any progress on un-reverting this? systemd-boot has supported initrd secrets for a while now and other NixOS modules use them; I was surprised that GRUB doesn't in #84976.
 
-If you don't want to put in the effort either, yes please create a PR for removal. :/
+cc @joachifm
