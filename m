@@ -1,38 +1,75 @@
-From: "progval" <progval@users.noreply.github.com>
+From: "Valentin Lorentz" <progval+git@progval.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pythonPackages.limnoria: Add optional dependencies and enable tests
-Date: Sat, 11 Apr 2020 12:22:30 +0000
-Message-ID: <84989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python: limnoria: Add optional dependencies and enable tests.
+Date: Sat, 11 Apr 2020 12:22:31 +0000
+Message-ID: <84989.patch.cf88f5e61df8@nixpkgs.nixlore.dev>
+In-Reply-To: <84989@nixpkgs.nixlore.dev>
+References: <84989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84989/commits/cf88f5e61df8531cf515642ee36b34f288b98841
 X-GitHub-Login: progval
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+These dependencies are optional at runtime, but nice to have.
+They are already required to run all tests.
 
-Limnoria has optional features enabled when these dependencies are available.
-
-###### Things done
-
-I copied dependencies from the source requirements.txt file.
-I also enabled tests while I was at it, but I can remove them if you think it's too much overhead (5 to 10 min on an average PC)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after): **109MB -> 171MB**
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @cillianderoiste
-
+They are all listed in the source 'requirements.txt' file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84989
-base-commit: 0012aa9c2d0b7e395b98fa429855052d4bd8963e
+ .../python-modules/limnoria/default.nix       | 33 +++++++++++++++++--
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
+index 6f0532a390a9..52081642d8d7 100644
+--- a/pkgs/development/python-modules/limnoria/default.nix
++++ b/pkgs/development/python-modules/limnoria/default.nix
+@@ -2,7 +2,16 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPy27
+-, pkgs
++, procps
++, chardet
++, pytz
++, python-dateutil
++, python-gnupg
++, feedparser
++, sqlalchemy
++, pysocks
++, mock
++, cryptography
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,10 +26,28 @@ buildPythonPackage rec {
+ 
+   patchPhase = ''
+     sed -i 's/version=version/version="${version}"/' setup.py
++
++    # Unix's test suite assumes /bin/ls and /boot exists
++    sed -i 's|/bin/ls|ls|' plugins/Unix/test.py
++    sed -i 's|boot|bin|' plugins/Unix/test.py
+   '';
+-  buildInputs = [ pkgs.git ];
+ 
+-  doCheck = false;
++  checkInputs = [
++    procps
++    chardet
++    pytz
++    python-dateutil
++    python-gnupg
++    feedparser
++    sqlalchemy
++    pysocks
++    mock
++    cryptography
++  ];
++
++  checkPhase = ''
++    python scripts/supybot-test --no-network test --plugins-dir=./plugins/
++  '';
+ 
+   meta = with lib; {
+     description = "A modified version of Supybot, an IRC bot";
