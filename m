@@ -1,16 +1,15 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Sun, 05 Apr 2020 21:28:48 +0000
-Message-ID: <76420.c609487044@nixpkgs.nixlore.dev>
-In-Reply-To: <76420@nixpkgs.nixlore.dev>
-References: <76420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: allow using vscode extensions
+Date: Sat, 11 Apr 2020 07:59:51 +0000
+Message-ID: <76494.c612360728@nixpkgs.nixlore.dev>
+In-Reply-To: <76494@nixpkgs.nixlore.dev>
+References: <76494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-609487044
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76494#issuecomment-612360728
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ericdallo, you can find the "unwrapped" path just by opening the file `/nix/store/p3c9ixrpwrwnlslnlz5hz0rbjbjml1nh-flutter-stable-1.12.13+hotfix.8/bin/flutter`. The binary is just a wrapper that set some environment variables before call the real flutter binary.
-Otherwise, I think you could use a nix-store command to get the dependency path. If you need it, I will give it you but I don't remember the command right now.
+Turns out there was already a PR fixing this - #71251 - that is now merged. Thanks @hyperfekt !
