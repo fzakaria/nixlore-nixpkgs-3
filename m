@@ -1,47 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "codygman" <codygman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i2pd: 2.30.0 -> 2.31.0
-Date: Sat, 11 Apr 2020 21:59:07 +0000
-Message-ID: <85036.patch.071f07116e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <85036@nixpkgs.nixlore.dev>
-References: <85036@nixpkgs.nixlore.dev>
+Subject: nix-shell does not respect shell variables like NIX_PATH
+Date: Sat, 11 Apr 2020 22:04:31 +0000
+Message-ID: <85037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85036/commits/071f07116e8ac7f2ce1da7c26524acb6733b404d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85037
+X-GitHub-Login: codygman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/i2pd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Description/Reproduction/Expected Behavior**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index 3b9680770951..619b675859be 100644
---- a/pkgs/tools/networking/i2pd/default.nix
-+++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -9,13 +9,13 @@ assert upnpSupport -> miniupnpc != null;
- 
- stdenv.mkDerivation rec {
-   pname = "i2pd";
--  version = "2.30.0";
-+  version = "2.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "nGl7c5UY9kJPRaMveMF+aIf8T11WFrB//37oKzREdvM=";
-+    sha256 = "1q2gxz041ha9n5lfn91iy11sdf3z7d806vcq4z43m7lf92m7i4nn";
-   };
- 
-   buildInputs = with stdenv.lib; [ boost zlib openssl ]
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = https://i2pd.website;
-+    homepage = "https://i2pd.website";
-     description = "Minimal I2P router written in C++";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ edwtjo ];
+```shell
+$ unset NIX_PATH
+$ NIX_PATH=nixpkgs=channel:nixos-20.03 nix-shell -p --keep NIX_PATH --run "echo $NIX_PATH"
+```
+
+Workaround using export:
+
+```shell
+$ unset NIX_PATH
+$ export NIX_PATH=nixpkgs=channel:nixos-20.03 
+$ nix-shell --pure -p --keep NIX_PATH --run "echo $NIX_PATH"
+nixpkgs=channel:nixos-20.03
+```
+
+I think nix should have the same behavior as sh where both of these work:
+
+```shell
+$ unset var
+$ var=value sh -c 'echo "$var"'
+value
+$ unset var
+$ export var=value
+$ sh -c 'echo "$var"'
+value
+```
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.24, NixOS, 20.09pre216896.0729b8c55e0 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(cody): `"home-manager, nixos-unstable-20.09pre216896.0729b8c55e0"`
+ - channels(root): `"nixos-20.09pre216896.0729b8c55e0, nixos-unstable-20.09pre216896.0729b8c55e0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85037
