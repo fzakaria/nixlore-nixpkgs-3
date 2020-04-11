@@ -1,27 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix the error of making symlink in setupCompilerEnvironmentPhase.
-Date: Sat, 11 Apr 2020 12:36:31 +0000
-Message-ID: <84985.rc407058998@nixpkgs.nixlore.dev>
-In-Reply-To: <84985.patch.e78bfb53f36f@nixpkgs.nixlore.dev>
-References: <84985@nixpkgs.nixlore.dev> <84985.patch.e78bfb53f36f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 7.27 -> 7.28
+Date: Sat, 11 Apr 2020 12:40:12 +0000
+Message-ID: <84992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84985#discussion_r407058998
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84992
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -383,11 +383,29 @@ stdenv.mkDerivation ({
->        mv tmp "$d"
->      done
->  
-> -    for d in $(grep '^dynamic-library-dirs:' "$packageConfDir"/* | cut -d' ' -f2- | tr ' ' '\n' | sort -u); do
-> -      for lib in "$d/"*.{dylib,so}; do
-> -        ln -s "$lib" "$dynamicLinksDir"
-> +    makeDynamicLinks () {
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-@junjihashimoto Is there a reason for putting this in a function?
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also, could you add some more comments to this code?  It is not clear what it is doing or why it is needed.  (I know it didn't have any comments to start out with, but it would be nice to get some comments now, hopefully since you have a good idea of what it is doing.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84992
+base-commit: c9504b0b682f00e182457b2e467fcfb682e380de
