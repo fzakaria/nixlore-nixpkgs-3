@@ -1,42 +1,33 @@
 From: "Vika" <vika@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mako: wrap with wrapGAppsHook
-Date: Sat, 11 Apr 2020 03:03:45 +0000
-Message-ID: <84969.patch.c6eabc00331d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainer-list.nix: updated my GPG key. New fp: B3C0 DA1A C18B 82E8 CA8B B1D1 4F62 CD07 CE64 796A
+Date: Sat, 11 Apr 2020 03:03:46 +0000
+Message-ID: <84969.patch.a9df1dcd91e5@nixpkgs.nixlore.dev>
 In-Reply-To: <84969@nixpkgs.nixlore.dev>
 References: <84969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84969/commits/c6eabc00331d238841306951a40a4c7b02573db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84969/commits/a9df1dcd91e53ed4ca6cd67e2dbede3c238841b1
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mako wasn't finding the librsvg library and its gdk-pixbuf loader, the
-SVG icon support was broken for a long time.
 ---
- pkgs/applications/misc/mako/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mako/default.nix b/pkgs/applications/misc/mako/default.nix
-index f86effe989fa..400dd759925e 100644
---- a/pkgs/applications/misc/mako/default.nix
-+++ b/pkgs/applications/misc/mako/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, scdoc
- , systemd, pango, cairo, gdk-pixbuf
--, wayland, wayland-protocols }:
-+, wayland, wayland-protocols
-+, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "mako";
-@@ -13,7 +14,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0hwvibpnrximb628w9dsfjpi30b5jy7nfkm4d94z5vhp78p43vxh";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3551ef849ed0..29218b5badd2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7855,8 +7855,8 @@
+     githubId = 7953163;
+     name = "Vika Shleina";
+     keys = [{
+-      longkeyid = "rsa4096/0x5402B9B5497BACDB";
+-      fingerprint = "A03C D09C 36CF D9F6 1ADF  AF11 5402 B9B5 497B ACDB";
++      longkeyid = "rsa2048/0x4F62CD07CE64796A";
++      fingerprint = "B3C0 DA1A C18B 82E8 CA8B  B1D1 4F62 CD07 CE64 796A";
+     }];
    };
- 
--  nativeBuildInputs = [ meson ninja pkgconfig scdoc wayland-protocols ];
-+  nativeBuildInputs = [ meson ninja pkgconfig scdoc wayland-protocols wrapGAppsHook ];
-   buildInputs = [ systemd pango cairo gdk-pixbuf wayland ];
- 
-   mesonFlags = [ "-Dzsh-completions=true" ];
+   vinymeuh = {
