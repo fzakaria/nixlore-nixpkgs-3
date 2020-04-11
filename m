@@ -1,33 +1,77 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] prevo: init at 0.2
-Date: Sat, 11 Apr 2020 23:19:13 +0000
-Message-ID: <85040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] prevo-tools: init at 0.2
+Date: Sat, 11 Apr 2020 23:19:14 +0000
+Message-ID: <85040.patch.37cf577bbf7b@nixpkgs.nixlore.dev>
+In-Reply-To: <85040@nixpkgs.nixlore.dev>
+References: <85040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85040/commits/37cf577bbf7b75e47d5f4fc9745bb1789efca69c
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Make `prevo` (CLI offline version of the Esperanto online dictionary [ReVo](http://www.reta-vortaro.de/)) available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85040
-base-commit: 3b99c32c91d54313da8bdb0f310e99d4529fbb7e
+ pkgs/applications/misc/prevo/tools.nix | 38 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/prevo/tools.nix
+
+diff --git a/pkgs/applications/misc/prevo/tools.nix b/pkgs/applications/misc/prevo/tools.nix
+new file mode 100644
+index 000000000000..8dcf9701307b
+--- /dev/null
++++ b/pkgs/applications/misc/prevo/tools.nix
+@@ -0,0 +1,38 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, expat
++, installShellFiles }:
++
++stdenv.mkDerivation rec {
++  pname = "prevo-tools";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "bpeel";
++    repo = "prevodb";
++    rev = version;
++    sha256 = "1fyrc4g9qdq04nxs4g8x0krxfani5xady6v9m0qfqpbh4xk2ry2d";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config installShellFiles ];
++  buildInputs = [ glib expat ];
++
++  postInstall = ''
++    installShellCompletion --bash $out/etc/bash_completion.d/prevo-completion
++  '';
++
++  meta = with stdenv.lib; {
++    description =
++      "CLI tools for the offline version of the Esperanto dictionary Reta Vortaro";
++    longDescription = ''
++      PReVo is the "portable" ReVo, i.e., the offline version
++      of the Esperanto dictionary Reta Vortaro.
++
++      This package provides the command line application prevo to query a local
++      ReVo database, as well as the command line tool revodb to create such a
++      database for this application or for the Android app of the same name.
++    '';
++    homepage = "https://github.com/bpeel/prevodb";
++    license = licenses.gpl2;
++    maintainers = [ maintainers.das-g ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cc405432704d..b535abd164ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21163,6 +21163,8 @@ in
+     jre = openjdk11;
+   };
+ 
++  prevo-tools = callPackage ../applications/misc/prevo/tools.nix { };
++
+   ptex = callPackage ../development/libraries/ptex {};
+ 
+   qbec = callPackage ../applications/networking/cluster/qbec { };
