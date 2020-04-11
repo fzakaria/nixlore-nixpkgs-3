@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hydra: wrap systemPackages with hydra envvars
-Date: Sat, 11 Apr 2020 06:17:42 +0000
-Message-ID: <84977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hydra: wrap systemPackages with hydra envvars
+Date: Sat, 11 Apr 2020 06:17:43 +0000
+Message-ID: <84977.patch.a03060743dff@nixpkgs.nixlore.dev>
+In-Reply-To: <84977@nixpkgs.nixlore.dev>
+References: <84977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84977/commits/a03060743dff73dedf3d6368eebebf58858e8d48
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,39 @@ Content-Transfer-Encoding: 8bit
 Leave environment.variables untouched and wrap the utilities that are
 added to environment.systemPackages. This avoids problems where shells
 fail to source environment.variables.
-
-###### Motivation for this change
-
-I had a very frustrating situation where the fish shell failed to source HYDRA_DBI set by `environment.systemPackages` and the `hydra-create-user` utility fell back to a stale Sqlite codepath.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84977
-base-commit: 0af01aa8d1f5be260c125d2568768ff86c088995
+ .../continuous-integration/hydra/default.nix  | 21 ++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 52e4a3aed330..ae8c2cbdb3a0 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -266,9 +266,24 @@ in
+         use-substitutes = ${if cfg.useSubstitutes then "1" else "0"}
+       '';
+ 
+-    environment.systemPackages = [ cfg.package ];
+-
+-    environment.variables = hydraEnv;
++    environment.systemPackages = [
++      cfg.package
++      (pkgs.stdenv.mkDerivation {
++        name = "hydra-wrappers";
++        nativeBuildInputs = [ pkgs.makeWrapper ];
++        buildCommand = ''
++          mkdir -p $out/bin
++          for b in ${cfg.package}/bin/*; do
++            makeWrapper "$b" "$out/bin/''${b##*/}" ${
++              toString (mapAttrsToList
++                (name: value: ''--set-default ${name} "${value}"'') hydraEnv)
++            }
++          done
++        '';
++        meta.priority = (cfg.package.meta.priority or 0) - 1;
++        # favor these wrappers over the originals
++      })
++    ];
+ 
+     nix.extraOptions = ''
+       keep-outputs = true
