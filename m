@@ -1,15 +1,19 @@
-From: "adamse" <adamse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC does not compile on pkgsMusl after the ld.gold change
-Date: Sat, 11 Apr 2020 19:59:14 +0000
-Message-ID: <84670.c612502282@nixpkgs.nixlore.dev>
-In-Reply-To: <84670@nixpkgs.nixlore.dev>
-References: <84670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron: fix wrapGAppsHook usage
+Date: Sat, 11 Apr 2020 20:00:37 +0000
+Message-ID: <84981.c612502508@nixpkgs.nixlore.dev>
+In-Reply-To: <84981@nixpkgs.nixlore.dev>
+References: <84981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-612502282
-X-GitHub-Login: adamse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84981#issuecomment-612502508
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to instruct GHC to link with -fPIE by default?
+Please review and test, I have very little idea of whether the change is correct.
+
+However, I tried that applying the first commit breaks riot-desktop (opening a native file dialog will crash) and applying the second commit fixes it again.
+
+@worldofpeace is that what you mean by "It needs to be rewritten in whatever fashion that the `makeWrapper` call happens in `postFixup`." in #84913?
