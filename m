@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Sat, 11 Apr 2020 20:39:40 +0000
-Message-ID: <82920.rc407108562@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.patch.9ad5197657cf@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.patch.9ad5197657cf@nixpkgs.nixlore.dev>
+Date: Sat, 11 Apr 2020 20:40:48 +0000
+Message-ID: <82920.rc407108646@nixpkgs.nixlore.dev>
+In-Reply-To: <82920.patch.be50d18b8234@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev> <82920.patch.be50d18b8234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r407108562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r407108646
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +  installPhase = ''
-> +    substituteInPlace usr/share/jicofo/jicofo.sh \
-> +      --replace "exec java" "exec ${jre_headless}/bin/java"
+> +    url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
+> +    sha256 = "0n4c5iz5gwsa142ihm1bd48k71crwls6fgfm4i0wgzvvxhgs213a";
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version src;
 > +
-> +    mkdir -p $out/{share,bin}
-> +    mv usr/share/jicofo $out/share/
-> +    mv etc $out/
-> +    cp ${./logging.properties-journal} $out/etc/jitsi/jicofo/logging.properties-journal
+> +  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
 
-This is nowhere shipped in the source code?
+same as above.
