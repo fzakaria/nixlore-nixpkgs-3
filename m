@@ -1,68 +1,147 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
-Date: Sat, 11 Apr 2020 22:54:57 +0000
-Message-ID: <85039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] rasdaemon: init at 0.6.7
+Date: Sat, 11 Apr 2020 22:54:58 +0000
+Message-ID: <85039.patch.2758b9cd2ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <85039@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039/commits/2758b9cd2ef5dd8b69ef7a6bec68252449197471
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-closes #42592
-based on #73149
-
-###### Things done
-packaged rasdaemon
-wrote rasdaemon module
-wrote rasdaemon module test
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-  - `/nix/store/05rr2kjhn6dim1cfb1lbhxyjy5wj46pm-rasdaemon-0.6.6-21-gb4764d4	   99608016`
-  - `/nix/store/kshci3w68i6w8wcs3s0zxm366id7c2i9-rasdaemon-0.6.6-21-gb4764d4-dev	   99675864`
-  - `/nix/store/ni6m29zk553d32icvb090k512dg15yn1-rasdaemon-0.6.6-21-gb4764d4-man	       4280`
-  - `/nix/store/ngya58z9dmkzwba4vw0jxgm039565yl9-rasdaemon-0.6.6-21-gb4764d4-inject	   34278856`
-  - `/nix/store/p9xlqzy0sk1szk3rakxc8vlj8q16inqi-aer-inject-9bd5e2c	   32976656`
-  - `/nix/store/kpkq3h16m9mblcs62ncwyq7ansmrl4xz-mce-inject-4cbe463	   32983512`
-  - `/nix/store/hg0pjs961ha70s2pjhj9ssxxx21r4giz-vm-tools-5.10.30	   33091824`
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Status
-
-help wanted
-
-- [x] the `rasdaemon` package and its module work
-  - [x] accept DIMM labels lines as `rasdaemon.labels = " ";`
-    - [ ] accept multiple inputs like `rasdaemon.labels.vendor = " ";` as well
-  - [x] accept mainboard definition
-- [x] testing (can't do so in a VM...)
-  - [x] error injection
-    - [x] `edac`, `aer`, `mce` error injection tools packaged
-      - [x] test their functionality (can't test mce-inject on my AMD system)
-    - [ ] `mce-test` packaging (translating [this](https://github.com/andikleen/mce-test/blob/master/doc/howto.txt#L55) to something that works with nix looks tricky)
-      - [x] get the source and dependencies
-        - [x] `vm-tools` and `mce-inject` packaged
-    - [x] set up kernel with required configuration
-      - [x] determine what config options are needed
-        - aer-inject: "Requires a new Linux kernel with PCIE AER error injection patches."
-          - TBD where to get those
-        - mce-inject: "Requires a Linux 2.6.31+ kernel with CONFIG_X86_MCE_INJECT enabled and the mce-inject module loaded (if not built in)"
-        - edac-inject: "CONFIG_EDAC_DEBUG and a running EDAC driver"
-        - mce-test: at least: "a kernel with CONFIG_X86_MCE_INJECT and CONFIG_HWPOISON_INJECT and soft-offlining support"
-  - [x] write nixos test
-    - only for the module, no error injection (yet)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85039
-base-commit: 848b4f463eb26a91dc15de8b6167a7d108c00e9e
+ pkgs/os-specific/linux/rasdaemon/default.nix | 108 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |   2 +
+ 2 files changed, 110 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rasdaemon/default.nix
+
+diff --git a/pkgs/os-specific/linux/rasdaemon/default.nix b/pkgs/os-specific/linux/rasdaemon/default.nix
+new file mode 100644
+index 000000000000..cb6522d10a3c
+--- /dev/null
++++ b/pkgs/os-specific/linux/rasdaemon/default.nix
+@@ -0,0 +1,108 @@
++{ lib, stdenv, fetchFromGitHub
++, autoreconfHook
++, glibcLocales, kmod, coreutils, perl
++, dmidecode, hwdata, sqlite
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rasdaemon";
++  version = "0.6.7";
++
++  src = fetchFromGitHub {
++    owner = "mchehab";
++    repo = "rasdaemon";
++    rev = "v${version}";
++    sha256 = "sha256-vyUDwqDe+HD4mka6smdQuVSM5U9uMv/TrfHkyqVJMIo=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  buildInputs = [
++    coreutils
++    glibcLocales
++    hwdata
++    kmod
++    sqlite
++    (perl.withPackages (ps: with ps; [ DBI DBDSQLite ]))
++  ]
++  ++ lib.optionals (!stdenv.isAarch64) [ dmidecode ];
++
++  configureFlags = [
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "--with-sysconfdefdir=${placeholder "out"}/etc/sysconfig"
++    "--enable-sqlite3"
++    "--enable-aer"
++    "--enable-mce"
++    "--enable-extlog"
++    "--enable-non-standard"
++    "--enable-abrt-report"
++    "--enable-hisi-ns-decode"
++    "--enable-devlink"
++    "--enable-diskerror"
++    "--enable-memory-failure"
++    "--enable-memory-ce-pfa"
++    "--enable-amp-ns-decode"
++  ]
++  ++ lib.optionals (stdenv.isAarch64) [ "--enable-arm" ];
++
++  # The installation attempts to create the following directories:
++  # /var/lib/rasdaemon
++  #   location of the RAS event log generated by rasdaemon -r
++  # /etc/ras/dimm_labels.d
++  #   location of the DIMM labels generated by ras-mc-ctl
++  # /etc/sysconfig/rasdaemon
++  #   location of rasdaemon config file, currently only used for CE PFA config
++
++  # these are optional (for logging, DIMM label storage and user config)
++  # /var/lib/rasdaemon should be created by the NixOS module
++  # /etc/ras/dimm_labels.d should probably be generated,
++  # from user supplied content, in the NixOS module
++  # /etc/sysconfig/rasdaemon should be generated if there is user supplied content
++  # and default to $out/etc/sysconfig/rasdaemon which should hold the supplied default
++
++  # therefore, stripping these from the generated Makefile
++  # (needed in the config flags because those set where the tools look for these)
++
++# easy way out, ends up installing /nix/store/...rasdaemon/bin in $out
++
++  postConfigure = ''
++    substituteInPlace Makefile \
++      --replace '"$(DESTDIR)/etc/ras/dimm_labels.d"' '"$(prefix)/etc/ras/dimm_labels.d"'
++  '';
++
++  outputs = [ "out" "dev" "man" "inject" ];
++
++  postInstall = ''
++    install -Dm 0755 contrib/edac-fake-inject $inject/bin/edac-fake-inject
++    install -Dm 0755 contrib/edac-tests $inject/bin/edac-tests
++  '';
++
++  postFixup = ''
++    # Fix dmidecode and modprobe paths
++    substituteInPlace $out/bin/ras-mc-ctl \
++      --replace 'find_prog ("modprobe")  or exit (1)' '"${kmod}/bin/modprobe"'
++  ''
++  + lib.optionalString (!stdenv.isAarch64) ''
++    substituteInPlace $out/bin/ras-mc-ctl \
++      --replace 'find_prog ("dmidecode")' '"${dmidecode}/bin/dmidecode"'
++  '';
++
++  meta = with lib; {
++    description = ''
++      A Reliability, Availability and Serviceability (RAS) logging tool using EDAC kernel tracing events
++    '';
++    longDescription = ''
++      Rasdaemon is a RAS (Reliability, Availability and Serviceability) logging
++      tool. It records memory errors, using the EDAC tracing events. EDAC is a
++      Linux kernel subsystem with handles detection of ECC errors from memory
++      controllers for most chipsets on i386 and x86_64 architectures. EDAC
++      drivers for other architectures like arm also exists.
++    '';
++    homepage = "https://github.com/mchehab/rasdaemon";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++    changelog = "https://github.com/mchehab/rasdaemon/blob/v${version}/ChangeLog";
++    maintainers = with maintainers; [ evils ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52c23d8e4c44..486391e52263 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22366,6 +22366,8 @@ with pkgs;
+ 
+   radeontop = callPackage ../os-specific/linux/radeontop { };
+ 
++  rasdaemon = callPackage ../os-specific/linux/rasdaemon { };
++
+   raspberrypifw = callPackage ../os-specific/linux/firmware/raspberrypi {};
+   raspberrypiWirelessFirmware = callPackage ../os-specific/linux/firmware/raspberrypi-wireless { };
+ 
