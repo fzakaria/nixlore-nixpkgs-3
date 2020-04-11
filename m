@@ -1,58 +1,33 @@
-From: "Emily" <vcs@emily.moe>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/stage-1: check secret paths before copying
-Date: Sat, 11 Apr 2020 15:45:03 +0000
-Message-ID: <85004.patch.91c680994643@nixpkgs.nixlore.dev>
-In-Reply-To: <85004@nixpkgs.nixlore.dev>
-References: <85004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdapsgl: 0.5.0 -> 0.7.0
+Date: Sat, 11 Apr 2020 15:45:24 +0000
+Message-ID: <85005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85004/commits/91c6809946438a935714e85e510399b494994c6b
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85005
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #84976.
----
- nixos/modules/system/boot/stage-1.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+We now package a fork on github because:
+* gentoo does it
+* the fork is owned by the same organisation as the one we take hdapsd from.
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 9e3ee5cf0a3a..dfd158e2d75f 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -137,6 +137,8 @@ let
-       ''}
- 
-       # Copy secrets if needed.
-+      #
-+      # TODO: move out to a separate script; see #85000.
-       ${optionalString (!config.boot.loader.supportsInitrdSecrets)
-           (concatStringsSep "\n" (mapAttrsToList (dest: source:
-              let source' = if source == null then dest else source; in
-@@ -579,6 +581,25 @@ in
-         message = "boot.resumeDevice has to be an absolute path."
-           + " Old \"x:y\" style is no longer supported.";
-       }
-+      # TODO: remove when #85000 is fixed
-+      { assertion = !config.boot.loader.supportsInitrdSecrets ->
-+          all (source:
-+            builtins.isPath source ||
-+            (builtins.isString source && hasPrefix source builtins.storeDir))
-+          (attrValues config.boot.initrd.secrets);
-+        message = ''
-+          boot.loader.initrd.secrets values must be unquoted paths when
-+          using a bootloader that doesn't natively support initrd
-+          secrets, e.g.:
-+
-+            boot.initrd.secrets = {
-+              "/etc/secret" = /path/to/secret;
-+            };
-+
-+          Note that this will result in all secrets being stored
-+          world-readable in the Nix store!
-+        '';
-+      }
-     ];
- 
-     system.build =
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85005
+base-commit: 5c72e8416984879bd7bd884a392b7c915c28171a
