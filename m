@@ -1,19 +1,27 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pillow: 6.2.1 -> 7.1.2
-Date: Fri, 10 Apr 2020 19:53:23 +0000
-Message-ID: <77714.c612191172@nixpkgs.nixlore.dev>
-In-Reply-To: <77714@nixpkgs.nixlore.dev>
-References: <77714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
+Date: Sat, 11 Apr 2020 21:17:34 +0000
+Message-ID: <77752.rc407111939@nixpkgs.nixlore.dev>
+In-Reply-To: <77752.rc405553221@nixpkgs.nixlore.dev>
+References: <77752@nixpkgs.nixlore.dev> <77752.rc405553221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77714#issuecomment-612191172
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#discussion_r407111939
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to try bumping Pillow and running `nix review` with the needed changes (#84932) pulled in.
+> diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +let
+> +  pname = "rust-analyzer";
+> +  publisher = "matklad";
+> +
+> +  # Follow the unstable version of rust-analyzer, since the extension is not stable yet.
+> +  inherit (rust-analyzer) version;
+> +
+> +  vsix = (import ./node-composition.nix {
 
-I suspect some packages might need to be locked to python3+, but I'll see what this initial run does, first.
-
-Might not have too much time until finals are over, though I do plan on getting this merged.
+It is not supported. It might be possible to implement this in future, but the current solution looks good to me!
