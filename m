@@ -1,15 +1,15 @@
-From: "evertedsphere" <evertedsphere@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: KMonad
-Date: Sat, 11 Apr 2020 07:09:03 +0000
-Message-ID: <84550.c612351313@nixpkgs.nixlore.dev>
-In-Reply-To: <84550@nixpkgs.nixlore.dev>
-References: <84550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghcHEAD: bump to 8.11.20200403
+Date: Sat, 11 Apr 2020 07:41:23 +0000
+Message-ID: <84217.merged.1586590883@nixpkgs.nixlore.dev>
+In-Reply-To: <84217@nixpkgs.nixlore.dev>
+References: <84217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84550#issuecomment-612351313
-X-GitHub-Login: evertedsphere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84217
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout that's helpful! i'll try my hand at it tomorrow if i can
+Merged into haskell-updates as 6c7abfe5ca0c007827133110611b987ea58adf8a.
