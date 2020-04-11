@@ -1,17 +1,36 @@
-From: "adamse" <adamse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC does not compile on pkgsMusl after the ld.gold change
-Date: Sat, 11 Apr 2020 10:17:40 +0000
-Message-ID: <84670.c612385893@nixpkgs.nixlore.dev>
-In-Reply-To: <84670@nixpkgs.nixlore.dev>
-References: <84670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] electron: fix wrapGAppsHook usage
+Date: Sat, 11 Apr 2020 10:27:54 +0000
+Message-ID: <84981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84670#issuecomment-612385893
-X-GitHub-Login: adamse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84981
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2, that was indeed the other suggestion I meant above. 
+###### Motivation for this change
 
-For the PIE solution, wouldn't that mean all Haskell programs built by this GHC would have to be PIE too or we'd have to use a different linker when using GHC?
+Fixes https://github.com/NixOS/nixpkgs/issues/84913 by:
+
+1. reverting the riot-desktop change
+2. fixing wrapGAppsHook in electron
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84981
+base-commit: dc75767b7f92aa951c802907abc07eec227f90e8
