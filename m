@@ -1,48 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qpdf: 9.1.1 -> 10.0.0
-Date: Sat, 11 Apr 2020 04:28:14 +0000
-Message-ID: <84972.patch.d773e6728a87@nixpkgs.nixlore.dev>
-In-Reply-To: <84972@nixpkgs.nixlore.dev>
-References: <84972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
+Date: Sat, 11 Apr 2020 04:36:24 +0000
+Message-ID: <84973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84972/commits/d773e6728a87c37817503ea62317bf11b7f3cb01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qpdf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/qpdf/default.nix b/pkgs/development/libraries/qpdf/default.nix
-index c50c62d77947..18099348f910 100644
---- a/pkgs/development/libraries/qpdf/default.nix
-+++ b/pkgs/development/libraries/qpdf/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, libjpeg, zlib, perl }:
- 
--let version = "9.1.1";
-+let version = "10.0.0";
- in
- stdenv.mkDerivation rec {
-   pname = "qpdf";
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qpdf/qpdf/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0dj27wb9xg6pg95phbflfvy9rwxn1gh3kc4n175g0pf41r0zrim2";
-+    sha256 = "1m2si325rpkwczc7gn5p3a9d3bvmxxb635jsmiphhbrnyhwbdq5x";
-   };
- 
-   nativeBuildInputs = [ perl ];
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = http://qpdf.sourceforge.net/;
-+    homepage = "http://qpdf.sourceforge.net/";
-     description = "A C++ library and set of programs that inspect and manipulate the structure of PDF files";
-     license = licenses.asl20; # as of 7.0.0, people may stay at artistic2
-     maintainers = with maintainers; [ abbradar ];
+Needed by asset (coming soon) which is needed by passwordmeter (coming soon) which I need in my application.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/84973
+base-commit: 44f8640ae4ca167b8020ad343984f304add22269
