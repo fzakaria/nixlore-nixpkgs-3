@@ -1,61 +1,35 @@
-From: "Pavel Goran" <me@pvgoran.name>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/redmine: add "server" option
-Date: Sat, 11 Apr 2020 15:38:21 +0000
-Message-ID: <85003.patch.08c2f247b541@nixpkgs.nixlore.dev>
-In-Reply-To: <85003@nixpkgs.nixlore.dev>
-References: <85003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/stage-1: check secret paths before copying
+Date: Sat, 11 Apr 2020 15:45:01 +0000
+Message-ID: <85004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85003/commits/08c2f247b541f9e05a2e9efddd07168b5e42994c
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85004
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option allows to choose which Ruby HTTP server runs Redmine: WEBrick or Puma.
----
- nixos/modules/services/misc/redmine.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index 9f1438effa6a..630d96a72f53 100644
---- a/nixos/modules/services/misc/redmine.nix
-+++ b/nixos/modules/services/misc/redmine.nix
-@@ -44,7 +44,7 @@ let
- 
-     require '${cfg.stateDir}/config/environment'
-     Redmine::Utils::relative_url_root = '${cfg.prefix}'
--    ${optionalString (!cfg.serverAccessLog) ''
-+    ${optionalString (cfg.server == "webrick" && !cfg.serverAccessLog) ''
-       WEBrick::Config::HTTP[:AccessLog] = [ ]
-     ''}
-     map '${cfg.prefix}' do
-@@ -98,6 +98,12 @@ in
-         description = "Group under which Redmine is ran.";
-       };
- 
-+      server = mkOption {
-+        type = types.enum [ "webrick" "puma" ];
-+        default = "webrick";
-+        description = "Ruby HTTP server which runs Redmine.";
-+      };
-+
-       listen = {
-         address = mkOption {
-           type = types.str;
-@@ -401,9 +407,15 @@ in
-         SyslogIdentifier = "redmine";
-         TimeoutSec = "300";
-         WorkingDirectory = "${cfg.package}/share/redmine";
-+      } // optionalAttrs (cfg.server == "webrick") {
-         ExecStart="${bundle} exec rails server webrick -e production"
-                   + " -b '${cfg.listen.address}' -p ${toString cfg.listen.port}"
-                   + " -c '${configRu}' -P '${cfg.stateDir}/redmine.pid'";
-+      } // optionalAttrs (cfg.server == "puma") {
-+        ExecStart="${bundle} exec puma -e production"
-+                  + " -b 'tcp://${cfg.listen.address}:${toString cfg.listen.port}'"
-+                  + (optionalString cfg.serverAccessLog " -v")
-+                  + " '${configRu}'";
-       };
- 
-     };
+Fixes #84976.
+
+This is a workaround for #85000.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85004
+base-commit: 5c72e8416984879bd7bd884a392b7c915c28171a
