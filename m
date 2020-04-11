@@ -1,35 +1,52 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liblinphone: fix missing vcard_grammar
-Date: Sat, 11 Apr 2020 12:33:27 +0000
-Message-ID: <84991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liblinphone: fix missing vcard_grammar
+Date: Sat, 11 Apr 2020 12:33:28 +0000
+Message-ID: <84991.patch.93ea5b0d0d46@nixpkgs.nixlore.dev>
+In-Reply-To: <84991@nixpkgs.nixlore.dev>
+References: <84991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84991/commits/93ea5b0d0d466c300f8cc55c90f4c682a6d148e9
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #84488
-
-@tohl Could you test this? FYI too, @7c6f434c.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84991
-base-commit: 43020a86926e76165ccc6469eabf3a98583db83d
+ .../networking/instant-messengers/linphone/default.nix   | 1 -
+ pkgs/development/libraries/liblinphone/default.nix       | 9 +++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/default.nix b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+index b1927395a570..bedaee33af15 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/default.nix
+@@ -223,7 +223,6 @@ mkDerivation rec {
+     cp linphone.desktop $out/share/applications/
+     cp -r ../assets/icons $out/share/
+     mkdir -p $out/share/belr/grammars
+-    ln -s ${belcard}/share/belr/grammars/* $out/share/belr/grammars/
+     ln -s ${liblinphone}/share/belr/grammars/* $out/share/belr/grammars/
+     mkdir -p $out/share/linphone
+     ln -s ${liblinphone}/share/linphone/* $out/share/linphone/
+diff --git a/pkgs/development/libraries/liblinphone/default.nix b/pkgs/development/libraries/liblinphone/default.nix
+index c6628e9043cd..a0ee8fe00539 100644
+--- a/pkgs/development/libraries/liblinphone/default.nix
++++ b/pkgs/development/libraries/liblinphone/default.nix
+@@ -140,6 +140,15 @@ stdenv.mkDerivation rec {
+     pkgconfig
+   ];
+ 
++  # Some grammar files needed to be copied too from some dependencies. I suppose
++  # if one define a dependency in such a way that its share directory is found,
++  # then this copying would be unnecessary. Instead of actually copying these
++  # files, create a symlink.
++  postInstall = ''
++    mkdir -p $out/share/belr/grammars
++    ln -s ${belcard}/share/belr/grammars/* $out/share/belr/grammars/
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://www.linphone.org/technical-corner/liblinphone";
+     description = "Library for SIP calls and instant messaging";
