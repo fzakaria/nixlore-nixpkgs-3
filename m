@@ -1,95 +1,56 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixosTests.rasdaemon: init module test
-Date: Sat, 11 Apr 2020 22:55:02 +0000
-Message-ID: <85039.patch.4392ff76c7ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] linuxPackages.vm-tools: init
+Date: Sat, 11 Apr 2020 22:55:03 +0000
+Message-ID: <85039.patch.8463ac9bec0b@nixpkgs.nixlore.dev>
 In-Reply-To: <85039@nixpkgs.nixlore.dev>
 References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039/commits/4392ff76c7ad13d2d7730f86322583e01aae7a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039/commits/8463ac9bec0b51b024a5c663222e8285302aa8a0
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and passthru test in the package
+needed for mce-test
 ---
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/rasdaemon.nix                    | 34 ++++++++++++++++++++
- pkgs/os-specific/linux/rasdaemon/default.nix |  3 ++
- 3 files changed, 38 insertions(+)
- create mode 100644 nixos/tests/rasdaemon.nix
+ pkgs/os-specific/linux/vm-tools/default.nix | 16 ++++++++++++++++
+ pkgs/top-level/linux-kernels.nix            |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/vm-tools/default.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 63c307c09833..2464ab850015 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -388,6 +388,7 @@ in
-   rabbitmq = handleTest ./rabbitmq.nix {};
-   radarr = handleTest ./radarr.nix {};
-   radicale = handleTest ./radicale.nix {};
-+  rasdaemon = handleTest ./rasdaemon.nix {};
-   redis = handleTest ./redis.nix {};
-   redmine = handleTest ./redmine.nix {};
-   restartByActivationScript = handleTest ./restart-by-activation-script.nix {};
-diff --git a/nixos/tests/rasdaemon.nix b/nixos/tests/rasdaemon.nix
+diff --git a/pkgs/os-specific/linux/vm-tools/default.nix b/pkgs/os-specific/linux/vm-tools/default.nix
 new file mode 100644
-index 000000000000..e4bd8d96a8d5
+index 000000000000..c5981bfc2713
 --- /dev/null
-+++ b/nixos/tests/rasdaemon.nix
-@@ -0,0 +1,34 @@
-+import ./make-test-python.nix ({ pkgs, ... } : {
-+  name = "rasdaemon";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ evils ];
++++ b/pkgs/os-specific/linux/vm-tools/default.nix
+@@ -0,0 +1,16 @@
++{ lib, stdenv, linux }:
++
++stdenv.mkDerivation {
++  pname = "vm-tools";
++  inherit (linux) version src;
++
++  makeFlags = [ "sbindir=${placeholder "out"}/bin" ];
++
++  preConfigure = "cd tools/vm";
++
++  meta = with lib; {
++    inherit (linux.meta) license platforms;
++    description = "Set of virtual memory tools";
++    maintainers = [ maintainers.evils ];
 +  };
-+
-+  machine = { pkgs, ... }: {
-+    imports = [ ../modules/profiles/minimal.nix ];
-+    hardware.rasdaemon = {
-+      enable = true;
-+      # should be enabled by default, just making sure
-+      record = true;
-+      # nonsense label
-+      labels = ''
-+        vendor: none
-+          product: none
-+          model: none
-+            DIMM_0: 0.0.0;
-+      '';
-+    };
-+  };
-+
-+  testScript =
-+    ''
-+      start_all()
-+      machine.wait_for_unit("multi-user.target")
-+      # confirm rasdaemon is running and has a valid database
-+      # some disk errors detected in qemu for some reason ¯\_(ツ)_/¯
-+      machine.succeed("ras-mc-ctl --errors | tee /dev/stderr | grep -q 'No .* errors.'")
-+      # confirm the supplied labels text made it into the system
-+      machine.succeed("grep -q 'vendor: none' /etc/ras/dimm_labels.d/labels >&2")
-+      machine.shutdown()
-+    '';
-+})
-diff --git a/pkgs/os-specific/linux/rasdaemon/default.nix b/pkgs/os-specific/linux/rasdaemon/default.nix
-index cb6522d10a3c..22ca59bff536 100644
---- a/pkgs/os-specific/linux/rasdaemon/default.nix
-+++ b/pkgs/os-specific/linux/rasdaemon/default.nix
-@@ -2,6 +2,7 @@
- , autoreconfHook
- , glibcLocales, kmod, coreutils, perl
- , dmidecode, hwdata, sqlite
-+, nixosTests
- }:
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 4220d57aee1d..c5bda0b37142 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -432,6 +432,8 @@ in {
+       virtualbox = pkgs.virtualboxHardened;
+     };
  
- stdenv.mkDerivation rec {
-@@ -88,6 +89,8 @@ stdenv.mkDerivation rec {
-       --replace 'find_prog ("dmidecode")' '"${dmidecode}/bin/dmidecode"'
-   '';
- 
-+  passthru.tests = nixosTests.rasdaemon;
++    vm-tools = callPackage ../os-specific/linux/vm-tools { };
 +
-   meta = with lib; {
-     description = ''
-       A Reliability, Availability and Serviceability (RAS) logging tool using EDAC kernel tracing events
+     wireguard = if lib.versionOlder kernel.version "5.6" then callPackage ../os-specific/linux/wireguard { } else null;
+ 
+     x86_energy_perf_policy = callPackage ../os-specific/linux/x86_energy_perf_policy { };
