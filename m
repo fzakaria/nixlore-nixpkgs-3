@@ -1,85 +1,73 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.sqlalchemy-continuum: init a 1.3.9
-Date: Sat, 11 Apr 2020 19:46:47 +0000
-Message-ID: <85023.patch.ed5b736ace77@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.ihatemoney: 4.1.3 -> 4.2
+Date: Sat, 11 Apr 2020 19:46:48 +0000
+Message-ID: <85023.patch.2720b53385ce@nixpkgs.nixlore.dev>
 In-Reply-To: <85023@nixpkgs.nixlore.dev>
 References: <85023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023/commits/ed5b736ace77c0850b6a8ff0e27793423cf352f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023/commits/2720b53385ce0dc2b8a09536606d6f1f18d51c77
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sqlalchemy-continuum/default.nix          | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy-continuum/default.nix
+ .../python-modules/ihatemoney/default.nix           | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-continuum/default.nix b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-new file mode 100644
-index 000000000000..fb854c1809d4
---- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-continuum/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, lib
-+, fetchPypi
-+, buildPythonPackage
-+, flask
-+, flask_login
-+, flask_sqlalchemy
-+, flexmock
-+, pytestCheckHook
-+, sqlalchemy
-+, sqlalchemy-utils
-+, sqlalchemy-i18n
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "SQLAlchemy-Continuum";
-+  version = "1.3.9";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0b7q0rqy5q7m9yw7yl7jzrk8p1jh1hqmqvzf45rwmwxs724kfkjg";
-+  };
-+
-+  propagatedBuildInputs = [
-+    sqlalchemy
-+    sqlalchemy-utils
-+  ];
-+
-+  # indicate tests that we don't have a database server at hand
-+  DB = "sqlite";
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    sqlalchemy-i18n
-+    flask
-+    flask_login
-+    flask_sqlalchemy
-+    flexmock
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/kvesteri/sqlalchemy-continuum/";
-+    description = "Versioning and auditing extension for SQLAlchemy";
-+    license = licenses.bsd3;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b49e675182c4..7621a5b88426 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6004,6 +6004,8 @@ in {
+diff --git a/pkgs/development/python-modules/ihatemoney/default.nix b/pkgs/development/python-modules/ihatemoney/default.nix
+index 18da46d45e23..31640ec147e7 100644
+--- a/pkgs/development/python-modules/ihatemoney/default.nix
++++ b/pkgs/development/python-modules/ihatemoney/default.nix
+@@ -15,6 +15,7 @@
+ , flask_script
+ , flask_sqlalchemy
+ , flask_wtf
++, debts
+ , idna
+ , itsdangerous
+ , jinja2
+@@ -25,6 +26,7 @@
+ , pytz
+ , six
+ , sqlalchemy
++, sqlalchemy-continuum
+ , werkzeug
+ , wtforms
+ , psycopg2 # optional, for postgresql support
+@@ -33,15 +35,20 @@
  
-   sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
+ buildPythonPackage rec {
+   pname = "ihatemoney";
+-  version = "4.1.3";
++  version = "4.2";
  
-+  sqlalchemy-continuum = callPackage ../development/python-modules/sqlalchemy-continuum { };
+   src = fetchFromGitHub {
+     owner = "spiral-project";
+     repo = pname;
+     rev = version;
+-    sha256 = "02mxhf41c95gfp2wi74li2xli7sblm075w5z5ywkrh0pc1v02mgp";
++    sha256 = "0d4vc6m0jkwlz9ly0hcjghccydvqbldh2jb8yzf94jrgkd5fd7k1";
+   };
+ 
++  patchPhase = ''
++    # remove draconian pinning
++    sed -i 's/==.*$//' setup.cfg
++  '';
 +
-   sqlalchemy-i18n = callPackage ../development/python-modules/sqlalchemy-i18n { };
+   propagatedBuildInputs = [
+     alembic
+     aniso8601
+@@ -68,9 +75,11 @@ buildPythonPackage rec {
+     pytz
+     six
+     sqlalchemy
++    sqlalchemy-continuum
+     werkzeug
+     wtforms
+     psycopg2
++    debts
+   ];
  
-   sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
+   checkInputs = [
