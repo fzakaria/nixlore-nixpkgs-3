@@ -1,33 +1,44 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spring: 104.0.1-1477-g8ecf38a -> 104.0.1-1480-gc9377ac
-Date: Sat, 11 Apr 2020 12:30:17 +0000
-Message-ID: <84990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spring: 104.0.1-1477-g8ecf38a -> 104.0.1-1480-gc9377ac
+Date: Sat, 11 Apr 2020 12:30:18 +0000
+Message-ID: <84990.patch.bd20b4d4c782@nixpkgs.nixlore.dev>
+In-Reply-To: <84990@nixpkgs.nixlore.dev>
+References: <84990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84990/commits/bd20b4d4c782c14fcf37170a4dd27057ec76b471
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump, adding myself as maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/84990
-base-commit: 43020a86926e76165ccc6469eabf3a98583db83d
+ pkgs/games/spring/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/spring/default.nix b/pkgs/games/spring/default.nix
+index ae09cdf639b6..93464cf17e85 100644
+--- a/pkgs/games/spring/default.nix
++++ b/pkgs/games/spring/default.nix
+@@ -8,17 +8,17 @@
+ stdenv.mkDerivation rec {
+   pname = "spring";
+   version = "104.0.1-${buildId}-g${shortRev}";
+-  # usually the latest in https://github.com/spring/spring/commits/maintenance 
+-  rev = "8ecf38a784ed3c4e3d67bc8d59839a77e0f0b83e";
++  # usually the latest in https://github.com/spring/spring/commits/maintenance
++  rev = "c9377ac3d5779eca811080e1c98a3ac668a22b18";
+   shortRev = builtins.substring 0 7 rev;
+-  buildId = "1477";
++  buildId = "1480";
+ 
+   # taken from https://github.com/spring/spring/commits/maintenance
+   src = fetchFromGitHub {
+     owner = "spring";
+     repo = "spring";
+     inherit rev;
+-    sha256 = "0iai1wnd7msabgw2979cp2k54sgcfvidfmymhnck31jwbfa6y021";
++    sha256 = "0iha1bnb72hqijm41jppipqgghh15cw3rbyyzfal1b516431848p";
+     fetchSubmodules = true;
+   };
+ 
