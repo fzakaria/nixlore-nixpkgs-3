@@ -1,15 +1,15 @@
-From: "ngerstle" <ngerstle@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: unable to build k3s
-Date: Sat, 11 Apr 2020 17:12:07 +0000
-Message-ID: <85010.c612467897@nixpkgs.nixlore.dev>
-In-Reply-To: <85010@nixpkgs.nixlore.dev>
-References: <85010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftp: 4.10.1 -> 4.10.2
+Date: Sat, 11 Apr 2020 17:22:02 +0000
+Message-ID: <84998.merged.1586625722@nixpkgs.nixlore.dev>
+In-Reply-To: <84998@nixpkgs.nixlore.dev>
+References: <84998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85010#issuecomment-612467897
-X-GitHub-Login: ngerstle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84998
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @euank - any thoughts?
+Merged into master as 479a9b3c07449dab268915d02b77490b65492ab4.
