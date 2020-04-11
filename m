@@ -1,29 +1,50 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How can I undefine a systemd option
-Date: Sat, 11 Apr 2020 13:07:01 +0000
-Message-ID: <84955.c612417331@nixpkgs.nixlore.dev>
-In-Reply-To: <84955@nixpkgs.nixlore.dev>
-References: <84955@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild: stack overflow without trace
+Date: Sat, 11 Apr 2020 13:11:08 +0000
+Message-ID: <84995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84955#issuecomment-612417331
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84995
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I don't quite understand how that works: How would we use that to allow a user to get rid of e.g.
+**Describe the bug**
+
+My nixos-rebuild is failing and I don't know how to debug it because trace is empty.
+
+EDIT: There's something wrong in nixos-unstable. I get this error with nixos-unstable (commit `9b0d2f3fd15`) but not with a few weeks older commit `3320a06049f`.
+
+How can I debug this without trace?
+
+**To Reproduce**
 
 ```
-systemd.nginx.serviceConfig.StartLimitInterval = "1min";
+$ sudo nixos-rebuild test --show-trace
+building Nix...
+building the system configuration...
+error: stack overflow (possible infinite recursion)
 ```
 
-defined in nginx, so that systemd's default `StartLimitInterval` is used instead of what's defined in the NixOS nginx module?
+**Expected behavior**
 
-Setting that to the empty string gets you a read `Failed to parse sec value, ignoring:` message in `journalctl`.
+Successful rebuild or some informative trace.
 
-> We can't really "make fields disappear" if we ship a upstream unit and just add overrides on top.
+**Additional context**
+Add any other context about the problem here.
 
-That's right, but I'm mainly concerned about overriding things defined in NixOS `systemd.services.*` module units, not upstream-shipped ones.
+**Metadata**
 
-In derivations, setting e.g. `configureFlags` to `null` makes that entire environment variable disappear from the builder environment; it seems to me the same approach could be used here.
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.28, NixOS, 20.09.git.3320a06049fM (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/84995
