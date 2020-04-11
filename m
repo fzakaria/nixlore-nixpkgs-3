@@ -1,31 +1,32 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rtkit: 0.11 -> 0.13
-Date: Sat, 11 Apr 2020 21:11:51 +0000
-Message-ID: <85030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rtkit: cleanup
+Date: Sat, 11 Apr 2020 21:11:52 +0000
+Message-ID: <85030.patch.363004c7eb20@nixpkgs.nixlore.dev>
+In-Reply-To: <85030@nixpkgs.nixlore.dev>
+References: <85030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85030/commits/363004c7eb201d969041b559737ccfe13fdd275a
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85030
-base-commit: 2b72dc170fecd9988fd889e313a8c4102f9b4695
+ pkgs/os-specific/linux/rtkit/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/rtkit/default.nix b/pkgs/os-specific/linux/rtkit/default.nix
+index 1b1e99e752ba..ef38eac8af98 100644
+--- a/pkgs/os-specific/linux/rtkit/default.nix
++++ b/pkgs/os-specific/linux/rtkit/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchurl, fetchpatch, pkgconfig, dbus, libcap }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "rtkit-0.11";
++  pname = "rtkit";
++  version = "0.11";
+ 
+   src = fetchurl {
+     url = "http://0pointer.de/public/${name}.tar.xz";
