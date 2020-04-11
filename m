@@ -1,37 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linphone broken
-Date: Sat, 11 Apr 2020 10:58:01 +0000
-Message-ID: <84488.c612393167@nixpkgs.nixlore.dev>
-In-Reply-To: <84488@nixpkgs.nixlore.dev>
-References: <84488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
+Date: Sat, 11 Apr 2020 11:01:05 +0000
+Message-ID: <84139.c612393661@nixpkgs.nixlore.dev>
+In-Reply-To: <84139@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84488#issuecomment-612393167
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#issuecomment-612393661
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Michael Raskin <notifications@github.com> writes:
-> Well, `liblinphone` package does seem to carry some executables. Maybe
-> one of these?
+I'm also much in favour of improving/merging the existing module.
 
-you are right, how did you find it?
+@misuzu `workDir` would still work in combination with `DynamicUser=true`, as long as it's inside `/var/lib/gitlab-runner` (which is the default).
 
-neither nix search nor grep nixpkgs does find it
-
-$ nix search linphone
-* nixpkgs.bctoolbox (bctoolbox-0.6.0)
-  Utilities library for Linphone
-* nixpkgs.linphone (linphone)
-  Open Source video SIP softphone
-
-$ nix build -f channel:nixos-unstable liblinphone
-
-$ result/bin/linphonec
-2020-04-11 12:49:28:549 belr-error-Could not load grammar vcard_grammar because the file could n
-ot be located.
-2020-04-11 12:49:28:549 bctbx-fatal-Unable to load VCARD grammar.
-Aborted (core dumped)
-
-it crashes both with or without X
+I'd prefer to restrict the runner to this location over introducing all sort of system-wide requirements.
+We could add an assertion asking the user to move things before switching if `workDir` doesn't currently point into a subdirectory of `/var/lib/gitlab-runner`.
