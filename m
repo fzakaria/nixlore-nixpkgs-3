@@ -1,17 +1,15 @@
-From: "dirkhh" <dirkhh@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subsurface: 4.8.2 -> 4.9.3
-Date: Sat, 11 Apr 2020 00:21:25 +0000
-Message-ID: <84822.c612277657@nixpkgs.nixlore.dev>
-In-Reply-To: <84822@nixpkgs.nixlore.dev>
-References: <84822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.retworkx: init at 0.3.3
+Date: Sat, 11 Apr 2020 00:31:58 +0000
+Message-ID: <84945.closed.1586565118@nixpkgs.nixlore.dev>
+In-Reply-To: <84945@nixpkgs.nixlore.dev>
+References: <84945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84822#issuecomment-612277657
-X-GitHub-Login: dirkhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84945
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd like to postpone this until [Subsurface-divelog/subsurface#2737](https://github.com/Subsurface-divelog/subsurface/pull/2737) has been merged, and maybe a release has been done.
-
-I just merged the PR, but a release isn't immediately forthcoming. I want us to finish some cylinder undo code before creating a 4.10 release... and then there's updates to the user manual, endless testing, etc... so this is several weeks away at best.
+Closed without merging.
