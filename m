@@ -1,34 +1,33 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dell-command-configure: init at 4.2.0 with module
-Date: Sun, 12 Apr 2020 15:26:52 +0000
-Message-ID: <84926.rc407213733@nixpkgs.nixlore.dev>
-In-Reply-To: <84926.rc407204449@nixpkgs.nixlore.dev>
-References: <84926@nixpkgs.nixlore.dev> <84926.rc407204449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pico-8: init at 0.1.12c
+Date: Sun, 12 Apr 2020 15:44:39 +0000
+Message-ID: <84999.r391869989@nixpkgs.nixlore.dev>
+In-Reply-To: <84999@nixpkgs.nixlore.dev>
+References: <84999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84926#discussion_r407213733
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84999#pullrequestreview-391869989
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/dell-command-configure.nix b/nixos/modules/hardware/dell-command-configure.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf config.hardware.dellCommandConfigure.enable {
-> +    environment.systemPackages = [ pkgs.dell-command-configure ];
-> +
-> +    system.activationScripts.dellCommandConfigure =
-> +      ''
+Approved.
 
-Managing directories with a oneshot systemd unit felt weird, but so did the solution I went for. I guess I would end up here with something like?
+Excited to not have to `steam-run` this any more :D
 ```
-ExecStartPre = "mkdir -p /opt/dell/srvadmin/etc";
-ExecStart = "ln -fs ${configFile} /opt/dell/srvadmin/etc/omreg.cfg";
-LogsDirectory = "openmanage";
-StateDirectory = "openmanage";
+[nixpkgs(master)] $ cd ~/Downloads                                                                                                                                                                                                      
+[Downloads] $ nix-prefetch-url file://$PWD/pico-8_0.1.12c_amd64.zip                                                                                                                                                                     
+[8.1 MiB DL]                                                                                                                                                                                                                            
+path is '/nix/store/v4f4f6fz30czl1p83gjbs2b5j96sq0jg-pico-8_0.1.12c_amd64.zip'                                                                                                                                                          
 ```
-And remove the configuration options? Though I am unclear on how the symlink and directory would be cleaned up in this case.
+Result of `nixpkgs-review pr 84999` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- pico-8
+
+Screenshot of game running in a `nix-shell`:
+
+![image](https://user-images.githubusercontent.com/1330683/79073116-04511880-7ce5-11ea-8b6f-61b249baf347.png)
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
