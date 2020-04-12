@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "s1341" <s1341@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.30 libraries link to glibc-2.27
-Date: Sat, 11 Apr 2020 23:56:51 +0000
-Message-ID: <84043.c612538460@nixpkgs.nixlore.dev>
-In-Reply-To: <84043@nixpkgs.nixlore.dev>
-References: <84043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zplug: init at 2.4.2
+Date: Sun, 12 Apr 2020 07:20:49 +0000
+Message-ID: <83856.c612575329@nixpkgs.nixlore.dev>
+In-Reply-To: <83856@nixpkgs.nixlore.dev>
+References: <83856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-612538460
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83856#issuecomment-612575329
+X-GitHub-Login: s1341
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/glibc-problem-with-nixos-rebuild-when-switching-to-nixos-unstable-from-nixos-19-09/6664/1
+thanks @rycee!
