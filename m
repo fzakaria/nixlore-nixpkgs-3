@@ -1,31 +1,46 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] victoriametrics: 1.34.5 -> 1.34.7
-Date: Sun, 12 Apr 2020 23:51:57 +0000
-Message-ID: <85109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] victoriametrics: 1.34.5 -> 1.34.7
+Date: Sun, 12 Apr 2020 23:51:58 +0000
+Message-ID: <85109.patch.a94fedc20daf@nixpkgs.nixlore.dev>
+In-Reply-To: <85109@nixpkgs.nixlore.dev>
+References: <85109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85109/commits/a94fedc20dafb5f463608b6807f16fb9193916ca
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85109
-base-commit: b7aeeacdc372170b59d332a3d2c7f32dbac4e905
+ pkgs/servers/nosql/victoriametrics/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
+index 75d309fe9099..eb956b130edf 100644
+--- a/pkgs/servers/nosql/victoriametrics/default.nix
++++ b/pkgs/servers/nosql/victoriametrics/default.nix
+@@ -1,17 +1,18 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoPackage, fetchFromGitHub }:
+ 
+-buildGoModule rec {
++buildGoPackage rec {
+   pname = "VictoriaMetrics";
+-  version = "1.34.5";
++  version = "1.34.7";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0isifyvbrv0f6l32dycka67cpnizwh2c9ns2q8pz6r2myzbdsf3s";
++    sha256 = "0k4l3nq1d6f5qjx8svgga0ygv9mmhykvs3n3xr824ih6d0vrkzbg";
+   };
+ 
+-  modSha256 = "0fr5yah4qicqjfgina1ghflaz8dlzsqk3rrpsvg5l68jb6l7nxkb";
++  goPackagePath = "github.com/VictoriaMetrics/VictoriaMetrics";
++
+   meta = with lib; {
+     homepage = "https://victoriametrics.com/";
+     description = "fast, cost-effective and scalable time series database, long-term remote storage for Prometheus";
