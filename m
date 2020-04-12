@@ -1,22 +1,29 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium-vaapi: init
-Date: Sun, 12 Apr 2020 13:43:26 +0000
-Message-ID: <85076.rc407200208@nixpkgs.nixlore.dev>
-In-Reply-To: <85076.rc407199741@nixpkgs.nixlore.dev>
-References: <85076@nixpkgs.nixlore.dev> <85076.rc407199741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cue: 0.1.0 -> 0.1.1
+Date: Sun, 12 Apr 2020 13:43:45 +0000
+Message-ID: <85078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407200208
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85078
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5711,7 +5711,7 @@ in
->    padthv1 = libsForQt5.callPackage ../applications/audio/padthv1 { };
->  
->    page = callPackage ../tools/misc/page { };
-> -
+###### Things done
 
-No, it's fine. Trailings spaces shouldn't have been there in the first place
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85078
+base-commit: 681db603640dac395b0f76eb666f39019457131b
