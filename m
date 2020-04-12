@@ -1,17 +1,15 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 1password: 0.7.0 -> 0.9.4
-Date: Sun, 12 Apr 2020 15:15:08 +0000
-Message-ID: <85077.r391867354@nixpkgs.nixlore.dev>
+Date: Sun, 12 Apr 2020 15:15:12 +0000
+Message-ID: <85077.merged.1586704512@nixpkgs.nixlore.dev>
 In-Reply-To: <85077@nixpkgs.nixlore.dev>
 References: <85077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85077#pullrequestreview-391867354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85077
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+Merged into master as d4dea954c8e8940efc17e26705fcdbaf6fc8b37d.
