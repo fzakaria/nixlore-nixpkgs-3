@@ -1,22 +1,15 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission-remote-gtk missing icons
-Date: Sun, 12 Apr 2020 08:27:01 +0000
-Message-ID: <84983.c612581518@nixpkgs.nixlore.dev>
-In-Reply-To: <84983@nixpkgs.nixlore.dev>
-References: <84983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 3.0.3 -> 3.1.1
+Date: Sun, 12 Apr 2020 08:39:55 +0000
+Message-ID: <84942.merged.1586680795@nixpkgs.nixlore.dev>
+In-Reply-To: <84942@nixpkgs.nixlore.dev>
+References: <84942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84983#issuecomment-612581518
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84942
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you should have `gnome3.adwaita-icon-theme` installed as well
-
-I've just gone and done this and it seems to both show icons now and remove the error output when launching from a terminal! I suppose then as you said this should just be handled automatically somehow.
-
-![2020-04-12-032509_grim](https://user-images.githubusercontent.com/3146494/79064299-5f472900-7c6d-11ea-9e8f-20378c004308.png)
-![2020-04-12-032513_grim](https://user-images.githubusercontent.com/3146494/79064302-61a98300-7c6d-11ea-83be-4d20087271c5.png)
-
-Thank you for the help. I'll leave this open so the bug can be treated as these icons not being pulled in for me and then you can close it at your leisure.
+Merged into master as bba28099b26807a57783d94ba12bf2463b7355c6.
