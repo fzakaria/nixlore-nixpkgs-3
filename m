@@ -1,47 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "nschoe" <nschoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-md2man: 1.0.6 -> 2.0.0
-Date: Sun, 12 Apr 2020 07:31:05 +0000
-Message-ID: <85054.patch.665369a20585@nixpkgs.nixlore.dev>
-In-Reply-To: <85054@nixpkgs.nixlore.dev>
-References: <85054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] st: copy config file in 'prePatch' instead of 'preBuild'
+Date: Sun, 12 Apr 2020 07:32:53 +0000
+Message-ID: <85055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85054/commits/665369a20585b6b39a5a3070aaf2a8cabe3bbde5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85055
+X-GitHub-Login: nschoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/md2man/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+The patch phase runs after the build phase. Which means than when
+using an override to override both `conf` and `patches` to provide
+a custom config file and apply some patches, it doesn't work:
+- first the patches applied (optionally changing `config.def.h`)
+- then `preBuild` is run which overrides `config.def.h` with the user
+supplied one (effectively cancelling previously applied patches)
 
-diff --git a/pkgs/development/tools/misc/md2man/default.nix b/pkgs/development/tools/misc/md2man/default.nix
-index eaff8e1f88ae..7db3c902c7cf 100644
---- a/pkgs/development/tools/misc/md2man/default.nix
-+++ b/pkgs/development/tools/misc/md2man/default.nix
-@@ -1,10 +1,8 @@
- { lib, buildGoPackage, fetchFromGitHub }:
- 
--with lib;
--
- buildGoPackage rec {
-   pname = "go-md2man";
--  version = "1.0.6";
-+  version = "2.0.0";
- 
-   goPackagePath = "github.com/cpuguy83/go-md2man";
- 
-@@ -12,10 +10,10 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "cpuguy83";
-     repo = "go-md2man";
--    sha256 = "1rm3zjrmfpzy0l3qp02xmd5pqzl77pdql9pbxhl0k1qw2vfzrjv6";
-+    sha256 = "0r1f7v475dxxgzqci1mxfliwadcrk86ippflx9n411325l4g3ghv";
-   };
- 
--  meta = {
-+  meta = with lib; {
-     description = "Go tool to convert markdown to man pages";
-     license = licenses.mit;
-     homepage = "https://github.com/cpuguy83/go-md2man";
+By copying the config file in the `prePatch` phase instead, changes
+are kept and applied in order.
+
+This is my first ever contribution to nixpkgs, so I hope I'm not mistaken.
+
+cc @andsild
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85055
+base-commit: 29eddfc36d720dcc4822581175217543b387b1e8
