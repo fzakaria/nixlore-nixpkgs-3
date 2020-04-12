@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Document breaking change to Haskell dev shells
-Date: Sun, 12 Apr 2020 16:37:35 +0000
-Message-ID: <85085.c612642735@nixpkgs.nixlore.dev>
-In-Reply-To: <85085@nixpkgs.nixlore.dev>
-References: <85085@nixpkgs.nixlore.dev>
+Subject: iosevka: needs update from 2.3.3 to 3.0.0-rc.6
+Date: Sun, 12 Apr 2020 16:50:40 +0000
+Message-ID: <85088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85085#issuecomment-612642735
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85088
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## Issue description
+2.3.3 is getting old.
+Updating Iosevka-bin is easy, but I have no idea how to update Iosevka with all the Node packages.
 
-https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/6495/26
+@cstrahan @jfrankenau @ttuegel @babariviere @rileyinman Could someone do it ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85088
