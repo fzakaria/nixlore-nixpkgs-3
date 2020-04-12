@@ -1,15 +1,18 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shellcheck: don't build locally
-Date: Sun, 12 Apr 2020 02:22:26 +0000
-Message-ID: <85041.merged.1586658146@nixpkgs.nixlore.dev>
-In-Reply-To: <85041@nixpkgs.nixlore.dev>
-References: <85041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtkit: 0.11 -> 0.13
+Date: Sun, 12 Apr 2020 02:26:50 +0000
+Message-ID: <85030.c612552471@nixpkgs.nixlore.dev>
+In-Reply-To: <85030@nixpkgs.nixlore.dev>
+References: <85030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85041
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85030#issuecomment-612552471
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10fd09459aeaac0e633e1fd8469666becef79362.
+Result of `nixpkgs-review pr 85030` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- rtkit
