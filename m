@@ -1,70 +1,32 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't install python with nixpkgs.python37Packages.tensorflow-bin_2
-Date: Sun, 12 Apr 2020 17:27:29 +0000
-Message-ID: <85090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deezloader-remix: init at 4.3.0
+Date: Sun, 12 Apr 2020 17:36:25 +0000
+Message-ID: <85091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85090
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85091
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Trying to build a shell with python 3.7 and tensorflow, yields the following build error:
-```
-ERROR: Could not find a version that satisfies the requirement tensorboard<2.2.0,>=2.1.0 (from tensorflow-cpu==2.1.0) (from versions: none)
-ERROR: No matching distribution found for tensorboard<2.2.0,>=2.1.0 (from tensorflow-cpu==2.1.0)
-```
-This is similar to #73703, although this issue is for the old tensorflow 1.15.0 version.
+###### Motivation for this change
+Make Deezloader Remix available.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use the following `shell.nix` file:
-```nix
-{ pkgs ? import <nixpkgs-unstable> {} }:
+###### Things done
 
-let
-  customPython = (pkgs.python37.withPackages (ps: with ps; [
-    tensorflow-bin_2 #  tensorflow-tensorboard_2
-    matplotlib jupyter_core notebook pip numpy
-    autologging
-  ])).override (args: { ignoreCollisions = true; });
-in
-  pkgs.mkShell {
-    name = "Tensorflow_Environment";
-    buildInputs = [ customPython ];
-  }
-```
-2. Run `nix-shell shell.nix`
-
-**Expected behavior**
-Tensorflow 2.1.0 is installed correctly.
-
-**Screenshots**
-n / a
-
-**Additional context**
-n / a
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.5.13, NixOS, 19.09.2370.e10c65cdb35 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(da): `"nixpkgs-unstable-20.09pre219796.f601ab37c2f"`
- - channels(root): `"nixos-19.09.2370.e10c65cdb35, nixos-unstable-20.09pre218613.ae6bdcc5358, nixpkgs-20.09pre218717.05f0934825c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - python37Packages.tensorflow-bin_2
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85090
+GitHub: https://github.com/NixOS/nixpkgs/pull/85091
+base-commit: 7f7e55ff5d7881a9f3e70a538dc9e10dca0c1099
