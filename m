@@ -1,17 +1,34 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i2pd: 2.30.0 -> 2.31.0
-Date: Sun, 12 Apr 2020 00:40:17 +0000
-Message-ID: <85036.c612544191@nixpkgs.nixlore.dev>
-In-Reply-To: <85036@nixpkgs.nixlore.dev>
-References: <85036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shellcheck: don't build locally
+Date: Sun, 12 Apr 2020 00:44:00 +0000
+Message-ID: <85041.c612544480@nixpkgs.nixlore.dev>
+In-Reply-To: <85041@nixpkgs.nixlore.dev>
+References: <85041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85036#issuecomment-612544191
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85041#issuecomment-612544480
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This worked for me.
-ports open, but I keep getting cancelled operations.
-So, bin seems to function. might be a program version issue or me.
+LGTM. 
+Would you mind adding the following?
+```diff
+--- i/pkgs/development/tools/shellcheck/default.nix
++++ w/pkgs/development/tools/shellcheck/default.nix
+@@ -16,13 +16,12 @@ let
+     in drv' // { meta = meta' // overrideFn meta'; };
+ 
+   bin = haskell.lib.justStaticExecutables haskellPackages.ShellCheck;
+-  src = haskellPackages.ShellCheck.src;
+ 
+   shellcheck = stdenv.mkDerivation {
+     pname = "shellcheck";
+     version = bin.version;
+ 
+-    inherit src;
++    inherit (haskellPackages.ShellCheck) meta src;
+ 
+     nativeBuildInputs = [ pandoc ];
+```
