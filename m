@@ -1,27 +1,19 @@
-From: "invokesus" <invokesus@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.PDL and dep
-Date: Sun, 12 Apr 2020 07:49:35 +0000
-Message-ID: <85013.rc407161481@nixpkgs.nixlore.dev>
-In-Reply-To: <85013.rc407131086@nixpkgs.nixlore.dev>
-References: <85013@nixpkgs.nixlore.dev> <85013.rc407131086@nixpkgs.nixlore.dev>
+Subject: Re: transmission-remote-gtk missing icons
+Date: Sun, 12 Apr 2020 07:52:25 +0000
+Message-ID: <84983.c612578230@nixpkgs.nixlore.dev>
+In-Reply-To: <84983@nixpkgs.nixlore.dev>
+References: <84983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013#discussion_r407161481
-X-GitHub-Login: invokesus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84983#issuecomment-612578230
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -14747,6 +14762,52 @@ let
-> [...]
-> +    buildInputs = [ DevelChecklib TestDeep TestException TestWarn ] ++
-> +                  (with pkgs; [ gsl freeglut xorg.libXmu xorg.libXi ]);
-> +
-> +    propagatedBuildInputs = [
-> +      AstroFITSHeader
-> +      ConvertUU
-> +      ExtUtilsF77
-> +      FileMap
+`HighContrast` icon theme comes from `gnome3.gnome-themes-extra` and it falls back to `Adwaita` for missing icons so you should have `gnome3.adwaita-icon-theme` installed as well (actually we should propagate it).
 
-np. Thanks for reviewing! 🙂
+Another thing that could be possibly causing this is missing librsvg gdk-pixbuf loader but `transmission-remote-gtk` does contain `wrapGAppsHook` which ensures the loader is present.
+
+Do you see any warnings when you run the program from console?
