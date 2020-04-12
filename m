@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Fri, 10 Apr 2020 21:52:25 +0000
-Message-ID: <80379.c612234083@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update pykms to 20190611, adapt pykms service
+Date: Sun, 12 Apr 2020 10:48:15 +0000
+Message-ID: <80363.c612596075@nixpkgs.nixlore.dev>
+In-Reply-To: <80363@nixpkgs.nixlore.dev>
+References: <80363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-612234083
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80363#issuecomment-612596075
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like something went wrong with the x86_64 llvm build: click on the propagated build failure in https://hydra.nixos.org/build/116359963, which actually links to a successful build? Does that mean the build was restarted?
+We don't usually cherry-pick module system deprecations into already released release branches, so I'm not sure if a4e1cd3059e654a5d807c15e63c5e3197b9d481f can be cherry-picked.
 
-Yes, I restarted it.
+Also, considering 20.03 being around the corner: Is this an issue in master and release-20.03 as well?
