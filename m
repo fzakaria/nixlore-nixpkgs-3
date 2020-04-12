@@ -1,25 +1,33 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: make autoLogin options independent of DM type
-Date: Sun, 12 Apr 2020 12:11:56 +0000
-Message-ID: <85065.c612605001@nixpkgs.nixlore.dev>
-In-Reply-To: <85065@nixpkgs.nixlore.dev>
-References: <85065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodiPlugins.vfs-sftp: 1.0.5 -> 1.0.6
+Date: Sun, 12 Apr 2020 12:21:07 +0000
+Message-ID: <85070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85065#issuecomment-612605001
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85070
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure about changing session options yet #81652 (comment)?
+###### Motivation for this change
 
-Right, I guess it depends somewhat on the semantics of `defaultSession`. We currently have this:
->           Graphical session to pre-select in the session chooser (only effective for GDM and LightDM).
->
->           On GDM, LightDM and SDDM, it will also be used as a session for auto-login.
+https://github.com/xbmc/vfs.sftp/releases/tag/1.0.6-Leia
 
-I think having the session bundled with the `autoLogin` makes the most sense UI wise. So one option would be to just add a `autoLogin.session` and make it take priority here:
-https://github.com/hedning/nixpkgs/blob/40197cd67c41a8ec6714004dd45db11521d2cb18/nixos/modules/services/x11/display-managers/default.nix#L258-L264
+###### Things done
 
-We could then make `defaultSession` either just do «Graphical session to pre-select in the session chooser (only effective for GDM and LightDM)», or leave it alone. Neither option is super, since the pre-selection thing only works in GDM and LightDM, and the auto-login stuff would be sorta superfluous.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85070
+base-commit: 99b5068c263b09e5c401e5d677ba57c470aec702
