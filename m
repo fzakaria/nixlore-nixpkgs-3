@@ -1,48 +1,31 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
-Date: Sun, 12 Apr 2020 23:26:40 +0000
-Message-ID: <85026.c612691653@nixpkgs.nixlore.dev>
-In-Reply-To: <85026@nixpkgs.nixlore.dev>
-References: <85026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/rasdaemon: init with 0.6.7
+Date: Sun, 12 Apr 2020 23:52:38 +0000
+Message-ID: <85039.c612694251@nixpkgs.nixlore.dev>
+In-Reply-To: <85039@nixpkgs.nixlore.dev>
+References: <85039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026#issuecomment-612691653
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85039#issuecomment-612694251
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries! It's tricky, but interesting :) With my latest push you should be able to override both packages and configuration flags, since I've made packages arguments of `generic`. It does a fair bit of restructuring, but I think it's for the better anyway. With it the following should work:
+> > determine what config options are needed
+> 
+> `CONFIG_EDAC_DEBUG` is needed for testing.
 
-```nix
-php.override {
-  version = "7.4.3";
-  sha256 = "wVF7pJV4+y3MZMc6Ptx21PxQfEp6xjmYFYTMfTtMbRQ=";
-  fpmSupport = false;
-  valgrind = valgrind-light;
-}
-```
+that's mostly a note to myself, the dependencies need some config too and i should summarize them for when i get around to writing the nixos test
 
-```nix
-(php.withExtensions (e: php.enabledExtensions ++ [ e.imagick ])).override {
-  fpmSupport = false;
-}
-```
+> > DIMM labels
+> 
+> The format is:
 
-I also reworked the way currently enabled extensions are handled - they're now an argument of the anonymous function fed to `withExtensions` / `buildEnv`, which means:
- - You always get the right version of the list of currently enabled extensions
- - It's less verbose, but (hopefully) easier to get right
- - Invocations chain
- - It works well with overridden PHP packages - you always get the correct versions of extensions
+I wasn't sure if the content at `/etc/ras/dimm_labels.d/` was indeed that of [their example labels](https://github.com/mchehab/rasdaemon/blob/master/labels/dell) or some generated output because the example ones don't get installed (at least on debian)
 
-As a contrived example of what's possible, you can add ImageMagick, then override the version and disable fpm, and lastly remove the `zip` extension like this:
+I'll probably link to the dell file and any user supplied entries in `/etc/ras/dimm_labels.d/`
+and to a `mainboard` definition in `/etc/ras/mainboard`, which unlike what the man page says, [seems to be located there](https://github.com/mchehab/rasdaemon/blob/master/util/ras-mc-ctl.in#L64)
+(everything related to `labels` and `mainboard` seems to be reused from `edac-utils`, hence the remnant `/etc/edac/` from `edac-ctl(8)`)
 
-```nix
-((php.withExtensions (enabled: all: enable ++ [ all.imagick ])).override {
-  version = "7.4.3";
-  sha256 = "wVF7pJV4+y3MZMc6Ptx21PxQfEp6xjmYFYTMfTtMbRQ=";
-  fpmSupport = false;
-}).withExtensions (enabled: all: lib.filter (e: e != all.zip) enabled)
-```
-
-Note that a large portion of the diff is whitespace changes, so you'll probably want to view it with `Hide whitespace changes` checked.
+@maxeaubrey thanks for the `--print-labels` output, it clarifies what the "label" numbers mean, could you show me the output of `sudo ras-mc-ctl --guess-labels`?
