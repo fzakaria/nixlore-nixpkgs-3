@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
-Date: Sun, 12 Apr 2020 09:58:30 +0000
-Message-ID: <85026.c612590810@nixpkgs.nixlore.dev>
-In-Reply-To: <85026@nixpkgs.nixlore.dev>
-References: <85026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/relrease-notes/rl-2003.xml: remove section on intel GPU workaround
+Date: Sun, 12 Apr 2020 10:04:42 +0000
+Message-ID: <84971.merged.1586685882@nixpkgs.nixlore.dev>
+In-Reply-To: <84971@nixpkgs.nixlore.dev>
+References: <84971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026#issuecomment-612590810
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84971
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry for the confusion. My example did not work, because the `callPackages` call in all-packages clobbered it. It now works as expected, but doesn't allow overriding arguments to the whole set, which is what @aanderse wants. I'm working on getting that to work too, but that requires some restructuring...
+Merged into release-20.03 as ea1c1ba19ea66cf95f987f28bf64b0ae2e2af439.
