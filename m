@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
-Date: Sun, 12 Apr 2020 11:34:30 +0000
-Message-ID: <85026.c612600963@nixpkgs.nixlore.dev>
-In-Reply-To: <85026@nixpkgs.nixlore.dev>
-References: <85026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tendermint: 0.32.3 -> 0.32.10
+Date: Sun, 12 Apr 2020 12:01:11 +0000
+Message-ID: <85048.r391849977@nixpkgs.nixlore.dev>
+In-Reply-To: <85048@nixpkgs.nixlore.dev>
+References: <85048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026#issuecomment-612600963
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85048#pullrequestreview-391849977
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It isn't a hard requirement. It's a nice to have. Don't put too much energy into it if it's a difficult task.
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/5fa2612ca277c6b4fabaf206594e0596a9d8a1b4/nixos/modules/services/web-servers/apache-httpd/default.nix#L13
+Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
