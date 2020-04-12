@@ -1,156 +1,118 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins: added branch support for update.py script
-Date: Sun, 12 Apr 2020 20:47:39 +0000
-Message-ID: <85102.patch.d8107e879ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <85102@nixpkgs.nixlore.dev>
-References: <85102@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] [RFC] Declarative wrappers
+Date: Sun, 12 Apr 2020 20:50:54 +0000
+Message-ID: <85103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85102/commits/d8107e879ce05d53828f41066e3651ea6c8e2249
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/update.py | 50 ++++++++++++++++++---------------
- 1 file changed, 28 insertions(+), 22 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/update.py b/pkgs/misc/vim-plugins/update.py
-index fe8cb90d1035..c6bf605ee473 100755
---- a/pkgs/misc/vim-plugins/update.py
-+++ b/pkgs/misc/vim-plugins/update.py
-@@ -15,12 +15,14 @@ import json
- import os
- import subprocess
- import sys
-+import time
- import traceback
- import urllib.error
- import urllib.parse
- import urllib.request
- import xml.etree.ElementTree as ET
- from datetime import datetime
-+from functools import wraps
- from multiprocessing.dummy import Pool
- from pathlib import Path
- from typing import Dict, List, Optional, Tuple, Union, Any, Callable
-@@ -38,17 +40,12 @@ DEFAULT_IN = ROOT.joinpath("vim-plugin-names")
- DEFAULT_OUT = ROOT.joinpath("generated.nix")
- DEPRECATED = ROOT.joinpath("deprecated.json")
- 
--import time
--from functools import wraps
--
- 
- def retry(ExceptionToCheck: Any, tries: int = 4, delay: float = 3, backoff: float = 2):
-     """Retry calling the decorated function using an exponential backoff.
--
-     http://www.saltycrane.com/blog/2009/11/trying-out-retry-decorator-python/
-     original from: http://wiki.python.org/moin/PythonDecoratorLibrary#Retry
-     (BSD licensed)
--
-     :param ExceptionToCheck: the exception on which to retry
-     :param tries: number of times to try (not retry) before giving up
-     :param delay: initial delay between retries in seconds
-@@ -76,9 +73,12 @@ def retry(ExceptionToCheck: Any, tries: int = 4, delay: float = 3, backoff: floa
- 
- 
- class Repo:
--    def __init__(self, owner: str, name: str, alias: Optional[str]) -> None:
-+    def __init__(
-+        self, owner: str, name: str, branch: str, alias: Optional[str]
-+    ) -> None:
-         self.owner = owner
-         self.name = name
-+        self.branch = branch
-         self.alias = alias
-         self.redirect: Dict[str, str] = {}
- 
-@@ -92,7 +92,7 @@ class Repo:
-     def has_submodules(self) -> bool:
-         try:
-             urllib.request.urlopen(
--                self.url("blob/master/.gitmodules"), timeout=10
-+                self.url(f"blob/{self.branch}/.gitmodules"), timeout=10
-             ).close()
-         except urllib.error.HTTPError as e:
-             if e.code == 404:
-@@ -103,7 +103,7 @@ class Repo:
- 
-     @retry(urllib.error.URLError, tries=4, delay=3, backoff=2)
-     def latest_commit(self) -> Tuple[str, datetime]:
--        commit_url = self.url("commits/master.atom")
-+        commit_url = self.url(f"commits/{self.branch}.atom")
-         with urllib.request.urlopen(commit_url, timeout=10) as req:
-             self.check_for_redirect(commit_url, req)
-             xml = req.read()
-@@ -220,9 +220,13 @@ def get_current_plugins() -> List[Plugin]:
- 
- 
- def prefetch_plugin(
--    user: str, repo_name: str, alias: Optional[str], cache: "Optional[Cache]" = None
-+    user: str,
-+    repo_name: str,
-+    branch: str,
-+    alias: Optional[str],
-+    cache: "Optional[Cache]" = None,
- ) -> Tuple[Plugin, Dict[str, str]]:
--    repo = Repo(user, repo_name, alias)
-+    repo = Repo(user, repo_name, branch, alias)
-     commit, date = repo.latest_commit()
-     has_submodules = repo.has_submodules()
-     cached_plugin = cache[commit] if cache else None
-@@ -284,17 +288,20 @@ def check_results(
-         sys.exit(1)
- 
- 
--def parse_plugin_line(line: str) -> Tuple[str, str, Optional[str]]:
-+def parse_plugin_line(line: str) -> Tuple[str, str, str, Optional[str]]:
-+    branch = "master"
-+    alias = None
-     name, repo = line.split("/")
--    try:
-+    if " as " in repo:
-         repo, alias = repo.split(" as ")
--        return (name, repo, alias.strip())
--    except ValueError:
--        # no alias defined
--        return (name, repo.strip(), None)
-+        alias = alias.strip()
-+    if "@" in repo:
-+        repo, branch = repo.split("@")
-+
-+    return (name.strip(), repo.strip(), branch.strip(), alias)
- 
- 
--def load_plugin_spec(plugin_file: str) -> List[Tuple[str, str, Optional[str]]]:
-+def load_plugin_spec(plugin_file: str) -> List[Tuple[str, str, str, Optional[str]]]:
-     plugins = []
-     with open(plugin_file) as f:
-         for line in f:
-@@ -361,12 +368,12 @@ class Cache:
- 
- 
- def prefetch(
--    args: Tuple[str, str, str], cache: Cache
-+    args: Tuple[str, str, str, Optional[str]], cache: Cache
- ) -> Tuple[str, str, Union[Exception, Plugin], dict]:
--    assert len(args) == 3
--    owner, repo, alias = args
-+    assert len(args) == 4
-+    owner, repo, branch, alias = args
-     try:
--        plugin, redirect = prefetch_plugin(owner, repo, alias, cache)
-+        plugin, redirect = prefetch_plugin(owner, repo, branch, alias, cache)
-         cache[plugin.commit] = plugin
-         return (owner, repo, plugin, redirect)
-     except Exception as e:
-@@ -386,7 +393,6 @@ def generate_nix(plugins: List[Tuple[str, str, Plugin]], outfile: str):
-         f.write(
-             """
- { lib, buildVimPluginFrom2Nix, fetchFromGitHub, overrides ? (self: super: {}) }:
--
- let
-   packages = ( self:
- {"""
+Create a new wrapper to rule them all! :smiling_imp:
+
+Now Seriously: This has been talked over since like for ever and now I'd like to present to you a Pure Nix function that creates a wrapper environment for any derivation you'll give it, using `symlinkJoin`. It does so by recursively searching for a derivation's inputs' for derivations with an attribute such as:
+```nix
+  passthru = {
+    propagateEnv = {
+      GST_PLUGIN_SYSTEM_PATH_1_0 = "%out%/lib/gstreamer-1.0";
+    };
+  };
+```
+This recursive search means, that you don't have to take care of orchestrating `wrapGAppsHook` and `wrapQtAppsHook` or others with stuff like this:
+```nix
+  preFixup = ''
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+  ''
+```
+I tested in this new function in wrapping [picard](https://github.com/NixOS/nixpkgs/blob/e3510bc553d86efd75d708f25702ddc8694c9dc4/pkgs/applications/audio/picard/default.nix), [gucview](https://github.com/NixOS/nixpkgs/blob/e3510bc553d86efd75d708f25702ddc8694c9dc4/pkgs/os-specific/linux/guvcview/default.nix) (which is currently not wrapped but there's an open PR that wraps it the old way https://github.com/NixOS/nixpkgs/pull/84449) and [arandr](https://github.com/NixOS/nixpkgs/blob/6283f15bb9b65af64571a78b039115807dcc2958/pkgs/tools/X11/arandr/default.nix).
+
+Here's an example of the environments (new lines inserted to help readability) created for guvcview with the old way and the new way:
+
+#### OLD
+```sh
+GIO_EXTRA_MODULES=
+'/nix/store/z7gzw2bb3ypvf1wq1fjjn5r45idfgg0g-dconf-0.34.0-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+GIO_EXTRA_MODULES=
+'/nix/store/z7gzw2bb3ypvf1wq1fjjn5r45idfgg0g-dconf-0.34.0-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+GDK_PIXBUF_MODULE_FILE=
+'/nix/store/18l8ly5235r94s2rr122i3cfichccxqn-librsvg-2.46.4/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache'
+XDG_DATA_DIRS=
+'/nix/store/nwksqszw0dakmizrrlql9pamcf39vnxg-gtk+3-3.24.14/share/gsettings-schemas/gtk+3-3.24.14
+/nix/store/slmsmbyfgf1rqj9rp6s1y33cqaz8q203-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0
+/nix/store/nwksqszw0dakmizrrlql9pamcf39vnxg-gtk+3-3.24.14/share/gsettings-schemas/gtk+3-3.24.14
+/nix/store/slmsmbyfgf1rqj9rp6s1y33cqaz8q203-gsettings-desktop-schemas-3.34.0/share/gsettings-schemas/gsettings-desktop-schemas-3.34.0'${XDG_DATA_DIRS
++'
+'}$XDG_DATA_DIRS
+XDG_DATA_DIRS=
+'/nix/store/92p57svcsqgwa5fgb8z9qg7m7r66nx7a-guvcview-2.0.6/share'${XDG_DATA_DIRS:+':'}$XDG_DATA_DIRS
+```
+#### NEW
+```sh
+GDK_PIXBUF_MODULE_FILE=
+${GDK_PIXBUF_MODULE_FILE-'/nix/store/a7dwk7qamr2j7220rsfvn8w386b8a3lc-librsvg-2.48.0/lib/gdk-pixbuf-2.0/2.10.0
+loaders.cache'}
+GIO_EXTRA_MODULES=
+'/nix/store/0byixyx6l833y9a7ah8ygbh4d4nfgcin-dconf-0.36.0-lib/lib/gio/modules'${GIO_EXTRA_MODULES:+':'}$GIO_EXTRA_MODULES
+GI_TYPELIB_PATH='/nix/store/2chzii7gwmlcii9x73l0v3bl7lf2awvb-gtk+3-3.24.14/lib/girepository-1.0
+/nix/store/ly22x5s6v91i840xkkj82dhblkfgl79v-atk-2.35.1/lib/girepository-1.0
+/nix/store/kah2hha1zcbv0xvyq7fdx26gxd03002x-gdk-pixbuf-2.40.0/lib/girepository-1.0
+/nix/store/xjg7kpw38mfaab2fsarll2d39nk06ha5-gsettings-desktop-schemas-3.36.0/lib/girepository-1.0
+/nix/store/r4vrzisk85nfkmmafvvi348czb8l4p86-gobject-introspection-1.64.0/lib/girepository-1.0
+/nix/store/y9sn0hll1m90zdi8bwa5126lmdkdp8i9-pango-1.44.7/lib/girepository-1.0
+/nix/store/a7dwk7qamr2j7220rsfvn8w386b8a3lc-librsvg-2.48.0/lib/girepository-1.0
+/nix/store/kah2hha1zcbv0xvyq7fdx26gxd03002x-gdk-pixbuf-2.40.0/lib/girepository-1.0
+/nix/store/ly22x5s6v91i840xkkj82dhblkfgl79v-atk-2.35.1/lib/girepository-1.0
+'${GI_TYPELIB_PATH:+':'}$GI_TYPELIB_PATH
+XDG_DATA_DIRS=
+'/nix/store/2chzii7gwmlcii9x73l0v3bl7lf2awvb-gtk+3-3.24.14/share/gsettings-schemas/gtk+3-3.24.14
+/nix/store/xjg7kpw38mfaab2fsarll2d39nk06ha5-gsettings-desktop-schemas-3.36.0/share/gsettings-schemas/gsettings-desktop-schemas-3.36.0
+/nix/store/y2fj89hq03nxdpc7bv7k9dpbc3f082ah-runtime-env/share
+'${XDG_DATA_DIRS:+':'}$XDG_DATA_DIRS
+```
+As you can see, there are duplicates entries in the old wrapper which increases the chances of hitting obsurd issues such as what https://github.com/NixOS/nixpkgs/pull/84689 fixed.
+
+## What ~~didn't~~ works?
+
+(EDIT) Everything I tested.
+
+## How would a user override a derivation wrapped this way?
+
+Say `all-packages.nix` has:
+```nix
+  my-awesome-pkg = wrapGeneric (callPackage ../applications/my-awesome-pkg { }) { };
+```
+Assuming the user knows `my-awesome-pkg` is wrapped with `wrapGeneric`, he would need to use an overlay like this:
+```nix
+self: super:
+
+{
+  my-awesome-pkg = super.wrapGeneric (
+    super.my-awesome-pkg.unwrapped.overrideAttrs(oldAttrs: {
+      preFixup = ''
+        overriding preFixup from an overlay!!
+      '';
+    })
+  ) {};
+}
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85103
+base-commit: 923dc61c9b555f4744b110afd20b43c1077fc55b
