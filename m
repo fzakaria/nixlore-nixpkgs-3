@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake is unable to `find_package(Ruby)` because of unusual `with-soname` in ruby package
-Date: Sun, 12 Apr 2020 09:13:41 +0000
-Message-ID: <85001.c612586263@nixpkgs.nixlore.dev>
-In-Reply-To: <85001@nixpkgs.nixlore.dev>
-References: <85001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
+Date: Sun, 12 Apr 2020 09:16:45 +0000
+Message-ID: <85023.c612586580@nixpkgs.nixlore.dev>
+In-Reply-To: <85023@nixpkgs.nixlore.dev>
+References: <85023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85001#issuecomment-612586263
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#issuecomment-612586580
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc: @Izorkin https://github.com/NixOS/nixpkgs/pull/73491/commits/7d0fcb8acc282577aa1bf5fb9bb91e9359f4d6b3
+I fixed the title of the PR. The commit messages are correct.
