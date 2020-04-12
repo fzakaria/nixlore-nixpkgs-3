@@ -1,32 +1,35 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] worldofgoo: 1.41 -> 1.53
-Date: Sun, 12 Apr 2020 16:15:01 +0000
-Message-ID: <85087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add maxeaubrey
+Date: Sun, 12 Apr 2020 16:15:02 +0000
+Message-ID: <85087.patch.82a9606607db@nixpkgs.nixlore.dev>
+In-Reply-To: <85087@nixpkgs.nixlore.dev>
+References: <85087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85087/commits/82a9606607db660ddc767a9f1f53ce94d6581c9e
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Latest version of the game (update from early 2019). The demo is no longer available for download so I removed support for it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85087
-base-commit: 539b7f1e3be971c2860316be25d11c048a1b2cbd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0750b156d7f1..515e7e5a0b6d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4709,6 +4709,12 @@
+     githubId = 502805;
+     name = "Max Zerzouri";
+   };
++  maxeaubrey = {
++    email = "maxeaubrey@gmail.com";
++    github = "maxeaubrey";
++    githubId = 35892750;
++    name = "Maxine Aubrey";
++  };
+   mbakke = {
+     email = "mbakke@fastmail.com";
+     github = "mbakke";
