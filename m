@@ -1,44 +1,63 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Sun, 12 Apr 2020 01:15:18 +0000
-Message-ID: <85043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/httpd: run as non root user
+Date: Sun, 12 Apr 2020 01:15:19 +0000
+Message-ID: <85043.patch.20f37a443089@nixpkgs.nixlore.dev>
+In-Reply-To: <85043@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043/commits/20f37a443089628fb7fd9d5f941bdabbdd4fecc2
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- security
-- performance
-- promote modern standards
-
-Under what scenario **might** the new defaults in this PR not be right for you?
-- if you use `services.httpd.enablePHP` - you should read upstream `httpd` documentation and carefully decide if you want to have `services.httpd.mpm` set to `event` and `services.httpd.virtualHosts.<name?>.httpd2` set to `true`
-- if you use `services.httpd.enablePerl` - again, carefully read upstream `httpd` documentation and carefully decide if you want to have `services.httpd.mpm` set to `event` and `services.httpd.virtualHosts.<name?>.httpd2` set to `true`
-- if you use `services.httpd.virtualHosts.<name?>.enableUserDir` and your permissions aren't loose enough you might want the `httpd` master process to run as `root`
-- if you use either `services.httpd.enablePHP` or `services.httpd.enablePerl` you should take special care with your ssl certificates as the same user executing your `perl` and `php` scripts will have at least read access to your ssl certificates
-
-To put the above points into context... it is 2020 and you **probably** shouldn't be using `enablePHP`, `enablePerl`, `enableUserDir`, or setting `services.httpd.mpm` to `prefork` unless you are supporting legacy code which can't or won't be updated.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc  @FPtje @immae @redvers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85043
-base-commit: d3a41f3c23b5f7b88613f57d6c7f6b86d662df55
+ .../services/web-servers/apache-httpd/default.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+index 832c8b30ee9d..1094ed93e68c 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/default.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
+@@ -453,7 +453,13 @@ in
+         type = types.str;
+         default = "wwwrun";
+         description = ''
+-          User account under which httpd runs.
++          User account under which httpd children processes run.
++
++          If you require the main httpd process to run as
++          <literal>root</literal> add the following configuration:
++          <programlisting>
++          systemd.services.httpd.serviceConfig.User = lib.mkForce "root";
++          </programlisting>
+         '';
+       };
+ 
+@@ -461,7 +467,7 @@ in
+         type = types.str;
+         default = "wwwrun";
+         description = ''
+-          Group under which httpd runs.
++          Group under which httpd children processes run.
+         '';
+       };
+ 
+@@ -724,7 +730,7 @@ in
+           ExecStart = "@${pkg}/bin/httpd httpd -f ${httpdConf}";
+           ExecStop = "${pkg}/bin/httpd -f ${httpdConf} -k graceful-stop";
+           ExecReload = "${pkg}/bin/httpd -f ${httpdConf} -k graceful";
+-          User = "root";
++          User = cfg.user;
+           Group = cfg.group;
+           Type = "forking";
+           PIDFile = "${runtimeDir}/httpd.pid";
+@@ -732,6 +738,7 @@ in
+           RestartSec = "5s";
+           RuntimeDirectory = "httpd httpd/runtime";
+           RuntimeDirectoryMode = "0750";
++          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+         };
+       };
+ 
