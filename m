@@ -1,42 +1,48 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/httpd: some mod_php cleanup
-Date: Sun, 12 Apr 2020 01:15:21 +0000
-Message-ID: <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/httpd: update release notes
+Date: Sun, 12 Apr 2020 01:15:22 +0000
+Message-ID: <85043.patch.7bc9f24fb646@nixpkgs.nixlore.dev>
 In-Reply-To: <85043@nixpkgs.nixlore.dev>
 References: <85043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043/commits/d0de9702795d33d6c3c72ea663256b9a743435e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043/commits/7bc9f24fb646f7b538f84e829427c8d16272e9d8
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-servers/apache-httpd/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2009.xml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-index 0ab7942e46b5..6f37974fde1b 100644
---- a/nixos/modules/services/web-servers/apache-httpd/default.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
-@@ -657,7 +657,7 @@ in
-     services.httpd.phpOptions =
-       ''
-         ; Needed for PHP's mail() function.
--        sendmail_path = sendmail -t -i
-+        sendmail_path = ${pkgs.system-sendmail}/bin/sendmail -t -i
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 3e29c19af8fb..40b5ca240aa6 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -261,6 +261,25 @@ environment.systemPackages = [
+ </programlisting>
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The httpd web server previously started its main process as root
++     privileged, then ran worker processes as a less privileged identity user.
++     This was changed to start all of httpd as a less privileged user (defined by
++     <xref linkend="opt-services.httpd.user"/> and
++     <xref linkend="opt-services.httpd.group"/>). As a consequence, all files that
++     are needed for httpd to run (included configuration fragments, SSL
++     certificates and keys, etc.) must now be readable by this less privileged
++     user/group.
++    </para>
++    <para>
++     The default value for <xref linkend="opt-services.httpd.mpm"/>
++     has been changed from <literal>prefork</literal> to <literal>event</literal>. Along with
++     this change the default value for
++     <link linkend="opt-services.httpd.virtualHosts">services.httpd.virtualHosts.&lt;name&gt;.http2</link>
++     has been set to <literal>true</literal>.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-         ; Don't advertise PHP
-         expose_php = off
-@@ -708,9 +708,7 @@ in
-         wants = concatLists (map (hostOpts: [ "acme-${hostOpts.hostName}.service" "acme-selfsigned-${hostOpts.hostName}.service" ]) vhostsACME);
-         after = [ "network.target" "fs.target" ] ++ map (hostOpts: "acme-selfsigned-${hostOpts.hostName}.service") vhostsACME;
- 
--        path =
--          [ pkg pkgs.coreutils pkgs.gnugrep ]
--          ++ optional cfg.enablePHP pkgs.system-sendmail; # Needed for PHP's mail() function.
-+        path = [ pkg pkgs.coreutils pkgs.gnugrep ];
- 
-         environment =
-           optionalAttrs cfg.enablePHP { PHPRC = phpIni; }
