@@ -1,47 +1,60 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/31] Enable to refer to the unwrapped (real) drv of the wrapped drv
-Date: Sun, 12 Apr 2020 20:51:12 +0000
-Message-ID: <85103.patch.8999768c461d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/31] some comments improvements
+Date: Sun, 12 Apr 2020 20:51:13 +0000
+Message-ID: <85103.patch.230044533d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <85103@nixpkgs.nixlore.dev>
 References: <85103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103/commits/8999768c461d3940e2817270b8bdea578852571b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103/commits/230044533d5b8e9e0921a3c93778b3457d5b0544
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/neowrap.nix  | 1 +
- pkgs/top-level/all-packages.nix | 4 ++--
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/build-support/neowrap.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/neowrap.nix b/pkgs/build-support/neowrap.nix
-index e063e795beb8..6e59ca5e1b9f 100644
+index 6e59ca5e1b9f..429f1d3179c5 100644
 --- a/pkgs/build-support/neowrap.nix
 +++ b/pkgs/build-support/neowrap.nix
-@@ -131,6 +131,7 @@ let
-   symlinkJoin {
-     name = "runtime-env";
-     paths = pkgList;
-+    passthru.unwrapped = pkgList;
+@@ -4,6 +4,7 @@
+ , extraPkgsByOverride ? []
+ }:
  
-     buildInputs = [ makeWrapper ];
-     postBuild = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 679e35ee9962..4ba15d493943 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21194,9 +21194,9 @@ in
++# A single pkg or a list of pkgs mainly packaged
+ pkgList:
  
-   pianobooster = qt5.callPackage ../applications/audio/pianobooster { };
- 
--  picard = callPackage ../applications/audio/picard { };
-+  picard-oldy-wrapped = callPackage ../applications/audio/picard { };
- 
--  picard-newly-unwrapped = (picard.override {
-+  picard-newly-unwrapped = (picard-oldy-wrapped.override {
-     qt5 = qt5 // {
-       wrapQtAppsHook = null;
-     };
+ let
+@@ -25,7 +26,7 @@ let
+       wrapOut = {
+         XDG_DATA_DIRS = "$out/share";
+       };
+-      # If you want an environment variable have a single value and that's it,
++      # If you want an environment variable to have a single value and that's it,
+       # put it here:
+       singleValue = [
+         "GDK_PIXBUF_MODULE_FILE"
+@@ -52,7 +53,7 @@ let
+       ) pkgs;
+     allPkgs = (lib.lists.flatten pkgList) ++ extraPkgsByOverride ++ extraPkgs;
+     allInputs = lib.lists.unique (lib.lists.flatten (getAllInputs allPkgs []));
+-    # allInputs_ = builtins.trace "${builtins.toJSON allInputs}" allInputs;
++    # allInputs_ = builtins.trace "allInputs is: ${builtins.toJSON allInputs}" allInputs;
+     # filter out of all the inputs the packages with the propagateEnv attribute
+     envPkgs = builtins.filter (
+       pkg:
+@@ -84,8 +85,11 @@ let
+     ;
+     envInfo = map (
+       pkg:
++      # for every package in envPkgs, do the following for every env key and value
+       (lib.attrsets.mapAttrs (
++        # env var name
+         name:
++        # env var value
+         value:
+         replaceAllOutputs {
+           inherit pkg;
