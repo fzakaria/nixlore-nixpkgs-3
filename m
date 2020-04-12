@@ -1,37 +1,43 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgit2: unbundle pcre
-Date: Sun, 12 Apr 2020 03:38:51 +0000
-Message-ID: <85049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgit2: unbundle pcre
+Date: Sun, 12 Apr 2020 03:38:52 +0000
+Message-ID: <85049.patch.569cd87feb03@nixpkgs.nixlore.dev>
+In-Reply-To: <85049@nixpkgs.nixlore.dev>
+References: <85049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85049/commits/569cd87feb0397acb8e8a12da1380f92345f3442
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 libgit2 has bundled pcre (not pcre2) in
 https://github.com/libgit2/libgit2/pull/4935
 
 Before this change configure printed "regex, using bundled PCRE",
 after this change it prints "regex, using system PCRE".
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85049
-base-commit: 4caa5095d9752bf0fd7845959b6efabecc9495bd
+ pkgs/development/libraries/git2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/git2/default.nix b/pkgs/development/libraries/git2/default.nix
+index 8d52f190d016..3f0279950338 100644
+--- a/pkgs/development/libraries/git2/default.nix
++++ b/pkgs/development/libraries/git2/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, python3
+-, zlib, libssh2, openssl, http-parser
++, zlib, libssh2, openssl, pcre, http-parser
+ , libiconv, Security
+ }:
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake python3 pkgconfig ];
+ 
+-  buildInputs = [ zlib libssh2 openssl http-parser ]
++  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
+     ++ stdenv.lib.optional stdenv.isDarwin Security;
+ 
+   propagatedBuildInputs = stdenv.lib.optional (!stdenv.isLinux) libiconv;
