@@ -1,15 +1,18 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: add dontPatch
-Date: Sun, 12 Apr 2020 15:09:26 +0000
-Message-ID: <85067.c612630791@nixpkgs.nixlore.dev>
-In-Reply-To: <85067@nixpkgs.nixlore.dev>
-References: <85067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.1.0 -> 0.1.1
+Date: Sun, 12 Apr 2020 15:14:43 +0000
+Message-ID: <85078.c612631514@nixpkgs.nixlore.dev>
+In-Reply-To: <85078@nixpkgs.nixlore.dev>
+References: <85078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85067#issuecomment-612630791
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85078#issuecomment-612631514
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would still encourage people to uses an conditional list of package, but this should still exist for consistency's sake.
+Result of `nixpkgs-review pr 85078` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- cue
