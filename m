@@ -1,31 +1,45 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsstail: enable on darwin
-Date: Sun, 12 Apr 2020 23:54:53 +0000
-Message-ID: <85110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsstail: enable on darwin
+Date: Sun, 12 Apr 2020 23:54:54 +0000
+Message-ID: <85110.patch.38717ac450c0@nixpkgs.nixlore.dev>
+In-Reply-To: <85110@nixpkgs.nixlore.dev>
+References: <85110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85110/commits/38717ac450c044f2a3b192db891d8af656d29e51
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85110
-base-commit: b7aeeacdc372170b59d332a3d2c7f32dbac4e905
+ .../applications/networking/feedreaders/rsstail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/feedreaders/rsstail/default.nix b/pkgs/applications/networking/feedreaders/rsstail/default.nix
+index 49c97b3c49fc..66228efe8952 100644
+--- a/pkgs/applications/networking/feedreaders/rsstail/default.nix
++++ b/pkgs/applications/networking/feedreaders/rsstail/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cppcheck, libmrss }:
++{ stdenv, fetchFromGitHub, cppcheck, libmrss, libiconv }:
+ 
+ stdenv.mkDerivation {
+   pname = "rsstail";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+     owner = "flok99";
+   };
+ 
+-  buildInputs = [ libmrss ];
++  buildInputs = [ libmrss ] ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
+   checkInputs = [ cppcheck ];
+ 
+   postPatch = ''
+@@ -31,6 +31,6 @@ stdenv.mkDerivation {
+     '';
+     homepage = "http://www.vanheusden.com/rsstail/";
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
