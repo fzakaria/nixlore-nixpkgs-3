@@ -1,56 +1,75 @@
 From: "Greg Price" <gnprice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] stdenv: add _prepend function for structured-attrs compatibility
-Date: Sun, 12 Apr 2020 00:44:23 +0000
-Message-ID: <85042.patch.70abbde0e85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] stdenv: use _prepend when adding to configureFlags
+Date: Sun, 12 Apr 2020 00:44:24 +0000
+Message-ID: <85042.patch.fff83e15d4f5@nixpkgs.nixlore.dev>
 In-Reply-To: <85042@nixpkgs.nixlore.dev>
 References: <85042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042/commits/70abbde0e85a8c484000c02815a59e3b46ad7f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042/commits/fff83e15d4f5175dd29dce59944dfa58c3a13a27
 X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll want to use this at a handful of spots in stdenv's scripts
-that say things like
-
-    configureFlags="--enable-foo --disable-bar $configureFlags"
-
-and can instead say
-
-    _prepend configureFlags --enable-foo --disable-bar
+This causes these to behave correctly with or without
+structured attrs enabled.
 ---
- pkgs/stdenv/generic/setup.sh | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../build-support/setup-hooks/multiple-outputs.sh | 15 +++++++--------
+ pkgs/stdenv/generic/setup.sh                      |  6 +++---
+ 2 files changed, 10 insertions(+), 11 deletions(-)
 
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index 2e95495c96fd..6e9636919882 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -66,14 +66,13 @@ _multioutConfig() {
+         fi
+     fi
+ 
+-    configureFlags="\
+-        --bindir=${!outputBin}/bin --sbindir=${!outputBin}/sbin \
+-        --includedir=${!outputInclude}/include --oldincludedir=${!outputInclude}/include \
+-        --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
+-        --docdir=${!outputDoc}/share/doc/${shareDocName} \
+-        --libdir=${!outputLib}/lib --libexecdir=${!outputLib}/libexec \
+-        --localedir=${!outputLib}/share/locale \
+-        $configureFlags"
++    _prepend configureFlags \
++        --bindir="${!outputBin}"/bin --sbindir="${!outputBin}"/sbin \
++        --includedir="${!outputInclude}"/include --oldincludedir="${!outputInclude}"/include \
++        --mandir="${!outputMan}"/share/man --infodir="${!outputInfo}"/share/info \
++        --docdir="${!outputDoc}"/share/doc/"${shareDocName}" \
++        --libdir="${!outputLib}"/lib --libexecdir="${!outputLib}"/libexec \
++        --localedir="${!outputLib}"/share/locale
+ 
+     installFlags="\
+         pkgconfigdir=${!outputDev}/lib/pkgconfig \
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ac43c7e8250d..a6a9636b59e4 100644
+index a6a9636b59e4..539efae05816 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -183,6 +183,25 @@ addToSearchPath() {
-     addToSearchPathWithCustomDelimiter ":" "$@"
- }
+@@ -1028,20 +1028,20 @@ configurePhase() {
+     fi
  
-+# Prepend elements to variable "$1", which may come from an attr.
-+#
-+# This is useful in generic setup code, which must (for now) support
-+# both derivations with and without __structuredAttrs true, so the
-+# variable may be an array or a space-separated string.
-+#
-+# Expressions for individual packages should simply switch to array
-+# syntax when they switch to setting __structuredAttrs = true.
-+_prepend() {
-+    local varName="$1"; shift
-+    if [ -n "$__structuredAttrs" ]; then
-+        # e.g., buildFlags=( "$@" ${buildFlags+"${buildFlags[@]}"} )
-+        eval $varName'=( "$@" ${'$varName'+"${'$varName'[@]}"} )'
-+    else
-+        # e.g., buildFlags="$* $buildFlags"
-+        eval $varName'="$* ${'$varName'-}"'
-+    fi
-+}
-+
- # Add $1/lib* into rpaths.
- # The function is used in multiple-outputs.sh hook,
- # so it is defined here but tried after the hook.
+     if [[ -z "${dontAddPrefix:-}" && -n "$prefix" ]]; then
+-        configureFlags="${prefixKey:---prefix=}$prefix $configureFlags"
++        _prepend configureFlags "${prefixKey:---prefix=}$prefix"
+     fi
+ 
+     # Add --disable-dependency-tracking to speed up some builds.
+     if [ -z "${dontAddDisableDepTrack:-}" ]; then
+         if [ -f "$configureScript" ] && grep -q dependency-tracking "$configureScript"; then
+-            configureFlags="--disable-dependency-tracking $configureFlags"
++            _prepend configureFlags --disable-dependency-tracking
+         fi
+     fi
+ 
+     # By default, disable static builds.
+     if [ -z "${dontDisableStatic:-}" ]; then
+         if [ -f "$configureScript" ] && grep -q enable-static "$configureScript"; then
+-            configureFlags="--disable-static $configureFlags"
++            _prepend configureFlags --disable-static
+         fi
+     fi
+ 
