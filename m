@@ -1,45 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtirpc: 1.2.5 -> 1.2.6
-Date: Sun, 12 Apr 2020 19:25:50 +0000
-Message-ID: <85098.patch.41d23c659288@nixpkgs.nixlore.dev>
-In-Reply-To: <85098@nixpkgs.nixlore.dev>
-References: <85098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 1.25.4 -> 1.25.5
+Date: Sun, 12 Apr 2020 20:07:20 +0000
+Message-ID: <85099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85098/commits/41d23c659288d10107fd374e9adc35722f6d8c46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85099
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ti-rpc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/ti-rpc/default.nix b/pkgs/development/libraries/ti-rpc/default.nix
-index 43f1e8b83fec..db434a5e62ed 100644
---- a/pkgs/development/libraries/ti-rpc/default.nix
-+++ b/pkgs/development/libraries/ti-rpc/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, stdenv, autoreconfHook, libkrb5 }:
- 
- stdenv.mkDerivation rec {
--  name = "libtirpc-1.2.5";
-+  name = "libtirpc-1.2.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libtirpc/${name}.tar.bz2";
--    sha256 = "1jl6a5kkw2vrp4gb6pmvf72rqimywvwfb9f7iz2xjg4wgq63bdpk";
-+    sha256 = "1k6i6wma3xs7gmp54z587nd4yi5wrvg2ycl5g36zjnhx32jyjy22";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = https://sourceforge.net/projects/libtirpc/;
-+    homepage = "https://sourceforge.net/projects/libtirpc/";
-     description = "The transport-independent Sun RPC implementation (TI-RPC)";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
+https://github.com/docker/compose/releases/tag/1.25.5
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/85099)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85099
+base-commit: ecb36271a284a4bf82f18f810dadef37dfb0d2db
