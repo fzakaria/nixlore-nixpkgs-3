@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm 1.0.M1h-alpha -> 1.0.M1i-alpha
-Date: Sun, 12 Apr 2020 18:44:09 +0000
-Message-ID: <84235.r391884973@nixpkgs.nixlore.dev>
-In-Reply-To: <84235@nixpkgs.nixlore.dev>
-References: <84235@nixpkgs.nixlore.dev>
+Subject: Re: Behaviour of .env in regards to buildDepends changed in 20.03
+Date: Sun, 12 Apr 2020 20:33:54 +0000
+Message-ID: <84070.closed.1586723634@nixpkgs.nixlore.dev>
+In-Reply-To: <84070@nixpkgs.nixlore.dev>
+References: <84070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84235#pullrequestreview-391884973
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84070
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Your commit message is missing a `:` `unison-ucm: 1.0.M1h-alpha -> 1.0.M1i-alpha`
+Closed.
