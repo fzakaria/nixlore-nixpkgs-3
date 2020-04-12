@@ -1,60 +1,61 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] some comments improvements
-Date: Sun, 12 Apr 2020 20:51:13 +0000
-Message-ID: <85103.patch.230044533d5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] Use envInfo as was once envInfoFolded - for readability
+Date: Sun, 12 Apr 2020 20:51:14 +0000
+Message-ID: <85103.patch.32dd55378aca@nixpkgs.nixlore.dev>
 In-Reply-To: <85103@nixpkgs.nixlore.dev>
 References: <85103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103/commits/230044533d5b8e9e0921a3c93778b3457d5b0544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103/commits/32dd55378acafd6695f327bcb976bee70444079f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/neowrap.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/build-support/neowrap.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/build-support/neowrap.nix b/pkgs/build-support/neowrap.nix
-index 6e59ca5e1b9f..429f1d3179c5 100644
+index 429f1d3179c5..ab2cb5d2a542 100644
 --- a/pkgs/build-support/neowrap.nix
 +++ b/pkgs/build-support/neowrap.nix
-@@ -4,6 +4,7 @@
- , extraPkgsByOverride ? []
- }:
- 
-+# A single pkg or a list of pkgs mainly packaged
- pkgList:
- 
- let
-@@ -25,7 +26,7 @@ let
-       wrapOut = {
-         XDG_DATA_DIRS = "$out/share";
-       };
--      # If you want an environment variable have a single value and that's it,
-+      # If you want an environment variable to have a single value and that's it,
-       # put it here:
-       singleValue = [
-         "GDK_PIXBUF_MODULE_FILE"
-@@ -52,7 +53,7 @@ let
-       ) pkgs;
-     allPkgs = (lib.lists.flatten pkgList) ++ extraPkgsByOverride ++ extraPkgs;
-     allInputs = lib.lists.unique (lib.lists.flatten (getAllInputs allPkgs []));
--    # allInputs_ = builtins.trace "${builtins.toJSON allInputs}" allInputs;
-+    # allInputs_ = builtins.trace "allInputs is: ${builtins.toJSON allInputs}" allInputs;
-     # filter out of all the inputs the packages with the propagateEnv attribute
-     envPkgs = builtins.filter (
-       pkg:
-@@ -84,8 +85,11 @@ let
+@@ -36,7 +36,7 @@ let
+     # list of packages and creates a list of all buildInputs they all depend
+     # on. The 2nd argument pkgsFound is used internally and it's expected to be
+     # [] at the first call.
+-    getAllInputs = 
++    getAllInputs =
+       pkgs:
+       pkgsFound:
+       map (
+@@ -83,7 +83,7 @@ let
+           envStr;
+         }
      ;
-     envInfo = map (
+-    envInfo = map (
++    envInfo = lib.attrsets.foldAttrs (n: a: [n] ++ a) [] (map (
        pkg:
-+      # for every package in envPkgs, do the following for every env key and value
+       # for every package in envPkgs, do the following for every env key and value
        (lib.attrsets.mapAttrs (
-+        # env var name
-         name:
-+        # env var value
-         value:
-         replaceAllOutputs {
-           inherit pkg;
+@@ -97,10 +97,8 @@ let
+           envStr = value;
+         }
+       ) pkg.propagateEnv)
+-    ) envPkgs;
++    ) envPkgs);
+     # envInfo_ = builtins.trace "envInfo is ${(builtins.toJSON envInfo)}" envInfo;
+-    envInfoFolded = lib.attrsets.foldAttrs (n: a: [n] ++ a) [] envInfo;
+-    # envInfoFolded_ = builtins.trace "envInfoFolded is ${(builtins.toJSON envInfoFolded)}" envInfoFolded;
+     # Where we add stuff according to encyclopedia.wrapOut
+     envInfoWithLocal = lib.attrsets.mapAttrs (
+       name:
+@@ -109,7 +107,7 @@ let
+         values ++ (lib.lists.flatten encyclopedia.wrapOut.${name})
+       else
+         values
+-    ) envInfoFolded;
++    ) envInfo;
+     # envInfoWithLocal_ = builtins.trace "envInfoWithLocal is ${(builtins.toJSON envInfoWithLocal)}" envInfoWithLocal;
+     makeWrapperArgs = lib.attrsets.mapAttrsToList (
+       key:
