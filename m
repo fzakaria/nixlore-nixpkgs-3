@@ -1,22 +1,33 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium-vaapi: init
-Date: Sun, 12 Apr 2020 13:56:10 +0000
-Message-ID: <85076.rc407201820@nixpkgs.nixlore.dev>
-In-Reply-To: <85076.rc407200514@nixpkgs.nixlore.dev>
-References: <85076@nixpkgs.nixlore.dev> <85076.rc407200514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-10_x: 10.20.0 -> 10.20.1
+Date: Sun, 12 Apr 2020 14:09:32 +0000
+Message-ID: <85079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407201820
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85079
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18718,6 +18718,8 @@ in
->  
->    chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
->  
-> +  chromiumVaapi = chromium.override { useVaapi = true; };
 
-Probably I should rename it to `chromium-vaapi`?
+###### Motivation for this change
+Changelog: https://github.com/nodejs/node/releases/tag/v10.20.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85079
+base-commit: 681db603640dac395b0f76eb666f39019457131b
