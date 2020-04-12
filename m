@@ -1,15 +1,15 @@
-From: "shuhaowu" <shuhaowu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matplotlib with enableQt = false will attempt to use Qt and if Qt is imported by another package
-Date: Sun, 12 Apr 2020 13:35:17 +0000
-Message-ID: <85046.c612615511@nixpkgs.nixlore.dev>
-In-Reply-To: <85046@nixpkgs.nixlore.dev>
-References: <85046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: fix typo in ruleset example
+Date: Sun, 12 Apr 2020 13:38:56 +0000
+Message-ID: <84946.merged.1586698736@nixpkgs.nixlore.dev>
+In-Reply-To: <84946@nixpkgs.nixlore.dev>
+References: <84946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85046#issuecomment-612615511
-X-GitHub-Login: shuhaowu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84946
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect matplotlib is detecting if it can import pyside, which is possible as pyside exist in this nix shell environment. However, if enableqt is explicitly false, the nix build of matplotlob shouldn't try to use it IMO.
+Merged into master as 56c8b7eeda621d41a4ef29c47ec784542738a1fd.
