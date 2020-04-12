@@ -1,41 +1,72 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd|filesystems: mount and evacuate /sys/fs/pstore using systemd-pstore
-Date: Sun, 12 Apr 2020 12:43:13 +0000
-Message-ID: <85073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/filesystems: mount persistent storage to /sys/fs/pstore
+Date: Sun, 12 Apr 2020 12:43:14 +0000
+Message-ID: <85073.patch.870fa77ff6ee@nixpkgs.nixlore.dev>
+In-Reply-To: <85073@nixpkgs.nixlore.dev>
+References: <85073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85073/commits/870fa77ff6eeba7eff8596869b50c4c475033c03
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently limited size pstores eventually fill up and logs of any panics stop being saved, making it harder to diagnose them. This enables the systemd-pstore service, which frees them automatically and adds them to the journal.
-
-###### Design
-We can't mount /sys/fs/pstore with the other special file systems, because at that time the kernel hasn't loaded the pstore module yet.
-systemd cannot mount virtual file systems that expose APIs, so we can't use a mount unit.
-Instead we just create a <del>very simple</del> systemd service that does the job.
-
-On systems without pstore I expect the modprobe service to fail, which doesn't look nice in the journal, but I'm not aware of a good alternative.
-
-Left for another time is making usage of the EFI variable pstore optional, which it currently is not even without this PR (this one just adds the vacuuming instead of only dumping into it).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85073
-base-commit: fe50cb0ee149ab86277ab16a9f0fdd480df43eb2
+ nixos/modules/tasks/filesystems.nix | 34 +++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index e468cb880039..2aeb8598ada8 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -272,10 +272,10 @@ in
+         wants = [ "local-fs.target" "remote-fs.target" ];
+       };
+ 
+-    # Emit systemd services to format requested filesystems.
+     systemd.services =
+-      let
+ 
++    # Emit systemd services to format requested filesystems.
++      let
+         formatDevice = fs:
+           let
+             mountPoint' = "${escapeSystemdPath fs.mountPoint}.mount";
+@@ -302,8 +302,34 @@ in
+             unitConfig.DefaultDependencies = false; # needed to prevent a cycle
+             serviceConfig.Type = "oneshot";
+           };
+-
+-      in listToAttrs (map formatDevice (filter (fs: fs.autoFormat) fileSystems));
++      in listToAttrs (map formatDevice (filter (fs: fs.autoFormat) fileSystems)) // {
++    # Mount /sys/fs/pstore for evacuating panic logs and crashdumps from persistent storage onto the disk using systemd-pstore.
++    # This cannot be done with the other special filesystems because the pstore module (which creates the mount point) is not loaded then.
++    # Since the pstore filesystem is usually empty right after mounting because the backend isn't registered yet, and a path unit cannot detect files inside of it, the same service waits for that to happen. systemd's restart mechanism can't be used here because the first failure also fails all dependent units.
++        "mount-pstore" = {
++          serviceConfig = {
++            Type = "oneshot";
++            ExecStart = "${pkgs.utillinux}/bin/mount -t pstore -o nosuid,noexec,nodev pstore /sys/fs/pstore";
++            ExecStartPost = pkgs.writeShellScript "wait-for-pstore.sh" ''
++              set -eu
++              TRIES=0
++              while [ $TRIES -lt 20 ] && [ "$(cat /sys/module/pstore/parameters/backend)" = "(null)" ]; do
++                sleep 0.1
++                TRIES=$((TRIES+1))
++              done
++            '';
++            RemainAfterExit = true;
++          };
++          unitConfig = {
++            ConditionVirtualization = "!container";
++            DefaultDependencies = false; # needed to prevent a cycle
++          };
++          after = [ "modprobe@pstore.service" ];
++          requires = [ "modprobe@pstore.service" ];
++          before = [ "systemd-pstore.service" ];
++          wantedBy = [ "systemd-pstore.service" ];
++        };
++      };
+ 
+     systemd.tmpfiles.rules = [
+       "d /run/keys 0750 root ${toString config.ids.gids.keys}"
