@@ -1,48 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix FreeBSD support
-Date: Sun, 12 Apr 2020 11:02:12 +0000
-Message-ID: <81459.c612597520@nixpkgs.nixlore.dev>
-In-Reply-To: <81459@nixpkgs.nixlore.dev>
-References: <81459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
+Date: Sun, 12 Apr 2020 11:22:20 +0000
+Message-ID: <81366.rc407184033@nixpkgs.nixlore.dev>
+In-Reply-To: <81366.rc407180136@nixpkgs.nixlore.dev>
+References: <81366@nixpkgs.nixlore.dev> <81366.rc407180136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81459#issuecomment-612597520
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#discussion_r407184033
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > > I am currently on `FreeBSD freebsd 13.0-CURRENT`.
-> > > > When I run `nix-build` it fails however:
-> > > > ```
-> > > > $ truss -o /tmp/trace -f nix-build -A curl
-> > > > ```
-> > > >
-> > > >
-> > > > [trace.txt](https://github.com/NixOS/nixpkgs/files/4403742/trace.txt)
-> > > > I will have a deeper look later.
-> > >
-> > >
-> > > Seems like following is the culprit:
-> > > ```
-> > > 46107: setuid(0x3e9)				 = 0 (0x0)
-> > > 46107: kill(-1,SIGKILL)				 ERR#1 'Operation not permitted'
-> > > ```
-> > >
-> > >
-> > > Did you try building it in multi-user/daemon mode ? or single-user ?
-> > > I guess you are not able to build `stdenv` either ? Also could you share the build output (stdout/stderr, or from `/nix/var/log/`) ?
-> >
-> >
-> > It fails both in single-user mode and with nix-daemon:
-> > ```
-> > root@freebsd:~ # nix-daemon
-> > accepted connection from pid <unknown>, user root (trusted)
-> > error: cannot kill processes for uid '1001': Operation not permitted
-> > accepted connection from pid <unknown>, user root (trusted)
-> > error: cannot kill processes for uid '1001': Operation not permitted
-> > ```
->
-> This is interesting. I'm testing it in `12.1-RELEASE` and had no such issue. I wonder if you have some fancy security setting enabled in `13-CURRENT`. Could you maybe try it with `12.1-RELEASE` ?
+> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
+> @@ -29,6 +29,29 @@ let
+> [...]
+> +    (builtins.toFile "log-to-current-directory-by-default.patch" ''
+> +# By default, create log files in current directory.
+> +--- ../original/py-kms/pykms_Client.py
+> ++++ py-kms/pykms_Client.py
+> +@@ -48,5 +48,5 @@
+> +                     'choi' : ["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG", "MINI"]},
+> +         'lfile' : {'help' : 'Use this option to set an output log file. The default is \"pykms_logclient.log\" or type \"STDOUT\" to view log info on stdout.',
+> +-                   'def' : os.path.dirname(os.path.abspath( __file__ )) + "/pykms_logclient.log", 'des' : "logfile"},
 
-I am using the official qemu image without any non-standard modifications.
+Well, creating the log file in the executable's directory seems to be a deliberate decision made upstream. I don't think I'm willing to debate it with them.
