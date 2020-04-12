@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] crystal: change all crystal programs to use buildCrystalPackage and update pkgs
-Date: Sun, 12 Apr 2020 12:55:19 +0000
-Message-ID: <83054.c612609922@nixpkgs.nixlore.dev>
-In-Reply-To: <83054@nixpkgs.nixlore.dev>
-References: <83054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: switch from Dropbear to OpenSSH
+Date: Sun, 12 Apr 2020 13:56:41 +0000
+Message-ID: <82603.c612618586@nixpkgs.nixlore.dev>
+In-Reply-To: <82603@nixpkgs.nixlore.dev>
+References: <82603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83054#issuecomment-612609922
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82603#issuecomment-612618586
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build crystal2nix mint scry gitAndTools.thicket
+Cool! Thanks :)
+
+Just wanted to make sure someone knew about it :)
