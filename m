@@ -1,20 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Redmine server options
-Date: Sun, 12 Apr 2020 12:17:04 +0000
-Message-ID: <85003.c612605579@nixpkgs.nixlore.dev>
-In-Reply-To: <85003@nixpkgs.nixlore.dev>
-References: <85003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] stdenv: support __structuredAttrs, opt-in per package
+Date: Sun, 12 Apr 2020 12:22:04 +0000
+Message-ID: <85042.c612606203@nixpkgs.nixlore.dev>
+In-Reply-To: <85042@nixpkgs.nixlore.dev>
+References: <85042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85003#issuecomment-612605579
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042#issuecomment-612606203
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pvgoran looking good :+1: I'll test this in the next week or two.
-
-If you're a `redmine` user do you have capacity and ability to test this: https://github.com/NixOS/nixpkgs/pull/84823 as well? Of specialnote to you is the following line in https://github.com/aanderse/nixpkgs/blob/8eefb7ce147bccc9ef4a17175455fe0bc9bcaab1/pkgs/applications/version-management/redmine/default.nix
-```
-groups = [ "development" "ldap" "markdown" "minimagick" "openid" "test" ];
-```
+I'd prefer not to do this currently until the work on stdenv has been stabilised. Only yesterday I pushed more changes to that. Also `nix-shell -A` doesn't have support for strucutured-attrs builds, which I'm planning to look at in the next ~2 weeks. I don't think this makes any sense right now, sorry, maybe in 3-4 weeks but I hope when the larger issue with nix-shell is fixed we might just be able to merge it at once. And we should probably go through an RFC as we're changing `stdenv/mkDerivation` API in places.
