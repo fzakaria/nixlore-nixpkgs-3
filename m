@@ -1,33 +1,53 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] setup.sh: add dontPatch
-Date: Sun, 12 Apr 2020 11:05:57 +0000
-Message-ID: <85067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] setup.sh: add dontPatch
+Date: Sun, 12 Apr 2020 11:05:58 +0000
+Message-ID: <85067.patch.5384d7288522@nixpkgs.nixlore.dev>
+In-Reply-To: <85067@nixpkgs.nixlore.dev>
+References: <85067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85067/commits/5384d7288522cd44ba5e766a29576426a219b400
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #85038
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85067
-base-commit: 11e0f5993b1caa28b9e1b8c3508c63e611214b43
+ doc/stdenv/stdenv.xml        | 10 ++++++++++
+ pkgs/stdenv/generic/setup.sh |  1 +
+ 2 files changed, 11 insertions(+)
+
+diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
+index 1e97bf6157bb..78e71b032d7d 100644
+--- a/doc/stdenv/stdenv.xml
++++ b/doc/stdenv/stdenv.xml
+@@ -727,6 +727,16 @@ passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ]
+ 
+    <variablelist>
+     <title>Variables controlling the patch phase</title>
++    <varlistentry>
++     <term>
++      <varname>dontPatch</varname>
++     </term>
++     <listitem>
++      <para>
++       Set to true to skip the patch phase.
++      </para>
++     </listitem>
++    </varlistentry>
+     <varlistentry>
+      <term>
+       <varname>patches</varname>
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index ad52c8e5a7c9..839757945a2b 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1266,6 +1266,7 @@ genericBuild() {
+ 
+     for curPhase in $phases; do
+         if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then continue; fi
++        if [[ "$curPhase" = patchPhase && -n "${dontPatch:-}" ]]; then continue; fi
+         if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
+         if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
+         if [[ "$curPhase" = checkPhase && -z "${doCheck:-}" ]]; then continue; fi
