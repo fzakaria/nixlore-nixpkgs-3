@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simutrans: 120.2.2 -> 120.4.1
-Date: Sun, 12 Apr 2020 08:28:25 +0000
-Message-ID: <83022.merged.1586680105@nixpkgs.nixlore.dev>
-In-Reply-To: <83022@nixpkgs.nixlore.dev>
-References: <83022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Sun, 12 Apr 2020 08:58:17 +0000
+Message-ID: <82920.c612584668@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83022
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-612584668
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5259a9572c266acabf956e0d95662177abb0d49.
+> @betaboon yeah I think these two settings are not configurable through the new config, however you should be able to use `services.jitsi-meet.videobridge.extraProperties` to set them
+
+i can confirm this works :)
