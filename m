@@ -1,51 +1,31 @@
 From: "ElXreno" <elxreno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium-vaapi: init
-Date: Sun, 12 Apr 2020 13:37:56 +0000
-Message-ID: <85076.patch.54d3885e90ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Clean up trailing spaces in pkgs/top-level/all-packages.nix
+Date: Sun, 12 Apr 2020 13:37:57 +0000
+Message-ID: <85076.patch.b119382d51af@nixpkgs.nixlore.dev>
 In-Reply-To: <85076@nixpkgs.nixlore.dev>
 References: <85076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076/commits/54d3885e90ae1f0f63b413f034840ae76c989435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076/commits/b119382d51afc10cd2b5e0b781b2546faf44b34e
 X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-provide chromium-vaapi without disabled acceleration for video encoding and decoding
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                            | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index 564e50b86709..6d4a2ab0ea67 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -12,11 +12,11 @@
- , proprietaryCodecs ? true
- , enablePepperFlash ? false
- , enableWideVine ? false
--, useVaapi ? false # test video on radeon, before enabling this
-+, useVaapi ? true
- , useOzone ? false
- , cupsSupport ? true
- , pulseSupport ? config.pulseaudio or stdenv.isLinux
--, commandLineArgs ? ""
-+, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
- }:
- 
- let
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57d1b5a87798..585c5813ed45 100644
+index 585c5813ed45..7add74aca121 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18718,6 +18718,8 @@ in
+@@ -5711,7 +5711,7 @@ in
+   padthv1 = libsForQt5.callPackage ../applications/audio/padthv1 { };
  
-   chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
- 
-+  chromium-vaapi = chromium.override { commandLineArgs = ""; };
+   page = callPackage ../tools/misc/page { };
+-  
 +
-   chronos = callPackage ../applications/networking/cluster/chronos { };
+   pagmo2 = callPackage ../development/libraries/pagmo2 { };
  
-   chromiumBeta = lowPrio (chromium.override { channel = "beta"; });
+   pakcs = callPackage ../development/compilers/pakcs { };
