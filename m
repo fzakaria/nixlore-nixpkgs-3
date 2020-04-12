@@ -1,30 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix: Socket path too long on macOS (regression)
-Date: Sun, 12 Apr 2020 01:19:01 +0000
-Message-ID: <84803.c612547267@nixpkgs.nixlore.dev>
-In-Reply-To: <84803@nixpkgs.nixlore.dev>
-References: <84803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
+Date: Sun, 12 Apr 2020 01:22:36 +0000
+Message-ID: <85021.rc407130848@nixpkgs.nixlore.dev>
+In-Reply-To: <85021@nixpkgs.nixlore.dev>
+References: <85021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84803#issuecomment-612547267
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#discussion_r407130848
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5d583db5a236c346b9c47b1a35f7f1c1c7b3b933 is the commit that introduced this regression. cc @edolstra
+> diff --git a/pkgs/games/osu/default.nix b/pkgs/games/osu/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    export LD_LIBRARY_PATH="$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}${icu}/lib"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Rhythm is just a click away";
+> +    homepage = "https://osu.ppy.sh";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ oxalicc ];
+
+```suggestion
+    maintainers = with maintainers; [ oxalica ];
 ```
-builder for '/nix/store/r1y3apivhb1ppjljr412k7v2qw7c7wcx-nix-2.3.3.drv' failed with exit code 2                                         
-error: build of '/nix/store/r1y3apivhb1ppjljr412k7v2qw7c7wcx-nix-2.3.3.drv' failed                                                      
-5d583db5a236c346b9c47b1a35f7f1c1c7b3b933 is the first bad commit    
-commit 5d583db5a236c346b9c47b1a35f7f1c1c7b3b933        
-Author: Eelco Dolstra <edolstra@gmail.com>                                                                                              
-Date:   Fri Apr 3 23:04:04 2020 +0200                                                                                                   
-                                                                    
-    Remove Nix 1.x                                           
-                                                                                                                                        
- pkgs/tools/package-management/nix/default.nix | 39 +++++++--------------------
- pkgs/top-level/all-packages.nix               |  1 -               
- 2 files changed, 10 insertions(+), 30 deletions(-)
-bisect run success                     
-```
+
+One letter off, and borg would have been happy :P
