@@ -1,15 +1,17 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iosevka: needs update from 2.3.3 to 3.0.0-rc.6
-Date: Sun, 12 Apr 2020 21:48:01 +0000
-Message-ID: <85088.closed.1586728081@nixpkgs.nixlore.dev>
-In-Reply-To: <85088@nixpkgs.nixlore.dev>
-References: <85088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: use runCommandNoCCLocal for config gen
+Date: Sun, 12 Apr 2020 22:13:44 +0000
+Message-ID: <85092.r391899377@nixpkgs.nixlore.dev>
+In-Reply-To: <85092@nixpkgs.nixlore.dev>
+References: <85092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85088
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85092#pullrequestreview-391899377
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>
