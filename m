@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "invokesus" <invokesus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: transmission-remote-gtk missing icons
-Date: Sun, 12 Apr 2020 07:22:43 +0000
-Message-ID: <84983.c612575497@nixpkgs.nixlore.dev>
-In-Reply-To: <84983@nixpkgs.nixlore.dev>
-References: <84983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.PDL and dep
+Date: Sun, 12 Apr 2020 07:23:53 +0000
+Message-ID: <85013.rc407158900@nixpkgs.nixlore.dev>
+In-Reply-To: <85013.rc407131086@nixpkgs.nixlore.dev>
+References: <85013@nixpkgs.nixlore.dev> <85013.rc407131086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84983#issuecomment-612575497
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013#discussion_r407158900
+X-GitHub-Login: invokesus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's just that there is no "package" with the name "high contrast" that's an icon theme. `nix search icon theme` gives you some packages that do provide icon themes.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -14747,6 +14762,52 @@ let
+> [...]
+> +    buildInputs = [ DevelChecklib TestDeep TestException TestWarn ] ++
+> +                  (with pkgs; [ gsl freeglut xorg.libXmu xorg.libXi ]);
+> +
+> +    propagatedBuildInputs = [
+> +      AstroFITSHeader
+> +      ConvertUU
+> +      ExtUtilsF77
+> +      FileMap
+
+As I mention above, this needs #84600 to be merged first. :)
