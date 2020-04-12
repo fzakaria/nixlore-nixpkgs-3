@@ -1,47 +1,49 @@
 From: "Greg Price" <gnprice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] stdenv: handle phases, prePhases, etc., under structured attrs
-Date: Sun, 12 Apr 2020 00:44:19 +0000
-Message-ID: <85042.patch.49189acc977b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] stdenv: handle srcs under structured attrs
+Date: Sun, 12 Apr 2020 00:44:20 +0000
+Message-ID: <85042.patch.7e2cc3654cc3@nixpkgs.nixlore.dev>
 In-Reply-To: <85042@nixpkgs.nixlore.dev>
 References: <85042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042/commits/49189acc977b4d985fece9c383e3de003130048a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85042/commits/7e2cc3654cc3f28c4666aa58eb61b85742eebf03
 X-GitHub-Login: gnprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We don't disturb the `srcs` variable itself, because that could
+interact with a postUnpack or other hook.  Just let it remain
+either a string or an array, depending on whether this derivation
+has structured attrs.
 ---
- pkgs/stdenv/generic/setup.sh | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 70ca310558ee..a47669806218 100644
+index a47669806218..a10550bfabd9 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -1278,14 +1278,18 @@ genericBuild() {
-         return
+@@ -876,6 +876,13 @@ unpackPhase() {
+         srcs="$src"
      fi
  
--    if [ -z "${phases:-}" ]; then
--        phases="${prePhases:-} unpackPhase patchPhase ${preConfigurePhases:-} \
--            configurePhase ${preBuildPhases:-} buildPhase checkPhase \
--            ${preInstallPhases:-} installPhase ${preFixupPhases:-} fixupPhase installCheckPhase \
--            ${preDistPhases:-} distPhase ${postPhases:-}";
-+    if [ -z "${phases[*]:-}" ]; then
-+        phases="${prePhases[*]:-} unpackPhase patchPhase ${preConfigurePhases[*]:-} \
-+            configurePhase ${preBuildPhases[*]:-} buildPhase checkPhase \
-+            ${preInstallPhases[*]:-} installPhase ${preFixupPhases[*]:-} fixupPhase installCheckPhase \
-+            ${preDistPhases[*]:-} distPhase ${postPhases[*]:-}";
-     fi
++    local -a srcsArray
++    if [ -n "$__structuredAttrs" ]; then
++        srcsArray=( "${srcs[@]}" )
++    else
++        srcsArray=( $srcs )
++    fi
++
+     # To determine the source directory created by unpacking the
+     # source archives, we record the contents of the current
+     # directory, then look below which directory got added.  Yeah,
+@@ -888,7 +895,7 @@ unpackPhase() {
+     done
  
--    for curPhase in $phases; do
-+    # The use of ${phases[*]} gives the correct behavior both with and
-+    # without structured attrs.  This relies on the fact that each
-+    # phase name is space-free, which it must be because it's the name
-+    # of either a shell variable or a shell function.
-+    for curPhase in ${phases[*]}; do
-         if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then continue; fi
-         if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
-         if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
+     # Unpack all source archives.
+-    for i in $srcs; do
++    for i in "${srcsArray[@]}"; do
+         unpackFile "$i"
+     done
+ 
