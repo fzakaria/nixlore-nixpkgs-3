@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LLVM: Always pass host/target info to compiler-rt/libstdcxxClang
-Date: Mon, 13 Apr 2020 17:13:06 +0000
-Message-ID: <84531.c612994642@nixpkgs.nixlore.dev>
-In-Reply-To: <84531@nixpkgs.nixlore.dev>
-References: <84531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bash-completion: 2.9 -> 2.10
+Date: Mon, 13 Apr 2020 17:28:48 +0000
+Message-ID: <84485.c613001745@nixpkgs.nixlore.dev>
+In-Reply-To: <84485@nixpkgs.nixlore.dev>
+References: <84485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84531#issuecomment-612994642
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84485#issuecomment-613001745
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh this reminds me, there are some things I synced up to version 9 on master and 20.03, but not 10. Let me do that first.
+Thanks. Also pushed GNOME Shell fix, which would have been broken by this.
