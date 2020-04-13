@@ -1,37 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tigervnc: unbreak the build (and add tests)
-Date: Mon, 13 Apr 2020 04:02:51 +0000
-Message-ID: <85124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tigervnc: unbreak the build
+Date: Mon, 13 Apr 2020 04:02:52 +0000
+Message-ID: <85124.patch.93b4cbf4322a@nixpkgs.nixlore.dev>
+In-Reply-To: <85124@nixpkgs.nixlore.dev>
+References: <85124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85124/commits/93b4cbf4322adc4deb540c51f9e9ad018b56f477
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Right now, the vncserver of tigervnc doesn't start because `xauth` is missing from `$PATH`. This pull request fixes this and also adds a basic test, both for tigervnc and for tightvnc.
-
-Note that tightvnc in principle has the same xauth problem, but there it has already been solved by patching the start script (by replacing `xauth` with `${xauth}`). Here we simply add it to the path with `makeBinPath`. I don't know which procedure is best practice.
-
-I was not able to actually run the test I added since the computers I have access to lack kvm support.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85124
-base-commit: b7d362ab913746939a36720cf1300a2327a0355f
+ pkgs/tools/admin/tigervnc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/admin/tigervnc/default.nix b/pkgs/tools/admin/tigervnc/default.nix
+index 9f105a7d5d55..0bb291d797ba 100644
+--- a/pkgs/tools/admin/tigervnc/default.nix
++++ b/pkgs/tools/admin/tigervnc/default.nix
+@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
+     rm -f $out/lib/xorg/protocol.txt
+ 
+     wrapProgram $out/bin/vncserver \
+-      --prefix PATH : ${stdenv.lib.makeBinPath (with xorg; [ xterm twm xsetroot ]) }
++      --prefix PATH : ${stdenv.lib.makeBinPath (with xorg; [ xterm twm xsetroot xauth ]) }
+   '';
+ 
+   buildInputs = with xorg; [
