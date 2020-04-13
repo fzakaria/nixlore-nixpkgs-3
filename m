@@ -1,27 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
-Date: Mon, 13 Apr 2020 23:11:31 +0000
-Message-ID: <85169.rc407771499@nixpkgs.nixlore.dev>
-In-Reply-To: <85169.rc407741658@nixpkgs.nixlore.dev>
-References: <85169@nixpkgs.nixlore.dev> <85169.rc407741658@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 23:16:54 +0000
+Message-ID: <85169.c613142571@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#discussion_r407771499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613142571
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-> @@ -1,76 +1,91 @@
-> [...]
-> +    icu              # icu-i18n required by libvisio-0.1, libcdr-0.1
-> +    libwpd           # libwpd-0.10 required by libwpg-0.3
-> +    libxkbcommon     # xkbcommon required by gdk-3.0
-> +    epoxy            # epoxy required by gdk-3.0
-> +    dbus             # dbus-1 required by atk-bridge-2.0
-> +    at-spi2-core     # atspi-2 required by atk-bridge-2.0
-> +    at-spi2-atk      # atspi-2 required by atk-bridge-2.0
-> +    libXtst          # xtst required by atspi-2
-
-I think those are just `Requires.private` and CMake complains about them but the build still continues.
+For now, we should also bump to 0.92.5: https://github.com/NixOS/nixpkgs/pull/85184
