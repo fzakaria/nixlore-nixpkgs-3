@@ -1,12 +1,12 @@
 From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: init at 0.2.3
-Date: Mon, 13 Apr 2020 08:38:57 +0000
-Message-ID: <83203.rc407379817@nixpkgs.nixlore.dev>
-In-Reply-To: <83203.rc407356093@nixpkgs.nixlore.dev>
-References: <83203@nixpkgs.nixlore.dev> <83203.rc407356093@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 08:39:11 +0000
+Message-ID: <83203.rc407379908@nixpkgs.nixlore.dev>
+In-Reply-To: <83203.rc407356032@nixpkgs.nixlore.dev>
+References: <83203@nixpkgs.nixlore.dev> <83203.rc407356032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83203#discussion_r407379817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83203#discussion_r407379908
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/py-multihash/default.nix b/pkgs/development/python-modules/py-multihash/default.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +
-> +  meta = with lib; {
-> +    description = "Self describing hashes - for future proofing";
-> +    homepage = "https://github.com/multiformats/py-multihash";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ rakesh4g ];
-> +  };
-> +
+> +, morphys
+> +, pytest
+> +, pytestcov
+> +, pytestrunner
+> +, six
+> +, variants
+> +, varint
+> +}:
 
 done
