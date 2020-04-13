@@ -1,24 +1,15 @@
-From: "kalricdev" <kalricdev@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start FreeCAD on Debian
-Date: Sun, 12 Apr 2020 19:22:59 +0000
-Message-ID: <73725.c612663855@nixpkgs.nixlore.dev>
-In-Reply-To: <73725@nixpkgs.nixlore.dev>
-References: <73725@nixpkgs.nixlore.dev>
+Subject: Re: ms-python.python vscode extension fails with "... Couldn't find a valid ICU package ..."
+Date: Mon, 13 Apr 2020 01:31:10 +0000
+Message-ID: <73810.c612709354@nixpkgs.nixlore.dev>
+In-Reply-To: <73810@nixpkgs.nixlore.dev>
+References: <73810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73725#issuecomment-612663855
-X-GitHub-Login: kalricdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73810#issuecomment-612709354
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I find a little workaround for this problem on a non-nixos system (ubuntu 19.10)
-the package I am using is rofi.
-
-the command is:
-`export FONTCONFIG_FILE=$(find /nix/store -name "fonts.conf")`
-
-just create a shell script with that on the first line and at the second line put the name of the package you are executing, I also have problems with locales.
-
-and this is the fix:
-`export LOCALE_ARCHIVE=$(nix-build '<nixpkgs>' -A glibcLocales)/lib/locale/locale-archive`
+I was thinking of `python3Packages.python-language-server` but that's a different upstream. nevermind
