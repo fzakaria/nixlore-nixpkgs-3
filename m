@@ -1,20 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish shell (3.0.2) unable to find $pager for built-ins
-Date: Mon, 13 Apr 2020 17:36:48 +0000
-Message-ID: <85158.c613005491@nixpkgs.nixlore.dev>
-In-Reply-To: <85158@nixpkgs.nixlore.dev>
-References: <85158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: add direnv as service dependency
+Date: Mon, 13 Apr 2020 17:38:03 +0000
+Message-ID: <85144.c613006072@nixpkgs.nixlore.dev>
+In-Reply-To: <85144@nixpkgs.nixlore.dev>
+References: <85144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85158#issuecomment-613005491
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85144#issuecomment-613006072
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw, I think it's really time move or *remove* this cruft.
-This comment is at least 6 years old:
-```
-# This module defines a standard configuration for NixOS global environment.
-# Most of the stuff here should probably be moved elsewhere sometime.
-```
+I have to agree with @doronbehar , although the application has support for direnv, It should not bring the package into the environment. Not to mention this doesn't even correctly install direnv as direnv requires additional steps for it to work https://github.com/direnv/direnv/blob/master/docs/hook.md#bash
