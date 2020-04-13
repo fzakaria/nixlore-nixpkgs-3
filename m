@@ -1,29 +1,105 @@
-From: "ArdaXi" <ArdaXi@users.noreply.github.com>
+From: "georgyo" <georgyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Sun, 12 Apr 2020 22:36:11 +0000
-Message-ID: <82920.rc407260934@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.rc407110048@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.rc407110048@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 12:37:24 +0000
+Message-ID: <82920.c612881096@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r407260934
-X-GitHub-Login: ArdaXi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-612881096
+X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-> @@ -0,0 +1,497 @@
-> [...]
-> +          # used for jicofo<->prosody user connection
-> +          echo | ${config.services.prosody.package}/bin/prosodyctl cert generate auth.${cfg.hostName}
-> +        fi
-> +
-> +        # don't know how to add it to the system-wide ceritificate bundle, instead convert it to java truststore and pass it to jicofo
-> +        rm -f ${dataDir}/prosody-ca.jks
-> +        ${pkgs.jre}/bin/keytool -importcert -file auth.${cfg.hostName}.crt -keystore ${dataDir}/prosody-ca.jks -storepass javapls -noprompt
-> +        chown root:jitsi-meet ${dataDir}/prosody-ca.jks
+This MR comment stream is pretty long, but I can confirm that this works.
+ 
+It would be nice if the jitsi p2p stuff had a clear path to make it work, but I think this MR is good to go and awesome!
 
-For what it's worth, the current setup mimics exactly what both the official upstream package and the manual instructions do. I would certainly not use ACME as a default. There could be some value to being able to provide custom certificates for (for example) a system with _just_ a videobridge.
+If anyone wants to get their jitsi instance to do p2p, here is what I did to make it this work, as there is a lot of moving parts. But it was possible to get it working without any modifications to this MR.
 
-That would also require the ability to run the components separately, which should probably be in a separate PR. Without that separation, it doesn't make a lot of sense to move away from contained self-signed certs.
+```
+  security.acme = {
+    email = "acme@example.com";
+    acceptTerms = true;
+    certs = {
+      ${config.services.coturn.realm} = {
+        postRun = "systemctl restart coturn.service";
+        user = "turnserver";
+        group = "turnserver";
+        webroot = "/var/lib/acme/acme-challenges";
+      };
+    };
+  };
+
+  services.nginx = {
+    enable = true;
+    recommendedProxySettings = true;
+    virtualHosts."default.example.com" = {
+      default = true;
+      root = "/var/lib/acme/acme-challenges";
+    };
+    virtualHosts."meet.example.com" = {
+      enableACME = true;
+      forceSSL = true;
+    };
+  };
+
+
+  services.coturn = rec {
+    enable = true;
+    no-cli = true;
+    no-tcp-relay = true;
+    min-port = 49000;
+    max-port = 50000;
+    use-auth-secret = true;
+    static-auth-secret = "REDACTED";
+    realm = "turn.example.com";
+    cert = "${config.security.acme.certs.${realm}.directory}/full.pem";
+    pkey = "${config.security.acme.certs.${realm}.directory}/key.pem";
+    extraConfig = ''
+      # for debugging
+      verbose
+      # ban private IP ranges
+      denied-peer-ip=10.0.0.0-10.255.255.255
+      denied-peer-ip=192.168.0.0-192.168.255.255
+      denied-peer-ip=172.16.0.0-172.31.255.255
+      denied-peer-ip=127.0.0.0-127.255.255.255
+      denied-peer-ip=224.0.0.0-224.255.255.255
+      denied-peer-ip=255.255.255.255-255.255.255.255
+    '';
+  };
+
+  services.prosody.extraConfig = ''
+    turncredentials_secret = "${config.services.coturn.static-auth-secret}";
+    turncredentials_port = 3478;
+    turncredentials_ttl = 3600;
+    turncredentials = {
+      { type = "stun", host = "${config.services.coturn.realm}" },
+      { type = "turn", host = "${config.services.coturn.realm}", port = 5349},
+      { type = "turns", host = "${config.services.coturn.realm}", port = 5349, transport = "tcp" }
+    }
+  '';
+  services.prosody.extraPluginPaths = [ "/etc/prosody/plugins" ];
+  services.prosody.extraModules = [ "turncredentials" ];
+
+  services.jitsi-meet = {
+    enable = true;
+    hostName = "meet.example.com";
+    videobridge.openFirewall = true;
+    config = {
+      useStunTurn = true;
+      p2p = {
+        enabled = true;
+        preferH264 = true;
+        useStunTurn = true; #, // Using Turn for p2p connections
+        stunServers = [
+          { urls = "stun:${config.services.coturn.realm}:3478"; }
+          { urls = "stun:stun.l.google.com:19302"; }
+          { urls = "stun:stun1.l.google.com:19302"; }
+          { urls = "stun:stun2.l.google.com:19302"; }
+        ];
+      };
+    };
+  };
+```
