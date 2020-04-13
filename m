@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Mon, 13 Apr 2020 13:17:38 +0000
-Message-ID: <84139.rc407473039@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 13:55:13 +0000
+Message-ID: <84139.rc407489997@nixpkgs.nixlore.dev>
 In-Reply-To: <84139.rc407458355@nixpkgs.nixlore.dev>
 References: <84139@nixpkgs.nixlore.dev> <84139.rc407458355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407473039
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407489997
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p $(dirname ${configPath})
 > +      cp ${cfg.configFile} ${configPath}
 
-Configuration script will run as root now, should fix any permission issues.
+Ok but what is the advantage of using `DynamicUser` over the existing `gitlab-runner` user?
