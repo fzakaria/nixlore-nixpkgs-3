@@ -1,33 +1,33 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] haproxy: remove llvm version override
-Date: Mon, 13 Apr 2020 13:40:49 +0000
-Message-ID: <85151.patch.6a188b293568@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] mosh: pin llvmPackages_7
+Date: Mon, 13 Apr 2020 13:40:50 +0000
+Message-ID: <85151.patch.3bcbaa6710b4@nixpkgs.nixlore.dev>
 In-Reply-To: <85151@nixpkgs.nixlore.dev>
 References: <85151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85151/commits/6a188b293568e168a032e1214618935f7d0e9e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85151/commits/3bcbaa6710b4e28dee2bd86f88238e7cd6f923c1
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 436aa06dd246..89e75eeca595 100644
+index 89e75eeca595..362559971bf2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4135,9 +4135,7 @@ in
-     hdf4 = null;
+@@ -5356,7 +5356,9 @@ in
+     docbook-xsl = docbook_xsl;
    };
  
--  haproxy = callPackage ../tools/networking/haproxy {
--    stdenv = if stdenv.cc.isClang then llvmPackages_6.stdenv else stdenv;
--  };
-+  haproxy = callPackage ../tools/networking/haproxy { };
+-  mosh = callPackage ../tools/networking/mosh { };
++  mosh = callPackage ../tools/networking/mosh {
++    stdenv = if stdenv.cc.isClang then llvmPackages_7.stdenv else stdenv;
++  };
  
-   hackertyper = callPackage ../tools/misc/hackertyper { };
+   mpage = callPackage ../tools/text/mpage { };
  
