@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Mon, 13 Apr 2020 13:55:13 +0000
-Message-ID: <84139.rc407489997@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 13:58:52 +0000
+Message-ID: <84139.rc407491823@nixpkgs.nixlore.dev>
 In-Reply-To: <84139.rc407458355@nixpkgs.nixlore.dev>
 References: <84139@nixpkgs.nixlore.dev> <84139.rc407458355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407489997
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#discussion_r407491823
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p $(dirname ${configPath})
 > +      cp ${cfg.configFile} ${configPath}
 
-Ok but what is the advantage of using `DynamicUser` over the existing `gitlab-runner` user?
+Existing user can be removed :)
+See https://github.com/NixOS/rfcs/pull/52
