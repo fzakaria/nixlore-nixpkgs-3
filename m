@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash-completion: 2.9 -> 2.10
-Date: Mon, 13 Apr 2020 09:48:22 +0000
-Message-ID: <84485.c612833046@nixpkgs.nixlore.dev>
-In-Reply-To: <84485@nixpkgs.nixlore.dev>
-References: <84485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_latest: llvm9->llvm10
+Date: Mon, 13 Apr 2020 11:07:11 +0000
+Message-ID: <84096.c612856042@nixpkgs.nixlore.dev>
+In-Reply-To: <84096@nixpkgs.nixlore.dev>
+References: <84096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84485#issuecomment-612833046
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84096#issuecomment-612856042
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bash-completion
+@lovek323 @7c6f434c @dtzWill could you take a look?
