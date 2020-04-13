@@ -1,27 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "dredozubov" <dredozubov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: init at 0.2.3
-Date: Mon, 13 Apr 2020 08:39:20 +0000
-Message-ID: <83203.rc407379963@nixpkgs.nixlore.dev>
-In-Reply-To: <83203.rc407355904@nixpkgs.nixlore.dev>
-References: <83203@nixpkgs.nixlore.dev> <83203.rc407355904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Mon, 13 Apr 2020 09:53:37 +0000
+Message-ID: <83219.c612834518@nixpkgs.nixlore.dev>
+In-Reply-To: <83219@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83203#discussion_r407379963
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#issuecomment-612834518
+X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-multihash/default.nix b/pkgs/development/python-modules/py-multihash/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, pytestrunner
-> +, six
-> +, variants
-> +, varint
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "py-multihash";
-> +  version = "0.2.3";
-
-done.
+Rebased, all comments addressed.
