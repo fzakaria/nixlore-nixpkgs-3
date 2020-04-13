@@ -1,22 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinphone: fix missing vcard_grammar
-Date: Mon, 13 Apr 2020 06:56:18 +0000
-Message-ID: <84991.c612778679@nixpkgs.nixlore.dev>
-In-Reply-To: <84991@nixpkgs.nixlore.dev>
-References: <84991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
+Date: Mon, 13 Apr 2020 07:14:43 +0000
+Message-ID: <85043.rc407352424@nixpkgs.nixlore.dev>
+In-Reply-To: <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev> <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84991#issuecomment-612778679
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r407352424
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jaakko,
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+> @@ -724,14 +728,15 @@ in
+>            ExecStart = "@${pkg}/bin/httpd httpd -f ${httpdConf}";
 
-> Could you test this?
-> https://github.com/NixOS/nixpkgs/pull/84991.patch
-
-this works, thank you!
-
-Tomas
+Don`t need change to
+```ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";```
+???
