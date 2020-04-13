@@ -1,13 +1,13 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gomplate: init at 3.6.0
-Date: Mon, 13 Apr 2020 20:14:13 +0000
-Message-ID: <85157.rc407693625@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 20:16:08 +0000
+Message-ID: <85157.rc407694652@nixpkgs.nixlore.dev>
 In-Reply-To: <85157.rc407572944@nixpkgs.nixlore.dev>
 References: <85157@nixpkgs.nixlore.dev> <85157.rc407572944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85157#discussion_r407693625
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85157#discussion_r407694652
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  goPackagePath = "github.com/hairyhenderson/gomplate";
 
-True, but I'm using it on the `buildFlagsArray`. I could change the variable name if that makes the intention clearer.
+Then I guess it's not that important, keep it that way.
