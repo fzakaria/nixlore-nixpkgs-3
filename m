@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _3mux: init at 0.2.0
-Date: Mon, 13 Apr 2020 16:43:30 +0000
-Message-ID: <85141.c612981296@nixpkgs.nixlore.dev>
-In-Reply-To: <85141@nixpkgs.nixlore.dev>
-References: <85141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.gensim: 3.8.1 -> 3.8.2
+Date: Mon, 13 Apr 2020 16:43:52 +0000
+Message-ID: <85146.r392268078@nixpkgs.nixlore.dev>
+In-Reply-To: <85146@nixpkgs.nixlore.dev>
+References: <85146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85141#issuecomment-612981296
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85146#pullrequestreview-392268078
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you name it `_3mux` and not `3mux` like in upstream?
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 85146 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.gensim  - python38Packages.gensim
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
