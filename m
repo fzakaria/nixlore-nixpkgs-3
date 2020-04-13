@@ -1,32 +1,73 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ulauncher: 5.6.1 -> 5.7.3
-Date: Mon, 13 Apr 2020 21:47:59 +0000
-Message-ID: <85181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ulauncher: 5.6.1 -> 5.7.3
+Date: Mon, 13 Apr 2020 21:48:00 +0000
+Message-ID: <85181.patch.535ac441c6ca@nixpkgs.nixlore.dev>
+In-Reply-To: <85181@nixpkgs.nixlore.dev>
+References: <85181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85181/commits/535ac441c6ca2880f5a900a563de7af54ebba378
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/Ulauncher/Ulauncher/releases/tag/5.7.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85181
-base-commit: d49d8401ffefd723df62531764136aa3cb5e6392
+ pkgs/applications/misc/ulauncher/default.nix         |  9 ++++-----
+ .../misc/ulauncher/fix-permissions.patch             | 12 ------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/applications/misc/ulauncher/fix-permissions.patch
+
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index 93ef9f3da4fb..34ca82b8d04c 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -17,18 +17,18 @@
+ , librsvg
+ }:
+ 
+-python3Packages.buildPythonApplication rec  {
++python3Packages.buildPythonApplication rec {
+   pname = "ulauncher";
+-  version = "5.6.1";
++  version = "5.7.3";
+ 
+   disabled = python3Packages.isPy27;
+ 
+   src = fetchurl {
+     url = "https://github.com/Ulauncher/Ulauncher/releases/download/${version}/ulauncher_${version}.tar.gz";
+-    sha256 = "14k68lp58wldldhaq4cf0ffkhi81czv4ps9xa86iw1j5b1gd2vbl";
++    sha256 = "0wq2zsq3496fjfg89q01dsm7sb7kv92sycvqm6ad8z1z2kpisrbh";
+   };
+ 
+-  nativeBuildInputs = with python3Packages;  [
++  nativeBuildInputs = with python3Packages; [
+     distutils_extra
+     intltool
+     wrapGAppsHook
+@@ -71,7 +71,6 @@ python3Packages.buildPythonApplication rec  {
+ 
+   patches = [
+     ./fix-path.patch
+-    ./fix-permissions.patch # ulauncher PR #523
+     ./0001-Adjust-get_data_path-for-NixOS.patch
+     ./fix-extensions.patch
+   ];
+diff --git a/pkgs/applications/misc/ulauncher/fix-permissions.patch b/pkgs/applications/misc/ulauncher/fix-permissions.patch
+deleted file mode 100644
+index 9d743c950f9d..000000000000
+--- a/pkgs/applications/misc/ulauncher/fix-permissions.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/ulauncher/utils/Theme.py b/ulauncher/utils/Theme.py
+-index 9cde624..4e36c4f 100644
+---- a/ulauncher/utils/Theme.py
+-+++ b/ulauncher/utils/Theme.py
+-@@ -138,6 +138,9 @@ class Theme:
+-         rmtree(new_theme_dir)
+-         copytree(self.path, new_theme_dir)
+- 
+-+        # change file permissions (because Nix store is read-only)
+-+        os.chmod(new_theme_dir, 0o755)
+-+
+-         return os.path.join(new_theme_dir, 'generated.css')
