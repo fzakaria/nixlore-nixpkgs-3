@@ -1,26 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptags: init at 0.3.2
-Date: Mon, 13 Apr 2020 17:59:28 +0000
-Message-ID: <85112.c613015882@nixpkgs.nixlore.dev>
-In-Reply-To: <85112@nixpkgs.nixlore.dev>
-References: <85112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.mayavi: update from Python 2 to Python 3 (and switch from wxPython to pyqt5)
+Date: Mon, 13 Apr 2020 18:02:09 +0000
+Message-ID: <85171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85112#issuecomment-613015882
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85171
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Call : cd .; git ls-files --cached --exclude-standard
-```
-looks like a lot of these tests call shell code on programs that don't exist.
+###### Motivation for this change
 
-I think you could just make the checkPhase:
-```
-  checkPhase = ''
-    $out/bin/ptags --help > /dev/null
-  '';
-```
-just to make sure it's not trivially broken @bhipple
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85171
+base-commit: 1ad005458f4de1d194bea97c431c36e758c2fee4
