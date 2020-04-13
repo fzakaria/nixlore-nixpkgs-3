@@ -1,62 +1,43 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] jackline: 2019-08-08 -> 2020-03-22
-Date: Mon, 13 Apr 2020 11:31:36 +0000
-Message-ID: <85142.patch.081441122a35@nixpkgs.nixlore.dev>
-In-Reply-To: <85142@nixpkgs.nixlore.dev>
-References: <85142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypandoc: unstable-2018-06-18 -> 1.5
+Date: Mon, 13 Apr 2020 11:33:36 +0000
+Message-ID: <85131.rc407437936@nixpkgs.nixlore.dev>
+In-Reply-To: <85131.patch.9d03736a4cee@nixpkgs.nixlore.dev>
+References: <85131@nixpkgs.nixlore.dev> <85131.patch.9d03736a4cee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142/commits/081441122a351ce7b9a33b9a9908d9e9ba3d020c
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85131#discussion_r407437936
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/jackline/default.nix     | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
+> @@ -3,21 +3,21 @@
+> [...]
+>  
+>    postPatch = ''
+>      # set pandoc path statically
+>      sed -i '/^__pandoc_path = None$/c__pandoc_path = "${pandoc}/bin/pandoc"' pypandoc/__init__.py
+>  
+>      # Fix tests: requires network access
+> -    substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
+> +    substituteInPlace tests.py --replace "pypandoc.convert_file(url, 'html')" "'GPL2 license'"
 
-diff --git a/pkgs/applications/networking/instant-messengers/jackline/default.nix b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-index b3fc9d105151..92857aa1a667 100644
---- a/pkgs/applications/networking/instant-messengers/jackline/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jackline/default.nix
-@@ -1,22 +1,23 @@
- { stdenv, fetchFromGitHub, ocamlPackages }:
- 
--assert stdenv.lib.versionAtLeast ocamlPackages.ocaml.version "4.02.2";
-+assert stdenv.lib.versionAtLeast ocamlPackages.ocaml.version "4.07";
- 
- stdenv.mkDerivation {
-   pname = "jackline";
--  version = "2019-08-08";
-+  version = "unstable-2020-03-22";
- 
-   src = fetchFromGitHub {
-     owner  = "hannesm";
-     repo   = "jackline";
--    rev    = "b934594010a563ded9c0f436e3fab8f1cae29856";
--    sha256 = "076h03jd970xlii90ax6kvgyq67g81gs30yvdzps366n7zzy3yfc";
-+    rev    = "52f84525c74c43e8d03fb1e6ff025ccb2699e4aa";
-+    sha256 = "0wir573ah1w16xzdn9rfwk3569zq4ff5frp0ywq70va4gdlb679c";
-   };
- 
-   buildInputs = with ocamlPackages; [
--                  ocaml ocamlbuild findlib topkg ppx_sexp_conv
--                  erm_xmpp tls nocrypto x509 ocaml_lwt otr astring
--                  ptime notty sexplib hex uutf
-+                  ocaml ocamlbuild findlib topkg ppx_sexp_conv ppx_deriving
-+                  erm_xmpp tls mirage-crypto mirage-crypto-pk x509 domain-name
-+                  ocaml_lwt otr astring ptime mtime notty sexplib hex uutf
-+                  dns-client base64
-                 ];
- 
-   buildPhase = "${ocamlPackages.topkg.run} build --pinned true";
-@@ -25,7 +26,7 @@ stdenv.mkDerivation {
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/hannesm/jackline";
--    description = "Terminal-based XMPP client in OCaml";
-+    description = "minimalistic secure XMPP client in OCaml";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ sternenseemann ];
-   };
+This changes [the test case](https://github.com/bebraw/pypandoc/blob/1.5/tests.py#L182-L185)
+```python
+    def test_basic_conversion_from_http_url(self):
+        url = 'https://raw.githubusercontent.com/bebraw/pypandoc/master/README.md'
+        received = pypandoc.convert_file(url, 'html')
+        assert "GPL2 license" in received
+```
+to
+```python
+    def test_basic_conversion_from_http_url(self):
+        url = 'https://raw.githubusercontent.com/bebraw/pypandoc/master/README.md'
+        received = 'GPL2 license'
+        assert "GPL2 license" in received
+```
+... thereby defeating the purpose of that test case. Wouldn't it be more prudent to skip or completely remove that test case?
+
+(Off course, the current revision of the derivation already does an analogous replacement, so this probably shouldn't block this PR.)
