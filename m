@@ -1,19 +1,35 @@
-From: "snicket2100" <snicket2100@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] advancecomp: version number correctly embedded in binaries
-Date: Mon, 13 Apr 2020 08:28:04 +0000
-Message-ID: <85129.c612805678@nixpkgs.nixlore.dev>
-In-Reply-To: <85129@nixpkgs.nixlore.dev>
-References: <85129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypandoc: unstable-2018-06-18 -> 1.5
+Date: Mon, 13 Apr 2020 08:37:03 +0000
+Message-ID: <85131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85129#issuecomment-612805678
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85131
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is the warning `image_optim` reports without this patch in place:
+###### Motivation for this change
 
-```
-WARN: advpng none at /nix/store/9w01blga4w3ihr3jnkn0ym3x7zg8639b-advancecomp-2.1/bin/advpng (== none) is of unknown version
-```
+Update to latest release of `pypandoc` which finally also contains the bug fixes we switched to unstable for.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @bennofs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85131
+base-commit: 8686922e68dfce2786722acad9593ad392297188
