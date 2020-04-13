@@ -1,35 +1,48 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iodine: improve test in view of #58806
-Date: Mon, 13 Apr 2020 04:23:12 +0000
-Message-ID: <85125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iodine: improve test in view of #58806
+Date: Mon, 13 Apr 2020 04:23:13 +0000
+Message-ID: <85125.patch.f379e74f1e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <85125@nixpkgs.nixlore.dev>
+References: <85125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85125/commits/f379e74f1e8d31541fd44cec2ba9082e2751614a
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some time ago, our iodine package did not support shell metacharacters in passwords. This was fixed in #58806. This pull requests improves the iodine test we have to ensure that metacharacters actually are supported.
-
-I was not actually able to test the new test as I'm lacking machines with KVM support.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85125
-base-commit: b7d362ab913746939a36720cf1300a2327a0355f
+ nixos/tests/iodine.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/iodine.nix b/nixos/tests/iodine.nix
+index 8bd9603a6d6c..41fb2e7778d4 100644
+--- a/nixos/tests/iodine.nix
++++ b/nixos/tests/iodine.nix
+@@ -1,6 +1,7 @@
+ import ./make-test-python.nix (
+   { pkgs, ... }: let
+     domain = "whatever.example.com";
++    password = "false;foo;exit;withspecialcharacters";
+   in
+     {
+       name = "iodine";
+@@ -21,7 +22,7 @@ import ./make-test-python.nix (
+               services.iodine.server = {
+                 enable = true;
+                 ip = "10.53.53.1/24";
+-                passwordFile = "${builtins.toFile "password" "foo"}";
++                passwordFile = "${builtins.toFile "password" password}";
+                 inherit domain;
+               };
+ 
+@@ -41,7 +42,7 @@ import ./make-test-python.nix (
+               server = domain;
+             };
+             systemd.tmpfiles.rules = [
+-              "f /root/pw 0666 root root - foo"
++              "f /root/pw 0666 root root - ${password}"
+             ];
+             environment.systemPackages = [
+               pkgs.nagiosPluginsOfficial
