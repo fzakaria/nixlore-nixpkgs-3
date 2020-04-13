@@ -1,24 +1,28 @@
-From: "gigi206" <gigi206@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Terminus is too old
-Date: Mon, 13 Apr 2020 19:57:52 +0000
-Message-ID: <85179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/networking: fix setting MAC Address and MTU in networkd, fix tests
+Date: Mon, 13 Apr 2020 20:00:19 +0000
+Message-ID: <85170.rc407686525@nixpkgs.nixlore.dev>
+In-Reply-To: <85170.rc407654035@nixpkgs.nixlore.dev>
+References: <85170@nixpkgs.nixlore.dev> <85170.rc407654035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85179
-X-GitHub-Login: gigi206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85170#discussion_r407686525
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[The actual package version (alpha-42)](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/applications/misc/terminus/default.nix) seems very old, please update to the last (alpha-106 or more recent)
+> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+> @@ -1031,6 +1031,11 @@ in
+>          message = ''
+>            Temporary addresses are only needed when IPv6 is enabled.
+>          '';
+> +      })) ++ (forEach interfaces (i: {
+> +        assertion = (!i.virtual) || i.virtualType != "tun" || i.macAddress == null;
 
-**Metadata**
+But that wouldn't be the same - setting a mac adress for "tap" interfaces is perfectly fine.
 
-* homepage URL: https://eugeny.github.io/terminus/
-* source URL: https://github.com/Eugeny/terminus/releases
-* license: mit,
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85179
+I changed it to
+```
+assertion = (i.virtual && i.virtualType == "tun") -> i.macAddress == null;
+```
