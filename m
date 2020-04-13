@@ -1,31 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Mon, 13 Apr 2020 08:04:41 +0000
-Message-ID: <85043.c612798498@nixpkgs.nixlore.dev>
-In-Reply-To: <85043@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
+Date: Mon, 13 Apr 2020 08:35:12 +0000
+Message-ID: <85021.c612808009@nixpkgs.nixlore.dev>
+In-Reply-To: <85021@nixpkgs.nixlore.dev>
+References: <85021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#issuecomment-612798498
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#issuecomment-612808009
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found startup error:
-```
-апр 13 11:01:02 ___ systemd[1]: httpd.service: Main process exited, code=dumped, status=11/SEGV
-апр 13 11:01:02 ___ systemd[1]: httpd.service: Failed with result 'core-dump'.
-апр 13 11:01:02 ___ systemd[1]: httpd.service: Consumed 217ms CPU time, received 1.1K IP traffic, sent 8.7K IP traffic.
-апр 13 11:01:02 ___ systemd-coredump[1043]: Process 676 (httpd) of user 54 dumped core.
-апр 13 11:01:07 ___ systemd[1]: httpd.service: Scheduled restart job, restart counter is at 1.
-апр 13 11:01:07 ___ systemd[1]: Stopped Apache HTTPD.
-апр 13 11:01:07 ___ systemd[1]: httpd.service: Consumed 217ms CPU time, received 1.2K IP traffic, sent 8.7K IP traffic.
-апр 13 11:01:07 ___ systemd[1]: Starting Apache HTTPD...
-апр 13 11:01:07 ___ systemd[1]: httpd.service: Can't open PID file /run/httpd/httpd.pid (yet?) after start: No such file or directory
-апр 13 11:01:07 ___ systemd[1]: Started Apache HTTPD.
+@symphorien
+Simply using `buildDotnetPackage` results in build failure as below.
 
-```
-```
-[   10.214917] httpd[676]: segfault at 18 ip 00007fb17c516920 sp 00007ffc0b083ac8 error 4 in libpthread-2.30.so[7fb17c510000+f000]
-```
+> The default XML namespace of the project must be the MSBuild XML namespace. If the project is authored in the MSBuild 2003 format, please add xmlns="http://schemas.microsoft.com/developer/msbuild/2003" to the <Project> element. If the project has been authored in the old 1.0 or 1.2 format, please convert it to MSBuild 2003 format.
+
+Seems the format of project file is too new for `mono` `xbuild`. And if you add `xmlns` as the description, it will produce more errors about unrecognized attributes.
