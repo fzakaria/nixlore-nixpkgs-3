@@ -1,32 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] README.md: 20.03 release
-Date: Mon, 13 Apr 2020 23:21:58 +0000
-Message-ID: <85186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] README.md: 20.03 release
+Date: Mon, 13 Apr 2020 23:21:59 +0000
+Message-ID: <85186.patch.51fcafe7797c@nixpkgs.nixlore.dev>
+In-Reply-To: <85186@nixpkgs.nixlore.dev>
+References: <85186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85186/commits/51fcafe7797c9140da3c66ed8f7e76661ea60303
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Please only RM's merge this PR as we coordinate it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85186
-base-commit: c609c5ab9f1195641f7f1e90f5c1bf6659cbb4a6
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/README.md b/README.md
+index edcd8dc0a00c..da38b227b56e 100644
+--- a/README.md
++++ b/README.md
+@@ -45,9 +45,9 @@ Nixpkgs and NixOS are built and tested by our continuous integration
+ system, [Hydra](https://hydra.nixos.org/).
+ 
+ * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
+-* [Continuous package builds for the NixOS 19.09 release](https://hydra.nixos.org/jobset/nixos/release-19.09)
++* [Continuous package builds for the NixOS 20.03 release](https://hydra.nixos.org/jobset/nixos/release-20.03)
+ * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
+-* [Tests for the NixOS 19.09 release](https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents)
++* [Tests for the NixOS 20.03 release](https://hydra.nixos.org/job/nixos/release-20.03/tested#tabs-constituents)
+ 
+ Artifacts successfully built with Hydra are published to cache at
+ https://cache.nixos.org/. When successful build and test criteria are
