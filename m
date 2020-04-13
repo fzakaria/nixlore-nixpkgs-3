@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rust-analyzer: init at unstable-2020-03-09
-Date: Sat, 11 Apr 2020 21:17:34 +0000
-Message-ID: <77752.rc407111939@nixpkgs.nixlore.dev>
-In-Reply-To: <77752.rc405553221@nixpkgs.nixlore.dev>
-References: <77752@nixpkgs.nixlore.dev> <77752.rc405553221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-carbons: 0.1.3 -> 0.2.2
+Date: Mon, 13 Apr 2020 18:03:34 +0000
+Message-ID: <77894.c613017929@nixpkgs.nixlore.dev>
+In-Reply-To: <77894@nixpkgs.nixlore.dev>
+References: <77894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77752#discussion_r407111939
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77894#issuecomment-613017929
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/rust-analyzer/default.nix b/pkgs/misc/vscode-extensions/rust-analyzer/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +let
-> +  pname = "rust-analyzer";
-> +  publisher = "matklad";
-> +
-> +  # Follow the unstable version of rust-analyzer, since the extension is not stable yet.
-> +  inherit (rust-analyzer) version;
-> +
-> +  vsix = (import ./node-composition.nix {
-
-It is not supported. It might be possible to implement this in future, but the current solution looks good to me!
+closing for staleness, bot can open a new PR if needed
