@@ -1,15 +1,17 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
-Date: Fri, 24 Jan 2020 22:51:04 +0000
-Message-ID: <40932.closed.1579906264@nixpkgs.nixlore.dev>
-In-Reply-To: <40932@nixpkgs.nixlore.dev>
-References: <40932@nixpkgs.nixlore.dev>
+Subject: Re: Clang can't be used to cross-build packages.
+Date: Mon, 13 Apr 2020 15:48:32 +0000
+Message-ID: <40934.c612956944@nixpkgs.nixlore.dev>
+In-Reply-To: <40934@nixpkgs.nixlore.dev>
+References: <40934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40932
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40934#issuecomment-612956944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cross-compiling-with-clang-for-risc-v/6683/1
