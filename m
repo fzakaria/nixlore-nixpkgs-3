@@ -1,37 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.swagger-ui-bundle: 0.0.5 -> 0.0.6
-Date: Mon, 13 Apr 2020 22:24:35 +0000
-Message-ID: <85182.patch.521cc591518d@nixpkgs.nixlore.dev>
-In-Reply-To: <85182@nixpkgs.nixlore.dev>
-References: <85182@nixpkgs.nixlore.dev>
+Subject: Re: some programs ignoring my gtk theme
+Date: Mon, 13 Apr 2020 22:26:35 +0000
+Message-ID: <85135.c613127626@nixpkgs.nixlore.dev>
+In-Reply-To: <85135@nixpkgs.nixlore.dev>
+References: <85135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85182/commits/521cc591518d64fc7825564d825ea4de5de2e7f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85135#issuecomment-613127626
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/swagger-ui-bundle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Is this not a bug then?
 
-diff --git a/pkgs/development/python-modules/swagger-ui-bundle/default.nix b/pkgs/development/python-modules/swagger-ui-bundle/default.nix
-index cf524ade356e..823f834b417c 100644
---- a/pkgs/development/python-modules/swagger-ui-bundle/default.nix
-+++ b/pkgs/development/python-modules/swagger-ui-bundle/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "swagger-ui-bundle";
--  version = "0.0.5";
-+  version = "0.0.6";
- 
-   src = fetchPypi {
-     pname = "swagger_ui_bundle";
-     inherit version;
--    sha256 = "0v69v94mzzb63ciwpz3n8jwxqcyll3fsyx087s9k9q543zdqzbh1";
-+    sha256 = "1lqxz7q9l2iwf7w11nhw5lnglsh1lgcvq8ydvhabkcc76il3ndy5";
-   };
- 
-   # patch away unused test requirements since package contains no tests
+No and that's why I had the suspicion right from the start that lxappearance doesn't handle the GTK theme. I never heard of a graphical program like qt5ct that does the same for GTK apps. Also the Arch Wiki doesn't mention any such package from as far as I know.
+
+> So, didn't have to change any packages, just this environment variable. Thank you for the help.
+
+Glad to help :) Please close the issue now.
