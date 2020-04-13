@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-dasht: init at 2019-09-29
-Date: Mon, 13 Apr 2020 13:04:04 +0000
-Message-ID: <84615.merged.1586783044@nixpkgs.nixlore.dev>
-In-Reply-To: <84615@nixpkgs.nixlore.dev>
-References: <84615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
+Date: Mon, 13 Apr 2020 13:28:35 +0000
+Message-ID: <85043.rc407477934@nixpkgs.nixlore.dev>
+In-Reply-To: <85043.rc407352424@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev> <85043.rc407352424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84615
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r407477934
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad06ae4195dbc680c5a30f11df90cf212e7f864f.
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+> @@ -724,14 +728,15 @@ in
+>            ExecStart = "@${pkg}/bin/httpd httpd -f ${httpdConf}";
+
+To run without root privileges
