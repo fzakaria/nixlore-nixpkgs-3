@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron: fix wrapGAppsHook usage
-Date: Mon, 13 Apr 2020 14:22:03 +0000
-Message-ID: <84981.c612919112@nixpkgs.nixlore.dev>
-In-Reply-To: <84981@nixpkgs.nixlore.dev>
-References: <84981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gitbatch: init at 2019-12-19
+Date: Mon, 13 Apr 2020 14:36:11 +0000
+Message-ID: <84619.c612925072@nixpkgs.nixlore.dev>
+In-Reply-To: <84619@nixpkgs.nixlore.dev>
+References: <84619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84981#issuecomment-612919112
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84619#issuecomment-612925072
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: I've tried the file open dialog (through "upload file") in the resulting `riot-desktop` application and it works fine. (I assume file open dialog is a native dialog, isn't it?)
+I disabled on darwin   because of CI error "SIGILL: illegal instruction"
