@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ctypes:_0.17.1_=E2=86=92_0.16.0?=
-Date: Mon, 13 Apr 2020 09:42:10 +0000
-Message-ID: <85132.merged.1586770930@nixpkgs.nixlore.dev>
-In-Reply-To: <85132@nixpkgs.nixlore.dev>
-References: <85132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: Fix the license (unfree)
+Date: Mon, 13 Apr 2020 09:43:37 +0000
+Message-ID: <85084.c612831531@nixpkgs.nixlore.dev>
+In-Reply-To: <85084@nixpkgs.nixlore.dev>
+References: <85084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85132
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85084#issuecomment-612831531
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f39e533d9a2c4848907a59d559458828157112.
+Hmm, are we certain that applies to the things distributed in the derivation and not just the things that are downloaded after accepting the license? (IIRC the build is fairly significant, so if it's to keep the core build free that would be optimal).
