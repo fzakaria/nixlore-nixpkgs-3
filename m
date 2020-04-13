@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodelife: 0.8.8.110 -> 0.9.0.129
-Date: Mon, 13 Apr 2020 00:44:57 +0000
-Message-ID: <84417.r391910096@nixpkgs.nixlore.dev>
-In-Reply-To: <84417@nixpkgs.nixlore.dev>
-References: <84417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzdb: 3.2.1 -> 3.2.2
+Date: Mon, 13 Apr 2020 00:45:43 +0000
+Message-ID: <84426.r391910184@nixpkgs.nixlore.dev>
+In-Reply-To: <84426@nixpkgs.nixlore.dev>
+References: <84426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84417#pullrequestreview-391910096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84426#pullrequestreview-391910184
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 84417 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- kodelife
+Result of nixpkgs-review pr 84426 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- ccnet  - libzdb  - seafile-client
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
