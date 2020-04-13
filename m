@@ -1,38 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/networking: fix setting MAC Address and MTU in networkd, fix tests
-Date: Mon, 13 Apr 2020 17:44:56 +0000
-Message-ID: <85170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/networking: fix setting .macAddress and .mtu with networkd
+Date: Mon, 13 Apr 2020 17:44:57 +0000
+Message-ID: <85170.patch.cddc7a28b825@nixpkgs.nixlore.dev>
+In-Reply-To: <85170@nixpkgs.nixlore.dev>
+References: <85170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85170/commits/cddc7a28b825af49d6d1f8b6d34122e98d3f4c1e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This cleans up code setting MTU and MAC Address. We only use `network-link-${interfaceName}` in scripted networking, and use the native networkd methods to set it in case of networkd.
-
-This also improves the reliability of the networking tests, and fixes `nixosTests.networking.networkd.virtual`.
-
-@rnhmjoj We can just backport a501abd5499d8f82f0991a7b78bcbc4169b0537f into 20.03 to fix the test there as well.
-
-Ran all tests in `nixosTests.networking.networkd` and `nixosTests.networking.scripted` in master, and 20.03 with a501abd5499d8f82f0991a7b78bcbc4169b0537f cherry-picked, they succeed now :tada:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This needs to be set in the .linkConfig of a .network
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85170
-base-commit: 180ae3d371b5248d6122625758f811796c84207f
+ nixos/modules/tasks/network-interfaces-systemd.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces-systemd.nix b/nixos/modules/tasks/network-interfaces-systemd.nix
+index 41deceb000e6..23e1e611a71e 100644
+--- a/nixos/modules/tasks/network-interfaces-systemd.nix
++++ b/nixos/modules/tasks/network-interfaces-systemd.nix
+@@ -94,7 +94,12 @@ in
+           address = forEach (interfaceIps i)
+             (ip: "${ip.address}/${toString ip.prefixLength}");
+           networkConfig.IPv6PrivacyExtensions = "kernel";
+-        } ];
++          linkConfig = optionalAttrs (i.macAddress != null) {
++            MACAddress = i.macAddress;
++          } // optionalAttrs (i.mtu != null) {
++            MTUBytes = toString i.mtu;
++          };
++        }];
+       })))
+       (mkMerge (flip mapAttrsToList cfg.bridges (name: bridge: {
+         netdevs."40-${name}" = {
