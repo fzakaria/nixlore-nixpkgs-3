@@ -1,37 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.gspread: 3.3.0 -> 3.3.1
-Date: Mon, 13 Apr 2020 12:34:52 +0000
-Message-ID: <85145.patch.665a357c2441@nixpkgs.nixlore.dev>
-In-Reply-To: <85145@nixpkgs.nixlore.dev>
-References: <85145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages: 7.1.0 -> 9.0.1
+Date: Mon, 13 Apr 2020 12:40:23 +0000
+Message-ID: <85143.c612881988@nixpkgs.nixlore.dev>
+In-Reply-To: <85143@nixpkgs.nixlore.dev>
+References: <85143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85145/commits/665a357c2441d479f3de919c7089b36297ac0b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85143#issuecomment-612881988
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index cebb48f43943..5a25d81d0173 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -5,12 +5,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.3.0";
-+  version = "3.3.1";
-   pname = "gspread";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1nlmg7lnj162nql1acw9z7n1043sk49j11arlfn766i9ykvq6hng";
-+    sha256 = "0mpvhndr38hb5x95xk2mqqasvcy6pa7ck8801bvpg5y3lwn5nka0";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+@LnL7 I knew this is a big change for darwin, although I don't know the darwin specific packages. I intended to use this PR to pool the effort. I think it would be more useful if I close this PR and you open a [WIP] PR from your branch?
+I would just split the change to coreclr and boost into two independent PRs and contribute fixes to your branch.
