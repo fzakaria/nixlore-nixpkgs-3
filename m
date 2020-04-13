@@ -1,69 +1,30 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] groff: fix build with clang 9
-Date: Mon, 13 Apr 2020 13:40:44 +0000
-Message-ID: <85151.patch.fea14daf16d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] perlPackages.LocaleGettext: disable tests on darwin
+Date: Mon, 13 Apr 2020 13:40:45 +0000
+Message-ID: <85151.patch.d2038365c974@nixpkgs.nixlore.dev>
 In-Reply-To: <85151@nixpkgs.nixlore.dev>
 References: <85151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85151/commits/fea14daf16d972cc7b16274e82a47a01c9afe30e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85151/commits/d2038365c974cf7fb6f346543a7240d2bcb88ca7
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    make[1]: Entering directory '/private/tmp/nix-build-groff-1.22.4.drv-0/groff-1.22.4'
-      CXX      src/devices/grodvi/dvi.o
-      CXX      src/libs/libdriver/input.o
-      CXX      src/libs/libdriver/printer.o
-      AR       libdriver.a
-      CXX      src/libs/libgroff/libgroff_a-assert.o
-    In file included from src/libs/libgroff/assert.cpp:20:
-    In file included from /nix/store/z25l6l358gcf0slg81rw8xxs3sjnghwc-libc++-9.0.0/include/c++/v1/stdlib.h:100:
-    ./lib/math.h:38:3: error: "Please include config.h first."
-     #error "Please include config.h first."
-      ^
-    ./lib/math.h:40:1: error: unknown type name '_GL_INLINE_HEADER_BEGIN'
-    _GL_INLINE_HEADER_BEGIN
 ---
- pkgs/tools/text/groff/default.nix    |  6 +++---
- pkgs/tools/text/groff/libcxx-9.patch | 13 +++++++++++++
- 2 files changed, 16 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/text/groff/libcxx-9.patch
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index 8c98a4aba465..7f9497c6c173 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = false;
- 
--  patches = [
--    ./0001-Fix-cross-compilation-by-looking-for-ar.patch
--  ];
-+  patches = [ ./0001-Fix-cross-compilation-by-looking-for-ar.patch ]
-+    # Based on https://svnweb.freebsd.org/ports?view=revision&revision=512436
-+    ++ stdenv.lib.optional stdenv.cc.isClang ./libcxx-9.patch;
- 
-   postPatch = stdenv.lib.optionalString (psutils != null) ''
-     substituteInPlace src/preproc/html/pre-html.cpp \
-diff --git a/pkgs/tools/text/groff/libcxx-9.patch b/pkgs/tools/text/groff/libcxx-9.patch
-new file mode 100644
-index 000000000000..eea8da9bc93c
---- /dev/null
-+++ b/pkgs/tools/text/groff/libcxx-9.patch
-@@ -0,0 +1,13 @@
-+diff --git a/lib/math.in.h b/lib/math.in.h
-+index c30fc20..6b3715c 100644
-+--- a/lib/math.in.h
-++++ b/lib/math.in.h
-+@@ -34,7 +34,7 @@
-+ #endif
-+ 
-+ #ifndef _GL_INLINE_HEADER_BEGIN
-+- #error "Please include config.h first."
-++# include <config.h>
-+ #endif
-+ _GL_INLINE_HEADER_BEGIN
-+ #ifndef _GL_MATH_INLINE
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index aa50da11edfe..b3ff181b1bd0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10669,6 +10669,7 @@ let
+     pname = "gettext";
+     version = "1.07";
+     buildInputs = [ pkgs.gettext ];
++    doCheck = !stdenv.isDarwin;
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/P/PV/PVANDRY/gettext-1.07.tar.gz";
+       sha256 = "05cwqjxxary11di03gg3fm6j9lbvg1dr2wpr311c1rwp8salg7ch";
