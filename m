@@ -1,23 +1,29 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus/alertmanager: implement HA clustering support
-Date: Mon, 13 Apr 2020 19:48:47 +0000
-Message-ID: <85165.rc407680290@nixpkgs.nixlore.dev>
-In-Reply-To: <85165.rc407661548@nixpkgs.nixlore.dev>
-References: <85165@nixpkgs.nixlore.dev> <85165.rc407661548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deezloader-remix: init at 4.3.0
+Date: Mon, 13 Apr 2020 19:53:13 +0000
+Message-ID: <85091.c613066502@nixpkgs.nixlore.dev>
+In-Reply-To: <85091@nixpkgs.nixlore.dev>
+References: <85091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85165#discussion_r407680290
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85091#issuecomment-613066502
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
-> @@ -21,6 +21,8 @@ let
->      "--config.file /tmp/alert-manager-substituted.yaml"
->      "--web.listen-address ${cfg.listenAddress}:${toString cfg.port}"
->      "--log.level ${cfg.logLevel}"
-> +    "--storage.path /var/lib/alertmanager"
-> +    (toString (map (peer: "--cluster.peer ${peer}:9094") cfg.clusterPeers))
+Hi,
 
-This is the default, yes.
+I totally understand why it can't be merged in this state.
+
+@mkg20001 and I tried to build it from source, and, from what I understood, it needs changes that he did to Nix to be merged. It does build on [MerOS](https://github.com/mercode-org/meros-nix/blob/master/pkgs/deezloader-remix/default.nix).
+
+The Dropbox link comes from the pkgbuild on the AUR, since RemixDevs don't provide any direct link.
+
+> It was suggested that a better location for this package might be the NUR.
+
+Thanks for the suggestion, I'll try to put it there.
+
+Should I close this PR?
+
+Also I should go to the IRC channels more often...
