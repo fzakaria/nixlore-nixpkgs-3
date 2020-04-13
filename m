@@ -1,44 +1,63 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.index: 1.0.1 -> 1.2.0
-Date: Mon, 13 Apr 2020 15:48:58 +0000
-Message-ID: <85161.patch.d7c39587690f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.ocaml-syntax-shims: init at 1.0.0
+Date: Mon, 13 Apr 2020 15:48:59 +0000
+Message-ID: <85161.patch.cdad44ed318d@nixpkgs.nixlore.dev>
 In-Reply-To: <85161@nixpkgs.nixlore.dev>
 References: <85161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85161/commits/d7c39587690f0a2baba3f400e2eb9a963937505f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85161/commits/cdad44ed318d37d53aef0311b5f3b783f84b62a3
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: tests are available, should be added in the future (crowbar is required)
 ---
- pkgs/development/ocaml-modules/index/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../ocaml-syntax-shims/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/index/default.nix b/pkgs/development/ocaml-modules/index/default.nix
-index b1141f814a89..d0857f7ef0a1 100644
---- a/pkgs/development/ocaml-modules/index/default.nix
-+++ b/pkgs/development/ocaml-modules/index/default.nix
-@@ -1,16 +1,17 @@
--{ lib, fetchurl, buildDunePackage, fmt, logs }:
-+{ lib, fetchurl, buildDunePackage, fmt, logs, stdlib-shims }:
+diff --git a/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix b/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
+new file mode 100644
+index 000000000000..706dc913e1e6
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/ocaml-syntax-shims/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildDunePackage, fetchurl }:
++
++buildDunePackage rec {
++  minimumOCamlVersion = "4.02.3";
++
++  pname = "ocaml-syntax-shims";
++  version = "1.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/ocaml-ppx/${pname}/releases/download/${version}/${pname}-${version}.tbz";
++    sha256 = "1j7848khli4p7j8i2kmnvhdnhcwhy3zgdpf5ds5ic30ax69y3cl9";
++  };
++
++  useDune2 = true;
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/ocaml-ppx/ocaml-syntax-shims";
++    description = "Backport new syntax to older OCaml versions";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index fd863e428aff..b2012e6686bd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -627,6 +627,8 @@ let
  
- buildDunePackage rec {
-   pname = "index";
--  version = "1.0.1";
-+  version = "1.2.0";
+     ocaml_sqlite3 = callPackage ../development/ocaml-modules/sqlite3 { };
  
-   minimumOCamlVersion = "4.07";
++    ocaml-syntax-shims = callPackage ../development/ocaml-modules/ocaml-syntax-shims { };
++
+     syslog = callPackage ../development/ocaml-modules/syslog { };
  
-   src = fetchurl {
-     url = "https://github.com/mirage/index/releases/download/${version}/index-${version}.tbz";
--    sha256 = "1006wr3g21s4j2vsd73gphhkrh1fy4swh6gqvlsa9c6q7vz9wbvz";
-+    sha256 = "0d44s1d2mpxvpg0zh57c928wf1w1wd33l1fw5r62al5zmi710ff6";
-   };
- 
-+  buildInputs = [ stdlib-shims ];
-   propagatedBuildInputs = [ fmt logs ];
- 
-   meta = {
+     ocaml_text = callPackage ../development/ocaml-modules/ocaml-text { };
