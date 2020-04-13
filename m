@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 4.2.0 -> 4.3.0
-Date: Mon, 13 Apr 2020 18:11:38 +0000
-Message-ID: <85163.r392326961@nixpkgs.nixlore.dev>
-In-Reply-To: <85163@nixpkgs.nixlore.dev>
-References: <85163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Mon, 13 Apr 2020 18:13:34 +0000
+Message-ID: <85169.c613022394@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85163#pullrequestreview-392326961
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613022394
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
-
-```
-https://github.com/NixOS/nixpkgs/pull/85163
-1 package built:
-cypress
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+See also https://github.com/NixOS/nixpkgs/pull/50286
