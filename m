@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: init at 0.4.3
-Date: Mon, 13 Apr 2020 09:02:20 +0000
-Message-ID: <81840.c612817672@nixpkgs.nixlore.dev>
-In-Reply-To: <81840@nixpkgs.nixlore.dev>
-References: <81840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.apptools: 4.4.0 -> 4.5.0
+Date: Mon, 13 Apr 2020 18:06:27 +0000
+Message-ID: <81583.c613019233@nixpkgs.nixlore.dev>
+In-Reply-To: <81583@nixpkgs.nixlore.dev>
+References: <81583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81840#issuecomment-612817672
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81583#issuecomment-613019233
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to know that too. In my packages I didn't bother to include them if the makefile/whatever didn't do it by itself, but maybe I should have.
+conflicts
