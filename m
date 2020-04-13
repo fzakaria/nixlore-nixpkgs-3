@@ -1,32 +1,61 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _3mux: init at 0.2.0
-Date: Mon, 13 Apr 2020 10:51:38 +0000
-Message-ID: <85141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] _3mux: init at 0.1.0
+Date: Mon, 13 Apr 2020 10:51:39 +0000
+Message-ID: <85141.patch.d196b90e446b@nixpkgs.nixlore.dev>
+In-Reply-To: <85141@nixpkgs.nixlore.dev>
+References: <85141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85141/commits/d196b90e446b1b6268e2d8297d81814827b16d8a
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/aaronjanse/3mux
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85141
-base-commit: d49d8401ffefd723df62531764136aa3cb5e6392
+ pkgs/tools/misc/3mux/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/3mux/default.nix
+
+diff --git a/pkgs/tools/misc/3mux/default.nix b/pkgs/tools/misc/3mux/default.nix
+new file mode 100644
+index 000000000000..f2f0b3c6fcfb
+--- /dev/null
++++ b/pkgs/tools/misc/3mux/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "3mux";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "aaronjanse";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1iz839w636vv7208wyrmb9r77wv9m0q1j8km06kmi87m0hcbh807";
++  };
++
++  modSha256 = "10lnzh22qzls1b4i9dbknbxw5v92bcs7sarqipvvk5fymadr3k2p";
++
++  meta = with lib; {
++    description = "Terminal multiplexer inspired by i3";
++    homepage = "https://github.com/aaronjanse/3mux";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aaronjanse filalex77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e7d644b0524..b0ee936b2ddf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -504,6 +504,8 @@ in
+ 
+   _3llo = callPackage ../tools/misc/3llo { };
+ 
++  _3mux = callPackage ../tools/misc/3mux { };
++
+   _1password = callPackage ../applications/misc/1password { };
+ 
+   _6tunnel = callPackage ../tools/networking/6tunnel { };
