@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] line-awesome: init at 1.3.0
-Date: Mon, 13 Apr 2020 08:29:11 +0000
-Message-ID: <83537.rc407376432@nixpkgs.nixlore.dev>
-In-Reply-To: <83537.rc403471387@nixpkgs.nixlore.dev>
-References: <83537@nixpkgs.nixlore.dev> <83537.rc403471387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: init at 0.2.3
+Date: Mon, 13 Apr 2020 08:38:57 +0000
+Message-ID: <83203.rc407379817@nixpkgs.nixlore.dev>
+In-Reply-To: <83203.rc407356093@nixpkgs.nixlore.dev>
+References: <83203@nixpkgs.nixlore.dev> <83203.rc407356093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#discussion_r407376432
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83203#discussion_r407379817
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/line-awesome/default.nix b/pkgs/data/fonts/line-awesome/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/py-multihash/default.nix b/pkgs/development/python-modules/py-multihash/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
 > +
-> +  url = "https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/${version}/line-awesome-${version}.zip";
+> +  meta = with lib; {
+> +    description = "Self describing hashes - for future proofing";
+> +    homepage = "https://github.com/multiformats/py-multihash";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ rakesh4g ];
+> +  };
 > +
-> +  hash = "sha256:0shxzjpxvicl5l39iqa89r7qry0kxwin3fkya5cgx484h6g300bi";
-> +
-> +  postFetch = ''
-> +    mkdir -p $out/share/fonts
-> +    unzip -j $downloadedFile ${version}/fonts/\*.ttf -d $out/share/fonts/truetype
 
-I can see that we have many fonts installed with `fetchzip` which is a bit unfortunate since this has the disadvantage that it makes it impossible to override these derivations with `<font>.overrideAttrs`. [nafees](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/nafees/default.nix) is written great so yes, please.
+done
