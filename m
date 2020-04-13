@@ -1,21 +1,22 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Mon, 13 Apr 2020 07:14:43 +0000
-Message-ID: <85043.rc407352424@nixpkgs.nixlore.dev>
-In-Reply-To: <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev> <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ofxtools: unbreak
+Date: Mon, 13 Apr 2020 07:26:33 +0000
+Message-ID: <85018.r391999088@nixpkgs.nixlore.dev>
+In-Reply-To: <85018@nixpkgs.nixlore.dev>
+References: <85018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r407352424
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85018#pullrequestreview-391999088
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -724,14 +728,15 @@ in
->            ExecStart = "@${pkg}/bin/httpd httpd -f ${httpdConf}";
+Approved.
 
-Don`t need change to
-```ExecStart = "${pkg}/bin/httpd -f ${httpdConf}";```
-???
+LGTM
+
+Result of nixpkgs-review pr 85018 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.ofxtools  - python38Packages.ofxtools
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
