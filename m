@@ -1,55 +1,47 @@
-From: "sternenseemann" <git@lukasepple.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ocamlPackages.ppx_irmin: init at 2.1.0
-Date: Mon, 13 Apr 2020 15:49:01 +0000
-Message-ID: <85161.patch.4ef5c64226b2@nixpkgs.nixlore.dev>
-In-Reply-To: <85161@nixpkgs.nixlore.dev>
-References: <85161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/build-vms: propagate file location
+Date: Mon, 13 Apr 2020 15:53:19 +0000
+Message-ID: <85162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85161/commits/4ef5c64226b2fbc099e2ccd8ff1a079fe3d31c9d
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85162
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/irmin/ppx.nix | 14 ++++++++++++++
- pkgs/top-level/ocaml-packages.nix            |  4 ++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/irmin/ppx.nix
 
-diff --git a/pkgs/development/ocaml-modules/irmin/ppx.nix b/pkgs/development/ocaml-modules/irmin/ppx.nix
-new file mode 100644
-index 000000000000..c28532b49a9e
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/irmin/ppx.nix
-@@ -0,0 +1,14 @@
-+{ lib, buildDunePackage, ppxlib, ocaml-syntax-shims, irmin }:
-+
-+buildDunePackage {
-+  pname = "ppx_irmin";
-+
-+  inherit (irmin) version src minimumOCamlVersion;
-+
-+  buildInputs = [ ocaml-syntax-shims ];
-+  propagatedBuildInputs = [ ppxlib ];
-+
-+  meta = irmin.meta // {
-+    description = "PPX deriver for Irmin generics";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b2012e6686bd..365c1884f092 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -806,6 +806,10 @@ let
- 
-     ppx_import = callPackage ../development/ocaml-modules/ppx_import {};
- 
-+    ppx_irmin = callPackage ../development/ocaml-modules/irmin/ppx.nix {
-+      ppxlib = ppxlib.override { version = "0.12.0"; };
-+    };
-+
-     ppx_sqlexpr = callPackage ../development/ocaml-modules/sqlexpr/ppx.nix {};
- 
-     ppx_tools =
+###### Motivation for this change
+
+When trying to build a VM using `nixos-build-vms` with a configuration
+that doesn't evaluate, an error "at `<unknown-file>`" is usually shown.
+
+This happens since the `build-vms.nix` creates a VM-network of
+NixOS-configurations that are attr-sets or functions and don't contain
+any file information. This patch manually adds the `_file`-attribute to
+tell the module-system which file contained broken configuration:
+```
+$ cat vm.nix
+{ vm.invalid-option = 1; }
+
+$ nixos-build-vms vm.nix
+error: The option `invalid-option' defined in `/home/ma27/Projects/nixpkgs/vm.nix@node-vm' does not exist.
+(use '--show-trace' to show detailed location information)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85162
+base-commit: a5661135f29f4b2603c41690a01c3168bc8760ae
