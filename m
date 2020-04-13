@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
-Date: Mon, 13 Apr 2020 21:21:04 +0000
-Message-ID: <85169.c613103969@nixpkgs.nixlore.dev>
-In-Reply-To: <85169@nixpkgs.nixlore.dev>
-References: <85169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookworm: fixing the executable name
+Date: Mon, 13 Apr 2020 21:21:19 +0000
+Message-ID: <85150.c613104075@nixpkgs.nixlore.dev>
+In-Reply-To: <85150@nixpkgs.nixlore.dev>
+References: <85150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613103969
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85150#issuecomment-613104075
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I just checked the inkscape in master (0.92.4) and I see the same pkg-config failures, so maybe these are expected and everything is OK?
+Because of that I'm inclined to close this pull request.
