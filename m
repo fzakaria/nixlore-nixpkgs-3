@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash-completion: 2.9 -> 2.10
-Date: Mon, 13 Apr 2020 15:28:38 +0000
-Message-ID: <84485.c612948535@nixpkgs.nixlore.dev>
-In-Reply-To: <84485@nixpkgs.nixlore.dev>
-References: <84485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_latest: llvm9->llvm10
+Date: Mon, 13 Apr 2020 15:48:46 +0000
+Message-ID: <84096.merged.1586792926@nixpkgs.nixlore.dev>
+In-Reply-To: <84096@nixpkgs.nixlore.dev>
+References: <84096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84485#issuecomment-612948535
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84096
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bash-completion
+Merged into master as a5661135f29f4b2603c41690a01c3168bc8760ae.
