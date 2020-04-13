@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Skypeforlinux asks for login details always after start
-Date: Mon, 06 Apr 2020 14:31:07 +0000
-Message-ID: <74343.c609830930@nixpkgs.nixlore.dev>
-In-Reply-To: <74343@nixpkgs.nixlore.dev>
-References: <74343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 2.5.4.11654 -> 2.6.0.13018
+Date: Mon, 13 Apr 2020 18:01:20 +0000
+Message-ID: <74521.c613016842@nixpkgs.nixlore.dev>
+In-Reply-To: <74521@nixpkgs.nixlore.dev>
+References: <74521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/74343#issuecomment-609830930
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74521#issuecomment-613016842
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is not a bug
+closing for staleness
