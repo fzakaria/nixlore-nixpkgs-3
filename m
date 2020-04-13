@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.dpdgraph:_fix_build_with_OCaml_?= =?utf-8?q?=E2=89=A5_4.08?=
-Date: Mon, 13 Apr 2020 09:04:27 +0000
-Message-ID: <84459.merged.1586768667@nixpkgs.nixlore.dev>
-In-Reply-To: <84459@nixpkgs.nixlore.dev>
-References: <84459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mirage: init at 0.5.1
+Date: Mon, 13 Apr 2020 09:15:31 +0000
+Message-ID: <84150.c612822445@nixpkgs.nixlore.dev>
+In-Reply-To: <84150@nixpkgs.nixlore.dev>
+References: <84150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84459
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84150#issuecomment-612822445
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2eeeb83f23a6de883fb376f3bd75497feff659c.
+If you just want to try out this app and don't feel like finishing the package, they provide an AppImage, which you can run/package through `appimageTools.wrapType2`.
