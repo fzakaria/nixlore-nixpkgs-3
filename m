@@ -1,34 +1,31 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: Enable `CONFIG_NET_DROP_MONITOR` by default.
-Date: Mon, 13 Apr 2020 02:08:55 +0000
-Message-ID: <85119.patch.708124775647@nixpkgs.nixlore.dev>
-In-Reply-To: <85119@nixpkgs.nixlore.dev>
-References: <85119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tigVim plugins coc vim
+Date: Mon, 13 Apr 2020 02:31:22 +0000
+Message-ID: <85120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85119/commits/70812477564725bc1443d53699b58a063155434f
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85120
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for subscribing to dropped packets (e.g. via `dropwatch`).
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 3f8628b276f0..dffdd6571f33 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -178,6 +178,10 @@ let
-       NF_TABLES_BRIDGE            = mkMerge [ (whenBetween "4.19" "5.3" yes)
-                                               (whenAtLeast "5.3" module) ];
- 
-+      # needed for `dropwatch`
-+      # Builtin-only since https://github.com/torvalds/linux/commit/f4b6bcc7002f0e3a3428bac33cf1945abff95450
-+      NET_DROP_MONITOR = yes;
-+
-       # needed for ss
-       INET_DIAG         = yes;
-       INET_TCP_DIAG     = module;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85120
+base-commit: 3b5cb390817cb30188ade3744a7a000337db4c01
