@@ -1,34 +1,34 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] README.md: 20.03 release
-Date: Mon, 13 Apr 2020 23:21:59 +0000
-Message-ID: <85186.patch.51fcafe7797c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] CONTRIBUTING.md: 20.03
+Date: Mon, 13 Apr 2020 23:22:00 +0000
+Message-ID: <85186.patch.a045b050dcc3@nixpkgs.nixlore.dev>
 In-Reply-To: <85186@nixpkgs.nixlore.dev>
 References: <85186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85186/commits/51fcafe7797c9140da3c66ed8f7e76661ea60303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85186/commits/a045b050dcc321bc21b0475b9dfc44cea1a1a350
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md | 4 ++--
+ .github/CONTRIBUTING.md | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/README.md b/README.md
-index edcd8dc0a00c..da38b227b56e 100644
---- a/README.md
-+++ b/README.md
-@@ -45,9 +45,9 @@ Nixpkgs and NixOS are built and tested by our continuous integration
- system, [Hydra](https://hydra.nixos.org/).
+diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
+index a50a8a507de3..ae4f68dddc19 100644
+--- a/.github/CONTRIBUTING.md
++++ b/.github/CONTRIBUTING.md
+@@ -53,9 +53,9 @@ For package version upgrades and such a one-line commit message is usually suffi
+ To [backport a change into a release branch](https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches):
  
- * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for the NixOS 19.09 release](https://hydra.nixos.org/jobset/nixos/release-19.09)
-+* [Continuous package builds for the NixOS 20.03 release](https://hydra.nixos.org/jobset/nixos/release-20.03)
- * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for the NixOS 19.09 release](https://hydra.nixos.org/job/nixos/release-19.09/tested#tabs-constituents)
-+* [Tests for the NixOS 20.03 release](https://hydra.nixos.org/job/nixos/release-20.03/tested#tabs-constituents)
+ 1. Take note of the commit in which the change was introduced into `master`.
+-2. Check out the target _release branch_, e.g. `release-19.09`. Do not use a _channel branch_ like `nixos-19.09` or `nixpkgs-19.09`.
++2. Check out the target _release branch_, e.g. `release-20.03`. Do not use a _channel branch_ like `nixos-20.03` or `nixpkgs-20.03`.
+ 3. Use `git cherry-pick -x <original commit>`.
+-4. Open your backport PR. Make sure to select the release branch (e.g. `release-19.09`) as the target branch of the PR, and link to the PR in which the original change was made to `master`.
++4. Open your backport PR. Make sure to select the release branch (e.g. `release-20.03`) as the target branch of the PR, and link to the PR in which the original change was made to `master`.
  
- Artifacts successfully built with Hydra are published to cache at
- https://cache.nixos.org/. When successful build and test criteria are
+ ## Reviewing contributions
+ 
