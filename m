@@ -1,33 +1,61 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sslscan: enabling scanning for sslv3
-Date: Mon, 13 Apr 2020 19:37:25 +0000
-Message-ID: <85177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sslscan: enabling scanning for sslv3
+Date: Mon, 13 Apr 2020 19:37:26 +0000
+Message-ID: <85177.patch.f6be62959501@nixpkgs.nixlore.dev>
+In-Reply-To: <85177@nixpkgs.nixlore.dev>
+References: <85177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85177/commits/f6be6295950195fd089f0d6956942ae57030e8cc
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- n/a Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @Ma27 @WilliButz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85177
-base-commit: 180ae3d371b5248d6122625758f811796c84207f
+ pkgs/development/libraries/openssl/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                | 5 ++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 322034b9fa7c..25cf73e874ab 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchurl, buildPackages, perl, coreutils
+ , withCryptodev ? false, cryptodev
+ , enableSSL2 ? false
++, enableSSL3 ? false
+ , static ? false
+ }:
+ 
+@@ -76,6 +77,7 @@ let
+       "-DHAVE_CRYPTODEV"
+       "-DUSE_CRYPTODEV_DIGESTS"
+     ] ++ stdenv.lib.optional enableSSL2 "enable-ssl2"
++      ++ stdenv.lib.optional enableSSL3 "enable-ssl3"
+       ++ stdenv.lib.optional (versionAtLeast version "1.1.0" && stdenv.hostPlatform.isAarch64) "no-afalgeng"
+       # OpenSSL needs a specific `no-shared` configure flag.
+       # See https://wiki.openssl.org/index.php/Compilation_and_Installation#Configure_Options
+@@ -164,5 +166,4 @@ in {
+     ];
+     withDocs = true;
+   };
+-
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d7346c8ae1c7..8928aaab157c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6742,7 +6742,10 @@ in
+   sshpass = callPackage ../tools/networking/sshpass { };
+ 
+   sslscan = callPackage ../tools/security/sslscan {
+-    openssl = openssl_1_0_2.override { enableSSL2 = true; };
++    openssl = openssl_1_0_2.override {
++      enableSSL2 = true;
++      enableSSL3 = true;
++    };
+   };
+ 
+   sslmate = callPackage ../development/tools/sslmate { };
