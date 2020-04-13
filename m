@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "webknjaz" <webknjaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Mon, 13 Apr 2020 21:25:40 +0000
-Message-ID: <84826.c613105928@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: Reportpython3.7-cherrypy-18.3.0 build failure
+Date: Mon, 13 Apr 2020 21:36:38 +0000
+Message-ID: <84897.c613110104@nixpkgs.nixlore.dev>
+In-Reply-To: <84897@nixpkgs.nixlore.dev>
+References: <84897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-613105928
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84897#issuecomment-613110104
+X-GitHub-Login: webknjaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really? I always thought as a reviewer it was the other way around! Since `buildGoPackage` is documented as a function to build ["legacy"](https://nixos.org/nixpkgs/manual/#ssec-go-legacy) Go programs, not supporting Go modules. I thought Nixpkgs considers Go modules and `buildGoModule` as the future...
+Looks like it's reproducible w/ the nightly Python build: https://travis-ci.org/github/cherrypy/cherrypy/jobs/674223158#L569.
