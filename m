@@ -1,36 +1,39 @@
-From: "Jappie Klooster" <jappieklooster@hotmail.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] cut-the-crap: init at 1.0.0
-Date: Mon, 13 Apr 2020 19:48:18 +0000
-Message-ID: <85178.patch.b95534aaea9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] cabal-install-parsers: update Cabal dependency
+Date: Mon, 13 Apr 2020 19:48:19 +0000
+Message-ID: <85178.patch.d59d157ad93a@nixpkgs.nixlore.dev>
 In-Reply-To: <85178@nixpkgs.nixlore.dev>
 References: <85178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85178/commits/b95534aaea9bef9257e4725ebf2abe59e3611539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85178/commits/d59d157ad93aa7cddd4751e7807dc73ee9b39962
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This also unbreaks `haskell-ci`.
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../development/haskell-modules/configuration-common.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index a8aec8e018ec..ba885c0ecd5f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -724,4 +724,13 @@ self: super: builtins.intersectAttrs super {
-   # dhall_1_29_0 is no longer used, since more recent versions of dhall don't
-   # access the network in checks.
-   dhall_1_29_0 = dontCheck super.dhall_1_29_0;
-+
-+  cut-the-crap =
-+    let path = pkgs.stdenv.lib.makeBinPath [ pkgs.ffmpeg ];
-+    in overrideCabal (addBuildTool super.cut-the-crap pkgs.makeWrapper) (_drv: {
-+      postInstall = ''
-+        wrapProgram $out/bin/cut-the-crap \
-+          --prefix PATH : "${path}"
-+      '';
-+    });
- }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 866b856864b0..29fcd5c7167f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1453,9 +1453,12 @@ self: super: {
+   # details.
+   cryptonite = dontCheck super.cryptonite;
+ 
+-  # The test suite depends on an impure cabal-install installation
+-  # in $HOME, which we don't have in our build sandbox.
+-  cabal-install-parsers = dontCheck super.cabal-install-parsers;
++  # The test suite depends on an impure cabal-install installation in
++  # $HOME, which we don't have in our build sandbox, and it is keeping
++  # up with the most recent Cabal version.
++  cabal-install-parsers = dontCheck (super.cabal-install-parsers.overrideScope (self: super: {
++    Cabal = self.Cabal_3_2_0_0;
++  }));
+ 
+   # haskell-ci-0.8 needs cabal-install-parsers ==0.1, but we have 0.2.
+   haskell-ci = doJailbreak super.haskell-ci;
