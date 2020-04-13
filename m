@@ -1,27 +1,27 @@
 From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
-Date: Mon, 13 Apr 2020 01:03:32 +0000
-Message-ID: <84973.rc407275893@nixpkgs.nixlore.dev>
-In-Reply-To: <84973.rc407257913@nixpkgs.nixlore.dev>
-References: <84973@nixpkgs.nixlore.dev> <84973.rc407257913@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 01:12:06 +0000
+Message-ID: <84973.rc407277132@nixpkgs.nixlore.dev>
+In-Reply-To: <84973.rc407271718@nixpkgs.nixlore.dev>
+References: <84973@nixpkgs.nixlore.dev> <84973.rc407271718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#discussion_r407275893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#discussion_r407277132
 X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/globre/default.nix b/pkgs/development/python-modules/globre/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/pxml/default.nix b/pkgs/development/python-modules/pxml/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +, nose
-> +, coverage
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "globre";
-> +  version = "0.1.5";
-> +  # https://github.com/metagriffin/globre/issues/7
-> +  disabled = pythonAtLeast "3.7";
+> +    inherit pname version;
+> +    sha256 = "0c9zzfv6ciyf9qm7556wil45xxgykg1cj8isp1b88gimwcb2hxg4";
+> +  };
+> +
+> +  propagatedBuildInputs = [ blessings six ];
+> +  checkInputs = [ nose coverage ];
+> +
+> +  # `python setup.py test` has no skip option??
 
-yeah this is actually a case of a broken test suite, rather than an impure one
+done.
