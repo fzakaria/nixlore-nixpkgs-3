@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bhougland18" <bhougland18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] LLVM: Always pass host/target info to compiler-rt/libstdcxxClang
-Date: Mon, 13 Apr 2020 18:10:29 +0000
-Message-ID: <84531.c613020973@nixpkgs.nixlore.dev>
-In-Reply-To: <84531@nixpkgs.nixlore.dev>
-References: <84531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windowchef: init at 0.5.0
+Date: Mon, 13 Apr 2020 18:35:02 +0000
+Message-ID: <84305.c613031974@nixpkgs.nixlore.dev>
+In-Reply-To: <84305@nixpkgs.nixlore.dev>
+References: <84305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84531#issuecomment-613020973
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84305#issuecomment-613031974
+X-GitHub-Login: bhougland18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did that in #85167. I suppose I can rebase this later today.
+@jonringer  no problem, sorry for the bad attitude earlier.  I think this commit could be cleaned up anyway and this helps me understand git better.
