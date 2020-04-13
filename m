@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.limnoria: Add optional dependencies and enable tests
-Date: Mon, 13 Apr 2020 01:12:22 +0000
-Message-ID: <84989.r391913395@nixpkgs.nixlore.dev>
-In-Reply-To: <84989@nixpkgs.nixlore.dev>
-References: <84989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
+Date: Mon, 13 Apr 2020 01:12:40 +0000
+Message-ID: <84973.rc407277206@nixpkgs.nixlore.dev>
+In-Reply-To: <84973.rc407257913@nixpkgs.nixlore.dev>
+References: <84973@nixpkgs.nixlore.dev> <84973.rc407257913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84989#pullrequestreview-391913395
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#discussion_r407277206
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generally optional dependencies are avoided as then even packages that just need the base functionality now have to pull the entire optional dependency tree.
+> diff --git a/pkgs/development/python-modules/globre/default.nix b/pkgs/development/python-modules/globre/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +, nose
+> +, coverage
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "globre";
+> +  version = "0.1.5";
+> +  # https://github.com/metagriffin/globre/issues/7
+> +  disabled = pythonAtLeast "3.7";
 
-if you just want the tests to be ran, then only include them in checkInputs.
+fwiw this PR is still useful to me, as we're still on python 3.6
