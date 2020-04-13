@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "lukass01" <lukass01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 4 support
-Date: Sat, 11 Apr 2020 20:11:14 +0000
-Message-ID: <63720.c612504333@nixpkgs.nixlore.dev>
+Date: Mon, 13 Apr 2020 15:26:41 +0000
+Message-ID: <63720.c612947676@nixpkgs.nixlore.dev>
 In-Reply-To: <63720@nixpkgs.nixlore.dev>
 References: <63720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-612504333
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/63720#issuecomment-612947676
+X-GitHub-Login: lukass01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also used an Ubuntu image to bootstrap.
+@jbaum98 Thanks for your image. I am testing it now but SSH doesn't work for me.
