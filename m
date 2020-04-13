@@ -1,19 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iodine: improve test in view of #58806
-Date: Mon, 13 Apr 2020 09:33:28 +0000
-Message-ID: <85125.r392049873@nixpkgs.nixlore.dev>
-In-Reply-To: <85125@nixpkgs.nixlore.dev>
-References: <85125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ctypes:_0.17.1_=E2=86=92_0.16.0?=
+Date: Mon, 13 Apr 2020 09:42:10 +0000
+Message-ID: <85132.merged.1586770930@nixpkgs.nixlore.dev>
+In-Reply-To: <85132@nixpkgs.nixlore.dev>
+References: <85132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85125#pullrequestreview-392049873
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85132
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The test passes on x86_64-linux.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Merged into master as 26f39e533d9a2c4848907a59d559458828157112.
