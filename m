@@ -1,52 +1,22 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _3mux: 0.1.0 -> 0.2.0
-Date: Mon, 13 Apr 2020 10:51:40 +0000
-Message-ID: <85141.patch.a0cca88d16ed@nixpkgs.nixlore.dev>
-In-Reply-To: <85141@nixpkgs.nixlore.dev>
-References: <85141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: Fix the license (unfree)
+Date: Mon, 13 Apr 2020 10:55:42 +0000
+Message-ID: <85084.c612852901@nixpkgs.nixlore.dev>
+In-Reply-To: <85084@nixpkgs.nixlore.dev>
+References: <85084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85141/commits/a0cca88d16edc4339f26708931adbb523fe81194
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85084#issuecomment-612852901
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/3mux/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+I've had another look:
+- Most/all other distributions only use the Apache-2.0 license
+- But:
+  - Android Studio requires one to download the Android SDK (I could neither skip this step on a new installation nor deselect core components) which is under a proprietary license (as linked above)
+  - `NOTICE.txt` is included in the distribution from Google that we ship: `at $(nix-build --no-out-link -A android-studio.unwrapped)/NOTICE.txt` (i.e. not from any additional downloads)
+  - There are some CLion references (which is proprietary) and the Android Studio NDK plugin (which is based on CLion) might be bundled by default (see e.g. https://twitter.com/clion_ide/status/603993226400399360?lang=en).
 
-diff --git a/pkgs/tools/misc/3mux/default.nix b/pkgs/tools/misc/3mux/default.nix
-index f2f0b3c6fcfb..3371b7956237 100644
---- a/pkgs/tools/misc/3mux/default.nix
-+++ b/pkgs/tools/misc/3mux/default.nix
-@@ -1,22 +1,24 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ stdenv, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
-   pname = "3mux";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "aaronjanse";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1iz839w636vv7208wyrmb9r77wv9m0q1j8km06kmi87m0hcbh807";
-+    sha256 = "02ry066psvlqdyhimci7nskw4sfb70dw5z7ag7s7rz36gmx1vnmr";
-   };
- 
--  modSha256 = "10lnzh22qzls1b4i9dbknbxw5v92bcs7sarqipvvk5fymadr3k2p";
-+  modSha256 = "1ag9lx8xcp2z9lrg404914zin45n8f4s08365yk71q5vyiwxjj3i";
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "Terminal multiplexer inspired by i3";
-     homepage = "https://github.com/aaronjanse/3mux";
-     license = licenses.mit;
-     maintainers = with maintainers; [ aaronjanse filalex77 ];
-+    # TODO: fix modules build on darwin
-+    broken = stdenv.isDarwin;
-   };
- }
+So the licensing situation isn't really clear but IMO it would be best to assume an unfree license (proprietary parts) as that would be way less problematic than the other way around (and since the Android SDK is unfree it's not possible to use Android Studio under a free license anyway as those extra downloads are required by default).
