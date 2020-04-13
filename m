@@ -1,130 +1,57 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sasoiliev" <sasoiliev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zziplib:_0.13.69_=E2=86=92_0.13.71?=
-Date: Mon, 13 Apr 2020 13:18:22 +0000
-Message-ID: <85147.patch.4f701dd3af7e@nixpkgs.nixlore.dev>
-In-Reply-To: <85147@nixpkgs.nixlore.dev>
-References: <85147@nixpkgs.nixlore.dev>
+Subject: nixos-install/nixos-rebuild fails with "Out of memory" on systems with 512MB RAM
+Date: Mon, 13 Apr 2020 13:29:44 +0000
+Message-ID: <85148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85147/commits/4f701dd3af7e1037c867021f521500a7de296b70
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85148
+X-GitHub-Login: sasoiliev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gdraheim/zziplib/releases/tag/v0.13.70
-https://github.com/gdraheim/zziplib/releases/tag/v0.13.71
----
- .../development/libraries/zziplib/default.nix | 75 +++++++++++++------
- 1 file changed, 51 insertions(+), 24 deletions(-)
+**Describe the bug**
+512MB of RAM seem to be insufficient for a successful NixOS installation via the installer. Bumping the memory size of the VM from the steps to reproduce below ends up in a successful installation, but bringing the memory back down to 512MB renders the VM unable to do `nixos-rebuild switch` (fails with `error: unable to fork: Cannot allocate memory`).
 
-diff --git a/pkgs/development/libraries/zziplib/default.nix b/pkgs/development/libraries/zziplib/default.nix
-index 8078a3c360c3..670a911cb6eb 100644
---- a/pkgs/development/libraries/zziplib/default.nix
-+++ b/pkgs/development/libraries/zziplib/default.nix
-@@ -1,47 +1,74 @@
--{ docbook_xml_dtd_412, fetchurl, stdenv, perl, python2, zip, xmlto, zlib, fetchpatch }:
-+{ stdenv
-+, cmake
-+, pkg-config
-+, ninja
-+, fetchFromGitHub
-+, fetchpatch
-+, zip
-+, unzip
-+, python3
-+, xmlto
-+, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "zziplib";
--  version = "0.13.69";
-+  version = "0.13.71";
- 
--  src = fetchurl {
--    url = "https://github.com/gdraheim/zziplib/archive/v${version}.tar.gz";
--    sha256 = "0i052a7shww0fzsxrdp3rd7g4mbzx7324a8ysbc0br7frpblcql4";
-+  src = fetchFromGitHub {
-+    owner = "gdraheim";
-+    repo = "zziplib";
-+    rev = "v${version}";
-+    sha256 = "P+7D57sc2oIABhk3k96aRILpGnsND5SLXHh2lqr9O4E=";
-   };
- 
-   patches = [
-+    # Fix ninja parsing
-     (fetchpatch {
--      name = "CVE-2018-17828.patch";
--      url = "https://github.com/gdraheim/zziplib/commit/f609ae8971f3c0ce6.diff";
--      sha256 = "0jhiz4fgr93wzh6q03avn95b2nsf6402jaki6hxirxyhs5v9ahry";
-+      url = "https://github.com/gdraheim/zziplib/commit/75e22f3c365b62acbad8d8645d5404242800dfba.patch";
-+      sha256 = "IB0am3K0x4+Ug1CKvowTtkS8JD6zHJJ247A7guJOw80=";
-     })
- 
-+    # Install man pages
-     (fetchpatch {
--      name = "CVE-2018-16548-part1.patch";
--      url = "https://github.com/gdraheim/zziplib/commit/9411bde3e4a70a81ff3ffd256b71927b2d90dcbb.patch";
--      sha256 = "0cy8i182zbvcqzs5z2j13d5sl7hbh59pkgw4xkyg5yz739q4fp9b";
--    })
--    (fetchpatch {
--      name = "CVE-2018-16548-part2.patch";
--      url = "https://github.com/gdraheim/zziplib/commit/d2e5d5c53212e54a97ad64b793a4389193fec687.patch";
--      sha256 = "153wd4vab8xqj9avcpx8g2zw9qsp9nkaqi7yc65pz3r7xfcxwdla";
-+      url = "https://github.com/gdraheim/zziplib/commit/5583ccc7a247ee27556ede344e93d3ac1dc72e9b.patch";
-+      sha256 = "wVExEZN8Ml1/3GicB0ZYsLVS3KJ8BSz8i4Gu46naz1Y=";
-+      excludes = [ "GNUmakefile" ];
-     })
-+
-+    # Fix man page formatting
-     (fetchpatch {
--      name = "CVE-2018-16548-part3.patch";
--      url = "https://github.com/gdraheim/zziplib/commit/0e1dadb05c1473b9df2d7b8f298dab801778ef99.patch";
--      sha256 = "0fs6dns8l7dz5a900397g8b7x62z72b0pbpdmwk1hnx6vb7z5rz5";
-+      url = "https://github.com/gdraheim/zziplib/commit/22ed64f13dc239f86664c60496261f544bce1088.patch";
-+      sha256 = "ScFVWLc4LQPqkcHn9HK/VkLula4b5HzuYl0b5vi4Ikc=";
-     })
-   ];
--  postPatch = ''
--    sed -i -e s,--export-dynamic,, configure
--  '';
- 
--  buildInputs = [ docbook_xml_dtd_412 perl python2 zip xmlto zlib ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    ninja # make fails, unable to find test2.zip
-+    zip
-+    python3
-+    xmlto
-+  ];
-+
-+  buildInputs = [
-+    zlib
-+  ];
-+
-+  checkInputs = [
-+    unzip
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # for tests
-+  ];
- 
-   # tests are broken (https://github.com/gdraheim/zziplib/issues/20),
-   # and test/zziptests.py requires network access
-   # (https://github.com/gdraheim/zziplib/issues/24)
-   doCheck = false;
-+  checkTarget = "check";
- 
-   meta = with stdenv.lib; {
-     description = "Library to extract data from files archived in a zip file";
-@@ -60,6 +87,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://zziplib.sourceforge.net/";
- 
-     maintainers = [ ];
--    platforms = python2.meta.platforms;
-+    platforms = python3.meta.platforms;
-   };
- }
+Even though 512MB is quite low by today's standards, there are still use cases where you don't really need more than that (e.g., I discovered this while building a VM that will act as a Wireguard VPN endpoint for a couple of boxes doing just routing between them).
+
+I didn't find any requirements in the NixOS Manual regarding the amount of memory needed. I would suggest adding this in the documentation at minimum. (I can try to submit a PR if the project maintainers agree with my suggestion.)
+
+(Apologies if this is a known problem, I couldn't find an existing issue describing it.)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Create a qemu disk image: `qemu-img create /tmp/nixos.img 8G`
+2. Start a qemu VM with 512MB RAM and the NixOS minimal ISO: `qemu-kvm -m 512M -drive file=/tmp/nixos.img -cdrom ~/Downloads/nixos-minimal-19.09.1957.57c35c63004-x86_64-linux.iso`
+3. Create a Linux partition through `sudo fdisk`
+4. Create a filesystem: `sudo mkfs.ext4 /dev/sda1`
+5. Mount the partition under `/mnt`: `sudo mount /dev/sda1 /mnt`
+6. Generate the NixOS config: `sudo nixos-generate-config --root /mnt`
+7. Set the GRUB boot device - in `/mnt/etc/nixos/configuration.nix` uncomment the `boot.loader.grub.device` setting
+8. Run the installer: `sudo nixos-install --root /mnt`
+
+**Actual behavior**
+The installation fails with:
+```
+building the configuration in /mnt/etc/nixos/configuration.nix...
+[  103.481160] Out of memory: Kill process 891 (nix) score 749 or sacrifice child
+[  103.481676] Killed process 891 (nix) total-vm:494588kB, anon-rss:371860kB, file-rss:0kB, shmem-rss:8kB
+/run/current-system/sw/bin/nixos-install: line 99:   891 Killed                       ...
+```
+
+**Expected behavior**
+The NixOS installer completes successfully.
+
+**Metadata**
+```
+- system: `"x86_64-linux"`
+- host os: `Linux 4.19.98, NixOS, 19.09.1957.57c35c63004 (Loris)`
+- multi-user: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.3.2`
+- channels(root): `"nixos-19.09.1957.57c35c63004"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85148
