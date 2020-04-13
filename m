@@ -1,28 +1,15 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bumblebee fails to keep GPU awake
-Date: Mon, 13 Apr 2020 09:10:13 +0000
-Message-ID: <76932.c612820550@nixpkgs.nixlore.dev>
-In-Reply-To: <76932@nixpkgs.nixlore.dev>
-References: <76932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Traefik: 1.7.14 -> 2.2.0
+Date: Mon, 13 Apr 2020 16:16:54 +0000
+Message-ID: <76723.merged.1586794614@nixpkgs.nixlore.dev>
+In-Reply-To: <76723@nixpkgs.nixlore.dev>
+References: <76723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76932#issuecomment-612820550
-X-GitHub-Login: evax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76723
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was having the same issue, thanks for investigating this @nomelif!
-
-Using [extraNvidiaDeviceOptions](https://github.com/NixOS/nixpkgs/blob/84cf00f98031e93f389f1eb93c4a7374a33cc0a9/pkgs/tools/X11/bumblebee/default.nix#L30) the overlay can be simplified to:
-```
-  nixpkgs.overlays = [
-    (self: super: {
-      bumblebee = super.bumblebee.override {
-        extraNvidiaDeviceOptions = ''
-          Option "HardDPMS" "false"
-        '';
-      };
-    })
-  ];
-```
+Merged into master as 4c3f1d321aa9292f59455099c7107f42ac9b3c47.
