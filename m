@@ -1,58 +1,32 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: some programs ignoring my gtk theme
-Date: Mon, 13 Apr 2020 10:02:02 +0000
-Message-ID: <85135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
+Date: Mon, 13 Apr 2020 10:05:08 +0000
+Message-ID: <85136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85135
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-transmission-remote-gtk and pcmanfm are showing up white despite my gtk theme being dark and working fine elsewhere (lxappearance and deluge both show up dark)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/55995.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install (for example) pcmanfm and lxappearance
-2. install and select adwaita-dark theme (I think part of gnome-themes-standard)
-3. compare the look of pcmanfm and lxappearance
+###### Things done
 
-**Expected behavior**
-I would think these should all be dark, or at least the same if not correct.
-
-**Screenshots**
-Clockwise from top left, transmission-remote-gtk, deluge, lxappearance
-![2020-04-13-045407_grim](https://user-images.githubusercontent.com/3146494/79112017-3f823480-7d43-11ea-9ab8-089311444dc2.png)
-
-pcmanfm
-![2020-04-13-045541_grim](https://user-images.githubusercontent.com/3146494/79112020-414bf800-7d43-11ea-9005-c2c13fc608e1.png)
-
-
-**Additional context**
-I've only just realized this issue, so I'm unsure if it was something that broke or if it hasn't worked since I've used these programs.
-edit: changing the theme in lxappearance to something else will live-update lxappearance and deluge, but transmission-remote-gtk and pcmanfm continue to not change.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.114, NixOS, 20.09pre220429.9b0d2f3fd15 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre220429.9b0d2f3fd15"`
- - channels(brad): `"home-manager, nixos-20.09pre220429.9b0d2f3fd15"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pcmanfm, transmission-remote-gtk
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85135
+GitHub: https://github.com/NixOS/nixpkgs/pull/85136
+base-commit: 2cd07f1f187ca6cf8cba4ea23543a53b4ea391fa
