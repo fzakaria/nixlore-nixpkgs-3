@@ -1,17 +1,19 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: some programs ignoring my gtk theme
-Date: Mon, 13 Apr 2020 22:32:34 +0000
-Message-ID: <85135.c613129506@nixpkgs.nixlore.dev>
-In-Reply-To: <85135@nixpkgs.nixlore.dev>
-References: <85135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sslscan: enabling scanning for sslv3
+Date: Mon, 13 Apr 2020 22:36:39 +0000
+Message-ID: <85177.r392485823@nixpkgs.nixlore.dev>
+In-Reply-To: <85177@nixpkgs.nixlore.dev>
+References: <85177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85135#issuecomment-613129506
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85177#pullrequestreview-392485823
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No and that's why I had the suspicion right from the start that lxappearance doesn't handle the GTK theme.
+Approved.
 
-It definitely changes the GTK theme before my very eyes for deluge and lxappearance itself as I select different things, it just didn't change for transmission-remote-gtk and pcmanfm. Maybe it's a gtk2/gtk3 difference or something else. I won't bother thinking about it anymore.
+It builds and works with `NIXPKGS_ALLOW_INSECURE=1`. Unfortunately, I have no idea how to test whether SSL3 support works, I couldn't find an SSL3 test server (somehow it's not provided by badssl.com?).
+
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
