@@ -1,18 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
-Date: Mon, 13 Apr 2020 05:01:21 +0000
-Message-ID: <85021.c612751139@nixpkgs.nixlore.dev>
-In-Reply-To: <85021@nixpkgs.nixlore.dev>
-References: <85021@nixpkgs.nixlore.dev>
+Subject: Re: The hyperswarm js library cannot find the other nodes in a nixos test.
+Date: Mon, 13 Apr 2020 05:32:26 +0000
+Message-ID: <84740.c612758026@nixpkgs.nixlore.dev>
+In-Reply-To: <84740@nixpkgs.nixlore.dev>
+References: <84740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#issuecomment-612751139
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84740#issuecomment-612758026
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that osu!lazer's code is licensed under MIT [as shown here][osu-license], but the assets are licensed under CC-BY-NC 4.0 [as shown here][osu-resources-license]. I don't know where that puts the binary releases, and I also don't know how to describe 'part MIT, part CC', but it's something to take note of.
-
-[osu-license]: https://github.com/ppy/osu#licence
-[osu-resources-license]: https://github.com/ppy/osu-resources#licence
+Did you open up the firewall on your nodes? Looking at the source code hackerchat requires port 31337 to be open.
