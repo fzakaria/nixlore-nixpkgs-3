@@ -1,17 +1,15 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] disk-filltest: init at 0.8.1
-Date: Sat, 11 Apr 2020 19:40:17 +0000
-Message-ID: <82242.r391794687@nixpkgs.nixlore.dev>
-In-Reply-To: <82242@nixpkgs.nixlore.dev>
-References: <82242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] FreeBSD packages: Init at 13.1
+Date: Mon, 13 Apr 2020 05:34:52 +0000
+Message-ID: <82131.c612758639@nixpkgs.nixlore.dev>
+In-Reply-To: <82131@nixpkgs.nixlore.dev>
+References: <82131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82242#pullrequestreview-391794687
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82131#issuecomment-612758639
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Just one change, this came up during review of another package :)
+I dropped link to this in https://forums.freebsd.org/threads/can-i-compile-a-freebsd-kernel-from-linux.64582/, a that is vaguely relevant.
