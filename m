@@ -1,77 +1,98 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.envisage: update and disable for Python 2
-Date: Mon, 13 Apr 2020 18:02:12 +0000
-Message-ID: <85171.patch.2d8f346c7c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.mayavi: build for Python 3 instead of Python 2
+Date: Mon, 13 Apr 2020 18:02:13 +0000
+Message-ID: <85171.patch.9b83c440f67d@nixpkgs.nixlore.dev>
 In-Reply-To: <85171@nixpkgs.nixlore.dev>
 References: <85171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85171/commits/2d8f346c7c4fc7ab55b209743517d24e814e3997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85171/commits/9b83c440f67d1e77387a99577a845318756a23ff
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- next release will drop support for Python 2
+- switch from wxPython to Qt5
 ---
- .../python-modules/envisage/default.nix       | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ .../python-modules/mayavi/default.nix         | 32 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  5 ++-
+ 2 files changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
-index ba3e6a0c636d..397e573a252f 100644
---- a/pkgs/development/python-modules/envisage/default.nix
-+++ b/pkgs/development/python-modules/envisage/default.nix
-@@ -1,15 +1,18 @@
+diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
+index ffdf97475837..2fd536609076 100644
+--- a/pkgs/development/python-modules/mayavi/default.nix
++++ b/pkgs/development/python-modules/mayavi/default.nix
+@@ -1,37 +1,45 @@
 -{ stdenv, fetchPypi, buildPythonPackage
-+{ lib, fetchPypi, fetchpatch, isPy27
-+, buildPythonPackage
- , traits, apptools
--, ipykernel
-+, python, ipykernel, ipython
+-, wxPython, pygments, numpy, vtk, traitsui, envisage, apptools
+-, nose, mock
+-, isPy3k
++{ lib, buildPythonPackage, isPy27, fetchPypi, wrapQtAppsHook
++, pyface, pygments, numpy, vtk, traitsui, envisage, apptools, pyqt5
  }:
  
  buildPythonPackage rec {
-   pname = "envisage";
--  version = "4.7.2";
-+  version = "4.9.2";
-+
-+  disabled = isPy27;
+   pname = "mayavi";
+   version = "4.7.1";
  
++  disabled = isPy27;
++
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0jb5nw0w9x97jij0hd3d7kfzcj58r1cqmplmdy56bj11dyc4wyc9";
-+    sha256 = "1srjmkhnz84nz5jd72vdsnc4fn7dd9jr8nyf3hzk6yx1dsn815gd";
+     extension = "tar.bz2";
+     sha256 = "095p7mds6kqqrp7xqv24iygr3mw85rm7x41wb5y4yc3gi1pznldy";
    };
  
-   propagatedBuildInputs = [ traits apptools ];
-@@ -18,16 +21,26 @@ buildPythonPackage rec {
-     export HOME=$PWD/HOME
-   '';
+-  # Discovery of 'vtk' in setuptools is not working properly, due to a missing
+-  # .egg-info in the vtk package. It does however import and run just fine.
+   postPatch = ''
++    # Discovery of 'vtk' in setuptools is not working properly, due to a missing
++    # .egg-info in the vtk package. It does however import and run just fine.
+     substituteInPlace mayavi/__init__.py --replace "'vtk'" ""
+-  '';
  
-+  # fix a test failure; should be merged in next release
-+  patches = [ (fetchpatch {
-+    url = "https://github.com/enthought/envisage/pull/248/commits/7b6d2dd615d5cb7455b200eb8f37e030bbf4df9e.patch";
-+    sha256 = "0a3dmbpxwsn1bkjcjv9v7b751rcmppj6hc9wcgiayg4l9r2nrvyh";
-+  }) ];
-+
-   checkInputs = [
--    ipykernel
-+    ipykernel ipython
-   ];
- 
--  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+    ${python.interpreter} -m unittest
-+    runHook postCheck
+-  propagatedBuildInputs = [ wxPython pygments numpy vtk traitsui envisage apptools ];
++    # building the docs fails with the usual Qt xcb error, so skip:
++    substituteInPlace setup.py \
++      --replace "build.build.run(self)" "build.build.run(self); return"
 +  '';
  
+-  checkInputs = [ nose mock ];
++  nativeBuildInputs = [ wrapQtAppsHook ];
+ 
+-  disabled = isPy3k; # TODO: This would need pyqt5 instead of wxPython
++  propagatedBuildInputs = [
++    pyface pygments numpy vtk traitsui envisage apptools pyqt5
++  ];
+ 
+   doCheck = false; # Needs X server
+ 
 -  meta = with stdenv.lib; {
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
 +  meta = with lib; {
-     description = "Framework for building applications whose functionalities can be extended by adding 'plug-ins'";
-     homepage = "https://github.com/enthought/envisage";
+     description = "3D visualization of scientific data in Python";
+     homepage = "https://github.com/enthought/mayavi";
 -    maintainers = with stdenv.lib.maintainers; [ knedlsepp ];
-+    maintainers = with lib.maintainers; [ knedlsepp ];
++    maintainers = with maintainers; [ knedlsepp ];
      license = licenses.bsdOriginal;
    };
  }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0f16f8c3afd0..cb147217fab8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4370,7 +4370,10 @@ in {
+ 
+   maya = callPackage ../development/python-modules/maya { };
+ 
+-  mayavi = callPackage ../development/python-modules/mayavi { };
++  mayavi = pkgs.libsForQt5.callPackage ../development/python-modules/mayavi {
++    inherit buildPythonPackage isPy27 fetchPypi;
++    inherit (self) pyface pygments numpy vtk traitsui envisage apptools pyqt5;
++  };
+ 
+   mccabe = callPackage ../development/python-modules/mccabe { };
+ 
