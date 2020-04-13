@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] plymouth: attempt to make flicker-free
-Date: Mon, 13 Apr 2020 18:02:33 +0000
-Message-ID: <84158.rc407623151@nixpkgs.nixlore.dev>
-In-Reply-To: <84158.patch.6502fffaddbc@nixpkgs.nixlore.dev>
-References: <84158@nixpkgs.nixlore.dev> <84158.patch.6502fffaddbc@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages and llvmPackages_latest are outdated
+Date: Mon, 13 Apr 2020 18:04:40 +0000
+Message-ID: <84099.c613018417@nixpkgs.nixlore.dev>
+In-Reply-To: <84099@nixpkgs.nixlore.dev>
+References: <84099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84158#discussion_r407623151
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84099#issuecomment-613018417
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-> @@ -1,61 +1,94 @@
-> [...]
-> +
-> +  patches = [
-> +    # https://build.opensuse.org/package/show/openSUSE%3AFactory/plymouth
-> +    ./manpages.patch
-> +    # ./only_use_fb_for_cirrus_bochs.patch
-> +  ] ++ stdenv.lib.optionals withLabelFt [
-> +    # https://gitlab.freedesktop.org/plymouth/plymouth/-/issues/45
-> +    ./v3-0001-ply-label-Don-t-crash-if-label-plugin-fails.patch
+It was closed automatically due to the link to this issue. I agree that this issue is still not resolved, thanks for pointing that out. However, I also think we can use #85151 now instead of this issue to track the rest of the work (I don't think this issue adds much value as I'm sure that PR will remain active - but I can of course also re-open this issue if desired).
 
-Is this patch set necessary for flicker-free experience? I would rather not include unmerged patches using legacy libraries (freetype).
+@DieGoldeneEnte and @LnL7 thank you very much for working on this! :)
