@@ -1,25 +1,19 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: make use of declarative features where applicable
-Date: Fri, 10 Apr 2020 12:28:06 +0000
-Message-ID: <61923.c612007986@nixpkgs.nixlore.dev>
-In-Reply-To: <61923@nixpkgs.nixlore.dev>
-References: <61923@nixpkgs.nixlore.dev>
+Subject: Re: kodi blanks display after a few minutes idle
+Date: Mon, 13 Apr 2020 08:17:06 +0000
+Message-ID: <61719.c612802314@nixpkgs.nixlore.dev>
+In-Reply-To: <61719@nixpkgs.nixlore.dev>
+References: <61719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/61923#issuecomment-612007986
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/61719#issuecomment-612802314
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse I appreciate you giving it some thought, and I feel uneasy about occupying attention of several people with this subject.
+So I had the same issue using kore (the remote android app), and I could have sworn waking the screen worked in the past, but then I saw this post: https://forum.kodi.tv/showthread.php?tid=342934.
 
-> To be fair NixOS gives you the tool to create your own system user git but doesn't create it for you in this module ...
+Long story short, I set xfce to never blank/shut the screen in the power saving options, and enabled it in kore (in power saving options as well), and now I can wake the screen.
 
-What do you mean here? Is there a way to create the user `git` in addition to `gitea`, and having it work with gitea's repositories and SSH keys?
-
-> After spending some more time understanding your position and goals I wonder if this solution is adequate for you: ...
-
-It doesn't seem good. It's non-modular (it "appropriates" the `services.postgresql.initialScript` option and thus kind of violates encapsulation, and it's impossible to use several scripts like this), and I'll need to write code that would generate this file. Also, this solution is too "hacky" and would leave too much noise in the configuration files.
-
-So I'll probably end up writing a generic module that would generate systemd service(s) to (1) generate a random password file or copy it from somewhere, (2) create a postgres user and assign the password to it, (3) make this file accessible to a specified user.
+I tested it also with my xbox controller, to ensure it was the same issue. Funny thing is moving up/down does not unlock the screen, but pressing a button does, so I hope this does the trick for you.
