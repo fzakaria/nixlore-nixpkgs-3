@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: 1.12.6 -> 1.12.8
-Date: Mon, 13 Apr 2020 17:30:59 +0000
-Message-ID: <84437.r392299316@nixpkgs.nixlore.dev>
-In-Reply-To: <84437@nixpkgs.nixlore.dev>
-References: <84437@nixpkgs.nixlore.dev>
+Subject: Re: llvmPackages and llvmPackages_latest are outdated
+Date: Mon, 13 Apr 2020 17:51:07 +0000
+Message-ID: <84099.c613012071@nixpkgs.nixlore.dev>
+In-Reply-To: <84099@nixpkgs.nixlore.dev>
+References: <84099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84437#pullrequestreview-392299316
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84099#issuecomment-613012071
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look reasonable.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@Mic92 this is not cosed until https://github.com/NixOS/nixpkgs/pull/85143 is merged.
