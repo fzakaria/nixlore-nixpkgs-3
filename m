@@ -1,47 +1,29 @@
-From: "Christine Dodrill" <me@christine.website>
+From: "andrewrk" <andrewrk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zig: apply suggestion from @cole-h
-Date: Mon, 13 Apr 2020 22:41:59 +0000
-Message-ID: <85183.patch.24b3158efca8@nixpkgs.nixlore.dev>
-In-Reply-To: <85183@nixpkgs.nixlore.dev>
-References: <85183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zig: upgrade to 0.6.0
+Date: Mon, 13 Apr 2020 22:43:42 +0000
+Message-ID: <85183.rc407762141@nixpkgs.nixlore.dev>
+In-Reply-To: <85183.patch.24b3158efca8@nixpkgs.nixlore.dev>
+References: <85183@nixpkgs.nixlore.dev> <85183.patch.24b3158efca8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85183/commits/24b3158efca85b551cf86b48320d231466c4f594
-X-GitHub-Login: Xe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85183#discussion_r407762141
+X-GitHub-Login: andrewrk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/zig/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
+> @@ -1,25 +1,47 @@
+> [...]
+> +  '';
+> +
+> +  doCheck = true;
+> +
+>    meta = with stdenv.lib; {
+> -    description = "Programming languaged designed for robustness, optimality, and clarity";
+> +    description =
+> +      "Programming languaged designed for robustness, optimality, and clarity";
 
-diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-index d88314e21804..20ce0b5ff5ee 100644
---- a/pkgs/development/compilers/zig/default.nix
-+++ b/pkgs/development/compilers/zig/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, cmake, llvmPackages, libxml2, zlib }:
-+{ stdenv, fetchFromGitHub, cmake, llvmPackages, libxml2, zlib, substituteAll }:
- 
- llvmPackages.stdenv.mkDerivation rec {
-   version = "0.6.0";
-@@ -20,12 +20,12 @@ llvmPackages.stdenv.mkDerivation rec {
-     zlib
-   ];
- 
--  patches = [ ./llvm10_polly.patch ];
--
--  postPatch = ''
--    export llvm_extras=-Wl,${llvmPackages.llvm}/lib/LLVMPolly.so
--    substituteAllInPlace CMakeLists.txt
--  '';
-+  patches = [
-+    (substituteAll {
-+        src = ./llvm10_polly.patch;
-+        llvm_extras = "-Wl,${llvmPackages.llvm}/lib/LLVMPolly.so";
-+    })
-+  ];
- 
-   preBuild = ''
-     export HOME=$TMPDIR;
+```suggestion
+      "General-purpose programming language and toolchain for maintaining robust, optimal, and reusable software";
+```
