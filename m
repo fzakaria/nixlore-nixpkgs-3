@@ -1,26 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zig: upgrade to 0.6.0
-Date: Mon, 13 Apr 2020 23:24:24 +0000
-Message-ID: <85183.r392504069@nixpkgs.nixlore.dev>
-In-Reply-To: <85183@nixpkgs.nixlore.dev>
-References: <85183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: share accounts between certificates
+Date: Mon, 13 Apr 2020 23:25:41 +0000
+Message-ID: <85185.c613145179@nixpkgs.nixlore.dev>
+In-Reply-To: <85185@nixpkgs.nixlore.dev>
+References: <85185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85183#pullrequestreview-392504069
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85185#issuecomment-613145179
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I am tempted to check if `/var/lib/acme/.lego/${cert}` is a directory and remove it, thus undoing the effect of #85152
 
-LGTM. `ldd $(which zig)` also shows `LLVMPolly.so`, so my suggestion doesn't appear to have screwed anything up ^^. Built and ran the "Hello World" example just fine.
+Guessing you mean `/var/lib/acme/.lego/${cert}/accounts`? I think it's a bad idea to delete people's account private keys without their consent; they're not terribly valuable, but they do matter for revocations, and CAA records can tie certificate issuance to account IDs, so although the window of opportunity here was small, we should probably support users who already got migrated to one account per certificate.
 
-```
-[5 built, 10 copied (907.4 MiB), 119.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/85183
-1 package built:
-zig
-```
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+@GrahamcOfBorg test acme
