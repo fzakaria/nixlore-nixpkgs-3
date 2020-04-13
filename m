@@ -1,16 +1,19 @@
-From: "barryfm" <barryfm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: freeglut/Haskell problem
-Date: Sun, 26 Jan 2020 14:31:50 +0000
-Message-ID: <32280.c578507186@nixpkgs.nixlore.dev>
-In-Reply-To: <32280@nixpkgs.nixlore.dev>
-References: <32280@nixpkgs.nixlore.dev>
+Subject: Re: sysdig crashes with segmentation fault
+Date: Mon, 13 Apr 2020 03:13:37 +0000
+Message-ID: <32485.c612729334@nixpkgs.nixlore.dev>
+In-Reply-To: <32485@nixpkgs.nixlore.dev>
+References: <32485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32280#issuecomment-578507186
-X-GitHub-Login: barryfm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32485#issuecomment-612729334
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a problem with the latest freeglut in that it produces a pkg-config file named glut.pc and no freeglut.pc.
-This means any autoconfig approach will not find proper libraries to link.  I brought it up before and the response was that it was not going to be fixed. #76073
+This is fixed after I upgraded from NixOS 18.03 to 20.03.
+
+`programs.sysdig.enable = true;` works for me now.
+
+I still get segfaults on some sysdig functionality, but not at startup.
