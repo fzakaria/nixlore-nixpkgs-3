@@ -1,15 +1,32 @@
-From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages: 7.1.0 -> 9.0.1
-Date: Mon, 13 Apr 2020 14:19:56 +0000
-Message-ID: <85143.closed.1586787596@nixpkgs.nixlore.dev>
-In-Reply-To: <85143@nixpkgs.nixlore.dev>
-References: <85143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gomplate: init at 3.6.0
+Date: Mon, 13 Apr 2020 14:21:27 +0000
+Message-ID: <85157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85143
-X-GitHub-Login: DieGoldeneEnte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85157
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Add [gomplate](https://docs.gomplate.ca)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85157
+base-commit: ee90904d5ec37f0c5841df6aae5460c9e57d34aa
