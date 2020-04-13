@@ -1,15 +1,21 @@
-From: "ashkan-leo" <ashkan-leo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: /boot/config.txt related questions for Raspberry Pi
-Date: Fri, 10 Apr 2020 02:38:02 +0000
-Message-ID: <67792.c611848322@nixpkgs.nixlore.dev>
-In-Reply-To: <67792@nixpkgs.nixlore.dev>
-References: <67792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: init at 3.5.0
+Date: Mon, 13 Apr 2020 13:00:34 +0000
+Message-ID: <67615.rc407466408@nixpkgs.nixlore.dev>
+In-Reply-To: <67615.patch.b3d8ba1f01d6@nixpkgs.nixlore.dev>
+References: <67615@nixpkgs.nixlore.dev> <67615.patch.b3d8ba1f01d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/67792#issuecomment-611848322
-X-GitHub-Login: ashkan-leo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/67615#discussion_r407466408
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also reproduce this issue on my Raspberry Pi 3 and NixOS 19.09. The content of `config.txt` remains unchanged, and I have to modify it directly.
+> diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+> @@ -0,0 +1,37 @@
+> +{ stdenv, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+
+You should be able to switch to `buildGoModule` as that's the recommended approach for projects that support it.
