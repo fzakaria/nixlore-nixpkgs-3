@@ -1,27 +1,34 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.{aadict,,globre,pxml}: init at 0.2.3, 0.1.5, 0.2.13 respectively
-Date: Sun, 12 Apr 2020 23:54:28 +0000
-Message-ID: <84973.rc407268288@nixpkgs.nixlore.dev>
-In-Reply-To: <84973.rc407257913@nixpkgs.nixlore.dev>
-References: <84973@nixpkgs.nixlore.dev> <84973.rc407257913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ofxtools: unbreak
+Date: Mon, 13 Apr 2020 00:21:28 +0000
+Message-ID: <85018.rc407271096@nixpkgs.nixlore.dev>
+In-Reply-To: <85018.patch.b0a3d287623c@nixpkgs.nixlore.dev>
+References: <85018@nixpkgs.nixlore.dev> <85018.patch.b0a3d287623c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84973#discussion_r407268288
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85018#discussion_r407271096
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/globre/default.nix b/pkgs/development/python-modules/globre/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
+> @@ -1,30 +1,40 @@
 > [...]
-> +, nose
-> +, coverage
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "globre";
-> +  version = "0.1.5";
-> +  # https://github.com/metagriffin/globre/issues/7
-> +  disabled = pythonAtLeast "3.7";
+> +    HOME=$TMPDIR
+> +  '';
+> +  checkInputs = [ nose ];
+>    checkPhase = ''
+> -    ${python.interpreter} -m unittest discover -s ofxtools
+> +    runHook preCheck
+> +    nosetests tests/*.py
+> +    runHook postCheck
 
-unfortunately this one's right
+you could just do
+```
+  checkInputs = [ nose ];
+  checkPhase = ''
+    HOME=$TMPDIR nosetests tests/*.py
+  '';
+```
+hooks aren't super useful when referencing a single package, as you are aware of all the preconditions needed to test the package
