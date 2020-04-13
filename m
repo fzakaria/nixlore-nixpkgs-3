@@ -1,37 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocamlPackages: jackline: switch to mirage-crypto and update dependencies
-Date: Mon, 13 Apr 2020 11:31:31 +0000
-Message-ID: <85142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.ppx_cstruct: propagate dependencies
+Date: Mon, 13 Apr 2020 11:31:32 +0000
+Message-ID: <85142.patch.824d041cf5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <85142@nixpkgs.nixlore.dev>
+References: <85142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142/commits/824d041cf5fa08dca6dad854473e6515d50f3422
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Jackline and a few of the packages it depends on recently switched to mirage-crypto (a fork of nocrypto integrated with RNG code and using dune), so I figured I add the packages and update the packages that switched. This also lead to quite a long list of packages that had to be added.
-
-For the mirage packages I mostly left out the subpackages that were intended for usage in Xen Unikernel, because we haven't yet packaged the related packages for `ocamlPackages` yet (i. e. mirage-runtime …). Let me know if I accidentally went something out erroneously.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @vbgl
-
+Without propagation some builds of packages requiring ppx_cstruct would
+fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85142
-base-commit: 5f814bf9cc466be415d784a9cbf0fbae65428c24
+ pkgs/development/ocaml-modules/cstruct/ppx.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+index b5c39533e733..22fe4ac47cf3 100644
+--- a/pkgs/development/ocaml-modules/cstruct/ppx.nix
++++ b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+@@ -10,6 +10,5 @@ buildDunePackage {
+ 
+ 	minimumOCamlVersion = "4.03";
+ 
+-	buildInputs = [ sexplib ppx_tools_versioned ];
+-	propagatedBuildInputs = [ cstruct ];
++	propagatedBuildInputs = [ cstruct ppx_tools_versioned sexplib ];
+ }
