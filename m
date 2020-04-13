@@ -1,19 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs: use python3 if possible
-Date: Mon, 13 Apr 2020 00:32:10 +0000
-Message-ID: <84599.r391908889@nixpkgs.nixlore.dev>
-In-Reply-To: <84599@nixpkgs.nixlore.dev>
-References: <84599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pianobar: 2019.02.14 -> 2020.04.05
+Date: Mon, 13 Apr 2020 00:33:40 +0000
+Message-ID: <84902.r391909040@nixpkgs.nixlore.dev>
+In-Reply-To: <84902@nixpkgs.nixlore.dev>
+References: <84902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84599#pullrequestreview-391908889
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84902#pullrequestreview-391909040
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. I think this can go directly to `master`
+LGTM
+shows usage
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+```
+https://github.com/NixOS/nixpkgs/pull/84902
+1 package built:
+pianobar
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
