@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjo: init at 1.0.2
-Date: Mon, 13 Apr 2020 17:33:20 +0000
-Message-ID: <84938.c613003912@nixpkgs.nixlore.dev>
-In-Reply-To: <84938@nixpkgs.nixlore.dev>
-References: <84938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Use qt5's mkDerivation in packages that otherwise crash
+Date: Mon, 13 Apr 2020 18:28:02 +0000
+Message-ID: <84673.c613028752@nixpkgs.nixlore.dev>
+In-Reply-To: <84673@nixpkgs.nixlore.dev>
+References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84938#issuecomment-613003912
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673#issuecomment-613028752
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version is hardcoded in the code: https://github.com/skanehira/gjo/blob/master/main.go#L127
+@das-g thank you for your attention! I've dropped `stdenv` from the arguments - looks better to me, not sure what's the right thing here, if there is such thing.
