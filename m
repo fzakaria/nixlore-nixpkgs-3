@@ -1,52 +1,29 @@
-From: "xunam" <xunam@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim_configurable packpath order
-Date: Tue, 14 Apr 2020 20:44:04 +0000
-Message-ID: <85250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
+Date: Tue, 14 Apr 2020 20:44:17 +0000
+Message-ID: <85247.rc408423594@nixpkgs.nixlore.dev>
+In-Reply-To: <85247@nixpkgs.nixlore.dev>
+References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85250
-X-GitHub-Login: xunam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#discussion_r408423594
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using `vim_configurable` with custom packages (using Vim 8 native packages), the `packpath` setting lists the generated package folder *after* standard vim files. As a consequence, for instance, filetype plugins defined in packages cannot override default filetype plugins.
+> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
+> @@ -493,6 +493,120 @@
+> [...]
+> +     </para>
+> +<programlisting language="nix">
+> +{
+> +  example = {
+> +    email = "user@example.com";
+> +    name = "Example User";
+> +    keys = [{
+> +      longkeyid = "rsa8192/0xF04F7A19AAA63AFE";
 
-I spotted this issue when switching from a configuration with packages in `~/.vim/pack` to a new configuration with a custom vim built by nix using my set of packages. I use `vimtex` for LaTeX and it suddenly stopped loading automatically, reverting to the standard `tex` plugin, but still saying `:call vimtex#init()` did activate it.
+key ids are only fingerprints truncated to 64 bits (note here how it's the tail end of the next line), which is few enough to no longer be cryptographically secure. the only reason that key ids ever existed (other than a mistake in the openpgp spec) is to have a handle that is "easier to handle for humans".
 
-The point of using packages is to extend the behaviour of default Vim, so it is only natural to load packages before default files.
-
-**To Reproduce**
-Steps to reproduce the behavior (I take the `vimtex` package as an example for illustration):
-1. Define a customized vim package with the `vimtex` plugin, e.g. put this in your `config.nix` file:
-
-    ```
-    with import <nixpkgs> {}; {
-      packageOverrides = pkgs: with pkgs; {
-        myVim = vim_configurable.customize {
-          name = "vim";
-          vimrcConfig.packages.foo.start = [ pkgs.vimPlugins.vimtex ];
-        };
-      };
-    }
-    ```
-2. Install it, e.g. `nix-env -iA nixos.myVim`
-3. Edit a latex file: `vim a.tex`
-4. Call a command specific command: `:VimtexInfo`
-
-Then the command does not exist, which shows that the ftplugin was not activated.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.30, NixOS, 20.03beta1155.29eddfc36d7 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03beta1155.29eddfc36d7"`
- - channels(manu): `"nixos-19.09-19.09.2405.f6c1d3b113c, nixos-20.03-20.03beta1301.708cb6b307b"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85250
+unless we make the assumption that humans should ever handle such data manually, there is no practical use case for key ids that holds up either cryptographically or ux-wise. we should deprecate them where possible, or at least not further institutionalize them.
