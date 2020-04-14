@@ -1,35 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enabled CUDA support option
-Date: Tue, 14 Apr 2020 10:18:01 +0000
-Message-ID: <85193.rc408026307@nixpkgs.nixlore.dev>
-In-Reply-To: <85193.rc407951237@nixpkgs.nixlore.dev>
-References: <85193@nixpkgs.nixlore.dev> <85193.rc407951237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stdenv: parallel xz
+Date: Tue, 14 Apr 2020 10:18:10 +0000
+Message-ID: <85214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85193#discussion_r408026307
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85214
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
-> @@ -3,6 +3,7 @@
->  
->    # see http://dlib.net/compile.html
->  , avxSupport ? true
-> +, cudaSupport ? false
+###### Motivation for this change
 
-> Thank you, you cleared things up for me. Sorry for not understanding the process before using your time.
-In case it was not clear, I am new to both OSS contributing as well as nix/nixpkgs/nixos, so I appreciate your feedback and direction.
+###### Things done
 
-No worries, everyone of us was a beginner at some point :) 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Can we reject this PR and refile under the appropriate branch, or is there some other mechanism to move it to the appropriate place?
-
-I'm afraid yes: we could change the branch to merge onto, but not your base branch (i.e. the branch from your fork with your CUDA changes).
-
-> One small touch of confusion: it's not 100% clear to me under what scenarios I should PR against release-20.03 vs. master (given your wording, is it safe to assume I can just file against master until I know of a reason to use release-20.03?)
-
-Basic criteria is listed here: https://gist.github.com/grahamc/c60578c6e6928043d29a427361634df6#what-to-backport (you may want to take a look at this as well: https://nixos.wiki/wiki/Maintainers:Maintainers)
-
-But those are no hard rules, so in case you have a good reason, feel free to open a PR anyway to discuss :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85214
+base-commit: 7e822660c66c654d293108e1b2ee2e11d504576b
