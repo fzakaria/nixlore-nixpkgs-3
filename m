@@ -1,37 +1,45 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] mkl: 2020.0.166 -> 2020.1.217
-Date: Tue, 14 Apr 2020 09:16:49 +0000
-Message-ID: <85205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkl: 2020.0.166 -> 2020.1.217
+Date: Tue, 14 Apr 2020 09:16:50 +0000
+Message-ID: <85205.patch.db224d27e8e2@nixpkgs.nixlore.dev>
+In-Reply-To: <85205@nixpkgs.nixlore.dev>
+References: <85205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85205/commits/db224d27e8e254bd2cc33abd206a25a1d0fc4e97
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 (cherry picked from commit 488527eaa6e5b28e2c5ec328d66ee39d49cabc16)
-
-The pkg-config files of MKL in 20.03 are currently broken, they don't contain the prefix template, which is then not correctly substituted. Simply updating to the version in master fixes this problem.
-
-@bhipple @worldofpeace @disassembler
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85205
-base-commit: 21750051b2686ade738d1eeb80c1955b0234aadd
+ pkgs/development/libraries/science/math/mkl/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+index 82109b4ba342..3def5e5b403c 100644
+--- a/pkgs/development/libraries/science/math/mkl/default.nix
++++ b/pkgs/development/libraries/science/math/mkl/default.nix
+@@ -11,8 +11,8 @@ let
+   # Darwin is pinned to 2019.3 because the DMG does not unpack; see here for details:
+   # https://github.com/matthewbauer/undmg/issues/4
+   year = if stdenvNoCC.isDarwin then "2019" else "2020";
+-  spot = if stdenvNoCC.isDarwin then "3" else "0";
+-  rel = if stdenvNoCC.isDarwin then "199" else "166";
++  spot = if stdenvNoCC.isDarwin then "3" else "1";
++  rel = if stdenvNoCC.isDarwin then "199" else "217";
+ 
+   rpm-ver = "${year}.${spot}-${rel}-${year}.${spot}-${rel}";
+ 
+@@ -32,8 +32,8 @@ in stdenvNoCC.mkDerivation {
+       })
+     else
+       (fetchurl {
+-        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16318/l_mkl_${version}.tgz";
+-        sha256 = "1q4ab87qzraksn8mm4117vj7l3sgpdi2qszj7nx122zi7zmjvngn";
++        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16533/l_mkl_${version}.tgz";
++        sha256 = "0v86hrqg15mbc78m9qk8dbkaaq3mlwashgbf9n79kxpl1gilnah8";
+       });
+ 
+   nativeBuildInputs = if stdenvNoCC.isDarwin
