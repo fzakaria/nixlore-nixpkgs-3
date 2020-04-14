@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: pass --disable-xlib to config if no x11
-Date: Tue, 14 Apr 2020 13:13:37 +0000
-Message-ID: <83808.merged.1586870017@nixpkgs.nixlore.dev>
-In-Reply-To: <83808@nixpkgs.nixlore.dev>
-References: <83808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgedit: init at 0.10.0
+Date: Tue, 14 Apr 2020 13:24:00 +0000
+Message-ID: <83597.rc408132449@nixpkgs.nixlore.dev>
+In-Reply-To: <83597.rc408111004@nixpkgs.nixlore.dev>
+References: <83597@nixpkgs.nixlore.dev> <83597.rc408111004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83808
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83597#discussion_r408132449
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 46bf4cb28365daa2ddbf87ff1e141b9105386c11.
+> diff --git a/pkgs/applications/audio/dgedit/default.nix b/pkgs/applications/audio/dgedit/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkgconfig autoreconfHook wrapQtAppsHook ];
+> +  buildInputs = [ qtbase qtx11extras qttools libao libsndfile ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "the DrumGizmo drumkit editor";
+> +    homepage = "https://drumgizmo.org/";
+> +    license = licenses.gpl3Plus;
+
+Clearification would be nice, yes.
