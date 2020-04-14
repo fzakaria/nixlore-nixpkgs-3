@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "MasseR" <MasseR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
-Date: Tue, 14 Apr 2020 10:22:29 +0000
-Message-ID: <85208.c613355450@nixpkgs.nixlore.dev>
-In-Reply-To: <85208@nixpkgs.nixlore.dev>
-References: <85208@nixpkgs.nixlore.dev>
+Subject: Re: gpg fails to use yubikey
+Date: Tue, 14 Apr 2020 10:22:45 +0000
+Message-ID: <85127.c613355563@nixpkgs.nixlore.dev>
+In-Reply-To: <85127@nixpkgs.nixlore.dev>
+References: <85127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-613355450
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-613355563
+X-GitHub-Login: MasseR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.angstrom ocamlPackages.angstrom-unix ocamlPackages.angstrom-lwt-unix ocamlPackages.angstrom-async
+`pcscd` worked only for a while for me. I can't seem to get it to work at all with the current unstable channel.
