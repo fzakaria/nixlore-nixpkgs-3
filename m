@@ -1,31 +1,50 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 0.108.2 -> 0.108.7
-Date: Tue, 14 Apr 2020 11:35:07 +0000
-Message-ID: <85220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.snitun: fix port binding conflicts in test
+Date: Tue, 14 Apr 2020 11:35:08 +0000
+Message-ID: <85220.patch.c1f5ac41a360@nixpkgs.nixlore.dev>
+In-Reply-To: <85220@nixpkgs.nixlore.dev>
+References: <85220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85220/commits/c1f5ac41a360812a7a14c717cd4e3a3b97d1e07e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85220
-base-commit: ef9506d4835a97c738454a5fd92165311737948f
+ .../python-modules/snitun/default.nix            | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snitun/default.nix b/pkgs/development/python-modules/snitun/default.nix
+index 8212379e3d48..901987fbff66 100644
+--- a/pkgs/development/python-modules/snitun/default.nix
++++ b/pkgs/development/python-modules/snitun/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, buildPythonPackage, python, fetchFromGitHub, attrs, cryptography, async-timeout, pytest-aiohttp, pytest }:
++{ lib, stdenv, buildPythonPackage, python, fetchFromGitHub
++, attrs, cryptography, async-timeout, pytest-aiohttp, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "snitun";
+@@ -13,12 +15,14 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ attrs cryptography async-timeout ];
+ 
+-  checkInputs = [ pytest pytest-aiohttp ];
++  checkInputs = [ pytestCheckHook pytest-aiohttp ];
+ 
+-  checkPhase = ''
+-    # https://github.com/NabuCasa/snitun/issues/61
+-    pytest ${lib.optionalString stdenv.isDarwin "-k 'not test_multiplexer_data_channel_abort_full'"} tests/
+-  '';
++  disabledTests = lib.optionals stdenv.isDarwin [
++    "test_multiplexer_data_channel_abort_full" # https://github.com/NabuCasa/snitun/issues/61
++    # port binding conflicts
++    "test_snitun_single_runner_timeout"
++    "test_snitun_single_runner_throttling"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/nabucasa/snitun";
