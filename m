@@ -1,22 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.swagger-ui-bundle: 0.0.5 -> 0.0.6
-Date: Tue, 14 Apr 2020 04:33:31 +0000
-Message-ID: <85182.r392596807@nixpkgs.nixlore.dev>
-In-Reply-To: <85182@nixpkgs.nixlore.dev>
-References: <85182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.janeStreet:_0.12_=E2=86=92_0.13?=
+Date: Tue, 14 Apr 2020 04:39:47 +0000
+Message-ID: <85137.rc407862719@nixpkgs.nixlore.dev>
+In-Reply-To: <85137.rc407860299@nixpkgs.nixlore.dev>
+References: <85137@nixpkgs.nixlore.dev> <85137.rc407860299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85182#pullrequestreview-392596807
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#discussion_r407862719
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
+> @@ -12,6 +12,11 @@ buildDunePackage rec {
+>      sha256 = "114gq48cpj2mvycypa9lfyqqb26wa2gkdfwkcqhnx7m6sdwv9a38";
+>    };
+>  
+> +  patches = [(fetchpatch {
+> +    url = https://github.com/pveber/bistro/commit/0931db43a146ad7829dff5120161a775f732a878.patch;
 
-LGTM
-
-Result of nixpkgs-review pr 85182 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-- python27Packages.connexion  - python27Packages.swagger-ui-bundle  - python37Packages.connexion  - python37Packages.swagger-ui-bundle  - python38Packages.swagger-ui-bundle
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done. Thanks.
