@@ -1,26 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terminus needs a maintainer
-Date: Tue, 14 Apr 2020 15:20:38 +0000
-Message-ID: <85232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminus: 1.0.0-alpha.42 -> 1.0.106
+Date: Tue, 14 Apr 2020 15:25:02 +0000
+Message-ID: <85212.rc408226006@nixpkgs.nixlore.dev>
+In-Reply-To: <85212.rc408138404@nixpkgs.nixlore.dev>
+References: <85212@nixpkgs.nixlore.dev> <85212.rc408138404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85232
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85212#discussion_r408226006
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-See https://github.com/NixOS/nixpkgs/issues/85179, as it's very out of date.
-In https://github.com/NixOS/nixpkgs/pull/85212 the then current maintainer @jlesquembre no longer uses the package, and it needs someone new to maintain it. I believe if orphaned long enough without its needed update, it should be removed. (since it won't continue to work eventually).
+> diff --git a/pkgs/applications/misc/terminus/default.nix b/pkgs/applications/misc/terminus/default.nix
+> @@ -28,16 +88,22 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+> +        "$out/opt/Terminus/terminus"
+> +
+> +    wrapProgram $out/bin/terminus \
+> +        "''${gappsWrapperArgs[@]}" \
+> +        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
+> +        --prefix LD_LIBRARY_PATH : ${libPath}
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/terminus/default.nix
-
-**Metadata**
-* homepage URL: https://eugeny.github.io/terminus/
-* source URL: https://github.com/Eugeny/terminus/releases
-* license: mit,
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85232
+Then, let's do that
