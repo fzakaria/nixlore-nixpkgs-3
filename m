@@ -1,134 +1,106 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers: document new maintainers and team changes
-Date: Tue, 14 Apr 2020 19:48:37 +0000
-Message-ID: <85247.patch.0d774b6dcb28@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainer lib test: extract maintainer module
+Date: Tue, 14 Apr 2020 19:48:38 +0000
+Message-ID: <85247.patch.a324385cce84@nixpkgs.nixlore.dev>
 In-Reply-To: <85247@nixpkgs.nixlore.dev>
 References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247/commits/0d774b6dcb28d9d5612b7cd9251415f32b2b10fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247/commits/a324385cce8441588e6c1978fffc814fd1c00d1a
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../reviewing-contributions.chapter.md        | 105 ++++++++++++++++++
- 1 file changed, 105 insertions(+)
+ lib/tests/maintainer-module.nix | 31 +++++++++++++++++++++++++++++++
+ lib/tests/maintainers.nix       | 32 +-------------------------------
+ 2 files changed, 32 insertions(+), 31 deletions(-)
+ create mode 100644 lib/tests/maintainer-module.nix
 
-diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
-index 3417854730ef..4452695a6f38 100644
---- a/doc/contributing/reviewing-contributions.chapter.md
-+++ b/doc/contributing/reviewing-contributions.chapter.md
-@@ -185,6 +185,111 @@ Sample template for a new module review is provided below.
- ##### Comments
- ```
- 
-+## Individual maintainer list {#reviewing-contributions-indvidual-maintainer-list}
-+
-+When adding users to `maintainers/maintainer-list.nix`, the following
-+checks should be performed:
-+
-+-   If the user has specified a GPG key, verify that the commit is
-+    signed by their key.
-+
-+    First, validate that the commit adding the maintainer is signed by
-+    the key the maintainer listed. Check out the pull request and
-+    compare its signing key with the listed key in the commit.
-+
-+    If the commit is not signed or it is signed by a different user, ask
-+    them to either recommit using that key or to remove their key
-+    information.
-+
-+    Given a maintainter entry like this:
-+
-+    ``` nix
-+    {
-+      example = {
-+        email = "user@example.com";
-+        name = "Example User";
-+        keys = [{
-+          fingerprint = "0000 0000 2A70 6423 0AED  3C11 F04F 7A19 AAA6 3AFE";
-+        }];
-+      }
+diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
+new file mode 100644
+index 000000000000..8cf8411b476a
+--- /dev/null
++++ b/lib/tests/maintainer-module.nix
+@@ -0,0 +1,31 @@
++{ lib, ... }:
++let
++  inherit (lib) types;
++in {
++  options = {
++    name = lib.mkOption {
++      type = types.str;
 +    };
-+    ```
-+
-+    First receive their key from a keyserver:
-+
-+        $ gpg --recv-keys 0xF04F7A19AAA63AFE
-+        gpg: key 0xF04F7A19AAA63AFE: public key "Example <user@example.com>" imported
-+        gpg: Total number processed: 1
-+        gpg:               imported: 1
-+
-+    Then check the commit is signed by that key:
-+
-+        $ git log --show-signature
-+        commit b87862a4f7d32319b1de428adb6cdbdd3a960153
-+        gpg: Signature made Wed Mar 12 13:32:24 2003 +0000
-+        gpg:                using RSA key 000000002A7064230AED3C11F04F7A19AAA63AFE
-+        gpg: Good signature from "Example User <user@example.com>
-+        Author: Example User <user@example.com>
-+        Date:   Wed Mar 12 13:32:24 2003 +0000
-+
-+            maintainers: adding example
-+
-+    and validate that there is a `Good signature` and the printed key
-+    matches the user's submitted key.
-+
-+    Note: GitHub's "Verified" label does not display the user's full key
-+    fingerprint, and should not be used for validating the key matches.
-+
-+-   If the user has specified a `github` account name, ensure they have
-+    also specified a `githubId` and verify the two match.
-+
-+    Maintainer entries that include a `github` field must also include
-+    their `githubId`. People can and do change their GitHub name
-+    frequently, and the ID is used as the official and stable identity
-+    of the maintainer.
-+
-+    Given a maintainer entry like this:
-+
-+    ``` nix
-+    {
-+      example = {
-+        email = "user@example.com";
-+        name = "Example User";
-+        github = "ghost";
-+        githubId = 10137;
-+      }
++    email = lib.mkOption {
++      type = types.str;
 +    };
-+    ```
-+
-+    First, make sure that the listed GitHub handle matches the author of
-+    the commit.
-+
-+    Then, visit the URL `https://api.github.com/users/ghost` and
-+    validate that the `id` field matches the provided `githubId`.
-+
-+## Maintainer teams {#reviewing-contributions-maintainer-teams}
-+
-+Feel free to create a new maintainer team in `maintainers/team-list.nix`
-+when a group is collectively responsible for a collection of packages.
-+Use taste and personal judgement when deciding if a team is warranted.
-+
-+Teams are allowed to define their own rules about membership.
-+
-+For example, some teams will represent a business or other group which
-+wants to carefully track its members. Other teams may be very open about
-+who can join, and allow anybody to participate.
-+
-+When reviewing changes to a team, read the team's scope and the context
-+around the member list for indications about the team's membership
-+policy.
-+
-+In any case, request reviews from the existing team members. If the team
-+lists no specific membership policy, feel free to merge changes to the
-+team after giving the existing members a few days to respond.
-+
-+*Important:* If a team says it is a closed group, do not merge additions
-+to the team without an approval by at least one existing member.
-+
- ## Other submissions {#reviewing-contributions-other-submissions}
++    matrix = lib.mkOption {
++      type = types.nullOr types.str;
++      default = null;
++    };
++    github = lib.mkOption {
++      type = types.nullOr types.str;
++      default = null;
++    };
++    githubId = lib.mkOption {
++      type = types.nullOr types.ints.unsigned;
++      default = null;
++    };
++    keys = lib.mkOption {
++      type = types.listOf (types.submodule {
++        options.fingerprint = lib.mkOption { type = types.str; };
++      });
++      default = [];
++    };
++  };
++}
+diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
+index aa10cc0fb4af..d9d21ea74fbe 100644
+--- a/lib/tests/maintainers.nix
++++ b/lib/tests/maintainers.nix
+@@ -7,43 +7,13 @@
  
- Other type of submissions requires different reviewing steps.
+ let
+   inherit (lib) types;
+-
+-  maintainerModule = { config, ... }: {
+-    options = {
+-      name = lib.mkOption {
+-        type = types.str;
+-      };
+-      email = lib.mkOption {
+-        type = types.str;
+-      };
+-      matrix = lib.mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-      };
+-      github = lib.mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-      };
+-      githubId = lib.mkOption {
+-        type = types.nullOr types.ints.unsigned;
+-        default = null;
+-      };
+-      keys = lib.mkOption {
+-        type = types.listOf (types.submodule {
+-          options.fingerprint = lib.mkOption { type = types.str; };
+-        });
+-        default = [];
+-      };
+-    };
+-  };
+-
+   checkMaintainer = handle: uncheckedAttrs:
+   let
+       prefix = [ "lib" "maintainers" handle ];
+       checkedAttrs = (lib.modules.evalModules {
+         inherit prefix;
+         modules = [
+-          maintainerModule
++          ./maintainer-module.nix
+           {
+             _file = toString ../../maintainers/maintainer-list.nix;
+             config = uncheckedAttrs;
