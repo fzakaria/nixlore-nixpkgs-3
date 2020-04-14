@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update biblesync+sword
-Date: Tue, 14 Apr 2020 17:41:21 +0000
-Message-ID: <84631.rc408318665@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 18:01:24 +0000
+Message-ID: <84631.rc408331408@nixpkgs.nixlore.dev>
 In-Reply-To: <84631.rc408269880@nixpkgs.nixlore.dev>
 References: <84631@nixpkgs.nixlore.dev> <84631.rc408269880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84631#discussion_r408318665
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84631#discussion_r408331408
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ piotr AndersonTorres ];
 > +    platforms = platforms.linux;
 
-I didn't know, and I have no Mac to test it.
-
-Maybe `unix` is OK here?
+I was just concerned mac users would be suprised not being able to run it anymore. Did it fail on the darwin CI ?
