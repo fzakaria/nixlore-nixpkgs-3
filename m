@@ -1,45 +1,15 @@
-From: "Roberto Di Remigio" <roberto.diremigio@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkl: 2020.0.166 -> 2020.1.217
-Date: Tue, 14 Apr 2020 09:16:50 +0000
-Message-ID: <85205.patch.db224d27e8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <85205@nixpkgs.nixlore.dev>
-References: <85205@nixpkgs.nixlore.dev>
+Subject: Re: Python distutils needs patching for `bdist_rpm` to work
+Date: Tue, 14 Apr 2020 09:21:54 +0000
+Message-ID: <85204.c613327460@nixpkgs.nixlore.dev>
+In-Reply-To: <85204@nixpkgs.nixlore.dev>
+References: <85204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85205/commits/db224d27e8e254bd2cc33abd206a25a1d0fc4e97
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85204#issuecomment-613327460
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 488527eaa6e5b28e2c5ec328d66ee39d49cabc16)
----
- pkgs/development/libraries/science/math/mkl/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
-index 82109b4ba342..3def5e5b403c 100644
---- a/pkgs/development/libraries/science/math/mkl/default.nix
-+++ b/pkgs/development/libraries/science/math/mkl/default.nix
-@@ -11,8 +11,8 @@ let
-   # Darwin is pinned to 2019.3 because the DMG does not unpack; see here for details:
-   # https://github.com/matthewbauer/undmg/issues/4
-   year = if stdenvNoCC.isDarwin then "2019" else "2020";
--  spot = if stdenvNoCC.isDarwin then "3" else "0";
--  rel = if stdenvNoCC.isDarwin then "199" else "166";
-+  spot = if stdenvNoCC.isDarwin then "3" else "1";
-+  rel = if stdenvNoCC.isDarwin then "199" else "217";
- 
-   rpm-ver = "${year}.${spot}-${rel}-${year}.${spot}-${rel}";
- 
-@@ -32,8 +32,8 @@ in stdenvNoCC.mkDerivation {
-       })
-     else
-       (fetchurl {
--        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16318/l_mkl_${version}.tgz";
--        sha256 = "1q4ab87qzraksn8mm4117vj7l3sgpdi2qszj7nx122zi7zmjvngn";
-+        url = "https://registrationcenter-download.intel.com/akdlm/irc_nas/tec/16533/l_mkl_${version}.tgz";
-+        sha256 = "0v86hrqg15mbc78m9qk8dbkaaq3mlwashgbf9n79kxpl1gilnah8";
-       });
- 
-   nativeBuildInputs = if stdenvNoCC.isDarwin
+I suppose it's trivial to just remove the prefix so it would search `$PATH` so you could make it work when having `rpm` available`.
