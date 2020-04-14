@@ -1,21 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: Enable `CONFIG_NET_DROP_MONITOR` by default
-Date: Tue, 14 Apr 2020 14:40:55 +0000
-Message-ID: <85119.c613483031@nixpkgs.nixlore.dev>
-In-Reply-To: <85119@nixpkgs.nixlore.dev>
-References: <85119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
+Date: Tue, 14 Apr 2020 14:43:07 +0000
+Message-ID: <85229.rc408192268@nixpkgs.nixlore.dev>
+In-Reply-To: <85229.patch.7cd86ce7a13f@nixpkgs.nixlore.dev>
+References: <85229@nixpkgs.nixlore.dev> <85229.patch.7cd86ce7a13f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85119#issuecomment-613483031
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#discussion_r408192268
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus 
+> diff --git a/pkgs/data/icons/papirus-maia-icon-theme/default.nix b/pkgs/data/icons/papirus-maia-icon-theme/default.nix
+> @@ -16,6 +16,12 @@ stdenv.mkDerivation rec {
+>      gtk3
+>    ];
+>  
+> +  buildInputs = [
+> +    breeze-icons
+> +    gnome-icon-theme
+> +    papirus-icon-theme
 
-> I assume this is going to work with all kernels we currently have?
-
-Yes:
-
-According to https://cateee.net/lkddb/web-lkddb/NET_DROP_MONITOR.html, `NET_DROP_MONITOR` was introduced in Linux `2.6.30` under `CONFIG_EXPERIMENTAL`, and promoted to non-experimental in Linux `3.5`. The oldest kernel we have is `4.*`.
+Do they get referenced in the build?
