@@ -1,27 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.alcotest:_0.8.5_=E2=86=92_1.0.1?=
-Date: Tue, 14 Apr 2020 10:53:04 +0000
-Message-ID: <85194.rc408045845@nixpkgs.nixlore.dev>
-In-Reply-To: <85194.patch.84d292a5a6dc@nixpkgs.nixlore.dev>
-References: <85194@nixpkgs.nixlore.dev> <85194.patch.84d292a5a6dc@nixpkgs.nixlore.dev>
+Subject: Re: Add libedit to clang-tools-extra
+Date: Tue, 14 Apr 2020 10:54:35 +0000
+Message-ID: <85217.c613370328@nixpkgs.nixlore.dev>
+In-Reply-To: <85217@nixpkgs.nixlore.dev>
+References: <85217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85194#discussion_r408045845
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85217#issuecomment-613370328
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
-> @@ -13,9 +13,16 @@ buildDunePackage {
-> [...]
->    minimumOCamlVersion = "4.03";
->  
-> -  buildInputs = [ alcotest bos ];
-> +  buildInputs = [ bos ];
-> +
-> +  # Fix test-suite for alcotest ≥ 1.0
-> +  patches = [(fetchpatch {
-> +    url = "https://github.com/mirage/ocaml-base64/commit/8d334d02aa52875158fae3e2fb8fe0a5596598d0.patch";
+Clang-tools extra is not actually a separate package, and consists of extracting the source into the clang build https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/llvm/10/clang/default.nix
 
-Why not update `base64` to [3.4.0](https://github.com/mirage/ocaml-base64/releases/tag/v3.4.0) which contains this commit?
+Looks like all versions should get it but I didn't check; https://reviews.llvm.org/D2200
+
+Or do we deliberately minimize the clang dependencies? @ggreif @dtzWill - because git blame on 10 and 9
