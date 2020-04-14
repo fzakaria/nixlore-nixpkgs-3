@@ -1,15 +1,27 @@
-From: "denibertovic" <denibertovic@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package bluepy
-Date: Mon, 13 Apr 2020 18:29:40 +0000
-Message-ID: <81330.c613029457@nixpkgs.nixlore.dev>
-In-Reply-To: <81330@nixpkgs.nixlore.dev>
-References: <81330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
+Date: Tue, 14 Apr 2020 14:10:04 +0000
+Message-ID: <81366.rc408166715@nixpkgs.nixlore.dev>
+In-Reply-To: <81366.rc407180136@nixpkgs.nixlore.dev>
+References: <81366@nixpkgs.nixlore.dev> <81366.rc407180136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81330#issuecomment-613029457
-X-GitHub-Login: denibertovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#discussion_r408166715
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joonazan Can you provide an example of how you are using this in your configuration.nix?
+> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
+> @@ -29,6 +29,29 @@ let
+> [...]
+> +    (builtins.toFile "log-to-current-directory-by-default.patch" ''
+> +# By default, create log files in current directory.
+> +--- ../original/py-kms/pykms_Client.py
+> ++++ py-kms/pykms_Client.py
+> +@@ -48,5 +48,5 @@
+> +                     'choi' : ["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG", "MINI"]},
+> +         'lfile' : {'help' : 'Use this option to set an output log file. The default is \"pykms_logclient.log\" or type \"STDOUT\" to view log info on stdout.',
+> +-                   'def' : os.path.dirname(os.path.abspath( __file__ )) + "/pykms_logclient.log", 'des' : "logfile"},
+
+I opened https://github.com/SystemRage/py-kms/issues/64 to discuss this upstream.
