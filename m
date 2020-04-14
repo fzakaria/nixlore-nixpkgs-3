@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus/exporters/collectd: fixed authFile
-Date: Tue, 14 Apr 2020 09:30:36 +0000
-Message-ID: <75884.rc407996968@nixpkgs.nixlore.dev>
-In-Reply-To: <75884.patch.89ea0dd7c4af@nixpkgs.nixlore.dev>
-References: <75884@nixpkgs.nixlore.dev> <75884.patch.89ea0dd7c4af@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 11:09:35 +0000
+Message-ID: <75884.rc408054493@nixpkgs.nixlore.dev>
+In-Reply-To: <75884.rc407996968@nixpkgs.nixlore.dev>
+References: <75884@nixpkgs.nixlore.dev> <75884.rc407996968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75884#discussion_r407996968
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/75884#discussion_r408054493
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        -collectd.security-level ${cfg.collectdBinary.securityLevel} \
 > +      ${optionalString (cfg.colledtdBinary.authFile != null) "-collextd.auth-file ${cfg.collectdBinary.authFile}"} \
 
-Have you tested this?
-
 ```suggestion
-      ${optionalString (cfg.colledtdBinary.authFile != null) "-collectd.auth-file ${cfg.collectdBinary.authFile}"} \
+      ${optionalString (cfg.collectdBinary.authFile != null) "-collextd.auth-file ${cfg.collectdBinary.authFile}"} \
 ```
