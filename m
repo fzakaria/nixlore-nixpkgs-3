@@ -1,27 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Tue, 14 Apr 2020 22:37:57 +0000
-Message-ID: <85247.rc408476641@nixpkgs.nixlore.dev>
-In-Reply-To: <85247.rc408474412@nixpkgs.nixlore.dev>
-References: <85247@nixpkgs.nixlore.dev> <85247.rc408474412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cmake paths patch 1/? (boost, aws-sdk-cpp)
+Date: Tue, 14 Apr 2020 22:39:45 +0000
+Message-ID: <85254.c613715766@nixpkgs.nixlore.dev>
+In-Reply-To: <85254@nixpkgs.nixlore.dev>
+References: <85254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#discussion_r408476641
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85254#issuecomment-613715766
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -493,6 +493,120 @@
-> [...]
-> +  <title>Individual Maintainer List</title>
-> +
-> +  <para>
-> +   When adding users to <filename>maintainers/maintainer-list.nix</filename>, the following checks should be performed:
-> +  </para>
-> +
-> +  <itemizedlist>
-> +   <listitem>
-
-Nice idea, I added some!
+This looks useful! @thequux, do you think these patches or parts of them can be sent upstream?
