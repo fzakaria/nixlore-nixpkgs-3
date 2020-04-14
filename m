@@ -1,67 +1,53 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/28] hicolor-icon-theme: add hook to symlink inherited icon themes
-Date: Tue, 14 Apr 2020 14:22:22 +0000
-Message-ID: <85229.patch.bbeb6ac387ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/28] arc-icon-theme: add missing parent icon themes
+Date: Tue, 14 Apr 2020 14:22:23 +0000
+Message-ID: <85229.patch.368c4346428d@nixpkgs.nixlore.dev>
 In-Reply-To: <85229@nixpkgs.nixlore.dev>
 References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/bbeb6ac387ad5aa933310a7572d8de4462bc356a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/368c4346428db3dd4b50384d591b3545cb55f65c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../icons/hicolor-icon-theme/setup-hook.sh    | 41 +++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ pkgs/data/icons/arc-icon-theme/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh b/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
-index f07bab4b269f..9a6b5f405cab 100644
---- a/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
-+++ b/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
-@@ -11,3 +11,44 @@ hicolorIconThemeHook() {
+diff --git a/pkgs/data/icons/arc-icon-theme/default.nix b/pkgs/data/icons/arc-icon-theme/default.nix
+index a26064cdfa3b..ab80305d5285 100644
+--- a/pkgs/data/icons/arc-icon-theme/default.nix
++++ b/pkgs/data/icons/arc-icon-theme/default.nix
+@@ -1,20 +1,25 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, moka-icon-theme, hicolor-icon-theme }:
++{ stdenv, fetchFromGitHub, autoreconfHook, gtk3, gnome3, moka-icon-theme, gnome-icon-theme, hicolor-icon-theme }:
  
- # I think this is meant to be a runtime dep
- addEnvHooks "${hostOffset:?}" hicolorIconThemeHook
-+
-+
-+# Make symbolic links of parent icon themes that are inherited in the
-+# icon themes installed by the package.
-+symlinkParentIconThemes() {
-+    if [ -e $out/share/icons ]; then
-+        echo Symlinking parent icon themes...
-+        local theme
-+        local theme_name
-+        local inheritance
-+        local parent
-+        local parent_theme
-+        local dir
-+        local parent_path
-+        for theme in $out/share/icons/*/index.theme; do
-+            theme_name="${theme%/*}"
-+            theme_name="${theme_name##*/}"
-+            echo "  theme: $theme_name"
-+            inheritance=$(sed -rne 's,^Inherits=(.*)$,\1,p' $theme)
-+            IFS=',' read -ra parent_themes <<< "$inheritance"
-+            for parent_theme in "${parent_themes[@]}"; do
-+                parent_path=""
-+                if [ -e "$out/share/icons/$parent_theme" ]; then
-+                    parent_path="$(realpath $out/share/icons/$parent_theme)"
-+                else
-+                    IFS=':' read -ra dirs <<< $XDG_ICON_DIRS
-+                    for parent_dir in  "${dirs[@]}"; do
-+                        if [ -e "$parent_dir/icons/$parent_theme/index.theme" ]; then
-+                            parent_path=$(realpath "$parent_dir/icons/$parent_theme")
-+                            ln -s "$parent_path" "$out/share/icons/"
-+                            break
-+                        fi
-+                    done
-+                fi
-+                echo "    parent: $parent_theme	-> $parent_path"
-+            done
-+        done
-+    fi
-+}
-+
-+preFixupHooks+=(symlinkParentIconThemes)
+ stdenv.mkDerivation rec {
+-  name = "${package-name}-${version}";
+-  package-name = "arc-icon-theme";
++  pname = "arc-icon-theme";
+   version = "2016-11-22";
+ 
+   src = fetchFromGitHub {
+     owner = "horst3180";
+-    repo = package-name;
++    repo = pname;
+     rev = "55a575386a412544c3ed2b5617a61f842ee4ec15";
+     sha256 = "1ch3hp08qri93510hypzz6m2x4xgg2h15wvnhjwh1x1s1b7jvxjd";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook gtk3 moka-icon-theme ];
++  nativeBuildInputs = [
++    autoreconfHook
++    gtk3
++  ];
+ 
+   propagatedBuildInputs = [
++    moka-icon-theme
++    gnome3.adwaita-icon-theme
++    gnome-icon-theme
+     hicolor-icon-theme
+   ];
+ 
