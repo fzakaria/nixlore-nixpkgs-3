@@ -1,27 +1,27 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium-vaapi: init
-Date: Tue, 14 Apr 2020 09:29:13 +0000
-Message-ID: <85076.rc407996076@nixpkgs.nixlore.dev>
-In-Reply-To: <85076.rc407993696@nixpkgs.nixlore.dev>
-References: <85076@nixpkgs.nixlore.dev> <85076.rc407993696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Tue, 14 Apr 2020 09:31:12 +0000
+Message-ID: <85169.rc407997300@nixpkgs.nixlore.dev>
+In-Reply-To: <85169.patch.5107b24c83a4@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev> <85169.patch.5107b24c83a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407996076
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#discussion_r407997300
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-> @@ -12,11 +12,11 @@
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -59,18 +63,19 @@ stdenv.mkDerivation rec {
 > [...]
->  , enableWideVine ? false
-> -, useVaapi ? false # test video on radeon, before enabling this
-> +, useVaapi ? true
->  , useOzone ? false
->  , cupsSupport ? true
->  , pulseSupport ? config.pulseaudio or stdenv.isLinux
-> -, commandLineArgs ? ""
-> +, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
+> +    patchShebangs share/templates
+> +    patchShebangs man/fix-roff-punct
+>  
+>      # Python is used at run-time to execute scripts, e.g., those from
+>      # the "Effects" menu.
+>      substituteInPlace src/extension/implementation/script.cpp \
+> -      --replace '"python-interpreter", "python"' '"python-interpreter", "${python3Env}/bin/python"'
+> +      --replace '"python3"' '"${python3Env}/bin/python"'
 
-Thank you!
+This will only work on Mac. I would prefer using patch from my PR as substitutions do not fail fast.
