@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Tue, 14 Apr 2020 22:31:48 +0000
-Message-ID: <85247.rc408474412@nixpkgs.nixlore.dev>
-In-Reply-To: <85247@nixpkgs.nixlore.dev>
-References: <85247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders: Sanitize derivation name
+Date: Tue, 14 Apr 2020 22:36:45 +0000
+Message-ID: <85255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#discussion_r408474412
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85255
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -493,6 +493,120 @@
-> [...]
-> +  <title>Individual Maintainer List</title>
-> +
-> +  <para>
-> +   When adding users to <filename>maintainers/maintainer-list.nix</filename>, the following checks should be performed:
-> +  </para>
-> +
-> +  <itemizedlist>
-> +   <listitem>
+###### Motivation for this change
+This then supports using functions like writeShellScriptBin with script names
+that would be invalid as derivation names, which was desired by a user on IRC.
 
-It might be useful to add ids to individual list items so we can link them in reviews.
+Assuming `sanitizeDerivationName` as introduced in https://github.com/NixOS/nixpkgs/pull/83241 is correct (which I'm pretty sure it is, comes with covering tests), this change will be fully backwards compatible without any rebuilds.
+
+An alternative would be to use `sanitizeDerivationName` in `mkDerivation` directly, but that might influence performance a bit too much for not much of a benefit. This is much more useful for these trivial builders, which especially don't support changing the derivation name on its own.
+
+###### Things done
+
+- [x] Made sure a simple `writeShellScriptBin "{^_^}"` newly works after this commit
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85255
+base-commit: e27369fbe667c9a295ae7e7b348db929b1438908
