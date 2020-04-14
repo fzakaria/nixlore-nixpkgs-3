@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mastodon-bot: init at 2020-03-22
-Date: Tue, 14 Apr 2020 16:31:59 +0000
-Message-ID: <84906.closed.1586881919@nixpkgs.nixlore.dev>
-In-Reply-To: <84906@nixpkgs.nixlore.dev>
-References: <84906@nixpkgs.nixlore.dev>
+Subject: Re: initrd ssh: cp: cannot stat '/etc/secrets/initrd/ssh_host_ed25519_key': No such file or directory
+Date: Tue, 14 Apr 2020 16:41:45 +0000
+Message-ID: <84976.c613551728@nixpkgs.nixlore.dev>
+In-Reply-To: <84976@nixpkgs.nixlore.dev>
+References: <84976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84906
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84976#issuecomment-613551728
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks better now. Thanks :)
