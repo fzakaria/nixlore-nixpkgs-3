@@ -1,46 +1,58 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/28] paper-icon-theme: add missing parent icon themes
-Date: Tue, 14 Apr 2020 14:22:41 +0000
-Message-ID: <85229.patch.cfa675306b61@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/28] papirus-icon-theme: add missing parent icon themes
+Date: Tue, 14 Apr 2020 14:22:42 +0000
+Message-ID: <85229.patch.1aac597a51fd@nixpkgs.nixlore.dev>
 In-Reply-To: <85229@nixpkgs.nixlore.dev>
 References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/cfa675306b616edb75075c86c15ee260f9dadf2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/1aac597a51fd21cb8e8639566753c73c0574a3c0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/paper-icon-theme/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../data/icons/papirus-icon-theme/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/data/icons/paper-icon-theme/default.nix b/pkgs/data/icons/paper-icon-theme/default.nix
-index 1531bdf2af83..585190a7b382 100644
---- a/pkgs/data/icons/paper-icon-theme/default.nix
-+++ b/pkgs/data/icons/paper-icon-theme/default.nix
+diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
+index d01410f28da5..b47c01d973eb 100644
+--- a/pkgs/data/icons/papirus-icon-theme/default.nix
++++ b/pkgs/data/icons/papirus-icon-theme/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, meson, ninja, gtk3, python3, hicolor-icon-theme }:
-+{ stdenv, fetchFromGitHub, meson, ninja, gtk3, python3, gnome3, gnome-icon-theme, hicolor-icon-theme }:
+-{ stdenv, fetchFromGitHub, gtk3, hicolor-icon-theme }:
++{ stdenv, fetchFromGitHub, gtk3, pantheon, breeze-icons, gnome-icon-theme, hicolor-icon-theme }:
  
  stdenv.mkDerivation rec {
-   pname = "paper-icon-theme";
-@@ -11,9 +11,16 @@ stdenv.mkDerivation rec {
-     sha256 = "0x45zkjnmbz904df63ph06npbm3phpgck4xwyymx8r8jgrfplk6v";
+   pname = "papirus-icon-theme";
+@@ -11,18 +11,23 @@ stdenv.mkDerivation rec {
+     sha256 = "0qv4340avm5s0640r8aznbfwjzvm6k64840qggyg9jfcy6223pdy";
    };
  
--  nativeBuildInputs = [ meson ninja gtk3 python3 ];
+-  nativeBuildInputs = [ gtk3 ];
 +  nativeBuildInputs = [
-+    meson
-+    ninja
 +    gtk3
-+    python3
 +  ];
  
-   propagatedBuildInputs = [
-+    gnome3.adwaita-icon-theme
+-  propagatedBuildInputs = [ hicolor-icon-theme ];
++  propagatedBuildInputs = [
++    pantheon.elementary-icon-theme
++    breeze-icons
 +    gnome-icon-theme
-     hicolor-icon-theme
-   ];
++    hicolor-icon-theme
++  ];
  
+   dontDropIconThemeCache = true;
+ 
+   installPhase = ''
+-     mkdir -p $out/share/icons
+-     mv {,e}Papirus* $out/share/icons
+-  '';
++    mkdir -p $out/share/icons
++    mv {,e}Papirus* $out/share/icons
+ 
+-  postFixup = ''
+     for theme in $out/share/icons/*; do
+       gtk-update-icon-cache $theme
+     done
