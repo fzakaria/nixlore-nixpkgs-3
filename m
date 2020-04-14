@@ -1,106 +1,91 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] maintainer lib test: extract maintainer module
-Date: Tue, 14 Apr 2020 19:48:38 +0000
-Message-ID: <85247.patch.a324385cce84@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainer teams: check them in lib tests
+Date: Tue, 14 Apr 2020 19:48:39 +0000
+Message-ID: <85247.patch.a6e0761292a1@nixpkgs.nixlore.dev>
 In-Reply-To: <85247@nixpkgs.nixlore.dev>
 References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247/commits/a324385cce8441588e6c1978fffc814fd1c00d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247/commits/a6e0761292a158de9b203587d2003bf4e2378d66
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/maintainer-module.nix | 31 +++++++++++++++++++++++++++++++
- lib/tests/maintainers.nix       | 32 +-------------------------------
- 2 files changed, 32 insertions(+), 31 deletions(-)
- create mode 100644 lib/tests/maintainer-module.nix
+ lib/tests/release.nix |  4 ++++
+ lib/tests/teams.nix   | 50 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 lib/tests/teams.nix
 
-diff --git a/lib/tests/maintainer-module.nix b/lib/tests/maintainer-module.nix
+diff --git a/lib/tests/release.nix b/lib/tests/release.nix
+index 815841e0a8f3..b93a4236f91e 100644
+--- a/lib/tests/release.nix
++++ b/lib/tests/release.nix
+@@ -11,6 +11,10 @@ pkgs.runCommand "nixpkgs-lib-tests" {
+       inherit pkgs;
+       lib = import ../.;
+     })
++    (import ./teams.nix {
++      inherit pkgs;
++      lib = import ../.;
++    })
+   ];
+ } ''
+     datadir="${pkgs.nix}/share"
+diff --git a/lib/tests/teams.nix b/lib/tests/teams.nix
 new file mode 100644
-index 000000000000..8cf8411b476a
+index 000000000000..8a0a5d272634
 --- /dev/null
-+++ b/lib/tests/maintainer-module.nix
-@@ -0,0 +1,31 @@
-+{ lib, ... }:
++++ b/lib/tests/teams.nix
+@@ -0,0 +1,50 @@
++# to run these tests:
++# nix-build nixpkgs/lib/tests/teams.nix
++# If it builds, all tests passed
++{ pkgs ? import ../.. {}, lib ? pkgs.lib }:
++
 +let
 +  inherit (lib) types;
-+in {
-+  options = {
-+    name = lib.mkOption {
-+      type = types.str;
-+    };
-+    email = lib.mkOption {
-+      type = types.str;
-+    };
-+    matrix = lib.mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+    };
-+    github = lib.mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+    };
-+    githubId = lib.mkOption {
-+      type = types.nullOr types.ints.unsigned;
-+      default = null;
-+    };
-+    keys = lib.mkOption {
-+      type = types.listOf (types.submodule {
-+        options.fingerprint = lib.mkOption { type = types.str; };
-+      });
-+      default = [];
++
++  teamModule = { config, ... }: {
++    options = {
++      shortName = lib.mkOption {
++        type = types.str;
++      };
++      scope = lib.mkOption {
++        type = types.str;
++      };
++      enableFeatureFreezePing = lib.mkOption {
++        type = types.bool;
++        default = false;
++      };
++      members = lib.mkOption {
++        type = types.listOf (types.submodule
++          (import ./maintainer-module.nix { inherit lib; })
++        );
++        default = [];
++      };
++      githubTeams = lib.mkOption {
++        type = types.listOf types.str;
++        default = [];
++      };
 +    };
 +  };
-+}
-diff --git a/lib/tests/maintainers.nix b/lib/tests/maintainers.nix
-index aa10cc0fb4af..d9d21ea74fbe 100644
---- a/lib/tests/maintainers.nix
-+++ b/lib/tests/maintainers.nix
-@@ -7,43 +7,13 @@
- 
- let
-   inherit (lib) types;
--
--  maintainerModule = { config, ... }: {
--    options = {
--      name = lib.mkOption {
--        type = types.str;
--      };
--      email = lib.mkOption {
--        type = types.str;
--      };
--      matrix = lib.mkOption {
--        type = types.nullOr types.str;
--        default = null;
--      };
--      github = lib.mkOption {
--        type = types.nullOr types.str;
--        default = null;
--      };
--      githubId = lib.mkOption {
--        type = types.nullOr types.ints.unsigned;
--        default = null;
--      };
--      keys = lib.mkOption {
--        type = types.listOf (types.submodule {
--          options.fingerprint = lib.mkOption { type = types.str; };
--        });
--        default = [];
--      };
--    };
--  };
--
-   checkMaintainer = handle: uncheckedAttrs:
-   let
-       prefix = [ "lib" "maintainers" handle ];
-       checkedAttrs = (lib.modules.evalModules {
-         inherit prefix;
-         modules = [
--          maintainerModule
-+          ./maintainer-module.nix
-           {
-             _file = toString ../../maintainers/maintainer-list.nix;
-             config = uncheckedAttrs;
++
++  checkTeam = team: uncheckedAttrs:
++  let
++      prefix = [ "lib" "maintainer-team" team ];
++      checkedAttrs = (lib.modules.evalModules {
++        inherit prefix;
++        modules = [
++          teamModule
++          {
++            _file = toString ../../maintainers/team-list.nix;
++            config = uncheckedAttrs;
++          }
++        ];
++      }).config;
++  in checkedAttrs;
++
++  checkedTeams = lib.mapAttrs checkTeam lib.teams;
++in pkgs.writeTextDir "maintainer-teams.json" (builtins.toJSON checkedTeams)
