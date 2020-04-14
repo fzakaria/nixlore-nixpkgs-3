@@ -1,20 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carla: 2.0.0 -> 2.1
-Date: Tue, 14 Apr 2020 08:18:56 +0000
-Message-ID: <85199.c613296165@nixpkgs.nixlore.dev>
-In-Reply-To: <85199@nixpkgs.nixlore.dev>
-References: <85199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_inkscape:_0.92.4_=E2=86=92_0.92.5?=
+Date: Tue, 14 Apr 2020 08:21:26 +0000
+Message-ID: <85184.merged.1586852486@nixpkgs.nixlore.dev>
+In-Reply-To: <85184@nixpkgs.nixlore.dev>
+References: <85184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85199#issuecomment-613296165
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85184
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-review pr 85199` [1](https://github.com/Mic92/nix-review)
-
-  1 package were built:
-- carla
-
-It also seems to run fine ^^
+Merged into master as 0995d779a3503e2cd8a8f8883d2dde4ded99538e.
