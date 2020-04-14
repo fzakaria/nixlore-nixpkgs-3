@@ -1,24 +1,59 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mayavi: update from Python 2 to Python 3 (and switch from wxPython to pyqt5)
-Date: Tue, 14 Apr 2020 16:45:23 +0000
-Message-ID: <85171.rc408283448@nixpkgs.nixlore.dev>
-In-Reply-To: <85171.rc408274737@nixpkgs.nixlore.dev>
-References: <85171@nixpkgs.nixlore.dev> <85171.rc408274737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corerad: 0.2.2 -> 0.2.3
+Date: Tue, 14 Apr 2020 16:50:10 +0000
+Message-ID: <85236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85171#discussion_r408283448
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85236
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-> @@ -1,37 +1,43 @@
-> -{ stdenv, fetchPypi, buildPythonPackage
-> -, wxPython, pygments, numpy, vtk, traitsui, envisage, apptools
-> -, nose, mock
-> -, isPy3k
-> -}:
-> +{ lib, pythonPackages, wrapQtAppsHook }:
+###### Motivation for this change
 
-Sorry, this is how the other Python packages using `pkgs.libsForQt5.callPackage` are currently structured.  Fixed.
+New beta release of CoreRAD.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Built and tested on NixOS:
+```
+[matt@routnerr-2:~/src/nixpkgs]$ nix-build -A corerad
+these derivations will be built: 
+  /nix/store/3051m551fmdhyfcziqd0idp5qn6z2gnh-corerad-0.2.3.drv
+building '/nix/store/3051m551fmdhyfcziqd0idp5qn6z2gnh-corerad-0.2.3.drv'...
+unpacking sources                                                                        
+unpacking source archive /nix/store/sh1pnvwd3n4ani5kiy39n8aaaiih7rxw-source
+[...]
+
+[matt@routnerr-2:~/src/nixpkgs]$ ./result/bin/corerad -h
+CoreRAD v0.2.3 BETA (2020-04-14)                                                         
+flags:                                                                                   
+  -c string                                                                              
+        path to configuration file (default "corerad.toml")
+  -init                                                                                  
+        write out a default configuration file to "corerad.toml" and exit  
+```
+New timestamp magic number obtained from git log:
+```
+✔ ~/src/github.com/mdlayher/corerad [master|✔] 
+12:50 $ git log -1 --format=%ct v0.2.3
+1586881022
+```
+/cc @jonringer @danderson
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85236
+base-commit: 1ad005458f4de1d194bea97c431c36e758c2fee4
