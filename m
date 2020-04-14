@@ -1,41 +1,34 @@
 From: "Hugo Reeves" <hugo@hugoreeves.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] joplin-desktop: 1.0.179 -> 1.0.200
-Date: Tue, 14 Apr 2020 20:37:40 +0000
-Message-ID: <85248.patch.b70a3dc5151c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] joplin-desktop: add maintainer hugoreeves, change homepage
+Date: Tue, 14 Apr 2020 20:37:41 +0000
+Message-ID: <85248.patch.9301b2c95d34@nixpkgs.nixlore.dev>
 In-Reply-To: <85248@nixpkgs.nixlore.dev>
 References: <85248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85248/commits/b70a3dc5151c2c1be25f77be20f66c086491367a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85248/commits/9301b2c95d34aca5d355494ca1d0ce3085663bf5
 X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds successfully on NixOS
 ---
  pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 8c066ddf0b82..11dd176b7c1f 100644
+index 11dd176b7c1f..5787836487b4 100644
 --- a/pkgs/applications/misc/joplin-desktop/default.nix
 +++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.0.179";
-+  version = "1.0.200";
-   desktopItem = makeDesktopItem {
-      name = "Joplin";
-      exec = "joplin-desktop";
-@@ -13,7 +13,7 @@ in appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
--    sha256 = "0v7d5wzwiznl755pl6jfg33g6jxr1cbm9j13jpbmfi497hj8w82k";
-+    sha256 = "14gwv8i6dprvl96mifadq0zj77a82rww8xd5bmzm8ql6sidi2216";
+@@ -40,9 +40,9 @@ in appimageTools.wrapType2 rec {
+       applications directly or from your own text editor. The notes are in
+       Markdown format.
+     '';
+-    homepage = "https://joplin.cozic.net/";
++    homepage = "https://joplinapp.org";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ rafaelgg raquelgb ];
++    maintainers = with maintainers; [ hugoreeves rafaelgg raquelgb ];
+     platforms = [ "x86_64-linux" ];
    };
- 
- 
+ }
