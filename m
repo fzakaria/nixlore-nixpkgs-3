@@ -1,15 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cmake paths patch 1/? (boost, aws-sdk-cpp)
-Date: Tue, 14 Apr 2020 22:39:45 +0000
-Message-ID: <85254.c613715766@nixpkgs.nixlore.dev>
-In-Reply-To: <85254@nixpkgs.nixlore.dev>
-References: <85254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: remove deprecated perl version, init python version at 2.14.1
+Date: Tue, 14 Apr 2020 22:50:50 +0000
+Message-ID: <85238.c613719330@nixpkgs.nixlore.dev>
+In-Reply-To: <85238@nixpkgs.nixlore.dev>
+References: <85238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85254#issuecomment-613715766
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85238#issuecomment-613719330
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks useful! @thequux, do you think these patches or parts of them can be sent upstream?
+> > we may want to replace the deprecated linode-cli package:
+> > `pkgs/tools/virtualization/linode-cli/default.nix`
+> 
+> cc @nixy maintainer of Perl linode-cli
+
+Seems fine to me, no objections here.
