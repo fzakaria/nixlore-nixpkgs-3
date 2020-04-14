@@ -1,32 +1,36 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rust-analyzer: 2020-04-06 -> 2020-04-20
-Date: Tue, 14 Apr 2020 18:56:44 +0000
-Message-ID: <85243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rust-analyzer: 2020-04-06 -> 2020-04-20
+Date: Tue, 14 Apr 2020 18:56:45 +0000
+Message-ID: <85243.patch.a82fe46ae171@nixpkgs.nixlore.dev>
+In-Reply-To: <85243@nixpkgs.nixlore.dev>
+References: <85243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85243/commits/a82fe46ae171b249abefaf0b415473d086f148d6
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump rust-analyzer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85243
-base-commit: 98b3ac8d40c23d98e37ed6d1088380485b252fd0
+ pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
+index ec500db47d98..7eccf4d0c378 100644
+--- a/pkgs/development/tools/rust/rust-analyzer/default.nix
++++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
+@@ -2,10 +2,10 @@
+ 
+ {
+   rust-analyzer-unwrapped = callPackage ./generic.nix rec {
+-    rev = "2020-04-06";
++    rev = "2020-04-20";
+     version = "unstable-${rev}";
+-    sha256 = "0cm12707rq88w9yd4kkh26pnaqfvif6yyshk42pfi9vyv4ljfpcv";
+-    cargoSha256 = "0q1qwji407pmklwb27z2jwyrvwyn8zkmrwm4nbcgk53ci4p6a17k";
++    sha256 = "00v8b6pbm5fry6bfkrfd7phn0ps8annqrw9k71m3pd26sxnn1q5f";
++    cargoSha256 = "0nd86gwlfjwdkcphpk8zvs95xxdm8p74wl7vcrx8fnvvfxnkpwmc";
+   };
+ 
+   rust-analyzer = callPackage ./wrapper.nix {} {
