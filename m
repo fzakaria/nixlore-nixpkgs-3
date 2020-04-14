@@ -1,29 +1,30 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Tue, 14 Apr 2020 20:44:17 +0000
-Message-ID: <85247.rc408423594@nixpkgs.nixlore.dev>
-In-Reply-To: <85247@nixpkgs.nixlore.dev>
-References: <85247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: remove deprecated perl version, init python version at 2.14.1
+Date: Tue, 14 Apr 2020 20:47:22 +0000
+Message-ID: <85238.rc408425189@nixpkgs.nixlore.dev>
+In-Reply-To: <85238.r393283254@nixpkgs.nixlore.dev>
+References: <85238@nixpkgs.nixlore.dev> <85238.r393283254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#discussion_r408423594
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85238#discussion_r408425189
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -493,6 +493,120 @@
+> diff --git a/pkgs/development/python-modules/linode-cli/default.nix b/pkgs/development/python-modules/linode-cli/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +     </para>
-> +<programlisting language="nix">
-> +{
-> +  example = {
-> +    email = "user@example.com";
-> +    name = "Example User";
-> +    keys = [{
-> +      longkeyid = "rsa8192/0xF04F7A19AAA63AFE";
+> +, colorclass
+> +, requests
+> +, pyyaml
+> +, enum34
+> +, setuptools
+> +}:
+> +
+> +buildPythonApplication rec {
 
-key ids are only fingerprints truncated to 64 bits (note here how it's the tail end of the next line), which is few enough to no longer be cryptographically secure. the only reason that key ids ever existed (other than a mistake in the openpgp spec) is to have a handle that is "easier to handle for humans".
-
-unless we make the assumption that humans should ever handle such data manually, there is no practical use case for key ids that holds up either cryptographically or ux-wise. we should deprecate them where possible, or at least not further institutionalize them.
+buildPythonApplication shouldn't be used in `python-modules`, this should probably be moved to pkgs/tools/virtualization/linode-cli/default.nix, the top-level attr should be move to `all-packages`, and should look like:
+```
+  linode-cli = python3Packages.callPackage ../tools/virtualization/linode-cli/default.nix { };
+```
