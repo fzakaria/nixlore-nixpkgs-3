@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages: jackline: switch to mirage-crypto and update dependencies
-Date: Tue, 14 Apr 2020 08:50:38 +0000
-Message-ID: <85142.c613311740@nixpkgs.nixlore.dev>
-In-Reply-To: <85142@nixpkgs.nixlore.dev>
-References: <85142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Tue, 14 Apr 2020 09:00:12 +0000
+Message-ID: <85169.c613316702@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142#issuecomment-613311740
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613316702
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's a bit unfortunate! I've rebased all the duplicate addition out of my branch, it should be mergeable again. `nixpkgs-review` reports no errors.
+I rebased the PR on top of the current master (which now has inkscape 0.92.5 with some cleanup merged in - thx @jtojnar).
 
-I added the `-unix` and `-combinators` subvariants of `mirage-flow` and `mirage-clock`, you didn't add, not sure if you want to keep them. Also I noticed you didn't set `minimumOCamlVersion` for the packages, have we dropped this approach for `ocamlPackages`?
+I also removed the extra dependencies mentioned in the discussion above from the PR. I have them in a separate local commit in case these are still needed.
