@@ -1,118 +1,37 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] wpsoffice: apply nixpkgs-fmt, sort alphabetically
-Date: Tue, 14 Apr 2020 10:04:00 +0000
-Message-ID: <85211.patch.b596ae23ab99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] wpsoffice: 11.1.0.9080 -> 11.1.0.9505
+Date: Tue, 14 Apr 2020 10:04:01 +0000
+Message-ID: <85211.patch.ea13a1ede275@nixpkgs.nixlore.dev>
 In-Reply-To: <85211@nixpkgs.nixlore.dev>
 References: <85211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85211/commits/b596ae23ab9944d6bf249ed58e0f31d60e5effd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85211/commits/ea13a1ede275694b3c9c96a58d87d14c467af32e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/office/wpsoffice/default.nix | 70 ++++++++++++-------
- 1 file changed, 45 insertions(+), 25 deletions(-)
+ pkgs/applications/office/wpsoffice/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
-index 68ef8f61d66e..0b356bdfadeb 100644
+index 0b356bdfadeb..c6955016f894 100644
 --- a/pkgs/applications/office/wpsoffice/default.nix
 +++ b/pkgs/applications/office/wpsoffice/default.nix
-@@ -1,9 +1,30 @@
--{ stdenv, fetchurl
--, libX11, glib, xorg, fontconfig, freetype
--, zlib, libpng12, libICE, libXrender, cups
--, alsaLib, atk, cairo, dbus, expat
--, gdk-pixbuf, gtk2-x11, lzma, pango, zotero
--, sqlite, libuuid, qt5, dpkg }:
-+{ stdenv
-+, fetchurl
-+, alsaLib
-+, atk
-+, cairo
-+, cups
-+, dbus
-+, dpkg
-+, expat
-+, fontconfig
-+, freetype
-+, gdk-pixbuf
-+, glib
-+, gtk2-x11
-+, libICE
-+, libX11
-+, libXrender
-+, libpng12
-+, libuuid
-+, lzma
-+, pango
-+, qt5
-+, sqlite
-+, xorg
-+, zlib
-+, zotero
-+}:
+@@ -28,11 +28,11 @@
  
  stdenv.mkDerivation rec{
    pname = "wpsoffice";
-@@ -28,40 +49,39 @@ stdenv.mkDerivation rec{
+-  version = "11.1.0.9080";
++  version = "11.1.0.9505";
+ 
+   src = fetchurl {
+-    url = "http://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/9080/wps-office_11.1.0.9080.XA_amd64.deb";
+-    sha256 = "1731e9aea22ef4e558ad66b1373d863452b4f570aecf09d448ae28a821333454";
++    url = "http://wdl1.pcfg.cache.wpscdn.com/wpsdl/wpsoffice/download/linux/9505/wps-office_11.1.0.9505.XA_amd64.deb";
++    sha256 = "1bvaxwd3npw3kswk7k1p6mcbfg37x0ym4sp6xis6ykz870qivqk5";
    };
- 
-   libPath = with xorg; stdenv.lib.makeLibraryPath [
--    libX11
--    libpng12
--    glib
--    libSM
--    libXext
--    fontconfig
--    zlib
--    freetype
--    libICE
--    cups
--    libXrender
--    libxcb
--
-     alsaLib
-     atk
-     cairo
-+    cups
-     dbus.daemon.lib
-     expat
-+    fontconfig
-     fontconfig.lib
-+    freetype
-     gdk-pixbuf
-+    glib
-     gtk2-x11
--    lzma
--    pango
--    zotero
--    sqlite
--    libuuid
-+    libICE
-+    libSM
-+    libX11
-+    libXScrnSaver
-     libXcomposite
-     libXcursor
-     libXdamage
-+    libXext
-     libXfixes
-     libXi
-     libXrandr
--    libXScrnSaver
-+    libXrender
-     libXtst
-+    libpng12
-+    libuuid
-+    libxcb
-+    lzma
-+    pango
-+    sqlite
-+    zlib
-+    zotero
-   ];
- 
-   dontPatchELF = true;
+   unpackCmd = "dpkg -x $src .";
+   sourceRoot = ".";
