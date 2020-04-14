@@ -1,27 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminus: 1.0.0-alpha.42 -> 1.0.106
-Date: Tue, 14 Apr 2020 15:25:02 +0000
-Message-ID: <85212.rc408226006@nixpkgs.nixlore.dev>
-In-Reply-To: <85212.rc408138404@nixpkgs.nixlore.dev>
-References: <85212@nixpkgs.nixlore.dev> <85212.rc408138404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptags: init at 0.3.2
+Date: Tue, 14 Apr 2020 15:41:07 +0000
+Message-ID: <85112.rc408238093@nixpkgs.nixlore.dev>
+In-Reply-To: <85112.rc407825148@nixpkgs.nixlore.dev>
+References: <85112@nixpkgs.nixlore.dev> <85112.rc407825148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85212#discussion_r408226006
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85112#discussion_r408238093
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/terminus/default.nix b/pkgs/applications/misc/terminus/default.nix
-> @@ -28,16 +88,22 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/misc/ptags/default.nix b/pkgs/development/tools/misc/ptags/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
 > +
-> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-> +        "$out/opt/Terminus/terminus"
+> +  cargoSha256 = "1rsnb4kzfb577xw7jk0939n42sv94vvspvbz783bmpy9vl53i38k";
 > +
-> +    wrapProgram $out/bin/terminus \
-> +        "''${gappsWrapperArgs[@]}" \
-> +        --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
-> +        --prefix LD_LIBRARY_PATH : ${libPath}
+> +  # cargoBuildFlags = lib.optionals stdenv.isLinux [ "--target=x86_64-unknown-linux-musl" ]
+> +  #   ++ lib.optionals stdenv.isDarwin [ "--target=x86_64-apple-darwin" ];
+> +
+> +  # Failing for some reason...
+> +  doCheck = false;
 
-Then, let's do that
+Thanks :)
