@@ -1,23 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.alcotest:_0.8.5_=E2=86=92_1.0.1?=
-Date: Tue, 14 Apr 2020 10:56:23 +0000
-Message-ID: <85194.rc408047640@nixpkgs.nixlore.dev>
-In-Reply-To: <85194.patch.33253b6f2565@nixpkgs.nixlore.dev>
-References: <85194@nixpkgs.nixlore.dev> <85194.patch.33253b6f2565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Tue, 14 Apr 2020 11:05:40 +0000
+Message-ID: <85169.rc408052616@nixpkgs.nixlore.dev>
+In-Reply-To: <85169.rc408006715@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev> <85169.rc408006715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85194#discussion_r408047640
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#discussion_r408052616
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/digestif/default.nix b/pkgs/development/ocaml-modules/digestif/default.nix
-> @@ -12,6 +12,9 @@ buildDunePackage rec {
->      sha256 = "09g4zngqiw97cljv8ds4m063wcxz3y7c7vzaprsbpjzi0ja5jdcy";
->    };
->  
-> +  # Fix tests with alcotest ≥ 1
-> +  patches = [ ./test_conv_ml.patch ];
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -106,9 +114,11 @@ stdenv.mkDerivation rec {
+> [...]
+>      zlib
+>    ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [
+> -    gtkspell2
+> +    gdl
+> +    gtkspell3
+>    ] ++ stdenv.lib.optionals stdenv.isDarwin [
+>      cairo
+> +    gtk-mac-integration
 
-You could use `fetchpatch` here: <https://github.com/mirage/digestif/commit/b65d996c692d75da0a81323253429e07d14b72b6>
+:shrug:
