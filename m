@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] chromium-vaapi: init
-Date: Tue, 14 Apr 2020 09:25:34 +0000
-Message-ID: <85076.rc407993696@nixpkgs.nixlore.dev>
-In-Reply-To: <85076.patch.83effcffafa9@nixpkgs.nixlore.dev>
-References: <85076@nixpkgs.nixlore.dev> <85076.patch.83effcffafa9@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 09:29:13 +0000
+Message-ID: <85076.rc407996076@nixpkgs.nixlore.dev>
+In-Reply-To: <85076.rc407993696@nixpkgs.nixlore.dev>
+References: <85076@nixpkgs.nixlore.dev> <85076.rc407993696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407993696
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407996076
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -, commandLineArgs ? ""
 > +, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
 
-```suggestion
-# disabled because it might break on radeon, enabled in `chromium-vaapi` variant.
-, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
-```
+Thank you!
