@@ -1,47 +1,32 @@
-From: "Elyhaka" <57923898+Elyhaka@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: 0.40.0 -> 0.40.1
-Date: Tue, 14 Apr 2020 07:16:12 +0000
-Message-ID: <85200.patch.bab96b5bbc46@nixpkgs.nixlore.dev>
-In-Reply-To: <85200@nixpkgs.nixlore.dev>
-References: <85200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o: 1.17.1 -> 1.17.3
+Date: Tue, 14 Apr 2020 07:27:38 +0000
+Message-ID: <85201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85200/commits/bab96b5bbc46f27d1a802fb6d4e2d0c425fa0b29
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85201
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/starship/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update CRI-O to the latest release.
 
-diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-index f3ee857810ab..5503c8ecc563 100644
---- a/pkgs/tools/misc/starship/default.nix
-+++ b/pkgs/tools/misc/starship/default.nix
-@@ -3,13 +3,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "starship";
--  version = "0.40.0";
-+  version = "0.40.1";
- 
-   src = fetchFromGitHub {
-     owner = "starship";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11x5j91dank0zgxy1y5abhfymyzf3fpfvw6g1ll23vwxmspm8f4w";
-+    sha256 = "0jnm586wx5by1b6v78v78a84qzg05n1ha1hlmnjfyzhgjkbkayp1";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-       --replace "/bin/echo" "echo"
-   '';
- 
--  cargoSha256 = "0z0k9nq6fjg30380yc1skdzw0mhfljhkpagm8mh5w9bz1bzyd45d";
-+  cargoSha256 = "1jrlzihcq543z6hb1gq8zq6hqvgralzsknj3xnb6gia1n49b3zxz";
-   checkPhase = "cargo test -- --skip directory::home_directory --skip directory::directory_in_root";
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85201
+base-commit: dee5dcbfb584c31f2beb0d3fe725eac3c5c03642
