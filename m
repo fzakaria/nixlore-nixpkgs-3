@@ -1,19 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not build stack projects that depend on hpack projects
-Date: Tue, 14 Apr 2020 08:29:38 +0000
-Message-ID: <84820.c613301395@nixpkgs.nixlore.dev>
-In-Reply-To: <84820@nixpkgs.nixlore.dev>
-References: <84820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mastodon-bot: init at 2020-03-22
+Date: Tue, 14 Apr 2020 08:31:41 +0000
+Message-ID: <84906.rc407959302@nixpkgs.nixlore.dev>
+In-Reply-To: <84906.rc407436932@nixpkgs.nixlore.dev>
+References: <84906@nixpkgs.nixlore.dev> <84906.rc407436932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84820#issuecomment-613301395
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84906#discussion_r407959302
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'd love to but I have no idea how.
-`hackage-packages.nix` states `/* hackage-packages.nix is an auto-generated file -- DO NOT EDIT! */
-` but doesn't explain how i _should_ generate it and from what, and how I then pin specific versions with it
+> diff --git a/pkgs/applications/networking/mastodon-bot/default.nix b/pkgs/applications/networking/mastodon-bot/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  buildInputs = old.buildInputs ++ [ pkgs.makeWrapper pkgs.lumo ];
+> +  postInstall = ''
+> +    # remove symlink to node_modules/.bin
+> +    rm $out/bin
+> +    mkdir $out/bin
+> +
+> +    # link to lumo executable
+> +    patchShebangs $out/lib/node_modules/.bin/mastodon-bot
 
-Edit: found it https://github.com/NixOS/cabal2nix/tree/master/hackage2nix
+First did it manually to test it works - it does!
+
+Converting this PR to a draft until mastodon-bot is published to npmjs.org so we can autogenerate most of the nixpkgs changes (https://github.com/yogthos/mastodon-bot/issues/39).
+
+Thanks for the nudge!
