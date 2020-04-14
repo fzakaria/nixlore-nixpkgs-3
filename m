@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/nix-daemon: Organize buildMachine options with a submodule
-Date: Tue, 14 Apr 2020 12:34:47 +0000
-Message-ID: <83104.rc408099796@nixpkgs.nixlore.dev>
-In-Reply-To: <83104.patch.5395397fd6ab@nixpkgs.nixlore.dev>
-References: <83104@nixpkgs.nixlore.dev> <83104.patch.5395397fd6ab@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 13:12:26 +0000
+Message-ID: <83104.rc408124421@nixpkgs.nixlore.dev>
+In-Reply-To: <83104.rc408099796@nixpkgs.nixlore.dev>
+References: <83104@nixpkgs.nixlore.dev> <83104.rc408099796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83104#discussion_r408099796
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83104#discussion_r408124421
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              default = [];
 > +              example = [ "big-mistake-this-ones-impure" ];
 
-Is this option impure, or you're saying there could be a feature named impure? This implies the option itself is a big mistake and impure :).
+I don't know. [You tell me](https://github.com/NixOS/nixpkgs/pull/47636#discussion_r221797702) :)
