@@ -1,15 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] Merge branch 'staging' into fix.icon-theme-inheritance
-Date: Tue, 14 Apr 2020 14:22:49 +0000
-Message-ID: <85229.patch.adcb685ec064@nixpkgs.nixlore.dev>
-In-Reply-To: <85229@nixpkgs.nixlore.dev>
-References: <85229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
+Date: Tue, 14 Apr 2020 14:24:11 +0000
+Message-ID: <85225.rc408177519@nixpkgs.nixlore.dev>
+In-Reply-To: <85225.rc408169452@nixpkgs.nixlore.dev>
+References: <85225@nixpkgs.nixlore.dev> <85225.rc408169452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/adcb685ec0640d1fe22dda47ad13b00eca94f33f
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r408177519
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit adcb685ec0640d1fe22dda47ad13b00eca94f33f is a merge and has no patch of its own.]
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -89,33 +89,39 @@ in {
+> [...]
+>          NoNewPrivileges = true;
+>          # Sandboxing
+> -        ProtectSystem = "full";
+> +        ProtectSystem = "strict";
+>          ProtectHome = true;
+>          RuntimeDirectory = "unit";
+>          RuntimeDirectoryMode = "0750";
+> +        ReadWritePaths = [ "${cfg.stateDir}" "${cfg.logDir}" ];
+
+Fixed, thanks.
