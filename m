@@ -1,32 +1,51 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php.packages.phpc(bf|s): 3.5.3 -> 3.5.4
-Date: Tue, 14 Apr 2020 13:17:59 +0000
-Message-ID: <85224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php.packages.phpcbf: 3.5.3 -> 3.5.4
+Date: Tue, 14 Apr 2020 13:18:00 +0000
+Message-ID: <85224.patch.2e7113923513@nixpkgs.nixlore.dev>
+In-Reply-To: <85224@nixpkgs.nixlore.dev>
+References: <85224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85224/commits/2e71139235135f21acf043fc47abc01fa2f41f29
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Also run it with a bigger PHP since it missed some extensions.
+Changelog:
+https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.5.4
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also switch to phpWithExtensions because it complained about missing
+extensions when running the binary.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85224
-base-commit: 9c7486f8a55c1d064375cdf78315e7a9b66fe896
+ pkgs/top-level/php-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 28af31b73f2b..e4a999e67bc8 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -149,12 +149,12 @@ in
+     };
+ 
+     phpcbf = mkDerivation rec {
+-      version = "3.5.3";
++      version = "3.5.4";
+       pname = "phpcbf";
+ 
+       src = pkgs.fetchurl {
+         url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcbf.phar";
+-        sha256 = "1mrsf9p6p64pyqyylnlxb2b7cirdfccch83g7yhfnka3znffq86v";
++        sha256 = "18x7fk59l821pivw1i2r868y78qgs0qk47b9il1smwi6plwyyflr";
+       };
+ 
+       phases = [ "installPhase" ];
+@@ -163,7 +163,7 @@ in
+       installPhase = ''
+         mkdir -p $out/bin
+         install -D $src $out/libexec/phpcbf/phpcbf.phar
+-        makeWrapper ${php}/bin/php $out/bin/phpcbf \
++        makeWrapper ${phpWithExtensions}/bin/php $out/bin/phpcbf \
+           --add-flags "$out/libexec/phpcbf/phpcbf.phar"
+       '';
+ 
