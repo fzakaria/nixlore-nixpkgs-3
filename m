@@ -1,31 +1,62 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwupdate: Clean up -I flags
-Date: Tue, 14 Apr 2020 02:30:03 +0000
-Message-ID: <85190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwupdate: Clean up -I flags
+Date: Tue, 14 Apr 2020 02:30:04 +0000
+Message-ID: <85190.patch.17f2cf93dc3d@nixpkgs.nixlore.dev>
+In-Reply-To: <85190@nixpkgs.nixlore.dev>
+References: <85190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85190/commits/17f2cf93dc3dfd49c7be85eee960994640b6f957
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85190
-base-commit: 1ca2475b0ca64be3c359e7daf9e6a251bec93252
+ .../linux/firmware/fwupdate/default.nix       | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/firmware/fwupdate/default.nix b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+index c14e04dc3440..bcafa7f3376d 100644
+--- a/pkgs/os-specific/linux/firmware/fwupdate/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+@@ -1,6 +1,13 @@
+ { efivar, fetchurl, gettext, gnu-efi, libsmbios, pkgconfig, popt, stdenv }:
++
+ let
+   version = "12";
++
++  arch =
++    if stdenv.hostPlatform.isx86_32
++    then "ia32"
++    else stdenv.hostPlatform.parsed.cpu.name;
++
+ in stdenv.mkDerivation {
+   pname = "fwupdate";
+   inherit version;
+@@ -13,7 +20,11 @@ in stdenv.mkDerivation {
+     ./do-not-create-sharedstatedir.patch
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = "-I${gnu-efi}/include/efi -Wno-error=address-of-packed-member";
++  NIX_CFLAGS_COMPILE = builtins.toString [
++    "-I${gnu-efi}/include/efi"
++    "-I${gnu-efi}/include/efi/${arch}"
++    "-Wno-error=address-of-packed-member"
++  ];
+ 
+   # TODO: Just apply the disable to the efi subdir
+   hardeningDisable = [ "stackprotector" ];
+@@ -41,12 +52,6 @@ in stdenv.mkDerivation {
+     efivar
+   ];
+ 
+-  # TODO: fix wrt cross-compilation
+-  preConfigure = ''
+-    arch=$(cc -dumpmachine | cut -f1 -d- | sed 's,i[3456789]86,ia32,' )
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${gnu-efi}/include/efi/$arch"
+-  '';
+-
+   postInstall = ''
+     rm -rf $out/src
+     rm -rf $out/lib/debug
