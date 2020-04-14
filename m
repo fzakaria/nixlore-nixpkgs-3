@@ -1,41 +1,27 @@
-From: "vasile luta" <elsile69@yahoo.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tig: fix tig-completion's dependency on __git_complete
-Date: Tue, 14 Apr 2020 10:52:46 +0000
-Message-ID: <85218.patch.6816ec5c4404@nixpkgs.nixlore.dev>
-In-Reply-To: <85218@nixpkgs.nixlore.dev>
-References: <85218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages.alcotest:_0.8.5_=E2=86=92_1.0.1?=
+Date: Tue, 14 Apr 2020 10:53:04 +0000
+Message-ID: <85194.rc408045845@nixpkgs.nixlore.dev>
+In-Reply-To: <85194.patch.84d292a5a6dc@nixpkgs.nixlore.dev>
+References: <85194@nixpkgs.nixlore.dev> <85194.patch.84d292a5a6dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85218/commits/6816ec5c440411b18621d22ec1b549ba4bd7c54b
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85194#discussion_r408045845
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tig recently updated it's bash-completion making it depend on __git-complete from git.
-Becase __git-complete is not automatically sourced tig bash completion fails.
-Also this PR makes tig completion load on-demand.
----
- .../version-management/git-and-tools/tig/default.nix       | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
+> @@ -13,9 +13,16 @@ buildDunePackage {
+> [...]
+>    minimumOCamlVersion = "4.03";
+>  
+> -  buildInputs = [ alcotest bos ];
+> +  buildInputs = [ bos ];
+> +
+> +  # Fix test-suite for alcotest ≥ 1.0
+> +  patches = [(fetchpatch {
+> +    url = "https://github.com/mirage/ocaml-base64/commit/8d334d02aa52875158fae3e2fb8fe0a5596598d0.patch";
 
-diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-index 20d88b399c5a..cb03a9b42a25 100644
---- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-@@ -31,10 +31,13 @@ stdenv.mkDerivation rec {
-     make install
-     make install-doc
- 
-+    # fixes tig-completion __git-complete dependency
-+    sed -i '1s;^;source ${git}/share/bash-completion/completions/git\n;' contrib/tig-completion.bash
-+
-     substituteInPlace contrib/tig-completion.zsh \
--      --replace 'e=$(dirname ''${funcsourcetrace[1]%:*})/tig-completion.bash' "e=$out/etc/bash_completion.d/tig-completion.bash"
-+      --replace 'e=$(dirname ''${funcsourcetrace[1]%:*})/tig-completion.bash' "e=$out/share/bash-completion/completions/tig"
- 
--    install -D contrib/tig-completion.bash $out/etc/bash_completion.d/tig-completion.bash
-+    install -D contrib/tig-completion.bash $out/share/bash-completion/completions/tig
-     install -D contrib/tig-completion.zsh $out/share/zsh/site-functions/_tig
-     cp contrib/vim.tigrc $out/etc/
- 
+Why not update `base64` to [3.4.0](https://github.com/mirage/ocaml-base64/releases/tag/v3.4.0) which contains this commit?
