@@ -1,22 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py-multibase: init at 1.0.1
-Date: Tue, 14 Apr 2020 07:12:50 +0000
-Message-ID: <83276.r392657610@nixpkgs.nixlore.dev>
-In-Reply-To: <83276@nixpkgs.nixlore.dev>
-References: <83276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nix-daemon: Organize buildMachine options with a submodule
+Date: Tue, 14 Apr 2020 12:34:47 +0000
+Message-ID: <83104.rc408099796@nixpkgs.nixlore.dev>
+In-Reply-To: <83104.patch.5395397fd6ab@nixpkgs.nixlore.dev>
+References: <83104@nixpkgs.nixlore.dev> <83104.patch.5395397fd6ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83276#pullrequestreview-392657610
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83104#discussion_r408099796
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+> @@ -192,50 +192,136 @@ in
+> [...]
+> +                Please use the <varname>mandatoryExtraFeatures</varname> option
+> +                for mandatory custom features.
+> +              '';
+> +            };
+> +            supportedExtraFeatures = mkOption {
+> +              type = types.listOf types.str;
+> +              default = [];
+> +              example = [ "big-mistake-this-ones-impure" ];
 
-LGTM
-
-Result of nixpkgs-review pr 83276 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-- python37Packages.py-multibase  - python38Packages.py-multibase
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Is this option impure, or you're saying there could be a feature named impure? This implies the option itself is a big mistake and impure :).
