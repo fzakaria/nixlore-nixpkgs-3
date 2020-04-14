@@ -1,27 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniserve: build on darwin
-Date: Tue, 14 Apr 2020 01:16:40 +0000
-Message-ID: <85187.rc407808939@nixpkgs.nixlore.dev>
-In-Reply-To: <85187.rc407807301@nixpkgs.nixlore.dev>
-References: <85187@nixpkgs.nixlore.dev> <85187.rc407807301@nixpkgs.nixlore.dev>
+Subject: Re: neat-interpolation: unpin
+Date: Tue, 14 Apr 2020 01:26:43 +0000
+Message-ID: <85118.c613176216@nixpkgs.nixlore.dev>
+In-Reply-To: <85118@nixpkgs.nixlore.dev>
+References: <85118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85187#discussion_r407808939
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85118#issuecomment-613176216
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/miniserve/default.nix b/pkgs/tools/misc/miniserve/default.nix
-> @@ -1,28 +1,36 @@
-> [...]
->    cargoSha256 = "0ypxv9wqcnjxjdrvdparddpssrarnifr43dq7kcr4l3fd1anl40a";
->  
->    RUSTC_BOOTSTRAP = 1;
->  
-> -  nativeBuildInputs = [ cmake pkg-config zlib ];
-> -  buildInputs = [ openssl ];
-> +  nativeBuildInputs = [ pkg-config zlib ];
-> +  buildInputs = stdenv.lib.optionals (!stdenv.isDarwin) [ openssl ]
+Our Haskell package set is based on LTS Haskell so it follows their version:
 
-Thanks, updated.
+https://www.stackage.org/package/neat-interpolation
+
+The latest version is also available as `neat-interpolation_0_5_1`.
