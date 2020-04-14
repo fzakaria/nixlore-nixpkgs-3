@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] darwin: update bootstrap-tools to use llvm_9
-Date: Mon, 13 Apr 2020 13:41:05 +0000
-Message-ID: <73937.closed.1586785265@nixpkgs.nixlore.dev>
-In-Reply-To: <73937@nixpkgs.nixlore.dev>
-References: <73937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost170: Fix cmake files
+Date: Tue, 14 Apr 2020 22:32:08 +0000
+Message-ID: <73940.c613713415@nixpkgs.nixlore.dev>
+In-Reply-To: <73940@nixpkgs.nixlore.dev>
+References: <73940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73937
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/73940#issuecomment-613713415
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant PR #85254
