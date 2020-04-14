@@ -1,62 +1,22 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupdate: Clean up -I flags
-Date: Tue, 14 Apr 2020 02:30:04 +0000
-Message-ID: <85190.patch.17f2cf93dc3d@nixpkgs.nixlore.dev>
-In-Reply-To: <85190@nixpkgs.nixlore.dev>
-References: <85190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
+Date: Tue, 14 Apr 2020 02:34:17 +0000
+Message-ID: <85189.rc407830272@nixpkgs.nixlore.dev>
+In-Reply-To: <85189.patch.f3f7612a409e@nixpkgs.nixlore.dev>
+References: <85189@nixpkgs.nixlore.dev> <85189.patch.f3f7612a409e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85190/commits/17f2cf93dc3dfd49c7be85eee960994640b6f957
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r407830272
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/firmware/fwupdate/default.nix       | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/7/default.nix b/pkgs/development/compilers/llvm/7/default.nix
+> @@ -87,48 +79,78 @@ let
+>  
+>      lldb = callPackage ./lldb.nix {};
+>  
+> +    # Below, is the LLVM bootstrapping logic. It handles building a
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupdate/default.nix b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
-index c14e04dc3440..bcafa7f3376d 100644
---- a/pkgs/os-specific/linux/firmware/fwupdate/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
-@@ -1,6 +1,13 @@
- { efivar, fetchurl, gettext, gnu-efi, libsmbios, pkgconfig, popt, stdenv }:
-+
- let
-   version = "12";
-+
-+  arch =
-+    if stdenv.hostPlatform.isx86_32
-+    then "ia32"
-+    else stdenv.hostPlatform.parsed.cpu.name;
-+
- in stdenv.mkDerivation {
-   pname = "fwupdate";
-   inherit version;
-@@ -13,7 +20,11 @@ in stdenv.mkDerivation {
-     ./do-not-create-sharedstatedir.patch
-   ];
- 
--  NIX_CFLAGS_COMPILE = "-I${gnu-efi}/include/efi -Wno-error=address-of-packed-member";
-+  NIX_CFLAGS_COMPILE = builtins.toString [
-+    "-I${gnu-efi}/include/efi"
-+    "-I${gnu-efi}/include/efi/${arch}"
-+    "-Wno-error=address-of-packed-member"
-+  ];
- 
-   # TODO: Just apply the disable to the efi subdir
-   hardeningDisable = [ "stackprotector" ];
-@@ -41,12 +52,6 @@ in stdenv.mkDerivation {
-     efivar
-   ];
- 
--  # TODO: fix wrt cross-compilation
--  preConfigure = ''
--    arch=$(cc -dumpmachine | cut -f1 -d- | sed 's,i[3456789]86,ia32,' )
--    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${gnu-efi}/include/efi/$arch"
--  '';
--
-   postInstall = ''
-     rm -rf $out/src
-     rm -rf $out/lib/debug
+Hmm, why does this go in LLVM 7 and not the others?
