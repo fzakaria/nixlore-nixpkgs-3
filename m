@@ -1,13 +1,13 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.flannel: port to python, unbreak
-Date: Tue, 14 Apr 2020 21:55:11 +0000
-Message-ID: <85252.rc408459459@nixpkgs.nixlore.dev>
-In-Reply-To: <85252@nixpkgs.nixlore.dev>
-References: <85252@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 21:55:58 +0000
+Message-ID: <85252.rc408459817@nixpkgs.nixlore.dev>
+In-Reply-To: <85252.rc408459459@nixpkgs.nixlore.dev>
+References: <85252@nixpkgs.nixlore.dev> <85252.rc408459459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85252#discussion_r408459459
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85252#discussion_r408459817
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        after = [ "network.target" ];
 > +      requires = [ "network.target" ];
 
-`requires=network.target` is almost never what you want.  systemd even says you should avoid it
-
-just an `after=` is what you want most of the time. Did you need to make this change to make the tests pass?
-
-See the classic https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/ page.
+No, it wasn't required to make the tests pass. Will remove.
