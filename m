@@ -1,22 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "glensc" <glensc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Which Chromium flavors to build on Hydra?
-Date: Mon, 13 Apr 2020 16:37:57 +0000
-Message-ID: <82443.c612978922@nixpkgs.nixlore.dev>
-In-Reply-To: <82443@nixpkgs.nixlore.dev>
-References: <82443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix missing default-policy.json in skopeo
+Date: Tue, 14 Apr 2020 08:29:24 +0000
+Message-ID: <82261.rc407957909@nixpkgs.nixlore.dev>
+In-Reply-To: <82261.patch.a646f4b45436@nixpkgs.nixlore.dev>
+References: <82261@nixpkgs.nixlore.dev> <82261.patch.a646f4b45436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82443#issuecomment-612978922
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82261#discussion_r407957909
+X-GitHub-Login: glensc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> E.g. one interesting possibility to look into would be to enable `disable-accelerated-video-decode` and `disable-accelerated-video-encode` by default. If that works as expected this shouldn't break any existing setups, even with `ignore-gpu-blacklis`
+> diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+> @@ -33,8 +33,8 @@ buildGoPackage {
+>  
+>    buildFlagsArray = ''
+>      -ldflags=
+> -    -X github.com/containers/skopeo/vendor/github.com/containers/image/signature.systemDefaultPolicyPath=${defaultPolicyFile}
+> -    -X github.com/containers/skopeo/vendor/github.com/containers/image/internal/tmpdir.unixTempDirForBigFiles=/tmp
+> +    -X github.com/containers/skopeo/vendor/github.com/containers/image/v5/signature.systemDefaultPolicyPath=${defaultPolicyFile}
+> +    -X github.com/containers/skopeo/vendor/github.com/containers/image/v5/internal/tmpdir.unixTempDirForBigFiles=/tmp
 
-How about this: 
-```
-chromium-vaapi = callPackage ../applications/networking/browsers/chromium ((config.chromium or {}) // { useVaapi = true; });
-chromium = chromium-vaapi.override { commandLineArgs = "--disable-accelerated-video-decode --disable-accelerated-video-encode"; };
-```
-`chromium-vaapi` and `chromium` should only have different wrappers so no rebuilds required!
+you probably do not want this override. default is /var/tmp anyway, and it's the path for big temp files according to FHS spec.
+
+- https://github.com/Homebrew/homebrew-core/pull/45834#issuecomment-546532018
