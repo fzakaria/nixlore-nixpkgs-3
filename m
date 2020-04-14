@@ -1,23 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.janeStreet:_0.12_=E2=86=92_0.13?=
-Date: Tue, 14 Apr 2020 04:39:47 +0000
-Message-ID: <85137.rc407862719@nixpkgs.nixlore.dev>
-In-Reply-To: <85137.rc407860299@nixpkgs.nixlore.dev>
-References: <85137@nixpkgs.nixlore.dev> <85137.rc407860299@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 04:42:04 +0000
+Message-ID: <85137.r392599067@nixpkgs.nixlore.dev>
+In-Reply-To: <85137@nixpkgs.nixlore.dev>
+References: <85137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#discussion_r407862719
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#pullrequestreview-392599067
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
-> @@ -12,6 +12,11 @@ buildDunePackage rec {
->      sha256 = "114gq48cpj2mvycypa9lfyqqb26wa2gkdfwkcqhnx7m6sdwv9a38";
->    };
->  
-> +  patches = [(fetchpatch {
-> +    url = https://github.com/pveber/bistro/commit/0931db43a146ad7829dff5120161a775f732a878.patch;
+Approved.
 
-Done. Thanks.
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
