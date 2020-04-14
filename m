@@ -1,15 +1,24 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.17.1 -> 1.17.3
-Date: Tue, 14 Apr 2020 13:50:45 +0000
-Message-ID: <85201.c613455026@nixpkgs.nixlore.dev>
-In-Reply-To: <85201@nixpkgs.nixlore.dev>
-References: <85201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
+Date: Tue, 14 Apr 2020 13:51:05 +0000
+Message-ID: <85225.rc408151935@nixpkgs.nixlore.dev>
+In-Reply-To: <85225.rc408133534@nixpkgs.nixlore.dev>
+References: <85225@nixpkgs.nixlore.dev> <85225.rc408133534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85201#issuecomment-613455026
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r408151935
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds both good to me :shrug:
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -35,6 +35,14 @@ in {
+>          default = "/var/log/unit";
+>          description = "Unit log directory.";
+>        };
+> +      sandboxWriteDirs = mkOption {
+
+Here the same method is used:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/foundationdb.nix#L305-L317
+Easier to navigate in the configuration
