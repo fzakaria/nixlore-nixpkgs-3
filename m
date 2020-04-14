@@ -1,24 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
-Date: Tue, 14 Apr 2020 19:13:54 +0000
-Message-ID: <85229.rc408373915@nixpkgs.nixlore.dev>
-In-Reply-To: <85229.rc408351202@nixpkgs.nixlore.dev>
-References: <85229@nixpkgs.nixlore.dev> <85229.rc408351202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openttd: 1.10.0 -> 1.10.1
+Date: Tue, 14 Apr 2020 19:14:13 +0000
+Message-ID: <85245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#discussion_r408373915
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85245
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
-> @@ -18,6 +19,7 @@ stdenv.mkDerivation rec {
->  
->    propagatedUserEnvPkgs = [
+###### Motivation for this change
+Version bump.
+Also switched to SDL2, support was added last major release, and that seems generally preferable.
 
-It is not documented because it is frowned upon since it breaks purity.
+###### Things done
 
-But reading https://github.com/NixOS/nixpkgs/issues/34657#issuecomment-363465755, `propagatedBuildInputs` might not work.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Relevant: https://github.com/NixOS/nixpkgs/issues/43049
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85245
+base-commit: ca2a222747bd14d0f477b8eb231eda68355ca240
