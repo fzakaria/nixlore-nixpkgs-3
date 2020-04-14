@@ -1,32 +1,54 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] globalarrays: 5.7 -> 5.7.1
-Date: Tue, 14 Apr 2020 10:36:10 +0000
-Message-ID: <85215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] globalarrays: 5.7 -> 5.7.1
+Date: Tue, 14 Apr 2020 10:36:11 +0000
+Message-ID: <85215.patch.11a99fb68f24@nixpkgs.nixlore.dev>
+In-Reply-To: <85215@nixpkgs.nixlore.dev>
+References: <85215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85215/commits/11a99fb68f24b079b06696dfc153056a741167aa
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bugfix update, removed obsolete MPI patches.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85215
-base-commit: 7e822660c66c654d293108e1b2ee2e11d504576b
+ .../libraries/globalarrays/default.nix           | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/globalarrays/default.nix b/pkgs/development/libraries/globalarrays/default.nix
+index 564eb00f9b1c..654fcc31eb71 100644
+--- a/pkgs/development/libraries/globalarrays/default.nix
++++ b/pkgs/development/libraries/globalarrays/default.nix
+@@ -3,7 +3,7 @@
+ } :
+ 
+ let
+-  version = "5.7";
++  version = "5.7.2";
+ 
+ in stdenv.mkDerivation {
+   pname = "globalarrays";
+@@ -13,21 +13,9 @@ in stdenv.mkDerivation {
+     owner = "GlobalArrays";
+     repo = "ga";
+     rev = "v${version}";
+-    sha256 = "07i2idaas7pq3in5mdqq5ndvxln5q87nyfgk3vzw85r72c4fq5jh";
++    sha256 = "0c1y9a5jpdw9nafzfmvjcln1xc2gklskaly0r1alm18ng9zng33i";
+   };
+ 
+-  # upstream patches for openmpi-4 compatibility
+-  patches = [ (fetchpatch {
+-    name = "MPI_Type_struct-was-deprecated-in-MPI-2";
+-    url = "https://github.com/GlobalArrays/ga/commit/36e6458993b1df745f43b7db86dc17087758e0d2.patch";
+-    sha256 = "058qi8x0ananqx980p03yxpyn41cnmm0ifwsl50qp6sc0bnbnclh";
+-  })
+-  (fetchpatch {
+-    name = "MPI_Errhandler_set-was-deprecated-in-MPI-2";
+-    url = "https://github.com/GlobalArrays/ga/commit/f1ea5203d2672c1a1d0275a012fb7c2fb3d033d8.patch";
+-    sha256 = "06n7ds9alk5xa6hd7waw3wrg88yx2azhdkn3cjs2k189iw8a7fqk";
+-  })];
+-
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs = [ openmpi openblas gfortran openssh ];
+ 
