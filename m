@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
-Date: Tue, 14 Apr 2020 12:47:09 +0000
-Message-ID: <85169.c613421852@nixpkgs.nixlore.dev>
-In-Reply-To: <85169@nixpkgs.nixlore.dev>
-References: <85169@nixpkgs.nixlore.dev>
+Subject: Re: gpg fails to use yubikey
+Date: Tue, 14 Apr 2020 12:47:33 +0000
+Message-ID: <85127.c613422008@nixpkgs.nixlore.dev>
+In-Reply-To: <85127@nixpkgs.nixlore.dev>
+References: <85127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613421852
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-613422008
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin build timeouts after 1800 seconds in the CI
+Same, pcscd trick sorta stopped working :(
