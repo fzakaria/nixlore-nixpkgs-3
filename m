@@ -1,17 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luminance-hdr: use Qt5's mkDerivation
-Date: Tue, 14 Apr 2020 12:35:24 +0000
-Message-ID: <84361.c613416637@nixpkgs.nixlore.dev>
-In-Reply-To: <84361@nixpkgs.nixlore.dev>
-References: <84361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm-mini-greeter: 0.3.4 -> 0.4.0
+Date: Tue, 14 Apr 2020 12:38:16 +0000
+Message-ID: <84255.r392884246@nixpkgs.nixlore.dev>
+In-Reply-To: <84255@nixpkgs.nixlore.dev>
+References: <84255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84361#issuecomment-613416637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84255#pullrequestreview-392884246
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to:
-* 19.09 f6c1d3b113ce9e7c908991df2e8eed02f03df1bc
-* 20.03 3add50e56db4a618c19889652e92ef79b3e631bb
+Approved.
+
+Everything LGTM, I read the changelog and the config was changed accordingly.
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
