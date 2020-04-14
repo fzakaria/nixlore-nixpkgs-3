@@ -1,35 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] mate.mate-icon-theme-faenza: add missing parent icon themes
-Date: Tue, 14 Apr 2020 14:22:36 +0000
-Message-ID: <85229.patch.b6f046f72587@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] moka-icon-theme: add hook to symlink inherited icon themes
+Date: Tue, 14 Apr 2020 14:22:37 +0000
+Message-ID: <85229.patch.15f823ebd6ff@nixpkgs.nixlore.dev>
 In-Reply-To: <85229@nixpkgs.nixlore.dev>
 References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/b6f046f725877953934e66a9139a2e727e72f453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229/commits/15f823ebd6ff51fe2d91b2bb95ed3afc8442b718
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-icon-theme-faenza/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/data/icons/moka-icon-theme/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix b/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix
-index 26d8f86985b9..a429e1e66e3d 100644
---- a/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix
-+++ b/pkgs/desktops/mate/mate-icon-theme-faenza/default.nix
-@@ -11,11 +11,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
+index 33798f7b01d8..d481f2df8d6e 100644
+--- a/pkgs/data/icons/moka-icon-theme/default.nix
++++ b/pkgs/data/icons/moka-icon-theme/default.nix
+@@ -11,9 +11,15 @@ stdenv.mkDerivation rec {
+     sha256 = "015l02im4mha5z91dbchxf6xkp66d346bg3xskwg0rh3lglhjsrd";
+   };
  
-   nativeBuildInputs = [ autoreconfHook gtk3 ];
+-  nativeBuildInputs = [ meson ninja gtk3 python3 faba-icon-theme ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    gtk3
++    python3
++  ];
  
--  buildInputs = [ mate.mate-icon-theme ];
--
--  propagatedBuildInputs = [
--    hicolor-icon-theme
--  ];
-+  propagatedBuildInputs = [ mate.mate-icon-theme hicolor-icon-theme ];
- 
-   dontDropIconThemeCache = true;
+   propagatedBuildInputs = [
++    faba-icon-theme
+     hicolor-icon-theme
+   ];
  
