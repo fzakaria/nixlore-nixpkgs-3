@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mark failing to build packages in 20.03 as broken
-Date: Tue, 14 Apr 2020 12:10:32 +0000
-Message-ID: <83805.c613405709@nixpkgs.nixlore.dev>
-In-Reply-To: <83805@nixpkgs.nixlore.dev>
-References: <83805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgedit: init at 0.10.0
+Date: Tue, 14 Apr 2020 12:22:21 +0000
+Message-ID: <83597.c613410951@nixpkgs.nixlore.dev>
+In-Reply-To: <83597@nixpkgs.nixlore.dev>
+References: <83597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83805#issuecomment-613405709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83597#issuecomment-613410951
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd perhaps try `builtins.unsafeGetAttrPos` on the `meta` attribute or something similar, but even so it might not be 100%.
+The binary works on X for me now :)
