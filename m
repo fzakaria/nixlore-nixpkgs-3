@@ -1,19 +1,30 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "monacoremo" <monacoremo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages: jackline: switch to mirage-crypto and update dependencies
+Subject: [PATCH 1/1] haskellPackages.postgrest: unbreak
 Date: Tue, 14 Apr 2020 15:01:10 +0000
-Message-ID: <85142.rc408207569@nixpkgs.nixlore.dev>
-In-Reply-To: <85142@nixpkgs.nixlore.dev>
-References: <85142@nixpkgs.nixlore.dev>
+Message-ID: <85230.patch.fc3aeb585990@nixpkgs.nixlore.dev>
+In-Reply-To: <85230@nixpkgs.nixlore.dev>
+References: <85230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142#discussion_r408207569
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85230/commits/fc3aeb585990f288626667360809fdd45fc492b6
+X-GitHub-Login: monacoremo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage-crypto/pk.nix b/pkgs/development/ocaml-modules/mirage-crypto/pk.nix
-> @@ -0,0 +1,19 @@
-> +{ stdenv, buildDunePackage, ounit, randomconv, mirage-crypto, mirage-crypto-rng
+---
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-The `stdenv` parameter is not used.
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 49b6230a9692..1bd8aa4af612 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -8286,7 +8286,6 @@ broken-packages:
+   - postgresql-simple-typed
+   - postgresql-typed
+   - postgresql-typed-lifted
+-  - postgrest
+   - postgrest-ws
+   - postie
+   - postmark
