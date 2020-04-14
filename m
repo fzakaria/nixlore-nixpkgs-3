@@ -1,15 +1,15 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "krackout" <krackout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seabios: Update src URL
-Date: Tue, 14 Apr 2020 18:49:28 +0000
-Message-ID: <79181.closed.1586890168@nixpkgs.nixlore.dev>
-In-Reply-To: <79181@nixpkgs.nixlore.dev>
-References: <79181@nixpkgs.nixlore.dev>
+Subject: Re: Sound broken in Firefox 72 (ALSA)
+Date: Tue, 14 Apr 2020 19:20:59 +0000
+Message-ID: <79310.c613634295@nixpkgs.nixlore.dev>
+In-Reply-To: <79310@nixpkgs.nixlore.dev>
+References: <79310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79181
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79310#issuecomment-613634295
+X-GitHub-Login: krackout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yes, I've heard about apulse. Haven't tried it, I'm a bit skeptic about compromising firefox's sandbox.
