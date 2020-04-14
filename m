@@ -1,47 +1,51 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ocamlPackages.angstrom: disable tests for OCaml < 4.05
-Date: Tue, 14 Apr 2020 05:42:20 +0000
-Message-ID: <85194.patch.ef870aec5196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/5]_ocamlPackages.base64:_fix_tests_for_alcotest_?= =?utf-8?q?=E2=89=A5_1.0?=
+Date: Tue, 14 Apr 2020 05:42:21 +0000
+Message-ID: <85194.patch.84d292a5a6dc@nixpkgs.nixlore.dev>
 In-Reply-To: <85194@nixpkgs.nixlore.dev>
 References: <85194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85194/commits/ef870aec51966b6596b71d2c8f8e05cbeaa60fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85194/commits/84d292a5a6dc58ec31a263b7f577cfb67cd0a8a0
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/angstrom/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/ocaml-modules/base64/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
-index 1d3157bdbf1f..21482266c287 100644
---- a/pkgs/development/ocaml-modules/angstrom/default.nix
-+++ b/pkgs/development/ocaml-modules/angstrom/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, buildDunePackage, alcotest, result, bigstringaf }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, alcotest, result, bigstringaf }:
+diff --git a/pkgs/development/ocaml-modules/base64/default.nix b/pkgs/development/ocaml-modules/base64/default.nix
+index 2f53d74c9eb2..b2e3e0c5e74d 100644
+--- a/pkgs/development/ocaml-modules/base64/default.nix
++++ b/pkgs/development/ocaml-modules/base64/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, fetchzip, buildDunePackage, alcotest, bos }:
++{ lib, fetchpatch, fetchzip, buildDunePackage, alcotest, bos }:
  
- buildDunePackage rec {
-   pname = "angstrom";
-@@ -13,14 +13,14 @@ buildDunePackage rec {
-     sha256 = "0w0wavqzdy2hrh7cjyl9w72ad4vndhwhknwvyacvkwkja5wys5b2";
-   };
+ let version = "3.2.0"; in
  
--  buildInputs = [ alcotest ];
+-buildDunePackage {
++buildDunePackage rec {
+   pname = "base64";
+   inherit version;
+ 
+@@ -13,9 +13,16 @@ buildDunePackage {
+ 
+   minimumOCamlVersion = "4.03";
+ 
+-  buildInputs = [ alcotest bos ];
++  buildInputs = [ bos ];
++
++  # Fix test-suite for alcotest ≥ 1.0
++  patches = [(fetchpatch {
++    url = "https://github.com/mirage/ocaml-base64/commit/8d334d02aa52875158fae3e2fb8fe0a5596598d0.patch";
++    sha256 = "0lvqdp98qavpzis1wgwh3ijajq79hq47898gsrk37fpyjbrdzf5q";
++  })];
+ 
+   doCheck = true;
 +  checkInputs = [ alcotest ];
-   propagatedBuildInputs = [ bigstringaf result ];
--  doCheck = true;
-+  doCheck = lib.versionAtLeast ocaml.version "4.05";
  
    meta = {
-     homepage = "https://github.com/inhabitedtype/angstrom";
-     description = "OCaml parser combinators built for speed and memory efficiency";
--    license = stdenv.lib.licenses.bsd3;
--    maintainers = with stdenv.lib.maintainers; [ sternenseemann ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ sternenseemann ];
-   };
- }
+     homepage = "https://github.com/mirage/ocaml-base64";
