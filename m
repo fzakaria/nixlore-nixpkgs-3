@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/networking: fix setting MAC Address and MTU in networkd, fix tests
-Date: Tue, 14 Apr 2020 12:36:09 +0000
-Message-ID: <85170.c613416972@nixpkgs.nixlore.dev>
-In-Reply-To: <85170@nixpkgs.nixlore.dev>
-References: <85170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Tue, 14 Apr 2020 12:47:09 +0000
+Message-ID: <85169.c613421852@nixpkgs.nixlore.dev>
+In-Reply-To: <85169@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85170#issuecomment-613416972
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#issuecomment-613421852
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported the fix in 897182cdaf5.
+Darwin build timeouts after 1800 seconds in the CI
