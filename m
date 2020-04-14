@@ -1,31 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Tue, 14 Apr 2020 22:13:50 +0000
-Message-ID: <85247.rc408467431@nixpkgs.nixlore.dev>
-In-Reply-To: <85247.rc408423594@nixpkgs.nixlore.dev>
-References: <85247@nixpkgs.nixlore.dev> <85247.rc408423594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: build chromiumOzone
+Date: Tue, 14 Apr 2020 22:17:17 +0000
+Message-ID: <85197.c613708790@nixpkgs.nixlore.dev>
+In-Reply-To: <85197@nixpkgs.nixlore.dev>
+References: <85197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#discussion_r408467431
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85197#issuecomment-613708790
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -493,6 +493,120 @@
-> [...]
-> +     </para>
-> +<programlisting language="nix">
-> +{
-> +  example = {
-> +    email = "user@example.com";
-> +    name = "Example User";
-> +    keys = [{
-> +      longkeyid = "rsa8192/0xF04F7A19AAA63AFE";
+Related discussion: #82443
 
-Can you cite a reference w.r.t. longkeyids being cryptographically insecure? I was under the impression they were ~secure~ okay, and the default shortkey ID was insecure.
+This will unfortunately have to wait for a bit until we've resolved #85253 but we can discuss it in the meantime.
 
-I would like it if you opened a PR removing the longkeyid from the maintainer list with that reference. That said, this change is out of scope for this particular PR, since it is documenting the process as it is today.
-
-Given longkeyid being insecure, this PR will need to be updated to validate the signature on the commandline, since GitHub only shows the longkey.
+I also thought about this and I'd prefer to call it `chromium-experimental`. Why?:
+- It's not officially supported (both upstream and by us as we only have capacity to test one build and maintaining Chromium is already demanding enough - i.e. while we'll try to avoid it the build might be broken at times). This is also the main reason for the name.
+- We can use `chromium-experimental` to test other features as well (e.g. before using them in `chromium`).
+- Ozone might become the default in 2020 (which would make the attribute obsolete).
