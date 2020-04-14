@@ -1,30 +1,28 @@
-From: "nschoe" <nschoe@protonmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] module/xss-lock: add package to systemPackages when the module is enabled
-Date: Tue, 14 Apr 2020 07:44:59 +0000
-Message-ID: <85202.patch.20ac8f3562f6@nixpkgs.nixlore.dev>
-In-Reply-To: <85202@nixpkgs.nixlore.dev>
-References: <85202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_inkscape:_0.92.4_=E2=86=92_0.92.5?=
+Date: Tue, 14 Apr 2020 07:46:56 +0000
+Message-ID: <85184.r392679732@nixpkgs.nixlore.dev>
+In-Reply-To: <85184@nixpkgs.nixlore.dev>
+References: <85184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85202/commits/20ac8f3562f6348564217cf71c5fd7393784c9c6
-X-GitHub-Login: nschoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85184#pullrequestreview-392679732
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/xss-lock.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/programs/xss-lock.nix b/nixos/modules/programs/xss-lock.nix
-index a7ad9b89db4d..d6287b32a416 100644
---- a/nixos/modules/programs/xss-lock.nix
-+++ b/nixos/modules/programs/xss-lock.nix
-@@ -40,5 +40,7 @@ in
-             cfg.lockerCommand
-         ]);
-     };
-+
-+    environment.systemPackages = [ pkgs.xss-lock ];
-   };
- }
+Builds and starts on x86_64-darwin.
+
+nixpkgs-review:
+```
+5 package marked as broken and skipped:
+btrbk faba-icon-theme mate.mate-utils mojave-gtk-theme udiskie
+
+5 package built:
+asciidoc-full asciidoc-full-with-plugins dblatexFull inkscape numix-cursor-theme
+```
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
