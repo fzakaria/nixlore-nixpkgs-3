@@ -1,22 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.flannel: port to python, unbreak
-Date: Tue, 14 Apr 2020 21:55:58 +0000
-Message-ID: <85252.rc408459817@nixpkgs.nixlore.dev>
-In-Reply-To: <85252.rc408459459@nixpkgs.nixlore.dev>
-References: <85252@nixpkgs.nixlore.dev> <85252.rc408459459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd: 1.10.0 -> 1.10.1
+Date: Tue, 14 Apr 2020 21:59:41 +0000
+Message-ID: <85245.c613702564@nixpkgs.nixlore.dev>
+In-Reply-To: <85245@nixpkgs.nixlore.dev>
+References: <85245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85252#discussion_r408459817
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85245#issuecomment-613702564
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/flannel.nix b/nixos/modules/services/networking/flannel.nix
-> @@ -144,6 +144,7 @@ in {
->        description = "Flannel Service";
->        wantedBy = [ "multi-user.target" ];
->        after = [ "network.target" ];
-> +      requires = [ "network.target" ];
+My bad. I tested your PR with `--pure` and openttd-0.10.0 in master without `--pure`.
 
-No, it wasn't required to make the tests pass. Will remove.
+Retested without `--pure` and everything works just fine!
