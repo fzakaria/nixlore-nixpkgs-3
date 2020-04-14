@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] miniserve: build on darwin
-Date: Tue, 14 Apr 2020 01:10:23 +0000
-Message-ID: <85187.rc407807301@nixpkgs.nixlore.dev>
-In-Reply-To: <85187.patch.80abe04a7643@nixpkgs.nixlore.dev>
-References: <85187@nixpkgs.nixlore.dev> <85187.patch.80abe04a7643@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 01:16:40 +0000
+Message-ID: <85187.rc407808939@nixpkgs.nixlore.dev>
+In-Reply-To: <85187.rc407807301@nixpkgs.nixlore.dev>
+References: <85187@nixpkgs.nixlore.dev> <85187.rc407807301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85187#discussion_r407807301
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85187#discussion_r407808939
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ pkg-config zlib ];
 > +  buildInputs = stdenv.lib.optionals (!stdenv.isDarwin) [ openssl ]
 
-```suggestion
-  buildInputs = if stdenv.isDarwin then [ Security ] else [ openssl ];
-```
+Thanks, updated.
