@@ -1,34 +1,31 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Thomas Bereknyei" <tomberek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-init: add xz to PATH
-Date: Tue, 14 Apr 2020 19:08:18 +0000
-Message-ID: <85244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-init: add xz to PATH
+Date: Tue, 14 Apr 2020 19:08:19 +0000
+Message-ID: <85244.patch.274efede850f@nixpkgs.nixlore.dev>
+In-Reply-To: <85244@nixpkgs.nixlore.dev>
+References: <85244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85244/commits/274efede850f373256d09423eec2a4ea7eb2153b
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a continuation of https://github.com/NixOS/nixpkgs/pull/78363
-When using a *.tar.xz (eg. `https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz`) in user_data, nix requires tar and xz in the path.
-
-###### Things done
-Tested with above channel specified in user_data in a three-hash-bang in an EC2.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85244
-base-commit: 1c951b1484ebf0efc2024dc5fad252bcefe5369b
+ nixos/modules/virtualisation/amazon-init.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 8c12e0e49bf5..c5470b7af09b 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -7,7 +7,7 @@ let
+     echo "attempting to fetch configuration from EC2 user data..."
+ 
+     export HOME=/root
+-    export PATH=${pkgs.lib.makeBinPath [ config.nix.package pkgs.systemd pkgs.gnugrep pkgs.git pkgs.gnutar pkgs.gzip pkgs.gnused config.system.build.nixos-rebuild]}:$PATH
++    export PATH=${pkgs.lib.makeBinPath [ config.nix.package pkgs.systemd pkgs.gnugrep pkgs.git pkgs.gnutar pkgs.gzip pkgs.gnused pkgs.xz config.system.build.nixos-rebuild]}:$PATH
+     export NIX_PATH=nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
+ 
+     userData=/etc/ec2-metadata/user-data
