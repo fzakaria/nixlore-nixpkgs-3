@@ -1,23 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
-Date: Tue, 14 Apr 2020 03:21:55 +0000
-Message-ID: <85189.rc407843082@nixpkgs.nixlore.dev>
-In-Reply-To: <85189@nixpkgs.nixlore.dev>
-References: <85189@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 03:25:03 +0000
+Message-ID: <85189.rc407843878@nixpkgs.nixlore.dev>
+In-Reply-To: <85189.rc407840675@nixpkgs.nixlore.dev>
+References: <85189@nixpkgs.nixlore.dev> <85189.rc407840675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r407843082
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r407843878
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupdate/default.nix b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
-> @@ -13,7 +20,11 @@ in stdenv.mkDerivation {
->      ./do-not-create-sharedstatedir.patch
->    ];
->  
-> -  NIX_CFLAGS_COMPILE = "-I${gnu-efi}/include/efi -Wno-error=address-of-packed-member";
-> +  NIX_CFLAGS_COMPILE = builtins.toString [
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -115,7 +109,7 @@ stdenv.mkDerivation {
+>      # Binutils, and Apple's "cctools"; "bintools" as an attempt to find an
+>      # unused middle-ground name that evokes both.
+>      inherit bintools;
+> -    inherit libc nativeTools nativeLibc nativePrefix isGNU isClang default_cxx_stdlib_compile;
 
-i don't think toString is needed - nix does it for you when you put it into a drv
+It might be, but I think that's bad :)
