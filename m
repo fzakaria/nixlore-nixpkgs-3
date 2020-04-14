@@ -1,42 +1,27 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] wpsoffice: remove specific output names
-Date: Tue, 14 Apr 2020 10:04:06 +0000
-Message-ID: <85211.patch.a20cc371e576@nixpkgs.nixlore.dev>
-In-Reply-To: <85211@nixpkgs.nixlore.dev>
-References: <85211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] inkscape: 0.92.5 -> 1.0
+Date: Tue, 14 Apr 2020 10:04:09 +0000
+Message-ID: <85169.rc408018077@nixpkgs.nixlore.dev>
+In-Reply-To: <85169.rc407752661@nixpkgs.nixlore.dev>
+References: <85169@nixpkgs.nixlore.dev> <85169.rc407752661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85211/commits/a20cc371e576c8c51c2ee9f9d2cdc8b0f801ce57
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85169#discussion_r408018077
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/wpsoffice/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -1,76 +1,87 @@
+> [...]
+>    buildInputs = [
+>      libXft libpng zlib popt boehmgc
+> -    libxml2 libxslt glib gtkmm2 glibmm libsigcxx lcms boost gettext
+> +    libxml2 libxslt glib glib-networking gtkmm3 glibmm libsigcxx lcms boost gettext
+>      gsl poppler imagemagick libwpg librevenge
+>      libvisio libcdr libexif potrace
+> -
+> +    double-conversion gdl libsoup
 
-diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
-index 5f1fb929e280..2d8f4d18621c 100644
---- a/pkgs/applications/office/wpsoffice/default.nix
-+++ b/pkgs/applications/office/wpsoffice/default.nix
-@@ -71,8 +71,8 @@ stdenv.mkDerivation rec{
-     cairo
-     dbus.lib
-     expat
--    ffmpeg_3.out
--    fontconfig.lib
-+    ffmpeg_3
-+    fontconfig
-     freetype
-     gdk-pixbuf
-     glib
-@@ -93,7 +93,7 @@ stdenv.mkDerivation rec{
-     libXrender
-     libXtst
-     libpng12
--    libtool.lib
-+    libtool
-     libuuid
-     libxcb
-     libxml2
+Done in b6870ea42b97a1e8c0dbedb72633424247a15f42
