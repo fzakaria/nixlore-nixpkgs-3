@@ -1,15 +1,17 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd.luks: remove x86_64/i586 AES modules
-Date: Tue, 14 Apr 2020 17:48:50 +0000
-Message-ID: <85074.c613585812@nixpkgs.nixlore.dev>
-In-Reply-To: <85074@nixpkgs.nixlore.dev>
-References: <85074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: Do not prefix version with `v`
+Date: Tue, 14 Apr 2020 17:49:39 +0000
+Message-ID: <85239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85074#issuecomment-613585812
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85239
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can probably test this with `nixos-rebuild build-vm -I nixpkgs=/path/to/this/pr/checked/out` and starting the VM afterwards.
+it seems that this breaks the use of `nix-env -i wasmtime`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85239
+base-commit: 1c951b1484ebf0efc2024dc5fad252bcefe5369b
