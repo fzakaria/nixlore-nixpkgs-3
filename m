@@ -1,51 +1,15 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] php.packages.phpcs: 3.5.3 -> 3.5.4
-Date: Tue, 14 Apr 2020 13:18:01 +0000
-Message-ID: <85224.patch.83c9620ac637@nixpkgs.nixlore.dev>
-In-Reply-To: <85224@nixpkgs.nixlore.dev>
-References: <85224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: Enable `CONFIG_NET_DROP_MONITOR` by default
+Date: Tue, 14 Apr 2020 13:18:30 +0000
+Message-ID: <85119.c613437353@nixpkgs.nixlore.dev>
+In-Reply-To: <85119@nixpkgs.nixlore.dev>
+References: <85119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85224/commits/83c9620ac637796b159972e9589c15794b340740
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85119#issuecomment-613437353
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/squizlabs/PHP_CodeSniffer/releases/tag/3.5.4
-
-Also switch to phpWithExtensions because it complained about missing
-extensions when running the binary.
----
- pkgs/top-level/php-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e4a999e67bc8..4c6f4b4faeb8 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -176,12 +176,12 @@ in
-     };
- 
-     phpcs = mkDerivation rec {
--      version = "3.5.3";
-+      version = "3.5.4";
-       pname = "phpcs";
- 
-       src = pkgs.fetchurl {
-         url = "https://github.com/squizlabs/PHP_CodeSniffer/releases/download/${version}/phpcs.phar";
--        sha256 = "0y4nhsifj4pdmf5g1nnm4951yjgiqswyz7wmjxx6kqiqc7chlkml";
-+        sha256 = "1lrybdxxig3yqd3i3nwji5jjn377p50sbpm4s4852dlsxz9qnlgs";
-       };
- 
-       phases = [ "installPhase" ];
-@@ -190,7 +190,7 @@ in
-       installPhase = ''
-         mkdir -p $out/bin
-         install -D $src $out/libexec/phpcs/phpcs.phar
--        makeWrapper ${php}/bin/php $out/bin/phpcs \
-+        makeWrapper ${phpWithExtensions}/bin/php $out/bin/phpcs \
-           --add-flags "$out/libexec/phpcs/phpcs.phar"
-       '';
- 
+I assume this is going to work with all kernels we currently have?
