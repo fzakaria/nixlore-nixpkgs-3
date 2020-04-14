@@ -1,32 +1,35 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libinput: refer to libinput manual
-Date: Tue, 14 Apr 2020 12:33:15 +0000
-Message-ID: <85222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libinput: refer to libinput manual
+Date: Tue, 14 Apr 2020 12:33:16 +0000
+Message-ID: <85222.patch.9953a26be1f5@nixpkgs.nixlore.dev>
+In-Reply-To: <85222@nixpkgs.nixlore.dev>
+References: <85222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85222/commits/9953a26be1f59571a04136b54683b97b31118c93
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make the possible values easier to find out
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85222
-base-commit: a6e85bd6c2a2657b21e9382710386c2e0ed78984
+ nixos/modules/services/x11/hardware/libinput.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/hardware/libinput.nix b/nixos/modules/services/x11/hardware/libinput.nix
+index f6b0e7c09f51..9548ecb8ef6d 100644
+--- a/nixos/modules/services/x11/hardware/libinput.nix
++++ b/nixos/modules/services/x11/hardware/libinput.nix
+@@ -184,7 +184,11 @@ in {
+         ''
+           Option "DragLockButtons" "L1 B1 L2 B2"
+         '';
+-        description = "Additional options for libinput touchpad driver.";
++        description = ''
++          Additional options for libinput touchpad driver. See
++          <citerefentry><refentrytitle>libinput</refentrytitle><manvolnum>4</manvolnum></citerefentry>
++          for available options.";
++        '';
+       };
+ 
+     };
