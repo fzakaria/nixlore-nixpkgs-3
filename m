@@ -1,18 +1,30 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages: jackline: switch to mirage-crypto and update dependencies
-Date: Tue, 14 Apr 2020 09:23:43 +0000
-Message-ID: <85142.c613328357@nixpkgs.nixlore.dev>
-In-Reply-To: <85142@nixpkgs.nixlore.dev>
-References: <85142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium-vaapi: init
+Date: Tue, 14 Apr 2020 09:25:34 +0000
+Message-ID: <85076.rc407993696@nixpkgs.nixlore.dev>
+In-Reply-To: <85076.patch.83effcffafa9@nixpkgs.nixlore.dev>
+References: <85076@nixpkgs.nixlore.dev> <85076.patch.83effcffafa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142#issuecomment-613328357
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85076#discussion_r407993696
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Added update of `notty` as well, somewhat related due to `jackline`.
-* Added update of `erm_xmpp` (also switched to `mirage-crypto`)
+> diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+> @@ -12,11 +12,11 @@
+> [...]
+>  , enableWideVine ? false
+> -, useVaapi ? false # test video on radeon, before enabling this
+> +, useVaapi ? true
+>  , useOzone ? false
+>  , cupsSupport ? true
+>  , pulseSupport ? config.pulseaudio or stdenv.isLinux
+> -, commandLineArgs ? ""
+> +, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
 
-For the latter I'm wondering wether we should switch to a `unstable-YYYY-MM-DD`-version style?
+```suggestion
+# disabled because it might break on radeon, enabled in `chromium-vaapi` variant.
+, commandLineArgs ? "--disable-accelerated-video-decode --disable-accelerated-video-encode"
+```
