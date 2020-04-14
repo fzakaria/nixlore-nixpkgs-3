@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
-Date: Tue, 14 Apr 2020 13:59:50 +0000
-Message-ID: <85225.rc408158845@nixpkgs.nixlore.dev>
+Date: Tue, 14 Apr 2020 14:12:37 +0000
+Message-ID: <85225.rc408168516@nixpkgs.nixlore.dev>
 In-Reply-To: <85225.rc408133534@nixpkgs.nixlore.dev>
 References: <85225@nixpkgs.nixlore.dev> <85225.rc408133534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r408158845
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r408168516
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        };
 > +      sandboxWriteDirs = mkOption {
 
-I also disagree with that option. It seems frivolous at best, in my opinion. We're simply copying verbatim existing options. Again, just my opinion. Others are free to disagree :man_shrugging:
+Removed
