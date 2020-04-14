@@ -1,27 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
-Date: Tue, 14 Apr 2020 20:38:45 +0000
-Message-ID: <85189.rc408420458@nixpkgs.nixlore.dev>
-In-Reply-To: <85189.patch.f3f7612a409e@nixpkgs.nixlore.dev>
-References: <85189@nixpkgs.nixlore.dev> <85189.patch.f3f7612a409e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linode-cli: remove deprecated perl version, init python version at 2.14.1
+Date: Tue, 14 Apr 2020 20:39:36 +0000
+Message-ID: <85238.r393278117@nixpkgs.nixlore.dev>
+In-Reply-To: <85238@nixpkgs.nixlore.dev>
+References: <85238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r408420458
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85238#pullrequestreview-393278117
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/add-flags.sh b/pkgs/build-support/cc-wrapper/add-flags.sh
-> @@ -33,15 +41,27 @@ NIX_@infixSalt@_CFLAGS_COMPILE="-B@out@/bin/ $NIX_@infixSalt@_CFLAGS_COMPILE"
-> [...]
->  fi
-> 
->  if [ -e @out@/nix-support/cc-cflags ]; then
->      NIX_@infixSalt@_CFLAGS_COMPILE="$(< @out@/nix-support/cc-cflags) $NIX_@infixSalt@_CFLAGS_COMPILE"
->  fi
-> 
-> +if [ -e @out@/nix-support/cc-cxxflags ]; then
-> +    NIX_@infixSalt@_CFLAGS_COMPILE="$(< @out@/nix-support/cc-cxxflags) $NIX_@infixSalt@_CFLAGS_COMPILE"
-
-Why does this end up in CFLAGS instead of CXXFLAGS?
+we may want to replace the deprecated linode-cli package:
+`pkgs/tools/virtualization/linode-cli/default.nix`
