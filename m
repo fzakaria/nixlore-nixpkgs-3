@@ -1,15 +1,29 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg fails to use yubikey
-Date: Tue, 14 Apr 2020 10:10:21 +0000
-Message-ID: <85127.c613350184@nixpkgs.nixlore.dev>
-In-Reply-To: <85127@nixpkgs.nixlore.dev>
-References: <85127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ocamlPackages: jackline: switch to mirage-crypto and update dependencies
+Date: Tue, 14 Apr 2020 10:11:52 +0000
+Message-ID: <85142.rc408022725@nixpkgs.nixlore.dev>
+In-Reply-To: <85142@nixpkgs.nixlore.dev>
+References: <85142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-613350184
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85142#discussion_r408022725
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I just fell back on pcscd and it worked again, so I didn't look further…
+> diff --git a/pkgs/development/ocaml-modules/mirage-flow/unix.nix b/pkgs/development/ocaml-modules/mirage-flow/unix.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ fmt logs mirage-flow ocaml_lwt cstruct ];
+> +
+> +  doCheck = true;
+> +  checkInputs = [ alcotest mirage-flow-combinators ];
+> +
+> +  meta = mirage-flow.meta // {
+> +    description = "Flow implementations and combinators for MirageOS specialized to lwt";
+
+```suggestion
+    description = "Flow implementations and combinators for MirageOS on Unix";
+```
