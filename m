@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs: enable building without python2 support
-Date: Wed, 15 Apr 2020 08:51:10 +0000
-Message-ID: <84515.c613908198@nixpkgs.nixlore.dev>
-In-Reply-To: <84515@nixpkgs.nixlore.dev>
-References: <84515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add peertube
+Date: Wed, 15 Apr 2020 09:25:16 +0000
+Message-ID: <84189.c613925654@nixpkgs.nixlore.dev>
+In-Reply-To: <84189@nixpkgs.nixlore.dev>
+References: <84189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84515#issuecomment-613908198
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-613925654
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's also a nixos test: https://github.com/NixOS/nixpkgs/blob/8d6555d423c1407130bc81b8789c632f231c6dd0/nixos/tests/ecryptfs.nix
-
-I think it was successful. Here's the HTML test results: [ecryptfs-nixos-test-result.zip](https://github.com/NixOS/nixpkgs/files/4480052/ecryptfs-nixos-test-result.zip)
+It would be possible to add yarn support to node2nix as well. https://github.com/svanderburg/node2nix/pull/28 If one locks the version like here https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/node-packages/node-packages-v10.json#L161 than resolving dependencies should not change, since yarn's version resolver is reproducible.
