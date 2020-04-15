@@ -1,29 +1,25 @@
-From: "clojurians-org" <clojurians-org@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-store can't export systemd closure: file has an unsupported type
-Date: Wed, 15 Apr 2020 05:54:54 +0000
-Message-ID: <85271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: fix --version output
+Date: Wed, 15 Apr 2020 06:01:00 +0000
+Message-ID: <85269.rc408599029@nixpkgs.nixlore.dev>
+In-Reply-To: <85269.patch.6d3eaa0527fc@nixpkgs.nixlore.dev>
+References: <85269@nixpkgs.nixlore.dev> <85269.patch.6d3eaa0527fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85271
-X-GitHub-Login: clojurians-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269#discussion_r408599029
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have some package have dependency on systemd package.
+> diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+> @@ -28,6 +57,9 @@ buildGoPackage rec {
+>    buildPhase = ''
+>      cd go/src/${goPackagePath}
+>      patchShebangs .
+> +    # 'make binaries' calls git to embed the commit and version, fake that out
+> +    export VERSION=${version}
+> +    export GIT_COMMIT=${commit}
+>      make binaries
 
-i want to export it, but it report "file has an unsupported type"
-
-```
-[op@my-200 nix]$ nix-store --export $(nix-store -qR /nix/store/4xn6z5k11ixb1sy278jn02bi40lh7aas-systemd-243.7) > larluo.closure
-error: file '/nix/store/4xn6z5k11ixb1sy278jn02bi40lh7aas-systemd-243.7/example/systemd/user/systemd/notify' has an unsupported type
-
-[op@my-200 nix]$ ls -l /nix/store/4xn6z5k11ixb1sy278jn02bi40lh7aas-systemd-243.7/example/systemd/user/systemd
-total 0
-srwxr-xr-x 1 root root 0 Mar 11 10:44 notify
-srwxr-xr-x 1 root root 0 Mar 11 10:44 private
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85271
+This could be `make VERSION=${version} GIT_COMMIT=${commit} binaries`
