@@ -1,15 +1,15 @@
-From: "bignaux" <bignaux@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Crazy idea: run ShellCheck on scripts, mkDerivation, runCommand, etc.
-Date: Sat, 14 Mar 2020 12:59:30 +0000
-Message-ID: <21166.c599056572@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 06:02:20 +0000
+Message-ID: <21166.c613834740@nixpkgs.nixlore.dev>
 In-Reply-To: <21166@nixpkgs.nixlore.dev>
 References: <21166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-599056572
-X-GitHub-Login: bignaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21166#issuecomment-613834740
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be fine to have  checkPhase in pkgs/build-support/substitute/substitute-all.nix ? for the moment i need to use postInstall() ( see #82266 ).
+In case anyone is interested in user-land tool, I just uploaded https://github.com/Fuuzetsu/shellcheck-nix-attributes that I developed internally very recently. See README but roughly, it lets you run shellcheck on chosen string attributes of derivation at start of the build.
