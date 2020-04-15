@@ -1,18 +1,33 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: fix --version output
-Date: Wed, 15 Apr 2020 06:02:05 +0000
-Message-ID: <85269.r393476095@nixpkgs.nixlore.dev>
-In-Reply-To: <85269@nixpkgs.nixlore.dev>
-References: <85269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.asn1-combinators: 0.2.0 -> 0.2.2
+Date: Wed, 15 Apr 2020 06:05:20 +0000
+Message-ID: <85272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269#pullrequestreview-393476095
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85272
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So, I know this is a kinda weird hack. I did some grepping around, and couldn't find any other package currently in nixpkgs that deals with this issue.
-I have no clue if this is a reasonable hack to include over here or what, and I'm happy to abandon this change if it seems a little too hacky.
+###### Motivation for this change
 
-Nice hack :stuck_out_tongue_closed_eyes: I am not sure either if it's a reasonable hack or not, but at least it works :+1:
+###### Things done
+
+Update, gets rid of `ounit` dependency. Also removed the old package version for older OCaml versions, as it doesn't seem to be necessary (anymore)?
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85272
+base-commit: 1d8a8d0359a938d24b57de854e169acf2468ffb1
