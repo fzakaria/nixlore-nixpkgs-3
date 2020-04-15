@@ -1,58 +1,42 @@
-From: "chpio" <chpio@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] PHP: Make the default package more sane [v3]
-Date: Wed, 15 Apr 2020 09:51:45 +0000
-Message-ID: <83896.c613939443@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 10:23:27 +0000
+Message-ID: <83896.c613953878@nixpkgs.nixlore.dev>
 In-Reply-To: <83896@nixpkgs.nixlore.dev>
 References: <83896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-613939443
-X-GitHub-Login: chpio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83896#issuecomment-613953878
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi, i have a custom extension, that i need for my script. The extension build seems to work, but it's not available in `php.packages`. Im relatively new to nix, so pardon me.
+Hi @chpio!
 
-my nix shell:
-```
+You're about right all the way there!
+
+Composer get's it's own environments PHP, and currently on master it doesn't use the overriden php. But this should be totally doable when we get #85026 together.
+
+With that PR you should be able to use `customPhp.packages.composer` for instance.
+
+This isn't something that have been easily doable before in Nix to do across all packages in a convenient way, so this will be a very exciting development :-)
+
+If you can it would be great if you can check out that PR and report back there if it works for you.
+
+@talyz and me will probably team up and try to get that one shaped up some day as well so we can get it in.
+
+If you want a faster workaround in the meanwhile you could make your own derivation for composer that just use your custom php since composer is only a phar anyways.
+
+Something like this can probably work for your case:
+```nix
 let
-	pkgs = import <nixpkgs> {};
-	phpGeos = pkgs.stdenv.mkDerivation rec {
-		pname = "php-geos";
-		version = "1.0.0";
-		meta = {
-			description = "php binding for GEOS";
-		};
-
-		src = pkgs.fetchurl {
-			url = "https://git.osgeo.org/gitea/geos/php-geos/archive/${version}.tar.gz";
-			sha256 = "0d90z591s092ys0d9gww2xw8vsvcdl6jbc90cgc6avq27dx4xk89";
-		};
-
-		nativeBuildInputs = [ pkgs.autoconf pkgs.automake pkgs.php74base ];
-		preConfigure = "phpize";
-
-		buildInputs = [ pkgs.geos ];
-
-		installPhase = ''
-			mkdir -p $out/lib/php/extensions
-			cp modules/geos.so $out/lib/php/extensions/geos.so
-		'';
-	};
-	php = pkgs.php74.buildEnv {
-		extensions = exts: pkgs.php74.enabledExtensions ++ [phpGeos];
-	};
-in
-	pkgs.stdenv.mkDerivation {
-		name = "...";
-		buildInputs = [
-			php
-			php.packages.composer
-		];
-	}
-
+  myphp = pkgs.php74; # customize here
+  mycomposer = writeScriptBin "composer" ''
+    #!/bin/sh
+    ${myphp} ${myphp.packages.composer}/libexec/composer/composer.phar \"$@\"
+  '';
+in {}
 ```
-i have assumed that all enabled extensions would be passed to packages. When i run `php -i` my ext shows up. But when running `/nix/store/pdllmyi9bdk7hc0bxgr8x01z27wgrdi9-php-with-extensions-7.4.4/bin/php -i` (the php bin that composer is run with) the ext is not listed.
 
-My previous version had an `let phpPkgs = pkgs.phpPackages.override {php=php}`, this seems to not work anymore since this change (?).
+The only thing I *know* is missing from that composer is to inject unzip into the `$PATH` in that script.
