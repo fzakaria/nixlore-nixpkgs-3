@@ -1,15 +1,32 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rss2email: globally install rss2email
-Date: Wed, 15 Apr 2020 23:40:56 +0000
-Message-ID: <85316.c614332920@nixpkgs.nixlore.dev>
-In-Reply-To: <85316@nixpkgs.nixlore.dev>
-References: <85316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] common-updater-scripts: add mark-broken script
+Date: Wed, 15 Apr 2020 23:43:51 +0000
+Message-ID: <85337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85316#issuecomment-614332920
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85337
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, what I mean is doing `r2e run` won't actually run `rss2email`, because it'd operate as a different user -- so the `r2e` in `$PATH` would have no way to interoperate with the `services.rss2email` module -- contrarily to what I usually see with modules that make available something in `systemPackages`
+###### Motivation for this change
+https://twitter.com/grhmc/status/1250541029180280833
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85337
+base-commit: 1b95c71989bb8b75769d62e067f8d0e3f544adc9
