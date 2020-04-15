@@ -1,26 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpgme: Fix build with python on macOS
-Date: Wed, 15 Apr 2020 12:42:44 +0000
-Message-ID: <85287.rc408811419@nixpkgs.nixlore.dev>
-In-Reply-To: <85287.rc408742204@nixpkgs.nixlore.dev>
-References: <85287@nixpkgs.nixlore.dev> <85287.rc408742204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
+Date: Wed, 15 Apr 2020 12:43:29 +0000
+Message-ID: <85247.c614015612@nixpkgs.nixlore.dev>
+In-Reply-To: <85247@nixpkgs.nixlore.dev>
+References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85287#discussion_r408811419
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#issuecomment-614015612
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -49,6 +49,15 @@ stdenv.mkDerivation rec {
->  
->    postPatch =''
->      substituteInPlace ./configure --replace /usr/bin/file ${file}/bin/file
-> +  ''
-> +  # Apply only on Darwin to save rebuilds on Linux
-> +     + lib.optionalString stdenv.isDarwin ''
-> +    sed -i "s/LD_LIBRARY_PATH/@shlibpath_var@/" lang/python/tests/Makefile.in
-> +    sed -i "s/ac_subst_vars='/ac_subst_vars='shlibpath_var\n/" configure
+> Sometimes people commit patches via the web UI
 
-https://lists.gnupg.org/pipermail/gnupg-devel/2020-April/034591.html
+Those commits will be signed by GitHub, which we can treat as GitHub saying that the owner of the GitHub account made the commit. So we could (and should IMO) definitely check that a commit was signed by the either the person’s own key or by GitHub if there’s a key listed in maintainers.nix for the committer email.
