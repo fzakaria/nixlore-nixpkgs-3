@@ -1,242 +1,61 @@
-From: "Wael M. Nasreddine" <wael@keeptruckin.com>
+From: "Sorixelle" <Sorixelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-lfs: git config and git hook should refer to full path of git-lfs
-Date: Wed, 15 Apr 2020 04:47:42 +0000
-Message-ID: <85264.patch.760d5dcfd861@nixpkgs.nixlore.dev>
-In-Reply-To: <85264@nixpkgs.nixlore.dev>
-References: <85264@nixpkgs.nixlore.dev>
+Subject: elixir's setupHook causes compiler to emit warnings for all code
+Date: Wed, 15 Apr 2020 04:53:36 +0000
+Message-ID: <85265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85264/commits/760d5dcfd861d63ac0e6e0f37b2afc9d49093101
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85265
+X-GitHub-Login: Sorixelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-lfs/default.nix    |   4 +
- ....SelfPath-to-access-the-git-lfs-comm.patch | 201 ++++++++++++++++++
- 2 files changed, 205 insertions(+)
- create mode 100644 pkgs/applications/version-management/git-lfs/refer-to-nixhack.SelfPath-to-access-the-git-lfs-comm.patch
+**Describe the bug**
+The `setupHook` in `elixir` is causing all compilation of Elixir source files to emit warnings for files in Elixir's standard library. This only occurs when the compiler is being run inside of `nix-shell`, and does not occur when `elixir` is installed globally, eg. through `environment.systemPackages` in NixOS.
 
-diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-index eca841350deb..f88f57d98a67 100644
---- a/pkgs/applications/version-management/git-lfs/default.nix
-+++ b/pkgs/applications/version-management/git-lfs/default.nix
-@@ -15,6 +15,10 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
-+   patches = [
-+     ./refer-to-nixhack.SelfPath-to-access-the-git-lfs-comm.patch
-+   ];
-+
-   meta = with stdenv.lib; {
-     description = "Git extension for versioning large files";
-     homepage    = "https://git-lfs.github.com/";
-diff --git a/pkgs/applications/version-management/git-lfs/refer-to-nixhack.SelfPath-to-access-the-git-lfs-comm.patch b/pkgs/applications/version-management/git-lfs/refer-to-nixhack.SelfPath-to-access-the-git-lfs-comm.patch
-new file mode 100644
-index 000000000000..cd8cb4825e56
---- /dev/null
-+++ b/pkgs/applications/version-management/git-lfs/refer-to-nixhack.SelfPath-to-access-the-git-lfs-comm.patch
-@@ -0,0 +1,201 @@
-+From 4e5e54d32cfb0cf8335c28574dff448d0892546c Mon Sep 17 00:00:00 2001
-+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
-+Date: Fri, 4 Oct 2019 21:25:43 -0700
-+Subject: [PATCH] refer to nixhack.SelfPath to access the git lfs command
-+
-+---
-+ commands/command_clone.go          |  3 ++-
-+ commands/command_migrate_import.go |  3 ++-
-+ lfs/attribute.go                   | 41 +++++++++++++++---------------
-+ lfs/hook.go                        | 13 +++++-----
-+ nixhacks/self_path.go              | 17 +++++++++++++
-+ 5 files changed, 49 insertions(+), 28 deletions(-)
-+ create mode 100644 nixhacks/self_path.go
-+
-+diff --git a/commands/command_clone.go b/commands/command_clone.go
-+index a2db0ce9..413a1c1a 100644
-+--- a/commands/command_clone.go
-++++ b/commands/command_clone.go
-+@@ -7,6 +7,7 @@ import (
-+ 	"path/filepath"
-+ 	"strings"
-+ 
-++	"github.com/git-lfs/git-lfs/nixhacks"
-+ 	"github.com/git-lfs/git-lfs/subprocess"
-+ 
-+ 	"github.com/git-lfs/git-lfs/git"
-+@@ -118,7 +119,7 @@ func postCloneSubmodules(args []string) error {
-+ 	// Also good to call a new instance of git-lfs rather than do things
-+ 	// inside this instance, since that way we get a clean env in that subrepo
-+ 	cmd := subprocess.ExecCommand("git", "submodule", "foreach", "--recursive",
-+-		"git lfs pull")
-++		nixhacks.SelfPath+" pull")
-+ 	cmd.Stderr = os.Stderr
-+ 	cmd.Stdin = os.Stdin
-+ 	cmd.Stdout = os.Stdout
-+diff --git a/commands/command_migrate_import.go b/commands/command_migrate_import.go
-+index 4fbeef8e..9d4e2d31 100644
-+--- a/commands/command_migrate_import.go
-++++ b/commands/command_migrate_import.go
-+@@ -15,6 +15,7 @@ import (
-+ 	"github.com/git-lfs/git-lfs/git/gitattr"
-+ 	"github.com/git-lfs/git-lfs/git/githistory"
-+ 	"github.com/git-lfs/git-lfs/lfs"
-++	"github.com/git-lfs/git-lfs/nixhacks"
-+ 	"github.com/git-lfs/git-lfs/tasklog"
-+ 	"github.com/git-lfs/git-lfs/tools"
-+ 	"github.com/git-lfs/gitobj"
-+@@ -108,7 +109,7 @@ func migrateImportCommand(cmd *cobra.Command, args []string) {
-+ 			ExitWithError(errors.Wrap(err, "fatal: unable to write commit"))
-+ 		}
-+ 
-+-		if err := git.UpdateRef(ref, oid, "git lfs migrate import --no-rewrite"); err != nil {
-++		if err := git.UpdateRef(ref, oid, nixhacks.SelfPath+" migrate import --no-rewrite"); err != nil {
-+ 			ExitWithError(errors.Wrap(err, "fatal: unable to update ref"))
-+ 		}
-+ 
-+diff --git a/lfs/attribute.go b/lfs/attribute.go
-+index bbe6f521..76c1cb19 100644
-+--- a/lfs/attribute.go
-++++ b/lfs/attribute.go
-+@@ -5,6 +5,7 @@ import (
-+ 	"strings"
-+ 
-+ 	"github.com/git-lfs/git-lfs/git"
-++	"github.com/git-lfs/git-lfs/nixhacks"
-+ )
-+ 
-+ // Attribute wraps the structure and some operations of Git's conception of an
-+@@ -51,24 +52,24 @@ func filterAttribute() *Attribute {
-+ 	return &Attribute{
-+ 		Section: "filter.lfs",
-+ 		Properties: map[string]string{
-+-			"clean":    "git-lfs clean -- %f",
-+-			"smudge":   "git-lfs smudge -- %f",
-+-			"process":  "git-lfs filter-process",
-++			"clean":    nixhacks.SelfPath + " clean -- %f",
-++			"smudge":   nixhacks.SelfPath + " smudge -- %f",
-++			"process":  nixhacks.SelfPath + " filter-process",
-+ 			"required": "true",
-+ 		},
-+ 		Upgradeables: map[string][]string{
-+ 			"clean": []string{
-+-				"git-lfs clean %f",
-++				nixhacks.SelfPath + " clean %f",
-+ 			},
-+ 			"smudge": []string{
-+-				"git-lfs smudge %f",
-+-				"git-lfs smudge --skip %f",
-+-				"git-lfs smudge --skip -- %f",
-++				nixhacks.SelfPath + " smudge %f",
-++				nixhacks.SelfPath + " smudge --skip %f",
-++				nixhacks.SelfPath + " smudge --skip -- %f",
-+ 			},
-+ 			"process": []string{
-+-				"git-lfs filter",
-+-				"git-lfs filter --skip",
-+-				"git-lfs filter-process --skip",
-++				nixhacks.SelfPath + " filter",
-++				nixhacks.SelfPath + " filter --skip",
-++				nixhacks.SelfPath + " filter-process --skip",
-+ 			},
-+ 		},
-+ 	}
-+@@ -78,24 +79,24 @@ func skipSmudgeFilterAttribute() *Attribute {
-+ 	return &Attribute{
-+ 		Section: "filter.lfs",
-+ 		Properties: map[string]string{
-+-			"clean":    "git-lfs clean -- %f",
-+-			"smudge":   "git-lfs smudge --skip -- %f",
-+-			"process":  "git-lfs filter-process --skip",
-++			"clean":    nixhacks.SelfPath + " clean -- %f",
-++			"smudge":   nixhacks.SelfPath + " smudge --skip -- %f",
-++			"process":  nixhacks.SelfPath + " filter-process --skip",
-+ 			"required": "true",
-+ 		},
-+ 		Upgradeables: map[string][]string{
-+ 			"clean": []string{
-+-				"git-lfs clean -- %f",
-++				nixhacks.SelfPath + " clean -- %f",
-+ 			},
-+ 			"smudge": []string{
-+-				"git-lfs smudge %f",
-+-				"git-lfs smudge --skip %f",
-+-				"git-lfs smudge -- %f",
-++				nixhacks.SelfPath + " smudge %f",
-++				nixhacks.SelfPath + " smudge --skip %f",
-++				nixhacks.SelfPath + " smudge -- %f",
-+ 			},
-+ 			"process": []string{
-+-				"git-lfs filter",
-+-				"git-lfs filter --skip",
-+-				"git-lfs filter-process",
-++				nixhacks.SelfPath + " filter",
-++				nixhacks.SelfPath + " filter --skip",
-++				nixhacks.SelfPath + " filter-process",
-+ 			},
-+ 		},
-+ 	}
-+diff --git a/lfs/hook.go b/lfs/hook.go
-+index 8fd1adac..b7a608de 100644
-+--- a/lfs/hook.go
-++++ b/lfs/hook.go
-+@@ -9,13 +9,14 @@ import (
-+ 	"strings"
-+ 
-+ 	"github.com/git-lfs/git-lfs/config"
-++	"github.com/git-lfs/git-lfs/nixhacks"
-+ 	"github.com/git-lfs/git-lfs/tools"
-+ 	"github.com/rubyist/tracerx"
-+ )
-+ 
-+ var (
-+ 	// The basic hook which just calls 'git lfs TYPE'
-+-	hookBaseContent = "#!/bin/sh\ncommand -v git-lfs >/dev/null 2>&1 || { echo >&2 \"\\nThis repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting .git/hooks/{{Command}}.\\n\"; exit 2; }\ngit lfs {{Command}} \"$@\""
-++	hookBaseContent = "#!/bin/sh\ncommand -v " + nixhacks.SelfPath + " >/dev/null 2>&1 || { echo >&2 \"\\nThis repository is configured for Git LFS but 'git-lfs' was not found on your path. If you no longer wish to use Git LFS, remove this hook by deleting .git/hooks/{{Command}}.\\n\"; exit 2; }\n" + nixhacks.SelfPath + " {{Command}} \"$@\""
-+ )
-+ 
-+ // A Hook represents a githook as described in http://git-scm.com/docs/githooks.
-+@@ -32,11 +33,11 @@ type Hook struct {
-+ func LoadHooks(hookDir string, cfg *config.Configuration) []*Hook {
-+ 	return []*Hook{
-+ 		NewStandardHook("pre-push", hookDir, []string{
-+-			"#!/bin/sh\ngit lfs push --stdin $*",
-+-			"#!/bin/sh\ngit lfs push --stdin \"$@\"",
-+-			"#!/bin/sh\ngit lfs pre-push \"$@\"",
-+-			"#!/bin/sh\ncommand -v git-lfs >/dev/null 2>&1 || { echo >&2 \"\\nThis repository has been set up with Git LFS but Git LFS is not installed.\\n\"; exit 0; }\ngit lfs pre-push \"$@\"",
-+-			"#!/bin/sh\ncommand -v git-lfs >/dev/null 2>&1 || { echo >&2 \"\\nThis repository has been set up with Git LFS but Git LFS is not installed.\\n\"; exit 2; }\ngit lfs pre-push \"$@\"",
-++			"#!/bin/sh\n" + nixhacks.SelfPath + " push --stdin $*",
-++			"#!/bin/sh\n" + nixhacks.SelfPath + " push --stdin \"$@\"",
-++			"#!/bin/sh\n" + nixhacks.SelfPath + " pre-push \"$@\"",
-++			"#!/bin/sh\ncommand -v " + nixhacks.SelfPath + " >/dev/null 2>&1 || { echo >&2 \"\\nThis repository has been set up with Git LFS but Git LFS is not installed.\\n\"; exit 0; }\n" + nixhacks.SelfPath + " pre-push \"$@\"",
-++			"#!/bin/sh\ncommand -v " + nixhacks.SelfPath + " >/dev/null 2>&1 || { echo >&2 \"\\nThis repository has been set up with Git LFS but Git LFS is not installed.\\n\"; exit 2; }\n" + nixhacks.SelfPath + " pre-push \"$@\"",
-+ 		}, cfg),
-+ 		NewStandardHook("post-checkout", hookDir, []string{}, cfg),
-+ 		NewStandardHook("post-commit", hookDir, []string{}, cfg),
-+diff --git a/nixhacks/self_path.go b/nixhacks/self_path.go
-+new file mode 100644
-+index 00000000..c48564e6
-+--- /dev/null
-++++ b/nixhacks/self_path.go
-+@@ -0,0 +1,17 @@
-++package nixhacks
-++
-++import (
-++	"fmt"
-++	"os"
-++)
-++
-++// SelfPath represents the about path to self.
-++var SelfPath string
-++
-++func init() {
-++	var err error
-++	SelfPath, err = os.Executable()
-++	if err != nil {
-++		panic(fmt.Sprintf("error getting the path to the executable: %s", err))
-++	}
-++}
-+-- 
-+2.22.0
-+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Start a shell containing Elixir with `nix-shell -p elixir`
+2. Run `mix new test` to generate a sample Elixir project
+3. cd into the new `test` directory and run `mix compile` to compile the project.
+4. Observe the large amount of warnings emitted, as shown [here](https://pastebin.com/w6gXj3XJ).
+
+**Expected behavior**
+The compiler should not emit the warnings it does, and simply output only the following:
+```
+Compiling 1 file (.ex)
+Generated test app
+```
+
+**Additional context**
+This issue seems to be caused by setting `ERL_LIBS` in Elixir's `setupHook`. Unsetting this environment variable while in the `nix-shell` does cause the compiler warnings to go away. I'm not sure what the purpose of setting this variable is, so I don't know if the solution is as simple as just removing the `setupHook`, or if there's a bit more nuance here.
+
+This issue affects Elixir 1.8 - 1.10. Elixir 1.6 and 1.7 are not affected by this. Elixir 1.8 in particular emits absolute paths beginning with `/build/source`, which looks to me like a remnant of the build environment.
+
+**Notify maintainers**
+@the-kenny @Havvy @couchemar @ankhers @filalex77 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.2, NixOS, 20.09pre219796.f601ab37c2f (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.3`
+ - channels(root): `"home-manager, nixos-20.09pre219796.f601ab37c2f"`
+ - channels(ruby): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - elixir
+  - elixir_1_10
+  - elixir_1_9
+  - elixir_1_8
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85265
