@@ -1,37 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfdg: 3.2_2 -> 3.3
-Date: Wed, 15 Apr 2020 16:52:55 +0000
-Message-ID: <85310.patch.8e00de936643@nixpkgs.nixlore.dev>
-In-Reply-To: <85310@nixpkgs.nixlore.dev>
-References: <85310@nixpkgs.nixlore.dev>
+Subject: mdmonitor failing with no option to configure it
+Date: Wed, 15 Apr 2020 16:56:02 +0000
+Message-ID: <85311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85310/commits/8e00de936643c54c487ee9ab8acbed34c87599d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85311
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/cfdg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+After deploying a recent version of nixpkgs master to a machine I  was alerted by my monitoring that the service `mdmonitor.service` is now failing.
 
-diff --git a/pkgs/tools/graphics/cfdg/default.nix b/pkgs/tools/graphics/cfdg/default.nix
-index 1fd4d3324a0b..8122e5a5ec2d 100644
---- a/pkgs/tools/graphics/cfdg/default.nix
-+++ b/pkgs/tools/graphics/cfdg/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cfdg";
--  version = "3.2_2";
-+  version = "3.3";
-   src = fetchFromGitHub {
-     owner = "MtnViewJohn";
-     repo = "context-free";
-     rev = "Version${version}";
--    sha256 = "14v1gya7h0p9dj16hw87wpmjfddmkz537w3kjvaribgxxp0gzyz5";
-+    sha256 = "13m8npccacmgxbs4il45zw53dskjh53ngv2nxahwqw8shjrws4mh";
-   };
- 
-   buildInputs = [ libpng bison flex ffmpeg icu ];
+The  journal of the failing service:
+```
+Mar 11 01:00:48 bertha systemd[1]: Starting MD array monitor...
+Mar 11 01:00:48 bertha systemd[486]: mdmonitor.service: Executable /usr/lib/mdadm/mdadm_env.sh missing, skipping: No such file or directory
+Mar 11 01:00:48 bertha systemd[1]: Started MD array monitor.
+Mar 11 01:00:48 bertha mdadm[488]: mdadm: No mail address or alert command - not monitoring.
+Mar 11 01:00:48 bertha systemd[1]: mdmonitor.service: Main process exited, code=exited, status=1/FAILURE
+Mar 11 01:00:48 bertha systemd[1]: mdmonitor.service: Failed with result 'exit-code'.
+```
+
+This seems to have been introduced by b9b27912ce1 (cc @abbradar).
+
+It seems like all systems that have an mdraid device will see this error
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. deploy a recent version of NixOS based on nixpkgs master to a machine with a linux raid (mdadm, …)
+2. reboot
+3. `systemctl status mdmonitor.service`
+
+**Expected behavior**
+The service should not be started when it wasn't properly configured.
+
+
+**Notify maintainers**
+
+@Ekleog  (mdraid maintainer)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85311
