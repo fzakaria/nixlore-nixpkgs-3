@@ -1,27 +1,23 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Wed, 15 Apr 2020 20:13:52 +0000
-Message-ID: <84826.c614256974@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom_sta: fix build on 5.6
+Date: Wed, 15 Apr 2020 20:14:39 +0000
+Message-ID: <84736.rc409106907@nixpkgs.nixlore.dev>
+In-Reply-To: <84736.rc409067010@nixpkgs.nixlore.dev>
+References: <84736@nixpkgs.nixlore.dev> <84736.rc409067010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-614256974
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84736#discussion_r409106907
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for bringing this up!
+> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+> @@ -35,6 +35,8 @@ stdenv.mkDerivation {
+>      ./linux-4.12.patch
+>      ./linux-4.15.patch
+>      ./linux-5.1.patch
+> +    # source: https://salsa.debian.org/Herrie82-guest/broadcom-sta/-/commit/247307926e5540ad574a17c062c8da76990d056f
+> +    ./linux-5.6.patch
 
-I have had PRs rejected before because of `buildRustPackage`  (which is the `rust` equivalent of `buildGoModule`)   but `rust` has the added downside there seems to be no good alternative (there isn't a vetted `2nix` tool yet). I would really like an official stance on this as it's hindering packaging of certain applications that I'd love to package but they've been simply blocked by the fact " This uses Fixed output derivations, you can't merge it" or on the other hand "your x2nix tool generates too many nix files, which is slow, you can't merge it"
-
-https://github.com/NixOS/nixpkgs/pull/68702#discussion_r333258482
-
-
-I've also had PRs rejected for doing the opposite (In this case it was a Node project):
-
-https://github.com/NixOS/nixpkgs/pull/49082#issuecomment-433599774
-
-
-So far this split with no clear decision about fixed-output derivations and `2nix` tools is rather frustrating as a contributor
+I had to change the patch to remove the amd64 prefix from the various paths.
