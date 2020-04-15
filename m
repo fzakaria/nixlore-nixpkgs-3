@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xfce: add update script
-Date: Wed, 15 Apr 2020 14:16:30 +0000
-Message-ID: <84292.merged.1586960190@nixpkgs.nixlore.dev>
-In-Reply-To: <84292@nixpkgs.nixlore.dev>
-References: <84292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] higan: 106 -> 110
+Date: Wed, 15 Apr 2020 17:13:07 +0000
+Message-ID: <84456.merged.1586970787@nixpkgs.nixlore.dev>
+In-Reply-To: <84456@nixpkgs.nixlore.dev>
+References: <84456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84292
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84456
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e80fb5a206b862ebec522d772f5c88e6cdb4f81.
+Merged into master as 832dc4a0432bd57e398cfe1c5f148eb8157902f8.
