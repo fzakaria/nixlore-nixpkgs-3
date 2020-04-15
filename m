@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] protobuf: build with cmake instead of autoconf
-Date: Wed, 15 Apr 2020 18:49:01 +0000
-Message-ID: <84824.rc409059588@nixpkgs.nixlore.dev>
-In-Reply-To: <84824.rc409042576@nixpkgs.nixlore.dev>
-References: <84824@nixpkgs.nixlore.dev> <84824.rc409042576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom_sta: fix build on 5.6
+Date: Wed, 15 Apr 2020 18:59:36 +0000
+Message-ID: <84736.c614221308@nixpkgs.nixlore.dev>
+In-Reply-To: <84736@nixpkgs.nixlore.dev>
+References: <84736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84824#discussion_r409059588
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84736#issuecomment-614221308
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/protobuf/generic-v3.nix b/pkgs/development/libraries/protobuf/generic-v3.nix
-> @@ -1,60 +1,68 @@
-> [...]
-> +       ''
-> +     else ''
-> +     cp -a ${gmock.src}/googlemock gmock
-> +     cp -a ${gmock.src}/googletest googletest
-> +     chmod -R a+w gmock
-> +     chmod -R a+w googletest
-> +     ln -s ../googletest gmock/gtest
-> +     '')
-
-(Don't forget to drop `gmock` argument)
+@GrahamcOfBorg build linuxPackages_5_4.broadcom_sta linuxPackages_4_19.broadcom_sta linuxPackages_5_6.broadcom_sta
