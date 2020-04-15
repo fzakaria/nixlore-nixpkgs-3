@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.janeStreet:_0.12_=E2=86=92_0.13?=
-Date: Wed, 15 Apr 2020 09:33:12 +0000
-Message-ID: <85137.rc408708439@nixpkgs.nixlore.dev>
-In-Reply-To: <85137.patch.846752496eb8@nixpkgs.nixlore.dev>
-References: <85137@nixpkgs.nixlore.dev> <85137.patch.846752496eb8@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 09:41:06 +0000
+Message-ID: <85137.rc408713253@nixpkgs.nixlore.dev>
+In-Reply-To: <85137.rc408708439@nixpkgs.nixlore.dev>
+References: <85137@nixpkgs.nixlore.dev> <85137.rc408708439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#discussion_r408708439
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#discussion_r408713253
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchFromGitHub {
 
-janestreet now also has dune release tarballs, i. e. `https://github.com/janestreet/${pname}/releases/download/v${version}/${pname}-v${version}.tbz`, maybe its worth it to use them via `fetchurl`?
+Who will update all the hashes?
