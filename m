@@ -1,12 +1,12 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.tag-expressions: init at 1.1.0
-Date: Wed, 15 Apr 2020 18:27:21 +0000
-Message-ID: <85322.patch.d4dae8287296@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.radish-bdd: init at 0.13.2
+Date: Wed, 15 Apr 2020 18:27:22 +0000
+Message-ID: <85322.patch.a1556613bc97@nixpkgs.nixlore.dev>
 In-Reply-To: <85322@nixpkgs.nixlore.dev>
 References: <85322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85322/commits/d4dae82872962daa917b6ad865218d9bff7f31eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85322/commits/a1556613bc979a3009c9e5eb3b9fed93f50cc8d8
 X-GitHub-Login: Charg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Chris <grkcharge@gmail.com>
 ---
- .../tag-expressions/default.nix               | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/tag-expressions/default.nix
+ .../python-modules/radish-bdd/default.nix     | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/radish-bdd/default.nix
 
-diff --git a/pkgs/development/python-modules/tag-expressions/default.nix b/pkgs/development/python-modules/tag-expressions/default.nix
+diff --git a/pkgs/development/python-modules/radish-bdd/default.nix b/pkgs/development/python-modules/radish-bdd/default.nix
 new file mode 100644
-index 000000000000..7082ca54154b
+index 000000000000..b2d22346dd74
 --- /dev/null
-+++ b/pkgs/development/python-modules/tag-expressions/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/radish-bdd/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, click
++, colorful
++, docopt
++, fetchFromGitHub
++, freezegun
++, humanize
++, lark-parser
++, parse-type
++, pysingleton
 +, pytestCheckHook
++, pyyaml
++, tag-expressions
++, lxml
++, pytest-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tag-expressions";
-+  version = "1.1.0";
++  pname = "radish-bdd";
++  version = "0.13.2";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1c0a49c3c0357976822b03c43db8d4a1c5548e16fb07ac939c10bbd5183f529d";
++  # Pypi package does not have necessary test fixtures.
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = "radish";
++    rev = "v${version}";
++    sha256 = "1k7l0j8w221pa6k990x4rfm7km4asx5zy4zpzvh029lb9nw2pp8b";
 +  };
 +
-+  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [
++    lark-parser
++    click
++    colorful
++    tag-expressions
++    parse-type
++    humanize
++    pyyaml
++    docopt
++    pysingleton
++  ];
++
++  checkInputs = [ freezegun lxml pytestCheckHook pytest-mock ];
++  disabledTests = [ "test_main_cli_calls" ];
 +
 +  meta = with lib; {
-+    description = "Package to parse logical tag expressions";
-+    homepage = "http://github.com/timofurrer/tag-expressions";
-+    license = licenses.gpl3Plus;
++    description = "Behaviour-Driven-Development tool for python";
++    homepage = "http://radish-bdd.io";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ kalbasit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9bf847e2ed37..0d21ccf249ed 100644
+index 0d21ccf249ed..50222d095fba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1639,6 +1639,8 @@ in {
-     hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
-   };
+@@ -1500,6 +1500,8 @@ in {
  
-+  tag-expressions = callPackage ../development/python-modules/tag-expressions { };
+   pyvoro = callPackage ../development/python-modules/pyvoro { };
+ 
++  radish-bdd = callPackage ../development/python-modules/radish-bdd { };
 +
-   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
+   relatorio = callPackage ../development/python-modules/relatorio { };
  
-   tesserocr = callPackage ../development/python-modules/tesserocr { };
+   reproject = callPackage ../development/python-modules/reproject { };
