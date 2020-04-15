@@ -1,19 +1,17 @@
-From: "mpfaff" <mpfaff@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flutter: init 1.12.13+hotfix.8
-Date: Wed, 15 Apr 2020 14:40:27 +0000
-Message-ID: <76420.c614080361@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 17:07:11 +0000
+Message-ID: <76420.c614162857@nixpkgs.nixlore.dev>
 In-Reply-To: <76420@nixpkgs.nixlore.dev>
 References: <76420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-614080361
-X-GitHub-Login: mpfaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76420#issuecomment-614162857
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh
-error: Package ‘flutter-beta-1.15.17’ in /nix/store/wjgdngf3sykb16kgj57iggrinlfcghgz-nixpkgs-20.09pre221549.7e07846d99b/nixpkgs/pkgs/development/compilers/flutter/flutter.nix:113 is not supported on ‘x86_64-darwin’, refusing to evaluate.
-```
+@tgunnoe can you show me the content of ../nixpkgs directory ? It looks like it might be the issue. Otherwise, you can take a look at my example repo here: https://github.com/babariviere/flutter-nix-hello-world. It has a working default.nix/shell.nix file.
 
-Are there any plans to support macOS?
+@mpfaff I could do it, but I have no Mac to test it. If you can help me with testing, I will gladly do it.
