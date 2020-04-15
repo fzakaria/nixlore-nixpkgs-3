@@ -1,19 +1,17 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "thequux" <thequux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Wed, 15 Apr 2020 08:34:49 +0000
-Message-ID: <85247.c613900095@nixpkgs.nixlore.dev>
-In-Reply-To: <85247@nixpkgs.nixlore.dev>
-References: <85247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cmake paths patch 1/? (boost, aws-sdk-cpp)
+Date: Wed, 15 Apr 2020 08:43:59 +0000
+Message-ID: <85254.c613904638@nixpkgs.nixlore.dev>
+In-Reply-To: <85254@nixpkgs.nixlore.dev>
+References: <85254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#issuecomment-613900095
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85254#issuecomment-613904638
+X-GitHub-Login: thequux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a policy on GPG keys? For example requiring maintainers to use that key to sing commit once in the maintainer-list.nix?
+I submitted a slightly improved version of the patch in awslabs/aws-sdk-cpp#1365 ; the differences between this patch and that one are irrelevant for Nix's purposes (specifically, the upstream patch will generate valid pkg-config files even if the install dirs aren't absolute).
 
-Signatures on commits in combination with fingerprints in the maintainer list allows us to tell whether a commit was made by a specific author in the maintainers list. But that's in itself is more of a means than an end.
-
-A policy that requires signatures in any way is bound to add hurdles to maintainership. If we want to move any further in that direction, we should have a clear picture of the intended goals, and how the introduced policies support those. (All of that is probably also far out of scope of this poor PR ;)
+I get the impression that the AWS SDK hasn't been focusing much on pull requests recently, as upstream hasn't touched any PRs since 6 Jan, so it may be best to use an in-tree patch until they get through their backlog.
