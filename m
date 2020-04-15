@@ -1,12 +1,12 @@
 From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] protobuf: build with cmake instead of autoconf
-Date: Wed, 15 Apr 2020 18:19:23 +0000
-Message-ID: <84824.rc409042188@nixpkgs.nixlore.dev>
-In-Reply-To: <84824.rc409034737@nixpkgs.nixlore.dev>
-References: <84824@nixpkgs.nixlore.dev> <84824.rc409034737@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 18:19:43 +0000
+Message-ID: <84824.rc409042382@nixpkgs.nixlore.dev>
+In-Reply-To: <84824.rc409038384@nixpkgs.nixlore.dev>
+References: <84824@nixpkgs.nixlore.dev> <84824.rc409038384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84824#discussion_r409042188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84824#discussion_r409042382
 X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++install(DIRECTORY ${CMAKE_INSTALL_CMAKEDIR}/
 > +   DESTINATION "${CMAKE_INSTALL_CMAKEDIR}"
 
-Is it preferred to do it through flags instead of patching the (very odd and unfortunate) CMake call?
+(see query above)
