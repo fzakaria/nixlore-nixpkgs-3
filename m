@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.21.0 -> 1.21.1
-Date: Wed, 15 Apr 2020 01:46:15 +0000
-Message-ID: <85258.c613767773@nixpkgs.nixlore.dev>
-In-Reply-To: <85258@nixpkgs.nixlore.dev>
-References: <85258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: add direnv as service dependency
+Date: Wed, 15 Apr 2020 01:46:29 +0000
+Message-ID: <85144.c613767828@nixpkgs.nixlore.dev>
+In-Reply-To: <85144@nixpkgs.nixlore.dev>
+References: <85144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85258#issuecomment-613767773
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85144#issuecomment-613767828
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test netdata
+with home-manager, you can do:
+```
+  programs.direnv.enable = true;
+  services.lorri.enable = true;
+```
+
+and you get the desired effect
