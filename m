@@ -1,31 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-mac-integration: 2.0.8 -> 2.1.3
-Date: Wed, 15 Apr 2020 19:05:12 +0000
-Message-ID: <85210.r394055383@nixpkgs.nixlore.dev>
-In-Reply-To: <85210@nixpkgs.nixlore.dev>
-References: <85210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
+Date: Wed, 15 Apr 2020 19:10:48 +0000
+Message-ID: <85103.c614226948@nixpkgs.nixlore.dev>
+In-Reply-To: <85103@nixpkgs.nixlore.dev>
+References: <85103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85210#pullrequestreview-394055383
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#issuecomment-614226948
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Haven't looked at it in detail but PYTHONPATH should be avoided.
+> 
+> I suppose you suggest we should use `NIX_PYTHONPATH`? It should be fairly easy to switch to it. I just never really got to the bottom of this ever since I started exploring Nixpkgs' Python wrapping system...
 
-Tested by running dia.
+As far as I know, the reasons to avoid `PYTHONPATH` are
 
-nixpkgs-review on x86_64-darwin
-```
-3 package marked as broken and skipped:
-gimpPlugins.ufraw ufraw zathura
+- Its not versioned. A python3 package may shell out to a python2 interpreter, which will break if the python3 package has a python3 `PYTHONPATH` in its env.
+- IIRC its way slower than symlinking all packages together
 
-3 package failed to build:
-gimp gimpPlugins.gmic haskellPackages.gtk-mac-integration
-
-25 package built:
-cherrytree compcert coq_8_5 coq_8_6 coq_8_7 coq_8_8 coq_8_9 darktable dia framac gtk-mac-integration gtk-mac-integration-gtk2 libbap opa prooftree proverif python27Packages.bap python27Packages.gwyddion python27Packages.pygtksourceview python37Packages.bap python38Packages.bap satysfi unison usync why3
-```
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Both issues remain with `NIX_PYTHONPATH`.
