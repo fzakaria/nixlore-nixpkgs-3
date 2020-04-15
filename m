@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.03] Revert "nixos/acme: Fix allowKeysForGroup not applying immediately"
-Date: Wed, 15 Apr 2020 21:47:45 +0000
-Message-ID: <85333.rc409153748@nixpkgs.nixlore.dev>
-In-Reply-To: <85333.patch.c51c67714089@nixpkgs.nixlore.dev>
-References: <85333@nixpkgs.nixlore.dev> <85333.patch.c51c67714089@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 21:52:32 +0000
+Message-ID: <85333.rc409155949@nixpkgs.nixlore.dev>
+In-Reply-To: <85333.rc409153748@nixpkgs.nixlore.dev>
+References: <85333@nixpkgs.nixlore.dev> <85333.rc409153748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85333#discussion_r409153748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85333#discussion_r409155949
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -                    RemainAfterExit = true;
 > +                    SuccessExitStatus = [ "0" "1" ];
 
-What's this for?
+Maybe an artifact of reverting. The `SuccessExitStatus` thing was removed in 1e3607d331a650e958b48e0c6a9231e68dd023f8
