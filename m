@@ -1,50 +1,69 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/41] xfce.exo: add support for gtk2, besides gtk3
-Date: Wed, 15 Apr 2020 18:02:33 +0000
-Message-ID: <85318.patch.11188c1746f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/41] xfce.xfce4-mailwatch-plugin: remove broken status
+Date: Wed, 15 Apr 2020 18:02:34 +0000
+Message-ID: <85318.patch.21fb9c538e13@nixpkgs.nixlore.dev>
 In-Reply-To: <85318@nixpkgs.nixlore.dev>
 References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/11188c1746f41efe06fee5bc53f656020345f6e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/21fb9c538e1344f221fa2275280f456f83646811
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/core/exo/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ .../panel-plugins/xfce4-mailwatch-plugin.nix  | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/exo/default.nix b/pkgs/desktops/xfce/core/exo/default.nix
-index 6566d77ebbec..ee58c76ea02b 100644
---- a/pkgs/desktops/xfce/core/exo/default.nix
-+++ b/pkgs/desktops/xfce/core/exo/default.nix
-@@ -1,4 +1,4 @@
--{ mkXfceDerivation, docbook_xsl, glib, libxslt, perlPackages, gtk3
-+{ mkXfceDerivation, docbook_xsl, glib, libxslt, perlPackages, gtk2, gtk3
- , libxfce4ui, libxfce4util }:
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin.nix
+index b63224f87086..3d60d8b18f9a 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-mailwatch-plugin.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, intltool, libxfce4util, xfce4-panel, libxfce4ui,
+-  xfconf, gtk2, exo, gnutls, libgcrypt, xfce }:
++  gtk2, exo, gnutls, libgcrypt, xfce }:
  
- mkXfceDerivation {
-@@ -8,8 +8,19 @@ mkXfceDerivation {
+ let
+   category = "panel-plugins";
+@@ -14,10 +14,21 @@ stdenv.mkDerivation rec {
+     sha256 = "1bfw3smwivr9mzdyq768biqrl4aq94zqi3xjzq6kqnd8561cqjk2";
+   };
  
-   sha256 = "1db7w6jk3i501x4qw0hs0ydrm1fjdkxmahzbv5iag859wnnlg0pd";
- 
--  nativeBuildInputs = [ libxslt perlPackages.URI docbook_xsl ];
--  buildInputs = [ gtk3 glib libxfce4ui libxfce4util ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ intltool libxfce4util libxfce4ui xfce4-panel
+-    xfconf gtk2 exo gnutls libgcrypt ];
+-  
 +  nativeBuildInputs = [
-+    libxslt
-+    perlPackages.URI
-+    docbook_xsl
++    intltool
++    pkgconfig
 +  ];
 +
 +  buildInputs = [
-+    gtk2 # some xfce plugins still uses gtk2
-+    gtk3
-+    glib
-+    libxfce4ui
 +    libxfce4util
++    libxfce4ui
++    xfce4-panel
++    gtk2
++    exo # needs exo with gtk2 support
++    gnutls
++    libgcrypt
 +  ];
++
+   passthru.updateScript = xfce.updateScript {
+     inherit pname version;
+     attrPath = "xfce.${pname}";
+@@ -25,10 +36,10 @@ stdenv.mkDerivation rec {
+   };
  
-   # Workaround https://bugzilla.xfce.org/show_bug.cgi?id=15825
-   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+   meta = with stdenv.lib; {
+-    homepage = "https://goodies.xfce.org/projects/panel-plugins/${pname}";
+-    description = "Mailwatch plugin for Xfce panel";
++    homepage = "https://docs.xfce.org/panel-plugins/xfce4-mailwatch-plugin";
++    description = "Mail watcher plugin for Xfce panel";
++    license = licenses.gpl2;
+     platforms = platforms.linux;
+     maintainers = [ ];
+-    broken = true;
+   };
+ }
