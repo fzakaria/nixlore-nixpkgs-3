@@ -1,15 +1,17 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add terminus_font to installation isos' console.packages
-Date: Wed, 15 Apr 2020 12:26:45 +0000
-Message-ID: <84476.c614007161@nixpkgs.nixlore.dev>
-In-Reply-To: <84476@nixpkgs.nixlore.dev>
-References: <84476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xfce: add update script
+Date: Wed, 15 Apr 2020 12:49:17 +0000
+Message-ID: <84292.c614018853@nixpkgs.nixlore.dev>
+In-Reply-To: <84292@nixpkgs.nixlore.dev>
+References: <84292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84476#issuecomment-614007161
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84292#issuecomment-614018853
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the names of the Terminus fonts are described in `$(nix-build '<nixpkgs>' kbd)/share/consolefonts/README.Lat2-Terminus16`
+> Everything seems fine to me. But I'm not sure about adding `updateScript` to `all-packages.nix` only because it feels a bit "forcing" to me. I feel like a separate PR would be a better place for that.
+
+This PR is not adding `updateScript` to `all-packages.nix` anymore. Another PR may follow up to do that.
