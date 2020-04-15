@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
-Date: Wed, 15 Apr 2020 12:52:03 +0000
-Message-ID: <85247.c614020359@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 12:54:50 +0000
+Message-ID: <85247.c614021887@nixpkgs.nixlore.dev>
 In-Reply-To: <85247@nixpkgs.nixlore.dev>
 References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#issuecomment-614020359
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#issuecomment-614021887
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @alyssais I think it is useful to verify that the commit adding a specific key to the maintainer list is signed by exactly that key, as a proof of ownership. That is why I wrote that it must be signed by exactly that key. Does that make sense, or do you think we don't need that proof of ownership? I check on our end and the user's end, ensuring the user still has control of it.
-
-Yes, this makes total sense. I was talking more generally. For most other commits, a GitHub signature should also be accepted.
+Definitely. I'm definitely not wanting to set policy here for anything except for the commit adding a key to the maintainer file :) I added a issue to ofborg, maybe we could move further discussion of signing outside of this scope there? https://github.com/NixOS/ofborg/issues/461 (or post an alterantive issue -- I don't want to shave the gpg yaks on this issue, on things outside of the scope of this issue :') )
