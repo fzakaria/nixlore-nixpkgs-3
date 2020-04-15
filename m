@@ -1,17 +1,19 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] containerd: fix --version output
-Date: Wed, 15 Apr 2020 06:25:16 +0000
-Message-ID: <85269.c613841806@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 06:26:15 +0000
+Message-ID: <85269.r393486269@nixpkgs.nixlore.dev>
 In-Reply-To: <85269@nixpkgs.nixlore.dev>
 References: <85269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269#issuecomment-613841806
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85269#pullrequestreview-393486269
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, PR updated and I verified the version flag indeed works as I'd expect still.
+Approved.
 
-It's now a much simpler and less weird change. I think this should be quite straightforward to merge :)
+LGTM :tiger:
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
