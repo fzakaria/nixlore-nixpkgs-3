@@ -1,34 +1,35 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elmPackages: Refactor `lib` and expression for related packages
-Date: Wed, 15 Apr 2020 19:40:34 +0000
-Message-ID: <85324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elmPackages: Refactor lib and builds of packages
+Date: Wed, 15 Apr 2020 19:40:35 +0000
+Message-ID: <85324.patch.b9e9effb442f@nixpkgs.nixlore.dev>
+In-Reply-To: <85324@nixpkgs.nixlore.dev>
+References: <85324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85324/commits/b9e9effb442f5a937804399f803157498bcabf55
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactoring `elmPackages.lib` and related packages:
-
-- `elmPackages.coverage` - now reuses new lib function to patch npm instalation of elm
-- `elmPacages.create-elm-app` - same as above + there is a fix for bug where elm-create-app tries to download elm binary when certain command is run (which fails due to read only FS)
-
-**I recomend looking at [new file](https://github.com/NixOS/nixpkgs/blob/858dd35deadbecc8e1713d5fe2ac9c92ed6fbbf1/pkgs/development/compilers/elm/default.nix#L74-L117) for review (diff is a bit hard to read)**
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85324
-base-commit: 64cf1e79dd77378046bf802e84c432ccf205a62f
+ pkgs/development/compilers/elm/default.nix    |   58 +-
+ .../elm/packages/generate-node-packages.sh    |    2 +-
+ .../compilers/elm/packages/lib.nix            |   43 +
+ .../elm/packages/node-composition.nix         |    2 +-
+ .../compilers/elm/packages/node-packages.nix  | 5050 ++++++++---------
+ .../compilers/elm/packages/patch-binwrap.nix  |   30 -
+ 6 files changed, 2444 insertions(+), 2741 deletions(-)
+ create mode 100644 pkgs/development/compilers/elm/packages/lib.nix
+ delete mode 100644 pkgs/development/compilers/elm/packages/patch-binwrap.nix
+
+[nixlore: this patch is 568775 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
+diff --git a/pkgs/development/compilers/elm/packages/generate-node-packages.sh b/pkgs/development/compilers/elm/packages/generate-node-packages.sh
+diff --git a/pkgs/development/compilers/elm/packages/lib.nix b/pkgs/development/compilers/elm/packages/lib.nix
+diff --git a/pkgs/development/compilers/elm/packages/node-composition.nix b/pkgs/development/compilers/elm/packages/node-composition.nix
+diff --git a/pkgs/development/compilers/elm/packages/node-packages.nix b/pkgs/development/compilers/elm/packages/node-packages.nix
+diff --git a/pkgs/development/compilers/elm/packages/patch-binwrap.nix b/pkgs/development/compilers/elm/packages/patch-binwrap.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b9e9effb442f5a937804399f803157498bcabf55.patch
