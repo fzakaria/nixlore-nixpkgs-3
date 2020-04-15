@@ -1,42 +1,30 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] systemd: 245 -> 245.3
-Date: Wed, 15 Apr 2020 21:55:15 +0000
-Message-ID: <85334.patch.b0b7f673dcf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] systemd: remove myself as maintainer
+Date: Wed, 15 Apr 2020 21:55:16 +0000
+Message-ID: <85334.patch.c18ceab1068e@nixpkgs.nixlore.dev>
 In-Reply-To: <85334@nixpkgs.nixlore.dev>
 References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334/commits/b0b7f673dcf2098779ca4369496add67626a5ecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334/commits/c18ceab1068e4ecaa986f6a9ad89b8c3560a58c2
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/systemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 6e427cfc6a0b..72c27a1f9f6e 100644
+index 72c27a1f9f6e..1f69757b8287 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -31,7 +31,7 @@ let gnupg-minimal = gnupg.override {
-   bzip2 = null;
- };
- in stdenv.mkDerivation {
--  version = "245";
-+  version = "245.3";
-   pname = "systemd";
- 
-   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
-@@ -39,8 +39,8 @@ in stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd-stable";
--    rev = "ea500ac513cf51bcb79a5666f1519499d029428f";
--    sha256 = "10jjj3maqhi6qschw9c45phjg9azpp84wlfackcqc20vj5dqm5sq";
-+    rev = "0f5047b7d393cfba37f91e25cae559a0bc910582";
-+    sha256 = "0wyh14gbvvpgdmk1mjgpxr9i4pv1i9n7pnwpa0gvjh6hq948fyn2";
+@@ -294,6 +294,6 @@ in stdenv.mkDerivation {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
+     priority = 10;
+-    maintainers = with maintainers; [ andir eelco flokli mic92 ];
++    maintainers = with maintainers; [ andir eelco flokli ];
    };
- 
-   patches = [
+ }
