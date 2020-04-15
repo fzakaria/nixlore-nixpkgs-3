@@ -1,17 +1,27 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
-Date: Wed, 15 Apr 2020 09:31:10 +0000
-Message-ID: <85229.c613928888@nixpkgs.nixlore.dev>
-In-Reply-To: <85229@nixpkgs.nixlore.dev>
-References: <85229@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.janeStreet:_0.12_=E2=86=92_0.13?=
+Date: Wed, 15 Apr 2020 09:33:12 +0000
+Message-ID: <85137.rc408708439@nixpkgs.nixlore.dev>
+In-Reply-To: <85137.patch.846752496eb8@nixpkgs.nixlore.dev>
+References: <85137@nixpkgs.nixlore.dev> <85137.patch.846752496eb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#issuecomment-613928888
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85137#discussion_r408708439
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it might be preferable (even though ugly) to symlink the inherited themes into the output.
+> diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage_0_13.nix b/pkgs/development/ocaml-modules/janestreet/janePackage_0_13.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +{ pname, version ? defaultVersion, hash, ...}@args:
+> +
+> +buildDunePackage (args // {
+> +  inherit version;
+> +
+> +  minimumOCamlVersion = "4.08";
+> +
+> +  src = fetchFromGitHub {
 
-Won't this result in collisions if the parent theme is installed separately? (That might be fine, they're the same content after all).
+janestreet now also has dune release tarballs, i. e. `https://github.com/janestreet/${pname}/releases/download/v${version}/${pname}-v${version}.tbz`, maybe its worth it to use them via `fetchurl`?
