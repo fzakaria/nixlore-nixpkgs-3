@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Allow the update script to target non-latest versions
-Date: Wed, 15 Apr 2020 12:00:20 +0000
-Message-ID: <85278.merged.1586952020@nixpkgs.nixlore.dev>
-In-Reply-To: <85278@nixpkgs.nixlore.dev>
-References: <85278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.flannel: port to python, unbreak
+Date: Wed, 15 Apr 2020 12:02:04 +0000
+Message-ID: <85252.rc408788687@nixpkgs.nixlore.dev>
+In-Reply-To: <85252.patch.28ef43824bfb@nixpkgs.nixlore.dev>
+References: <85252@nixpkgs.nixlore.dev> <85252.patch.28ef43824bfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85278
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85252#discussion_r408788687
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 924e5cdc556fe94103920a7d8fb8c7d1597e9391.
+> diff --git a/nixos/tests/flannel.nix b/nixos/tests/flannel.nix
+> @@ -32,25 +36,22 @@ import ./make-test.nix ({ pkgs, ...} : {
+> [...]
+> +    node2.wait_for_unit("flannel.service")
+> 
+> -    my $ip1 = $node1->succeed("ip -4 addr show flannel.1 | grep -oP '(?<=inet).*(?=/)'");
+> -    my $ip2 = $node2->succeed("ip -4 addr show flannel.1 | grep -oP '(?<=inet).*(?=/)'");
+> +    node1.wait_until_succeeds("ip l show dev flannel0")
+> +    ip1 = node1.succeed("ip -4 addr show flannel0 | grep -oP '(?<=inet).*(?=/)'")
+> +    node2.wait_until_succeeds("ip l show dev flannel0")
+> +    ip2 = node2.succeed("ip -4 addr show flannel0 | grep -oP '(?<=inet).*(?=/)'")
+
+up until here both machines do not communicate with each other yet, right? But the code is 100% the same if i didn't misread anything. Can you deduplicate the code?
