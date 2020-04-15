@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] protobuf: build with cmake instead of autoconf
-Date: Wed, 15 Apr 2020 18:48:11 +0000
-Message-ID: <84824.rc409059108@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 18:49:01 +0000
+Message-ID: <84824.rc409059588@nixpkgs.nixlore.dev>
 In-Reply-To: <84824.rc409042576@nixpkgs.nixlore.dev>
 References: <84824@nixpkgs.nixlore.dev> <84824.rc409042576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84824#discussion_r409059108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84824#discussion_r409059588
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     ln -s ../googletest gmock/gtest
 > +     '')
 
-Let's try that. Also remove the darwin hack below, we'll figure something out if it's still needed.
+(Don't forget to drop `gmock` argument)
