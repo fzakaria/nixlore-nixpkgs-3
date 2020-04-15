@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mblaze: install msuck and mblow
-Date: Wed, 15 Apr 2020 12:09:34 +0000
-Message-ID: <85296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mblaze: install msuck and mblow
+Date: Wed, 15 Apr 2020 12:09:35 +0000
+Message-ID: <85296.patch.8163fe24999b@nixpkgs.nixlore.dev>
+In-Reply-To: <85296@nixpkgs.nixlore.dev>
+References: <85296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85296/commits/8163fe24999bf3067da2fcba33ae3a0d4642fbf3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +19,37 @@ all and figure out what dependencies they would need.
 It would have been a shame to add a mandatory dependency on Ruby (and
 all that entails) to a package that otherwise has basically no
 dependencies, so I've made the Ruby dependency optional.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85296
-base-commit: 924e5cdc556fe94103920a7d8fb8c7d1597e9391
+ .../networking/mailreaders/mblaze/default.nix             | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mblaze/default.nix b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+index 82550cf43ccf..fc9001e59e32 100644
+--- a/pkgs/applications/networking/mailreaders/mblaze/default.nix
++++ b/pkgs/applications/networking/mailreaders/mblaze/default.nix
+@@ -1,10 +1,10 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, libiconv }:
++{ stdenv, lib, fetchFromGitHub, fetchpatch, libiconv, ruby ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mblaze";
+   version = "0.5.1";
+ 
+-  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
++  buildInputs = [ ruby ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   src = fetchFromGitHub {
+     owner = "chneukirchen";
+@@ -24,9 +24,11 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     install -Dm644 -t $out/share/zsh/site-functions contrib/_mblaze
++  '' + lib.optionalString (ruby != null) ''
++    install -Dt $out/bin contrib/msuck contrib/mblow
+   '';
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = "https://github.com/chneukirchen/mblaze";
+     description = "Unix utilities to deal with Maildir";
+     license = licenses.cc0;
