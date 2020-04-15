@@ -1,44 +1,46 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromedriver: 80.0.3987.16 -> 81.0.4044.69
-Date: Wed, 15 Apr 2020 14:11:43 +0000
-Message-ID: <85302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromedriver: 80.0.3987.16 -> 81.0.4044.69
+Date: Wed, 15 Apr 2020 14:11:44 +0000
+Message-ID: <85302.patch.dd3cc04adfb2@nixpkgs.nixlore.dev>
+In-Reply-To: <85302@nixpkgs.nixlore.dev>
+References: <85302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85302/commits/dd3cc04adfb2bdd5d44289a99143e9328dd0836f
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bring in sync with chromium version, so that chromedriver and chromium can be used together. See https://chromedriver.chromium.org/downloads/version-selection
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+ pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  1 package marked as broken and skipped:
-- self
-
-  3 package built:
-- chromedriver
-  - selendroid
-  - selenium-server-standalone
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/85302
-base-commit: f6a53ee71fbfcce3d44adf508bc2579da64e907e
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 3a0e598ca473..29ed96b778ad 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -6,12 +6,12 @@ let
+   allSpecs = {
+     x86_64-linux = {
+       system = "linux64";
+-      sha256 = "0cx6x5akmawyzm5dmd3xvj9a2vg4dnai1qs1v9p4acw9hai559c8";
++      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
+     };
+ 
+     x86_64-darwin = {
+       system = "mac64";
+-      sha256 = "1nh7h2wpljpblwqr0km7nzg3ky5xw6cxqmgdmgvw6qia8bryw1lj";
++      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
+     };
+   };
+ 
+@@ -28,7 +28,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "chromedriver";
+-  version = "80.0.3987.16";
++  version = "81.0.4044.69";
+ 
+   src = fetchurl {
+     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
