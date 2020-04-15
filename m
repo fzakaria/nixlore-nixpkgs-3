@@ -1,34 +1,35 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/41] xfce.xfburn: 0.6.1 -> 0.6.2
-Date: Wed, 15 Apr 2020 18:02:06 +0000
-Message-ID: <85318.patch.404d9c52fe96@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/41] xfce.xfce4-battery-plugin: 1.1.2 -> 1.1.3
+Date: Wed, 15 Apr 2020 18:02:07 +0000
+Message-ID: <85318.patch.d2d14fa1c621@nixpkgs.nixlore.dev>
 In-Reply-To: <85318@nixpkgs.nixlore.dev>
 References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/404d9c52fe9672748de3314a98c6323d6085d00e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/d2d14fa1c621384dcd4d993603622810b68dee39
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/applications/xfburn/default.nix | 4 ++--
+ .../xfce/panel-plugins/xfce4-battery-plugin/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfburn/default.nix b/pkgs/desktops/xfce/applications/xfburn/default.nix
-index 08f2bd511a87..8aff25df4943 100644
---- a/pkgs/desktops/xfce/applications/xfburn/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfburn/default.nix
-@@ -3,9 +3,9 @@
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+index 0120cea0886f..0d047447e0c2 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-battery-plugin/default.nix
+@@ -3,10 +3,10 @@
  mkXfceDerivation {
-   category = "apps";
-   pname = "xfburn";
--  version = "0.6.1";
-+  version = "0.6.2";
+   category = "panel-plugins";
+   pname = "xfce4-battery-plugin";
+-  version = "1.1.2";
++  version = "1.1.3";
+   rev-prefix = "";
+   odd-unstable = false;
+-  sha256 = "0329miiclc8da6j0sz495p99hyrf9fjhvpmdl0556fphybz5agc0";
++  sha256 = "0ligdiasrfc3170kd7sif2ml6lvlpp11lbxz3xdvklqkv7p3323y";
  
--  sha256 = "0a1ly79x7j5pgr3vbsabb4i0jd5rryaigj9z8iqzr8p9miypx20v";
-+  sha256 = "02axhsbbsvd31jb0xs1d2qxr614qb29pajv0sm2p1n1c2cv2fjh1";
+   buildInputs = [ gtk3 libxfce4ui libxfce4util xfce4-panel xfconf ];
  
-   nativeBuildInputs = [ libxslt docbook_xsl ];
-   buildInputs = [ exo gtk3 libburn libisofs libxfce4ui ];
