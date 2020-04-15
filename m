@@ -1,34 +1,49 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/41] xfce.xfce4-power-manager: 1.6.5 -> 1.6.6
-Date: Wed, 15 Apr 2020 18:02:19 +0000
-Message-ID: <85318.patch.f0a62cee130c@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] xfce.xfce4-pulseaudio-plugin: 0.4.2 -> 0.4.3
+Date: Wed, 15 Apr 2020 18:02:20 +0000
+Message-ID: <85318.patch.869ad7c10027@nixpkgs.nixlore.dev>
 In-Reply-To: <85318@nixpkgs.nixlore.dev>
 References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/f0a62cee130c29196d2f8356b658335245a98cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/869ad7c10027a7f3d9b49dfa5c563e31f75db88d
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/core/xfce4-power-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix  | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
-index fb3f05b36646..9f9a552b8cc6 100644
---- a/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-power-manager/default.nix
-@@ -4,9 +4,9 @@
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+index 64916f92a6ff..10850974bb7d 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
+@@ -2,6 +2,7 @@
+ , automakeAddFlags
+ , dbus-glib
+ , dbus
++, exo
+ , gtk3
+ , libpulseaudio
+ , libnotify
+@@ -16,8 +17,8 @@
  mkXfceDerivation {
-   category = "xfce";
-   pname = "xfce4-power-manager";
--  version = "1.6.5";
-+  version = "1.6.6";
+   category = "panel-plugins";
+   pname = "xfce4-pulseaudio-plugin";
+-  version = "0.4.2";
+-  sha256 = "1s996mcniskq42vv7cb9i165pmrfp9c95p5f9rx14hqq8in9mvc5";
++  version = "0.4.3";
++  sha256 = "1rfw2w8gl95iawiy57qlvz958dqjc8bmxnc3dma4rqzm6g46jkgq";
  
--  sha256 = "0zazm2cgkz5xj7rvy9gbh4kaay2anfcmawg4gj38pnq3a8zcwwd5";
-+  sha256 = "0lyp3dp4ijbpf21vanrvgm6rmfp8v0zyqxibdj5gxnadmvcq38iy";
+   nativeBuildInputs = [
+     automakeAddFlags
+@@ -30,6 +31,7 @@ mkXfceDerivation {
+   '';
  
-   nativeBuildInputs = [ automakeAddFlags exo ];
-   buildInputs = [ gtk3 libnotify libxfce4ui libxfce4util upower xfconf ];
+   buildInputs = [
++    exo
+     glib
+     gtk3
+     keybinder3
