@@ -1,52 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/41] xfce.xfce4-icon-theme: update gtk dependency and add license
-Date: Wed, 15 Apr 2020 18:02:37 +0000
-Message-ID: <85318.patch.c5d8f23febe2@nixpkgs.nixlore.dev>
-In-Reply-To: <85318@nixpkgs.nixlore.dev>
-References: <85318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php.extensions.sqlsrv: 5.8.0 -> 5.8.1
+Date: Wed, 15 Apr 2020 18:10:40 +0000
+Message-ID: <85319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/c5d8f23febe2578df9f43e29af3bb9a17b3fd414
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85319
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/art/xfce4-icon-theme.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Motivation for this change
+https://github.com/microsoft/msphpsql/releases/tag/v5.8.1
 
-diff --git a/pkgs/desktops/xfce/art/xfce4-icon-theme.nix b/pkgs/desktops/xfce/art/xfce4-icon-theme.nix
-index 089b7cc27f87..e614bb1db921 100644
---- a/pkgs/desktops/xfce/art/xfce4-icon-theme.nix
-+++ b/pkgs/desktops/xfce/art/xfce4-icon-theme.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, gtk2, xfce }:
-+{ stdenv, fetchurl, pkgconfig, intltool, gtk3, xfce }:
- 
- let
-   category = "art";
-@@ -13,9 +13,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1yk6rx3zr9grm4jwpjvqdkl13pisy7qn1wm5cqzmd2kbsn96cy6l";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ intltool gtk2 ];
--  
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+    gtk3
-+  ];
-+
-   passthru.updateScript = xfce.updateScript {
-     inherit pname version;
-     attrPath = "xfce.${pname}";
-@@ -25,6 +28,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = "https://www.xfce.org/";
-     description = "Icons for Xfce";
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.eelco ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85319
+base-commit: e5c8002bd118fb6cd77bd7ec03d943be9f0030d3
