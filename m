@@ -1,37 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smarty3: 3.1.34 -> 3.1.35
-Date: Wed, 15 Apr 2020 08:58:22 +0000
-Message-ID: <85283.patch.33da4f717450@nixpkgs.nixlore.dev>
-In-Reply-To: <85283@nixpkgs.nixlore.dev>
-References: <85283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers: document new maintainers and team changes
+Date: Wed, 15 Apr 2020 09:01:44 +0000
+Message-ID: <85247.c613913805@nixpkgs.nixlore.dev>
+In-Reply-To: <85247@nixpkgs.nixlore.dev>
+References: <85247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85283/commits/33da4f717450585f866173ea02ac7d4c56257e8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85247#issuecomment-613913805
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/smarty3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Signatures on commits in combination with fingerprints in the maintainer list allows us to tell whether a commit was made by a specific author in the maintainers list. But that's in itself is more of a means than an end.
 
-diff --git a/pkgs/development/libraries/smarty3/default.nix b/pkgs/development/libraries/smarty3/default.nix
-index 1f16e0f4af48..3b6eaf7007c7 100644
---- a/pkgs/development/libraries/smarty3/default.nix
-+++ b/pkgs/development/libraries/smarty3/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchFromGitHub, ... }: stdenv.mkDerivation rec {
-   pname = "smarty3";
--  version = "3.1.34";
-+  version = "3.1.35";
- 
-   src = fetchFromGitHub {
-     owner = "smarty-php";
-     repo = "smarty";
-     rev = "v${version}";
--    sha256 = "0a44p71aqyifm7qkp892aczb0bn6a9fv4657dsscxszvdm25a92x";
-+    sha256 = "05prjhlsmjmbjpks3bsx4ifz5izshsabys20c56jgibgnjsflm6k";
-   };
- 
-   installPhase = ''
+That's what I was asking. If maintainers have a gpg key their commits should be signed with that key and checked, IMO. Otherwise I don't see the point of adding the keys. It would be a cool addition to ofBorg.
+
+> A policy that requires signatures in any way is bound to add hurdles to maintainership. If we want to move any further in that direction, we should have a clear picture of the intended goals, and how the introduced policies support those. (All of that is probably also far out of scope of this poor PR ;)
+
+I was honestly asking, not proposing anything. I agree something like that should ge through an RFC, at least.
