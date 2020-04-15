@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gp2c: 0.0.11pl2 -> 0.0.11pl3
-Date: Wed, 15 Apr 2020 03:45:47 +0000
-Message-ID: <84603.merged.1586922347@nixpkgs.nixlore.dev>
-In-Reply-To: <84603@nixpkgs.nixlore.dev>
-References: <84603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.9.3 -> 1.9.4
+Date: Wed, 15 Apr 2020 03:57:01 +0000
+Message-ID: <84587.merged.1586923021@nixpkgs.nixlore.dev>
+In-Reply-To: <84587@nixpkgs.nixlore.dev>
+References: <84587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84587
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9910e46d8e3bfdd123c1541af97b9ae96f6c0b73.
+Merged into master as e2d4435bb9c125d1019c8d124792ce9912ea8e60.
