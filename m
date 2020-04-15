@@ -1,27 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpgme: Fix build with python on macOS
-Date: Wed, 15 Apr 2020 14:30:23 +0000
-Message-ID: <85287.rc408887474@nixpkgs.nixlore.dev>
-In-Reply-To: <85287.rc408846573@nixpkgs.nixlore.dev>
-References: <85287@nixpkgs.nixlore.dev> <85287.rc408846573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.25.1 -> 2.25.3 [security]
+Date: Wed, 15 Apr 2020 14:37:53 +0000
+Message-ID: <85277.c614078857@nixpkgs.nixlore.dev>
+In-Reply-To: <85277@nixpkgs.nixlore.dev>
+References: <85277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85287#discussion_r408887474
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85277#issuecomment-614078857
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-> @@ -33,7 +34,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # https://lists.gnupg.org/pipermail/gnupg-devel/2020-April/034591.html
-> +    (fetchpatch {
-> +      name = "0001-Fix-python-tests-on-non-Linux.patch";
-> +      url = "https://lists.gnupg.org/pipermail/gnupg-devel/attachments/20200415/f7be62d1/attachment.obj";
-> +      sha256 = "00d4sxq63601lzdp2ha1i8fvybh7dzih4531jh8bx07fab3sw65g";
-> +    })
-> +    # Disable python tests on Darwin as they use gpg (see configureFlags below)
-> +  ] ++ lib.optional stdenv.isDarwin ./disable-python-tests.patch;
-
-It works.
+someone please also add the security label and/or add (security) to the PR title
