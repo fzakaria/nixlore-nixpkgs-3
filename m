@@ -1,15 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode, vscodium: 1.44.0 -> 1.44.1
-Date: Wed, 15 Apr 2020 15:36:47 +0000
-Message-ID: <85249.c614113493@nixpkgs.nixlore.dev>
-In-Reply-To: <85249@nixpkgs.nixlore.dev>
-References: <85249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-wrapper: remove dead npapi plugin code
+Date: Wed, 15 Apr 2020 15:39:59 +0000
+Message-ID: <85307.c614115399@nixpkgs.nixlore.dev>
+In-Reply-To: <85307@nixpkgs.nixlore.dev>
+References: <85307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85249#issuecomment-614113493
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85307#issuecomment-614115399
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please merge as I don't have write access
+Most of the plugins in `pkgs/applications/networking/browsers/mozilla-plugins/` can probably be removed as well. Not sure if something else is still using them though.
