@@ -1,32 +1,35 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php.extensions.sqlsrv: 5.8.0 -> 5.8.1
-Date: Wed, 15 Apr 2020 18:10:40 +0000
-Message-ID: <85319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php.extensions.sqlsrv: 5.8.0 -> 5.8.1
+Date: Wed, 15 Apr 2020 18:10:41 +0000
+Message-ID: <85319.patch.4e55ea04e8d8@nixpkgs.nixlore.dev>
+In-Reply-To: <85319@nixpkgs.nixlore.dev>
+References: <85319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85319/commits/4e55ea04e8d86c62f5b8d94916a9a3ad5b371bac
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/microsoft/msphpsql/releases/tag/v5.8.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85319
-base-commit: e5c8002bd118fb6cd77bd7ec03d943be9f0030d3
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 43c4e5fc90d9..1b6d3dcc6d95 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -691,10 +691,10 @@ in
+     };
+ 
+     sqlsrv = buildPecl {
+-      version = "5.8.0";
++      version = "5.8.1";
+       pname = "sqlsrv";
+ 
+-      sha256 = "1kv4krk1w4hri99b0sdgwgy9c4y0yh217wx2y3irhkfi46kdrjnw";
++      sha256 = "0c9a6ghch2537vi0274vx0mn6nb1xg2qv7nprnf3xdfqi5ww1i9r";
+ 
+       buildInputs = [ pkgs.unixODBC ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [ pkgs.libiconv ];
+ 
