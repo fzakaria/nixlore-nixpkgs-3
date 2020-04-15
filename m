@@ -1,34 +1,31 @@
-From: "Stig Otnes Kolstad" <stigok@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] improve error message
-Date: Wed, 15 Apr 2020 10:16:53 +0000
-Message-ID: <85285.patch.c9e1548f3db8@nixpkgs.nixlore.dev>
-In-Reply-To: <85285@nixpkgs.nixlore.dev>
-References: <85285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meshcommander: init at 0.8.0-e
+Date: Wed, 15 Apr 2020 10:17:55 +0000
+Message-ID: <85286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85285/commits/c9e1548f3db8dc063858ffe35cafe5ccc6a3fced
-X-GitHub-Login: stigok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85286
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/lib/types.nix b/lib/types.nix
-index a6e66c392a05..675e353ea04f 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -222,7 +222,10 @@ rec {
- 
-     # Deprecated; should not be used because it quietly concatenates
-     # strings, which is usually not what you want.
--    string = warn "types.string is deprecated because it quietly concatenates strings. You probably want types.str instead."
-+    string = warn ''
-+        types.string is deprecated because it quietly concatenates strings.
-+        See https://nixos.org/nixos/manual/#sec-option-types for alternatives.
-+      ''
-       (separatedString "");
- 
-     attrs = mkOptionType {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85286
+base-commit: 2ee93d61ad2220199e8116526d485a8e23e9aee5
