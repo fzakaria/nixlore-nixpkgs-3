@@ -1,19 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Wed, 15 Apr 2020 23:04:28 +0000
-Message-ID: <85334.r394193658@nixpkgs.nixlore.dev>
-In-Reply-To: <85334@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: mark broken packages for 20.03
+Date: Wed, 15 Apr 2020 23:06:11 +0000
+Message-ID: <85331.c614323152@nixpkgs.nixlore.dev>
+In-Reply-To: <85331@nixpkgs.nixlore.dev>
+References: <85331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#pullrequestreview-394193658
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85331#issuecomment-614323152
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think there's 2 more:
+```
+2 package failed to build:
+python37Packages.imgaug python38Packages.nixpkgs
 
-Did some testing in the past days based on these changes. So far no regression that I could find. :+1:
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+1 package built:
+python37Packages.nixpkgs
+```
