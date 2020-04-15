@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: re-enable tests
-Date: Wed, 15 Apr 2020 03:40:55 +0000
-Message-ID: <85020.c613797907@nixpkgs.nixlore.dev>
-In-Reply-To: <85020@nixpkgs.nixlore.dev>
-References: <85020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtap: 1.12.0 -> 1.14.0
+Date: Wed, 15 Apr 2020 03:42:38 +0000
+Message-ID: <84607.merged.1586922158@nixpkgs.nixlore.dev>
+In-Reply-To: <84607@nixpkgs.nixlore.dev>
+References: <84607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85020#issuecomment-613797907
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84607
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't actually do anything. If you try to build it locally, you will see that the tests aren't running.
-
-You need to set `-DBUILD_TESTING=ON` and `-DWITH_CUNIT=ON` for it to run. You will then see the tests run although they do not pass.
+Merged into master as 0ee3bf460e524f359f5fa43efeacb89e1840b818.
