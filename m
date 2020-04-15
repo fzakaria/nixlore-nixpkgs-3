@@ -1,19 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.0.17 -> 1.0.18
-Date: Wed, 15 Apr 2020 23:02:01 +0000
-Message-ID: <85326.r394192694@nixpkgs.nixlore.dev>
-In-Reply-To: <85326@nixpkgs.nixlore.dev>
-References: <85326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Wed, 15 Apr 2020 23:04:28 +0000
+Message-ID: <85334.r394193658@nixpkgs.nixlore.dev>
+In-Reply-To: <85334@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85326#pullrequestreview-394192694
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#pullrequestreview-394193658
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Ran nix-review and checked quickly that I can annotate a pdf and save it.
+Did some testing in the past days based on these changes. So far no regression that I could find. :+1:
 
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+Reviewed-by: andir <andir@users.noreply.github.com>
