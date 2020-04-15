@@ -1,33 +1,52 @@
-From: "jamesottaway" <jamesottaway@users.noreply.github.com>
+From: "James Ottaway" <james.ottaway@stacktracehq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: 2.25.1 -> 2.26.1
-Date: Wed, 15 Apr 2020 04:24:47 +0000
-Message-ID: <85263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: 2.25.1 -> 2.26.1
+Date: Wed, 15 Apr 2020 04:24:48 +0000
+Message-ID: <85263.patch.fbd29dcbe7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <85263@nixpkgs.nixlore.dev>
+References: <85263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85263/commits/fbd29dcbe7ec7dc0e77082fc1c649189c1f3b2e6
 X-GitHub-Login: jamesottaway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This version addresses CVE-2020-5260.
 
-v2.26.1 addresses CVE-2020-5260 as detailed here: https://lore.kernel.org/lkml/xmqqy2qy7xn8.fsf@gitster.c.googlers.com/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See https://lore.kernel.org/lkml/xmqqy2qy7xn8.fsf@gitster.c.googlers.com/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85263
-base-commit: 3d8e43691731037672c36129cbecb2fe43ffad7e
+ .../version-management/git-and-tools/git/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 6169c2d0296b..ef6ebbe6813b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -21,7 +21,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.25.1";
++  version = "2.26.1";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+ 
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "09lzwa183nblr6l8ib35g2xrjf9wm9yhk3szfvyzkwivdv69c9r2";
++    sha256 = "0s03ix9j1h0yychkh1l1cgpr1l9lwzn3rprl08rk8ii5ix02i0l8";
+   };
+ 
+   outputs = [ "out" ];
+@@ -189,7 +189,7 @@ stdenv.mkDerivation {
+       ln -s $out/libexec/git-core/git-http-backend $out/bin/git-http-backend
+     '' + stdenv.lib.optionalString perlSupport ''
+       # wrap perl commands
+-      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc" $out/bin/git-credential-netrc \
++      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/bin/git-credential-netrc \
+                   --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
+       wrapProgram $out/libexec/git-core/git-cvsimport \
+                   --set GITPERLLIB "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
