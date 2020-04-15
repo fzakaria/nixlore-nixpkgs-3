@@ -1,39 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] AgdaStdlib: 1.1 -> 1.3
-Date: Wed, 15 Apr 2020 13:39:35 +0000
-Message-ID: <85300.patch.c87f1961fdae@nixpkgs.nixlore.dev>
-In-Reply-To: <85300@nixpkgs.nixlore.dev>
-References: <85300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spago: 0.14.0 -> 0.15.1
+Date: Wed, 15 Apr 2020 13:42:49 +0000
+Message-ID: <85301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85300/commits/c87f1961fdaec3eec375f8fff9a5d814c3306045
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85301
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/agda/agda-stdlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/agda/agda-stdlib/default.nix b/pkgs/development/libraries/agda/agda-stdlib/default.nix
-index 6056173c311c..49abb814c6c5 100644
---- a/pkgs/development/libraries/agda/agda-stdlib/default.nix
-+++ b/pkgs/development/libraries/agda/agda-stdlib/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, agda, fetchFromGitHub, ghcWithPackages }:
- 
- agda.mkDerivation (self: rec {
--  version = "1.1";
-+  version = "1.3";
-   name = "agda-stdlib-${version}";
- 
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
-     rev = "v${version}";
--    sha256 = "190bxsy92ffmvwpmyyg3lxs91vyss2z25rqz1w79gkj56484cy64";
-+    sha256 = "18kl20z3bjfgx5m3nvrdj5776qmpi7jl2p12pqybsls2lf86m0d5";
-   };
- 
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
+Update `spago` to the latest release: https://github.com/purescript/spago/releases/tag/0.15.1
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85301
+base-commit: 5ba7a1e2c19dde82450b632a650eaa0dab4a131e
