@@ -1,17 +1,17 @@
-From: "thequux" <thequux@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cmake paths patch 1/? (boost, aws-sdk-cpp)
-Date: Wed, 15 Apr 2020 08:43:59 +0000
-Message-ID: <85254.c613904638@nixpkgs.nixlore.dev>
-In-Reply-To: <85254@nixpkgs.nixlore.dev>
-References: <85254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin: 10.5.3 -> 10.5.4, add link to nixos test
+Date: Wed, 15 Apr 2020 08:49:50 +0000
+Message-ID: <85140.c613907562@nixpkgs.nixlore.dev>
+In-Reply-To: <85140@nixpkgs.nixlore.dev>
+References: <85140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85254#issuecomment-613904638
-X-GitHub-Login: thequux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85140#issuecomment-613907562
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I submitted a slightly improved version of the patch in awslabs/aws-sdk-cpp#1365 ; the differences between this patch and that one are irrelevant for Nix's purposes (specifically, the upstream patch will generate valid pkg-config files even if the install dirs aren't absolute).
+So I just upgraded my server to use jellyfin 10.5.4, and it failed to start the service because of the "CinemaMode" plugin that I carried all the way from the migration from Emby. A simple solution is to move / remove the file `/var/lib/jellyfin/Emby.Server.CinemaMode.dll`. I don't know if we should do something packaging-wise, since these kinds of plugins come from Emby, and are [not supported](https://github.com/jellyfin/jellyfin/issues/480).
 
-I get the impression that the AWS SDK hasn't been focusing much on pull requests recently, as upstream hasn't touched any PRs since 6 Jan, so it may be best to use an in-tree patch until they get through their backlog.
+I could make a PR on the [migration guide](https://jellyfin.org/docs/general/administration/migrate-from-emby.html) to hint people that they should remove these plugins.
