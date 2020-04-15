@@ -1,21 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] [RFC] Declarative wrappers
-Date: Wed, 15 Apr 2020 18:41:09 +0000
-Message-ID: <85103.c614210933@nixpkgs.nixlore.dev>
-In-Reply-To: <85103@nixpkgs.nixlore.dev>
-References: <85103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/acme: Fix ordering of certificate requests (#81482)
+Date: Wed, 15 Apr 2020 18:53:40 +0000
+Message-ID: <85223.c614218208@nixpkgs.nixlore.dev>
+In-Reply-To: <85223@nixpkgs.nixlore.dev>
+References: <85223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85103#issuecomment-614210933
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85223#issuecomment-614218208
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, in many cases the generic builders need to be modified, not the packages that use them.
+> @m1cr0man that also doesn't seem to be true. It seems to be there. Though ACME support for apache httpd wasn't there yet in 19.09 so perhaps you're referring to the old situation before this was merged?
 
-Correct. I hoped someone will notice that. I just didn't want to trigger a rebuild for the whole `python3.pkgs` set. This is true for the QT modules as well.
-
-> Haven't looked at it in detail but PYTHONPATH should be avoided.
-
-I suppose you suggest we should use `NIX_PYTHONPATH`? It should be fairly easy to switch to it. I just never really got to the bottom of this ever since I started exploring Nixpkgs' Python wrapping system...
+Ah, looking at this now I believe it's not showing up on my system because I'm not using `enableACME` with my vhosts (doing it manually because I have a wildcard certificate). Never mind me so! :sweat_smile:
