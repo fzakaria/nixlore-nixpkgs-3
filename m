@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: mark broken packages for 20.03
-Date: Wed, 15 Apr 2020 22:37:51 +0000
-Message-ID: <85331.rc409174678@nixpkgs.nixlore.dev>
-In-Reply-To: <85331.patch.48c5aaa2fcde@nixpkgs.nixlore.dev>
-References: <85331@nixpkgs.nixlore.dev> <85331.patch.48c5aaa2fcde@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 22:38:30 +0000
+Message-ID: <85331.rc409174951@nixpkgs.nixlore.dev>
+In-Reply-To: <85331.rc409174678@nixpkgs.nixlore.dev>
+References: <85331@nixpkgs.nixlore.dev> <85331.rc409174678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85331#discussion_r409174678
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85331#discussion_r409174951
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          darwin.apple_sdk.frameworks.Security;
 > +      broken = true;
 
-```suggestion
-```
+we'll just pretend that didn't happen :dancers:
