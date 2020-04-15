@@ -1,17 +1,17 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add peertube
-Date: Wed, 15 Apr 2020 08:42:37 +0000
-Message-ID: <84189.c613903918@nixpkgs.nixlore.dev>
-In-Reply-To: <84189@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecryptfs: enable building without python2 support
+Date: Wed, 15 Apr 2020 08:51:10 +0000
+Message-ID: <84515.c613908198@nixpkgs.nixlore.dev>
+In-Reply-To: <84515@nixpkgs.nixlore.dev>
+References: <84515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-613903918
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84515#issuecomment-613908198
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this file could happen to get upgraded independently of peertube, which could break it without us noticing.
+There's also a nixos test: https://github.com/NixOS/nixpkgs/blob/8d6555d423c1407130bc81b8789c632f231c6dd0/nixos/tests/ecryptfs.nix
 
-However, I *think* I can do something to avoid having this yarn-packages.nix in the repository thanks for moretea’s work in yarn2nix : the nix file is generated almost deterministically from the content of the lock file, we would just have to turn this "almost" into a "completely" via a (possibly big but harmless for the issue you point) patch
+I think it was successful. Here's the HTML test results: [ecryptfs-nixos-test-result.zip](https://github.com/NixOS/nixpkgs/files/4480052/ecryptfs-nixos-test-result.zip)
