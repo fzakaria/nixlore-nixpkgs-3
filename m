@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "johnae" <johnae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.8.10 -> 12.10.6
-Date: Wed, 15 Apr 2020 19:31:05 +0000
-Message-ID: <85293.c614237161@nixpkgs.nixlore.dev>
-In-Reply-To: <85293@nixpkgs.nixlore.dev>
-References: <85293@nixpkgs.nixlore.dev>
+Subject: Re: gpg fails to use yubikey
+Date: Wed, 15 Apr 2020 19:35:36 +0000
+Message-ID: <85127.c614239299@nixpkgs.nixlore.dev>
+In-Reply-To: <85127@nixpkgs.nixlore.dev>
+References: <85127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85293#issuecomment-614237161
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-614239299
+X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy can we bump to 12.8.9 for now?
-
-Looks like 12.9.x requires a bit more work.
+Broke my setup as well. I don't use pcscd. With pcscd I could get gnupg working again (but in an annoying way because it has never worked well and is also pointless as it doesn't provide any value). The suggested fix by @srhb is working for me.
