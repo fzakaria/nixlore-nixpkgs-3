@@ -1,12 +1,12 @@
 From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.pysingleton: init at 0.2.1
-Date: Wed, 15 Apr 2020 18:27:20 +0000
-Message-ID: <85322.patch.86f9646cb8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.tag-expressions: init at 1.1.0
+Date: Wed, 15 Apr 2020 18:27:21 +0000
+Message-ID: <85322.patch.d4dae8287296@nixpkgs.nixlore.dev>
 In-Reply-To: <85322@nixpkgs.nixlore.dev>
 References: <85322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85322/commits/86f9646cb8acb54588f0fc3c1858ad5cdf8b03cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85322/commits/d4dae82872962daa917b6ad865218d9bff7f31eb
 X-GitHub-Login: Charg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Co-Authored-By: Chris <grkcharge@gmail.com>
 ---
- .../python-modules/pysingleton/default.nix    | 26 +++++++++++++++++++
+ .../tag-expressions/default.nix               | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysingleton/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tag-expressions/default.nix
 
-diff --git a/pkgs/development/python-modules/pysingleton/default.nix b/pkgs/development/python-modules/pysingleton/default.nix
+diff --git a/pkgs/development/python-modules/tag-expressions/default.nix b/pkgs/development/python-modules/tag-expressions/default.nix
 new file mode 100644
-index 000000000000..22e4ade4a882
+index 000000000000..7082ca54154b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysingleton/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/tag-expressions/default.nix
+@@ -0,0 +1,24 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pysingleton";
-+  version = "0.2.1";
++  pname = "tag-expressions";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5776e7a4ba0bab26709da604f4e648c5814385fef34010723db3da0d41b0dbcc";
++    sha256 = "1c0a49c3c0357976822b03c43db8d4a1c5548e16fb07ac939c10bbd5183f529d";
 +  };
 +
-+  pythonImportsCheck = [ "singleton" ];
-+
-+  # No tests in the Pypi package.
-+  doCheck = false;
++  checkInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    description = "Provides a decorator to create thread-safe singleton classes";
-+    homepage = "https://github.com/timofurrer/pysingleton";
-+    license = licenses.mit;
++    description = "Package to parse logical tag expressions";
++    homepage = "http://github.com/timofurrer/tag-expressions";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ kalbasit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24240d3a9041..9bf847e2ed37 100644
+index 9bf847e2ed37..0d21ccf249ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2536,6 +2536,8 @@ in {
+@@ -1639,6 +1639,8 @@ in {
+     hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
+   };
  
-   PyLD = callPackage ../development/python-modules/PyLD { };
- 
-+  pysingleton = callPackage ../development/python-modules/pysingleton { };
++  tag-expressions = callPackage ../development/python-modules/tag-expressions { };
 +
-   python-jose = callPackage ../development/python-modules/python-jose {};
+   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
  
-   python-json-logger = callPackage ../development/python-modules/python-json-logger { };
+   tesserocr = callPackage ../development/python-modules/tesserocr { };
