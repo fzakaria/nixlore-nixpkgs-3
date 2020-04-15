@@ -1,27 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
-Date: Wed, 15 Apr 2020 19:17:23 +0000
-Message-ID: <83888.rc409076149@nixpkgs.nixlore.dev>
-In-Reply-To: <83888.rc401176871@nixpkgs.nixlore.dev>
-References: <83888@nixpkgs.nixlore.dev> <83888.rc401176871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifiStable: 5.12.35 -> 5.12.66
+Date: Wed, 15 Apr 2020 19:25:42 +0000
+Message-ID: <83872.r394069492@nixpkgs.nixlore.dev>
+In-Reply-To: <83872@nixpkgs.nixlore.dev>
+References: <83872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#discussion_r409076149
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83872#pullrequestreview-394069492
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/alternatives/blas/default.nix b/pkgs/build-support/alternatives/blas/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +  done
-> +
-> +  install -D "$libblas" $out/lib/libblas${canonicalExtension}
-> +
-> +  if command -v patchelf > /dev/null; then
-> +    patchelf --set-soname libblas${canonicalExtension} $out/lib/libblas${canonicalExtension}
-> +    patchelf --set-rpath "$(patchelf --print-rpath $out/lib/libblas${canonicalExtension}):${lib.getLib blasProvider}/lib" $out/lib/libblas${canonicalExtension}
-> +  elif command -v install_name_tool > /dev/null; then
+Approved.
 
-Detecting the operating system by whether or not a tool is in `PATH` doesn't seem right to me. It should probably be conditional on the actual file type / `hostPlatform` instead.
+works fine. thanks and sorry for the delay 😄
+
+Reviewed-by: elseym <elseym@users.noreply.github.com>
