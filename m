@@ -1,49 +1,35 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/41] xfce.xfce4-pulseaudio-plugin: 0.4.2 -> 0.4.3
-Date: Wed, 15 Apr 2020 18:02:20 +0000
-Message-ID: <85318.patch.869ad7c10027@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/41] xfce.xfce4-screenshooter: 1.9.5 -> 1.9.7
+Date: Wed, 15 Apr 2020 18:02:21 +0000
+Message-ID: <85318.patch.39343ed9bc9c@nixpkgs.nixlore.dev>
 In-Reply-To: <85318@nixpkgs.nixlore.dev>
 References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/869ad7c10027a7f3d9b49dfa5c563e31f75db88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/39343ed9bc9c8ee231975eb7417638ee832acdf7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix  | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../xfce/applications/xfce4-screenshooter/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-index 64916f92a6ff..10850974bb7d 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-@@ -2,6 +2,7 @@
- , automakeAddFlags
- , dbus-glib
- , dbus
-+, exo
- , gtk3
- , libpulseaudio
- , libnotify
-@@ -16,8 +17,8 @@
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+index 1db6fb016a15..8c0fa3e3edb6 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+@@ -3,10 +3,10 @@
  mkXfceDerivation {
-   category = "panel-plugins";
-   pname = "xfce4-pulseaudio-plugin";
--  version = "0.4.2";
--  sha256 = "1s996mcniskq42vv7cb9i165pmrfp9c95p5f9rx14hqq8in9mvc5";
-+  version = "0.4.3";
-+  sha256 = "1rfw2w8gl95iawiy57qlvz958dqjc8bmxnc3dma4rqzm6g46jkgq";
+   category = "apps";
+   pname = "xfce4-screenshooter";
+-  version = "1.9.5";
++  version = "1.9.7";
+   odd-unstable = false;
  
-   nativeBuildInputs = [
-     automakeAddFlags
-@@ -30,6 +31,7 @@ mkXfceDerivation {
-   '';
+-  sha256 = "1h14sywvk9l06p3z1cpb79911j8w2wqbk03ldknjkia2rfymjk06";
++  sha256 = "14vbd7iigaw57hl47rnixk873c20q5clqynzkm9zzpqc568dxixd";
  
-   buildInputs = [
-+    exo
-     glib
-     gtk3
-     keybinder3
+   buildInputs = [ exo gtk3 libsoup libxfce4ui libxfce4util xfce4-panel glib-networking ];
+ 
