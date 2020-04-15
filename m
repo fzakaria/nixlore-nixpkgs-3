@@ -1,27 +1,15 @@
 From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] line-awesome: init at 1.3.0
-Date: Wed, 15 Apr 2020 10:47:12 +0000
-Message-ID: <83537.rc408750280@nixpkgs.nixlore.dev>
-In-Reply-To: <83537.rc403471387@nixpkgs.nixlore.dev>
-References: <83537@nixpkgs.nixlore.dev> <83537.rc403471387@nixpkgs.nixlore.dev>
+Date: Wed, 15 Apr 2020 10:55:50 +0000
+Message-ID: <83537.c613968731@nixpkgs.nixlore.dev>
+In-Reply-To: <83537@nixpkgs.nixlore.dev>
+References: <83537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#discussion_r408750280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83537#issuecomment-613968731
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/line-awesome/default.nix b/pkgs/data/fonts/line-awesome/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  url = "https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/${version}/line-awesome-${version}.zip";
-> +
-> +  hash = "sha256:0shxzjpxvicl5l39iqa89r7qry0kxwin3fkya5cgx484h6g300bi";
-> +
-> +  postFetch = ''
-> +    mkdir -p $out/share/fonts
-> +    unzip -j $downloadedFile ${version}/fonts/\*.ttf -d $out/share/fonts/truetype
-
-Done, now it uses mkDerivation.
+And now it's fixed-output. It should be, right? The manual seems pretty clear: https://nixos.org/nix/manual/#sec-advanced-attributes, but fixed-output derivations seem to be their own can of worms https://github.com/NixOS/nix/issues/2270.
