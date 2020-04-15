@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: add full iconset
-Date: Wed, 15 Apr 2020 12:34:26 +0000
-Message-ID: <82903.merged.1586954066@nixpkgs.nixlore.dev>
-In-Reply-To: <82903@nixpkgs.nixlore.dev>
-References: <82903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pdftools.pdfposter init at 0.7.post1
+Date: Wed, 15 Apr 2020 20:35:09 +0000
+Message-ID: <82926.c614266355@nixpkgs.nixlore.dev>
+In-Reply-To: <82926@nixpkgs.nixlore.dev>
+References: <82926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82903
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926#issuecomment-614266355
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5765e6710843f27befd518c7f153f50ac3ba511.
+@FRidh @jonringer could you please have a look?
