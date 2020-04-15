@@ -1,76 +1,34 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/41] xfce.xfce4-notes-plugin: 1.7.7 -> 1.8.1
-Date: Wed, 15 Apr 2020 18:02:17 +0000
-Message-ID: <85318.patch.7d840844189f@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/41] xfce.xfce4-panel: 4.14.0 -> 4.14.3
+Date: Wed, 15 Apr 2020 18:02:18 +0000
+Message-ID: <85318.patch.bed7bb913bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <85318@nixpkgs.nixlore.dev>
 References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/7d840844189fdadaad2afc0eec99b49e0e04df17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318/commits/bed7bb913bb8458d7346e7f10bc5284622383ba7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xfce/panel-plugins/xfce4-notes-plugin.nix | 29 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 8 deletions(-)
+ pkgs/desktops/xfce/core/xfce4-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin.nix
-index 1b7e66936fab..d6910d367a63 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-notes-plugin.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, intltool, libxfce4util, xfce4-panel, libxfce4ui, xfconf, gtk2, libunique, xfce }:
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, intltool, libxfce4util, xfce4-panel, libxfce4ui, xfconf, gtk2, libunique, xfce }:
+diff --git a/pkgs/desktops/xfce/core/xfce4-panel/default.nix b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+index f4d86247c6cd..ffd42e4a2c5b 100644
+--- a/pkgs/desktops/xfce/core/xfce4-panel/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-panel/default.nix
+@@ -3,9 +3,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-panel";
+-  version = "4.14.0";
++  version = "4.14.3";
  
- let
-   category = "panel-plugins";
-@@ -6,16 +6,29 @@ in
+-  sha256 = "1v3f2xjz9gwa8maqqvv9w2dh1cgy03v89a9ny7nrv0cjsxwwrr15";
++  sha256 = "0h8cqs2bghmyp0jihjm2wc7j14k271j178vllin271xrl7kzmvzv";
  
- stdenv.mkDerivation rec {
-   pname  = "xfce4-notes-plugin";
--  version = "1.7.7";
-+  version = "1.8.1";
- 
-   src = fetchurl {
-     url = "mirror://xfce/src/${category}/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
--    sha256 = "05sjbwgch1j93m3r23ksbjnpfk11sf7xjmbb9pm5vl3snc2s3fm7";
-+    sha256 = "1cjlvvcsigyh40xa26b2vc5zylgss0nlaw72sablzhii2kkw7907";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ intltool libxfce4util libxfce4ui xfce4-panel xfconf gtk2 libunique ];
--  
-+  nativeBuildInputs = [
-+    pkgconfig
-+    intltool
-+  ];
-+
-+  buildInputs = [
-+    libxfce4util
-+    libxfce4ui
-+    xfce4-panel
-+    xfconf
-+    gtk2
-+    libunique
-+  ];
-+
-+  hardeningDisable = [ "format" ];
-+
-   passthru.updateScript = xfce.updateScript {
-     inherit pname version;
-     attrPath = "xfce.${pname}";
-@@ -23,10 +36,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
--    homepage = "https://goodies.xfce.org/projects/panel-plugins/${pname}";
-+    homepage = "https://docs.xfce.org/panel-plugins/xfce4-notes-plugin";
-     description = "Sticky notes plugin for Xfce panel";
-+    license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.AndersonTorres ];
--    broken = true;
-   };
- }
+   nativeBuildInputs = [ gobject-introspection ];
+   buildInputs = [ exo garcon gtk2 gtk3 glib glib-networking libxfce4ui libxfce4util libwnck3 xfconf ];
