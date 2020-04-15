@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] osu-lazer: init at 2020.714.0
-Date: Wed, 15 Apr 2020 16:47:03 +0000
-Message-ID: <85021.c614152321@nixpkgs.nixlore.dev>
-In-Reply-To: <85021@nixpkgs.nixlore.dev>
-References: <85021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Redmine server options
+Date: Wed, 15 Apr 2020 17:21:26 +0000
+Message-ID: <85003.c614170635@nixpkgs.nixlore.dev>
+In-Reply-To: <85003@nixpkgs.nixlore.dev>
+References: <85003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85021#issuecomment-614152321
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85003#issuecomment-614170635
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenGL is impure and sometimes does not work on non NixOS: see https://github.com/guibou/nixGL for a possible solution.
+@pvgoran I'm not really familiar enough with `ruby` to give an educated answer on that.  Maybe you can comment on that PR as I've already posed a question like that to @manveru and am hoping to hear back.
