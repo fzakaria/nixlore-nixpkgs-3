@@ -1,15 +1,27 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profile-sync-daemon: fix psd-overlay-helper paths
-Date: Thu, 16 Apr 2020 15:42:43 +0000
-Message-ID: <76998.c614732157@nixpkgs.nixlore.dev>
-In-Reply-To: <76998@nixpkgs.nixlore.dev>
-References: <76998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda rework
+Date: Thu, 16 Apr 2020 15:43:06 +0000
+Message-ID: <76653.rc409658926@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc409526178@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc409526178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76998#issuecomment-614732157
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r409658926
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jflanglois I marked these changes as approved months ago, but I don't have the authority to merge. I'll ping someone in the IRC
+> diff --git a/pkgs/development/libraries/agda/agda-prelude/default.nix b/pkgs/development/libraries/agda/agda-prelude/default.nix
+> @@ -1,23 +1,32 @@
+> [...]
+> +{ stdenv, mkDerivation, fetchFromGitHub }:
+>  
+> -agda.mkDerivation (self: rec {
+> -  version = "eacc961c2c312b7443109a7872f99d55557df317";
+> -  name = "agda-prelude-${version}";
+> +mkDerivation rec {
+> +  version = "compat-2.6.0";
+> +  pname = "agda-prelude";
+
+Same as above, this is the name used in the agda-lib file
