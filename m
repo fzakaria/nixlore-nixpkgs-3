@@ -1,15 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: remove build-time dependency to host perl
-Date: Thu, 16 Apr 2020 15:10:58 +0000
-Message-ID: <83446.c614713971@nixpkgs.nixlore.dev>
-In-Reply-To: <83446@nixpkgs.nixlore.dev>
-References: <83446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
+Date: Thu, 16 Apr 2020 15:21:55 +0000
+Message-ID: <83474.c614720224@nixpkgs.nixlore.dev>
+In-Reply-To: <83474@nixpkgs.nixlore.dev>
+References: <83474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83446#issuecomment-614713971
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-614720224
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @peti
+@GrahamcOfBorg test acme acme-dns
+
+(#85376)
