@@ -1,40 +1,81 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nixos/httpd: Use extensions from php package
-Date: Thu, 16 Apr 2020 19:56:56 +0000
-Message-ID: <85402.patch.c214e63f2e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nixosTests.php.httpd: init
+Date: Thu, 16 Apr 2020 19:56:57 +0000
+Message-ID: <85402.patch.aac9832b96cb@nixpkgs.nixlore.dev>
 In-Reply-To: <85402@nixpkgs.nixlore.dev>
 References: <85402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85402/commits/c214e63f2e0dd81a9c03bdcbb83dbe8ddfd7d980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85402/commits/aac9832b96cb9e79348b6fc48da7b308ad9b8838
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the recent rewrite, enabled extensions are passed to php programs
-through an extra ini file by a wrapper. Since httpd uses shared module
-instead of program, the wrapper did not affect it and no extensions
-other than built-ins were loaded.
-
-To fix this, we are passing the extension config another way – by adding it
-to the service's generated config.
-
-For now we are hardcoding the path to the ini file. It would be nice to add
-the path to the passthru and use that once the PHP expression settles down.
 ---
- nixos/modules/services/web-servers/apache-httpd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/release-combined.nix  |  1 +
+ nixos/tests/php/default.nix |  1 +
+ nixos/tests/php/httpd.nix   | 31 +++++++++++++++++++++++++++++++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 nixos/tests/php/httpd.nix
 
-diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-index 832c8b30ee9d..faefd1bfd090 100644
---- a/nixos/modules/services/web-servers/apache-httpd/default.nix
-+++ b/nixos/modules/services/web-servers/apache-httpd/default.nix
-@@ -338,6 +338,7 @@ let
-     }
-     ''
-       cat ${php}/etc/php.ini > $out
-+      cat ${php}/lib/custom-php.ini > $out
-       echo "$options" >> $out
-     '';
- 
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 02f19610f8a6..2a0a9113a86b 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -117,6 +117,7 @@ in rec {
+         (onFullSupported "nixos.tests.openssh")
+         (onFullSupported "nixos.tests.pantheon")
+         (onFullSupported "nixos.tests.php.fpm")
++        (onFullSupported "nixos.tests.php.httpd")
+         (onFullSupported "nixos.tests.php.pcre")
+         (onFullSupported "nixos.tests.plasma5")
+         (onFullSupported "nixos.tests.predictable-interface-names.predictableNetworkd")
+diff --git a/nixos/tests/php/default.nix b/nixos/tests/php/default.nix
+index 9ab14f722d08..ee7a3b56a3ef 100644
+--- a/nixos/tests/php/default.nix
++++ b/nixos/tests/php/default.nix
+@@ -3,5 +3,6 @@
+   pkgs ? import ../../.. { inherit system config; }
+ }: {
+   fpm = import ./fpm.nix { inherit system pkgs; };
++  httpd = import ./httpd.nix { inherit system pkgs; };
+   pcre = import ./pcre.nix { inherit system pkgs; };
+ }
+diff --git a/nixos/tests/php/httpd.nix b/nixos/tests/php/httpd.nix
+new file mode 100644
+index 000000000000..fc3ff986734e
+--- /dev/null
++++ b/nixos/tests/php/httpd.nix
+@@ -0,0 +1,31 @@
++import ../make-test-python.nix ({pkgs, ...}: {
++  name = "php-httpd-test";
++  meta.maintainers = with pkgs.stdenv.lib.maintainers; [ etu ];
++
++  machine = { config, lib, pkgs, ... }: {
++    services.httpd = {
++      enable = true;
++      adminAddr = "admin@phpfpm";
++      virtualHosts."phpfpm" = let
++        testdir = pkgs.writeTextDir "web/index.php" "<?php phpinfo();";
++      in {
++        documentRoot = "${testdir}/web";
++        locations."/" = {
++          index = "index.php index.html";
++        };
++      };
++      enablePHP = true;
++    };
++  };
++  testScript = { ... }: ''
++    machine.wait_for_unit("httpd.service")
++
++    # Check so we get an evaluated PHP back
++    response = machine.succeed("curl -vvv -s http://127.0.0.1:80/")
++    assert "PHP Version ${pkgs.php.version}" in response, "PHP version not detected"
++
++    # Check so we have database and some other extensions loaded
++    for ext in ["json", "opcache", "pdo_mysql", "pdo_pgsql", "pdo_sqlite"]:
++        assert ext in response, f"Missing {ext} extension"
++  '';
++})
