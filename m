@@ -1,37 +1,37 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] todosrht: 0.55.3 -> 0.57.14
-Date: Thu, 16 Apr 2020 21:01:35 +0000
-Message-ID: <85406.patch.2e171ac8440b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] scmsrht: 0.18.1 -> 0.19.11
+Date: Thu, 16 Apr 2020 21:01:36 +0000
+Message-ID: <85406.patch.5b6e08060393@nixpkgs.nixlore.dev>
 In-Reply-To: <85406@nixpkgs.nixlore.dev>
 References: <85406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85406/commits/2e171ac8440bb3d6c4dd63ebd7f53c7b938e1b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85406/commits/5b6e08060393617ca339a293ddad1d65f80bff77
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/todo.nix | 4 ++--
+ pkgs/applications/version-management/sourcehut/scm.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-index 506b287bc921..3a5bc2c105ea 100644
---- a/pkgs/applications/version-management/sourcehut/todo.nix
-+++ b/pkgs/applications/version-management/sourcehut/todo.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+index f2ba55951e5b..e3210673cb73 100644
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ b/pkgs/applications/version-management/sourcehut/scm.nix
+@@ -4,12 +4,12 @@
  
  buildPythonPackage rec {
-   pname = "todosrht";
--  version = "0.55.3";
-+  version = "0.57.14";
+   pname = "scmsrht";
+-  version = "0.18.1";
++  version = "0.19.11";
  
    src = fetchgit {
-     url = "https://git.sr.ht/~sircmpwn/todo.sr.ht";
+     url = "https://git.sr.ht/~sircmpwn/scm.sr.ht";
      rev = version;
--    sha256 = "1j82yxdnag0q6rp0rpiq3ccn5maa1k58j2f1ilcsxf1gr13pycf5";
-+    sha256 = "nlTf7KV6vjqqVEXZ6OOZ5dAj1iHTDPYj4DnAD2hGp5c=";
+-    sha256 = "1f0h8vbbqx34v1rgzqjkgbf0z7jhnp8hdlzmrxwhs74kj6zjb134";
++    sha256 = "a0JIZcO/3op409t+jq4/fImuppuGqfGxBPgBh67DGHM=";
    };
  
-   patches = [
+   nativeBuildInputs = srht.nativeBuildInputs;
