@@ -1,36 +1,36 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pep8-naming,sqlalchemy-utils: 2020.04 1
-Date: Thu, 16 Apr 2020 21:08:56 +0000
-Message-ID: <85407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pep8-naming: 0.9.1 -> 0.10.0
+Date: Thu, 16 Apr 2020 21:08:57 +0000
+Message-ID: <85407.patch.5ec94e38570d@nixpkgs.nixlore.dev>
+In-Reply-To: <85407@nixpkgs.nixlore.dev>
+References: <85407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85407/commits/5ec94e38570d18a59c815cbf0dd90e35c08ddee8
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-```
-nix-build -A pythonPackages.sqlalchemy-utils -A python3Packages.sqlalchemy-utils -A pythonP
-ackages.pep8-naming -A python3Packages.pep8-naming
-```
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85407
-base-commit: 6109f94f8aba6a3cc8df50005dbaf127d1de2a14
+ pkgs/development/python-modules/pep8-naming/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pep8-naming/default.nix b/pkgs/development/python-modules/pep8-naming/default.nix
+index 1c972b002754..4b85ba47ab36 100644
+--- a/pkgs/development/python-modules/pep8-naming/default.nix
++++ b/pkgs/development/python-modules/pep8-naming/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "pep8-naming";
+-  version = "0.9.1";
++  version = "0.10.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a33d38177056321a167decd6ba70b890856ba5025f0a8eca6a3eda607da93caf";
++    sha256 = "0fmzccbmr0jn9ynamdb9ly2ai8qs5qfk8alfgnzr3fbjvpwsbd7k";
+   };
+ 
+   propagatedBuildInputs = [
