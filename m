@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_fetchurl:_don=E2=80=99t_run_=E2=80=98postFetch?= =?utf-8?q?=E2=80=99_on_hashed-mirrors?=
-Date: Thu, 16 Apr 2020 21:57:45 +0000
-Message-ID: <85410.r395028251@nixpkgs.nixlore.dev>
-In-Reply-To: <85410@nixpkgs.nixlore.dev>
-References: <85410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] flashplayer: 32.0.0.330 -> 32.0.0.363
+Date: Thu, 16 Apr 2020 21:59:26 +0000
+Message-ID: <85409.merged.1587074366@nixpkgs.nixlore.dev>
+In-Reply-To: <85409@nixpkgs.nixlore.dev>
+References: <85409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85410#pullrequestreview-395028251
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85409
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This looks good to me. Longer term I think this means the `hashed-mirrors` should instead be some sort of "script as remote store" so it can cache arbitrary fixed output derivations, not just `fetchurl`. Then we would't have to worry about customizing any derivation's logic as the mirroring logic would be completely separate.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into release-19.09 as 9eeef58642ebf2181f4c4a14e99ed24c209caef0.
