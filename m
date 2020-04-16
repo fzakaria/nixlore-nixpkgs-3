@@ -1,36 +1,46 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hydra: 2020-04-07 -> 2020-04-16
-Date: Thu, 16 Apr 2020 00:28:32 +0000
-Message-ID: <85341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hydra-unstable: 2020-04-07 -> 2020-04-16
+Date: Thu, 16 Apr 2020 00:28:33 +0000
+Message-ID: <85341.patch.6f6c08af30ce@nixpkgs.nixlore.dev>
+In-Reply-To: <85341@nixpkgs.nixlore.dev>
+References: <85341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85341/commits/6f6c08af30ceafe36580205e829321b763e04af3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-* Updates [`hydra`](http://nixos.org/hydra) to latest rev available.
-* Removes custom patches for buildings since all downstream patches were either merged or fixed by another issue.
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85341
-base-commit: 2d55f9c01a20b3a6db692273b3e36f53bd28cece
+ pkgs/development/tools/misc/hydra/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 9e14e16dbaaf..12b70c8a5aee 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -19,20 +19,13 @@
+   # so when having an older version, `pkgs.hydra-migration` should be deployed first.
+ 
+   hydra-unstable = callPackage ./common.nix {
+-    version = "2020-04-07";
++    version = "2020-04-16";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "hydra";
+-      rev = "4cabb37ebdeade1435ad8ebf1913cdd603b9c452";
+-      sha256 = "1ccy639x6yyrqqqqli7vlqm6pcvcq5dx1w3ckba77rl8pd5h31f7";
++      rev = "87837f1d82904bf48e11b5641258b6be2f663c3b";
++      sha256 = "1vs3lyfyafsl7wbpmycv7c3n9n2rkrswp65msb6q1iskgpvr96d5";
+     };
+-    patches = [
+-      # https://github.com/NixOS/hydra/pull/732
+-      (fetchpatch {
+-        url = "https://github.com/NixOS/hydra/commit/2f9d422172235297759f2b224fe0636cad07b6fb.patch";
+-        sha256 = "0152nsqqc5d85qdygmwrsk88i9y6nk1b639fj2n042pjvr0kpz6k";
+-      })
+-    ];
+     nix = nixFlakes;
+   };
+ }
