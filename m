@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: initrd ssh: cp: cannot stat '/etc/secrets/initrd/ssh_host_ed25519_key': No such file or directory
-Date: Thu, 16 Apr 2020 14:42:41 +0000
-Message-ID: <84976.closed.1587048161@nixpkgs.nixlore.dev>
-In-Reply-To: <84976@nixpkgs.nixlore.dev>
-References: <84976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notmuch: add separate `emacs` output
+Date: Thu, 16 Apr 2020 14:45:52 +0000
+Message-ID: <84663.c614698822@nixpkgs.nixlore.dev>
+In-Reply-To: <84663@nixpkgs.nixlore.dev>
+References: <84663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84976
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84663#issuecomment-614698822
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Added ? https://github.com/NixOS/nixpkgs/pull/84663/files#diff-43de86228df91216c5cfc9446cb041fe
