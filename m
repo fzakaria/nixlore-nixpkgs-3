@@ -1,17 +1,27 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "gloaming" <gloaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia_13 doesn't build
-Date: Wed, 15 Apr 2020 20:00:40 +0000
-Message-ID: <82008.c614251153@nixpkgs.nixlore.dev>
-In-Reply-To: <82008@nixpkgs.nixlore.dev>
-References: <82008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] glimpse: init at 0.1.2
+Date: Thu, 16 Apr 2020 09:45:49 +0000
+Message-ID: <81563.rc409425068@nixpkgs.nixlore.dev>
+In-Reply-To: <81563.rc386891702@nixpkgs.nixlore.dev>
+References: <81563@nixpkgs.nixlore.dev> <81563.rc386891702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82008#issuecomment-614251153
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81563#discussion_r409425068
+X-GitHub-Login: gloaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging maintainers: @7c6f434c @rbvermaa @garrison 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19399,6 +19399,18 @@ in
+> [...]
+> +  glimpse = callPackage ../applications/graphics/glimpse {
+> +    gegl = gegl_0_4;
+> +    lcms = lcms2;
+> +    inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+> +  };
+> +
+> +  glimpse-with-plugins = callPackage ../applications/graphics/glimpse/wrapper.nix {
+> +    plugins = null; # All packaged plugins enabled, if not explicit plugin list supplied
 
-In the meanwhile, Julia 1.4 is out, but my attempt to update the expression led to the same build errors, so I would suspect the same cause.
+Ah, of course. Yes, though it should go in another PR I think.
