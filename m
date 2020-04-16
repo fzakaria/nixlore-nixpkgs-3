@@ -1,15 +1,19 @@
-From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: 0.12.0 -> 0.13.0
-Date: Thu, 16 Apr 2020 06:44:35 +0000
-Message-ID: <85346.c614447337@nixpkgs.nixlore.dev>
-In-Reply-To: <85346@nixpkgs.nixlore.dev>
-References: <85346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.18.0 -> 1.18.1
+Date: Thu, 16 Apr 2020 06:46:04 +0000
+Message-ID: <85354.r394340121@nixpkgs.nixlore.dev>
+In-Reply-To: <85354@nixpkgs.nixlore.dev>
+References: <85354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85346#issuecomment-614447337
-X-GitHub-Login: CloudArtAdmins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85354#pullrequestreview-394340121
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me.
+Approved.
+
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
