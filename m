@@ -1,33 +1,45 @@
-From: "immae" <immae@users.noreply.github.com>
+From: =?utf-8?q?Isma=C3=ABl_Bouya?= <ismael.bouya@normalesup.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: Fix postRun in acme certificate being ran at every run
-Date: Thu, 16 Apr 2020 10:45:46 +0000
-Message-ID: <85366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: Fix postRun in acme certificate being ran at every run
+Date: Thu, 16 Apr 2020 10:45:47 +0000
+Message-ID: <85366.patch.ed20edf012bf@nixpkgs.nixlore.dev>
+In-Reply-To: <85366@nixpkgs.nixlore.dev>
+References: <85366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85366/commits/ed20edf012bfda57d9cb70463b6ba8a422148b55
 X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/85365 to 20.03
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8e88b8dce2826d4b3a55c9ac182574a69caf26a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85366
-base-commit: 2e08e8cb2602b87b367320cdc26391be13e8c5d5
+ nixos/modules/security/acme.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 782a4f96782b..4f860b08c6f6 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -325,7 +325,9 @@ in
+ 
+                           # Test that existing cert is older than new cert
+                           KEY=${spath}/certificates/${keyName}.key
++                          KEY_CHANGED=no
+                           if [ -e $KEY -a $KEY -nt key.pem ]; then
++                            KEY_CHANGED=yes
+                             cp -p ${spath}/certificates/${keyName}.key key.pem
+                             cp -p ${spath}/certificates/${keyName}.crt fullchain.pem
+                             cp -p ${spath}/certificates/${keyName}.issuer.crt chain.pem
+@@ -336,7 +338,10 @@ in
+                           chmod ${fileMode} *.pem
+                           chown '${data.user}:${data.group}' *.pem
+ 
+-                          ${data.postRun}
++                          if [ "$KEY_CHANGED" = "yes" ]; then
++                            : # noop in case postRun is empty
++                            ${data.postRun}
++                          fi
+                         '';
+                       in
+                         "+${script}";
