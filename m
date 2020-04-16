@@ -1,34 +1,55 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "Bernard Fortz" <bernard.fortz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] babashka: 0.78 -> 0.85
-Date: Thu, 16 Apr 2020 18:34:00 +0000
-Message-ID: <85393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] babashka: 0.78 -> 0.85
+Date: Thu, 16 Apr 2020 18:34:01 +0000
+Message-ID: <85393.patch.33f269afef4b@nixpkgs.nixlore.dev>
+In-Reply-To: <85393@nixpkgs.nixlore.dev>
+References: <85393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85393/commits/33f269afef4b8c7b9c600fdf45ff9cefa5225901
 X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixed UTF-8 bug
-https://github.com/borkdude/babashka/issues/359
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85393
-base-commit: 5f814bf9cc466be415d784a9cbf0fbae65428c24
+ pkgs/development/interpreters/clojure/babashka.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index db849bb542de..1f8f9c05cf50 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -1,24 +1,25 @@
+-{ stdenv, fetchurl, graalvm8 }:
++{ stdenv, fetchurl, graalvm8, glibcLocales }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "babashka";
+-  version = "0.0.78";
++  version = "0.0.85";
+ 
+   reflectionJson = fetchurl {
+     name = "reflection.json";
+     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-reflection.json";
+-    sha256 = "1m1nwdxjsc6bkdzkbsll316ly0c3qxaimjzyfph1220irjxnm7xf";
++    sha256 = "05w552ryc3hb2cj9ybcax1nml1jl77g7p42i2nzphm9j922ks0sz";
+   };
+ 
+   src = fetchurl {
+     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "01w990zk5qjrbnc846snh6na002kdyrlrfnqwg03ibx20g3mr7if";
++    sha256 = "0jrq1snha3204ikf45ncdqmq9hllq7z13kn35sksgj36ias4qby5";
+   };
+ 
+   dontUnpack = true;
+-
+-  buildInputs = [ graalvm8 ];
++  
++  LC_ALL = "en_US.UTF-8";
++  buildInputs = [ graalvm8 glibcLocales ];
+ 
+   buildPhase = ''
+     native-image \
