@@ -1,35 +1,39 @@
-From: "Zakkor" <edward.partenie@gmail.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add zakkor
-Date: Thu, 16 Apr 2020 19:29:56 +0000
-Message-ID: <85396.patch.5bca1d4339d7@nixpkgs.nixlore.dev>
-In-Reply-To: <85396@nixpkgs.nixlore.dev>
-References: <85396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipse-scala-sdk: 4.4.1 -> 4.7.0
+Date: Thu, 16 Apr 2020 19:30:57 +0000
+Message-ID: <85397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85396/commits/5bca1d4339d754b12d58aadf5541f50811c131ef
-X-GitHub-Login: zakkor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85397
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
+Even though it's old, [Scala IDE 4.7.0](http://scala-ide.org/blog/release-notes-4.7.0-vfinal.html) is newer than the version 4.4.1, which is currently available in nixpkgs, but broken.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ba0994974c78..373aa45d858f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8431,6 +8431,12 @@
-     githubId = 250877;
-     name = "Elmar Athmer";
-   };
-+  zakkor = {
-+    email = "edward.dalbon@gmail.com";
-+    github = "zakkor";
-+    githubId = 6191421;
-+    name = "Edward d'Albon";
-+  };
-   zef = {
-     email = "zef@zef.me";
-     name = "Zef Hemel";
+This commit fixes the break and updates Scala IDE to its most recent version.
+
+###### Things done
+
+Unfortunately scala-ide is based on eclipse 4.7 (oxygen).
+Thus is requires a java SDK 8 and GTK2.
+
+The java SDK is easily overwritten. It would have been possible to have an override `gtk3 = gtk2;` as well, but I opted for the
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85397
+base-commit: 5f814bf9cc466be415d784a9cbf0fbae65428c24
