@@ -1,23 +1,34 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update the release documentation
-Date: Thu, 16 Apr 2020 13:01:25 +0000
-Message-ID: <85370.rc409536702@nixpkgs.nixlore.dev>
-In-Reply-To: <85370.rc409516050@nixpkgs.nixlore.dev>
-References: <85370@nixpkgs.nixlore.dev> <85370.rc409516050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 32.0.0.344 -> 32.0.0.363
+Date: Thu, 16 Apr 2020 13:07:40 +0000
+Message-ID: <85373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85370#discussion_r409536702
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85373
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -324,8 +324,8 @@ in
->                            cd ${apath}
->  
->                            # Test that existing cert is older than new cert
-> -                          KEY=${spath}/certificates/${keyName}.key
-> -                          if [ -e $KEY -a $KEY -nt key.pem ]; then
+###### Motivation for this change
+Adobe only keeps the newest versions of flashplayer.
 
-(done)
+###### Things done
+
+I've used nix-prefetch-url to get the hashes of the files, and have only tested the x86_64 versions.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85373
+base-commit: b61999e4ad60c351b4da63ae3ff43aae3c0bbdfb
