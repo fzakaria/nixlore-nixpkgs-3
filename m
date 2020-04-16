@@ -1,13 +1,13 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update the release documentation
-Date: Thu, 16 Apr 2020 12:15:10 +0000
-Message-ID: <85369.rc409507927@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2020 12:17:22 +0000
+Message-ID: <85369.rc409509253@nixpkgs.nixlore.dev>
 In-Reply-To: <85369.rc409505585@nixpkgs.nixlore.dev>
 References: <85369@nixpkgs.nixlore.dev> <85369.rc409505585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85369#discussion_r409507927
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85369#discussion_r409509253
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -     generation.
 > +     Certificates will be regenerated on activation, no account or certificate will be migrated from simp-le.
 
-Ah yes, if that’s what you mean for "rollback". However:
-- a new account will be recreated by lego anwyay, he won’t be able to use the one created by simp_le
-- lego will generate new certificates when switching from simp-le to lego the first time, because it doesn’t use the content of /var/lib/acme/your_cert to make its decision. Switching back I don’t know (that will depend on how simp-le computes if a certificate is too old)
+We mean rollback in the sense of  `nixos-rebuild switch --rollback`.  i.e.  the switch to `lego` doesn't destroy any `simp_le` state so if something goes bad with upgrade, you can go back to `19.09` and figure out what went wrong
