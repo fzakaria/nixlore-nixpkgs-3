@@ -1,27 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] common-updater-scripts: add mark-broken script
-Date: Thu, 16 Apr 2020 15:37:28 +0000
-Message-ID: <85337.rc409654847@nixpkgs.nixlore.dev>
-In-Reply-To: <85337.rc409225625@nixpkgs.nixlore.dev>
-References: <85337@nixpkgs.nixlore.dev> <85337.rc409225625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Thu, 16 Apr 2020 15:38:43 +0000
+Message-ID: <85334.c614729738@nixpkgs.nixlore.dev>
+In-Reply-To: <85334@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85337#discussion_r409654847
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#issuecomment-614729738
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/scripts/mark-broken b/pkgs/common-updater/scripts/mark-broken
-> @@ -0,0 +1,86 @@
-> [...]
-> +    mv "$nixFile.bak" "$nixFile"
-> +    die "Failed to mark the package as broken! Does it have a meta attribute?"
-> +fi
-> +
-> +if [[ "$newValue" == "true" ]]; then
-> +    # broken should evaluate to true in any case now
-> +    markedSuccessfully=$(nix-instantiate --eval -E "with import ./. {}; $attr.meta.broken" || true)
-> +    if [[ ! "$markedSuccessfully" == "true" ]]; then
+@andir 
 
-Yeah it's just because of `set -e`. The `true` command will never print "true" to stdout, so we should be fine.
+ - I assume this should have been a "does support" - I wouldn't want to start using `networkctl reconfigure` just now, but leave that to a future PR
+ - good point, we might want to disable homed in meson until someone checked if it works and wrote a VM test for it, to ensure it keeps working
+
+@Mic92 fair enough. Take care, and thanks for your work so far :-)
