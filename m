@@ -1,15 +1,18 @@
-From: "est31" <est31@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ping6: raw socket: Operation not permitted
-Date: Thu, 16 Apr 2020 16:02:19 +0000
-Message-ID: <85345.c614743106@nixpkgs.nixlore.dev>
-In-Reply-To: <85345@nixpkgs.nixlore.dev>
-References: <85345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] node-problem-detector: init at 0.8.1
+Date: Thu, 16 Apr 2020 16:03:37 +0000
+Message-ID: <85375.c614743860@nixpkgs.nixlore.dev>
+In-Reply-To: <85375@nixpkgs.nixlore.dev>
+References: <85375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85345#issuecomment-614743106
-X-GitHub-Login: est31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85375#issuecomment-614743860
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos of course I could use `ping -6` but ping6 works fine on other distros like Ubuntu. Which kind of impression would nix os make if even such basic CLI programs don't work? Why can't the wrapper just be added to the package?
+Result of `nixpkgs-review pr 85375` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- node-problem-detector
