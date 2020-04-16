@@ -1,15 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upwork: init at 5.3.3-883
-Date: Thu, 16 Apr 2020 21:48:40 +0000
-Message-ID: <85396.c614914453@nixpkgs.nixlore.dev>
-In-Reply-To: <85396@nixpkgs.nixlore.dev>
-References: <85396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Thu, 16 Apr 2020 21:50:35 +0000
+Message-ID: <85334.rc409869267@nixpkgs.nixlore.dev>
+In-Reply-To: <85334.rc409270030@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev> <85334.rc409270030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85396#issuecomment-614914453
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#discussion_r409869267
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zakkor congrats on your first PR :)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -220,6 +218,10 @@ in stdenv.mkDerivation {
+>  
+>    doCheck = false; # fails a bunch of tests
+>  
+> +  preInstall = ''
+> +    export DESTDIR=/
+
+Could you add a comment with explanation?
