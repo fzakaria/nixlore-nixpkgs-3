@@ -1,21 +1,34 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "hdclark" <hdclark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.25.1 -> 2.25.3 [security]
-Date: Thu, 16 Apr 2020 00:14:40 +0000
-Message-ID: <85277.c614342215@nixpkgs.nixlore.dev>
-In-Reply-To: <85277@nixpkgs.nixlore.dev>
-References: <85277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Ygor: init at 20200415.1
+Date: Thu, 16 Apr 2020 00:18:01 +0000
+Message-ID: <85339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85277#issuecomment-614342215
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85339
+X-GitHub-Login: hdclark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to decide whether stable should directly switch to 2.26.1 as well (backporting #85263) or whether this PR gets into release-19.09 and release-20.03, while #85263 goes into master.
+Initial packaging in preparation for forthcoming application.
 
-`release-19.09` is currently on git 2.23.1, so if we want to be conservative, 2.23.2 would be the fixed version to be used there.
+###### Motivation for this change
+Initial packaging for this support library is requested in preparation for a forthcoming application.
 
-`release-20.03` is already on git 2.25.0, so the conservative fix would indeed be 2.25.1 there (backporting this very PR, #85277).
+###### Things done
 
-The non-conservative option is indeed to directly switch to 2.26.1 (backporting the other PR: #85263) for those release branches, too.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85339
+base-commit: 2d55f9c01a20b3a6db692273b3e36f53bd28cece
