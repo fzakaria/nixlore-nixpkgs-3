@@ -1,15 +1,29 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] Revert "nixos/acme: Fix allowKeysForGroup not applying immediately"
-Date: Thu, 16 Apr 2020 08:37:43 +0000
-Message-ID: <85333.c614501907@nixpkgs.nixlore.dev>
-In-Reply-To: <85333@nixpkgs.nixlore.dev>
-References: <85333@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.40.5 -> 0.40.7
+Date: Thu, 16 Apr 2020 08:44:40 +0000
+Message-ID: <85358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85333#issuecomment-614501907
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85358
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test acme
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85358
+base-commit: 342eaba9ebbc68923c1028a56be1c94e74862832
