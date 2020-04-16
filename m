@@ -1,40 +1,19 @@
-From: "Asumu Takikawa" <asumu@simplyrobot.org>
+From: "jD91mZM2" <jD91mZM2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: use --enable-useprefix configure flag.
-Date: Thu, 16 Apr 2020 17:00:56 +0000
-Message-ID: <85385.patch.b271255ede83@nixpkgs.nixlore.dev>
-In-Reply-To: <85385@nixpkgs.nixlore.dev>
-References: <85385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] xfce: update most packages
+Date: Thu, 16 Apr 2020 17:04:01 +0000
+Message-ID: <85318.r394831015@nixpkgs.nixlore.dev>
+In-Reply-To: <85318@nixpkgs.nixlore.dev>
+References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85385/commits/b271255ede83b767a4773c10730607662e698d32
-X-GitHub-Login: takikawa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318#pullrequestreview-394831015
+X-GitHub-Login: jD91mZM2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to fix a regression in upstream Racket packaging, the upstream
-bug tracking this is here:
+Approved.
 
-  https://github.com/racket/racket/issues/3046
+I don't really the the appmenu plugin anymore and should remove myself as a maintainer, but I mean yeah, the changes look good!
 
-When the bug is fixed this workaround will be unnecessary.
----
- pkgs/development/interpreters/racket/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 27447319a369..725b1d5106df 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -82,7 +82,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   shared = if stdenv.isDarwin then "dylib" else "shared";
--  configureFlags = [ "--enable-${shared}"  "--enable-lt=${libtool}/bin/libtool" ]
-+  configureFlags = [ "--enable-${shared}"  "--enable-lt=${libtool}/bin/libtool"
-+                     # The following flag is a temporary workaround for an upstream bug:
-+                     #   https://github.com/racket/racket/issues/3046
-+                     "--enable-useprefix" ]
-                    ++ stdenv.lib.optional disableDocs [ "--disable-docs" ]
-                    ++ stdenv.lib.optional stdenv.isDarwin [ "--enable-xonx" ];
- 
+Reviewed-by: jD91mZM2 <jD91mZM2@users.noreply.github.com>
