@@ -1,25 +1,24 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rss2email: move from /var to /var/lib
-Date: Thu, 16 Apr 2020 11:29:42 +0000
-Message-ID: <85317.rc409483936@nixpkgs.nixlore.dev>
-In-Reply-To: <85317.rc409305793@nixpkgs.nixlore.dev>
-References: <85317@nixpkgs.nixlore.dev> <85317.rc409305793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/systemd: don't install home.conf example
+Date: Thu, 16 Apr 2020 11:29:43 +0000
+Message-ID: <85368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85317#discussion_r409483936
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85368
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -108,15 +110,16 @@ in {
->      in
->      {
->        preStart = ''
-> -        cp ${conf} /var/rss2email/conf.cfg
-> -        if [ ! -f /var/rss2email/db.json ]; then
-> -          echo '{"version":2,"feeds":[]}' > /var/rss2email/db.json
-> +        cp -f ${conf} /var/lib/rss2email/conf.cfg
+We don't want /srv on NixOS, and /home is already created by
+users-groups.nix.
 
-Unfortunately yes, it needs to be able to mutate its configuration at runtime, otherwise it crashes. it doesn't need the changes to be persistent across runs, though, so `cp`'ing it in-place just works
+Furthermore, systemd tmpfiles are set up post-activation, and so
+it’s extremely difficult for a user to override them.  They can't
+even set their own rules in systemd.tmpfiles, because "home.conf"
+comes before "nixos.conf" lexicographically, and so systemd always
+picks the "home.conf" ones.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85368
+base-commit: 4b596ca254ce3d62b57e6f10ba12cf6558c6e4b6
