@@ -1,75 +1,27 @@
-From: "geekware" <geekware@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium extension that uses native messaging does not work
-Date: Thu, 16 Apr 2020 00:53:46 +0000
-Message-ID: <85342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] common-updater-scripts: add mark-broken script
+Date: Thu, 16 Apr 2020 00:54:44 +0000
+Message-ID: <85337.rc409218094@nixpkgs.nixlore.dev>
+In-Reply-To: <85337.rc409215693@nixpkgs.nixlore.dev>
+References: <85337@nixpkgs.nixlore.dev> <85337.rc409215693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85342
-X-GitHub-Login: geekware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85337#discussion_r409218094
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-[Plasma Integration](https://chrome.google.com/webstore/detail/plasma-integration/cimiefiiaegbelhefglklhhakcgmhkai) addon in chromium does not work.
+> diff --git a/pkgs/common-updater/scripts/mark-broken b/pkgs/common-updater/scripts/mark-broken
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +if [ -z $newValue ]; then
+> +  newValue="true"
+> +fi
+> +
+> +nixFile=$(nix-instantiate --eval --json -E "with import ./. {}; (builtins.unsafeGetAttrPos \"description\" $attr.meta).file" | jq -r .)
+> +if [[ ! -f "$nixFile" ]]; then
+> +    die "Couldn't evaluate 'builtins.unsafeGetAttrPos \"meta\" $attr' to locate the .nix file!"
 
-After install addon show errors: "**Failed to connect to the main process.**"
-
-"_Verify the installation of the plasma-browser-integration package. The running environment of the Plasma desktop environment must be at least version 5.13._"
-
-"**Specified native messaging host not found.**"
-
-Manually run `plasma-browser-integration-host` from console not help.
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1.  Add to `configuration.nix`:
-```
-{ config, pkgs, lib, ... }:
-
-with lib;
-
-{
-environment.systemPackages = (with pkgs; [
-    chromium
-  ]);
-  programs.chromium = {
-    enable = true;
-    extensions = [
-      "cimiefiiaegbelhefglklhhakcgmhkai" # Plasma integration
-    ];
-  };
-}
-```
-2. `nix-channel --update nixos; nixos-rebuild switch`
-3. run `chromium`
-
-**Expected behavior**
-No errors.
-
-**Additional context**
-I found issue #47340 Everything looks like the same problem but in chromium
-
-**Notify maintainers**
-
-**Metadata**
-Please run nix-shell -p nix-info --run "nix-info -m" and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.31, NixOS, 20.09pre-git (Nightingale)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85342
+There is `<pkg>.meta.position`, but that doesn't work for things like [`cargo-download`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/cargo-download/default.nix) which returns `pkgs/build-support/rust/build-rust-crate/default.nix:224` (and includes the line number, which would need to be stripped out).
