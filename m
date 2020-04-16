@@ -1,27 +1,24 @@
 From: "mhennings" <mhennings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitAndTools.stgit: Fix broken package.
-Date: Thu, 16 Apr 2020 19:14:44 +0000
-Message-ID: <84198.rc409789908@nixpkgs.nixlore.dev>
-In-Reply-To: <84198.rc408102939@nixpkgs.nixlore.dev>
-References: <84198@nixpkgs.nixlore.dev> <84198.rc408102939@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2020 19:14:56 +0000
+Message-ID: <84198.rc409790018@nixpkgs.nixlore.dev>
+In-Reply-To: <84198.rc408103199@nixpkgs.nixlore.dev>
+References: <84198@nixpkgs.nixlore.dev> <84198.rc408103199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84198#discussion_r409789908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84198#discussion_r409790018
 X-GitHub-Login: mhennings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
-> @@ -1,11 +1,11 @@
-> [...]
->  let
->    name = "stgit-${version}";
->    version = "0.22";
->  in
-> -stdenv.mkDerivation {
-> -  inherit name;
-> +python3Packages.buildPythonApplication rec {
-> +   inherit name;
+> @@ -14,7 +14,8 @@ stdenv.mkDerivation {
+>      sha256 = "0xpvs5fa50rrvl2c8naha1nblk5ip2mgg63a9srqqxfx6z8qmrfz";
+>    };
+>  
+> -  buildInputs = [ python2 git ];
+> +  nativeBuildInputs = [ git ];
+> +  buildInputs = [ python3 ];
 
-ok, done
+done
