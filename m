@@ -1,35 +1,34 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Missing PHP extensions in httpd module
-Date: Thu, 16 Apr 2020 19:56:16 +0000
-Message-ID: <85401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/httpd: fix broken PHP extensions
+Date: Thu, 16 Apr 2020 19:56:55 +0000
+Message-ID: <85402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85402
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I enable PHP in httpd using `services.httpd.enablePHP = true`, the file
-```php
-<?php
-var_dump(get_loaded_extensions());
-```
-when visited can only see 11 extensions
-```php
-array(11) { [0]=> string(4) "Core" [1]=> string(4) "date" [2]=> string(6) "libxml" [3]=> string(4) "pcre" [4]=> string(4) "hash" [5]=> string(3) "SPL" [6]=> string(8) "standard" [7]=> string(10) "Reflection" [8]=> string(4) "Phar" [9]=> string(3) "xml" [10]=> string(14) "apache2handler" } 
-```
-instead of the 52 I get when I run it through php CLI command.
+###### Motivation for this change
+Fix PHP extensions not being loaded by the httpd’s PHP module.
 
-**To Reproduce**
-A failing NixOS test: https://github.com/NixOS/nixpkgs/pull/85402
+Fixes: #85401
 
-**Additional context**
-Likely caused by the great refactor: https://github.com/NixOS/nixpkgs/pull/83896
+###### Things done
 
-**Notify maintainers**
-@etu, @talyz
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85401
+GitHub: https://github.com/NixOS/nixpkgs/pull/85402
+base-commit: e341107367f77c6b961afd1e6b6de274d1b89dd5
