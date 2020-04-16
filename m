@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Overlay tests
-Date: Thu, 16 Apr 2020 07:47:30 +0000
-Message-ID: <85355.c614475508@nixpkgs.nixlore.dev>
-In-Reply-To: <85355@nixpkgs.nixlore.dev>
-References: <85355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] futhark: stop wrapping the executable
+Date: Thu, 16 Apr 2020 07:48:12 +0000
+Message-ID: <85308.c614475838@nixpkgs.nixlore.dev>
+In-Reply-To: <85308@nixpkgs.nixlore.dev>
+References: <85308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85355#issuecomment-614475508
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85308#issuecomment-614475838
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did the same for some other packages that I commonly use.
+@athas Oh, I see.  You're right, I think that is what I remember.
+
+Okay, if you're happy with this I'll go ahead and merge it in!
+
+Thanks as always for keeping an eye on this derivation.
