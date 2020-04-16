@@ -1,47 +1,35 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromedriver: 78.0.3904.105 -> 81.0.4044.69
-Date: Thu, 16 Apr 2020 03:02:20 +0000
-Message-ID: <85351.patch.347f88736a30@nixpkgs.nixlore.dev>
-In-Reply-To: <85351@nixpkgs.nixlore.dev>
-References: <85351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
+Date: Thu, 16 Apr 2020 03:02:38 +0000
+Message-ID: <85216.c614388400@nixpkgs.nixlore.dev>
+In-Reply-To: <85216@nixpkgs.nixlore.dev>
+References: <85216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85351/commits/347f88736a305ef6bdb6abc2674dda65dfba185e
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216#issuecomment-614388400
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of NixOS/nixpkgs#85302
----
- pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> 1 package failed to build:
+> 
+> - nasc
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 1fe83d4f699c..5ffb9ad6a8b1 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -6,12 +6,12 @@ let
-   allSpecs = {
-     x86_64-linux = {
-       system = "linux64";
--      sha256 = "1yxcy6gxg1pwyrfjlnk2c5d8rpfz652bbsmpy61012c35anwhvhk";
-+      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
-     };
- 
-     x86_64-darwin = {
-       system = "mac64";
--      sha256 = "11rrzgkvhq6im5v8bqki1w4graf9dy502mdqhc4a0mwgc1r1xl6v";
-+      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
-     };
-   };
- 
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "chromedriver";
--  version = "78.0.3904.105";
-+  version = "81.0.4044.69";
- 
-   src = fetchurl {
-     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
+Seems to truly break `nasc` and it's not broken on `master`. Output:
+
+```
+building
+build flags: -j2 -l2 SHELL=/nix/store/ffli6m23501dkiznwlkf6n4xvrj02snr-bash-4.4-p23/bin/bash
+Scanning dependencies of target qalculatenasc
+[  5%] Building CXX object libqalculatenasc/CMakeFiles/qalculatenasc.dir/QalculateNasc.cc.o
+/build/source/libqalculatenasc/QalculateNasc.cc: In function 'char* get_function_name(int)':
+/build/source/libqalculatenasc/QalculateNasc.cc:38:13: error: 'string' was not declared in this scope; did you mean 'std::string'?
+   38 |             string str = ename_r->name;
+      |             ^~~~~~
+      |             std::string
+```
+
+The problem seems to be a missing `using namespace std;`.
+
+Perhaps the previous version of `libqalculate` brought that `using` in with an `#include` (that would be bad)?
