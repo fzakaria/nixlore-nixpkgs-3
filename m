@@ -1,15 +1,43 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otfcc: 0.9.6 -> 0.10.4
-Date: Thu, 16 Apr 2020 02:38:52 +0000
-Message-ID: <85273.merged.1587004732@nixpkgs.nixlore.dev>
-In-Reply-To: <85273@nixpkgs.nixlore.dev>
-References: <85273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ili2c: 5.0.0 -> 5.0.8
+Date: Thu, 16 Apr 2020 02:42:03 +0000
+Message-ID: <85348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85273
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85348
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae06d9377912fcfb8cdc37dc0fa94284ec15b9cf.
+###### Motivation for this change
+
+newest upstream version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+- ilixi
+
+  1 package built:
+- ili2c
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85348
+base-commit: ae06d9377912fcfb8cdc37dc0fa94284ec15b9cf
