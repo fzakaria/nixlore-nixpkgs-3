@@ -1,16 +1,28 @@
-From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix: ulauncher paths finding
-Date: Thu, 16 Apr 2020 13:51:52 +0000
-Message-ID: <85350.c614666691@nixpkgs.nixlore.dev>
-In-Reply-To: <85350@nixpkgs.nixlore.dev>
-References: <85350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_latest: 2.1.0 -> 3.0.0
+Date: Thu, 16 Apr 2020 13:57:02 +0000
+Message-ID: <85356.c614669603@nixpkgs.nixlore.dev>
+In-Reply-To: <85356@nixpkgs.nixlore.dev>
+References: <85356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85350#issuecomment-614666691
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85356#issuecomment-614669603
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace Hi, yes I am using ulauncher from systemPackages, but even if I am not - it still does not seem to work:
-![image](https://user-images.githubusercontent.com/23264966/79464072-4d191200-8002-11ea-9c21-380416847616.png)
+Not sure what this is about, is it a preexisting issue on master?
+
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/qfsz9zn71803bhwqzr8fmhkcbfp58762-bazel-watcher-0.10.3
+shrinking /nix/store/qfsz9zn71803bhwqzr8fmhkcbfp58762-bazel-watcher-0.10.3/bin/ibazel
+cannot find section .dynamic
+strip is /nix/store/sq2b0dqlq243mqn4ql5h36xmpplyy20k-binutils-2.31.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qfsz9zn71803bhwqzr8fmhkcbfp58762-bazel-watcher-0.10.3/bin
+patching script interpreter paths in /nix/store/qfsz9zn71803bhwqzr8fmhkcbfp58762-bazel-watcher-0.10.3
+checking for references to /build/ in /nix/store/qfsz9zn71803bhwqzr8fmhkcbfp58762-bazel-watcher-0.10.3...
+cannot find section .dynamic
+error: build of '/nix/store/i33llps78bk1145jmkjx5vlmdg0fmamr-bazel-test-shebangs.drv' failed
+```
