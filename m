@@ -1,38 +1,41 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?qemu_fails_building_EC2_AMI:_`CPU_model_=E2=80=98host=E2=80=99_?= =?utf-8?q?requires_KVM`?=
-Date: Thu, 16 Apr 2020 19:14:16 +0000
-Message-ID: <85394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] flashplayer: 32.0.0.330 -> 32.0.0.363
+Date: Thu, 16 Apr 2020 19:18:08 +0000
+Message-ID: <85395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85394
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85395
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When trying to generate an EC2 AMI, `qemu` fails with:
+(cherry picked from commit ac374d41c816f7365a3945e657d2beba3962587d)
 
-> qemu-system-x86_64: CPU model ‘host’ requires KVM
+Backported 32.0.0.363 to release 20.03 for important bug fixes.
 
-This has been reported by someone else in the NixOS Discourse too: https://discourse.nixos.org/t/new-constraint-between-release-19-09-and-20-03-in-package-qemu/6297
+Also needed because old upstream release is no longer available.
 
-I've tried reverting https://github.com/NixOS/nixpkgs/commit/2bd296a7e9551fcc74330460d6bf47810a8f9555 and it succeeds for me, noting that's the commit that introduced the problem.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Launch an EC2 instance
-2. Run the following:
-```shell
-$ export NIXOS=/nix/var/nix/profiles/per-user/root/channels/nixos/nixos/
-$ nix-build -A amazonImage.x86_64-linux $NIXOS/release.nix
-```
+###### Things done
 
-**Expected behavior**
-Qemu would succeed in creating a disk image
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
-cc @volth who's the author of the referenced commit. I'm not sure what the right fix is here, so would appreciate some guidance.
+NOTE: Tested backport with chromium and firefox (minimal). Did not test stand-alone version.
+See recent: PR #82322 (now outdated)
+CC @taku0 @volth @worldofpeace
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85394
+GitHub: https://github.com/NixOS/nixpkgs/pull/85395
+base-commit: 5eb6f1ed4481ec03ce0b61b21c71ed30dfcbcfdc
