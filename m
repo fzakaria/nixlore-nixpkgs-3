@@ -1,17 +1,20 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpc-qt: 18.08 -> 2019-06-09
-Date: Thu, 16 Apr 2020 18:48:36 +0000
-Message-ID: <85389.r394908753@nixpkgs.nixlore.dev>
-In-Reply-To: <85389@nixpkgs.nixlore.dev>
-References: <85389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin-carbons: 0.1.3 -> 0.2.2
+Date: Thu, 16 Apr 2020 18:50:14 +0000
+Message-ID: <85276.c614832814@nixpkgs.nixlore.dev>
+In-Reply-To: <85276@nixpkgs.nixlore.dev>
+References: <85276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85389#pullrequestreview-394908753
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85276#issuecomment-614832814
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Niklas Hambüchen <notifications@github.com> writes:
+> @nh2 approved this pull request.
+> If there is absence of maintainer feedback in the next 7 days, I think we should merge.
 
-Reviewed-by: turion <turion@users.noreply.github.com>
+I don't use this anymore (I've switched to bitlbee which implements
+carbons). Feel free to take over maintainership if you're interested.
