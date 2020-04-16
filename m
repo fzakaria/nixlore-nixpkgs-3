@@ -1,66 +1,36 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sniffglue: init at 0.10.1
-Date: Thu, 16 Apr 2020 00:25:38 +0000
-Message-ID: <85340.patch.2b87ca0f9ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <85340@nixpkgs.nixlore.dev>
-References: <85340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hydra: 2020-04-07 -> 2020-04-16
+Date: Thu, 16 Apr 2020 00:28:32 +0000
+Message-ID: <85341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85340/commits/2b87ca0f9ce70c0aac6181288036fabbad7e543c
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85341
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/sniffglue/default.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/networking/sniffglue/default.nix
 
-diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
-new file mode 100644
-index 000000000000..83f1e372aa58
---- /dev/null
-+++ b/pkgs/tools/networking/sniffglue/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchFromGitHub, rustPlatform, libpcap, libseccomp, pkgconfig }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sniffglue";
-+  version = "0.10.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "kpcyrd";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0vyxlqwh90shihp80fk0plnkjix9i37n2dnypzyz6nx44xd5737s";
-+  };
-+
-+  cargoSha256 = "162p3a696k281cygqpl6gg4makwk2v0g2jnf1gd108dnz4jya11l";
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  buildInputs = [ libpcap libseccomp ];
-+
-+  meta = with lib; {
-+    description = "Secure multithreaded packet sniffer";
-+    homepage = "https://github.com/kpcyrd/sniffglue";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ xrelkd ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0771c887105c..285ecd318f51 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6619,6 +6619,8 @@ in
-     libpng = libpng12;
-   };
- 
-+  sniffglue = callPackage ../tools/networking/sniffglue { };
-+
-   snort = callPackage ../applications/networking/ids/snort { };
- 
-   soapui = callPackage ../applications/networking/soapui { };
+###### Motivation for this change
+
+* Updates [`hydra`](http://nixos.org/hydra) to latest rev available.
+* Removes custom patches for buildings since all downstream patches were either merged or fixed by another issue.
+
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85341
+base-commit: 2d55f9c01a20b3a6db692273b3e36f53bd28cece
