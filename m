@@ -1,20 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Thu, 16 Apr 2020 15:38:43 +0000
-Message-ID: <85334.c614729738@nixpkgs.nixlore.dev>
-In-Reply-To: <85334@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rss2email: globally install rss2email
+Date: Thu, 16 Apr 2020 15:43:57 +0000
+Message-ID: <85316.c614732784@nixpkgs.nixlore.dev>
+In-Reply-To: <85316@nixpkgs.nixlore.dev>
+References: <85316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#issuecomment-614729738
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85316#issuecomment-614732784
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir 
-
- - I assume this should have been a "does support" - I wouldn't want to start using `networkctl reconfigure` just now, but leave that to a future PR
- - good point, we might want to disable homed in meson until someone checked if it works and wrote a VM test for it, to ensure it keeps working
-
-@Mic92 fair enough. Take care, and thanks for your work so far :-)
+Then I guess I just never noticed these services, and this is good to go :) my experience has been mostly with (systemd and) opensmtpd, where the *ctl command is installed -- I haven't noticed many other packages globally-installing packages, but if I just missed them, then that's all good!
