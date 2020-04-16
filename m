@@ -1,32 +1,41 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnupg: use libusb1
-Date: Thu, 16 Apr 2020 13:25:09 +0000
-Message-ID: <85374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnupg: use libusb1
+Date: Thu, 16 Apr 2020 13:25:10 +0000
+Message-ID: <85374.patch.a82188d39b17@nixpkgs.nixlore.dev>
+In-Reply-To: <85374@nixpkgs.nixlore.dev>
+References: <85374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85374/commits/a82188d39b17383361cb4689f6cf9d3897c98aca
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This fixes scdaemon's direct ccid support.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85374
-base-commit: d1009f4d99dbb6600f08ab0ef214806acc675670
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index f87e985c95ae..7c095cffa311 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -4,7 +4,7 @@
+ # Each of the dependencies below are optional.
+ # Gnupg can be built without them at the cost of reduced functionality.
+ , guiSupport ? true, enableMinimal ? false
+-, adns ? null , bzip2 ? null , gnutls ? null , libusb ? null , openldap ? null
++, adns ? null , bzip2 ? null , gnutls ? null , libusb1 ? null , openldap ? null
+ , pcsclite ? null , pinentry ? null , readline ? null , sqlite ? null , zlib ?
+ null
+ }:
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig texinfo ];
+   buildInputs = [
+     libgcrypt libassuan libksba libiconv npth gettext
+-    readline libusb gnutls adns openldap zlib bzip2 sqlite
++    readline libusb1 gnutls adns openldap zlib bzip2 sqlite
+   ];
+ 
+   patches = [
