@@ -1,32 +1,41 @@
-From: "Pascal Hertleif" <killercup@gmail.com>
+From: "tollb" <tollb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plexamp: fix icon
-Date: Thu, 16 Apr 2020 21:30:06 +0000
-Message-ID: <85408.patch.f80df2f157e0@nixpkgs.nixlore.dev>
-In-Reply-To: <85408@nixpkgs.nixlore.dev>
-References: <85408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] flashplayer: 32.0.0.330 -> 32.0.0.363
+Date: Thu, 16 Apr 2020 21:35:35 +0000
+Message-ID: <85409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85408/commits/f80df2f157e0d199de3dc21046620fab999d175e
-X-GitHub-Login: killercup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85409
+X-GitHub-Login: tollb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Andrew Fontaine <andrew@afontaine.ca>
----
- pkgs/applications/audio/plexamp/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+(cherry picked from commit ac374d41c816f7365a3945e657d2beba3962587d)
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index baa1f741ca84..caa703f59ce4 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -24,7 +24,7 @@ in appimageTools.wrapType2 {
-     ln -s $out/bin/${name} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/plexamp.desktop $out/share/applications/plexamp.desktop
-     install -m 444 -D ${appimageContents}/plexamp.png \
--      $out/plexamp.png
-+      $out/share/icons/hicolor/512x512/apps/plexamp.png
-     substituteInPlace $out/share/applications/plexamp.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
-   '';
+Backported 32.0.0.363 to release 19.09 for important bug fixes.
+
+Also needed because old upstream release is no longer available.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+NOTE: Tested backport with chromium and firefox (minimal). Did not test stand-alone version.
+Related PR #85395 has a backport for 20.03.
+CC @taku0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85409
+base-commit: 4f86f06bf9e7d2c25e1de4d98b86ed3f5e749ec9
