@@ -1,39 +1,27 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] gitsrht: include minio
-Date: Thu, 16 Apr 2020 21:01:40 +0000
-Message-ID: <85406.patch.b4f8ce9e9243@nixpkgs.nixlore.dev>
-In-Reply-To: <85406@nixpkgs.nixlore.dev>
-References: <85406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nix-prefetch: 0.3.0 -> 0.3.1
+Date: Thu, 16 Apr 2020 21:07:28 +0000
+Message-ID: <85367.rc409848818@nixpkgs.nixlore.dev>
+In-Reply-To: <85367.patch.5894f3990c51@nixpkgs.nixlore.dev>
+References: <85367@nixpkgs.nixlore.dev> <85367.patch.5894f3990c51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85406/commits/b4f8ce9e924353f34d00a238f12c914c43121e9c
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85367#discussion_r409848818
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/sourcehut/git.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/package-management/nix-prefetch/default.nix b/pkgs/tools/package-management/nix-prefetch/default.nix
+> @@ -1,67 +1,74 @@
+> [...]
+> -  configurePhase = ''
+> -    . configure.sh
+> -  '';
+> +  dontConfigure = true;
+>  
+>    buildPhase = ''
+> -    a2x -f manpage doc/nix-prefetch.1.asciidoc
+> +    a2x -a revdate=$(date --date=@$(cat $src/.timestamp) +%d/%m/%Y) \
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index b4d6ddcac37e..de4656e58816 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchgit, buildPythonPackage
- , python
- , buildGoModule
--, srht, pygit2, scmsrht }:
-+, srht, minio, pygit2, scmsrht }:
- 
- let
-   version = "0.50.3";
-@@ -55,6 +55,7 @@ in buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     srht
-+    minio
-     pygit2
-     scmsrht
-   ];
+Not sure if Nix already does this for us, but do we need to add `--utc` to make it more pure?
