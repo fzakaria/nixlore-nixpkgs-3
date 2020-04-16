@@ -1,17 +1,17 @@
-From: "lsowen" <lsowen@users.noreply.github.com>
+From: "wohanley" <wohanley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
-Date: Wed, 15 Apr 2020 20:46:08 +0000
-Message-ID: <83219.c614271195@nixpkgs.nixlore.dev>
-In-Reply-To: <83219@nixpkgs.nixlore.dev>
-References: <83219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goimapnotify: init at 2.0
+Date: Thu, 16 Apr 2020 03:34:12 +0000
+Message-ID: <83385.c614396736@nixpkgs.nixlore.dev>
+In-Reply-To: <83385@nixpkgs.nixlore.dev>
+References: <83385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#issuecomment-614271195
-X-GitHub-Login: lsowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83385#issuecomment-614396736
+X-GitHub-Login: wohanley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dredozubov thank you for taking this on, I for one would really like to have helm2 available, since most of our infrastructure still relies on helm2/tiller.
+@doronbehar re empty output: not sure what that's about. could maybe tell you more if I saw what's in your goimapnotify.conf?
 
-However, I'm not sure this change will work properly?  If you look at the old helm2 build (https://github.com/NixOS/nixpkgs/blob/a038ae1118a676f956c9cf50b78e6e0144c44266/pkgs/applications/networking/cluster/helm/default.nix), it used `buildGoPackage`, and built `tiller` and `rudder` in addition to `helm`.
+re project maintenance: not sure what's going on there either, I'm not personally involved in the project beyond packaging it here.
