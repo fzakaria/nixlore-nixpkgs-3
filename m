@@ -1,23 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Thu, 16 Apr 2020 04:11:56 +0000
-Message-ID: <85334.rc409270225@nixpkgs.nixlore.dev>
-In-Reply-To: <85334.rc409270030@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev> <85334.rc409270030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netdata: 1.21.0 -> 1.21.1
+Date: Thu, 16 Apr 2020 04:15:37 +0000
+Message-ID: <85258.r394286858@nixpkgs.nixlore.dev>
+In-Reply-To: <85258@nixpkgs.nixlore.dev>
+References: <85258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#discussion_r409270225
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85258#pullrequestreview-394286858
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -220,6 +218,10 @@ in stdenv.mkDerivation {
->  
->    doCheck = false; # fails a bunch of tests
->  
-> +  preInstall = ''
-> +    export DESTDIR=/
+Approved.
 
-Afaik it should be already the default `DESTDIR`.
+LGTM
+
+Result of nixpkgs-review pr 85258 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+- netdata
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
