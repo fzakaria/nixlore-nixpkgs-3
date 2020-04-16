@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cgevans" <cgevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Thu, 16 Apr 2020 18:45:37 +0000
-Message-ID: <85334.c614830589@nixpkgs.nixlore.dev>
-In-Reply-To: <85334@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipe: fix Qt wrapping
+Date: Thu, 16 Apr 2020 18:46:02 +0000
+Message-ID: <85392.c614830777@nixpkgs.nixlore.dev>
+In-Reply-To: <85392@nixpkgs.nixlore.dev>
+References: <85392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#issuecomment-614830589
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85392#issuecomment-614830777
+X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar hmm, bash-completion still seems to be broken on staging (pytest failure in `test/t/test_nproc.py`).
-
-Is there a fix in master that I could cherry-pick, or a PR towards a branch?
+#65399
