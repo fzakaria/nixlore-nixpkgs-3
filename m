@@ -1,33 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Overlay tests
-Date: Thu, 16 Apr 2020 07:07:34 +0000
-Message-ID: <85355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cjdns: declare tests from nixosTests
+Date: Thu, 16 Apr 2020 07:07:35 +0000
+Message-ID: <85355.patch.d64a38bfa5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <85355@nixpkgs.nixlore.dev>
+References: <85355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85355/commits/d64a38bfa5b3a70153a6f6946ac09b2f6d92dd27
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Cjdns is being auto-updated by @r-ryantm's bot, but the tests are not being run by ofBorg. The Yggdrasil test is similar so the same changes can apply.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85355
-base-commit: 342eaba9ebbc68923c1028a56be1c94e74862832
+ pkgs/tools/networking/cjdns/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/cjdns/default.nix b/pkgs/tools/networking/cjdns/default.nix
+index 452181754b17..9a74344d2936 100644
+--- a/pkgs/tools/networking/cjdns/default.nix
++++ b/pkgs/tools/networking/cjdns/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, nodejs, which, python27, utillinux }:
++{ stdenv, fetchFromGitHub, nodejs, which, python27, utillinux, nixosTests }:
+ 
+ let version = "20.6"; in
+ stdenv.mkDerivation {
+@@ -29,6 +29,8 @@ stdenv.mkDerivation {
+     cp -R contrib tools node_build node_modules $out/share/cjdns/
+   '';
+ 
++  passthru.tests.basic = nixosTests.cjdns;
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/cjdelisle/cjdns";
+     description = "Encrypted networking for regular people";
