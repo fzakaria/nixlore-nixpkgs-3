@@ -1,32 +1,62 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packet-cli: init at 0.0.6
-Date: Thu, 16 Apr 2020 15:22:09 +0000
-Message-ID: <85380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packet-cli: init at 0.0.6
+Date: Thu, 16 Apr 2020 15:22:10 +0000
+Message-ID: <85380.patch.90cd0a633460@nixpkgs.nixlore.dev>
+In-Reply-To: <85380@nixpkgs.nixlore.dev>
+References: <85380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85380/commits/90cd0a633460710647ee78f4855ac09d559b5220
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/packethost/packet-cli/releases/tag/0.0.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85380
-base-commit: 8262ecd369c40be522ba31d9da6306006010fbf1
+ pkgs/development/tools/packet-cli/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/tools/packet-cli/default.nix
+
+diff --git a/pkgs/development/tools/packet-cli/default.nix b/pkgs/development/tools/packet-cli/default.nix
+new file mode 100644
+index 000000000000..52bb0f158446
+--- /dev/null
++++ b/pkgs/development/tools/packet-cli/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "packet-cli";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "packethost";
++    repo = pname;
++    rev = version;
++    sha256 = "17f3ax7pjm5k93cxj7fd8hwr4id1lbzz9pkl2xflpxydi89bwdfz";
++  };
++
++  modSha256 = "1hyv1vxk1rsr3jq3b08q0487sqf3y0km3mlwvqivib1y6hrknnnr";
++
++  meta = with stdenv.lib; {
++    description = "Official Packet CLI";
++    homepage = "https://github.com/packethost/packet-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ filalex77 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31ca58f34ac2..dd708f90c3eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21167,6 +21167,8 @@ in
+ 
+   packet = callPackage ../development/tools/packet { };
+ 
++  packet-cli = callPackage ../development/tools/packet-cli { };
++
+   pb_cli = callPackage ../tools/misc/pb_cli {};
+ 
+   capture = callPackage ../tools/misc/capture {};
