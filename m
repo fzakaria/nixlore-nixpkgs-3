@@ -1,24 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoneminder: Path Fix
-Date: Thu, 16 Apr 2020 14:53:05 +0000
-Message-ID: <83261.rc409621296@nixpkgs.nixlore.dev>
-In-Reply-To: <83261.rc397569895@nixpkgs.nixlore.dev>
-References: <83261@nixpkgs.nixlore.dev> <83261.rc397569895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
+Date: Thu, 16 Apr 2020 14:53:38 +0000
+Message-ID: <83474.c614703535@nixpkgs.nixlore.dev>
+In-Reply-To: <83474@nixpkgs.nixlore.dev>
+References: <83474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83261#discussion_r409621296
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-614703535
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-> @@ -115,7 +115,8 @@ in stdenv.mkDerivation rec {
->  
->      for f in misc/*.policy.in \
->               scripts/*.pl* \
-> -             scripts/ZoneMinder/lib/ZoneMinder/Memory.pm.in ; do
-> +             scripts/ZoneMinder/lib/ZoneMinder/Memory.pm.in \
-> +             scripts/ZoneMinder/lib/ZoneMinder/Event.pm; do
+Rebased.
 
-With this PR you propose to do two substitutions in scripts/ZoneMinder/lib/ZoneMinder/Event.pm and neither of them was needed at the time. If we were to merge this right now, this would be removed by the next attentive person unless you provide a reference for why this is needed (e.g. "we expect it to break in the future because ...").
+@GrahamcOfBorg test acme acme-dns
+
+cc @Ma72 @mweinelt @arianvp @immae @m1cr0man @aanderse @flokli (perhaps we should have a maintainer group like GNOME and corresponding @NixOS/acme-maintainers ping?); it's a bit fiddly to keep the test cleanups and module changes updated against churn, so I'd like to get this upstreamed sooner rather than later if possible :) I can split the non-acme-dns changes into a separate PR if desired (otherwise when this lands I'll backport them to 20.03).
