@@ -1,25 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rss2email: move from /var to /var/lib
-Date: Thu, 16 Apr 2020 11:40:31 +0000
-Message-ID: <85317.rc409489372@nixpkgs.nixlore.dev>
-In-Reply-To: <85317.rc409305793@nixpkgs.nixlore.dev>
-References: <85317@nixpkgs.nixlore.dev> <85317.rc409305793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update the release documentation
+Date: Thu, 16 Apr 2020 11:45:43 +0000
+Message-ID: <85369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85317#discussion_r409489372
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85369
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -108,15 +110,16 @@ in {
->      in
->      {
->        preStart = ''
-> -        cp ${conf} /var/rss2email/conf.cfg
-> -        if [ ! -f /var/rss2email/db.json ]; then
-> -          echo '{"version":2,"feeds":[]}' > /var/rss2email/db.json
-> +        cp -f ${conf} /var/lib/rss2email/conf.cfg
+###### Motivation for this change
 
-And other distros haven't complained about that? If I look at a standard `debian` install everything under `/etc` is `-rw-r--r--` with `root:root`. Allowing unprivileged users to permanently modify configuration like that seems like a (minor) security risk on a "regular" (non NixOS) system :thinking:
+See this comment on the issue: https://github.com/NixOS/nixpkgs/issues/84633#issuecomment-614584249
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85369
+base-commit: d4d6d26588de50957d8723b219007b0b35f346d5
