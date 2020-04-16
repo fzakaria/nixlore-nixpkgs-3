@@ -1,46 +1,56 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: sky: 2.1.7369 -> 2.1.7520
-Date: Thu, 16 Apr 2020 15:54:48 +0000
-Message-ID: <85381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] WIP: sky: 2.1.7369 -> 2.1.7520
+Date: Thu, 16 Apr 2020 15:54:49 +0000
+Message-ID: <85381.patch.086064d8c14b@nixpkgs.nixlore.dev>
+In-Reply-To: <85381@nixpkgs.nixlore.dev>
+References: <85381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85381/commits/086064d8c14b4196038dc214e134b0f76601be25
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update sky (Skype for Business client)
-
-##### WIP
-
-Current state of this PR:
-
-- :heavy_check_mark: compiles (with `NIXPKGS_ALLOW_UNFREE=1`)
-- :heavy_check_mark: runs
-- :x: starts itself in an endless loop :scream:
-
-###### Motivation for this change
-
-The previously fetched version of the `.deb` file isn't being offered anymore by RedTel, or at least it's not available at that URL, and it's also not listed at any of these:
-- https://www.tel.red/linux/old/
-- https://www.tel.red/beta
-- https://www.tel.red/repos/ubuntu/pool/non-free/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85381
-base-commit: 9d6d4f848be4d8f750647b7b1a765e13dc75216c
+ .../networking/instant-messengers/sky/default.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+index fe8b251c4048..44957717b4df 100644
+--- a/pkgs/applications/networking/instant-messengers/sky/default.nix
++++ b/pkgs/applications/networking/instant-messengers/sky/default.nix
+@@ -4,7 +4,7 @@
+ , curl, sqlite, openssl
+ , libuuid, openh264, libv4l, libxkbfile, libXv, zlib, libXmu
+ , libXtst, libXdamage, pam, libXfixes, libXrender, libjpeg_original
+-, ffmpeg
++, ffmpeg_4
+ }:
+  let
+    # Sky is linked to the libjpeg 8 version and checks for the version number in the code.
+@@ -16,20 +16,20 @@
+   });
+ in
+ stdenv.mkDerivation rec {
+-  version_major = "2.1.7369";
++  version_major = "2.1.7520";
+   version_minor = "1";
+   version = version_major + "." + version_minor;
+   pname = "sky";
+   unpackCmd = "ar x $curSrc; tar -xf data.tar.xz";
+   src = fetchurl {
+-    url = "https://tel.red/repos/ubuntu/pool/non-free/sky_${version_major + "-" + version_minor}ubuntu+xenial_amd64.deb";
+-    sha256 = "0b3j90km3rp5bgaklxw881g0gcy09mqzbhjdfrq4s2np026ql3d9";
++    url = "https://tel.red/repos/ubuntu/pool/non-free/sky_${version_major + "-" + version_minor}ubuntu+eoan_amd64.deb";
++    sha256 = "1pjybzks05vf9s49affwis5w80szizwvxmkgmgyfj7v707r1z5ia";
+   };
+   buildInputs = [ 
+     file
+     qt5.qtbase
+     SDL
+-    ffmpeg
++    ffmpeg_4
+     sqlite
+     openssl
+     openh264
