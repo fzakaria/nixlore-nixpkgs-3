@@ -1,15 +1,25 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] xfce: update most packages
-Date: Thu, 16 Apr 2020 11:22:26 +0000
-Message-ID: <85318.c614591199@nixpkgs.nixlore.dev>
-In-Reply-To: <85318@nixpkgs.nixlore.dev>
-References: <85318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rss2email: move from /var to /var/lib
+Date: Thu, 16 Apr 2020 11:29:42 +0000
+Message-ID: <85317.rc409483936@nixpkgs.nixlore.dev>
+In-Reply-To: <85317.rc409305793@nixpkgs.nixlore.dev>
+References: <85317@nixpkgs.nixlore.dev> <85317.rc409305793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318#issuecomment-614591199
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85317#discussion_r409483936
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfce.exo xfce.gigolo xfce.parole xfce.thunar xfce.tumbler xfce.xfburn xfce.xfce4-battery-plugin xfce.xfce4-clipman-plugin xfce.xfce4-cpugraph-plugin xfce.xfce4-dict xfce.xfce4-embed-plugin xfce.xfce4-eyes-plugin xfce.xfce4-fsguard-plugin xfce.xfce4-genmon-plugin xfce.xfce4-hardware-monitor-plugin xfce.xfce4-icon-theme xfce.xfce4-mailwatch-plugin xfce.xfce4-mpc-plugin xfce.xfce4-netload-plugin xfce.xfce4-notes-plugin xfce.xfce4-notifyd xfce.xfce4-panel xfce.xfce4-power-manager xfce.xfce4-pulseaudio-plugin xfce.xfce4-screenshooter xfce.xfce4-sensors-plugin xfce.xfce4-session xfce.xfce4-settings xfce.xfce4-systemload-plugin xfce.xfce4-taskmanager xfce.xfce4-terminal xfce.xfce4-timer-plugin xfce.xfce4-vala-panel-appmenu-plugin xfce.xfce4-weather-plugin xfce.xfce4-windowck-plugin xfce.xfdashboard xfce.xfdesktop
+> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
+> @@ -108,15 +110,16 @@ in {
+>      in
+>      {
+>        preStart = ''
+> -        cp ${conf} /var/rss2email/conf.cfg
+> -        if [ ! -f /var/rss2email/db.json ]; then
+> -          echo '{"version":2,"feeds":[]}' > /var/rss2email/db.json
+> +        cp -f ${conf} /var/lib/rss2email/conf.cfg
+
+Unfortunately yes, it needs to be able to mutate its configuration at runtime, otherwise it crashes. it doesn't need the changes to be persistent across runs, though, so `cp`'ing it in-place just works
