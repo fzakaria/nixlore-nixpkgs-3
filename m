@@ -1,20 +1,17 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
-Date: Thu, 16 Apr 2020 19:59:08 +0000
-Message-ID: <83474.c614864678@nixpkgs.nixlore.dev>
-In-Reply-To: <83474@nixpkgs.nixlore.dev>
-References: <83474@nixpkgs.nixlore.dev>
+Subject: Re: Use `systemd-run` for `nixos-container run` again
+Date: Thu, 16 Apr 2020 22:42:28 +0000
+Message-ID: <83432.c614933742@nixpkgs.nixlore.dev>
+In-Reply-To: <83432@nixpkgs.nixlore.dev>
+References: <83432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-614864678
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83432#issuecomment-614933742
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m only a passing by (not even a real contributor yet :p ) who happened to get poked, so I’ll just give my feeling of it:
-- like @aanderse I agree it’s a little dangerous to add such a big work to a release branch that is in beta (so it should by definition only get bugfixes, which all the PR’s you point to are actually @emilazy  :p )
-- However you did a very big work, and the acme module in its current state is brand new: it will break many setups (I reported a new case just today for instance) even though we’re trying to limit the effect of the migration. As far as I can see your work will only add new features and no change of the existing, so it won’t break anything new (only things which doesn’t exist yet).
-- The fact that the acme module is a critical one and is a bit instable makes me think that we should try as long as possible to remain even between master and release-20.03, to make subsequent fixes easier to write (it’s already not the case but it could be fixed), since they *will* come for sure
+Thanks for sharing those insights! Interestingly this breaks the config-activation when using the `container`-backend in `nixops`, but works fine when activating a new configuration for a `.nspawn`-unit as demonstrated in #84608.
 
-Considering that, I think it better to either merge it now or in a few weeks/months after the dust of the ACME change settles (preference for now, since it will become cumbersome to follow every change in your PR), and in any case make both the pre-release and master identical as far as the acme module is concerned.
+Since this issue reproducibly fixes the config-activation for `nixops`, we may want to think of a solution for `20.09` that covers use-cases for this as far as possible. I'm currently working on improved `nspawn-containers` for the sake of improved `networkd`-integration (#69414), so when we have a draft to discuss, we can decide how to proceed with nixos-containers IMHO :)
