@@ -1,17 +1,15 @@
-From: "wohanley" <wohanley@users.noreply.github.com>
+From: "dredozubov" <dredozubov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goimapnotify: init at 2.0
-Date: Thu, 16 Apr 2020 03:34:12 +0000
-Message-ID: <83385.c614396736@nixpkgs.nixlore.dev>
-In-Reply-To: <83385@nixpkgs.nixlore.dev>
-References: <83385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubernetes-helm: 3.1.2 -> 3.1.2 and 2.16.5 split to helm 2 and 3
+Date: Thu, 16 Apr 2020 10:25:28 +0000
+Message-ID: <83219.c614560247@nixpkgs.nixlore.dev>
+In-Reply-To: <83219@nixpkgs.nixlore.dev>
+References: <83219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83385#issuecomment-614396736
-X-GitHub-Login: wohanley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83219#issuecomment-614560247
+X-GitHub-Login: dredozubov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar re empty output: not sure what that's about. could maybe tell you more if I saw what's in your goimapnotify.conf?
-
-re project maintenance: not sure what's going on there either, I'm not personally involved in the project beyond packaging it here.
+@isowen You're absolutely right. I tried using `kubernetes-helm2` yesterday and it's currently broken. I haven't figured out how to properly build it yet, but I plan to work on it when I'll have the time.
