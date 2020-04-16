@@ -1,33 +1,39 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <wychowaniec.patryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netris: init at 0.52
-Date: Thu, 16 Apr 2020 16:16:00 +0000
-Message-ID: <85382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add patryk27
+Date: Thu, 16 Apr 2020 16:16:01 +0000
+Message-ID: <85382.patch.3566b74a0bad@nixpkgs.nixlore.dev>
+In-Reply-To: <85382@nixpkgs.nixlore.dev>
+References: <85382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85382/commits/3566b74a0badfd0bf107ae8fde7c11f198b74f15
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I _love_ `netris` and seems like no one before had a time to add it - it's a very simple game, available also in e.g. Ubuntu (https://packages.ubuntu.com/xenial/games/netris).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85382
-base-commit: 694ac1b127ce34fb3bf5890232e1375b3911867c
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba0994974c78..8069b3563641 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5824,6 +5824,16 @@
+     githubId = 131844;
+     name = "Igor Pashev";
+   };
++  patryk27 = {
++    email = "wychowaniec.patryk@gmail.com";
++    github = "Patryk27";
++    githubId = 3395477;
++    name = "Patryk Wychowaniec";
++    keys = [{
++      longkeyid = "rsa4096/0xF62547D075E09767";
++      fingerprint = "196A BFEC 6A1D D1EC 7594  F8D1 F625 47D0 75E0 9767";
++    }];
++  };
+   patternspandemic = {
+     email = "patternspandemic@live.com";
+     github = "patternspandemic";
