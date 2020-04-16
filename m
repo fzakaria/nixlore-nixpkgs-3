@@ -1,21 +1,15 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cnijfilter: add 3.80
-Date: Thu, 16 Apr 2020 10:52:11 +0000
-Message-ID: <65469.c614575116@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2020 10:59:57 +0000
+Message-ID: <65469.c614578965@nixpkgs.nixlore.dev>
 In-Reply-To: <65469@nixpkgs.nixlore.dev>
 References: <65469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65469#issuecomment-614575116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/65469#issuecomment-614578965
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chpatrick 
-
-> Hi, it looks like on Arch there's a common package and the printer-specific PKGBUILDs don't really do much: https://aur.archlinux.org/packages/cnijfilter-common/
-> 
-> Do you think we could copy their approach instead of going through this misery for every printer? I also remember Gentoo had some kind of generic cnijfilter ebuild, but I can't find it any more.
-
-That would be great. But it seems like that Arch Linux package is only for the 4.10 version? I.e. only for some particular printers?
+@terlar How did you test? USB connection? IPP? If the latter, how did you set it up?
