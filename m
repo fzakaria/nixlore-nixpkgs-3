@@ -1,32 +1,36 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stig: use pytestCheckHook framework
-Date: Thu, 16 Apr 2020 11:10:51 +0000
-Message-ID: <85364.rc409474056@nixpkgs.nixlore.dev>
-In-Reply-To: <85364.rc409452744@nixpkgs.nixlore.dev>
-References: <85364@nixpkgs.nixlore.dev> <85364.rc409452744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nix-prefetch: 0.3.0 -> 0.3.1
+Date: Thu, 16 Apr 2020 11:20:12 +0000
+Message-ID: <85367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85364#discussion_r409474056
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85367
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-> @@ -38,15 +38,22 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->  
-> -  checkPhase = ''
-> -    pytest tests
-> +  dontUseSetuptoolsCheck = true;
-> +
-> +  preCheck = ''
-> +    export LC_ALL=C
-> +    export HOME=$(mktemp -d)
+###### Motivation for this change
+Regular update and did some cleanups to make things a little neater. We
+patch in the patch phase, install in the install phase and so on.
 
-The manual suggests `HOME=$(mkdir -d)`, but both can be found in nixpkgs.
-However I introduced it before setting `dontUseSetuptoolsCheck = true;` when I hit the following error:
-```
-Can't create directory /homeless-shelter/.local/share/stig/histories: Permission denied
-```
-But with `dontUseSetuptoolsCheck = true;` it doesn't fail, so let's remove it I guess.
+Also use some of the helpers we have available for shell completion and
+man pages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85367
+base-commit: 4b596ca254ce3d62b57e6f10ba12cf6558c6e4b6
