@@ -1,15 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Starting postgresql demands that `/run/postgresql` exists
-Date: Thu, 16 Apr 2020 03:26:17 +0000
-Message-ID: <83770.c614394682@nixpkgs.nixlore.dev>
-In-Reply-To: <83770@nixpkgs.nixlore.dev>
-References: <83770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.17.3 -> 1.18.0
+Date: Thu, 16 Apr 2020 03:38:45 +0000
+Message-ID: <83984.r394277338@nixpkgs.nixlore.dev>
+In-Reply-To: <83984@nixpkgs.nixlore.dev>
+References: <83984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83770#issuecomment-614394682
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83984#pullrequestreview-394277338
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to recompile. It's a configuration parameter.
+Approved.
+
+Tested this on my AWS cluster and it's working as expected 👍
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
