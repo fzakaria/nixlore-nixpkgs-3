@@ -1,39 +1,32 @@
-From: "Haley Clark" <gmail.com@hdeanclark>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove comment.
-Date: Thu, 16 Apr 2020 00:18:03 +0000
-Message-ID: <85339.patch.96174462da92@nixpkgs.nixlore.dev>
-In-Reply-To: <85339@nixpkgs.nixlore.dev>
-References: <85339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sniffglue: init at 0.10.1
+Date: Thu, 16 Apr 2020 00:25:37 +0000
+Message-ID: <85340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85339/commits/96174462da92efff84e8077264fbc5102c8df0eb
-X-GitHub-Login: hdclark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85340
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ygor/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+###### Motivation for this change
+`sniffglue` is a network sniffer written in rust.
+- https://github.com/kpcyrd/sniffglue
+###### Things done
 
-diff --git a/pkgs/development/libraries/ygor/default.nix b/pkgs/development/libraries/ygor/default.nix
-index 63cfe368de36..7076e50adbb0 100644
---- a/pkgs/development/libraries/ygor/default.nix
-+++ b/pkgs/development/libraries/ygor/default.nix
-@@ -14,13 +14,9 @@ stdenv.mkDerivation rec {
-   version = "20200415.1";
- 
-   src = fetchFromGitHub {
--    owner = "hdclark";
--    repo = "ygor";
--
--    # Reminder: the sha256 hash can be computed via:
--    #  nix-prefetch-url --unpack "https://github.com/hdclark/ygor/archive/${rev}.tar.gz"
--    #
--    rev = "eeedfb6a8ac4092f7391f1f7530b72ff5cf3c1e9";
-+    owner  = "hdclark";
-+    repo   = "ygor";
-+    rev    = "eeedfb6a8ac4092f7391f1f7530b72ff5cf3c1e9";
-     sha256 = "1x0mcamy74bk4fbv27ainxar0wwx6k57i0x7vy0m4dcx56j0rl8j";
-   };
- 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85340
+base-commit: 35eb7793a3c110894c44a57d78e4afc9b7e87ef6
