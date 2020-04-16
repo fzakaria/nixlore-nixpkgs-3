@@ -1,34 +1,50 @@
-From: "cgevans" <cgevans@users.noreply.github.com>
+From: "Constantine Glen Evans" <cevans@evanslabs.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ipe: fix Qt wrapping
-Date: Thu, 16 Apr 2020 18:24:54 +0000
-Message-ID: <85392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipe: fix Qt wrapping
+Date: Thu, 16 Apr 2020 18:24:55 +0000
+Message-ID: <85392.patch.d5f8bc4a4361@nixpkgs.nixlore.dev>
+In-Reply-To: <85392@nixpkgs.nixlore.dev>
+References: <85392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85392/commits/d5f8bc4a4361928919a44105aab9df4386164fd8
 X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Uses mkDerivation instead of stdenv.mkDerivation, to fix Qt wrapping problem.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85392
-base-commit: 5f814bf9cc466be415d784a9cbf0fbae65428c24
+ pkgs/applications/graphics/ipe/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ipe/default.nix b/pkgs/applications/graphics/ipe/default.nix
+index c6cf71cc67bc..6a2a8dbc18fe 100644
+--- a/pkgs/applications/graphics/ipe/default.nix
++++ b/pkgs/applications/graphics/ipe/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchurl, makeWrapper, pkgconfig, zlib, freetype, cairo, lua5, texlive, ghostscript
+-, libjpeg, libpng, qtbase
++, libjpeg, libpng, qtbase, mkDerivation
+ }:
+ 
+-stdenv.mkDerivation rec {
++mkDerivation rec {
+   name = "ipe-7.2.13";
+ 
+   src = fetchurl {
+@@ -20,13 +20,9 @@ stdenv.mkDerivation rec {
+     libjpeg libpng zlib qtbase freetype cairo lua5 texlive ghostscript
+   ];
+ 
+-  nativeBuildInputs = [ makeWrapper pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
+ 
+-  postFixup = ''
+-    for prog in $out/bin/*; do
+-      wrapProgram "$prog" --prefix PATH : "${texlive}/bin"
+-    done
+-  '';
++  qtWrapperArgs = [ ''--prefix PATH : ${texlive}/bin''  ];
+ 
+   enableParallelBuilding = true;
+ 
