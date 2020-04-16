@@ -1,38 +1,65 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: =?utf-8?q?G=C3=BCrkan_G=C3=BCr?= <gurkan.gur@innogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] g933-utils: init at unstable-2019-08-04
-Date: Thu, 16 Apr 2020 19:41:47 +0000
-Message-ID: <85398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] g933-utils-unstable: init at 2019-08-04
+Date: Thu, 16 Apr 2020 19:41:48 +0000
+Message-ID: <85398.patch.0684065e76f5@nixpkgs.nixlore.dev>
+In-Reply-To: <85398@nixpkgs.nixlore.dev>
+References: <85398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85398/commits/0684065e76f57fe41439043971faec9e8a22b8fa
 X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A tool written via Rust, helps getting/setting configuration and info from Logitech headsets.
-
-Although some questions are present, since this is my first rust app packaging (sorry & thanks):
-
-- There are no release numbers upstream, I just used 0.13 as `README` has 13 versions. I know it's bad but what do we do in these cases?
-- Repository has some simple udev rules, including them sounds shaky since it sets a "logitech" group. Adding `logitech-udev-rules` package as a dependency could be enough or is this even needed?
-- Is the selected category correct?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85398
-base-commit: 55079328c219fb53f3120a34fdba3a80d3be601b
+ pkgs/tools/misc/g933-utils/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/g933-utils/default.nix
+
+diff --git a/pkgs/tools/misc/g933-utils/default.nix b/pkgs/tools/misc/g933-utils/default.nix
+new file mode 100644
+index 000000000000..3da98301346f
+--- /dev/null
++++ b/pkgs/tools/misc/g933-utils/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchFromGitHub, rustPlatform, udev, pkgconfig }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "g933-utils";
++  version = "unstable-2019-08-04";
++
++  src = fetchFromGitHub {
++    owner = "ashkitten";
++    repo = "g933-utils";
++    rev = "b80cfd59fc41ae5d577c147311376dd7f7882493";
++    sha256 = "06napzpk3nayzixb4l4fzdiwpgmcrsbc5j9m4qip1yn6dfkin3p0";
++  };
++
++  cargoSha256 = "16xgk4rc36d6lylh2dzv63ryq9s7fli3h2qva1m1p6f0gpasnk7w";
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ udev ];
++
++  meta = with stdenv.lib; {
++    description = "An application to configure Logitech wireless G933/G533 headsets";
++    homepage = "https://github.com/ashkitten/g933-utils";
++    license = licenses.mit;
++    maintainers = with maintainers; [ seqizz ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0c3a450031fa..e6065339fb9b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20086,6 +20086,8 @@ in
+ 
+   fte = callPackage ../applications/editors/fte { };
+ 
++  g933-utils = callPackage ../tools/misc/g933-utils { };
++
+   game-music-emu = callPackage ../applications/audio/game-music-emu { };
+ 
+   gavrasm = callPackage ../development/compilers/gavrasm { };
