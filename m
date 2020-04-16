@@ -1,16 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stig: use pytestCheckHook framework
-Date: Thu, 16 Apr 2020 16:28:03 +0000
-Message-ID: <85364.c614757464@nixpkgs.nixlore.dev>
-In-Reply-To: <85364@nixpkgs.nixlore.dev>
-References: <85364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
+Date: Thu, 16 Apr 2020 16:36:37 +0000
+Message-ID: <85216.c614762115@nixpkgs.nixlore.dev>
+In-Reply-To: <85216@nixpkgs.nixlore.dev>
+References: <85216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85364#issuecomment-614757464
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216#issuecomment-614762115
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @doronbehar.
-Also, FYI, I've asked upstream for a new release (last one dates back to 2018). https://github.com/rndusr/stig/issues/133
+I opened an issue upstream: https://github.com/parnold-x/nasc/issues/145 .
