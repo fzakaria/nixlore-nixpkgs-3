@@ -1,40 +1,39 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] syncthing: declare tests from nixosTests
-Date: Thu, 16 Apr 2020 07:07:38 +0000
-Message-ID: <85355.patch.21b8b358bdd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] mpd: declare tests from nixosTests
+Date: Thu, 16 Apr 2020 07:07:39 +0000
+Message-ID: <85355.patch.38daef7bf690@nixpkgs.nixlore.dev>
 In-Reply-To: <85355@nixpkgs.nixlore.dev>
 References: <85355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85355/commits/21b8b358bdd1a1faa3c2521ec9e3d19ec9f0cd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85355/commits/38daef7bf690fee61283d75ecc2e74a7cf46f781
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/syncthing/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/servers/mpd/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 31cf76be5efc..94fec82fdf72 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,4 +1,4 @@
--{ buildGoModule, stdenv, lib, procps, fetchFromGitHub }:
-+{ buildGoModule, stdenv, lib, procps, fetchFromGitHub, nixosTests }:
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index 4f97e3fc7838..d5a3b9de3c0a 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -18,6 +18,7 @@
+ , mpd_clientlib
+ # Tag support
+ , libid3tag
++, nixosTests
+ }:
  
  let
-   common = { stname, target, postInstall ? "" }:
-@@ -35,6 +35,11 @@ let
+@@ -128,6 +129,8 @@ let
+         ++ lib.optional (builtins.elem "systemd" features_)
+           "-Dsystemd_system_unit_dir=etc/systemd/system";
  
-       inherit postInstall;
- 
-+      passthru.tests = with nixosTests; {
-+        init = syncthing-init;
-+        relay = syncthing-relay;
-+      };
++      passthru.tests.nixos = nixosTests.mpd;
 +
-       meta = with lib; {
-         homepage = "https://www.syncthing.net/";
-         description = "Open Source Continuous File Synchronization";
+       meta = with stdenv.lib; {
+         description = "A flexible, powerful daemon for playing music";
+         homepage    = "https://www.musicpd.org/";
