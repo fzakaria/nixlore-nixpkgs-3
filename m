@@ -1,45 +1,45 @@
-From: "geekware" <geekware@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium extension that uses native messaging does not work
-Date: Thu, 16 Apr 2020 10:03:29 +0000
-Message-ID: <85342.c614548670@nixpkgs.nixlore.dev>
-In-Reply-To: <85342@nixpkgs.nixlore.dev>
-References: <85342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: Switch back to builtin Heimdal Kerberos
+Date: Thu, 16 Apr 2020 10:07:58 +0000
+Message-ID: <85362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85342#issuecomment-614548670
-X-GitHub-Login: geekware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85362
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I make test with:
+When not building with the experimental (!!) system MIT Kerberos, Samba
+will use the builtin Heimdal Kerberos. For this reason, enableKerberos =
+true will still include a krb5 implementation, built right into Samba.
 
-```
-{ config, pkgs, lib, ... }:
+There is no benefit in using MIT krb5, however it has some downsides
+like not being able to assign computer GPOs [1].
 
-with lib;
+The ArchWiki [2] also mentions this in their installation section.
 
-{
-environment.systemPackages = (with pkgs; [
-    chromium
-    xdg-desktop-portal-kde
-    plasma-browser-integration
-    plasma-integration
-  ]);
+[1]: https://lists.samba.org/archive/samba/2018-July/216779.html
+[2]: https://wiki.archlinux.org/index.php/Samba/Active_Directory_domain_controller
 
-  programs.chromium = {
-    enable = true;
-    extensions = [
-      "cimiefiiaegbelhefglklhhakcgmhkai" # Plasma integration
-    ];
-  };
+###### Motivation for this change
 
-  environment.etc."chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json".source = "${pkgs.plasma-browser-integration}/etc/chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json";
+###### Things done
 
-}
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+cc @Izorkin @abbradar
 
-in `configuration.nix`.
-
-The same error.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85362
+base-commit: bcfca556f4843dff591cff79c4cae0ba18fa4690
