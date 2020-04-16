@@ -1,47 +1,17 @@
-From: "Raphael Das Gupta" <raphael.das.gupta@hsr.ch>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromedriver: 78.0.3904.70 -> 81.0.4044.69
-Date: Thu, 16 Apr 2020 03:21:50 +0000
-Message-ID: <85353.patch.d219b7b59f97@nixpkgs.nixlore.dev>
-In-Reply-To: <85353@nixpkgs.nixlore.dev>
-References: <85353@nixpkgs.nixlore.dev>
+Subject: Re: ping6: raw socket: Operation not permitted
+Date: Thu, 16 Apr 2020 03:41:41 +0000
+Message-ID: <85345.c614398377@nixpkgs.nixlore.dev>
+In-Reply-To: <85345@nixpkgs.nixlore.dev>
+References: <85345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85353/commits/d219b7b59f97ed39289a598fd34b63ac5e848883
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85345#issuecomment-614398377
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of NixOS/nixpkgs#85302
----
- pkgs/development/tools/selenium/chromedriver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think we need to add it to the apparmor profile here:
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index aed384ba61f9..82ddf753e38d 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -6,12 +6,12 @@ let
-   allSpecs = {
-     x86_64-linux = {
-       system = "linux64";
--      sha256 = "155yilj9w8a6jbkx1axhhkizwdc12krl4xixn10j7n94bvny4w2y";
-+      sha256 = "1mqsangjindfqgvjxgmpgfrcd8a2lqmwl587l0ip0p5wwz8yq5wi";
-     };
- 
-     x86_64-darwin = {
-       system = "mac64";
--      sha256 = "0dzy9ihhbhx4byr2kalwfbn6jbk1hinacdqi25lvhaprdbrh2igh";
-+      sha256 = "18ydf2bk5aiin3yffb9z8215idz65nkhgxq0mmlvwb8gwsdvnwi1";
-     };
-   };
- 
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "chromedriver";
--  version = "78.0.3904.70";
-+  version = "81.0.4044.69";
- 
-   src = fetchurl {
-     url = "https://chromedriver.storage.googleapis.com/${version}/chromedriver_${spec.system}.zip";
+https://github.com/NixOS/nixpkgs/blob/ae94e8923240f7ff7e82abf4783ef4318b8c4464/nixos/modules/security/apparmor-suid.nix
