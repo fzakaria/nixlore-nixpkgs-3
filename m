@@ -1,33 +1,40 @@
-From: "cgevans" <cgevans@users.noreply.github.com>
+From: "Constantine Glen Evans" <cevans@costinet.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tensorflow-bin_2: fix tensorboard dependency
-Date: Thu, 16 Apr 2020 19:47:51 +0000
-Message-ID: <85399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tensorflow-bin_2: change tensorflow-tensorboard to _2
+Date: Thu, 16 Apr 2020 19:47:52 +0000
+Message-ID: <85399.patch.efa52177ff87@nixpkgs.nixlore.dev>
+In-Reply-To: <85399@nixpkgs.nixlore.dev>
+References: <85399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85399/commits/efa52177ff87946152ffc4852dd92892b441260c
 X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #85090.  Tensorboard-bin_2 had the wrong tensorboard as an input, and did not include handling of the tensorboard pip hack (#44381).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85399
-base-commit: 5f814bf9cc466be415d784a9cbf0fbae65428c24
+ pkgs/development/python-modules/tensorflow/2/bin.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/2/bin.nix b/pkgs/development/python-modules/tensorflow/2/bin.nix
+index d32305ff5133..f17a797b6c2e 100644
+--- a/pkgs/development/python-modules/tensorflow/2/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/2/bin.nix
+@@ -19,7 +19,7 @@
+ , opt-einsum
+ , backports_weakref
+ , tensorflow-estimator_2
+-, tensorflow-tensorboard
++, tensorflow-tensorboard_2
+ , cudaSupport ? false
+ , cudatoolkit ? null
+ , cudnn ? null
+@@ -77,7 +77,7 @@ in buildPythonPackage {
+     google-pasta
+     wrapt
+     tensorflow-estimator_2
+-    tensorflow-tensorboard
++    tensorflow-tensorboard_2
+     keras-applications
+     keras-preprocessing
+   ] ++ lib.optional (!isPy3k) mock
