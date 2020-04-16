@@ -1,20 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rss2email: move from /var to /var/lib
-Date: Thu, 16 Apr 2020 13:29:51 +0000
-Message-ID: <85317.c614653621@nixpkgs.nixlore.dev>
-In-Reply-To: <85317@nixpkgs.nixlore.dev>
-References: <85317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.344 -> 32.0.0.363
+Date: Thu, 16 Apr 2020 13:33:01 +0000
+Message-ID: <85373.r394635816@nixpkgs.nixlore.dev>
+In-Reply-To: <85373@nixpkgs.nixlore.dev>
+References: <85373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85317#issuecomment-614653621
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85373#pullrequestreview-394635816
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Jörg Thalheim <notifications@github.com> writes:
-
-> The tmpfiles rules line above needs to be changed to
-> `/var/lib/rss2mail` because new users won't have this directory yet.
-
-Won't systemd create it from StateDirectory?
+Duplicated #85256
