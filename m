@@ -1,12 +1,12 @@
 From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Thu, 16 Apr 2020 15:45:10 +0000
-Message-ID: <76653.c614733451@nixpkgs.nixlore.dev>
+Date: Thu, 16 Apr 2020 15:49:03 +0000
+Message-ID: <76653.c614735598@nixpkgs.nixlore.dev>
 In-Reply-To: <76653@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-614733451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-614735598
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 > 
 > 
-> @alexarice Are you still working on this? I'd like to help.
+> I rebased and moved/renamed some further libraries: https://github.com/turion/nixpkgs/tree/agda-rework
 
-I am working on this in the sense that I am waiting for something to happen. To my knowledge only the standard library has released a version for 2.6.1. I don't know if this is a blocker for the pull request
+Have you tried building that, I believe it won't work as this pulls the `*.agda-lib` name from `pname` by default.
