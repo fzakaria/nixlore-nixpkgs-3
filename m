@@ -1,27 +1,35 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-wrapper: remove dead npapi plugin code
-Date: Thu, 16 Apr 2020 08:10:15 +0000
-Message-ID: <85307.rc409363608@nixpkgs.nixlore.dev>
-In-Reply-To: <85307.rc409306526@nixpkgs.nixlore.dev>
-References: <85307@nixpkgs.nixlore.dev> <85307.rc409306526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel_latest: 2.1.0 -> 3.0.0
+Date: Thu, 16 Apr 2020 08:13:36 +0000
+Message-ID: <85356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85307#discussion_r409363608
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85356
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -38,32 +35,25 @@ let
-> [...]
-> +            "enableGoogleTalkPlugin"
-> +            "enableFriBIDPlugin"
-> +            "enableGnomeExtensions"
-> +            "enableBluejeans"
-> +            "enableAdobeReader"
-> +          ];
-> +        in if removed != []
-> +           then throw "Your configuration mentions ${lib.concatMapStringsSep ", " (p: browserName + "." + p) removed}. All plugin related options have been removed since Firefox no longer supports npapi plugins"
+###### Motivation for this change
 
-Will add a link
+Upgrade to latest version of Bazel.
+
+###### Things done
+
+Renamed `bazel_2` to `bazel_latest`, upgraded.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85356
+base-commit: b231ac2101b1d5289525ff60fdaa442680570740
