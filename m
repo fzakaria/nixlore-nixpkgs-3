@@ -1,35 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqalculate: 3.8.0 -> 3.9.0
-Date: Thu, 16 Apr 2020 03:02:38 +0000
-Message-ID: <85216.c614388400@nixpkgs.nixlore.dev>
-In-Reply-To: <85216@nixpkgs.nixlore.dev>
-References: <85216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fira-code: 3 -> 3.1
+Date: Thu, 16 Apr 2020 03:03:46 +0000
+Message-ID: <85352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85216#issuecomment-614388400
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85352
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1 package failed to build:
-> 
-> - nasc
 
-Seems to truly break `nasc` and it's not broken on `master`. Output:
+###### Motivation for this change
+Changelog; https://github.com/tonsky/FiraCode/releases/tag/3.1
 
-```
-building
-build flags: -j2 -l2 SHELL=/nix/store/ffli6m23501dkiznwlkf6n4xvrj02snr-bash-4.4-p23/bin/bash
-Scanning dependencies of target qalculatenasc
-[  5%] Building CXX object libqalculatenasc/CMakeFiles/qalculatenasc.dir/QalculateNasc.cc.o
-/build/source/libqalculatenasc/QalculateNasc.cc: In function 'char* get_function_name(int)':
-/build/source/libqalculatenasc/QalculateNasc.cc:38:13: error: 'string' was not declared in this scope; did you mean 'std::string'?
-   38 |             string str = ename_r->name;
-      |             ^~~~~~
-      |             std::string
-```
+###### Things done
 
-The problem seems to be a missing `using namespace std;`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Perhaps the previous version of `libqalculate` brought that `using` in with an `#include` (that would be bad)?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85352
+base-commit: 74946536fe44025975c17409e8c79b5f7e70fbd0
