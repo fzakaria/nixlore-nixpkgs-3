@@ -1,17 +1,20 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add peertube
-Date: Fri, 17 Apr 2020 07:54:38 +0000
-Message-ID: <84189.c615101610@nixpkgs.nixlore.dev>
-In-Reply-To: <84189@nixpkgs.nixlore.dev>
-References: <84189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio: 4.1.0 -> 4.3.1
+Date: Fri, 17 Apr 2020 08:04:45 +0000
+Message-ID: <84190.r395243748@nixpkgs.nixlore.dev>
+In-Reply-To: <84190@nixpkgs.nixlore.dev>
+References: <84190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84189#issuecomment-615101610
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84190#pullrequestreview-395243748
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hrm. Any idea why the peertube instance would randomly try to write to the store?
+Approved.
 
-He periodically tries to upgrade youtube-dl (which makes sense since it is a software that changes often and needs to stay up to date). In normal system it would just update the file, but here it will result in trying to write in the store. I planned to patch it to symlink to /var/lib but didn’t take the time to
+tested with `nix-review` and used esphome to compile and deploy an esp8266.
+compiling and uploading worked as expected
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
