@@ -1,22 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 19:54:29 +0000
-Message-ID: <85417.rc410438952@nixpkgs.nixlore.dev>
-In-Reply-To: <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev> <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flow: 0.122.0 -> 0.123.0
+Date: Fri, 17 Apr 2020 20:00:55 +0000
+Message-ID: <85423.merged.1587153655@nixpkgs.nixlore.dev>
+In-Reply-To: <85423@nixpkgs.nixlore.dev>
+References: <85423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410438952
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85423
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/surf-display/default.nix b/pkgs/desktops/surf-display/default.nix
-> @@ -53,5 +53,6 @@ stdenv.mkDerivation rec {
->      maintainers = with maintainers; [ etu ];
->      license = licenses.gpl2;
->      platforms = platforms.linux;
-> +    broken = true;
-
-surf-display is not broken on master: https://hydra.nixos.org/jobset/nixpkgs/trunk/jobs-tab?filter=surf-display
+Merged into master as 2f33062f5375299fecfc06d3849811b2e0b45d0e.
