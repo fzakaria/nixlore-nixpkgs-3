@@ -1,59 +1,19 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: Get rid of -dumpmachine in favor of static info
-Date: Fri, 17 Apr 2020 23:00:07 +0000
-Message-ID: <85468.patch.204d7104053d@nixpkgs.nixlore.dev>
-In-Reply-To: <85468@nixpkgs.nixlore.dev>
-References: <85468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Fri, 17 Apr 2020 23:00:11 +0000
+Message-ID: <85334.r395817271@nixpkgs.nixlore.dev>
+In-Reply-To: <85334@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85468/commits/204d7104053d5d97c0036e20a912814d63f71e6f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#pullrequestreview-395817271
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/common.nix        | 2 +-
- .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
- pkgs/build-support/cc-wrapper/default.nix                       | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 4dc2df91f8ad..5dc791631d8b 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -180,7 +180,7 @@ stdenv.mkDerivation ({
-       $(< ${stdenv.cc}/nix-support/cc-cflags) \
-       ${stdenv.cc.default_cxx_stdlib_compile} \
-       ${lib.optionalString stdenv.cc.isClang "-idirafter ${stdenv.cc.cc}/lib/clang/${lib.getVersion stdenv.cc.cc}/include"} \
--      ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/$(cc -dumpmachine)"} \
-+      ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/${stdenv.hostPlatform.config}"} \
-       $NIX_CFLAGS_COMPILE"
- 
-     echo "ac_add_options BINDGEN_CFLAGS='$BINDGEN_CFLAGS'" >> $MOZCONFIG
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 797d7b17ec2d..19c572af2795 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -191,7 +191,7 @@ stdenv.mkDerivation rec {
-           lib.getVersion stdenv.cc.cc
-         } -isystem ${stdenv.cc.cc}/include/c++/${
-           lib.getVersion stdenv.cc.cc
--        }/$(cc -dumpmachine)"
-+        }/${stdenv.hostPlatform.config}"
-       } \
-       $NIX_CFLAGS_COMPILE"
- 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 96d48ecbc79d..f6248335052c 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -48,7 +48,7 @@ let
-   coreutils_bin = if nativeTools then "" else getBin coreutils;
- 
-   default_cxx_stdlib_compile = if (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools && cc ? gcc) && !(targetPlatform.useLLVM or false) then
--    "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)"
-+    "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/${targetPlatform.config}"
-   else if targetPlatform.isDarwin && (libcxx != null) && (cc.isClang or false) && !(targetPlatform.useLLVM or false) then
-     "-isystem ${libcxx}/include/c++/v1"
-   else "";
+So long story short, after posting my last comment I realized that I had to reboot for a kernel update anyway and I decided to try using  `systemctl --user --wait import-environment` which is working perfectly fine now -> big :+1: from my side :)
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
