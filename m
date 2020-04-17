@@ -1,17 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update Haskell package set to LTS 15.8 (plus other fixes)
-Date: Fri, 17 Apr 2020 16:21:18 +0000
-Message-ID: <85178.c615338336@nixpkgs.nixlore.dev>
-In-Reply-To: <85178@nixpkgs.nixlore.dev>
-References: <85178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: fixing pulseaudio access
+Date: Fri, 17 Apr 2020 16:28:09 +0000
+Message-ID: <85451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85178#issuecomment-615338336
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guibou I hadn't known about `krank` until now, that sounds really useful also for my own projects (and especially ugprades of NixOS!).
+###### Motivation for this change
 
-No specific requests yet, but I noticed one thing: Given that `krank` is a Haskell program, could you add it to Stackage? That would significantly increase the chances that it itself will not break in nixpkgs (reducing maintenance effort over here), and will also make it much easier to get it to build e.g. in [static-haskell-nix](https://github.com/nh2/static-haskell-nix).
+I've discovered an issue with Microsoft Teams, related to audio quality. Wrapping it with a LD_LIBRARY_PATH fixes #85449 for me.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85451
+base-commit: eeb257f04df9ff55f0be4d8eba2a377005885a4d
