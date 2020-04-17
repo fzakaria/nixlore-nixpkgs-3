@@ -1,27 +1,18 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Fri, 17 Apr 2020 20:55:01 +0000
-Message-ID: <85334.rc410465025@nixpkgs.nixlore.dev>
-In-Reply-To: <85334.rc410464791@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev> <85334.rc410464791@nixpkgs.nixlore.dev>
+Subject: services.calibre-server: Support more than one library
+Date: Fri, 17 Apr 2020 20:58:08 +0000
+Message-ID: <85459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#discussion_r410465025
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85459
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/0007-Add-some-NixOS-specific-unit-directories.patch b/pkgs/os-specific/linux/systemd/0007-Add-some-NixOS-specific-unit-directories.patch
-> @@ -0,0 +1,107 @@
-> [...]
-> +Date: Fri, 19 Dec 2014 14:46:17 +0100
-> +Subject: [PATCH 07/27] Add some NixOS-specific unit directories
-> +
-> +Look in /nix/var/nix/profiles/default/lib/systemd for units provided
-> +by packages in the default (system-wide) profile, and in
-> +/etc/systemd-mutable/system for persistent, mutable units (not
-> +recommended).
-> +
+`services.calibre-server` has an option `libraryDir` that takes a single path for the library directory. This prevents serving more than one library with `calibre-server`, which it supports by simply listing the libraries: `calibre-server library1 library2 …`
 
-cc @svanderburg
+I would like to replace the `libraryDir` option by `libraryDir` of type list of paths, but removing the `libraryDir` option is presumably a breaking change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85459
