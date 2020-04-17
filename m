@@ -1,73 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skopeo: cleanup
-Date: Fri, 17 Apr 2020 00:08:13 +0000
-Message-ID: <85414.patch.6dc7443d1b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skopeo: install completion
+Date: Fri, 17 Apr 2020 00:08:14 +0000
+Message-ID: <85414.patch.c34bc1d8240d@nixpkgs.nixlore.dev>
 In-Reply-To: <85414@nixpkgs.nixlore.dev>
 References: <85414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85414/commits/6dc7443d1b41df8365174ffeff3bf94a44f683ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85414/commits/c34bc1d8240d38f54b34569f09bffc4f0f5e8662
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/skopeo/default.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/tools/skopeo/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index 4425640828cc..c18a767928e7 100644
+index c18a767928e7..7d4e4e0c69ed 100644
 --- a/pkgs/development/tools/skopeo/default.nix
 +++ b/pkgs/development/tools/skopeo/default.nix
-@@ -1,5 +1,4 @@
- { stdenv
--, lib
- , buildGoPackage
- , fetchFromGitHub
- , runCommand
-@@ -12,8 +11,6 @@
+@@ -9,6 +9,7 @@
+ , pkg-config
+ , libselinux
  , go-md2man
++, installShellFiles
  }:
  
--with stdenv.lib;
--
  let
-   version = "0.2.0";
+@@ -37,7 +38,7 @@ buildGoPackage {
  
-@@ -28,6 +25,8 @@ let
+   excludedPackages = [ "integration" ];
  
-   goPackagePath = "github.com/containers/skopeo";
+-  nativeBuildInputs = [ pkg-config go-md2man ];
++  nativeBuildInputs = [ pkg-config go-md2man installShellFiles ];
+   buildInputs = [ gpgme ]
+   ++ stdenv.lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
  
-+  vendorPath = "${goPackagePath}/vendor/github.com/containers/image/v5";
-+
- in
- buildGoPackage {
-   pname = "skopeo";
-@@ -36,20 +35,16 @@ buildGoPackage {
- 
-   outputs = [ "bin" "man" "out" ];
- 
--  excludedPackages = "integration";
-+  excludedPackages = [ "integration" ];
- 
--  nativeBuildInputs = [ pkg-config (lib.getBin go-md2man) ];
--  buildInputs = [ gpgme ] ++ lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
-+  nativeBuildInputs = [ pkg-config go-md2man ];
-+  buildInputs = [ gpgme ]
-+  ++ stdenv.lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
- 
-   buildFlagsArray = ''
-     -ldflags=
--    -X github.com/containers/skopeo/vendor/github.com/containers/image/v5/signature.systemDefaultPolicyPath=${defaultPolicyFile}
--    -X github.com/containers/skopeo/vendor/github.com/containers/image/v5/internal/tmpdir.unixTempDirForBigFiles=/tmp
--  '';
--
--  preBuild = ''
--    export CGO_CFLAGS="$CFLAGS"
--    export CGO_LDFLAGS="$LDFLAGS"
-+    -X ${vendorPath}/signature.systemDefaultPolicyPath=${defaultPolicyFile}
-+    -X ${vendorPath}/internal/tmpdir.unixTempDirForBigFiles=/tmp
+@@ -51,6 +52,7 @@ buildGoPackage {
+     # depends on buildGoPackage not changing …
+     pushd ./go/src/${goPackagePath}
+     make install-docs MANINSTALLDIR="$man/share/man"
++    installShellCompletion --bash completions/bash/skopeo
+     popd
    '';
  
-   postBuild = ''
