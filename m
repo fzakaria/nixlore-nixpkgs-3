@@ -1,17 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nexus: 3.18.1-01 -> 3.22.0-02 (backport)
-Date: Fri, 17 Apr 2020 09:04:49 +0000
-Message-ID: <85429.c615133537@nixpkgs.nixlore.dev>
-In-Reply-To: <85429@nixpkgs.nixlore.dev>
-References: <85429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [nixpkgs-19.09]: neomutt: 20180716 -> 2019-10-25
+Date: Fri, 17 Apr 2020 09:12:18 +0000
+Message-ID: <85434.c615137020@nixpkgs.nixlore.dev>
+In-Reply-To: <85434@nixpkgs.nixlore.dev>
+References: <85434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85429#issuecomment-615133537
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85434#issuecomment-615137020
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ironpinguin
-@aespinosa
-@Ma27
+@GrahamcOfBorg build neomutt
