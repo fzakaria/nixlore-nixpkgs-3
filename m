@@ -1,27 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sogo: init at 4.3.2
-Date: Fri, 17 Apr 2020 19:03:00 +0000
-Message-ID: <79175.rc410415192@nixpkgs.nixlore.dev>
-In-Reply-To: <79175.rc409875596@nixpkgs.nixlore.dev>
-References: <79175@nixpkgs.nixlore.dev> <79175.rc409875596@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages wrapper does not work with ghc-8.10.1
+Date: Fri, 17 Apr 2020 19:03:01 +0000
+Message-ID: <79441.closed.1587150181@nixpkgs.nixlore.dev>
+In-Reply-To: <79441@nixpkgs.nixlore.dev>
+References: <79441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175#discussion_r410415192
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/79441
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/sogo/default.nix b/pkgs/servers/web-apps/sogo/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    rmdir $out/sbin
-> +
-> +    # Make sogo find its files
-> +    for bin in $out/bin/*; do
-> +      wrapProgram $bin --prefix LD_LIBRARY_PATH : $out/lib/sogo --prefix GNUSTEP_CONFIG_FILE : $out/share/GNUstep/GNUstep.conf
-> +    done
-> +  '';
-> +
-
-That was because it `lndir`s sope in, in line 55. So with the empty folder gone there, it should be gone here now, as well.
+Closed.
