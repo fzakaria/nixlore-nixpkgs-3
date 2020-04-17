@@ -1,18 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "konstantinous" <konstantinous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] kio-gdrive: init at version 1.2.7
-Date: Fri, 17 Apr 2020 08:04:03 +0000
-Message-ID: <70754.r395215312@nixpkgs.nixlore.dev>
-In-Reply-To: <70754@nixpkgs.nixlore.dev>
-References: <70754@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 15:56:56 +0000
+Message-ID: <70754.rc410316159@nixpkgs.nixlore.dev>
+In-Reply-To: <70754.rc410052901@nixpkgs.nixlore.dev>
+References: <70754@nixpkgs.nixlore.dev> <70754.rc410052901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754#pullrequestreview-395215312
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70754#discussion_r410316159
+X-GitHub-Login: konstantinous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/accounts-qml-module/default.nix b/pkgs/development/libraries/accounts-qml-module/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  qmakeFlags = [
+> +    "CONFIG+=no_docs"
+> +  ];
+> +
+> +  preConfigure = ''
+> +    export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
+> +    substituteInPlace src/src.pro --replace '$$[QT_INSTALL_BINS]' '${qtdeclarative.dev}/bin'
 
-I'm not a KDE user, I could set up a test environment but I wouldn't know how to use this properly so I trust you saying it's working well.
-On the packaging sides of things it looks good besides the bunch of small improvements that I mentioned. By the way, good job and thank you for contributing.
+They are not needed anymore. You are right. Probably I forgot to pull latest changes before testing.
