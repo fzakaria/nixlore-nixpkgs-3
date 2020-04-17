@@ -1,17 +1,24 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 12:59:53 +0000
-Message-ID: <83769.r395405501@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 13:09:28 +0000
+Message-ID: <83769.rc410210631@nixpkgs.nixlore.dev>
+In-Reply-To: <83769.rc410186030@nixpkgs.nixlore.dev>
+References: <83769@nixpkgs.nixlore.dev> <83769.rc410186030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#pullrequestreview-395405501
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410210631
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+> @@ -266,7 +373,13 @@ in
+>        "d ${cfg.stateDir}/meta 0750 ${user} ${group} - -"
+>        "d ${cfg.stateDir}/pages 0750 ${user} ${group} - -"
+>        "d ${cfg.stateDir}/tmp 0750 ${user} ${group} - -"
+> -    ];
+> +      "C ${cfg.usersFile} 0640 ${user} ${group} - ${pkg hostName cfg}/share/dokuwiki/conf/users.auth.php.dist"
+> +    ] ++ lib.optional (cfg.acl == null) "C ${cfg.aclFile} 0640 ${user} ${group} - ${pkg hostName cfg}/share/dokuwiki/conf/acl.auth.php"
 
-Other than that, works really great, awesome job!!!
+See a84c2f4
