@@ -1,15 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell simple-affine-space: Disable test suite
-Date: Fri, 17 Apr 2020 00:23:55 +0000
-Message-ID: <85403.merged.1587083035@nixpkgs.nixlore.dev>
-In-Reply-To: <85403@nixpkgs.nixlore.dev>
-References: <85403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pidgin-carbons: 0.1.3 -> 0.2.2
+Date: Fri, 17 Apr 2020 00:26:51 +0000
+Message-ID: <85276.c614966773@nixpkgs.nixlore.dev>
+In-Reply-To: <85276@nixpkgs.nixlore.dev>
+References: <85276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85403
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85276#issuecomment-614966773
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f2ab522ee9d7e52193dd93a4103d5826c1c993f1.
+OK, I've removed you from its maintainers list.
+
+Merging because the upgrade looks good otherwise, let's see if somebody steps up as maintainer once it breaks.
