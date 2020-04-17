@@ -1,29 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 04:10:58 +0000
-Message-ID: <85417.rc409981958@nixpkgs.nixlore.dev>
-In-Reply-To: <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev> <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.neo: init at 0.8.0
+Date: Fri, 17 Apr 2020 04:16:43 +0000
+Message-ID: <85420.c615031641@nixpkgs.nixlore.dev>
+In-Reply-To: <85420@nixpkgs.nixlore.dev>
+References: <85420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r409981958
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85420#issuecomment-615031641
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1501,4 +1502,28 @@ self: super: {
-> [...]
-> +  provenience = markBroken super.provenience;
-> +  refractor = markBroken super.refractor;
-> +  shwifty = markBroken super.shwifty;
-> +  smallcheck-kind-generics = markBroken super.smallcheck-kind-generics;
-> +  traversal-template = markBroken super.traversal-template;
-> +  vector-text = markBroken super.vector-text;
-> +  zbar = markBroken super.zbar;
-> +
-
-None of the changes in this file should be needed, because Haskell packages are normally semi-automatically marked broken by @peti.
-
-If they do need to be marked broken manually, then there is a separate file that this info should go into.
+@GrahamcOfBorg build python2Packages.neo python37Packages.neo python38Packages.neo
