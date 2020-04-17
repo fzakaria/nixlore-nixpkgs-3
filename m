@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/httpd: fix broken PHP extensions
-Date: Fri, 17 Apr 2020 12:31:05 +0000
-Message-ID: <85402.rc410190347@nixpkgs.nixlore.dev>
-In-Reply-To: <85402.rc410177463@nixpkgs.nixlore.dev>
-References: <85402@nixpkgs.nixlore.dev> <85402.rc410177463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cabal-install-parsers: update Cabal dependency
+Date: Fri, 17 Apr 2020 12:33:55 +0000
+Message-ID: <85440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85402#discussion_r410190347
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85440
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-> @@ -186,14 +186,15 @@ let
-> [...]
-> +          php-with-extensions = symlinkJoin {
->              name = "php-with-extensions-${version}";
->              inherit (php) version;
->              nativeBuildInputs = [ makeWrapper ];
->              passthru = {
->                inherit buildEnv withExtensions enabledExtensions;
->                inherit (php-packages) packages extensions;
-> +              customConfig = "${php-with-extensions}/lib/custom-php.ini";
+#### Motivation for this change
 
-Yeah, I did not like it either but wanted to keep the change minimal. I guess we could hardcode the path to the ini file in the httpd module for now to quickly unbreak this and switch it to `passthru` in #85026.
+This also unbreaks `haskell-ci`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85440
+base-commit: 7400ec8fe7824c428a134c3c341717684058629e
