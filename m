@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa-glu: use HTTPS instead of FTP
-Date: Fri, 17 Apr 2020 22:46:21 +0000
-Message-ID: <85448.merged.1587163581@nixpkgs.nixlore.dev>
-In-Reply-To: <85448@nixpkgs.nixlore.dev>
-References: <85448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Fri, 17 Apr 2020 22:48:01 +0000
+Message-ID: <85334.c615496453@nixpkgs.nixlore.dev>
+In-Reply-To: <85334@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85448
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#issuecomment-615496453
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce283f055bd625d6ba80a8f5b7315721252ce5a9.
+Hmm, didn't know about the `--wait` flag. Will try this out tomorrow, thanks! :)
