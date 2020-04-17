@@ -1,27 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andyseve" <andyseve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: support initrd secrets
-Date: Fri, 17 Apr 2020 14:00:27 +0000
-Message-ID: <85418.rc410242556@nixpkgs.nixlore.dev>
-In-Reply-To: <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
-References: <85418@nixpkgs.nixlore.dev> <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
+Subject: Unexposed taskwarrior theme files
+Date: Fri, 17 Apr 2020 14:16:52 +0000
+Message-ID: <85444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85418#discussion_r410242556
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85444
+X-GitHub-Login: andyseve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -363,9 +356,23 @@ sub addEntry {
-> [...]
->      my $initrd = copyToKernelsDir(Cwd::abs_path("$path/initrd"));
-> -    if ($extraInitrd) {
-> -        $initrd .= " " .$extraInitrdPath->path;
-> +
-> +    # Include second initrd with secrets
-> +    if ($initrdSecrets) {
-> +      # Get last element of path
-> +      $initrd =~ /\/([^\/]+)$/;
+**Unexposed taskwarrior theme files**
+Only place where taskwarrior theme files are available is inside nix store path of taskwarrior. This means that .taskrc needs to be changed every time after taskwarrior is built. It would be great if taskwarrior has an option to expose its theme files.
 
-I think perl also has a proper basename function in its stdlib.
+Please do let me know if there is any way of solving this apart from exposing files.
+
+I am currently running a script manually to fix my taskrc. Here is the script:
+```
+#!/run/current-system/sw/bin/bash
+sed -i '$d' ~/.taskrc
+tw_path=$(nix-build "<nixpkgs>" -A taskwarrior)
+echo "include $tw_path/share/doc/task/rc/solarized-dark-256.theme" >> ~/.taskrc
+```
+Apologies if the bug report is in wrong format.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85444
