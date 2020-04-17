@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft teams: while calling, teams fallbacks on ALSA plugin back-end which butchers the output
-Date: Fri, 17 Apr 2020 17:17:20 +0000
-Message-ID: <85449.c615365620@nixpkgs.nixlore.dev>
-In-Reply-To: <85449@nixpkgs.nixlore.dev>
-References: <85449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
+Date: Fri, 17 Apr 2020 17:19:59 +0000
+Message-ID: <85451.c615366854@nixpkgs.nixlore.dev>
+In-Reply-To: <85451@nixpkgs.nixlore.dev>
+References: <85451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85449#issuecomment-615365620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-615366854
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inside Pavucontrol, you see it uses an "ALSA Plugin" as a backend. It shows ALSA __only__ during a call, on the rest of the software it shows as a standard pulseaudio program output.
+I do not know why it works, but for me it fixed it. I'm not sure it's the cleanest solution. I used `strace` and saw that for some reason some pulseaudio libraries where not loaded (but since the log is a mess, I'm not even sure of this).
