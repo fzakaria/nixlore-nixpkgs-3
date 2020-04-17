@@ -1,35 +1,43 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "Roman Kuznetsov" <roman@kuznero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode, vscodium: 1.44.0 -> 1.44.1
-Date: Fri, 17 Apr 2020 08:00:04 +0000
-Message-ID: <85430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode: 1.44.0 -> 1.44.1
+Date: Fri, 17 Apr 2020 08:00:05 +0000
+Message-ID: <85430.patch.a5f5386b5ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <85430@nixpkgs.nixlore.dev>
+References: <85430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85430/commits/a5f5386b5ce1f6c0f8f02a261798cd6d3530c453
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 4a129e6a3205e9fd7ea9a2cd7c65a90d2b4f0f71)
-
-Original PR to master is [here](https://github.com/NixOS/nixpkgs/pull/85249), #85249
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85430
-base-commit: 5fe104de46afa84f317247f9e62794c15611a66c
+ pkgs/applications/editors/vscode/vscode.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 765520ea9a4c..5496fdfcf426 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -11,8 +11,8 @@ let
+   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "0q1fk5a4ymndnyxzps8960y1rl657q95i2rydbqyjl37y79wmllx";
+-    x86_64-darwin = "02ybgp6v1ray4a867hihp2fvc872ilqla6z52qv90dfjx69g77ib";
++    x86_64-linux = "15jg39hmlnicq0zrz77yar1bmn5y6gp2670dya2qm5klhva9hd0f";
++    x86_64-darwin = "1ghqhn46jpbj3is8q5zcj0biyc7gwinhiz3qdpcnf88ga2blcsz8";
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+@@ -21,7 +21,7 @@ in
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.44.0";
++    version = "1.44.1";
+     pname = "vscode";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
