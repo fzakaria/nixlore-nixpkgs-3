@@ -1,17 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 18:32:03 +0000
-Message-ID: <85417.r395683316@nixpkgs.nixlore.dev>
-In-Reply-To: <85417@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 18:34:17 +0000
+Message-ID: <85417.rc410401216@nixpkgs.nixlore.dev>
+In-Reply-To: <85417.rc409981958@nixpkgs.nixlore.dev>
+References: <85417@nixpkgs.nixlore.dev> <85417.rc409981958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#pullrequestreview-395683316
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410401216
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1501,4 +1502,28 @@ self: super: {
+> [...]
+> +  provenience = markBroken super.provenience;
+> +  refractor = markBroken super.refractor;
+> +  shwifty = markBroken super.shwifty;
+> +  smallcheck-kind-generics = markBroken super.smallcheck-kind-generics;
+> +  traversal-template = markBroken super.traversal-template;
+> +  vector-text = markBroken super.vector-text;
+> +  zbar = markBroken super.zbar;
+> +
 
-The changes related to the Haskell package set should be dropped.
+@peti I understand because of the divergence.
