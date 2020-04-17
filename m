@@ -1,25 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gn: 20190403 -> 2020-03-09
-Date: Fri, 17 Apr 2020 19:38:34 +0000
-Message-ID: <83290.c615429530@nixpkgs.nixlore.dev>
-In-Reply-To: <83290@nixpkgs.nixlore.dev>
-References: <83290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
+Date: Fri, 17 Apr 2020 19:50:45 +0000
+Message-ID: <83474.c615434595@nixpkgs.nixlore.dev>
+In-Reply-To: <83474@nixpkgs.nixlore.dev>
+References: <83474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83290#issuecomment-615429530
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#issuecomment-615434595
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We shouldn't use ${pkgs.gn} to build chromium.
+Note that this workaround is only useful in the case where you're running a local DNS proxy or recursive resolver; if you're running an authoritative DNS server that you want to be accessible from other hosts, then this solution doesn't work, since there's a fundamental clash on external port 53; your only options then are to have them listen on different IP addresses, or running the acme-dns server on loopback and delegating/forwarding a zone to it (like the acme-dns test does with CoreDNS).
 
-I don't necessarily disagree (would e.g. be easier to maintain), but why does this apply to Chromium specifically? There aren't any tagged releases for `gn` so IMO this applies to any package that depends on `gn`. And due to the lack of any tagged release it would IMO make the most sense to base the `gn` version on the current Chromium release (stable channel). Otherwise, how would we decided when to update gn and to which version?
+That said, I agree it'd be nice to have it documented somewhere; I was hoping it could be integrated into the NixOS `dnscrypt-proxy2` module somehow to reliably set up local DNS regardless of what you're running on port 53, but ran into issues I don't quite remember when trying to universalize the setup to the extent that it could be upstreamed. Looking for somewhere to document it on the wiki, the [DNSCrypt](https://nixos.wiki/wiki/DNSCrypt) article uses the old, unmaintained version of dnscrypt-proxy, and the [DNS over TLS](https://nixos.wiki/wiki/DNS_over_TLS) article recommends the [security tire fire](https://twitter.com/FiloSottile/status/1235044425509810176) that is dnsmasq... looks like I have an article to write :)
 
-> First, it breaks other software
-
-Did this PR break anything?
-
-> and second, it is not always possible: one day pkgs.chromium and pkgs.chromiumBeta will require different gn
-
-This is currently the case due to breaking gn changes. We therefore simply override gn for the beta and dev channels.
+Edit: Now documented at https://nixos.wiki/wiki/Encrypted_DNS.
