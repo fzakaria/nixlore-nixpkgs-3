@@ -1,31 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tensorflow-bin_2: fix tensorboard dependency
-Date: Fri, 17 Apr 2020 04:21:55 +0000
-Message-ID: <85399.r395151767@nixpkgs.nixlore.dev>
-In-Reply-To: <85399@nixpkgs.nixlore.dev>
-References: <85399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.timescaledb: 1.6.1 -> 1.7.0
+Date: Fri, 17 Apr 2020 04:29:30 +0000
+Message-ID: <85421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85399#pullrequestreview-395151767
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85421
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM.
+Changelog: https://github.com/timescale/timescaledb/releases/tag/1.7.0
+###### Things done
 
-I tested this by checking out this PR and running the following:
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```console
-$ nix-shell -I nixpkgs=./. -p 'python3.withPackages (p: with p; [tensorflow-bin_2])'
-...
-$ tensorboard  --logdir mylogdir   # this was run in the nix-shell
-```
-
-`tensorboard` appears to run fine.
-
-I had noticed the collision of the `tensorboard` binaries before, so I think this fixes it.
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85421
+base-commit: 919293492b7162227804b0a95030860af7afbc68
