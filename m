@@ -1,17 +1,19 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "mawis" <mawis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: fix gog integration
-Date: Thu, 16 Apr 2020 19:00:24 +0000
-Message-ID: <78439.r394916953@nixpkgs.nixlore.dev>
-In-Reply-To: <78439@nixpkgs.nixlore.dev>
-References: <78439@nixpkgs.nixlore.dev>
+Subject: Re: Suspend to RAM does not work
+Date: Fri, 17 Apr 2020 07:26:25 +0000
+Message-ID: <78286.c615089194@nixpkgs.nixlore.dev>
+In-Reply-To: <78286@nixpkgs.nixlore.dev>
+References: <78286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78439#pullrequestreview-394916953
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78286#issuecomment-615089194
+X-GitHub-Login: mawis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I also noticed that while the computer wakes up after about a second, it goes to sleep correctly, if I run `systemctl suspend` a second time.
 
-Reviewed-by: Valodim <Valodim@users.noreply.github.com>
+I have to update this. It seemed it was working after the second time, but I noticed that I often have to run this command several times before the computer finally stays in suspend to RAM.
+
+It's getting very annoying.
