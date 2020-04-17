@@ -1,39 +1,27 @@
-From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cabal-install-parsers: update Cabal dependency
-Date: Fri, 17 Apr 2020 12:33:56 +0000
-Message-ID: <85440.patch.84f5e9806cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <85440@nixpkgs.nixlore.dev>
-References: <85440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/httpd: fix broken PHP extensions
+Date: Fri, 17 Apr 2020 12:42:15 +0000
+Message-ID: <85402.rc410195989@nixpkgs.nixlore.dev>
+In-Reply-To: <85402.rc410177463@nixpkgs.nixlore.dev>
+References: <85402@nixpkgs.nixlore.dev> <85402.rc410177463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85440/commits/84f5e9806cf3c3abe41210a0f38ecef3550310d7
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85402#discussion_r410195989
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also unbreaks `haskell-ci`.
----
- .../development/haskell-modules/configuration-common.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -186,14 +186,15 @@ let
+> [...]
+> +          php-with-extensions = symlinkJoin {
+>              name = "php-with-extensions-${version}";
+>              inherit (php) version;
+>              nativeBuildInputs = [ makeWrapper ];
+>              passthru = {
+>                inherit buildEnv withExtensions enabledExtensions;
+>                inherit (php-packages) packages extensions;
+> +              customConfig = "${php-with-extensions}/lib/custom-php.ini";
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 866b856864b0..29fcd5c7167f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1453,9 +1453,12 @@ self: super: {
-   # details.
-   cryptonite = dontCheck super.cryptonite;
- 
--  # The test suite depends on an impure cabal-install installation
--  # in $HOME, which we don't have in our build sandbox.
--  cabal-install-parsers = dontCheck super.cabal-install-parsers;
-+  # The test suite depends on an impure cabal-install installation in
-+  # $HOME, which we don't have in our build sandbox, and it is keeping
-+  # up with the most recent Cabal version.
-+  cabal-install-parsers = dontCheck (super.cabal-install-parsers.overrideScope (self: super: {
-+    Cabal = self.Cabal_3_2_0_0;
-+  }));
- 
-   # haskell-ci-0.8 needs cabal-install-parsers ==0.1, but we have 0.2.
-   haskell-ci = doJailbreak super.haskell-ci;
+Dropped the commit.
