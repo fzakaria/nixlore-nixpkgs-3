@@ -1,32 +1,22 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.PDL and dep
-Date: Fri, 17 Apr 2020 19:21:07 +0000
-Message-ID: <85013.rc410423613@nixpkgs.nixlore.dev>
-In-Reply-To: <85013.patch.fb1ff72f7404@nixpkgs.nixlore.dev>
-References: <85013@nixpkgs.nixlore.dev> <85013.patch.fb1ff72f7404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darcs: compile with ghc 8.8
+Date: Fri, 17 Apr 2020 19:33:15 +0000
+Message-ID: <84573.c615427429@nixpkgs.nixlore.dev>
+In-Reply-To: <84573@nixpkgs.nixlore.dev>
+References: <84573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013#discussion_r410423613
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84573#issuecomment-615427429
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -14747,6 +14762,52 @@ let
-> [...]
->    };
->  
-> +  PDL = buildPerlPackage rec {
-> +    pname = "PDL";
-> +    version = "2.019";
-> +    src = fetchurl {
-> +      url = "mirror://cpan/authors/id/C/CH/CHM/${pname}-${version}.tar.gz";
-> +      sha256 = "51a47beedb1dd5bb4b6f6441a0ad38d4c95d7cbf3bf6b1b4c9128732ea2d77fe";
+> > This is pretty hard to understand what is going on. Is there any way to get a patch for this instead of using `sed`?
+> 
+> I've run the commands and produced this:
+> 
+> [darcs-Compile-against-GHC-8.8.patch.txt](https://github.com/NixOS/nixpkgs/files/4494717/darcs-Compile-against-GHC-8.8.patch.txt)
 
-Latest PDL is maintained by ETJ https://metacpan.org/pod/PDL
-
-```suggestion
-      url = "mirror://cpan/authors/id/E/ET/ETJ/${pname}-${version}.tar.gz";
-      sha256 = "1szgyivnjiqrlclvh14ccg3vyfzlnz59bjqchlcrjbkirkd3y331";
-```
+Thanks. I took your patch and remove the changes in comments ;-)
+I've also rebase this PR to haskell-updates.
