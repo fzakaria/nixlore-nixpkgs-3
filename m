@@ -1,13 +1,13 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 13:22:43 +0000
-Message-ID: <83769.rc410218319@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 13:31:01 +0000
+Message-ID: <83769.rc410223571@nixpkgs.nixlore.dev>
 In-Reply-To: <83769.rc410188690@nixpkgs.nixlore.dev>
 References: <83769@nixpkgs.nixlore.dev> <83769.rc410188690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410218319
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410223571
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              options.forceSSL.default = true;
 > +              options.enableACME.default = true;
 
-Since would be an independent change, so you could open a new MR for this.
+Sure, could do that, but since you did such a great job in refactoring a few things here and there, I though it would be a nice addition to the PR. But you're right, we can definitely keep it separated, it's just nice to have and not subject of this PR.
