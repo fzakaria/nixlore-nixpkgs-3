@@ -1,15 +1,17 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 15:31:19 +0000
-Message-ID: <83769.r395556532@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] installShellFiles: Enhance installShellCompletion
+Date: Fri, 17 Apr 2020 19:11:41 +0000
+Message-ID: <83630.c615417065@nixpkgs.nixlore.dev>
+In-Reply-To: <83630@nixpkgs.nixlore.dev>
+References: <83630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#pullrequestreview-395556532
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83630#issuecomment-615417065
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How does one access `aclUse` inside of the function. The way I tried it does not seem to work. I don't get how the function is called / which arguments are passed to it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-may-2019/3032/139
