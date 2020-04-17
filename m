@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nexus: 3.18.1-01 -> 3.22.0-02 (backport)
-Date: Fri, 17 Apr 2020 13:12:16 +0000
-Message-ID: <85429.c615236286@nixpkgs.nixlore.dev>
-In-Reply-To: <85429@nixpkgs.nixlore.dev>
-References: <85429@nixpkgs.nixlore.dev>
+Subject: meson: Consider switching builder to backend-agnostic compile command
+Date: Fri, 17 Apr 2020 13:32:38 +0000
+Message-ID: <85441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85429#issuecomment-615236286
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85441
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @grahamc could you take a look, ofborg seems to have problems here :)
+## Issue description
+
+Meson 0.54.0 (PR at #85349) introduces a [backend-agnostic compile command](https://mesonbuild.com/Release-notes-for-0-54-0.html#backend-agnostic-compile-command).
+
+That means you can run `meson compile -C builddir`, instead having to rely on the internal choice of `ninja` as the compile command. This is similar to how `CMake` does it with its `cmake --build`, and probably a good choice.
+
+We should consider using this in all packages instead of depending on both `ninja` and `meson` in packages that build with Meson.
+
+We should probably do it 1 release later than the one that introduces Meson 0.54.0 (so, probably for 21.03), as to not disturb people who use overrides or so made specific to `ninja`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85441
