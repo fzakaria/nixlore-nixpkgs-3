@@ -1,41 +1,50 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "Matt Huszagh" <huszaghmatt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad: add option to override footprint, symbol and 3d model locations
-Date: Fri, 17 Apr 2020 19:17:16 +0000
-Message-ID: <85456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: set default footprint, symbol library and package locations
+Date: Fri, 17 Apr 2020 19:17:17 +0000
+Message-ID: <85456.patch.9320c69ecb65@nixpkgs.nixlore.dev>
+In-Reply-To: <85456@nixpkgs.nixlore.dev>
+References: <85456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85456/commits/9320c69ecb65d25a8eecb32b02652c5ff8443e4d
 X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR makes it easy to supply custom library locations, which is useful when working on the libraries or using a git version.
+Previously, these library locations were set absolutely. This
+prevented overriding their locations with environment variables. Now,
+setting the corresponding environment variable will override the
+setting in the environment wrapper. For instance, I can set
 
-I'm not really sure what the standard nixpkgs practice is here. I like this solution because it makes it really easy to work on the various libraries or use a git version. As I see it, the two main alternatives to this are:
+KISYSMOD=/some/path/to/footprints
 
-1. Do it in an overlay.
-2. Do it manually with the "Manage Symbol Libraries..." and "Manage Footprint Libraries...", etc. GUI menu options.
-
-I don't like option 1 because correctly doing this with an overlay does not seem trivial, although maybe someone better at Nix will show me why it's easy. I'm also not a fan of option 2 because the GUI options don't allow you to specify a path that Kicad looks in for the libraries. Rather, you have to specify each library/footprint file individually which is a lot of unnecessary work when doing a lot of work on the kicad libraries. Option 2 also doesn't help when you want to use the git master version of a library.
-
-What are people's thoughts on this?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+and this will be used as my footprint library instead of the default
+footprint library in the nix store. This feature is particularly
+useful for having kicad libraries which are writable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85456
-base-commit: 0591c324285cb891e4202b9978fd73d2a767bde4
+ pkgs/applications/science/electronics/kicad/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 7bf45a8fc548..7290503311d3 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -197,13 +197,13 @@ stdenv.mkDerivation rec {
+     "--prefix XDG_DATA_DIRS : ${cups}/share"
+     "--prefix GIO_EXTRA_MODULES : ${gnome3.dconf}/lib/gio/modules"
+ 
+-    "--set KISYSMOD ${footprints}/share/kicad/modules"
+-    "--set KICAD_SYMBOL_DIR ${symbols}/share/kicad/library"
+-    "--set KICAD_TEMPLATE_DIR ${templates}/share/kicad/template"
++    "--set-default KISYSMOD ${footprints}/share/kicad/modules"
++    "--set-default KICAD_SYMBOL_DIR ${symbols}/share/kicad/library"
++    "--set-default KICAD_TEMPLATE_DIR ${templates}/share/kicad/template"
+     "--prefix KICAD_TEMPLATE_DIR : ${symbols}/share/kicad/template"
+     "--prefix KICAD_TEMPLATE_DIR : ${footprints}/share/kicad/template"
+   ]
+-  ++ optionals (with3d) [ "--set KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
++  ++ optionals (with3d) [ "--set-default KISYS3DMOD ${packages3d}/share/kicad/modules/packages3d" ]
+   ++ optionals (withNgspice) [ "--prefix LD_LIBRARY_PATH : ${libngspice}/lib" ]
+ 
+   # infinisil's workaround for #39493
