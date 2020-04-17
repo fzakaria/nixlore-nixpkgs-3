@@ -1,23 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 10:00:11 +0000
-Message-ID: <85417.rc410121987@nixpkgs.nixlore.dev>
-In-Reply-To: <85417.patch.71f0413cf430@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev> <85417.patch.71f0413cf430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperwork: unmark as broken
+Date: Fri, 17 Apr 2020 10:06:03 +0000
+Message-ID: <85436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410121987
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85436
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aria2p/default.nix b/pkgs/development/python-modules/aria2p/default.nix
-> @@ -39,5 +40,6 @@ buildPythonPackage rec {
->      description = "Command-line tool and library to interact with an aria2c daemon process with JSON-RPC";
->      license = licenses.isc;
->      maintainers = with maintainers; [ koral ];
-> +    broken = isPy38;
+I even fetched it from the cache.
 
-We use `disabled = isPy38` instead of `broken` for `pythonPackages`.
-cc @FRidh
+Something must have gone wrong with https://github.com/NixOS/nixpkgs/pull/85331
+
+cc https://github.com/NixOS/nixpkgs/pull/85417
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85436
+base-commit: a68f099e182cb3d42e88d7844d90dab6148af6ba
