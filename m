@@ -1,26 +1,27 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: Simplify unit script names
-Date: Fri, 17 Apr 2020 10:36:27 +0000
-Message-ID: <85428.rc410139606@nixpkgs.nixlore.dev>
-In-Reply-To: <85428.rc410110799@nixpkgs.nixlore.dev>
-References: <85428@nixpkgs.nixlore.dev> <85428.rc410110799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skopeo: cleanup
+Date: Fri, 17 Apr 2020 10:38:41 +0000
+Message-ID: <85414.rc410140578@nixpkgs.nixlore.dev>
+In-Reply-To: <85414.rc410034289@nixpkgs.nixlore.dev>
+References: <85414@nixpkgs.nixlore.dev> <85414.rc410034289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85428#discussion_r410139606
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85414#discussion_r410140578
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -201,8 +201,13 @@ let
->      ];
+> diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+> @@ -28,28 +25,26 @@ let
+> [...]
+>    outputs = [ "bin" "man" "out" ];
 >  
->    makeJobScript = name: text:
-> -    let mkScriptName =  s: "unit-script-" + (replaceChars [ "\\" "@" ] [ "-" "_" ] (shellEscape s) );
-> -    in  pkgs.writeTextFile { name = mkScriptName name; executable = true; inherit text; };
-> +    let
-> +      scriptName = replaceChars [ "\\" "@" ] [ "-" "_" ] (shellEscape name);
-> +      out = pkgs.writeShellScriptBin scriptName ''
+> -  excludedPackages = "integration";
+> +  excludedPackages = [ "integration" ];
+>  
+> -  nativeBuildInputs = [ pkg-config (lib.getBin go-md2man) ];
+> -  buildInputs = [ gpgme ] ++ lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
+> +  nativeBuildInputs = [ pkg-config go-md2man ];
 
-Oh, yes, I meant to remove it, thanks.
+Yeah. Should be fine.
