@@ -1,37 +1,32 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k3d: Fix build: Use the same GCC version for boost dependency
-Date: Fri, 17 Apr 2020 21:11:39 +0000
-Message-ID: <85460.patch.4328c3271341@nixpkgs.nixlore.dev>
-In-Reply-To: <85460@nixpkgs.nixlore.dev>
-References: <85460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemfd: init at 0.3.0
+Date: Fri, 17 Apr 2020 21:12:09 +0000
+Message-ID: <85461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85460/commits/4328c3271341b7f19a5046cfbe4758fc7ce31fe6
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85461
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+###### Motivation for this change
+A nifty development tool to work with socket activation.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7b711d5277c..7be441c48fc6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20136,7 +20136,13 @@ in
-   k3d = callPackage ../applications/graphics/k3d {
-     inherit (pkgs.gnome2) gtkglext;
-     stdenv = gcc6Stdenv;
--    boost = boost155.override { enablePython = true; };
-+    boost = boost155.override {
-+      enablePython = true;
-+      stdenv = gcc6Stdenv;
-+      buildPackages = buildPackages // {
-+        stdenv = gcc6Stdenv;
-+      };
-+    };
-   };
- 
-   k3s = callPackage ../applications/networking/cluster/k3s {};
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85461
+base-commit: 10100a97c8964e82b30f180fda41ade8e6f69e41
