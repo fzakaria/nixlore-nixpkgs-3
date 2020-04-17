@@ -1,15 +1,22 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.1.1
-Date: Fri, 17 Apr 2020 21:58:40 +0000
-Message-ID: <85458.c615482543@nixpkgs.nixlore.dev>
-In-Reply-To: <85458@nixpkgs.nixlore.dev>
-References: <85458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Fri, 17 Apr 2020 22:21:36 +0000
+Message-ID: <85334.rc410497313@nixpkgs.nixlore.dev>
+In-Reply-To: <85334.rc410472721@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev> <85334.rc410472721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85458#issuecomment-615482543
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#discussion_r410497313
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick heads up that the `cryptography` update is already in staging: #84192
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -263,6 +296,6 @@ in stdenv.mkDerivation {
+>      license = licenses.lgpl21Plus;
+>      platforms = platforms.linux;
+>      priority = 10;
+> -    maintainers = with maintainers; [ andir eelco flokli mic92 ];
+
+Bumping this basically forces users to reboot, instead of re-exec'ing. As we seem to be able to re-exec, there's no point in bumping it.
