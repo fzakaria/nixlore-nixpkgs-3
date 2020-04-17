@@ -1,31 +1,21 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 12:27:43 +0000
-Message-ID: <83769.rc410188690@nixpkgs.nixlore.dev>
-In-Reply-To: <83769.patch.2d86cca35edb@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev> <83769.patch.2d86cca35edb@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 12:55:13 +0000
+Message-ID: <83769.c615228360@nixpkgs.nixlore.dev>
+In-Reply-To: <83769@nixpkgs.nixlore.dev>
+References: <83769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410188690
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#issuecomment-615228360
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
-> @@ -18,244 +19,350 @@ let
-> [...]
-> +      nginx = mkOption {
-> +        type = types.submodule (
-> +          recursiveUpdate
-> +            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
-> +            {
-> +              # Enable encryption by default,
-> +              options.forceSSL.default = true;
-> +              options.enableACME.default = true;
+> You mean users.auth.php (i.e. `usersFile` option)? It was actually not part of the derivation so that 1. credentials would not end up in nix store 2. it would be mutable (users could change their passwords).
 
-I know I have introduced this option, but on a second thought, it is quite unnecessary to force these settings upon user. Wouldn't it be reasonable to drop it - along with forceSSL?
+Ok, I might have misunderstood how `types.path` works. I was under the impression that the path will automatically be copied to the derivation / package, but this does not seem to be the case.
+ 
+> Generally, I was trying to have as much options as I can immutable, with obvious ones mutable (https://github.com/NixOS/nixpkgs/pull/77830/files#r368233914 (resolved conversation) ).
 
-But in that case, I guess: `fastcgi_param HTTPS on;` would have to go, too.
-
-I'm open to discussion on this one :).
+I made some changes so that the mutable files for `usersFile` and `aclFile` will not be automatically created unless specified, which should be identical to how these parameters behaved in your version.
