@@ -1,25 +1,19 @@
-From: "mnajib" <mnajib@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package requests: FormScanner
-Date: Fri, 17 Apr 2020 16:19:08 +0000
-Message-ID: <85450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [nixpkgs-19.09]: neomutt: 20180716 -> 2019-10-25
+Date: Fri, 17 Apr 2020 16:20:10 +0000
+Message-ID: <85434.r395594536@nixpkgs.nixlore.dev>
+In-Reply-To: <85434@nixpkgs.nixlore.dev>
+References: <85434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85450
-X-GitHub-Login: mnajib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85434#pullrequestreview-395594536
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Formscanner is a free, open-source OMR (optical mark recognition) software for scanning and grading user-filled, multiple choice forms. Formscanner is easy to use, effective, and completely free of cost and advertisements.  Users scan the forms and, in just a couple of steps, they have a spreadsheet with students' scores, answers to individual questions, and detailed analysis of the class' perfomance.  Other OMR software costs hundreds, but FormScanner is open-source, community-supported, easy-to-use, and excellent at what it does.
+LGTM. I didn't backport back then since I was too afraid of breaking too much stuff for other neomutt-users, but if this fixes problematic issues, I'm fine with backporting (I'm usually using `neomutt` from `nixpkgs-unstable`).
 
-**Metadata**
-
-* homepage URL: http://www.formscanner.org/
-* source URL: https://github.com/ylemkimon/formscanner
-* license: GNU
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85450
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
