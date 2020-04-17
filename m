@@ -1,69 +1,70 @@
 From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] guile-json: init at 3.3.0
-Date: Fri, 17 Apr 2020 21:30:44 +0000
-Message-ID: <85463.patch.653da6211b41@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] guile-sqlite3: init at 0.1.0
+Date: Fri, 17 Apr 2020 21:30:45 +0000
+Message-ID: <85463.patch.89c09ecb6155@nixpkgs.nixlore.dev>
 In-Reply-To: <85463@nixpkgs.nixlore.dev>
 References: <85463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/653da6211b412869e85e4b66f0975e7d4b3d404d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/89c09ecb61559f0c03c7357737bef4237631fca2
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-json/default.nix      | 30 +++++++++++++++++++
+ .../guile-modules/guile-sqlite3/default.nix   | 31 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-json/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/guile-modules/guile-sqlite3/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-json/default.nix b/pkgs/development/guile-modules/guile-json/default.nix
+diff --git a/pkgs/development/guile-modules/guile-sqlite3/default.nix b/pkgs/development/guile-modules/guile-sqlite3/default.nix
 new file mode 100644
-index 000000000000..280937eac61e
+index 000000000000..7937efec22e8
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-json/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchurl, guile, texinfo, pkg-config }:
++++ b/pkgs/development/guile-modules/guile-sqlite3/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, guile, sqlite
++, autoreconfHook, pkg-config, texinfo
++}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "guile-json";
-+  version = "3.3.0";
++  pname = "guile-sqlite3";
++  version = "0.1.0";
 +
 +  src = fetchurl {
-+    url = "mirror://savannah/guile-json/${pname}-${version}.tar.gz";
-+    sha256 = "0gbqiii8yl5vg5d2gf8j6pd1wwy9c37sxpdvv94rqnnp11rkbdyf";
++    url = "https://notabug.org/guile-sqlite3/${pname}/archive/v${version}.tar.gz";
++    sha256 = "1s9gmj72vszn999c82vnq0vic7ly4wcg8lz1qcfmhgk9pihcs0bm";
 +  };
 +
 +  postConfigure = ''
 +    sed -i '/moddir\s*=/s%=.*%=''${out}/share/guile/site%' Makefile;
-+    sed -i '/objdir\s*=/s%=.*%=''${out}/share/guile/ccache%' Makefile;
-+    sed -i '/moddir\s*=/s%=.*%=''${out}/share/guile/site/json%' json/Makefile;
-+    sed -i '/objdir\s*=/s%=.*%=''${out}/share/guile/ccache/json%' json/Makefile;
++    sed -i '/godir\s*=/s%=.*%=''${out}/share/guile/ccache%' Makefile;
 +  '';
 +
-+  nativeBuildInputs = [ pkg-config texinfo ];
++  nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
 +  buildInputs = [ guile ];
++  propagatedBuildInputs = [ sqlite ];
 +
 +  meta = with stdenv.lib; {
-+    description = "JSON Bindings for GNU Guile";
-+    homepage = "https://savannah.nongnu.org/projects/guile-json";
-+    license = licenses.gpl3Plus;
++    description = "Bindings to Sqlite3 for GNU Guile";
++    homepage = "https://notabug.org/guile-gcrypt/guile-gcrypt";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ bqv ];
 +    platforms = platforms.all;
 +  };
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a2b9ad943568..8a454e017dbd 100644
+index 8a454e017dbd..5ce26b5f1009 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9707,6 +9707,8 @@ in
-     inherit (gnome2) gnome_vfs libglade libgnome libgnomecanvas libgnomeui;
-   };
+@@ -9721,6 +9721,8 @@ in
  
-+  guile-json = callPackage ../development/guile-modules/guile-json { };
+   guile-sdl2 = callPackage ../development/guile-modules/guile-sdl2 { };
+ 
++  guile-sqlite3 = callPackage ../development/guile-modules/guile-sqlite3 { };
 +
-   guile-lib = callPackage ../development/guile-modules/guile-lib { };
- 
-   guile-ncurses = callPackage ../development/guile-modules/guile-ncurses { };
+   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
+     guile = guile_2_0;
+   };
