@@ -1,15 +1,31 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo: init at 0.8.0
-Date: Fri, 17 Apr 2020 04:16:43 +0000
-Message-ID: <85420.c615031641@nixpkgs.nixlore.dev>
-In-Reply-To: <85420@nixpkgs.nixlore.dev>
-References: <85420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tensorflow-bin_2: fix tensorboard dependency
+Date: Fri, 17 Apr 2020 04:21:55 +0000
+Message-ID: <85399.r395151767@nixpkgs.nixlore.dev>
+In-Reply-To: <85399@nixpkgs.nixlore.dev>
+References: <85399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85420#issuecomment-615031641
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85399#pullrequestreview-395151767
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.neo python37Packages.neo python38Packages.neo
+Approved.
+
+LGTM.
+
+I tested this by checking out this PR and running the following:
+
+```console
+$ nix-shell -I nixpkgs=./. -p 'python3.withPackages (p: with p; [tensorflow-bin_2])'
+...
+$ tensorboard  --logdir mylogdir   # this was run in the nix-shell
+```
+
+`tensorboard` appears to run fine.
+
+I had noticed the collision of the `tensorboard` binaries before, so I think this fixes it.
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
