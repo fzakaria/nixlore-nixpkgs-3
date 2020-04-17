@@ -1,29 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: support initrd secrets
-Date: Fri, 17 Apr 2020 09:40:29 +0000
-Message-ID: <85418.rc410111498@nixpkgs.nixlore.dev>
-In-Reply-To: <85418.rc409966308@nixpkgs.nixlore.dev>
-References: <85418@nixpkgs.nixlore.dev> <85418.rc409966308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak Tensorflow Haskell bindings #2
+Date: Fri, 17 Apr 2020 09:41:07 +0000
+Message-ID: <85433.rc410111847@nixpkgs.nixlore.dev>
+In-Reply-To: <85433.patch.b044d44b0670@nixpkgs.nixlore.dev>
+References: <85433@nixpkgs.nixlore.dev> <85433.patch.b044d44b0670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85418#discussion_r410111498
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85433#discussion_r410111847
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -292,19 +293,6 @@ in
+> diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+> @@ -4,61 +4,88 @@ with haskellLib;
 > [...]
-> -          The path to a second initramfs to be supplied to the kernel.
-> -          This ramfs will not be copied to the store, so that it can
-> -          contain secrets such as LUKS keyfiles or ssh keys.
-> -          This implies that rolling back to a previous configuration
-> -          won't rollback the state of this file.
-> -        '';
-> -      };
-> -
+> +    (pkgs.fetchpatch {
+> +        url = https://gist.githubusercontent.com/mikesperber/0f2addaf3fbe97ffb4a5234d8711ba41/raw/e09e20998283c7195e82d546ba9266d290eb000d/gistfile1.txt;
+> +        sha256 = "18clvli7vpqsqlf2f3qidn71738j9zdlpana6wha3x0dxwan5ly0";
+> +    }) ];
+>  
+> -  tensorflow-proto = super.tensorflow-proto.override {
+> -    inherit proto-lens proto-lens-protobuf-types;
+> +  tensorflow-proto = (setSourceRoot "tensorflow-proto" (overrideCabal super.tensorflow-proto (drv: { src = tensorflow-haskell; }))).override {
 
-~Is this option fundamentally incompatible with the new mechanism ?~
-~Also: this requires release notes, no just a warning, as it makes systems unbootable.~
-Edit: sorry, I hadn't looked at the diff good enough.
+These lines might be a little simpler if you moved the `overrideCabal` part into the `setSourceRoot` function.
