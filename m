@@ -1,23 +1,35 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 13:18:37 +0000
-Message-ID: <83769.c615239343@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 13:19:31 +0000
+Message-ID: <83769.rc410216392@nixpkgs.nixlore.dev>
+In-Reply-To: <83769.rc410188690@nixpkgs.nixlore.dev>
+References: <83769@nixpkgs.nixlore.dev> <83769.rc410188690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#issuecomment-615239343
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410216392
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > You mean users.auth.php (i.e. `usersFile` option)? It was actually not part of the derivation so that 1. credentials would not end up in nix store 2. it would be mutable (users could change their passwords).
-> 
-> Ok, I might have misunderstood how `types.path` works. I was under the impression that the path will automatically be copied to the derivation / package, but this does not seem to be the case.
-> 
-> > Generally, I was trying to have as much options as I can immutable, with obvious ones mutable (https://github.com/NixOS/nixpkgs/pull/77830/files#r368233914 (resolved conversation) ).
-> 
-> I made some changes so that the mutable files for `usersFile` and `aclFile` will not be automatically created unless specified, which should be identical to how these parameters behaved in your version.
+> diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+> @@ -18,244 +19,350 @@ let
+> [...]
+> +      nginx = mkOption {
+> +        type = types.submodule (
+> +          recursiveUpdate
+> +            (import ../web-servers/nginx/vhost-options.nix { inherit config lib; })
+> +            {
+> +              # Enable encryption by default,
+> +              options.forceSSL.default = true;
+> +              options.enableACME.default = true;
 
-Oh, I actually meant to say that I think your approach is correct (much better than mine, for that matter) as these files stay outside of /nix/store (in datadir) and they don't need to be created by hand. I'm sorry I didn't make myself clear!!! I think you're right the whole time, or am I missing something? :)))
+I guess it would be wise to go with the default that works in most cases. ACME does not always work depending on restrictive DNS CA records or missing internet connection.
+
+The [default](https://nixos.org/nixos/options.html#forcessl) seems to be to disable ACME and not to force SSL. But it should be enabled in the example.
+
+Regarding [ninx fastcgi](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html), if_not_empty should do the trick.
+
+>  If the directive is specified with if_not_empty (1.1.11) then such a parameter will be passed to the server only if its value is not empty:
+>
+>    fastcgi_param HTTPS           $https if_not_empty;
