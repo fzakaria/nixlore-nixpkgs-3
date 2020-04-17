@@ -1,76 +1,119 @@
 From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] guile-ssh: init at 0.12.0
-Date: Fri, 17 Apr 2020 21:30:46 +0000
-Message-ID: <85463.patch.d54afe5fe7b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] guix: init at 1.1.0
+Date: Fri, 17 Apr 2020 21:30:47 +0000
+Message-ID: <85463.patch.ea1769e05bb7@nixpkgs.nixlore.dev>
 In-Reply-To: <85463@nixpkgs.nixlore.dev>
 References: <85463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/d54afe5fe7b550a8b10842c1952a63839b77878e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/ea1769e05bb716135fb35ecf1af83a253888a053
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-ssh/default.nix       | 37 +++++++++++++++++++
+ .../tools/package-management/guix/default.nix | 80 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-ssh/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/tools/package-management/guix/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
+diff --git a/pkgs/tools/package-management/guix/default.nix b/pkgs/tools/package-management/guix/default.nix
 new file mode 100644
-index 000000000000..f0902c1bcab2
+index 000000000000..f44aed75b281
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-ssh/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, fetchFromGitHub, guile, libssh
-+, autoreconfHook, pkg-config, texinfo, which
-+}:
++++ b/pkgs/tools/package-management/guix/default.nix
+@@ -0,0 +1,80 @@
++{ stdenv, pkgs, lib, fetchurl, pkg-config, makeWrapper, zlib, bzip2, guile
++, guile-gcrypt, guile-git, guile-json, guile-sqlite3, guile-ssh, gnutls, scheme-bytestructures
++, storeDir ? null, stateDir ? null }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "guile-ssh";
-+  version = "0.12.0";
++let
++  guile-gnutls = (gnutls.override {
++    inherit guile;
++    guileBindings = true;
++  }).overrideAttrs (attrs: {
++    configureFlags = [
++      "--with-guile-site-dir=\${out}/share/guile/site"
++      "--with-guile-site-ccache-dir=\${out}/share/guile/ccache"
++      "--with-guile-extension-dir=\${out}/lib/guile/extensions"
++    ];
++  });
++in stdenv.mkDerivation rec {
++  pname = "guix";
++  version = "1.1.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "artyom-poptsov";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "054hd9rzfhb48gc1hw3rphhp0cnnd4bs5qmidy5ygsyvy9ravlad";
++  src = fetchurl {
++    url = "mirror://gnu/guix/${pname}-${version}.tar.gz";
++    sha256 = "03v48cq94678pi7bkdjfwksrq40lr6q38s38jxh7qjdcyipi0naw";
 +  };
 +
-+  configureFlags = [ "--with-guilesitedir=\${out}/share/guile/site" ];
-+
-+  postFixup = ''
-+    for f in $out/share/guile/site/ssh/**.scm; do \
-+      substituteInPlace $f \
-+        --replace "libguile-ssh" "$out/lib/libguile-ssh"; \
-+    done
++  postConfigure = ''
++    sed -i '/guilemoduledir\s*=/s%=.*%=''${out}/share/guile/site%' Makefile;
++    sed -i '/guileobjectdir\s*=/s%=.*%=''${out}/share/guile/ccache%' Makefile;
 +  '';
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config texinfo which ];
-+  buildInputs = [ guile ];
-+  propagatedBuildInputs = [ libssh ];
++  modules = [
++    guile-gcrypt guile-git guile-json guile-sqlite3 guile-ssh guile-gnutls.out scheme-bytestructures
++  ];
 +
-+  meta = with stdenv.lib; {
-+    description = "Bindings to Libssh for GNU Guile";
-+    homepage = "https://github.com/artyom-poptsov/guile-ssh";
++  nativeBuildInputs = [ pkg-config makeWrapper ];
++  buildInputs = [ zlib bzip2 ] ++ modules;
++  propagatedBuildInputs = [ guile ];
++
++  GUILE_LOAD_PATH = let
++    guilePath = [
++      "\${out}/share/guile/site"
++      "${guile-gnutls.out}/lib/guile/extensions"
++    ] ++ (lib.concatMap (module: [
++      "${module}/share/guile/site"
++    ]) modules);
++  in "${lib.concatStringsSep ":" guilePath}";
++  GUILE_LOAD_COMPILED_PATH = let
++    guilePath = [
++      "\${out}/share/guile/ccache"
++      "${guile-gnutls.out}/lib/guile/extensions"
++    ] ++ (lib.concatMap (module: [
++      "${module}/share/guile/ccache"
++    ]) modules);
++  in "${lib.concatStringsSep ":" guilePath}";
++
++  configureFlags = []
++    ++ lib.optional (storeDir != null) "--with-store-dir=${storeDir}"
++    ++ lib.optional (stateDir != null) "--localstatedir=${stateDir}";
++
++  postInstall = ''
++    wrapProgram $out/bin/guix \
++      --prefix GUILE_LOAD_PATH : "${GUILE_LOAD_PATH}" \
++      --prefix GUILE_LOAD_COMPILED_PATH : "${GUILE_LOAD_COMPILED_PATH}"
++
++    wrapProgram $out/bin/guix-daemon \
++      --prefix GUILE_LOAD_PATH : "${GUILE_LOAD_PATH}" \
++      --prefix GUILE_LOAD_COMPILED_PATH : "${GUILE_LOAD_COMPILED_PATH}"
++  '';
++
++  passthru = {
++    inherit guile;
++  };
++
++  meta = with lib; {
++    description = "A transactional package manager for an advanced distribution of the GNU system";
++    homepage = "https://guix.gnu.org/";
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ bqv ];
-+    platforms = platforms.all;
++    platforms = platforms.linux;
 +  };
 +}
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5ce26b5f1009..5ddff250a598 100644
+index 5ddff250a598..0ee8f53d51f0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9723,6 +9723,8 @@ in
- 
-   guile-sqlite3 = callPackage ../development/guile-modules/guile-sqlite3 { };
- 
-+  guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
-+
-   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
+@@ -9729,6 +9729,8 @@ in
      guile = guile_2_0;
    };
+ 
++  guix = callPackage ../tools/package-management/guix { };
++
+   inav = callPackage ../development/misc/stm32/inav {
+     gcc-arm-embedded = pkgsCross.arm-embedded.buildPackages.gcc;
+     binutils-arm-embedded = pkgsCross.arm-embedded.buildPackages.binutils;
