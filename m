@@ -1,12 +1,12 @@
 From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] acme-dns: init at 0.8
-Date: Fri, 17 Apr 2020 17:59:03 +0000
-Message-ID: <83474.rc410383043@nixpkgs.nixlore.dev>
-In-Reply-To: <83474@nixpkgs.nixlore.dev>
-References: <83474@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 18:00:32 +0000
+Message-ID: <83474.rc410383801@nixpkgs.nixlore.dev>
+In-Reply-To: <83474.rc410383043@nixpkgs.nixlore.dev>
+References: <83474@nixpkgs.nixlore.dev> <83474.rc410383043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#discussion_r410383043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83474#discussion_r410383801
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  modSha256 = "0n5s5y2gnz4lrla7a52lgmnzkqda1dblhnmv069zcvdfwmf79ac9";
 
-Why change to `buildGoModule` if `buildGoPackage` with the vendored dependencies still work?   Also see https://github.com/NixOS/nixpkgs/issues/84826
+I'm not too opinionated about it; but other people seem to be very against introducing any new `buildGoModule` things into `nixpkgs`
