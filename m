@@ -1,26 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.PDL and dep
-Date: Fri, 17 Apr 2020 19:16:17 +0000
-Message-ID: <85013.rc410421376@nixpkgs.nixlore.dev>
-In-Reply-To: <85013.patch.fb1ff72f7404@nixpkgs.nixlore.dev>
-References: <85013@nixpkgs.nixlore.dev> <85013.patch.fb1ff72f7404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] compilers/ghc: grooming various versions
+Date: Fri, 17 Apr 2020 19:19:03 +0000
+Message-ID: <84980.r395712440@nixpkgs.nixlore.dev>
+In-Reply-To: <84980@nixpkgs.nixlore.dev>
+References: <84980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85013#discussion_r410421376
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84980#pullrequestreview-395712440
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -14762,6 +14762,52 @@ let
->      };
->    };
->  
-> +  PDL = buildPerlPackage rec {
-> +    pname = "PDL";
-> +    version = "2.019";
+Approved.
 
-```suggestion
-    version = "2.021";
-```
+Never mind .... I just cherry-picked the relevant changes into the `haskell-updates` branch as 36d14d053893268ab05d19512a69769208446759 et al.
+
+Reviewed-by: peti <peti@users.noreply.github.com>
