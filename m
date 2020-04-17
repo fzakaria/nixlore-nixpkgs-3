@@ -1,17 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.09] nexus: 3.18.1-01 -> 3.22.0-02 (backport)
-Date: Fri, 17 Apr 2020 16:15:13 +0000
-Message-ID: <85429.c615335323@nixpkgs.nixlore.dev>
-In-Reply-To: <85429@nixpkgs.nixlore.dev>
-References: <85429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth: R48 -> R49
+Date: Fri, 17 Apr 2020 16:16:27 +0000
+Message-ID: <85431.r395591925@nixpkgs.nixlore.dev>
+In-Reply-To: <85431@nixpkgs.nixlore.dev>
+References: <85431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85429#issuecomment-615335323
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85431#pullrequestreview-395591925
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
 
-"Thank you, GitHub, very cool!" (Sorry about this.)
+Reviewed-by: tadeokondrak <tadeokondrak@users.noreply.github.com>
