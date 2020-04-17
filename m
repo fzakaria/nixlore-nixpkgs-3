@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-prefetch: 0.3.0 -> 0.3.1
-Date: Fri, 17 Apr 2020 13:10:25 +0000
-Message-ID: <85367.merged.1587129025@nixpkgs.nixlore.dev>
-In-Reply-To: <85367@nixpkgs.nixlore.dev>
-References: <85367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [19.09] nexus: 3.18.1-01 -> 3.22.0-02 (backport)
+Date: Fri, 17 Apr 2020 13:12:16 +0000
+Message-ID: <85429.c615236286@nixpkgs.nixlore.dev>
+In-Reply-To: <85429@nixpkgs.nixlore.dev>
+References: <85429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85367
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85429#issuecomment-615236286
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52c06182eb21c293e7fd3498799da9f7d20b3341.
+cc @grahamc could you take a look, ofborg seems to have problems here :)
