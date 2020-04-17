@@ -1,27 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 18:34:17 +0000
-Message-ID: <85417.rc410401216@nixpkgs.nixlore.dev>
-In-Reply-To: <85417.rc409981958@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev> <85417.rc409981958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simpleaudio: init at 1.0.4
+Date: Fri, 17 Apr 2020 18:58:57 +0000
+Message-ID: <85435.rc410413327@nixpkgs.nixlore.dev>
+In-Reply-To: <85435.patch.e84d8171fca9@nixpkgs.nixlore.dev>
+References: <85435@nixpkgs.nixlore.dev> <85435.patch.e84d8171fca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410401216
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85435#discussion_r410413327
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1501,4 +1502,28 @@ self: super: {
-> [...]
-> +  provenience = markBroken super.provenience;
-> +  refractor = markBroken super.refractor;
-> +  shwifty = markBroken super.shwifty;
-> +  smallcheck-kind-generics = markBroken super.smallcheck-kind-generics;
-> +  traversal-template = markBroken super.traversal-template;
-> +  vector-text = markBroken super.vector-text;
-> +  zbar = markBroken super.zbar;
+> diff --git a/pkgs/development/python-modules/simpleaudio/default.nix b/pkgs/development/python-modules/simpleaudio/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, alsaLib, buildPythonPackage, fetchFromGitHub }:
 > +
+> +buildPythonPackage rec {
+> +  pname = "simpleaudio";
+> +  version = "1.0.4";
 
-@peti I understand because of the divergence.
+```suggestion
+  version = "1.0.4";
+  disabled = isPy27;
+```
