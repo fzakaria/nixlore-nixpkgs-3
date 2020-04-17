@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
-Date: Thu, 16 Apr 2020 09:21:50 +0000
-Message-ID: <81366.c614526374@nixpkgs.nixlore.dev>
-In-Reply-To: <81366@nixpkgs.nixlore.dev>
-References: <81366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: Update R, CRAN, & Bioconductor
+Date: Fri, 17 Apr 2020 15:43:39 +0000
+Message-ID: <81307.merged.1587138219@nixpkgs.nixlore.dev>
+In-Reply-To: <81307@nixpkgs.nixlore.dev>
+References: <81307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#issuecomment-614526374
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81307
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: on the changes. The easiest is just to stick the patch into a separate file and be done with it if upstream doesn't want to take your patch.
+Merged into master as 464d1861ee335ddb2a433b4335c9e695e30973bf.
