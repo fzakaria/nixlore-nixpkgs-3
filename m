@@ -1,20 +1,31 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "Sebastian Zivota" <sebastian.zivota@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services/samba: install samba when nixos module is enabled
-Date: Fri, 17 Apr 2020 21:41:52 +0000
-Message-ID: <85464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/samba: install package when module is enabled
+Date: Fri, 17 Apr 2020 21:41:53 +0000
+Message-ID: <85464.patch.b619f322d305@nixpkgs.nixlore.dev>
+In-Reply-To: <85464@nixpkgs.nixlore.dev>
+References: <85464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85464/commits/b619f322d305798bd02e3716b332acc6556ce802
 X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It’s confusing that when I set `services.samba.enabled = true;` in `configuration.nix` I can’t use samba because `smbpasswd` is not (straightforwardly) accessible.
-
-This fix was suggested in https://github.com/NixOS/nixpkgs/issues/22435.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85464
-base-commit: 2dfcbdb54865a5d58170f3bfe6df23a160247d97
+ nixos/modules/services/network-filesystems/samba.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index 08c912e0fcd4..7d3c601d6cd5 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -248,7 +248,7 @@ in
+         };
+ 
+         security.pam.services.samba = {};
+-
++        environment.systemPackages = [ config.services.samba.package ];
+       })
+     ];
+ 
