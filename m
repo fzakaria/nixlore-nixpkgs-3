@@ -1,15 +1,17 @@
-From: "Ravi9562" <Ravi9562@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chmod cannot operate on dangling symlink
-Date: Thu, 26 Mar 2020 08:49:43 +0000
-Message-ID: <51025.c604304963@nixpkgs.nixlore.dev>
-In-Reply-To: <51025@nixpkgs.nixlore.dev>
-References: <51025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.tinydns: Extend module with typed DNS records
+Date: Fri, 17 Apr 2020 08:57:39 +0000
+Message-ID: <50891.c615130169@nixpkgs.nixlore.dev>
+In-Reply-To: <50891@nixpkgs.nixlore.dev>
+References: <50891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025#issuecomment-604304963
-X-GitHub-Login: Ravi9562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50891#issuecomment-615130169
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Thanks for your feedback. Will check with cygwin people
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/18
