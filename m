@@ -1,38 +1,30 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperwork: unmark as broken on x86
-Date: Fri, 17 Apr 2020 10:06:04 +0000
-Message-ID: <85436.patch.b27ac9305405@nixpkgs.nixlore.dev>
-In-Reply-To: <85436@nixpkgs.nixlore.dev>
-References: <85436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Mark broken master
+Date: Fri, 17 Apr 2020 10:07:17 +0000
+Message-ID: <85417.rc410125598@nixpkgs.nixlore.dev>
+In-Reply-To: <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
+References: <85417@nixpkgs.nixlore.dev> <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85436/commits/b27ac930540562d9b7f33d14ff9aa6a05d4d0009
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410125598
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paperwork/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
+> @@ -34,5 +34,6 @@ buildPythonPackage rec {
+>      description = "A Python 2 and 3 asynchronous JSON RPC server";
+>      license = licenses.mit;
+>      maintainers = [ maintainers.mic92 ];
+> +    broken = true;
 
-diff --git a/pkgs/applications/office/paperwork/default.nix b/pkgs/applications/office/paperwork/default.nix
-index 2dde374e1541..9aeb40b6c147 100644
---- a/pkgs/applications/office/paperwork/default.nix
-+++ b/pkgs/applications/office/paperwork/default.nix
-@@ -2,6 +2,7 @@
- , aspellDicts, buildEnv
- , gnome3, librsvg
- , xvfb_run, dbus, libnotify
-+, stdenv
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -77,6 +78,6 @@ python3Packages.buildPythonApplication rec {
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ lib.maintainers.aszlig ];
-     platforms = lib.platforms.linux;
--    broken = true;
-+    broken = stdenv.isAarch64;
-   };
- }
+This one is not broken afaik. It is needed for the python-language-server,
+which is important.
+
+```
+Build Status for nixpkgs.python36Packages.python-jsonrpc-server.x86_64-linux on unstable
+✔ python3.6-python-jsonrpc-server-0.0.2 from 2018-10-24 - https://hydra.nixos.org/build/83221618
+```
+
+Tested for all python versions!
