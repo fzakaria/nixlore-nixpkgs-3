@@ -1,31 +1,32 @@
-From: "Sebastian Zivota" <sebastian.zivota@mailbox.org>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba: install package when module is enabled
-Date: Fri, 17 Apr 2020 21:41:53 +0000
-Message-ID: <85464.patch.b619f322d305@nixpkgs.nixlore.dev>
-In-Reply-To: <85464@nixpkgs.nixlore.dev>
-References: <85464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] next-gtk-webkit: init at 1.5.0
+Date: Fri, 17 Apr 2020 21:43:08 +0000
+Message-ID: <85465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85464/commits/b619f322d305798bd02e3716b332acc6556ce802
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85465
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/samba.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Break off next-gtk-webkit into it's own package, so builds happen and it can be overriden nicely.
 
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index 08c912e0fcd4..7d3c601d6cd5 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -248,7 +248,7 @@ in
-         };
- 
-         security.pam.services.samba = {};
--
-+        environment.systemPackages = [ config.services.samba.package ];
-       })
-     ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85465
+base-commit: d31a6f34dd7df2204518c27a544eac652d109667
