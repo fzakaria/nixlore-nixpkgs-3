@@ -1,13 +1,13 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 13:21:21 +0000
-Message-ID: <83769.rc410217475@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 13:22:43 +0000
+Message-ID: <83769.rc410218319@nixpkgs.nixlore.dev>
 In-Reply-To: <83769.rc410188690@nixpkgs.nixlore.dev>
 References: <83769@nixpkgs.nixlore.dev> <83769.rc410188690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410217475
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#discussion_r410218319
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              options.forceSSL.default = true;
 > +              options.enableACME.default = true;
 
-Sounds about right, let's do it that way.
+Since would be an independent change, so you could open a new MR for this.
