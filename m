@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update Haskell package set to LTS 15.8 (plus other fixes)
-Date: Fri, 17 Apr 2020 19:02:59 +0000
-Message-ID: <85178.merged.1587150179@nixpkgs.nixlore.dev>
-In-Reply-To: <85178@nixpkgs.nixlore.dev>
-References: <85178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echidna: init at 1.5.0
+Date: Fri, 17 Apr 2020 19:07:43 +0000
+Message-ID: <85439.c615415082@nixpkgs.nixlore.dev>
+In-Reply-To: <85439@nixpkgs.nixlore.dev>
+References: <85439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85178
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85439#issuecomment-615415082
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9687df24a6219eeb01134b6cea2d45decc20024.
+hmm, I see it is not possible to import from derivation, will try to figure out something else
