@@ -1,19 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Unbreak Tensorflow Haskell bindings #2
-Date: Fri, 17 Apr 2020 11:31:29 +0000
-Message-ID: <85433.rc410163531@nixpkgs.nixlore.dev>
-In-Reply-To: <85433.rc410112333@nixpkgs.nixlore.dev>
-References: <85433@nixpkgs.nixlore.dev> <85433.rc410112333@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 11:44:04 +0000
+Message-ID: <85433.rc410168882@nixpkgs.nixlore.dev>
+In-Reply-To: <85433.rc410111847@nixpkgs.nixlore.dev>
+References: <85433@nixpkgs.nixlore.dev> <85433.rc410111847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85433#discussion_r410163531
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85433#discussion_r410168882
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/patches/proto-lens-0.5.1.0.patch b/pkgs/development/haskell-modules/patches/proto-lens-0.5.1.0.patch
-> @@ -0,0 +1,23 @@
-> +diff --git a/src/Data/ProtoLens/Encoding/Parser/Internal.hs b/src/Data/ProtoLens/Encoding/Parser/Internal.hs
+> diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
+> @@ -4,61 +4,88 @@ with haskellLib;
+> [...]
+> +    (pkgs.fetchpatch {
+> +        url = https://gist.githubusercontent.com/mikesperber/0f2addaf3fbe97ffb4a5234d8711ba41/raw/e09e20998283c7195e82d546ba9266d290eb000d/gistfile1.txt;
+> +        sha256 = "18clvli7vpqsqlf2f3qidn71738j9zdlpana6wha3x0dxwan5ly0";
+> +    }) ];
+>  
+> -  tensorflow-proto = super.tensorflow-proto.override {
+> -    inherit proto-lens proto-lens-protobuf-types;
+> +  tensorflow-proto = (setSourceRoot "tensorflow-proto" (overrideCabal super.tensorflow-proto (drv: { src = tensorflow-haskell; }))).override {
 
-Okay thanks.  In that case, let's keep it like it currently is.
+Good idea. Done.
