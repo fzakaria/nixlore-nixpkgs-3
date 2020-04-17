@@ -1,1117 +1,1768 @@
-From: "Samuel Leathers" <samuel.leathers@iohk.io>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] treewide: mark broken packages for 20.03
-Date: Fri, 17 Apr 2020 02:24:31 +0000
-Message-ID: <85417.patch.b342ca9c8e13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] treewide: mark broken wip
+Date: Fri, 17 Apr 2020 02:24:32 +0000
+Message-ID: <85417.patch.71f0413cf430@nixpkgs.nixlore.dev>
 In-Reply-To: <85417@nixpkgs.nixlore.dev>
 References: <85417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417/commits/b342ca9c8e13998a819a6c2a29abc948c793008a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417/commits/71f0413cf430d1849f0c9a643668e2ba76c758d7
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6be4c19578ecd8ac8211b753640f3693d00c8d9)
+(cherry picked from commit 48c5aaa2fcdec1f8537f2ed3e7db0e1bc11e1c28)
 ---
- pkgs/applications/misc/safeeyes/default.nix   |  1 +
- .../misc/syncthingtray/default.nix            |  1 +
- pkgs/applications/misc/topydo/default.nix     |  1 +
- .../salut-a-toi/default.nix                   |  1 +
- .../networking/p2p/stig/default.nix           |  1 +
- .../networking/super-productivity/default.nix |  1 +
- .../applications/office/paperwork/default.nix |  1 +
- .../science/misc/sasview/default.nix          |  1 +
- .../robotics/qgroundcontrol/default.nix       |  1 +
- pkgs/desktops/surf-display/default.nix        |  1 +
- .../haskell-modules/configuration-common.nix  | 27 ++++++++++++++++++-
- pkgs/development/libraries/nsss/default.nix   |  2 ++
- pkgs/development/libraries/soil/default.nix   |  1 +
- pkgs/development/libraries/utmps/default.nix  |  1 +
- .../development/misc/qmk_firmware/default.nix |  1 +
- .../python-modules/intake/default.nix         |  1 +
- .../python-modules/jug/default.nix            |  1 +
- .../python-modules/junit-xml/default.nix      |  1 +
- .../python-modules/junos-eznc/default.nix     |  1 +
- .../python-modules/locustio/default.nix       |  1 +
- .../python-modules/ludios_wpull/default.nix   |  1 +
- .../python-modules/macropy/default.nix        |  1 +
- .../marionette-harness/mozfile.nix            |  1 +
- .../markdownsuperscript/default.nix           |  1 +
- .../python-modules/mecab-python3/default.nix  |  1 +
- .../python-modules/mock-open/default.nix      |  1 +
- .../python-modules/namedlist/default.nix      |  1 +
- .../python-modules/nixpkgs/default.nix        |  1 +
- .../python-modules/pelican/default.nix        |  1 +
- .../python-modules/persim/default.nix         |  1 +
- .../python-modules/pg8000/default.nix         |  1 +
- .../python-modules/piep/default.nix           |  1 +
- .../python-modules/pymc3/default.nix          |  1 +
- .../python-modules/pymssql/default.nix        |  1 +
- .../python-modules/pyside/default.nix         |  1 +
- .../python-modules/pyside/shiboken.nix        |  1 +
- .../python-modules/pyside/tools.nix           |  1 +
- .../python-modules/pyside2-tools/default.nix  |  1 +
- .../python-modules/pyside2/default.nix        |  1 +
- .../python-modules/pysnooper/default.nix      |  1 +
- .../python-modules/pysonos/default.nix        |  1 +
- .../python-modules/pyspinel/default.nix       |  1 +
- .../python-modules/pysptk/default.nix         |  1 +
- .../python-modules/pystemd/default.nix        |  1 +
- .../python-modules/pytest-cram/default.nix    |  1 +
- .../python-modules/python-docx/default.nix    |  1 +
- .../python-jsonrpc-server/default.nix         |  1 +
- .../python-modules/python-toolbox/default.nix |  1 +
- .../python-modules/pywbem/default.nix         |  1 +
- .../python-modules/pyx/default.nix            |  1 +
- .../python-modules/rethinkdb/default.nix      |  1 +
- .../python-modules/ripser/default.nix         |  1 +
- .../robotframework-tools/default.nix          |  1 +
- .../python-modules/rpy2/default.nix           |  1 +
- .../python-modules/ruffus/default.nix         |  1 +
- .../python-modules/salmon-mail/default.nix    |  1 +
- .../python-modules/scikit-tda/default.nix     |  1 +
- .../python-modules/scrapy/default.nix         |  1 +
- .../python-modules/secp256k1/default.nix      |  1 +
- .../python-modules/shouldbe/default.nix       |  1 +
- .../slither-analyzer/default.nix              |  1 +
- .../snowflake-connector-python/default.nix    |  1 +
- .../snowflake-sqlalchemy/default.nix          |  1 +
- .../python-modules/soco/default.nix           |  1 +
- .../python-modules/sphinx-jinja/default.nix   |  1 +
- .../python-modules/spyder/default.nix         |  1 +
- .../python-modules/stem/default.nix           |  1 +
- .../python-modules/streamz/default.nix        |  1 +
- .../python-modules/svgwrite/default.nix       |  1 +
- .../python-modules/toggl-cli/default.nix      |  1 +
- .../python-modules/wordfreq/default.nix       |  1 +
- .../python-modules/yappi/default.nix          |  1 +
- .../python-modules/zconfig/default.nix        |  1 +
- .../python-modules/zdaemon/default.nix        |  1 +
- .../python-modules/zodb/default.nix           |  1 +
- .../zope_filerepresentation/default.nix       |  1 +
- .../zope_lifecycleevent/default.nix           |  1 +
- .../tools/analysis/retdec/default.nix         |  1 +
- .../tools/setupcfg2nix/default.nix            |  1 +
- pkgs/games/racer/default.nix                  |  1 +
- pkgs/games/trigger/default.nix                |  1 +
- pkgs/misc/rkdeveloptool/default.nix           |  1 +
- .../linux/roccat-tools/default.nix            |  1 +
- pkgs/servers/rippled/validator-keys-tool.nix  |  1 +
- pkgs/tools/X11/xprintidle-ng/default.nix      |  1 +
- pkgs/tools/misc/grub/trusted.nix              |  1 +
- pkgs/tools/misc/trac/default.nix              |  1 +
- pkgs/tools/security/sequoia/default.nix       |  2 +-
- 88 files changed, 114 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/friture/default.nix               | 1 +
+ pkgs/applications/audio/mopidy/mopify.nix                 | 1 +
+ pkgs/applications/audio/mopidy/musicbox-webclient.nix     | 1 +
+ pkgs/applications/audio/mopidy/soundcloud.nix             | 1 +
+ pkgs/applications/audio/mopidy/youtube.nix                | 1 +
+ pkgs/applications/audio/muse/default.nix                  | 1 +
+ pkgs/applications/blockchains/ethabi.nix                  | 1 +
+ pkgs/applications/editors/nvi/default.nix                 | 1 +
+ pkgs/applications/graphics/k3d/default.nix                | 1 +
+ pkgs/applications/kde/kdepim-addons.nix                   | 1 +
+ pkgs/applications/kde/kitinerary.nix                      | 1 +
+ pkgs/applications/misc/ape/default.nix                    | 1 +
+ pkgs/applications/misc/hovercraft/default.nix             | 1 +
+ pkgs/applications/misc/navit/default.nix                  | 1 +
+ pkgs/applications/networking/cluster/kubeval/default.nix  | 1 +
+ pkgs/applications/networking/cluster/marathon/default.nix | 1 +
+ .../networking/instant-messengers/amsn/default.nix        | 1 +
+ pkgs/applications/networking/irc/communi/default.nix      | 1 +
+ .../networking/mailreaders/notmuch-bower/default.nix      | 1 +
+ .../applications/networking/modem-manager-gui/default.nix | 1 +
+ pkgs/applications/networking/mumble/overlay.nix           | 1 +
+ pkgs/applications/science/logic/avy/default.nix           | 1 +
+ pkgs/applications/science/logic/leo2/default.nix          | 1 +
+ pkgs/applications/science/misc/colmap/default.nix         | 1 +
+ .../git-and-tools/git-annex-metadata-gui/default.nix      | 1 +
+ pkgs/applications/video/openshot-qt/default.nix           | 1 +
+ pkgs/applications/video/openshot-qt/libopenshot-audio.nix | 1 +
+ pkgs/applications/video/openshot-qt/libopenshot.nix       | 1 +
+ pkgs/applications/window-managers/jwm/default.nix         | 3 ++-
+ pkgs/development/compilers/avian/default.nix              | 1 +
+ pkgs/development/compilers/mercury/default.nix            | 1 +
+ .../interpreters/clojurescript/lumo/default.nix           | 1 +
+ pkgs/development/libraries/bwidget/default.nix            | 1 +
+ pkgs/development/libraries/galario/default.nix            | 1 +
+ pkgs/development/libraries/gcc/libstdc++/5.nix            | 1 +
+ pkgs/development/libraries/libgaminggear/default.nix      | 1 +
+ pkgs/development/libraries/qtutilities/default.nix        | 1 +
+ pkgs/development/lua-modules/generated-packages.nix       | 1 +
+ pkgs/development/misc/google-clasp/default.nix            | 1 +
+ pkgs/development/python-modules/alerta-server/default.nix | 3 ++-
+ .../development/python-modules/apache-airflow/default.nix | 2 ++
+ pkgs/development/python-modules/aria2p/default.nix        | 4 +++-
+ pkgs/development/python-modules/asttokens/default.nix     | 3 ++-
+ pkgs/development/python-modules/asynctest/default.nix     | 3 ++-
+ pkgs/development/python-modules/behave/default.nix        | 3 ++-
+ .../python-modules/browser-cookie3/default.nix            | 3 ++-
+ pkgs/development/python-modules/canmatrix/default.nix     | 2 ++
+ pkgs/development/python-modules/canopen/default.nix       | 5 ++++-
+ pkgs/development/python-modules/cirq/default.nix          | 2 ++
+ pkgs/development/python-modules/clifford/default.nix      | 2 ++
+ .../development/python-modules/csvs-to-sqlite/default.nix | 2 ++
+ pkgs/development/python-modules/cufflinks/default.nix     | 2 ++
+ pkgs/development/python-modules/dask-jobqueue/default.nix | 2 ++
+ pkgs/development/python-modules/datashader/default.nix    | 2 ++
+ .../python-modules/dependency-injector/default.nix        | 3 ++-
+ .../python-modules/django-versatileimagefield/default.nix | 2 ++
+ pkgs/development/python-modules/fire/default.nix          | 3 ++-
+ .../python-modules/git-annex-adapter/default.nix          | 3 ++-
+ .../python-modules/google-music-proto/default.nix         | 2 ++
+ pkgs/development/python-modules/google-music/default.nix  | 2 ++
+ .../python-modules/google_cloud_automl/default.nix        | 2 ++
+ .../python-modules/google_cloud_bigquery/default.nix      | 2 ++
+ .../python-modules/google_cloud_container/default.nix     | 2 ++
+ .../python-modules/google_cloud_datastore/default.nix     | 2 ++
+ .../python-modules/google_cloud_dns/default.nix           | 2 ++
+ .../google_cloud_error_reporting/default.nix              | 2 ++
+ .../python-modules/google_cloud_logging/default.nix       | 2 ++
+ .../google_cloud_resource_manager/default.nix             | 2 ++
+ .../python-modules/google_cloud_runtimeconfig/default.nix | 2 ++
+ .../python-modules/google_cloud_spanner/default.nix       | 2 ++
+ .../python-modules/google_cloud_storage/default.nix       | 2 ++
+ .../python-modules/google_cloud_translate/default.nix     | 2 ++
+ pkgs/development/python-modules/gssapi/default.nix        | 2 ++
+ pkgs/development/python-modules/gumath/default.nix        | 7 ++++++-
+ pkgs/development/python-modules/howdoi/default.nix        | 2 ++
+ pkgs/development/python-modules/hug/default.nix           | 2 ++
+ .../python-modules/imbalanced-learn/default.nix           | 2 ++
+ pkgs/development/python-modules/imgaug/default.nix        | 2 ++
+ pkgs/development/python-modules/immutables/default.nix    | 3 ++-
+ pkgs/development/python-modules/intake/default.nix        | 1 +
+ pkgs/development/python-modules/jug/default.nix           | 3 ++-
+ pkgs/development/python-modules/junit-xml/default.nix     | 1 +
+ pkgs/development/python-modules/junos-eznc/default.nix    | 1 +
+ pkgs/development/tools/build-managers/conan/default.nix   | 1 +
+ pkgs/development/tools/database/litecli/default.nix       | 1 +
+ pkgs/development/tools/misc/act/default.nix               | 1 +
+ pkgs/development/tools/parinfer-rust/default.nix          | 1 +
+ pkgs/development/tools/prospector/default.nix             | 1 +
+ pkgs/games/atanks/default.nix                             | 1 +
+ pkgs/games/freeorion/default.nix                          | 1 +
+ pkgs/games/lincity/ng.nix                                 | 1 +
+ pkgs/games/onscripter-en/default.nix                      | 1 +
+ pkgs/misc/emulators/atari800/default.nix                  | 1 +
+ pkgs/misc/emulators/hatari/default.nix                    | 1 +
+ pkgs/os-specific/darwin/libtapi/default.nix               | 1 +
+ pkgs/servers/monitoring/plugins/esxi.nix                  | 1 +
+ pkgs/servers/sql/percona/5.6.x.nix                        | 1 +
+ pkgs/shells/dgsh/default.nix                              | 1 +
+ pkgs/tools/X11/ncview/default.nix                         | 1 +
+ pkgs/tools/audio/google-music-scripts/default.nix         | 1 +
+ pkgs/tools/backup/partimage/default.nix                   | 1 +
+ pkgs/tools/compression/lbzip2/default.nix                 | 1 +
+ pkgs/tools/filesystems/lizardfs/default.nix               | 1 +
+ pkgs/tools/filesystems/orangefs/default.nix               | 1 +
+ pkgs/tools/misc/bmap-tools/default.nix                    | 1 +
+ pkgs/tools/misc/ntfy/default.nix                          | 1 +
+ pkgs/tools/networking/ip2unix/default.nix                 | 1 +
+ pkgs/tools/networking/mitmproxy/default.nix               | 1 +
+ pkgs/tools/networking/packetdrill/default.nix             | 1 +
+ pkgs/tools/networking/py-wmi-client/default.nix           | 1 +
+ pkgs/tools/package-management/cargo-download/default.nix  | 8 ++++++--
+ pkgs/tools/security/gencfsm/default.nix                   | 1 +
+ pkgs/top-level/dotnet-packages.nix                        | 2 ++
+ pkgs/top-level/python-packages.nix                        | 6 +++++-
+ 114 files changed, 173 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
-index f6bb7133d999..d178c9af41eb 100644
---- a/pkgs/applications/misc/safeeyes/default.nix
-+++ b/pkgs/applications/misc/safeeyes/default.nix
-@@ -66,5 +66,6 @@ in buildPythonApplication rec {
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ srghma ];
-     platforms = lib.platforms.all;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 16bfdfb9a032..b5b7ed0c1f52 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -54,5 +54,6 @@ mkDerivation rec {
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ doronbehar ];
-     platforms = platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/applications/misc/topydo/default.nix b/pkgs/applications/misc/topydo/default.nix
-index eb3894c7b47d..3264bf506974 100644
---- a/pkgs/applications/misc/topydo/default.nix
-+++ b/pkgs/applications/misc/topydo/default.nix
-@@ -30,5 +30,6 @@ buildPythonApplication rec {
-     description = "A cli todo application compatible with the todo.txt format";
-     homepage = "https://github.com/bram85/topydo";
+diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
+index eae4b6516858..1a6ab05853b5 100644
+--- a/pkgs/applications/audio/friture/default.nix
++++ b/pkgs/applications/audio/friture/default.nix
+@@ -41,5 +41,6 @@ in py.buildPythonApplication rec {
      license = licenses.gpl3;
+     platforms = platforms.linux; # fails on Darwin
+     maintainers = [ maintainers.laikq ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-index 6b9593a24b7f..20ad2a217c6a 100644
---- a/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/salut-a-toi/default.nix
-@@ -56,5 +56,6 @@ in
-       platforms = platforms.linux;
-       maintainers = [ maintainers.raskin ];
-       license = licenses.gpl3Plus;
-+      broken = true;
-     };
-   }
-diff --git a/pkgs/applications/networking/p2p/stig/default.nix b/pkgs/applications/networking/p2p/stig/default.nix
-index 325dc653e5b4..7266577bd839 100644
---- a/pkgs/applications/networking/p2p/stig/default.nix
-+++ b/pkgs/applications/networking/p2p/stig/default.nix
-@@ -54,5 +54,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/rndusr/stig";
+diff --git a/pkgs/applications/audio/mopidy/mopify.nix b/pkgs/applications/audio/mopidy/mopify.nix
+index a9902ca41721..0f1ef856b75c 100644
+--- a/pkgs/applications/audio/mopidy/mopify.nix
++++ b/pkgs/applications/audio/mopidy/mopify.nix
+@@ -19,5 +19,6 @@ pythonPackages.buildPythonApplication rec {
+     description = "A mopidy webclient based on the Spotify webbased interface";
      license = licenses.gpl3;
-     maintainers = with maintainers; [ doronbehar ];
+     maintainers = [ maintainers.Gonzih ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/applications/networking/super-productivity/default.nix b/pkgs/applications/networking/super-productivity/default.nix
-index 7a70375e42c9..5cbb4a7b5696 100644
---- a/pkgs/applications/networking/super-productivity/default.nix
-+++ b/pkgs/applications/networking/super-productivity/default.nix
-@@ -102,5 +102,6 @@ in stdenv.mkDerivation {
+diff --git a/pkgs/applications/audio/mopidy/musicbox-webclient.nix b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
+index b0abefd7a1fd..da29e4775ef1 100644
+--- a/pkgs/applications/audio/mopidy/musicbox-webclient.nix
++++ b/pkgs/applications/audio/mopidy/musicbox-webclient.nix
+@@ -19,5 +19,6 @@ pythonPackages.buildPythonApplication rec {
+     description = "Mopidy extension for playing music from SoundCloud";
      license = licenses.mit;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ offline ];
+     maintainers = [ maintainers.spwhitt ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/applications/office/paperwork/default.nix b/pkgs/applications/office/paperwork/default.nix
-index 102c3cd2564c..9c070fb0641a 100644
---- a/pkgs/applications/office/paperwork/default.nix
-+++ b/pkgs/applications/office/paperwork/default.nix
-@@ -98,5 +98,6 @@ python3Packages.buildPythonApplication rec {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ aszlig symphorien ];
-     platforms = lib.platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/applications/science/misc/sasview/default.nix b/pkgs/applications/science/misc/sasview/default.nix
-index bbbe80eb6568..d190a548b85b 100644
---- a/pkgs/applications/science/misc/sasview/default.nix
-+++ b/pkgs/applications/science/misc/sasview/default.nix
-@@ -71,5 +71,6 @@ python.pkgs.buildPythonApplication rec {
-     description = "Fitting and data analysis for small angle scattering data";
-     maintainers = with maintainers; [ rprospero ];
-     license = licenses.bsd3;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/applications/science/robotics/qgroundcontrol/default.nix b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-index c17ffb001182..050de13de24c 100644
---- a/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-+++ b/pkgs/applications/science/robotics/qgroundcontrol/default.nix
-@@ -71,5 +71,6 @@ mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ pxc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/desktops/surf-display/default.nix b/pkgs/desktops/surf-display/default.nix
-index dd0644866478..e2c4f0920c5b 100644
---- a/pkgs/desktops/surf-display/default.nix
-+++ b/pkgs/desktops/surf-display/default.nix
-@@ -53,5 +53,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ etu ];
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a11166c5edec..ff88c55a0fe3 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -901,7 +901,8 @@ self: super: {
-   cryptohash-md5 = doJailbreak super.cryptohash-md5;
-   text-short = doJailbreak super.text-short;
-   gitHUD = dontCheck super.gitHUD;
--  githud = dontCheck super.githud;
-+  # broken 20.03
-+  githud = markBroken super.githud;
- 
-   # https://github.com/aisamanra/config-ini/issues/12
-   config-ini = dontCheck super.config-ini;
-@@ -1501,4 +1502,28 @@ self: super: {
-   # Fixed at head, but hasn't cut a release in awhile.
-   darcs = doJailbreak super.darcs;
- 
-+  # 20.03 broken packages
-+
-+  envy-extensible = markBroken super.envy-extensible;
-+  exceptionfree-readfile = markBroken super.exceptionfree-readfile;
-+  fcf-containers = markBroken super.fcf-containers;
-+  first-class-instances = markBroken super.first-class-instances;
-+  flp = markBroken super.flp;
-+  hal = markBroken super.hal;
-+  hcad = markBroken super.hcad;
-+  hedis-envy = markBroken super.hedis-envy;
-+  hhwloc = markBroken super.hhwloc;
-+  layered-state = markBroken super.layered-state;
-+  network-uri-static = markBroken super.network-uri-static;
-+  pandoc-plot = markBroken super.pandoc-plot;
-+  patch = markBroken super.patch;
-+  prologue = markBroken super.prologue;
-+  provenience = markBroken super.provenience;
-+  refractor = markBroken super.refractor;
-+  shwifty = markBroken super.shwifty;
-+  smallcheck-kind-generics = markBroken super.smallcheck-kind-generics;
-+  traversal-template = markBroken super.traversal-template;
-+  vector-text = markBroken super.vector-text;
-+  zbar = markBroken super.zbar;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/libraries/nsss/default.nix b/pkgs/development/libraries/nsss/default.nix
-index 3e3530215bf8..f69c7a4fa170 100644
---- a/pkgs/development/libraries/nsss/default.nix
-+++ b/pkgs/development/libraries/nsss/default.nix
-@@ -30,4 +30,6 @@ buildPackage {
-     mv examples $doc/share/doc/nsss/examples
-   '';
- 
-+  meta.broken = true;
-+
- }
-diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
-index 10a60c36987c..a6b9df45af32 100644
---- a/pkgs/development/libraries/soil/default.nix
-+++ b/pkgs/development/libraries/soil/default.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation {
-     homepage  = "https://www.lonesock.net/soil.html";
-     license   = stdenv.lib.licenses.publicDomain;
-     platforms = stdenv.lib.platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/libraries/utmps/default.nix b/pkgs/development/libraries/utmps/default.nix
-index 16b4cd563b2b..820e0e014be7 100644
---- a/pkgs/development/libraries/utmps/default.nix
-+++ b/pkgs/development/libraries/utmps/default.nix
-@@ -28,4 +28,5 @@ buildPackage {
-     mv doc $doc/share/doc/utmps/html
-     mv examples $doc/share/doc/utmps/examples
-   '';
-+  meta.broken = true;
- }
-diff --git a/pkgs/development/misc/qmk_firmware/default.nix b/pkgs/development/misc/qmk_firmware/default.nix
-index 38b1df3ca3b5..45fae5bd3051 100644
---- a/pkgs/development/misc/qmk_firmware/default.nix
-+++ b/pkgs/development/misc/qmk_firmware/default.nix
-@@ -36,4 +36,5 @@ in stdenv.mkDerivation {
-     dfu-programmer
-     dfu-util
-   ];
-+  meta.broken = true;
- }
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index 6cbf694955cb..ff5941eaf76f 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -66,5 +66,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ContinuumIO/intake";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
-index e96950c496cc..eeb11ce38c33 100644
---- a/pkgs/development/python-modules/jug/default.nix
-+++ b/pkgs/development/python-modules/jug/default.nix
-@@ -26,5 +26,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/audio/mopidy/soundcloud.nix b/pkgs/applications/audio/mopidy/soundcloud.nix
+index 8002feb0f901..efc32fb785e3 100644
+--- a/pkgs/applications/audio/mopidy/soundcloud.nix
++++ b/pkgs/applications/audio/mopidy/soundcloud.nix
+@@ -19,5 +19,6 @@ pythonPackages.buildPythonApplication rec {
+     description = "Mopidy extension for playing music from SoundCloud";
      license = licenses.mit;
-     homepage = "https://jug.readthedocs.io/";
-     maintainers = with maintainers; [ luispedro ];
+     maintainers = [ maintainers.spwhitt ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/development/python-modules/junit-xml/default.nix b/pkgs/development/python-modules/junit-xml/default.nix
-index 7c5ffc9fad5a..ca41efaa4e77 100644
---- a/pkgs/development/python-modules/junit-xml/default.nix
-+++ b/pkgs/development/python-modules/junit-xml/default.nix
-@@ -28,5 +28,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/kyrus/python-junit-xml";
-     maintainers = with maintainers; [ multun ];
-     license = licenses.mit;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
-index 9c98895a8b2e..e9730d2a3739 100644
---- a/pkgs/development/python-modules/junos-eznc/default.nix
-+++ b/pkgs/development/python-modules/junos-eznc/default.nix
-@@ -38,5 +38,6 @@ buildPythonPackage rec {
-     description = "Junos 'EZ' automation for non-programmers";
+diff --git a/pkgs/applications/audio/mopidy/youtube.nix b/pkgs/applications/audio/mopidy/youtube.nix
+index b8e22a41cabf..1e4e8ab10399 100644
+--- a/pkgs/applications/audio/mopidy/youtube.nix
++++ b/pkgs/applications/audio/mopidy/youtube.nix
+@@ -19,5 +19,6 @@ pythonPackages.buildPythonApplication rec {
+     description = "Mopidy extension for playing music from YouTube";
      license = licenses.asl20;
-     maintainers = with maintainers; [ xnaveira ];
+     maintainers = [ maintainers.spwhitt ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/development/python-modules/locustio/default.nix b/pkgs/development/python-modules/locustio/default.nix
-index 0b64fc39feb7..f6505fd46ef0 100644
---- a/pkgs/development/python-modules/locustio/default.nix
-+++ b/pkgs/development/python-modules/locustio/default.nix
-@@ -31,5 +31,6 @@ buildPythonPackage rec {
-   meta = {
-     homepage = "https://locust.io/";
-     description = "A load testing tool";
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
-index 7bea2b04bbd4..61af3854ad3c 100644
---- a/pkgs/development/python-modules/ludios_wpull/default.nix
-+++ b/pkgs/development/python-modules/ludios_wpull/default.nix
-@@ -35,5 +35,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/ludios/wpull";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ ivan ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/macropy/default.nix b/pkgs/development/python-modules/macropy/default.nix
-index 9048166773ec..ac6d86a482a5 100644
---- a/pkgs/development/python-modules/macropy/default.nix
-+++ b/pkgs/development/python-modules/macropy/default.nix
-@@ -34,5 +34,6 @@ buildPythonPackage rec {
-     description = "Macros in Python: quasiquotes, case classes, LINQ and more";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/marionette-harness/mozfile.nix b/pkgs/development/python-modules/marionette-harness/mozfile.nix
-index 829e909535a7..2fd0fcd74fc9 100644
---- a/pkgs/development/python-modules/marionette-harness/mozfile.nix
-+++ b/pkgs/development/python-modules/marionette-harness/mozfile.nix
-@@ -24,5 +24,6 @@ buildPythonPackage rec {
-     homepage = "https://wiki.mozilla.org/Auto-tools/Projects/Mozbase";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ raskin ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/markdownsuperscript/default.nix b/pkgs/development/python-modules/markdownsuperscript/default.nix
-index 5bbf47278ce7..6efab7de5612 100644
---- a/pkgs/development/python-modules/markdownsuperscript/default.nix
-+++ b/pkgs/development/python-modules/markdownsuperscript/default.nix
-@@ -26,5 +26,6 @@ buildPythonPackage rec {
-     description = "An extension to the Python Markdown package enabling superscript text";
-     homepage = "https://github.com/jambonrose/markdown_superscript_extension";
-     license = stdenv.lib.licenses.bsd2;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/mecab-python3/default.nix b/pkgs/development/python-modules/mecab-python3/default.nix
-index 893dfb0251d2..2fc1f53f5347 100644
---- a/pkgs/development/python-modules/mecab-python3/default.nix
-+++ b/pkgs/development/python-modules/mecab-python3/default.nix
-@@ -30,5 +30,6 @@ buildPythonPackage rec {
-     homepage =  "https://github.com/SamuraiT/mecab-python3";
-     license = with licenses; [ gpl2 lgpl21 bsd3 ]; # any of the three
-     maintainers = with maintainers; [ ixxie ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/mock-open/default.nix b/pkgs/development/python-modules/mock-open/default.nix
-index 449430a593d1..d7cc1c077805 100644
---- a/pkgs/development/python-modules/mock-open/default.nix
-+++ b/pkgs/development/python-modules/mock-open/default.nix
-@@ -18,5 +18,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/nivbend/mock-open";
-     description = "A better mock for file I/O";
-     license = licenses.mit;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/namedlist/default.nix b/pkgs/development/python-modules/namedlist/default.nix
-index b66ecb6210c5..7307b7c63f7a 100644
---- a/pkgs/development/python-modules/namedlist/default.nix
-+++ b/pkgs/development/python-modules/namedlist/default.nix
-@@ -29,5 +29,6 @@ buildPythonPackage rec {
-     homepage = "https://bitbucket.org/ericvsmith/namedlist";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ivan ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/nixpkgs/default.nix b/pkgs/development/python-modules/nixpkgs/default.nix
-index 7df6d72c55c4..63ce76ddae26 100644
---- a/pkgs/development/python-modules/nixpkgs/default.nix
-+++ b/pkgs/development/python-modules/nixpkgs/default.nix
-@@ -17,6 +17,7 @@ buildPythonPackage rec {
-   };
- 
-   buildInputs = [ pbr ];
-+  nativeBuidInputs = [ pythonix ];
-   propagatedBuildInputs = [ pythonix ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
-index c7c1ced34f14..4118e6d49a53 100644
---- a/pkgs/development/python-modules/pelican/default.nix
-+++ b/pkgs/development/python-modules/pelican/default.nix
-@@ -75,5 +75,6 @@ buildPythonPackage rec {
-     homepage = "http://getpelican.com/";
-     license = licenses.agpl3;
-     maintainers = with maintainers; [ offline prikhi ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/persim/default.nix b/pkgs/development/python-modules/persim/default.nix
-index b59fa3035730..5caf39cd50e0 100644
---- a/pkgs/development/python-modules/persim/default.nix
-+++ b/pkgs/development/python-modules/persim/default.nix
-@@ -46,5 +46,6 @@ buildPythonPackage rec {
-     homepage = "https://persim.scikit-tda.org";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 9131d8adaa22..e59bd3ed9b8e 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -23,6 +23,7 @@ buildPythonPackage rec {
-     description = "PostgreSQL interface library, for asyncio";
-     maintainers = with maintainers; [ domenkozar ];
-     platforms = platforms.unix;
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/piep/default.nix b/pkgs/development/python-modules/piep/default.nix
-index 667a8e3b7371..f96d10f5c6d5 100644
---- a/pkgs/development/python-modules/piep/default.nix
-+++ b/pkgs/development/python-modules/piep/default.nix
-@@ -22,6 +22,7 @@ buildPythonPackage rec {
-     homepage = "https://github.com/timbertson/piep";
-     maintainers = with maintainers; [ timbertson ];
-     license = licenses.gpl3;
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
-index 0c99b501c3f2..a890972cc902 100644
---- a/pkgs/development/python-modules/pymc3/default.nix
-+++ b/pkgs/development/python-modules/pymc3/default.nix
-@@ -63,5 +63,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/pymc-devs/pymc3";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ilya-kolpakov ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
-index 5c013efc2d1b..efaa3cea1b13 100644
---- a/pkgs/development/python-modules/pymssql/default.nix
-+++ b/pkgs/development/python-modules/pymssql/default.nix
-@@ -22,5 +22,6 @@ buildPythonPackage rec {
-       SQL Server";
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ mredaelli ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
-index 8eae5034a4f8..2b5f29d7a9ca 100644
---- a/pkgs/development/python-modules/pyside/default.nix
-+++ b/pkgs/development/python-modules/pyside/default.nix
-@@ -23,5 +23,6 @@ buildPythonPackage rec {
-     description = "LGPL-licensed Python bindings for the Qt cross-platform application and UI framework";
-     license = lib.licenses.lgpl21;
-     homepage = "http://www.pyside.org";
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyside/shiboken.nix b/pkgs/development/python-modules/pyside/shiboken.nix
-index c5561525db50..f9a9e48b6b48 100644
---- a/pkgs/development/python-modules/pyside/shiboken.nix
-+++ b/pkgs/development/python-modules/pyside/shiboken.nix
-@@ -35,5 +35,6 @@ buildPythonPackage rec {
-     homepage = "http://www.pyside.org/docs/shiboken/";
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyside/tools.nix b/pkgs/development/python-modules/pyside/tools.nix
-index 9698c09f3478..84d7165535fc 100644
---- a/pkgs/development/python-modules/pyside/tools.nix
-+++ b/pkgs/development/python-modules/pyside/tools.nix
-@@ -24,5 +24,6 @@ buildPythonPackage rec {
-     homepage = "https://wiki.qt.io/PySide";
-     maintainers = [ ];
-     platforms = platforms.all;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyside2-tools/default.nix b/pkgs/development/python-modules/pyside2-tools/default.nix
-index a96ea5d32ff8..53e3c9f7c572 100644
---- a/pkgs/development/python-modules/pyside2-tools/default.nix
-+++ b/pkgs/development/python-modules/pyside2-tools/default.nix
-@@ -31,5 +31,6 @@ stdenv.mkDerivation {
-     license = licenses.gpl2;
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index afa48569e2ac..ad1a7967ac0d 100644
---- a/pkgs/development/python-modules/pyside2/default.nix
-+++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -34,5 +34,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21;
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pysnooper/default.nix b/pkgs/development/python-modules/pysnooper/default.nix
-index 347daa6cec0c..30cde943450c 100644
---- a/pkgs/development/python-modules/pysnooper/default.nix
-+++ b/pkgs/development/python-modules/pysnooper/default.nix
-@@ -29,5 +29,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/cool-RR/PySnooper";
-     license = licenses.mit;
-     maintainers = with maintainers; [ seqizz ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
-index 83d1a6066582..87274a76a31d 100644
---- a/pkgs/development/python-modules/pysonos/default.nix
-+++ b/pkgs/development/python-modules/pysonos/default.nix
-@@ -38,5 +38,6 @@ buildPythonPackage rec {
-     description = "A SoCo fork with fixes for Home Assistant";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ juaningan ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyspinel/default.nix b/pkgs/development/python-modules/pyspinel/default.nix
-index 990e2b28bd89..6d7a39df3099 100644
---- a/pkgs/development/python-modules/pyspinel/default.nix
-+++ b/pkgs/development/python-modules/pyspinel/default.nix
-@@ -17,5 +17,6 @@ buildPythonPackage rec {
-     description = "Interface to the OpenThread Network Co-Processor (NCP)";
-     homepage = "https://github.com/openthread/pyspinel";
-     maintainers = with lib.maintainers; [ gebner ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
-index a4a293ec1b07..1a46edf671d6 100644
---- a/pkgs/development/python-modules/pysptk/default.nix
-+++ b/pkgs/development/python-modules/pysptk/default.nix
-@@ -33,5 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://pysptk.readthedocs.io/en/latest/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ hyphon81 ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
-index 0164b393493d..dda4370c3ed2 100644
---- a/pkgs/development/python-modules/pystemd/default.nix
-+++ b/pkgs/development/python-modules/pystemd/default.nix
-@@ -20,5 +20,6 @@ python.pkgs.buildPythonPackage rec {
-     homepage = "https://github.com/facebookincubator/pystemd/";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ flokli ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pytest-cram/default.nix b/pkgs/development/python-modules/pytest-cram/default.nix
-index 237e5ee7355e..b01a0ee1827e 100644
---- a/pkgs/development/python-modules/pytest-cram/default.nix
-+++ b/pkgs/development/python-modules/pytest-cram/default.nix
-@@ -30,5 +30,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/tbekolay/pytest-cram";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ jluttine ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/python-docx/default.nix b/pkgs/development/python-modules/python-docx/default.nix
-index 15ccd45760dd..2fb41668d8aa 100644
---- a/pkgs/development/python-modules/python-docx/default.nix
-+++ b/pkgs/development/python-modules/python-docx/default.nix
-@@ -29,5 +29,6 @@ buildPythonPackage rec {
-     homepage = "https://python-docx.readthedocs.io/en/latest/";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.alexchapman ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/python-jsonrpc-server/default.nix b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
-index f6e95f409b8e..cab9d6bc6792 100644
---- a/pkgs/development/python-modules/python-jsonrpc-server/default.nix
-+++ b/pkgs/development/python-modules/python-jsonrpc-server/default.nix
-@@ -34,5 +34,6 @@ buildPythonPackage rec {
-     description = "A Python 2 and 3 asynchronous JSON RPC server";
-     license = licenses.mit;
-     maintainers = [ maintainers.mic92 ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/python-toolbox/default.nix b/pkgs/development/python-modules/python-toolbox/default.nix
-index 57085b04cf92..c787c9a65086 100644
---- a/pkgs/development/python-modules/python-toolbox/default.nix
-+++ b/pkgs/development/python-modules/python-toolbox/default.nix
-@@ -28,5 +28,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/cool-RR/python_toolbox";
-     license = licenses.mit;
-     maintainers = with maintainers; [ seqizz ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 82370faf7ef2..e5ea5301770f 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -53,5 +53,6 @@ buildPythonPackage rec {
-     homepage = "https://pywbem.github.io";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ peterhoeg ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/pyx/default.nix b/pkgs/development/python-modules/pyx/default.nix
-index 8b5e3633e25c..98b9d5eb9e19 100644
---- a/pkgs/development/python-modules/pyx/default.nix
-+++ b/pkgs/development/python-modules/pyx/default.nix
-@@ -22,6 +22,7 @@ buildPythonPackage rec {
-     description = "Python package for the generation of PostScript, PDF, and SVG files";
-     homepage = "http://pyx.sourceforge.net/";
-     license = with licenses; [ gpl2 ];
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/rethinkdb/default.nix b/pkgs/development/python-modules/rethinkdb/default.nix
-index 7eea5d2c39fc..3f0cea3b4fa8 100644
---- a/pkgs/development/python-modules/rethinkdb/default.nix
-+++ b/pkgs/development/python-modules/rethinkdb/default.nix
-@@ -18,6 +18,7 @@ buildPythonPackage rec {
-     description = "Python driver library for the RethinkDB database server";
-     homepage = "https://pypi.python.org/pypi/rethinkdb";
-     license = licenses.agpl3;
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/ripser/default.nix b/pkgs/development/python-modules/ripser/default.nix
-index 6bb9eb71773f..c2478d4be03d 100644
---- a/pkgs/development/python-modules/ripser/default.nix
-+++ b/pkgs/development/python-modules/ripser/default.nix
-@@ -44,5 +44,6 @@ buildPythonPackage rec {
-     homepage = "https://ripser.scikit-tda.org";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/robotframework-tools/default.nix b/pkgs/development/python-modules/robotframework-tools/default.nix
-index 0ed0bcaf4948..42ca4c68663c 100644
---- a/pkgs/development/python-modules/robotframework-tools/default.nix
-+++ b/pkgs/development/python-modules/robotframework-tools/default.nix
-@@ -46,5 +46,6 @@ buildPythonPackage rec {
-     homepage = "https://bitbucket.org/userzimmermann/robotframework-tools";
-     license = licenses.gpl3;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index c0c0420e925a..3fa78e18f802 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -103,5 +103,6 @@ buildPythonPackage rec {
-       license = lib.licenses.gpl2Plus;
-       platforms = lib.platforms.unix;
-       maintainers = with lib.maintainers; [ joelmo ];
-+      broken = true;
-     };
-   }
-diff --git a/pkgs/development/python-modules/ruffus/default.nix b/pkgs/development/python-modules/ruffus/default.nix
-index b3f09ee88ffa..95f66eedeba9 100644
---- a/pkgs/development/python-modules/ruffus/default.nix
-+++ b/pkgs/development/python-modules/ruffus/default.nix
-@@ -48,6 +48,7 @@ buildPythonPackage rec {
-     homepage = "http://www.ruffus.org.uk";
-     license = licenses.mit;
-     maintainers = [ maintainers.kiwi ];
-+    broken = true;
-   };
- }
- 
-diff --git a/pkgs/development/python-modules/salmon-mail/default.nix b/pkgs/development/python-modules/salmon-mail/default.nix
-index a33bec431d68..0ed8a5457598 100644
---- a/pkgs/development/python-modules/salmon-mail/default.nix
-+++ b/pkgs/development/python-modules/salmon-mail/default.nix
-@@ -28,5 +28,6 @@ buildPythonPackage rec {
-     description = "Pythonic mail application server";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ jluttine ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/scikit-tda/default.nix b/pkgs/development/python-modules/scikit-tda/default.nix
-index f6d573573b9c..00dc7ca2deab 100644
---- a/pkgs/development/python-modules/scikit-tda/default.nix
-+++ b/pkgs/development/python-modules/scikit-tda/default.nix
-@@ -60,5 +60,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/scikit-tda/scikit-tda";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index 05c0c43c15c7..1f4e5006df02 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -93,5 +93,6 @@ buildPythonPackage rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ drewkett marsam ];
-     platforms = platforms.unix;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/secp256k1/default.nix b/pkgs/development/python-modules/secp256k1/default.nix
-index 2cd7590b83d1..67ed9f8657a4 100644
---- a/pkgs/development/python-modules/secp256k1/default.nix
-+++ b/pkgs/development/python-modules/secp256k1/default.nix
-@@ -44,5 +44,6 @@ buildPythonPackage rec {
-     description = "Python FFI bindings for secp256k1";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ chris-martin ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/shouldbe/default.nix b/pkgs/development/python-modules/shouldbe/default.nix
-index 1623d216ac9c..ed754cdafcb6 100644
---- a/pkgs/development/python-modules/shouldbe/default.nix
-+++ b/pkgs/development/python-modules/shouldbe/default.nix
-@@ -21,6 +21,7 @@ buildPythonPackage rec {
-     description = "Python Assertion Helpers inspired by Shouldly";
-     homepage =  "https://pypi.python.org/pypi/shouldbe/";
-     license = licenses.mit;
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 379a7e1b01c1..e8c6c595eb16 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -36,5 +36,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/trailofbits/slither";
-     license = licenses.agpl3;
-     maintainers = [ maintainers.asymmetric ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-index 1d83edbc7229..bd772f655933 100644
---- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
-+++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-@@ -68,5 +68,6 @@ buildPythonPackage rec {
-     description = "Snowflake Connector for Python";
-     homepage = "https://www.snowflake.com/";
-     license = licenses.asl20;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-index d8c557eddc73..8a0c39a3246d 100644
---- a/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/snowflake-sqlalchemy/default.nix
-@@ -23,5 +23,6 @@ buildPythonPackage rec {
-     description = "Snowflake SQLAlchemy Dialect";
-     homepage = "https://www.snowflake.net/";
-     license = licenses.asl20;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/soco/default.nix b/pkgs/development/python-modules/soco/default.nix
-index 0af09cc01ce7..051f593d3e26 100644
---- a/pkgs/development/python-modules/soco/default.nix
-+++ b/pkgs/development/python-modules/soco/default.nix
-@@ -30,5 +30,6 @@ buildPythonPackage rec {
-     homepage = "http://python-soco.com/";
-     description = "A CLI and library to control Sonos speakers";
-     license = lib.licenses.mit;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/sphinx-jinja/default.nix b/pkgs/development/python-modules/sphinx-jinja/default.nix
-index 060d7f14a336..5d9a5fc6064a 100644
---- a/pkgs/development/python-modules/sphinx-jinja/default.nix
-+++ b/pkgs/development/python-modules/sphinx-jinja/default.nix
-@@ -26,5 +26,6 @@ buildPythonPackage rec {
-     description = "Sphinx extension to include jinja templates in documentation";
-     maintainers = with maintainers; [ nand0p ];
-     license = licenses.mit;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index 82c45f3cb649..cae6ac9811b4 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -73,5 +73,6 @@ buildPythonPackage rec {
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ gebner ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
-index 32e4bab5afcc..af059c6c599b 100644
---- a/pkgs/development/python-modules/stem/default.nix
-+++ b/pkgs/development/python-modules/stem/default.nix
-@@ -26,5 +26,6 @@ buildPythonPackage rec {
-     homepage = "https://stem.torproject.org/";
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ phreedom ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/streamz/default.nix b/pkgs/development/python-modules/streamz/default.nix
-index 9bbc312b183b..4ce028c9d1c4 100644
---- a/pkgs/development/python-modules/streamz/default.nix
-+++ b/pkgs/development/python-modules/streamz/default.nix
-@@ -62,5 +62,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/python-streamz/streamz";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
-index 08c3f6e52cae..44bec23db6ec 100644
---- a/pkgs/development/python-modules/svgwrite/default.nix
-+++ b/pkgs/development/python-modules/svgwrite/default.nix
-@@ -33,6 +33,7 @@ buildPythonPackage rec {
-     description = "A Python library to create SVG drawings";
-     homepage = "https://github.com/mozman/svgwrite";
-     license = licenses.mit;
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
-index 6834876d8f81..dc412dedd6c1 100644
---- a/pkgs/development/python-modules/toggl-cli/default.nix
-+++ b/pkgs/development/python-modules/toggl-cli/default.nix
-@@ -55,6 +55,7 @@ buildPythonPackage rec {
-     description = "Command line tool and set of Python wrapper classes for interacting with toggl's API";
-     license = licenses.mit;
-     maintainers = [ maintainers.mmahut ];
-+    broken = true;
-   };
- }
- 
-diff --git a/pkgs/development/python-modules/wordfreq/default.nix b/pkgs/development/python-modules/wordfreq/default.nix
-index 0dab52348604..aedacf62e3cb 100644
---- a/pkgs/development/python-modules/wordfreq/default.nix
-+++ b/pkgs/development/python-modules/wordfreq/default.nix
-@@ -45,5 +45,6 @@ buildPythonPackage {
-     homepage =  "https://github.com/LuminosoInsight/wordfreq/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ixxie ];
-+    broken = true;
-   };
- }
-diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
-index 6ab776d23072..c71e02681257 100644
---- a/pkgs/development/python-modules/yappi/default.nix
-+++ b/pkgs/development/python-modules/yappi/default.nix
-@@ -18,5 +18,6 @@ buildPythonPackage rec {
-     description = "Python profiler that supports multithreading and measuring CPU time";
-     license = licenses.mit;
+diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
+index 87f86306b482..2ea9e52708b1 100644
+--- a/pkgs/applications/audio/muse/default.nix
++++ b/pkgs/applications/audio/muse/default.nix
+@@ -42,5 +42,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl2Plus;
      maintainers = with maintainers; [ orivej ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
-index 75f8647730cc..234eb3bfb924 100644
---- a/pkgs/development/python-modules/zconfig/default.nix
-+++ b/pkgs/development/python-modules/zconfig/default.nix
-@@ -25,5 +25,6 @@ buildPythonPackage rec {
-     homepage = "https://pypi.python.org/pypi/ZConfig";
-     license = licenses.zpl20;
-     maintainers = [ maintainers.goibhniu ];
+diff --git a/pkgs/applications/blockchains/ethabi.nix b/pkgs/applications/blockchains/ethabi.nix
+index ad574c82b464..a1c7cda2e1c5 100644
+--- a/pkgs/applications/blockchains/ethabi.nix
++++ b/pkgs/applications/blockchains/ethabi.nix
+@@ -19,5 +19,6 @@ rustPlatform.buildRustPackage rec {
+     maintainers = [ maintainers.dbrock ];
+     license = licenses.gpl3;
+     inherit version;
 +    broken = true;
    };
  }
-diff --git a/pkgs/development/python-modules/zdaemon/default.nix b/pkgs/development/python-modules/zdaemon/default.nix
-index a87bd3093f4f..3fedb29178d5 100644
---- a/pkgs/development/python-modules/zdaemon/default.nix
-+++ b/pkgs/development/python-modules/zdaemon/default.nix
-@@ -23,6 +23,7 @@ buildPythonPackage rec {
-     homepage = "https://pypi.python.org/pypi/zdaemon";
-     license = licenses.zpl20;
-     maintainers = with maintainers; [ goibhniu ];
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index bcc164ea380e..511d62358e41 100644
---- a/pkgs/development/python-modules/zodb/default.nix
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -62,5 +62,6 @@ buildPythonPackage rec {
-       homepage = "https://pypi.python.org/pypi/ZODB";
-       license = licenses.zpl21;
-       maintainers = with maintainers; [ goibhniu ];
-+      broken = true;
-     };
- }
-diff --git a/pkgs/development/python-modules/zope_filerepresentation/default.nix b/pkgs/development/python-modules/zope_filerepresentation/default.nix
-index 0a7e959e11fe..f6e99b0b1537 100644
---- a/pkgs/development/python-modules/zope_filerepresentation/default.nix
-+++ b/pkgs/development/python-modules/zope_filerepresentation/default.nix
-@@ -20,6 +20,7 @@ buildPythonPackage rec {
-     description = "File-system Representation Interfaces";
-     license = licenses.zpl20;
-     maintainers = with maintainers; [ goibhniu ];
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/python-modules/zope_lifecycleevent/default.nix b/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-index 2beabc8a61c7..6e2f2b607b00 100644
---- a/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-+++ b/pkgs/development/python-modules/zope_lifecycleevent/default.nix
-@@ -21,6 +21,7 @@ buildPythonPackage rec {
-     description = "Object life-cycle events";
-     license = licenses.zpl20;
-     maintainers = with maintainers; [ goibhniu ];
-+    broken = true;
-   };
- 
- }
-diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
-index 55c077f932d9..0c99d9fe599b 100644
---- a/pkgs/development/tools/analysis/retdec/default.nix
-+++ b/pkgs/development/tools/analysis/retdec/default.nix
-@@ -232,5 +232,6 @@ in stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ dtzWill timokau ];
-     platforms = ["x86_64-linux" "i686-linux"];
-+    broken = withPEPatterns;
-   };
- }
-diff --git a/pkgs/development/tools/setupcfg2nix/default.nix b/pkgs/development/tools/setupcfg2nix/default.nix
-index 9762862cf618..1c84376ba63e 100644
---- a/pkgs/development/tools/setupcfg2nix/default.nix
-+++ b/pkgs/development/tools/setupcfg2nix/default.nix
-@@ -15,5 +15,6 @@ buildSetupcfg rec {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.all;
-     maintainers = [ lib.maintainers.shlevy ];
+diff --git a/pkgs/applications/editors/nvi/default.nix b/pkgs/applications/editors/nvi/default.nix
+index e28b2b43061e..ba13b13d3e5a 100644
+--- a/pkgs/applications/editors/nvi/default.nix
++++ b/pkgs/applications/editors/nvi/default.nix
+@@ -51,5 +51,6 @@ stdenv.mkDerivation {
+     homepage = "http://www.bostic.com/vi/";
+     description = "The Berkeley Vi Editor";
+     license = stdenv.lib.licenses.free;
 +    broken = true;
    };
  }
-diff --git a/pkgs/games/racer/default.nix b/pkgs/games/racer/default.nix
-index a5d9a911afaf..51c7d55de05d 100644
---- a/pkgs/games/racer/default.nix
-+++ b/pkgs/games/racer/default.nix
-@@ -27,5 +27,6 @@ stdenv.mkDerivation {
-     homepage = "http://hippo.nipax.cz/download.en.php";
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = stdenv.lib.platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/games/trigger/default.nix b/pkgs/games/trigger/default.nix
-index c6f31922bb6d..ef7a79a94a41 100644
---- a/pkgs/games/trigger/default.nix
-+++ b/pkgs/games/trigger/default.nix
-@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = with stdenv.lib.maintainers; [viric];
-     platforms = with stdenv.lib.platforms; linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/misc/rkdeveloptool/default.nix b/pkgs/misc/rkdeveloptool/default.nix
-index 8ce4fd8e14c7..94fe44e1bc38 100644
---- a/pkgs/misc/rkdeveloptool/default.nix
-+++ b/pkgs/misc/rkdeveloptool/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation {
-     description = "A tool from Rockchip to communicate with Rockusb devices";
+diff --git a/pkgs/applications/graphics/k3d/default.nix b/pkgs/applications/graphics/k3d/default.nix
+index c74f35e4334a..cf4d42106338 100644
+--- a/pkgs/applications/graphics/k3d/default.nix
++++ b/pkgs/applications/graphics/k3d/default.nix
+@@ -47,5 +47,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = [ maintainers.raskin ];
      license = licenses.gpl2;
-     maintainers = [ maintainers.lopsided98 ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/os-specific/linux/roccat-tools/default.nix b/pkgs/os-specific/linux/roccat-tools/default.nix
-index 5c4848980a94..ef3856aca100 100644
---- a/pkgs/os-specific/linux/roccat-tools/default.nix
-+++ b/pkgs/os-specific/linux/roccat-tools/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://roccat.sourceforge.net/";
-     platforms = stdenv.lib.platforms.linux;
-     license = stdenv.lib.licenses.gpl2Plus;
+diff --git a/pkgs/applications/kde/kdepim-addons.nix b/pkgs/applications/kde/kdepim-addons.nix
+index e47aae89e603..7f36e6a2d623 100644
+--- a/pkgs/applications/kde/kdepim-addons.nix
++++ b/pkgs/applications/kde/kdepim-addons.nix
+@@ -13,6 +13,7 @@ mkDerivation {
+   meta = {
+     license = with lib.licenses; [ gpl2Plus lgpl21Plus ];
+     maintainers = kdepimTeam;
++    broken = true;
+   };
+   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
+   buildInputs = [
+diff --git a/pkgs/applications/kde/kitinerary.nix b/pkgs/applications/kde/kitinerary.nix
+index 303ea6162ba4..50d5d7347e3f 100644
+--- a/pkgs/applications/kde/kitinerary.nix
++++ b/pkgs/applications/kde/kitinerary.nix
+@@ -10,6 +10,7 @@ mkDerivation {
+   meta = {
+     license = with lib.licenses; [ lgpl21 ];
+     maintainers = [ lib.maintainers.bkchr ];
++    broken = true;
+   };
+   nativeBuildInputs = [
+     extra-cmake-modules
+diff --git a/pkgs/applications/misc/ape/default.nix b/pkgs/applications/misc/ape/default.nix
+index 0d8ebccb3d02..72d3989f5bea 100644
+--- a/pkgs/applications/misc/ape/default.nix
++++ b/pkgs/applications/misc/ape/default.nix
+@@ -41,5 +41,6 @@ stdenv.mkDerivation rec {
+     license = license;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ yrashk ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/servers/rippled/validator-keys-tool.nix b/pkgs/servers/rippled/validator-keys-tool.nix
-index ec5794d1509c..460e17774fb6 100644
---- a/pkgs/servers/rippled/validator-keys-tool.nix
-+++ b/pkgs/servers/rippled/validator-keys-tool.nix
-@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ offline ];
-     license = licenses.isc;
-     platforms = [ "x86_64-linux" ];
+diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
+index edb8114e4a41..ca94dcda5bdb 100644
+--- a/pkgs/applications/misc/hovercraft/default.nix
++++ b/pkgs/applications/misc/hovercraft/default.nix
+@@ -31,5 +31,6 @@ buildPythonApplication rec {
+     homepage = "https://github.com/regebro/hovercraft";
+     license = licenses.mit;
+     maintainers = with maintainers; [ goibhniu makefu ];
 +    broken = true;
    };
  }
-diff --git a/pkgs/tools/X11/xprintidle-ng/default.nix b/pkgs/tools/X11/xprintidle-ng/default.nix
-index c7bb2bc348b1..612b349b89b5 100644
---- a/pkgs/tools/X11/xprintidle-ng/default.nix
-+++ b/pkgs/tools/X11/xprintidle-ng/default.nix
-@@ -40,5 +40,6 @@ stdenv.mkDerivation rec {
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [stdenv.lib.maintainers.raskin];
-     platforms = stdenv.lib.platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/tools/misc/grub/trusted.nix b/pkgs/tools/misc/grub/trusted.nix
-index 27676c4745b6..95364b4bda1a 100644
---- a/pkgs/tools/misc/grub/trusted.nix
-+++ b/pkgs/tools/misc/grub/trusted.nix
-@@ -96,5 +96,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Sirrix-AG/TrustedGRUB2";
-     license = licenses.gpl3Plus;
-     platforms = platforms.gnu ++ platforms.linux;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/tools/misc/trac/default.nix b/pkgs/tools/misc/trac/default.nix
-index 1d0f9a5d8288..e63932da8a3d 100644
---- a/pkgs/tools/misc/trac/default.nix
-+++ b/pkgs/tools/misc/trac/default.nix
-@@ -52,5 +52,6 @@ buildPythonApplication rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ mmahut ];
+diff --git a/pkgs/applications/misc/navit/default.nix b/pkgs/applications/misc/navit/default.nix
+index 099bcbfb25df..b09ecebb813a 100644
+--- a/pkgs/applications/misc/navit/default.nix
++++ b/pkgs/applications/misc/navit/default.nix
+@@ -86,5 +86,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.genesis ];
      platforms = platforms.linux;
 +    broken = true;
    };
  }
-diff --git a/pkgs/tools/security/sequoia/default.nix b/pkgs/tools/security/sequoia/default.nix
-index e6081fbf472d..71aa90ed2ea6 100644
---- a/pkgs/tools/security/sequoia/default.nix
-+++ b/pkgs/tools/security/sequoia/default.nix
-@@ -86,6 +86,6 @@ rustPlatform.buildRustPackage rec {
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ minijackson doronbehar ];
+diff --git a/pkgs/applications/networking/cluster/kubeval/default.nix b/pkgs/applications/networking/cluster/kubeval/default.nix
+index 569baf6000ad..13d6265c4e0f 100644
+--- a/pkgs/applications/networking/cluster/kubeval/default.nix
++++ b/pkgs/applications/networking/cluster/kubeval/default.nix
+@@ -19,5 +19,6 @@ buildGoModule rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ nicknovitski ];
      platforms = platforms.all;
--    broken = stdenv.targetPlatform.isDarwin;
 +    broken = true;
    };
  }
+diff --git a/pkgs/applications/networking/cluster/marathon/default.nix b/pkgs/applications/networking/cluster/marathon/default.nix
+index df571f4cf869..9c4791a5aa01 100644
+--- a/pkgs/applications/networking/cluster/marathon/default.nix
++++ b/pkgs/applications/networking/cluster/marathon/default.nix
+@@ -26,5 +26,6 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ kamilchm pradeepchhetri ];
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/amsn/default.nix b/pkgs/applications/networking/instant-messengers/amsn/default.nix
+index 60d4ec829cc2..c54a2153c2d1 100644
+--- a/pkgs/applications/networking/instant-messengers/amsn/default.nix
++++ b/pkgs/applications/networking/instant-messengers/amsn/default.nix
+@@ -24,5 +24,6 @@ stdenv.mkDerivation {
+     homepage = "http://amsn-project.net";
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/irc/communi/default.nix b/pkgs/applications/networking/irc/communi/default.nix
+index 6cb6f2c2ef67..16592c8f941d 100644
+--- a/pkgs/applications/networking/irc/communi/default.nix
++++ b/pkgs/applications/networking/irc/communi/default.nix
+@@ -44,5 +44,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ hrdinka ];
+     platforms = platforms.all;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+index 0b2a76cc00f8..0c7ea51287bd 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch-bower/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ erictapen ];
+     license = licenses.gpl3;
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+index e8b7645db872..bfdf4b1a2df3 100644
+--- a/pkgs/applications/networking/modem-manager-gui/default.nix
++++ b/pkgs/applications/networking/modem-manager-gui/default.nix
+@@ -68,5 +68,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ ahuzik ];
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/networking/mumble/overlay.nix b/pkgs/applications/networking/mumble/overlay.nix
+index babb3812bb92..e651723788e8 100644
+--- a/pkgs/applications/networking/mumble/overlay.nix
++++ b/pkgs/applications/networking/mumble/overlay.nix
+@@ -24,5 +24,6 @@ in stdenv.mkDerivation {
+ 
+   meta = {
+     platforms = stdenv.lib.platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/science/logic/avy/default.nix b/pkgs/applications/science/logic/avy/default.nix
+index 78ed641a809a..b11a8fe3868a 100644
+--- a/pkgs/applications/science/logic/avy/default.nix
++++ b/pkgs/applications/science/logic/avy/default.nix
+@@ -49,5 +49,6 @@ stdenv.mkDerivation {
+     # See pkgs/applications/science/logic/glucose/default.nix
+     # (The error is different due to glucose-fenv.patch, but the same)
+     badPlatforms = [ "aarch64-linux" ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/science/logic/leo2/default.nix b/pkgs/applications/science/logic/leo2/default.nix
+index b43bfb801358..862cede11bc8 100644
+--- a/pkgs/applications/science/logic/leo2/default.nix
++++ b/pkgs/applications/science/logic/leo2/default.nix
+@@ -33,5 +33,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = licenses.bsd3;
+     homepage = "http://www.leoprover.org/";
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
+index 02adb689e20b..66661256d14a 100644
+--- a/pkgs/applications/science/misc/colmap/default.nix
++++ b/pkgs/applications/science/misc/colmap/default.nix
+@@ -40,5 +40,6 @@ mkDerivation rec {
+     license = licenses.bsd2;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ lebastr ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
+index ad07a3dba3c8..2228a7940f8f 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
+@@ -23,5 +23,6 @@ buildPythonApplication rec {
+     maintainers = with maintainers; [ dotlambda ];
+     license = licenses.gpl3Plus;
+     platforms = with platforms; linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index cd3176249f8a..2c21a20184d1 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -48,5 +48,6 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     license = with licenses; gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = with platforms; linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+index d1a368b43ba2..b5407665e191 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = with platforms; linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+index 861ac4560291..3c869b3e3a91 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
+@@ -47,5 +47,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = with platforms; linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/applications/window-managers/jwm/default.nix b/pkgs/applications/window-managers/jwm/default.nix
+index 601cf3cded6c..969fc70cdc06 100644
+--- a/pkgs/applications/window-managers/jwm/default.nix
++++ b/pkgs/applications/window-managers/jwm/default.nix
+@@ -6,7 +6,7 @@
+ stdenv.mkDerivation rec {
+   pname = "jwm";
+   version = "1685";
+-  
++
+   src = fetchFromGitHub {
+     owner = "joewing";
+     repo = "jwm";
+@@ -30,5 +30,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.gpl2;
+     platforms   = stdenv.lib.platforms.unix;
+     maintainers = [ stdenv.lib.maintainers.romildo ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/compilers/avian/default.nix b/pkgs/development/compilers/avian/default.nix
+index 7c5db45f31b4..930f9e9c3ab6 100644
+--- a/pkgs/development/compilers/avian/default.nix
++++ b/pkgs/development/compilers/avian/default.nix
+@@ -39,5 +39,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.isc;
+     platforms = stdenv.lib.platforms.all;
+     maintainers = [ stdenv.lib.maintainers.earldouglas ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/compilers/mercury/default.nix b/pkgs/development/compilers/mercury/default.nix
+index 5c26d5ab117b..ab0d80940213 100644
+--- a/pkgs/development/compilers/mercury/default.nix
++++ b/pkgs/development/compilers/mercury/default.nix
+@@ -58,5 +58,6 @@ stdenv.mkDerivation rec {
+     license     = stdenv.lib.licenses.gpl2;
+     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+     maintainers = [ ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/interpreters/clojurescript/lumo/default.nix b/pkgs/development/interpreters/clojurescript/lumo/default.nix
+index 122831e80cc0..32d18db092c7 100644
+--- a/pkgs/development/interpreters/clojurescript/lumo/default.nix
++++ b/pkgs/development/interpreters/clojurescript/lumo/default.nix
+@@ -283,5 +283,6 @@ stdenv.mkDerivation {
+     license = stdenv.lib.licenses.epl10;
+     maintainers = [ stdenv.lib.maintainers.hlolli ];
+     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+index 154b8634551b..36150c9464d1 100644
+--- a/pkgs/development/libraries/bwidget/default.nix
++++ b/pkgs/development/libraries/bwidget/default.nix
+@@ -27,5 +27,6 @@ stdenv.mkDerivation rec {
+     description = "High-level widget set for Tcl/Tk";
+     license = stdenv.lib.licenses.tcltk;
+     platforms = stdenv.lib.platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/libraries/galario/default.nix b/pkgs/development/libraries/galario/default.nix
+index 08450e569830..7c092e2c42be 100644
+--- a/pkgs/development/libraries/galario/default.nix
++++ b/pkgs/development/libraries/galario/default.nix
+@@ -74,5 +74,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl3;
+     maintainers = [ maintainers.smaret ];
+     platforms = platforms.all;
++    broken = pythonPackages.isPy38;
+   };
+ }
+diff --git a/pkgs/development/libraries/gcc/libstdc++/5.nix b/pkgs/development/libraries/gcc/libstdc++/5.nix
+index 2a11d835a6b5..08f2f90f686c 100644
+--- a/pkgs/development/libraries/gcc/libstdc++/5.nix
++++ b/pkgs/development/libraries/gcc/libstdc++/5.nix
+@@ -113,5 +113,6 @@ stdenv.mkDerivation rec {
+     description = "GNU Compiler Collection, version ${version} -- C++ standard library";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ abbradar ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/libraries/libgaminggear/default.nix b/pkgs/development/libraries/libgaminggear/default.nix
+index 1b528b98e858..31afebca7001 100644
+--- a/pkgs/development/libraries/libgaminggear/default.nix
++++ b/pkgs/development/libraries/libgaminggear/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://sourceforge.net/projects/libgaminggear/";
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2Plus;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/libraries/qtutilities/default.nix b/pkgs/development/libraries/qtutilities/default.nix
+index 66a7b95e334f..a0af95e62883 100644
+--- a/pkgs/development/libraries/qtutilities/default.nix
++++ b/pkgs/development/libraries/qtutilities/default.nix
+@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ doronbehar ];
+     platforms   = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 303689dce4a5..f80ad71bcb44 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1024,6 +1024,7 @@ luaexpat = buildLuarocksPackage {
+     license = {
+       fullName = "MIT/X11";
+     };
++    broken = true;
+   };
+ };
+ luaffi = buildLuarocksPackage {
+diff --git a/pkgs/development/misc/google-clasp/default.nix b/pkgs/development/misc/google-clasp/default.nix
+index 1e138aaa8f7e..6873f91e0bae 100644
+--- a/pkgs/development/misc/google-clasp/default.nix
++++ b/pkgs/development/misc/google-clasp/default.nix
+@@ -15,5 +15,6 @@ in
+     license = stdenv.lib.licenses.asl20;
+     maintainers = [ stdenv.lib.maintainers.michojel ];
+     priority = 100;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/python-modules/alerta-server/default.nix b/pkgs/development/python-modules/alerta-server/default.nix
+index 55d6a5c6bdf7..db4528bf60bf 100644
+--- a/pkgs/development/python-modules/alerta-server/default.nix
++++ b/pkgs/development/python-modules/alerta-server/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchPypi, pythonOlder, pyyaml
+-, python-dateutil, requests, pymongo, raven, bcrypt, flask, pyjwt, flask-cors, psycopg2, pytz, flask-compress, jinja2
++, python-dateutil, requests, pymongo, raven, bcrypt, flask, pyjwt, flask-cors, psycopg2, pytz, flask-compress, jinja2, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,5 +25,6 @@ buildPythonPackage rec {
+     homepage = "https://alerta.io";
+     description = "Alerta Monitoring System server";
+     license = licenses.asl20;
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/apache-airflow/default.nix b/pkgs/development/python-modules/apache-airflow/default.nix
+index 4943a2e53f79..7c4238f8dab3 100644
+--- a/pkgs/development/python-modules/apache-airflow/default.nix
++++ b/pkgs/development/python-modules/apache-airflow/default.nix
+@@ -53,6 +53,7 @@
+ , nose
+ , python
+ , isPy3k
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -187,5 +188,6 @@ buildPythonPackage rec {
+     homepage = "http://airflow.apache.org/";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ costrouc ingenieroariel ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/python-modules/aria2p/default.nix b/pkgs/development/python-modules/aria2p/default.nix
+index 51b523c010aa..74dfdd681f76 100644
+--- a/pkgs/development/python-modules/aria2p/default.nix
++++ b/pkgs/development/python-modules/aria2p/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, buildPythonPackage, fetchFromGitHub, pythonOlder
+ , aria2, poetry, pytest, pytestcov, pytest_xdist, responses
+ , asciimatics, loguru, requests, setuptools, websocket_client
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,7 +16,7 @@ buildPythonPackage rec {
+     rev = "v${version}";
+     sha256 = "1inak3y2win58zbzykfzy6xp00f276sqsz69h2nfsd93mpr74wf6";
+   };
+-  
++
+   nativeBuildInputs = [ poetry ];
+ 
+   preBuild = ''
+@@ -39,5 +40,6 @@ buildPythonPackage rec {
+     description = "Command-line tool and library to interact with an aria2c daemon process with JSON-RPC";
+     license = licenses.isc;
+     maintainers = with maintainers; [ koral ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/asttokens/default.nix b/pkgs/development/python-modules/asttokens/default.nix
+index c6e4f3752ef9..58bab46f3a4e 100644
+--- a/pkgs/development/python-modules/asttokens/default.nix
++++ b/pkgs/development/python-modules/asttokens/default.nix
+@@ -1,5 +1,5 @@
+ { lib, fetchPypi, buildPythonPackage, fetchpatch, astroid, six, coverage
+-, lazy-object-proxy, nose, wrapt
++, lazy-object-proxy, nose, wrapt, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,5 +29,6 @@ buildPythonPackage rec {
+     license = licenses.asl20;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ leenaars ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/asynctest/default.nix b/pkgs/development/python-modules/asynctest/default.nix
+index d08f4137ba45..90b7ae7d65dd 100644
+--- a/pkgs/development/python-modules/asynctest/default.nix
++++ b/pkgs/development/python-modules/asynctest/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder, python }:
++{ lib, buildPythonPackage, fetchPypi, pythonOlder, python, isPy38 }:
+ 
+ buildPythonPackage rec {
+   pname = "asynctest";
+@@ -26,5 +26,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Martiusweb/asynctest";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
+index fbe108e2a02e..1d70ce1ed6de 100644
+--- a/pkgs/development/python-modules/behave/default.nix
++++ b/pkgs/development/python-modules/behave/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonApplication, python, pythonOlder
+ , mock, nose, pathpy, pyhamcrest, pytest_4
+ , glibcLocales, parse, parse-type, six
+-, traceback2
++, traceback2, isPy38
+ }:
+ 
+ buildPythonApplication rec {
+@@ -48,5 +48,6 @@ buildPythonApplication rec {
+     description = "behaviour-driven development, Python style";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ alunduil ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/browser-cookie3/default.nix b/pkgs/development/python-modules/browser-cookie3/default.nix
+index 909641a9ffdf..2973ff9ed1ea 100644
+--- a/pkgs/development/python-modules/browser-cookie3/default.nix
++++ b/pkgs/development/python-modules/browser-cookie3/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchPypi, buildPythonPackage, isPy3k, keyring, pbkdf2, pyaes}:
++{ lib, fetchPypi, buildPythonPackage, isPy3k, keyring, pbkdf2, pyaes, isPy38 }:
+ buildPythonPackage rec {
+   pname = "browser-cookie3";
+   version = "0.9.1";
+@@ -20,5 +20,6 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ borisbabic ];
+     homepage = "https://github.com/borisbabic/browser_cookie3";
+     license = licenses.gpl3;
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/canmatrix/default.nix b/pkgs/development/python-modules/canmatrix/default.nix
+index b9a61af8b489..a6d23b2cada2 100644
+--- a/pkgs/development/python-modules/canmatrix/default.nix
++++ b/pkgs/development/python-modules/canmatrix/default.nix
+@@ -13,6 +13,7 @@
+ , XlsxWriter
+ , pyyaml
+ , pytest
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -54,6 +55,7 @@ buildPythonPackage rec {
+     description = "Support and convert several CAN (Controller Area Network) database formats .arxml .dbc .dbf .kcd .sym fibex xls(x)";
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ sorki ];
++    broken = isPy38;
+   };
+ }
+ 
+diff --git a/pkgs/development/python-modules/canopen/default.nix b/pkgs/development/python-modules/canopen/default.nix
+index 83dd1f006fc6..e80bea63161c 100644
+--- a/pkgs/development/python-modules/canopen/default.nix
++++ b/pkgs/development/python-modules/canopen/default.nix
+@@ -3,7 +3,9 @@
+ , fetchFromGitHub
+ , nose
+ , can
+-, canmatrix }:
++, canmatrix
++, isPy38
++}:
+ 
+ buildPythonPackage {
+   pname = "canopen";
+@@ -40,5 +42,6 @@ buildPythonPackage {
+     description = "CANopen stack implementation";
+     license = licenses.lgpl3;
+     maintainers = with maintainers; [ sorki ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index 18c1e7f8c0de..f30138d239ea 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -21,6 +21,7 @@
+ , pydot
+ , pyyaml
+ , pygraphviz
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -93,5 +94,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/quantumlib/cirq";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ drewrisinger ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/clifford/default.nix b/pkgs/development/python-modules/clifford/default.nix
+index 71b9c4899aba..3b5ffeb2ed79 100644
+--- a/pkgs/development/python-modules/clifford/default.nix
++++ b/pkgs/development/python-modules/clifford/default.nix
+@@ -8,6 +8,7 @@
+ , h5py
+ , nose
+ , isPy27
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -46,5 +47,6 @@ buildPythonPackage rec {
+     homepage = "https://clifford.readthedocs.io";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/csvs-to-sqlite/default.nix b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
+index 3c4bfa0bff73..08b90b2d8557 100644
+--- a/pkgs/development/python-modules/csvs-to-sqlite/default.nix
++++ b/pkgs/development/python-modules/csvs-to-sqlite/default.nix
+@@ -9,6 +9,7 @@
+ , py-lru-cache
+ , six
+ , pytest
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -49,6 +50,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/simonw/csvs-to-sqlite";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ 
+ }
+diff --git a/pkgs/development/python-modules/cufflinks/default.nix b/pkgs/development/python-modules/cufflinks/default.nix
+index 4c2db1f52146..c09b03194ca6 100644
+--- a/pkgs/development/python-modules/cufflinks/default.nix
++++ b/pkgs/development/python-modules/cufflinks/default.nix
+@@ -9,6 +9,7 @@
+ , pandas
+ , six
+ , statsmodels
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -44,5 +45,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/santosjorge/cufflinks";
+     license = licenses.mit;
+     maintainers = with maintainers; [ globin ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/dask-jobqueue/default.nix b/pkgs/development/python-modules/dask-jobqueue/default.nix
+index b651dca7265d..9bb494b55d6f 100644
+--- a/pkgs/development/python-modules/dask-jobqueue/default.nix
++++ b/pkgs/development/python-modules/dask-jobqueue/default.nix
+@@ -5,6 +5,7 @@
+ , distributed
+ , docrep
+ , pytest
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,5 +30,6 @@ buildPythonPackage rec {
+     description = "Deploy Dask on job schedulers like PBS, SLURM, and SGE";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index 6f7925a49982..d10d6b3d0445 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -25,6 +25,7 @@
+ , fastparquet
+ , testpath
+ , nbconvert
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -81,5 +82,6 @@ buildPythonPackage rec {
+     homepage = "https://datashader.org";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
+index 121175c50857..f573286c6514 100644
+--- a/pkgs/development/python-modules/dependency-injector/default.nix
++++ b/pkgs/development/python-modules/dependency-injector/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six, unittest2 }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, six, unittest2, isPy38 }:
+ 
+ let
+   testPath =
+@@ -28,5 +28,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/ets-labs/python-dependency-injector";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ gerschtli ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/django-versatileimagefield/default.nix b/pkgs/development/python-modules/django-versatileimagefield/default.nix
+index 90993db4c5bf..131a3f4c8fff 100644
+--- a/pkgs/development/python-modules/django-versatileimagefield/default.nix
++++ b/pkgs/development/python-modules/django-versatileimagefield/default.nix
+@@ -4,6 +4,7 @@
+ , django
+ , python
+ , pillow
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,6 +27,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/respondcreate/django-versatileimagefield/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ mmai ];
++    broken = isPy38;
+   };
+ }
+ 
+diff --git a/pkgs/development/python-modules/fire/default.nix b/pkgs/development/python-modules/fire/default.nix
+index 6c81a708d57d..03bece7f2f6d 100644
+--- a/pkgs/development/python-modules/fire/default.nix
++++ b/pkgs/development/python-modules/fire/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, fetchFromGitHub, fetchpatch, six, hypothesis, mock
+-, python-Levenshtein, pytest, termcolor, isPy27, enum34 }:
++, python-Levenshtein, pytest, termcolor, isPy27, enum34, isPy38 }:
+ 
+ buildPythonPackage rec {
+   pname = "fire";
+@@ -44,5 +44,6 @@ buildPythonPackage rec {
+     '';
+     license = licenses.asl20;
+     maintainers = with maintainers; [ leenaars ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+index ba3ff3bfd6c3..bd587995ac71 100644
+--- a/pkgs/development/python-modules/git-annex-adapter/default.nix
++++ b/pkgs/development/python-modules/git-annex-adapter/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, isPy3k, fetchFromGitHub, substituteAll
+-, python, utillinux, pygit2, gitMinimal, git-annex
++, python, utillinux, pygit2, gitMinimal, git-annex, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -39,5 +39,6 @@ buildPythonPackage rec {
+     description = "Call git-annex commands from Python";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ dotlambda ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google-music-proto/default.nix b/pkgs/development/python-modules/google-music-proto/default.nix
+index 2645c4efad80..297bebf3db41 100644
+--- a/pkgs/development/python-modules/google-music-proto/default.nix
++++ b/pkgs/development/python-modules/google-music-proto/default.nix
+@@ -5,6 +5,7 @@
+ , marshmallow
+ , pendulum
+ , protobuf
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -40,5 +41,6 @@ buildPythonPackage rec {
+     description = "Sans-I/O wrapper of Google Music API calls";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jakewaksbaum ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google-music/default.nix b/pkgs/development/python-modules/google-music/default.nix
+index f6b53aeebea3..7cc7f98a0795 100644
+--- a/pkgs/development/python-modules/google-music/default.nix
++++ b/pkgs/development/python-modules/google-music/default.nix
+@@ -6,6 +6,7 @@
+ , protobuf
+ , requests_oauthlib
+ , tenacity
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -42,5 +43,6 @@ buildPythonPackage rec {
+     description = "A Google Music API wrapper";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jakewaksbaum ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
+index 6900b4f212f1..3fedeb7cc751 100644
+--- a/pkgs/development/python-modules/google_cloud_automl/default.nix
++++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
+@@ -7,6 +7,7 @@
+ , pandas
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,5 +32,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_bigquery/default.nix b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
+index 0b7c5d5c16ef..bfa250c9672b 100644
+--- a/pkgs/development/python-modules/google_cloud_bigquery/default.nix
++++ b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
+@@ -10,6 +10,7 @@
+ , pytest
+ , mock
+ , ipython
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -39,5 +40,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_container/default.nix b/pkgs/development/python-modules/google_cloud_container/default.nix
+index 5afaf97cfaad..9c319af2df8a 100644
+--- a/pkgs/development/python-modules/google_cloud_container/default.nix
++++ b/pkgs/development/python-modules/google_cloud_container/default.nix
+@@ -5,6 +5,7 @@
+ , grpc_google_iam_v1
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,5 +29,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_datastore/default.nix b/pkgs/development/python-modules/google_cloud_datastore/default.nix
+index 859e2271824f..5f9b6f260fdd 100644
+--- a/pkgs/development/python-modules/google_cloud_datastore/default.nix
++++ b/pkgs/development/python-modules/google_cloud_datastore/default.nix
+@@ -5,6 +5,7 @@
+ , google_cloud_core
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,5 +30,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_dns/default.nix b/pkgs/development/python-modules/google_cloud_dns/default.nix
+index 833dfed4d6b2..6bf298e21bfb 100644
+--- a/pkgs/development/python-modules/google_cloud_dns/default.nix
++++ b/pkgs/development/python-modules/google_cloud_dns/default.nix
+@@ -5,6 +5,7 @@
+ , google_cloud_core
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,5 +30,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_error_reporting/default.nix b/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
+index 724539c55a0f..c06accccd5ef 100644
+--- a/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
++++ b/pkgs/development/python-modules/google_cloud_error_reporting/default.nix
+@@ -4,6 +4,7 @@
+ , google_cloud_logging
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -28,5 +29,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_logging/default.nix b/pkgs/development/python-modules/google_cloud_logging/default.nix
+index fa4590ff0b2e..9f306fb4a775 100644
+--- a/pkgs/development/python-modules/google_cloud_logging/default.nix
++++ b/pkgs/development/python-modules/google_cloud_logging/default.nix
+@@ -8,6 +8,7 @@
+ , webapp2
+ , django
+ , flask
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -32,5 +33,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_resource_manager/default.nix b/pkgs/development/python-modules/google_cloud_resource_manager/default.nix
+index d1d4217b3ccc..205b17b22432 100644
+--- a/pkgs/development/python-modules/google_cloud_resource_manager/default.nix
++++ b/pkgs/development/python-modules/google_cloud_resource_manager/default.nix
+@@ -5,6 +5,7 @@
+ , google_api_core
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,5 +30,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_runtimeconfig/default.nix b/pkgs/development/python-modules/google_cloud_runtimeconfig/default.nix
+index f8962e6fa5d9..8b0e84561def 100644
+--- a/pkgs/development/python-modules/google_cloud_runtimeconfig/default.nix
++++ b/pkgs/development/python-modules/google_cloud_runtimeconfig/default.nix
+@@ -5,6 +5,7 @@
+ , google_cloud_core
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -30,5 +31,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_spanner/default.nix b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+index f6c54be1279a..034b2e5a15ac 100644
+--- a/pkgs/development/python-modules/google_cloud_spanner/default.nix
++++ b/pkgs/development/python-modules/google_cloud_spanner/default.nix
+@@ -7,6 +7,7 @@
+ , google_cloud_core
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -32,5 +33,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_storage/default.nix b/pkgs/development/python-modules/google_cloud_storage/default.nix
+index b253a4c71ed7..418cd51765bb 100644
+--- a/pkgs/development/python-modules/google_cloud_storage/default.nix
++++ b/pkgs/development/python-modules/google_cloud_storage/default.nix
+@@ -7,6 +7,7 @@
+ , pytest
+ , mock
+ , setuptools
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,5 +39,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/google_cloud_translate/default.nix b/pkgs/development/python-modules/google_cloud_translate/default.nix
+index 7537b6fe52d9..4c74a60174a2 100644
+--- a/pkgs/development/python-modules/google_cloud_translate/default.nix
++++ b/pkgs/development/python-modules/google_cloud_translate/default.nix
+@@ -6,6 +6,7 @@
+ , grpcio
+ , pytest
+ , mock
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -31,5 +32,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+     license = licenses.asl20;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/gssapi/default.nix b/pkgs/development/python-modules/gssapi/default.nix
+index 622360edd24e..411ba5d073a9 100644
+--- a/pkgs/development/python-modules/gssapi/default.nix
++++ b/pkgs/development/python-modules/gssapi/default.nix
+@@ -14,6 +14,7 @@
+ , cython
+ , python
+ , k5test
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -66,5 +67,6 @@ buildPythonPackage rec {
+     homepage = "https://pypi.python.org/pypi/gssapi";
+     description = "Python GSSAPI Wrapper";
+     license = licenses.mit;
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/gumath/default.nix b/pkgs/development/python-modules/gumath/default.nix
+index 2937b876dec4..095a1b7b8d09 100644
+--- a/pkgs/development/python-modules/gumath/default.nix
++++ b/pkgs/development/python-modules/gumath/default.nix
+@@ -6,12 +6,13 @@
+ , libxnd
+ , libgumath
+ , isPy27
++, isPy38
+ }:
+ 
+ buildPythonPackage {
+   pname = "gumath";
+   disabled = isPy27;
+-  inherit (libgumath) src version meta;
++  inherit (libgumath) src version;
+ 
+   checkInputs = [ numba ];
+   propagatedBuildInputs = [ ndtypes xnd ];
+@@ -25,4 +26,8 @@ buildPythonPackage {
+       --replace 'add_runtime_library_dirs = ["$ORIGIN"]' \
+                 'add_runtime_library_dirs = ["${libndtypes}/lib", "${libxnd}/lib", "${libgumath}/lib"]'
+   '';
++
++  meta = libgumath.meta // {
++    broken = isPy38;
++  };
+ }
+diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
+index 9b1fb75b4618..b545df8d24cc 100644
+--- a/pkgs/development/python-modules/howdoi/default.nix
++++ b/pkgs/development/python-modules/howdoi/default.nix
+@@ -5,6 +5,7 @@
+ , requests-cache
+ , pygments
+ , pyquery
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -27,5 +28,6 @@ buildPythonPackage rec {
+     homepage = "https://pypi.python.org/pypi/howdoi";
+     license = licenses.mit;
+     maintainers = [ maintainers.costrouc ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/hug/default.nix b/pkgs/development/python-modules/hug/default.nix
+index 6769b5371b88..45b37fcb16dd 100644
+--- a/pkgs/development/python-modules/hug/default.nix
++++ b/pkgs/development/python-modules/hug/default.nix
+@@ -6,6 +6,7 @@
+ , marshmallow
+ , mock
+ , numpy
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -34,6 +35,7 @@ buildPythonPackage rec {
+     description = "A Python framework that makes developing APIs as simple as possible, but no simpler";
+     homepage = "https://github.com/timothycrosley/hug";
+     license = licenses.mit;
++    broken = isPy38;
+   };
+ 
+ }
+diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
+index b2d15d5faa58..455889eae6e4 100644
+--- a/pkgs/development/python-modules/imbalanced-learn/default.nix
++++ b/pkgs/development/python-modules/imbalanced-learn/default.nix
+@@ -4,6 +4,7 @@
+ , pytest
+ , scikitlearn
+ , tensorflow
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -32,5 +33,6 @@ buildPythonPackage rec {
+     description = "Library offering a number of re-sampling techniques commonly used in datasets showing strong between-class imbalance";
+     homepage = "https://github.com/scikit-learn-contrib/imbalanced-learn";
+     license = licenses.mit;
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
+index 82f10c1bb74c..1b3e0a351645 100644
+--- a/pkgs/development/python-modules/imgaug/default.nix
++++ b/pkgs/development/python-modules/imgaug/default.nix
+@@ -10,6 +10,7 @@
+ , shapely
+ , six
+ , stdenv
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+@@ -55,5 +56,6 @@ buildPythonPackage rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ cmcdragonkai rakesh4g ];
+     platforms = platforms.linux;
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/immutables/default.nix b/pkgs/development/python-modules/immutables/default.nix
+index c3b6b9c9e7e3..539b46064559 100644
+--- a/pkgs/development/python-modules/immutables/default.nix
++++ b/pkgs/development/python-modules/immutables/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, pythonOlder }:
++{ lib, buildPythonPackage, fetchPypi, pythonOlder, isPy38 }:
+ 
+ buildPythonPackage rec {
+   pname = "immutables";
+@@ -15,5 +15,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/MagicStack/immutables";
+     license = with lib.licenses; [ asl20 ];
+     maintainers = with lib.maintainers; [ catern ];
++    broken = isPy38;
+   };
+ }
+diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
+index ff5941eaf76f..f0bafe24cb1a 100644
+--- a/pkgs/development/python-modules/intake/default.nix
++++ b/pkgs/development/python-modules/intake/default.nix
+@@ -18,6 +18,7 @@
+ , tornado
+ , pytest
+ , pythonOlder
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
+index eeb11ce38c33..27c0d7069060 100644
+--- a/pkgs/development/python-modules/jug/default.nix
++++ b/pkgs/development/python-modules/jug/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, buildPythonPackage, fetchPypi, fetchpatch
+ , nose, numpy
+ , bottle, pyyaml, redis, six
+-, zlib }:
++, zlib, isPy38
++}:
+ 
+ buildPythonPackage rec {
+   pname = "Jug";
+diff --git a/pkgs/development/python-modules/junit-xml/default.nix b/pkgs/development/python-modules/junit-xml/default.nix
+index ca41efaa4e77..53db105e2de1 100644
+--- a/pkgs/development/python-modules/junit-xml/default.nix
++++ b/pkgs/development/python-modules/junit-xml/default.nix
+@@ -4,6 +4,7 @@
+ , six
+ , pytest
+ , pytest-sugar
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
+index e9730d2a3739..78d9919efb57 100644
+--- a/pkgs/development/python-modules/junos-eznc/default.nix
++++ b/pkgs/development/python-modules/junos-eznc/default.nix
+@@ -11,6 +11,7 @@
+ , jinja2
+ , pyyaml
+ , nose
++, isPy38
+ }:
+ 
+ buildPythonPackage rec {
+diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+index cc44ac1a2208..d0475df0497c 100644
+--- a/pkgs/development/tools/build-managers/conan/default.nix
++++ b/pkgs/development/tools/build-managers/conan/default.nix
+@@ -99,5 +99,6 @@ in newPython.pkgs.buildPythonApplication rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ HaoZeke ];
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/tools/database/litecli/default.nix b/pkgs/development/tools/database/litecli/default.nix
+index 17f7e2c7e492..871b2d878f36 100644
+--- a/pkgs/development/tools/database/litecli/default.nix
++++ b/pkgs/development/tools/database/litecli/default.nix
+@@ -42,5 +42,6 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://litecli.com";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ Scriptkiddi ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
+index 885cef99111c..927df97fa241 100644
+--- a/pkgs/development/tools/misc/act/default.nix
++++ b/pkgs/development/tools/misc/act/default.nix
+@@ -20,5 +20,6 @@ buildGoModule rec {
+     homepage = "https://github.com/nektos/act";
+     license = licenses.mit;
+     maintainers = with maintainers; [ filalex77 ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/tools/parinfer-rust/default.nix b/pkgs/development/tools/parinfer-rust/default.nix
+index d016d21b738c..ba30101f0980 100644
+--- a/pkgs/development/tools/parinfer-rust/default.nix
++++ b/pkgs/development/tools/parinfer-rust/default.nix
+@@ -33,5 +33,6 @@ rustPlatform.buildRustPackage rec {
+     license = licenses.isc;
+     maintainers = with maintainers; [ eraserhd ];
+     platforms = platforms.all;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/development/tools/prospector/default.nix b/pkgs/development/tools/prospector/default.nix
+index 38472ce86f01..2166c72c5a12 100644
+--- a/pkgs/development/tools/prospector/default.nix
++++ b/pkgs/development/tools/prospector/default.nix
+@@ -70,5 +70,6 @@ buildPythonApplication rec {
+     maintainers = with maintainers; [
+       kamadorueda
+     ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/games/atanks/default.nix b/pkgs/games/atanks/default.nix
+index bb11acf38664..90b5e56869b1 100644
+--- a/pkgs/games/atanks/default.nix
++++ b/pkgs/games/atanks/default.nix
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.raskin ];
+     platforms = platforms.linux;
+     license = licenses.gpl2;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/games/freeorion/default.nix b/pkgs/games/freeorion/default.nix
+index 27be32071c18..f726e46e334b 100644
+--- a/pkgs/games/freeorion/default.nix
++++ b/pkgs/games/freeorion/default.nix
+@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ gpl2 cc-by-sa-30 ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ tex ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/games/lincity/ng.nix b/pkgs/games/lincity/ng.nix
+index 67f15be1ed3e..cbcdbf8c1f61 100644
+--- a/pkgs/games/lincity/ng.nix
++++ b/pkgs/games/lincity/ng.nix
+@@ -51,5 +51,6 @@ stdenv.mkDerivation {
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ raskin ];
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/games/onscripter-en/default.nix b/pkgs/games/onscripter-en/default.nix
+index ebcf755780d3..b97815531019 100644
+--- a/pkgs/games/onscripter-en/default.nix
++++ b/pkgs/games/onscripter-en/default.nix
+@@ -31,5 +31,6 @@ stdenv.mkDerivation {
+     license = licenses.gpl2;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ abbradar ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/misc/emulators/atari800/default.nix b/pkgs/misc/emulators/atari800/default.nix
+index bb6323d18e01..98a6dc338c54 100644
+--- a/pkgs/misc/emulators/atari800/default.nix
++++ b/pkgs/misc/emulators/atari800/default.nix
+@@ -39,5 +39,6 @@ stdenv.mkDerivation rec{
+     maintainers = [ maintainers.AndersonTorres ];
+     license = licenses.gpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/misc/emulators/hatari/default.nix b/pkgs/misc/emulators/hatari/default.nix
+index db1a6664c542..a8df5ad62a35 100644
+--- a/pkgs/misc/emulators/hatari/default.nix
++++ b/pkgs/misc/emulators/hatari/default.nix
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     license = stdenv.lib.licenses.gpl2Plus;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = with stdenv.lib.maintainers; [ ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
+index 182d1db3bfd5..f037fb756fca 100644
+--- a/pkgs/os-specific/darwin/libtapi/default.nix
++++ b/pkgs/os-specific/darwin/libtapi/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     license = licenses.apsl20;
+     maintainers = with maintainers; [ matthewbauer ];
++    broken = true;
+   };
+ 
+ }
+diff --git a/pkgs/servers/monitoring/plugins/esxi.nix b/pkgs/servers/monitoring/plugins/esxi.nix
+index 897d6395f95a..d4c90cac1e55 100644
+--- a/pkgs/servers/monitoring/plugins/esxi.nix
++++ b/pkgs/servers/monitoring/plugins/esxi.nix
+@@ -33,5 +33,6 @@ in python2Packages.buildPythonApplication rec {
+     homepage = "https://www.claudiokuenzler.com/nagios-plugins/";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ peterhoeg ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/servers/sql/percona/5.6.x.nix b/pkgs/servers/sql/percona/5.6.x.nix
+index 43c1de7ea849..7f95d31182d3 100644
+--- a/pkgs/servers/sql/percona/5.6.x.nix
++++ b/pkgs/servers/sql/percona/5.6.x.nix
+@@ -57,5 +57,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ grahamc ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/shells/dgsh/default.nix b/pkgs/shells/dgsh/default.nix
+index 0314180e2d55..bc8d090a52a5 100644
+--- a/pkgs/shells/dgsh/default.nix
++++ b/pkgs/shells/dgsh/default.nix
+@@ -41,5 +41,6 @@ stdenv.mkDerivation {
+     license = with licenses; asl20;
+     maintainers = with maintainers; [ vrthra ];
+     platforms = with platforms; all;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/X11/ncview/default.nix b/pkgs/tools/X11/ncview/default.nix
+index 1f793aa6c4c9..eb084f24392e 100644
+--- a/pkgs/tools/X11/ncview/default.nix
++++ b/pkgs/tools/X11/ncview/default.nix
+@@ -21,5 +21,6 @@ in stdenv.mkDerivation {
+     homepage    = "http://meteora.ucsd.edu/~pierce/ncview_home_page.html";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jmettes ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/audio/google-music-scripts/default.nix b/pkgs/tools/audio/google-music-scripts/default.nix
+index f95dcc8bb6dd..6c252e30c7e5 100644
+--- a/pkgs/tools/audio/google-music-scripts/default.nix
++++ b/pkgs/tools/audio/google-music-scripts/default.nix
+@@ -38,5 +38,6 @@ buildPythonApplication rec {
+     description = "A CLI utility for interacting with Google Music";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jakewaksbaum ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/backup/partimage/default.nix b/pkgs/tools/backup/partimage/default.nix
+index 51a1a05fe6c5..869d451704af 100644
+--- a/pkgs/tools/backup/partimage/default.nix
++++ b/pkgs/tools/backup/partimage/default.nix
+@@ -39,5 +39,6 @@ stdenv.mkDerivation {
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = [stdenv.lib.maintainers.marcweber];
+     platforms = stdenv.lib.platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/compression/lbzip2/default.nix b/pkgs/tools/compression/lbzip2/default.nix
+index 99d41c06ec64..f6bb881002e8 100644
+--- a/pkgs/tools/compression/lbzip2/default.nix
++++ b/pkgs/tools/compression/lbzip2/default.nix
+@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ abbradar ];
+     platforms = platforms.unix;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
+index 3ae898d4ba8a..05fa059a2d62 100644
+--- a/pkgs/tools/filesystems/lizardfs/default.nix
++++ b/pkgs/tools/filesystems/lizardfs/default.nix
+@@ -55,5 +55,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     license = licenses.gpl3;
+     maintainers = [ maintainers.rushmorem ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/filesystems/orangefs/default.nix b/pkgs/tools/filesystems/orangefs/default.nix
+index 37f4026799b6..6eb0b7fab273 100644
+--- a/pkgs/tools/filesystems/orangefs/default.nix
++++ b/pkgs/tools/filesystems/orangefs/default.nix
+@@ -57,5 +57,6 @@ stdenv.mkDerivation rec {
+     license = with licenses;  [ asl20 bsd3 gpl2 lgpl21 lgpl21Plus openldap ];
+     platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ markuskowa ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/misc/bmap-tools/default.nix b/pkgs/tools/misc/bmap-tools/default.nix
+index 8273d60bd596..413c1ea57ded 100644
+--- a/pkgs/tools/misc/bmap-tools/default.nix
++++ b/pkgs/tools/misc/bmap-tools/default.nix
+@@ -17,5 +17,6 @@ python2Packages.buildPythonApplication rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.dezgeg ];
+     platforms = platforms.linux;
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/misc/ntfy/default.nix b/pkgs/tools/misc/ntfy/default.nix
+index a3cf6ad07d5b..37ff66562772 100644
+--- a/pkgs/tools/misc/ntfy/default.nix
++++ b/pkgs/tools/misc/ntfy/default.nix
+@@ -33,5 +33,6 @@ pythonPackages.buildPythonApplication rec {
+     homepage = "http://ntfy.rtfd.org/";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jfrankenau kamilchm ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/networking/ip2unix/default.nix b/pkgs/tools/networking/ip2unix/default.nix
+index 83a6ea4b2434..66e7430b274b 100644
+--- a/pkgs/tools/networking/ip2unix/default.nix
++++ b/pkgs/tools/networking/ip2unix/default.nix
+@@ -42,5 +42,6 @@ stdenv.mkDerivation rec {
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.lgpl3;
+     maintainers = [ stdenv.lib.maintainers.aszlig ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/networking/mitmproxy/default.nix b/pkgs/tools/networking/mitmproxy/default.nix
+index 7a623ab69a68..72ef024bb52e 100644
+--- a/pkgs/tools/networking/mitmproxy/default.nix
++++ b/pkgs/tools/networking/mitmproxy/default.nix
+@@ -79,5 +79,6 @@ buildPythonPackage rec {
+     homepage    = "https://mitmproxy.org/";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ fpletz kamilchm ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
+index e4322242e0b6..da3c7d4e268d 100644
+--- a/pkgs/tools/networking/packetdrill/default.nix
++++ b/pkgs/tools/networking/packetdrill/default.nix
+@@ -25,5 +25,6 @@ stdenv.mkDerivation {
+     license = stdenv.lib.licenses.gpl2;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = with stdenv.lib.maintainers; [ dmjio cleverca22 ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/networking/py-wmi-client/default.nix b/pkgs/tools/networking/py-wmi-client/default.nix
+index 7a2774002891..e29670a38bfa 100644
+--- a/pkgs/tools/networking/py-wmi-client/default.nix
++++ b/pkgs/tools/networking/py-wmi-client/default.nix
+@@ -21,5 +21,6 @@ pythonPackages.buildPythonApplication rec {
+     homepage = "https://github.com/dlundgren/py-wmi-client";
+     license = licenses.mit;
+     maintainers = with maintainers; [ peterhoeg ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/tools/package-management/cargo-download/default.nix b/pkgs/tools/package-management/cargo-download/default.nix
+index 1cb53a4b6c8d..b86201fcc9bf 100644
+--- a/pkgs/tools/package-management/cargo-download/default.nix
++++ b/pkgs/tools/package-management/cargo-download/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchgit, darwin, buildPlatform
+ , buildRustCrate, buildRustCrateHelpers, defaultCrateOverrides }:
+ 
+-((import ./Cargo.nix {
++(((import ./Cargo.nix {
+   inherit lib buildPlatform buildRustCrate buildRustCrateHelpers fetchgit;
+   cratesIO = import ./crates-io.nix { inherit lib buildRustCrate buildRustCrateHelpers; };
+ }).cargo_download {}).override {
+@@ -11,4 +11,8 @@
+         darwin.apple_sdk.frameworks.Security;
+     };
+   };
+-}
++}).overrideAttrs ({ meta ? {}, ... }: {
++  meta = meta // {
++    broken = true;
++  };
++})
+diff --git a/pkgs/tools/security/gencfsm/default.nix b/pkgs/tools/security/gencfsm/default.nix
+index e56c9e20fd43..a8458854c019 100644
+--- a/pkgs/tools/security/gencfsm/default.nix
++++ b/pkgs/tools/security/gencfsm/default.nix
+@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.spacefrogg ];
++    broken = true;
+   };
+ }
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 3b58e1937b60..32365e92bfef 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -562,6 +562,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+       license = stdenv.lib.licenses.asl20;
+       maintainers = with stdenv.lib.maintainers; [ obadz ];
+       platforms = with stdenv.lib.platforms; linux;
++      broken = true;
+     };
+   };
+ 
+@@ -589,6 +590,7 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+       license = stdenv.lib.licenses.asl20;
+       maintainers = with stdenv.lib.maintainers; [ obadz ];
+       platforms = with stdenv.lib.platforms; linux;
++      broken = true;
+     };
+   };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad22e5dbcd16..735c865c2100 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3768,9 +3768,13 @@ in {
+ 
+   folium = callPackage ../development/python-modules/folium { };
+ 
+-  fontforge = toPythonModule (pkgs.fontforge.override {
++  fontforge = (toPythonModule (pkgs.fontforge.override {
+     withPython = true;
+     inherit python;
++  })).overrideAttrs (old: {
++    meta = old.meta // {
++      broken = isPy38;
++    };
+   });
+ 
+   fonttools = callPackage ../development/python-modules/fonttools { };
