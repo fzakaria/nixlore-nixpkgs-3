@@ -1,33 +1,59 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: Get rid of -dumpmachine in favor of static info
-Date: Fri, 17 Apr 2020 23:00:06 +0000
-Message-ID: <85468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: Get rid of -dumpmachine in favor of static info
+Date: Fri, 17 Apr 2020 23:00:07 +0000
+Message-ID: <85468.patch.204d7104053d@nixpkgs.nixlore.dev>
+In-Reply-To: <85468@nixpkgs.nixlore.dev>
+References: <85468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85468/commits/204d7104053d5d97c0036e20a912814d63f71e6f
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/84531/files#diff-3e4b92056be5feba77b1863ad5bbd91e gave me the idea. First commit of #85189 as that is hard to test.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85468
-base-commit: 68a4ca45e07a0c6081264cf1c13d63f99c7fa15c
+ pkgs/applications/networking/browsers/firefox/common.nix        | 2 +-
+ .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
+ pkgs/build-support/cc-wrapper/default.nix                       | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4dc2df91f8ad..5dc791631d8b 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -180,7 +180,7 @@ stdenv.mkDerivation ({
+       $(< ${stdenv.cc}/nix-support/cc-cflags) \
+       ${stdenv.cc.default_cxx_stdlib_compile} \
+       ${lib.optionalString stdenv.cc.isClang "-idirafter ${stdenv.cc.cc}/lib/clang/${lib.getVersion stdenv.cc.cc}/include"} \
+-      ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/$(cc -dumpmachine)"} \
++      ${lib.optionalString stdenv.cc.isGNU "-isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc} -isystem ${stdenv.cc.cc}/include/c++/${lib.getVersion stdenv.cc.cc}/${stdenv.hostPlatform.config}"} \
+       $NIX_CFLAGS_COMPILE"
+ 
+     echo "ac_add_options BINDGEN_CFLAGS='$BINDGEN_CFLAGS'" >> $MOZCONFIG
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 797d7b17ec2d..19c572af2795 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -191,7 +191,7 @@ stdenv.mkDerivation rec {
+           lib.getVersion stdenv.cc.cc
+         } -isystem ${stdenv.cc.cc}/include/c++/${
+           lib.getVersion stdenv.cc.cc
+-        }/$(cc -dumpmachine)"
++        }/${stdenv.hostPlatform.config}"
+       } \
+       $NIX_CFLAGS_COMPILE"
+ 
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 96d48ecbc79d..f6248335052c 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -48,7 +48,7 @@ let
+   coreutils_bin = if nativeTools then "" else getBin coreutils;
+ 
+   default_cxx_stdlib_compile = if (targetPlatform.isLinux && !(cc.isGNU or false) && !nativeTools && cc ? gcc) && !(targetPlatform.useLLVM or false) then
+-    "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)"
++    "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/${targetPlatform.config}"
+   else if targetPlatform.isDarwin && (libcxx != null) && (cc.isClang or false) && !(targetPlatform.useLLVM or false) then
+     "-isystem ${libcxx}/include/c++/v1"
+   else "";
