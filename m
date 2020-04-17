@@ -1,41 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wesnel" <wesnel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: support initrd secrets
-Date: Fri, 17 Apr 2020 03:06:14 +0000
-Message-ID: <85418.rc409966308@nixpkgs.nixlore.dev>
-In-Reply-To: <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
-References: <85418@nixpkgs.nixlore.dev> <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] colobot: init at 0.1.12-alpha
+Date: Fri, 17 Apr 2020 03:27:22 +0000
+Message-ID: <85419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85418#discussion_r409966308
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85419
+X-GitHub-Login: wesnel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-> @@ -292,19 +293,6 @@ in
-> [...]
-> -          The path to a second initramfs to be supplied to the kernel.
-> -          This ramfs will not be copied to the store, so that it can
-> -          contain secrets such as LUKS keyfiles or ssh keys.
-> -          This implies that rolling back to a previous configuration
-> -          won't rollback the state of this file.
-> -        '';
-> -      };
-> -
+###### Motivation for this change
 
-Looks good to me; I'll try to test soon. A nitpick: if we're going to remove the `extraInitrd` option then it'd be good to add a `mkRemovedOptionModule` so people get error messages that point them to the right place and we can avoid repeating #41608; e.g.:
+I've added a derivation for [Colobot](https://colobot.info/), a GPL-licensed educational programming game. Thanks for looking!
 
-```nix
-{
-  imports = [
-    (mkRemovedOptionModule [ "boot" "loader" "grub" "extraInitrd" ] ''
-      ...some brief pointer to the initrd secrets options/docs, maybe with conversion example...
-    '')
-  ];
-}
-```
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-Another option would be to just leave in support for `extraInitrd` for now to give people time to migrate; I don't have strong feelings about this since I don't use GRUB, and I guess breaking compatibility saves adding deprecation warnings. But the `zcat | cpio` dance to extract pre-baked secrets in this format is a little arcane, so it'd be nice to document it.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85419
+base-commit: 67325b12c641378d622051b73ada8ae808ba318d
