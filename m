@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 04:50:07 +0000
-Message-ID: <85417.r395158740@nixpkgs.nixlore.dev>
-In-Reply-To: <85417@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-wrapper: remove dead npapi plugin code
+Date: Fri, 17 Apr 2020 05:32:41 +0000
+Message-ID: <85307.merged.1587101561@nixpkgs.nixlore.dev>
+In-Reply-To: <85307@nixpkgs.nixlore.dev>
+References: <85307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#pullrequestreview-395158740
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85307
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 6b23355abb9dea6f9f19b592e303fe3208f10592.
