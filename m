@@ -1,15 +1,30 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/k3s: add initial k3s service
-Date: Fri, 17 Apr 2020 07:49:10 +0000
-Message-ID: <84783.c615098733@nixpkgs.nixlore.dev>
-In-Reply-To: <84783@nixpkgs.nixlore.dev>
-References: <84783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
+Date: Fri, 17 Apr 2020 07:56:15 +0000
+Message-ID: <85043.rc410054909@nixpkgs.nixlore.dev>
+In-Reply-To: <85043.patch.7bc9f24fb646@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev> <85043.patch.7bc9f24fb646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84783#issuecomment-615098733
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r410054909
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@euank You also need to reference the test in `nixos/tests/all_tests.nix`.
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -203,6 +203,25 @@ environment.systemPackages = [
+> [...]
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     The httpd web server previously started its main process as root
+> +     privileged, then ran worker processes as a less privileged identity user.
+> +     This was changed to start all of httpd as a less privileged user (defined by
+> +     <literal>services.httpd.user</literal> and
+> +     <literal>services.httpd.group</literal>). As a consequence, all files that
+
+```suggestion
+     <xref linkend="opt-services.httpd.user"/> and
+     <xref linkend="opt-services.httpd.group"/>). As a consequence, all files that
+```
