@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zig: upgrade to 0.6.0
-Date: Fri, 17 Apr 2020 19:17:45 +0000
-Message-ID: <85183.merged.1587151065@nixpkgs.nixlore.dev>
-In-Reply-To: <85183@nixpkgs.nixlore.dev>
-References: <85183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simpleaudio: init at 1.0.4
+Date: Fri, 17 Apr 2020 19:18:10 +0000
+Message-ID: <85435.c615420558@nixpkgs.nixlore.dev>
+In-Reply-To: <85435@nixpkgs.nixlore.dev>
+References: <85435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85183
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85435#issuecomment-615420558
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e42312e354f91300d20dbbdb6a82d1b5b257155f.
+Resolved, thanks!
