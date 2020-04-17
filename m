@@ -1,23 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Mark broken master
-Date: Fri, 17 Apr 2020 10:09:40 +0000
-Message-ID: <85417.rc410126820@nixpkgs.nixlore.dev>
-In-Reply-To: <85417.patch.71f0413cf430@nixpkgs.nixlore.dev>
-References: <85417@nixpkgs.nixlore.dev> <85417.patch.71f0413cf430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak Tensorflow Haskell bindings #2
+Date: Fri, 17 Apr 2020 10:14:16 +0000
+Message-ID: <85433.rc410129040@nixpkgs.nixlore.dev>
+In-Reply-To: <85433.rc410112333@nixpkgs.nixlore.dev>
+References: <85433@nixpkgs.nixlore.dev> <85433.rc410112333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85417#discussion_r410126820
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85433#discussion_r410129040
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-> @@ -20,5 +20,6 @@ buildGoModule rec {
->      homepage = "https://github.com/nektos/act";
->      license = licenses.mit;
->      maintainers = with maintainers; [ filalex77 ];
-> +    broken = true;
+> diff --git a/pkgs/development/haskell-modules/patches/proto-lens-0.5.1.0.patch b/pkgs/development/haskell-modules/patches/proto-lens-0.5.1.0.patch
+> @@ -0,0 +1,23 @@
+> +diff --git a/src/Data/ProtoLens/Encoding/Parser/Internal.hs b/src/Data/ProtoLens/Encoding/Parser/Internal.hs
 
-I also repaired this one quiet recently.
-Should be not broken as well.
+No. I agree with you and I tried, but nothing applied cleanly.
