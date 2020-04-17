@@ -1,21 +1,17 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Fri, 17 Apr 2020 12:55:13 +0000
-Message-ID: <83769.c615228360@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 12:59:53 +0000
+Message-ID: <83769.r395405501@nixpkgs.nixlore.dev>
 In-Reply-To: <83769@nixpkgs.nixlore.dev>
 References: <83769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#issuecomment-615228360
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#pullrequestreview-395405501
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You mean users.auth.php (i.e. `usersFile` option)? It was actually not part of the derivation so that 1. credentials would not end up in nix store 2. it would be mutable (users could change their passwords).
+Changes requested.
 
-Ok, I might have misunderstood how `types.path` works. I was under the impression that the path will automatically be copied to the derivation / package, but this does not seem to be the case.
- 
-> Generally, I was trying to have as much options as I can immutable, with obvious ones mutable (https://github.com/NixOS/nixpkgs/pull/77830/files#r368233914 (resolved conversation) ).
-
-I made some changes so that the mutable files for `usersFile` and `aclFile` will not be automatically created unless specified, which should be identical to how these parameters behaved in your version.
+Other than that, works really great, awesome job!!!
