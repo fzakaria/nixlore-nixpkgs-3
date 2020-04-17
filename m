@@ -1,54 +1,60 @@
 From: "Tony Olagbaiye" <me@fron.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] guile-sqlite3: init at 0.1.0
-Date: Fri, 17 Apr 2020 21:30:45 +0000
-Message-ID: <85463.patch.89c09ecb6155@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] guile-ssh: init at 0.12.0
+Date: Fri, 17 Apr 2020 21:30:46 +0000
+Message-ID: <85463.patch.d54afe5fe7b5@nixpkgs.nixlore.dev>
 In-Reply-To: <85463@nixpkgs.nixlore.dev>
 References: <85463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/89c09ecb61559f0c03c7357737bef4237631fca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85463/commits/d54afe5fe7b550a8b10842c1952a63839b77878e
 X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-sqlite3/default.nix   | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/guile-modules/guile-sqlite3/default.nix
+ .../guile-modules/guile-ssh/default.nix       | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/guile-modules/guile-ssh/default.nix
 
-diff --git a/pkgs/development/guile-modules/guile-sqlite3/default.nix b/pkgs/development/guile-modules/guile-sqlite3/default.nix
+diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
 new file mode 100644
-index 000000000000..7937efec22e8
+index 000000000000..f0902c1bcab2
 --- /dev/null
-+++ b/pkgs/development/guile-modules/guile-sqlite3/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchurl, guile, sqlite
-+, autoreconfHook, pkg-config, texinfo
++++ b/pkgs/development/guile-modules/guile-ssh/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchFromGitHub, guile, libssh
++, autoreconfHook, pkg-config, texinfo, which
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "guile-sqlite3";
-+  version = "0.1.0";
++  pname = "guile-ssh";
++  version = "0.12.0";
 +
-+  src = fetchurl {
-+    url = "https://notabug.org/guile-sqlite3/${pname}/archive/v${version}.tar.gz";
-+    sha256 = "1s9gmj72vszn999c82vnq0vic7ly4wcg8lz1qcfmhgk9pihcs0bm";
++  src = fetchFromGitHub {
++    owner = "artyom-poptsov";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "054hd9rzfhb48gc1hw3rphhp0cnnd4bs5qmidy5ygsyvy9ravlad";
 +  };
 +
-+  postConfigure = ''
-+    sed -i '/moddir\s*=/s%=.*%=''${out}/share/guile/site%' Makefile;
-+    sed -i '/godir\s*=/s%=.*%=''${out}/share/guile/ccache%' Makefile;
++  configureFlags = [ "--with-guilesitedir=\${out}/share/guile/site" ];
++
++  postFixup = ''
++    for f in $out/share/guile/site/ssh/**.scm; do \
++      substituteInPlace $f \
++        --replace "libguile-ssh" "$out/lib/libguile-ssh"; \
++    done
 +  '';
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config texinfo ];
++  nativeBuildInputs = [ autoreconfHook pkg-config texinfo which ];
 +  buildInputs = [ guile ];
-+  propagatedBuildInputs = [ sqlite ];
++  propagatedBuildInputs = [ libssh ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Bindings to Sqlite3 for GNU Guile";
-+    homepage = "https://notabug.org/guile-gcrypt/guile-gcrypt";
++    description = "Bindings to Libssh for GNU Guile";
++    homepage = "https://github.com/artyom-poptsov/guile-ssh";
 +    license = licenses.gpl3;
 +    maintainers = with maintainers; [ bqv ];
 +    platforms = platforms.all;
@@ -56,14 +62,14 @@ index 000000000000..7937efec22e8
 +}
 +
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8a454e017dbd..5ce26b5f1009 100644
+index 5ce26b5f1009..5ddff250a598 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9721,6 +9721,8 @@ in
+@@ -9723,6 +9723,8 @@ in
  
-   guile-sdl2 = callPackage ../development/guile-modules/guile-sdl2 { };
+   guile-sqlite3 = callPackage ../development/guile-modules/guile-sqlite3 { };
  
-+  guile-sqlite3 = callPackage ../development/guile-modules/guile-sqlite3 { };
++  guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
 +
    guile-xcb = callPackage ../development/guile-modules/guile-xcb {
      guile = guile_2_0;
