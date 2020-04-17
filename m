@@ -1,45 +1,25 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: 1.9.12 -> 1.9.13
-Date: Fri, 17 Apr 2020 00:15:36 +0000
-Message-ID: <85416.patch.93c19ecc88df@nixpkgs.nixlore.dev>
-In-Reply-To: <85416@nixpkgs.nixlore.dev>
-References: <85416@nixpkgs.nixlore.dev>
+Subject: Re: Please backport ghc-8.8.3 into release-19.03
+Date: Fri, 17 Apr 2020 00:21:58 +0000
+Message-ID: <85100.c614965457@nixpkgs.nixlore.dev>
+In-Reply-To: <85100@nixpkgs.nixlore.dev>
+References: <85100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85416/commits/93c19ecc88dfb8450763dcdcb669d6313da35170
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85100#issuecomment-614965457
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+@mhwombat 
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 980b485b9568..6a443571d0f2 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -2,18 +2,19 @@
- 
- buildGoModule rec {
-   pname = "go-ethereum";
--  version = "1.9.12";
-+  version = "1.9.13";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "143imiphyzk3009cfnqj7q013pb1wva13zq63byfj3d204b58cg6";
-+    sha256 = "1yqqflp73yvjy6bp05xd1nv5fc6p1nx7g4spbssxf3ws96pdh425";
-   };
- 
--  modSha256 = "15a8if5gx361nrqgv201jy8saq1ir1g18rpqzdmavg4ic75si5x1";
-+  modSha256 = "07xrw3fivfpbkg4mp8ghrj1bishfas82dbd780fymgs2h74iigf3";
- 
-   subPackages = [
-+    "cmd/abidump"
-     "cmd/abigen"
-     "cmd/bootnode"
-     "cmd/checkpoint-admin"
+> is there any way to fix this without having to switch to nixos 20?
+
+@nh2's suggestion is what most people do.  Use a shell.nix file for `stack`.  There are directions in the Stack documentation about how to do this.
+
+The other solution is just to open a PR backporting ghc883 to the to 19.09 branch.  This would help the most people in the Nix community.
+
+If you're not sure how to do this, the easiest thing would be to look for a PR adding ghc883 to the `master` branch, and then do that same thing but to the `release-19.09` branch.
+
+If you send this PR, I'll merge it in.
