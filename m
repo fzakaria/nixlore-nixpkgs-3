@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] skopeo: cleanup
-Date: Fri, 17 Apr 2020 10:38:41 +0000
-Message-ID: <85414.rc410140578@nixpkgs.nixlore.dev>
+Date: Fri, 17 Apr 2020 10:39:35 +0000
+Message-ID: <85414.rc410140979@nixpkgs.nixlore.dev>
 In-Reply-To: <85414.rc410034289@nixpkgs.nixlore.dev>
 References: <85414@nixpkgs.nixlore.dev> <85414.rc410034289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85414#discussion_r410140578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85414#discussion_r410140979
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ gpgme ] ++ lib.optionals stdenv.isLinux [ libgpgerror lvm2 btrfs-progs libselinux ];
 > +  nativeBuildInputs = [ pkg-config go-md2man ];
 
-Yeah. Should be fine.
+We now have `strictDeps = true;` on. So this might not even matter anymore.
