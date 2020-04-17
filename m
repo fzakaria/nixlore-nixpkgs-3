@@ -1,34 +1,15 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa-glu: use HTTPS instead of FTP
-Date: Fri, 17 Apr 2020 15:42:12 +0000
-Message-ID: <85448.patch.ba8c11651963@nixpkgs.nixlore.dev>
-In-Reply-To: <85448@nixpkgs.nixlore.dev>
-References: <85448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackages.ghcWithPackages: fix for GHC 8.10
+Date: Fri, 17 Apr 2020 15:43:25 +0000
+Message-ID: <85446.c615317993@nixpkgs.nixlore.dev>
+In-Reply-To: <85446@nixpkgs.nixlore.dev>
+References: <85446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85448/commits/ba8c11651963c0182658d5ad9cfd70b24c4f64d2
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85446#issuecomment-615317993
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTP is often blocked by firewalls and is generally slower and less secure than HTTPS.
-
-No change to `src` hash.
----
- pkgs/development/libraries/mesa-glu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
-index adcfeead4876..9679ddb94e8c 100644
---- a/pkgs/development/libraries/mesa-glu/default.nix
-+++ b/pkgs/development/libraries/mesa-glu/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "9.0.1";
- 
-   src = fetchurl {
--    url = "ftp://ftp.freedesktop.org/pub/mesa/${pname}/${pname}-${version}.tar.xz";
-+    url = "https://mesa.freedesktop.org/archive/${pname}/${pname}-${version}.tar.xz";
-     sha256 = "1g2m634p73mixkzv1qz1d0flwm390ydi41bwmchiqvdssqnlqnpv";
-   };
- 
+Please target the `haskell-updates` branch for these kind of changes.
