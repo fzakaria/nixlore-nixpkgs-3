@@ -1,15 +1,17 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.psycopg2cffi: init at 2.8.1
-Date: Fri, 17 Apr 2020 20:34:52 +0000
-Message-ID: <84466.closed.1587155692@nixpkgs.nixlore.dev>
-In-Reply-To: <84466@nixpkgs.nixlore.dev>
-References: <84466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scala-runners: init at 0c0b369
+Date: Fri, 17 Apr 2020 22:45:10 +0000
+Message-ID: <84068.r395813006@nixpkgs.nixlore.dev>
+In-Reply-To: <84068@nixpkgs.nixlore.dev>
+References: <84068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84466
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84068#pullrequestreview-395813006
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
