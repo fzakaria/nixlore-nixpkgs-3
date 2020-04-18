@@ -1,15 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
-Date: Sat, 18 Apr 2020 15:36:00 +0000
-Message-ID: <85451.c615891013@nixpkgs.nixlore.dev>
-In-Reply-To: <85451@nixpkgs.nixlore.dev>
-References: <85451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie: 2.0.0 -> 2.1.0
+Date: Sat, 18 Apr 2020 15:37:10 +0000
+Message-ID: <85498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-615891013
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85498
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `LD_LIBRARY_PATH` is a hack and should generally be discouraged. Couldn't you use `patchelf` and patch the rpath of the teams binary instead?
+###### Motivation for this change
+https://github.com/jakubroztocil/httpie/releases/tag/2.1.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85498
+base-commit: 1b0d8015fe04be3d2c843381b35c9e902904d05c
