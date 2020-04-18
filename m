@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.1.1
-Date: Sat, 18 Apr 2020 10:49:25 +0000
-Message-ID: <85458.c615840435@nixpkgs.nixlore.dev>
-In-Reply-To: <85458@nixpkgs.nixlore.dev>
-References: <85458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add wamserma
+Date: Sat, 18 Apr 2020 10:54:01 +0000
+Message-ID: <85481.c615840994@nixpkgs.nixlore.dev>
+In-Reply-To: <85481@nixpkgs.nixlore.dev>
+References: <85481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85458#issuecomment-615840435
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85481#issuecomment-615840994
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thank you. Should I move this to staging?
+@veprbl, please also review/merge. This is a cherry-pick of the commit merged with https://github.com/NixOS/nixpkgs/pull/85466
