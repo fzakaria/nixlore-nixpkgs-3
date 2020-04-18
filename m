@@ -1,30 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pistol: 0.0.5 -> 0.1.1
-Date: Sat, 18 Apr 2020 13:54:40 +0000
-Message-ID: <85452.rc410701191@nixpkgs.nixlore.dev>
-In-Reply-To: <85452.patch.63dde7f8b066@nixpkgs.nixlore.dev>
-References: <85452@nixpkgs.nixlore.dev> <85452.patch.63dde7f8b066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: 1.0.0-beta2 -> git-2020-03-25
+Date: Sat, 18 Apr 2020 13:54:59 +0000
+Message-ID: <85482.c615875759@nixpkgs.nixlore.dev>
+In-Reply-To: <85482@nixpkgs.nixlore.dev>
+References: <85482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85452#discussion_r410701191
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85482#issuecomment-615875759
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pistol/default.nix b/pkgs/tools/misc/pistol/default.nix
-> @@ -6,16 +6,16 @@
-> [...]
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "1zxvpmy6c26dhg5wpk5cgaqipw5372crkhm1vaghm8jkiw7sjwvw";
-> +    sha256 = "0za0l2dhgwfwgyjclajbm97by5a8w7q1mcq9czghxag19nfpgwf7";
->    };
->  
-> -  modSha256 = "13yxcfd29ziprjsjl2ji7w5i2506hwwl3y0ycaphj2wlcd75rdxs";
-> +  modSha256 = "0r062nka72ah2nb2gf8dfrrj4sxadkykcqjzkp4c9vwk93mhw41k";
+> It's now called master-2020-03-25
 
-would you mind adding the following?
-```
-  buildFlagsArray = [ "-ldflags=-s -w -X main.VERSION=${version}" ];
-```
+Manual says:
+
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
+
+(Sorry)
