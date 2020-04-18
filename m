@@ -1,27 +1,23 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
-Date: Sat, 18 Apr 2020 12:38:31 +0000
-Message-ID: <82753.rc410692704@nixpkgs.nixlore.dev>
-In-Reply-To: <82753.rc406805066@nixpkgs.nixlore.dev>
-References: <82753@nixpkgs.nixlore.dev> <82753.rc406805066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Sat, 18 Apr 2020 14:18:23 +0000
+Message-ID: <82694.rc410703679@nixpkgs.nixlore.dev>
+In-Reply-To: <82694.patch.6c9beaa744ed@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev> <82694.patch.6c9beaa744ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r410692704
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#discussion_r410703679
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +    systemd.services."phpfpm-engelsystem".after = [ "engelsystem-migrate.service" ];
-> +
-> +    users.users.engelsystem = {
-> +      isSystemUser = true;
-> +      createHome = true;
-> +      home = "/var/lib/engelsystem/storage";
-> +      group = "engelsystem";
-> +      extraGroups = [ "mysql" ];
+> diff --git a/pkgs/development/compilers/dmd/bootstrap.nix b/pkgs/development/compilers/dmd/bootstrap.nix
+> @@ -0,0 +1,9 @@
+> +{ callPackage }:
+> +callPackage ./binary.nix {
+> +  version = "2.090.1";
 
-didn't saw that the socket is world read/writable
+Was there a specific reason why the previous version is used for bootstrapping?
+I can think of no technical reason but it would make it even easier if the same version is used for bootstrapping.
+This way only one version specifier needs to exist.
