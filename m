@@ -1,33 +1,31 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime-0.12.0: fix cargoSha256
-Date: Sat, 18 Apr 2020 19:33:55 +0000
-Message-ID: <85512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime-0.12.0: fix cargoSha256
+Date: Sat, 18 Apr 2020 19:33:56 +0000
+Message-ID: <85512.patch.94d88d3b7091@nixpkgs.nixlore.dev>
+In-Reply-To: <85512@nixpkgs.nixlore.dev>
+References: <85512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85512/commits/94d88d3b70916f02ec86bf08945c20bdf5526cc2
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Something changed in the official release tarball, or I got the initial checksum wrong.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85512
-base-commit: 45b21b38a8ca61fed1b2ea7db3cd1bbe8ff3d848
+ pkgs/development/interpreters/wasmtime/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 6bb17e70958c..79222749dc4b 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "0wqd2yy6ih1rcz1fq7x3aiqq1ma2nmif1w8r8x0vpxjxk395zil9";
++  cargoSha256 = "0vyxp74jlnrisk0kblsbj9d9a54wcgzbyjm7iqav1k4ns3syrnmh";
+ 
+   nativeBuildInputs = [ python cmake clang ];
+   buildInputs = [ llvmPackages.libclang ] ++
