@@ -1,17 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.1.1
-Date: Sat, 18 Apr 2020 11:06:19 +0000
-Message-ID: <85458.c615842514@nixpkgs.nixlore.dev>
-In-Reply-To: <85458@nixpkgs.nixlore.dev>
-References: <85458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-overlayfs: 0.7.8 -> 1.0.0
+Date: Sat, 18 Apr 2020 11:28:31 +0000
+Message-ID: <85491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85458#issuecomment-615842514
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85491
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj I think that would be a good/easy solution for this case (alternatively wait until #84442 is merged - but that might take a few days).
+https://github.com/containers/fuse-overlayfs/releases/tag/v1.0.0
 
-(Edit: Or in theory this might be fine to merge into `staging-next` as it's a leaf package and therefore shouldn't destabilize `staging-next`, but I assume we usually want to merge fixes only into that branch.)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85491
+base-commit: e5450d9d004141fa9052d72bbb5238e50922b39f
