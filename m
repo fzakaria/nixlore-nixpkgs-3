@@ -1,24 +1,31 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nat: substitute iptables for compat under nftables
-Date: Sat, 18 Apr 2020 14:40:11 +0000
-Message-ID: <85462.rc410706288@nixpkgs.nixlore.dev>
-In-Reply-To: <85462.rc410692026@nixpkgs.nixlore.dev>
-References: <85462@nixpkgs.nixlore.dev> <85462.rc410692026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jalv: revert to gtk2 cause gtk3 wasn't showing the GUIs
+Date: Sat, 18 Apr 2020 14:49:15 +0000
+Message-ID: <85497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85462#discussion_r410706288
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85497
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -324,8 +324,12 @@ in
->  
->        package = mkOption {
->          type = types.package;
-> -        default = pkgs.iptables;
-> -        defaultText = "pkgs.iptables";
-> +        default = if config.networking.nftables.enable
+###### Motivation for this change
 
-That's much nicer! Good plan :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85497
+base-commit: 1b0d8015fe04be3d2c843381b35c9e902904d05c
