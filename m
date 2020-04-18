@@ -1,19 +1,17 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
-Date: Sat, 18 Apr 2020 14:21:06 +0000
-Message-ID: <82694.r395917806@nixpkgs.nixlore.dev>
-In-Reply-To: <82694@nixpkgs.nixlore.dev>
-References: <82694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pdftools.pdfposter init at 0.7.post1
+Date: Sat, 18 Apr 2020 17:07:53 +0000
+Message-ID: <82926.c615905092@nixpkgs.nixlore.dev>
+In-Reply-To: <82926@nixpkgs.nixlore.dev>
+References: <82926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#pullrequestreview-395917806
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926#issuecomment-615905092
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks a lot for this!
-
-Reviewed-by: ThomasMader <ThomasMader@users.noreply.github.com>
+@GrahamcOfBorg build python27Packages.pdfposter
+@GrahamcOfBorg build python37Packages.pdfposter
+@GrahamcOfBorg build python38Packages.pdfposter
