@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/52] Staging next
-Date: Sat, 18 Apr 2020 21:13:34 +0000
-Message-ID: <84442.merged.1587244414@nixpkgs.nixlore.dev>
-In-Reply-To: <84442@nixpkgs.nixlore.dev>
-References: <84442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
+Date: Sat, 18 Apr 2020 21:15:16 +0000
+Message-ID: <84139.c615950731@nixpkgs.nixlore.dev>
+In-Reply-To: <84139@nixpkgs.nixlore.dev>
+References: <84139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#issuecomment-615950731
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e233a9d4dd1484d2b79e496d45f5e785642638ef.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/call-for-testing-gitlab-runner-module/6765/1
