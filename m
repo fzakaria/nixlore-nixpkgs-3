@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [nixpkgs-19.09]: neomutt: 20180716 -> 2019-10-25
-Date: Sat, 18 Apr 2020 13:59:40 +0000
-Message-ID: <85434.c615876457@nixpkgs.nixlore.dev>
-In-Reply-To: <85434@nixpkgs.nixlore.dev>
-References: <85434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: 1.0.0-beta2 -> git-2020-03-25
+Date: Sat, 18 Apr 2020 14:00:17 +0000
+Message-ID: <85482.c615876556@nixpkgs.nixlore.dev>
+In-Reply-To: <85482@nixpkgs.nixlore.dev>
+References: <85482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85434#issuecomment-615876457
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85482#issuecomment-615876556
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I don't know if this breaks other things. As there are no stable releases of neomutt, is think so... Thankfully it is not up to me to decide this.
+That ought to be in CONTRIBUTING.md
