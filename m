@@ -1,29 +1,32 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "bhougland18" <bhougland18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: per RFC45, remove more unquoted URLs
-Date: Sat, 18 Apr 2020 12:41:54 +0000
-Message-ID: <85493.rc410693052@nixpkgs.nixlore.dev>
-In-Reply-To: <85493.patch.fadcfc3ea425@nixpkgs.nixlore.dev>
-References: <85493@nixpkgs.nixlore.dev> <85493.patch.fadcfc3ea425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmutils-libwm: init at 1.0
+Date: Sat, 18 Apr 2020 12:55:11 +0000
+Message-ID: <85495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85493#discussion_r410693052
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85495
+X-GitHub-Login: bhougland18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-tensorflow.nix b/pkgs/development/haskell-modules/configuration-tensorflow.nix
-> @@ -55,12 +55,12 @@ in
-> [...]
-> -        url = https://github.com/haskell-suite/haskell-src-exts/commit/258e072fe9e37f94360b7488b58ea2832843bbb8.patch;
-> +        url = "https://github.com/haskell-suite/haskell-src-exts/commit/258e072fe9e37f94360b7488b58ea2832843bbb8.patch";
->          sha256 = "0ja6ai41v9plinlhjwja282m6ahn6mw4xi79np0jxqk83cg0z1ff";
->      })
->      # Adapt to MonadFail proposal (enables building on GHC >= 8.8)
->      (pkgs.fetchpatch {
-> -        url = https://gist.githubusercontent.com/mikesperber/0f2addaf3fbe97ffb4a5234d8711ba41/raw/e09e20998283c7195e82d546ba9266d290eb000d/gistfile1.txt;
-> +        url = "https://gist.githubusercontent.com/mikesperber/0f2addaf3fbe97ffb4a5234d8711ba41/raw/e09e20998283c7195e82d546ba9266d290eb000d/gistfile1.txt";
+###### Motivation for this change
+This is a small library for X window manipulation.  This tool can be used by itself, or is often used as a dependency for other minimalist window managers.
 
-Oops, sorry, I let these through just recently.
+###### Things done
 
-cc @mikesperber as well
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85495
+base-commit: 34643fcf96bfbc97189e405872a94a687660c4e4
