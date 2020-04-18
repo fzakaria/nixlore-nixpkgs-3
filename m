@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: support multiple services
-Date: Sat, 18 Apr 2020 21:15:16 +0000
-Message-ID: <84139.c615950731@nixpkgs.nixlore.dev>
-In-Reply-To: <84139@nixpkgs.nixlore.dev>
-References: <84139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/52] Staging next
+Date: Sat, 18 Apr 2020 22:08:22 +0000
+Message-ID: <84442.c615960026@nixpkgs.nixlore.dev>
+In-Reply-To: <84442@nixpkgs.nixlore.dev>
+References: <84442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84139#issuecomment-615950731
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84442#issuecomment-615960026
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@FRidh A new release of NixOps is still pretty far away, in the mean time we need the current release.
 
-https://discourse.nixos.org/t/call-for-testing-gitlab-runner-module/6765/1
+If you'd like I can try to repackage the current release using Poetry/poetry2nix so NixOps won't be blocking any progression in `pythonPackages`?
