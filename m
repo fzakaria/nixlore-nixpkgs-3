@@ -1,52 +1,21 @@
-From: "Emily" <vcs@emily.moe>
+From: "puckipedia" <puckipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/common/acme: don't set nameservers for client
-Date: Sat, 18 Apr 2020 17:49:15 +0000
-Message-ID: <85503.patch.21f183a3fe4e@nixpkgs.nixlore.dev>
-In-Reply-To: <85503@nixpkgs.nixlore.dev>
-References: <85503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/systemd: don't install home.conf example
+Date: Sat, 18 Apr 2020 17:49:44 +0000
+Message-ID: <85368.c615911681@nixpkgs.nixlore.dev>
+In-Reply-To: <85368@nixpkgs.nixlore.dev>
+References: <85368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85503/commits/21f183a3fe4eddbbb418cc1ee37a9f86526f675a
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85368#issuecomment-615911681
+X-GitHub-Login: puckipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The resolver is mainly useful for the ACME server, and acme.nix uses its
-own DNS server to test DNS-01 challenges.
----
- nixos/tests/common/acme/client/default.nix | 4 ----
- nixos/tests/common/acme/server/default.nix | 4 ++--
- 2 files changed, 2 insertions(+), 6 deletions(-)
+> How is this not deterministic?
 
-diff --git a/nixos/tests/common/acme/client/default.nix b/nixos/tests/common/acme/client/default.nix
-index 22ba6f4df194..80893da02524 100644
---- a/nixos/tests/common/acme/client/default.nix
-+++ b/nixos/tests/common/acme/client/default.nix
-@@ -5,10 +5,6 @@ let
- in
- 
- {
--  networking.nameservers = [
--    nodes.acme.config.networking.primaryIPAddress
--  ];
--
-   security.acme = {
-     server = "https://acme.test/dir";
-     email = "hostmaster@example.test";
-diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
-index 36c1a477392c..1a0ee882572c 100644
---- a/nixos/tests/common/acme/server/default.nix
-+++ b/nixos/tests/common/acme/server/default.nix
-@@ -33,9 +33,9 @@
- # override networking.nameservers like this:
- #
- # {
--#   acme = { nodes, ... }: {
-+#   acme = { nodes, lib, ... }: {
- #     imports = [ ./common/acme/server ];
--#     networking.nameservers = [
-+#     networking.nameservers = lib.mkForce [
- #       nodes.myresolver.config.networking.primaryIPAddress
- #     ];
- #   };
+Awkward wording on my end (I meant something closer to "unexpected", as nowhere in my config do I say "please put /home on a subvolume"), but if I set up my system in a certain way I don't want systemd to go ahead and say "nope that's wrong, here, do it my way". There's no need for a `/srv` on my non-server machines, and there's no reason for `/home` to be a subvolume. I'd have set it up that way if I desired it to be so.
+
+> such a directory is likely in a new file rather than `home.conf`.
+
+Dumb question maybe, but what makes `/srv` being in `home.conf` different from, say, `/usr/lib` being in `home.conf`?
