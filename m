@@ -1,32 +1,40 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sidequest: 0.8.7-> 0.10.2
-Date: Sat, 18 Apr 2020 22:21:32 +0000
-Message-ID: <85519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sidequest: 0.8.7-> 0.10.2
+Date: Sat, 18 Apr 2020 22:21:33 +0000
+Message-ID: <85519.patch.af8c52a7f2d1@nixpkgs.nixlore.dev>
+In-Reply-To: <85519@nixpkgs.nixlore.dev>
+References: <85519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85519/commits/af8c52a7f2d12caa3bcd8967f87d5a336822936d
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85519
-base-commit: e233a9d4dd1484d2b79e496d45f5e785642638ef
+ pkgs/applications/misc/sidequest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/sidequest/default.nix b/pkgs/applications/misc/sidequest/default.nix
+index 3638a1d18809..6c55c3157f5c 100644
+--- a/pkgs/applications/misc/sidequest/default.nix
++++ b/pkgs/applications/misc/sidequest/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, buildFHSUserEnv, makeDesktopItem, makeWrapper, atomEnv, libuuid, at-spi2-atk, icu, openssl, zlib }:
+ 	let
+ 		pname = "sidequest";
+-		version = "0.8.7";
++		version = "0.10.2";
+ 
+ 		desktopItem = makeDesktopItem rec {
+ 			name = "SideQuest";
+@@ -16,7 +16,7 @@
+ 
+ 			src = fetchurl {
+ 				url = "https://github.com/the-expanse/SideQuest/releases/download/v${version}/SideQuest-${version}.tar.xz";
+-				sha256 = "1hbr6ml689zq4k3mzmn2xcn4r4dy717rgq3lgm32pzwgy5w92i2j";
++				sha256 = "1vfxn4gx5b138gj6nk4w3jlp2l56cqpb8hq2kn5mrf4dhjii8n88";
+ 			};
+ 
+ 			buildInputs = [ makeWrapper ];
