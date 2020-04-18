@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Sat, 18 Apr 2020 08:39:41 +0000
-Message-ID: <84826.c615769668@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darcs: compile with ghc 8.8
+Date: Sat, 18 Apr 2020 08:41:16 +0000
+Message-ID: <84573.rc410669099@nixpkgs.nixlore.dev>
+In-Reply-To: <84573.rc405197220@nixpkgs.nixlore.dev>
+References: <84573@nixpkgs.nixlore.dev> <84573.rc405197220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-615769668
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84573#discussion_r410669099
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for bringing this up @arianvp. The positions are clearly untenable if both approaches are being rejected and no alternative is being proposed. Are there any other possible roads that we can take?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -45,6 +45,26 @@ self: super: {
+> [...]
+> +  # Fixed at head, but hasn't cut a release in awhile.
+> +  darcs = doJailbreak (overrideCabal super.darcs (drv: {
+> +    patches = [
+> +      # cabal 3.0 support
+> +      ( pkgs.fetchpatch {
+> +        url = "https://raw.githubusercontent.com/input-output-hk/haskell.nix/9f8a6e3e5755e4b917686c6267b1135caf724f1f/patches/darcs-setup.patch";
+> +        sha256 = "sha256-LJDc22EUHchm7hzVVs6LvG115T6OBAI8BdmsGK38GdE=";
+> +      })
+
+This patch comes from the differences between the 2.14.2 version and the master.
