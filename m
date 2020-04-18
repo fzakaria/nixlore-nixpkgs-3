@@ -1,13 +1,13 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/licenses: use https where possible
-Date: Sat, 18 Apr 2020 21:25:44 +0000
-Message-ID: <85517.rc410752874@nixpkgs.nixlore.dev>
-In-Reply-To: <85517.patch.2c45fa52a42c@nixpkgs.nixlore.dev>
-References: <85517@nixpkgs.nixlore.dev> <85517.patch.2c45fa52a42c@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2020 21:27:03 +0000
+Message-ID: <85517.rc410753060@nixpkgs.nixlore.dev>
+In-Reply-To: <85517.rc410752874@nixpkgs.nixlore.dev>
+References: <85517@nixpkgs.nixlore.dev> <85517.rc410752874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85517#discussion_r410752874
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85517#discussion_r410753060
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    url = "http://mcj.sourceforge.net/authors.html#xfig";
 > +    url = "http://mcj.sourceforge.net/authors.html#xfig"; # http is broken
 
-```suggestion
-    url = "http://mcj.sourceforge.net/authors.html#xfig"; # https is broken
-```
+Good one! :-) Addressed in 2c45fa52a42c50cf3cd2dcc6483d2ed19d733025
