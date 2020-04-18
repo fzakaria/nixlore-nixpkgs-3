@@ -1,17 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] crystal: change all crystal programs to use buildCrystalPackage and update pkgs
-Date: Fri, 17 Apr 2020 23:32:33 +0000
-Message-ID: <83054.c615508437@nixpkgs.nixlore.dev>
-In-Reply-To: <83054@nixpkgs.nixlore.dev>
-References: <83054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pdftools.pdfposter init at 0.7.post1
+Date: Sat, 18 Apr 2020 01:31:28 +0000
+Message-ID: <82926.rc410539551@nixpkgs.nixlore.dev>
+In-Reply-To: <82926.patch.58536f080ccd@nixpkgs.nixlore.dev>
+References: <82926@nixpkgs.nixlore.dev> <82926.patch.58536f080ccd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83054#issuecomment-615508437
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82926#discussion_r410539551
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> now we get infinite recursion with this.
+> diff --git a/pkgs/development/python-modules/pdfposter/default.nix b/pkgs/development/python-modules/pdfposter/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0c1avpbr9q53yzq5ar2x485rmp9d0l3z27aham32bg7gplzd7w0j";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "pdfposter is much like poster does for Postscript files, but working with PDF.";
+> +    homepage = https://gitlab.com/pdftools/pdfposter;
 
-I saw that last night as well. Upstream was discussing distributing shards with the dependency vendored to avoid having to depend on itself. Maybe we could just do that to avoid the problem until they figure out what they want. I'm open to ideas.
+```suggestion
+    homepage = "https://pdfposter.readthedocs.io";
+```
