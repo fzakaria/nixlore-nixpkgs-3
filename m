@@ -1,17 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sogo: init at 4.3.2
-Date: Fri, 17 Apr 2020 19:03:53 +0000
-Message-ID: <79175.c615413088@nixpkgs.nixlore.dev>
-In-Reply-To: <79175@nixpkgs.nixlore.dev>
-References: <79175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/brlaser: upgrade to v6
+Date: Sat, 18 Apr 2020 18:23:41 +0000
+Message-ID: <79246.c615920427@nixpkgs.nixlore.dev>
+In-Reply-To: <79246@nixpkgs.nixlore.dev>
+References: <79246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79175#issuecomment-615413088
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79246#issuecomment-615920427
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd generally really appreciate this getting merged.
+Result of `nixpkgs-review pr 79246` [1](https://github.com/Mic92/nixpkgs-review)
 
-So there's somebody else crazy enough to run this, besides us @dasJ :100:
+  1 package built:
+- brlaser
