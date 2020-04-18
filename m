@@ -1,39 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: optionally wrap mediaplayer.py
-Date: Sat, 18 Apr 2020 18:43:44 +0000
-Message-ID: <85507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: optionally wrap mediaplayer.py
+Date: Sat, 18 Apr 2020 18:43:45 +0000
+Message-ID: <85507.patch.b51eb7e280de@nixpkgs.nixlore.dev>
+In-Reply-To: <85507@nixpkgs.nixlore.dev>
+References: <85507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85507/commits/b51eb7e280de44c90ae36276b7ed2074e4b8db9d
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-waybar has a `mediaplayer.py` script that uses mpris to show the current song.
-
-###### Things done
-
-Quite a package closure size increase.
-
-No idea if I should use `preFixup` or another phase.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/igjl73fjbg42hdk4di4bpjb6gypjx3cl-waybar-0.9.2	 202.7M
-/nix/store/sknk7z9mqbfsx25ijcvj23aw5c93fdwj-waybar-0.9.2	 **856.9M**
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85507
-base-commit: b5caab6f7e6c520da2744d12b75f84a09df5ba64
+[nixlore: this commit changes 21507 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b51eb7e280de44c90ae36276b7ed2074e4b8db9d.patch
