@@ -1,33 +1,36 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus Wamser" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add wamserma
-Date: Sat, 18 Apr 2020 06:59:41 +0000
-Message-ID: <85481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add wamserma
+Date: Sat, 18 Apr 2020 06:59:42 +0000
+Message-ID: <85481.patch.7ab8132c49e9@nixpkgs.nixlore.dev>
+In-Reply-To: <85481@nixpkgs.nixlore.dev>
+References: <85481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85481/commits/7ab8132c49e996b0e5a4ee51be6888be780e841a
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport to allow better testing of new packages against stable.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Markus S. Wamser <github-dev@mail2013.wamser.eu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85481
-base-commit: a60473031a4542379bf383c5ebb80707ac3aa9b7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 772c132f4975..cbd0e64ad772 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7640,6 +7640,12 @@
+     githubId = 3889405;
+     name = "vyp";
+   };
++  wamserma = {
++    name = "Markus S. Wamser";
++    email = "github-dev@mail2013.wamser.eu";
++    github = "wamserma";
++    githubId = 60148;
++  };
+   waynr = {
+     name = "Wayne Warren";
+     email = "wayne.warren.s@gmail.com";
