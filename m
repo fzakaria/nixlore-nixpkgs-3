@@ -1,37 +1,114 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] picom: add withDebug option
-Date: Sat, 18 Apr 2020 10:27:46 +0000
-Message-ID: <85490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] picom: apply nixpkgs-fmt
+Date: Sat, 18 Apr 2020 10:27:47 +0000
+Message-ID: <85490.patch.33532c4756b1@nixpkgs.nixlore.dev>
+In-Reply-To: <85490@nixpkgs.nixlore.dev>
+References: <85490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85490/commits/33532c4756b107438e7c6031ba695d3bacf11c69
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes it easy to build picom in such a way that it supports debugging. Just install `picom.override {debug=true;}`. (The first commit applies `nixpkgs-fmt`.)
-
-I asked on IRC if it's ok to add this kind of `debug ? false` options to packages if someone just bothers to do it and I was told by one person that it sounds reasonable. I can see this kind of convention in a few packages but there seems to be inconsistency whether to use `debug`, `withDebug` or `enableDebug` as the option name. I'm more than happy to pick any of those if there's some consensus.
-
-cc maintainers @ertes @Enzime @Twey
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85490
-base-commit: fde027c13317c4c2c0447f7aa96b41b551dd3cd2
+ .../window-managers/picom/default.nix         | 69 ++++++++++++++-----
+ 1 file changed, 53 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index 4287dd2db020..ce0673aab7f7 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -1,38 +1,75 @@
+-{ stdenv, lib, fetchFromGitHub, pkg-config, uthash, asciidoc, docbook_xml_dtd_45
+-, docbook_xsl, libxslt, libxml2, makeWrapper, meson, ninja
+-, xorgproto, libxcb ,xcbutilrenderutil, xcbutilimage, pixman, libev
+-, dbus, libconfig, libdrm, libGL, pcre, libX11
+-, libXinerama, libXext, xwininfo, libxdg_basedir }:
++{ asciidoc
++, dbus
++, docbook_xml_dtd_45
++, docbook_xsl
++, fetchFromGitHub
++, lib
++, libconfig
++, libdrm
++, libev
++, libGL
++, libX11
++, libxcb
++, libxdg_basedir
++, libXext
++, libXinerama
++, libxml2
++, libxslt
++, makeWrapper
++, meson
++, ninja
++, pcre
++, pixman
++, pkg-config
++, stdenv
++, uthash
++, xcbutilimage
++, xcbutilrenderutil
++, xorgproto
++, xwininfo
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "picom";
+   version = "8.2";
+ 
+   src = fetchFromGitHub {
+-    owner  = "yshui";
+-    repo   = "picom";
+-    rev    = "v${version}";
++    owner = "yshui";
++    repo = "picom";
++    rev = "v${version}";
+     sha256 = "0gjksayz2xpmgglvw17ppsan2imrd1fijs579kbf27xwp503xgfl";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+-    meson ninja
+-    pkg-config
+-    uthash
+     asciidoc
+     docbook_xml_dtd_45
+     docbook_xsl
+     makeWrapper
++    meson
++    ninja
++    pkg-config
++    uthash
+   ];
+ 
+   buildInputs = [
+-    dbus libX11 libXext
+-    xorgproto
+-    libXinerama libdrm pcre libxml2 libxslt libconfig libGL
+-    libxcb xcbutilrenderutil xcbutilimage
+-    pixman libev
++    dbus
++    libconfig
++    libdrm
++    libev
++    libGL
++    libX11
++    libxcb
+     libxdg_basedir
++    libXext
++    libXinerama
++    libxml2
++    libxslt
++    pcre
++    pixman
++    xcbutilimage
++    xcbutilrenderutil
++    xorgproto
+   ];
+ 
+   mesonBuildType = "release";
