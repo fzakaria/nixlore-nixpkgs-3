@@ -1,18 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/systemd: don't install home.conf example
-Date: Sat, 18 Apr 2020 17:24:47 +0000
-Message-ID: <85368.c615907648@nixpkgs.nixlore.dev>
-In-Reply-To: <85368@nixpkgs.nixlore.dev>
-References: <85368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] micro: 1.4.1 -> 2.0.3
+Date: Sat, 18 Apr 2020 17:27:18 +0000
+Message-ID: <85501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85368#issuecomment-615907648
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85501
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I still don't think we need /srv by default. Maybe not, but it also does not really hurt to have it and I don't want to miss future changes that are applied to this file.
-> I doesn't feel right to me that the systemd project should be deciding what directories exist on NixOS. What if they decide to start automatically creating /usr/lib?
+###### Motivation for this change
 
-We would patch this out for sure, but such a directory is likely in a new file rather than `home.conf`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85501
+base-commit: 996ae856b6d9e91096041defde6bb6f7613f0098
