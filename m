@@ -1,12 +1,12 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: add wamserma
-Date: Sat, 18 Apr 2020 10:54:01 +0000
-Message-ID: <85481.c615840994@nixpkgs.nixlore.dev>
-In-Reply-To: <85481@nixpkgs.nixlore.dev>
-References: <85481@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2020 10:54:06 +0000
+Message-ID: <85480.c615841005@nixpkgs.nixlore.dev>
+In-Reply-To: <85480@nixpkgs.nixlore.dev>
+References: <85480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85481#issuecomment-615840994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85480#issuecomment-615841005
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
