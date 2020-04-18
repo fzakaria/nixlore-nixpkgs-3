@@ -1,34 +1,21 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lektor: make available as application
-Date: Sat, 18 Apr 2020 01:33:47 +0000
-Message-ID: <85475.patch.2468279e3a19@nixpkgs.nixlore.dev>
-In-Reply-To: <85475@nixpkgs.nixlore.dev>
-References: <85475@nixpkgs.nixlore.dev>
+Subject: Re: No error in callHackageDirect when sha256 and ver mismatch
+Date: Sat, 18 Apr 2020 02:01:44 +0000
+Message-ID: <85237.c615538217@nixpkgs.nixlore.dev>
+In-Reply-To: <85237@nixpkgs.nixlore.dev>
+References: <85237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85475/commits/2468279e3a196c8c6cd4a7284ee988a8a2d8f7e5
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85237#issuecomment-615538217
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because this isn't only a library
+This is unfortunately a known Nix problem, not something specific with `callHackageDirect`.
 
-resolves NixOS/nixpkgs#55820
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+When using Nix, if you don't change the hash of a fixed-output derivation, Nix doesn't realize if all you change are other fields of the derivation (like the `url`).  Or in the case of `callHackageDirect`, the package name or version number.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b55ad38a590..de6a538164ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -982,6 +982,8 @@ in
- 
-   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
- 
-+  lektor = with python3Packages; toPythonApplication lektor;
-+
-   lesspass-cli = callPackage ../tools/security/lesspass-cli { };
- 
-   pacparser = callPackage ../tools/networking/pacparser { };
+This is true for all fixed-output derivations (most of the fetchers, etc).  If you google for something like "nix fixed-output derivation no error if change fields other than hash" you should hopefully find a bunch of issues on the Nix issue tracker and on the NixOS discourse of people complaining about this.
+
+I'm closing this since it is not a Haskell-specific issue.
