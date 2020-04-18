@@ -1,36 +1,22 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa-glu: use HTTPS instead of FTP
-Date: Sat, 18 Apr 2020 02:59:26 +0000
-Message-ID: <85477.patch.2f7a26da95fb@nixpkgs.nixlore.dev>
-In-Reply-To: <85477@nixpkgs.nixlore.dev>
-References: <85477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode, vscodium: 1.44.0 -> 1.44.1
+Date: Sat, 18 Apr 2020 03:05:22 +0000
+Message-ID: <85430.c615545424@nixpkgs.nixlore.dev>
+In-Reply-To: <85430@nixpkgs.nixlore.dev>
+References: <85430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85477/commits/2f7a26da95fb41c81a4913a7d1cbd9c7020a9714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85430#issuecomment-615545424
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTP is often blocked by firewalls and is generally slower and less secure than HTTPS.
+Result of `nixpkgs-review pr 85430` [1](https://github.com/Mic92/nixpkgs-review)
 
-No change to `src` hash.
+  3 packages built:
+- vscode
 
-(cherry picked from commit ba8c11651963c0182658d5ad9cfd70b24c4f64d2)
----
- pkgs/development/libraries/mesa-glu/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- vscode-with-extensions
 
-diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
-index dd2091c8a796..bc0832d17ea9 100644
---- a/pkgs/development/libraries/mesa-glu/default.nix
-+++ b/pkgs/development/libraries/mesa-glu/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "9.0.1";
- 
-   src = fetchurl {
--    url = "ftp://ftp.freedesktop.org/pub/mesa/${pname}/${pname}-${version}.tar.xz";
-+    url = "https://mesa.freedesktop.org/archive/${pname}/${pname}-${version}.tar.xz";
-     sha256 = "1g2m634p73mixkzv1qz1d0flwm390ydi41bwmchiqvdssqnlqnpv";
-   };
- 
+- vscodium
