@@ -1,27 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grub: support initrd secrets
-Date: Sat, 18 Apr 2020 10:59:36 +0000
-Message-ID: <85418.rc410682927@nixpkgs.nixlore.dev>
-In-Reply-To: <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
-References: <85418@nixpkgs.nixlore.dev> <85418.patch.14eceb59915d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: 4.0.4 -> 5.1.1
+Date: Sat, 18 Apr 2020 11:06:19 +0000
+Message-ID: <85458.c615842514@nixpkgs.nixlore.dev>
+In-Reply-To: <85458@nixpkgs.nixlore.dev>
+References: <85458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85418#discussion_r410682927
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85458#issuecomment-615842514
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -363,9 +356,23 @@ sub addEntry {
-> [...]
-> +      my $initrdSecretsPath = "$bootPath/kernels/$1-secrets";
-> +      $initrd .= " $initrd-secrets";
-> +      my $oldUmask = umask;
-> +      # Make sure initrd is not world readable (won't work if /boot is FAT)
-> +      umask 0137;
-> +      my $initrdSecretsPathTemp = File::Temp::mktemp("$initrdSecretsPath.XXXXXXXX");
-> +      system("$path/append-initrd-secrets", $initrdSecretsPathTemp) == 0 or die "failed to create initrd secrets\n";
-> +      rename $initrdSecretsPathTemp, $initrdSecretsPath or die "failed to move initrd secrets into place\n";
+@rnhmjoj I think that would be a good/easy solution for this case (alternatively wait until #84442 is merged - but that might take a few days).
 
-I'm running into this die statement in line 371, but I'm not sure what I am doing wrong
+(Edit: Or in theory this might be fine to merge into `staging-next` as it's a leaf package and therefore shouldn't destabilize `staging-next`, but I assume we usually want to merge fixes only into that branch.)
