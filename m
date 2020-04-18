@@ -1,28 +1,23 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "vrom911" <vrom911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sn0int: init at 0.18.2
-Date: Sat, 18 Apr 2020 19:05:51 +0000
-Message-ID: <85282.rc410737816@nixpkgs.nixlore.dev>
-In-Reply-To: <85282.rc410735213@nixpkgs.nixlore.dev>
-References: <85282@nixpkgs.nixlore.dev> <85282.rc410735213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackages: unbreak typerep-map, co-log and co-log-sys
+Date: Sat, 18 Apr 2020 19:07:40 +0000
+Message-ID: <85486.rc410738007@nixpkgs.nixlore.dev>
+In-Reply-To: <85486@nixpkgs.nixlore.dev>
+References: <85486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85282#discussion_r410737816
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85486#discussion_r410738007
+X-GitHub-Login: vrom911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sn0int/default.nix b/pkgs/tools/security/sn0int/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  cargoSha256 = "1pvn0sc325b5fh29m2l6cack4qfssa4lp3zhyb1qzkb3fmw3lgcy";
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +
-> +  buildInputs = [ libsodium libseccomp sqlite ];
-> +
-> +  # tries to read /etc/resolv.conf, hence fails in sandbox
-> +  doCheck = false;
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1507,6 +1507,14 @@ self: super: {
+>    # Fixed at head, but hasn't cut a release in awhile.
+>    darcs = doJailbreak super.darcs;
+>  
+> +  # Test suite's dependencies (QuickCheck etc.) are outdated
+> +  # see https://github.com/kowainik/typerep-map/issues/81
 
-One of the dependencies ([https://github.com/kpcyrd/chrootable-https/blob/e8e8e68d0e28ccef78a365af30f53d191b48dd2c/src/dns/mod.rs](https://github.com/kpcyrd/chrootable-https/blob/e8e8e68d0e28ccef78a365af30f53d191b48dd2c/src/dns/mod.rs)) tries to read `/etc/resolv.conf` in the `checkPhase`, hencd fails in sandbox of `nix`.
-Not just happen on `OpenBSD`.
+This issue was resolved. New [`typerep-map-0.3.3.0`](https://hackage.haskell.org/package/typerep-map-0.3.3.0) has been released on Hackage.
