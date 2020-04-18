@@ -1,25 +1,44 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskellPackages: unbreak typerep-map, co-log and co-log-sys
-Date: Sat, 18 Apr 2020 16:13:24 +0000
-Message-ID: <85486.rc410717192@nixpkgs.nixlore.dev>
-In-Reply-To: <85486.rc410705736@nixpkgs.nixlore.dev>
-References: <85486@nixpkgs.nixlore.dev> <85486.rc410705736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.initrd.luks: remove x86_64/i586 AES modules
+Date: Sat, 18 Apr 2020 16:17:22 +0000
+Message-ID: <85074.c615897399@nixpkgs.nixlore.dev>
+In-Reply-To: <85074@nixpkgs.nixlore.dev>
+References: <85074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85486#discussion_r410717192
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85074#issuecomment-615897399
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1507,6 +1507,12 @@ self: super: {
->    # Fixed at head, but hasn't cut a release in awhile.
->    darcs = doJailbreak super.darcs;
->  
-> +  # Test suite's dependencies (QuickCheck etc.) are outdated
-> +  typerep-map = dontCheck super.typerep-map;
-> +
-> +  # Test suite is broken (uses IO while enables NoImplicitPrelude at the same time)
+@worldofpeace @Emantor I tested using `build-vm` as suggested, and as far as I can tell it looks good! The `FATAL` warning is gone, the build succeeded, and I was able to run the vm. That doesn't test the drive decryption, but it certainly _sounds_ like that should work.
 
-sure https://github.com/serokell/co-log-sys/issues/5 https://github.com/kowainik/typerep-map/issues/81
+Again, since I only have access to one machine (and need it for work), I'm hesitant to try it for real (not in a vm, actually rebuild and reboot), but I'm probably being too cautious.
+
+For reference, my test involved:
+1. checking out the PR branch,
+```sh
+git clone git@github.com:Emantor/nixpkgs.git -b fix/boot_kernel_module ./test-nixpkgs
+```
+2. building against that checkout,
+```sh
+sudo nixos-rebuild build-vm -I nixpkgs=./test-nixpkgs --max-jobs 1
+```
+3. running the resulting vm,
+```sh
+./result/bin/run-nixosbox-vm
+```
+
+The full build logs are in this gist: https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-nixos-build-vm-log
+
+The kernel modules section can also be seen here:
+https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-kernel-modules-log
+
+I noticed a bunch of warnings related to udev rules, like:
+```
+substituteStream(): WARNING: pattern '"/sbin/modprobe' doesn't match anything in file '/nix/store/0l4g1v3jj653psy5db80qajii7ql40s2-udev-rules/00-path.rules'
+```
+The relevant section of the build logs can be seen here: https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-udev-rules-log
+
+I don't think the udev rules warnings are related, nor do they look problematic -- just something I noticed when searching the logs for "fatal", "error", and "warning"
