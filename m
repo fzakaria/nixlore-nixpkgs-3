@@ -1,21 +1,28 @@
-From: "puckipedia" <puckipedia@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/systemd: don't install home.conf example
-Date: Sat, 18 Apr 2020 17:49:44 +0000
-Message-ID: <85368.c615911681@nixpkgs.nixlore.dev>
-In-Reply-To: <85368@nixpkgs.nixlore.dev>
-References: <85368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
+Date: Sat, 18 Apr 2020 17:50:28 +0000
+Message-ID: <85229.c615911872@nixpkgs.nixlore.dev>
+In-Reply-To: <85229@nixpkgs.nixlore.dev>
+References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85368#issuecomment-615911681
-X-GitHub-Login: puckipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#issuecomment-615911872
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is this not deterministic?
+I like the approach @jtojnar has suggested here, I also really don't favor using `propagatedUserEnv`. But I'm honestly not sure, what was the margin of encapsulation and purity we even wanted out of icon themes in nixpkgs?
 
-Awkward wording on my end (I meant something closer to "unexpected", as nowhere in my config do I say "please put /home on a subvolume"), but if I set up my system in a certain way I don't want systemd to go ahead and say "nope that's wrong, here, do it my way". There's no need for a `/srv` on my non-server machines, and there's no reason for `/home` to be a subvolume. I'd have set it up that way if I desired it to be so.
+> The dependencies providing parent icon themes should be propagated.
+> It works for indirect inheritance.
+> I have also tried to fix all packages providing icon themes in nixpkgs in order to indicate the dependencies needed to find the parent themes.
 
-> such a directory is likely in a new file rather than `home.conf`.
+I think this is something we should document in the gnome section in the nixpkgs manual.
 
-Dumb question maybe, but what makes `/srv` being in `home.conf` different from, say, `/usr/lib` being in `home.conf`?
+@jtojnar do you think backporting https://github.com/NixOS/nixpkgs/pull/85229/commits/682734d8526d9cbb273c0c4d0e12aaa6ebb7897f would be a good idea for 20.03?
+
+> Also I am not liking the number of collisions.
+
+These collision warnings have always been annoying, :smile: even if this introduced some.
+I don't think there is a way to avoid that, unless we just make it be quiet in general.
