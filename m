@@ -1,15 +1,18 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding mount options for swap
-Date: Sun, 01 Mar 2020 16:18:16 +0000
-Message-ID: <6603.c593114957@nixpkgs.nixlore.dev>
-In-Reply-To: <6603@nixpkgs.nixlore.dev>
-References: <6603@nixpkgs.nixlore.dev>
+Subject: Re: alsa-lib looking for plugin .so in the wong derivation
+Date: Sat, 18 Apr 2020 07:12:19 +0000
+Message-ID: <6860.c615652218@nixpkgs.nixlore.dev>
+In-Reply-To: <6860@nixpkgs.nixlore.dev>
+References: <6860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6603#issuecomment-593114957
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-615652218
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this issue got new visits again, i've uploaded https://github.com/ikervagyok/nixpkgs/commit/d02c472d668e55e54e455493a0b495dc0d2db371, which is a start. I've also looked into unifying `filesystems` and `swapDevices`, but it seems a lot of work if such a change doesn't get merged.
+> It's really tricky because ALSA_PLUGIN_DIRS is a compiletime constant in alsa-lib. (so the env-var approach won't work) I tried to add a dir for plugins like for the graphics drivers to /run/alsa-plugins.
+
+Meanwhile it is even ALSA_PLUGIN_DIR instead of ALSA_PLUGIN_DIRS (notice the missing plural 'S')
+https://github.com/michaelwu/alsa-lib/search?q=ALSA_PLUGIN_DIR
