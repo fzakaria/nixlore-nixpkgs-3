@@ -1,18 +1,114 @@
 From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: alsa-lib looking for plugin .so in the wong derivation
-Date: Sat, 18 Apr 2020 07:12:19 +0000
-Message-ID: <6860.c615652218@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2020 12:24:53 +0000
+Message-ID: <6860.c615858420@nixpkgs.nixlore.dev>
 In-Reply-To: <6860@nixpkgs.nixlore.dev>
 References: <6860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-615652218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6860#issuecomment-615858420
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's really tricky because ALSA_PLUGIN_DIRS is a compiletime constant in alsa-lib. (so the env-var approach won't work) I tried to add a dir for plugins like for the graphics drivers to /run/alsa-plugins.
+we could patch `alsa-lib` like so. But beware, this is actually only for the the second time that i am patching c code. I tried it with `aplay` and the `speexrate_best` converter and it's working so far.
+environment-plugin-dir.patch
+```patch
+diff --git a/src/control/control.c b/src/control/control.c
+index 33650155..935b0203 100644
+--- a/src/control/control.c
++++ b/src/control/control.c
+@@ -1333,13 +1333,17 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
+ 			build_in++;
+ 		}
+ 		if (*build_in == NULL) {
+-			buf1 = malloc(strlen(str) + sizeof(ALSA_PLUGIN_DIR) + 32);
++			char *path = getenv("ALSA_PLUGIN_DIR");
++			if (!path)
++				path = ALSA_PLUGIN_DIR;
++
++			buf1 = malloc(strlen(str) + strlen(path) + 32);
+ 			if (buf1 == NULL) {
+ 				err = -ENOMEM;
+ 				goto _err;
+ 			}
+ 			lib = buf1;
+-			sprintf(buf1, "%s/libasound_module_ctl_%s.so", ALSA_PLUGIN_DIR, str);
++			sprintf(buf1, "%s/libasound_module_ctl_%s.so", path, str);
+ 		}
+ 	}
+ #ifndef PIC
+diff --git a/src/dlmisc.c b/src/dlmisc.c
+index 012e61bc..a1b8fe96 100644
+--- a/src/dlmisc.c
++++ b/src/dlmisc.c
+@@ -82,9 +82,13 @@ void *snd_dlopen(const char *name, int mode, char *errbuf, size_t errbuflen)
+ 	char *filename = NULL;
+ 
+ 	if (name && name[0] != '/') {
+-		filename = alloca(sizeof(ALSA_PLUGIN_DIR) + 1 + strlen(name) + 1);
++		char *path = getenv("ALSA_PLUGIN_DIR");
++		if (!path)
++			path = ALSA_PLUGIN_DIR;
++
++		filename = alloca(strlen(path) + 1 + strlen(name) + 1);
+ 		if (filename) {
+-			strcpy(filename, ALSA_PLUGIN_DIR);
++			strcpy(filename, path);
+ 			strcat(filename, "/");
+ 			strcat(filename, name);
+ 			handle = dlopen(filename, mode);
+diff --git a/src/pcm/pcm.c b/src/pcm/pcm.c
+index 3a71d79b..a6ca6f3d 100644
+--- a/src/pcm/pcm.c
++++ b/src/pcm/pcm.c
+@@ -2495,13 +2495,17 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
+ 			build_in++;
+ 		}
+ 		if (*build_in == NULL) {
+-			buf1 = malloc(strlen(str) + sizeof(ALSA_PLUGIN_DIR) + 32);
++			char *path = getenv("ALSA_PLUGIN_DIR");
++			if (!path)
++				path = ALSA_PLUGIN_DIR;
++
++			buf1 = malloc(strlen(str) + strlen(path) + 32);
+ 			if (buf1 == NULL) {
+ 				err = -ENOMEM;
+ 				goto _err;
+ 			}
+ 			lib = buf1;
+-			sprintf(buf1, "%s/libasound_module_pcm_%s.so", ALSA_PLUGIN_DIR, str);
++			sprintf(buf1, "%s/libasound_module_pcm_%s.so", path, str);
+ 		}
+ 	}
+ #ifndef PIC
+diff --git a/src/pcm/pcm_rate.c b/src/pcm/pcm_rate.c
+index 5dc8a927..ed8d49fc 100644
+--- a/src/pcm/pcm_rate.c
++++ b/src/pcm/pcm_rate.c
+@@ -1263,7 +1263,7 @@ static const char *const default_rate_plugins[] = {
+ 
+ static int rate_open_func(snd_pcm_rate_t *rate, const char *type, const snd_config_t *converter_conf, int verbose)
+ {
+-	char open_name[64], open_conf_name[64], lib_name[128], *lib = NULL;
++	char open_name[64], open_conf_name[64], lib_name[PATH_MAX + 1], *lib = NULL;
+ 	snd_pcm_rate_open_func_t open_func;
+ 	snd_pcm_rate_open_conf_func_t open_conf_func;
+ 	int err;
+@@ -1271,8 +1271,11 @@ static int rate_open_func(snd_pcm_rate_t *rate, const char *type, const snd_conf
+ 	snprintf(open_name, sizeof(open_name), "_snd_pcm_rate_%s_open", type);
+ 	snprintf(open_conf_name, sizeof(open_conf_name), "_snd_pcm_rate_%s_open_conf", type);
+ 	if (!is_builtin_plugin(type)) {
+-		snprintf(lib_name, sizeof(lib_name),
+-				 "%s/libasound_module_rate_%s.so", ALSA_PLUGIN_DIR, type);
++		char *path = getenv("ALSA_PLUGIN_DIR");
++		if (!path)
++			path = ALSA_PLUGIN_DIR;
++
++		snprintf(lib_name, PATH_MAX, "%s/libasound_module_rate_%s.so", path, type);
+ 		lib = lib_name;
+ 	}
+ 
 
-Meanwhile it is even ALSA_PLUGIN_DIR instead of ALSA_PLUGIN_DIRS (notice the missing plural 'S')
-https://github.com/michaelwu/alsa-lib/search?q=ALSA_PLUGIN_DIR
+```
