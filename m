@@ -1,27 +1,47 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sn0int: init at 0.18.2
-Date: Sat, 18 Apr 2020 18:45:29 +0000
-Message-ID: <85282.rc410735213@nixpkgs.nixlore.dev>
-In-Reply-To: <85282.patch.b4a2ec0dc67e@nixpkgs.nixlore.dev>
-References: <85282@nixpkgs.nixlore.dev> <85282.patch.b4a2ec0dc67e@nixpkgs.nixlore.dev>
+Subject: Cannot override options with type of `attrs`
+Date: Sat, 18 Apr 2020 18:46:05 +0000
+Message-ID: <85508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85282#discussion_r410735213
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85508
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sn0int/default.nix b/pkgs/tools/security/sn0int/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  cargoSha256 = "1pvn0sc325b5fh29m2l6cack4qfssa4lp3zhyb1qzkb3fmw3lgcy";
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +
-> +  buildInputs = [ libsodium libseccomp sqlite ];
-> +
-> +  # tries to read /etc/resolv.conf, hence fails in sandbox
-> +  doCheck = false;
+**Describe the bug**
+If an option is declared with `type = lib.types.attrs`, you cannot override values within the attribute set. For example, given
 
-this seems weird https://github.com/kpcyrd/sn0int/blob/b4fbca4e0df80f9d72a514fb3f7d55015200a2f8/src/sandbox/mod.rs#L65 I don't know a lick of rust but `#[cfg(target_os = "openbsd")]` looks like this statement would only happen on openbsd
+```
+foo = mkOption {
+  type = types.attrs;
+}
+```
+
+setting `foo.bar = mkDefault "foobar";` will result in a a value like `foo.bar.content = "foobar";`, instead of `foo.bar = "foobar";` with a priority of 1000.
+
+This becomes particularly visible with RFC 42.
+
+**Expected behavior**
+A value set with `mkOverride`, or its derivatives, should set the given value with the given priority.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.28, NixOS, 20.03beta874.b0c285807d6 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.2`
+ - channels(root): `"nixos-20.03beta874.b0c285807d6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: lib/modules.nix, lib/types.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85508
