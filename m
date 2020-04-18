@@ -1,53 +1,30 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verifast: change license to MIT
-Date: Sat, 18 Apr 2020 21:27:45 +0000
-Message-ID: <85518.patch.2c1cdededd1d@nixpkgs.nixlore.dev>
-In-Reply-To: <85518@nixpkgs.nixlore.dev>
-References: <85518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grub: support initrd secrets
+Date: Sat, 18 Apr 2020 21:56:41 +0000
+Message-ID: <85418.c615957486@nixpkgs.nixlore.dev>
+In-Reply-To: <85418@nixpkgs.nixlore.dev>
+References: <85418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85518/commits/2c1cdededd1d9d00e1c6f87069562a46eddd10d5
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85418#issuecomment-615957486
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems verifast was relicensed to MIT in 2016:
-https://github.com/verifast/verifast/commit/b3c1bce76aec40de115c666e8d6e7d09f3f35a78
+It still fails. I don't know what the problem is, and I don't have an clue on where to start debugging.
 
-As this was the only package using lib.licenses.mit I dropped it.
----
- lib/licenses.nix                                     | 6 ------
- pkgs/applications/science/logic/verifast/default.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+The /boot/kernels directory contians an `<hash>-initrd-secrets` file, but this initrd is use by 3 generations bevore.
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 1f78d67a1b20..7665fca0104a 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -519,12 +519,6 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
-     fullName = "Microsoft Public License";
-   };
- 
--  msrla = {
--    fullName  = "Microsoft Research License Agreement";
--    url       = "http://research.microsoft.com/en-us/projects/pex/msr-la.txt";
--    free = false;
--  };
--
-   nasa13 = spdx {
-     spdxId = "NASA-1.3";
-     fullName = "NASA Open Source Agreement 1.3";
-diff --git a/pkgs/applications/science/logic/verifast/default.nix b/pkgs/applications/science/logic/verifast/default.nix
-index c5e8078eff2a..49618d2586b1 100644
---- a/pkgs/applications/science/logic/verifast/default.nix
-+++ b/pkgs/applications/science/logic/verifast/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Verification for C and Java programs via separation logic";
-     homepage    = "http://people.cs.kuleuven.be/~bart.jacobs/verifast/";
--    license     = stdenv.lib.licenses.msrla;
-+    license     = stdenv.lib.licenses.mit;
-     platforms   = [ "x86_64-linux" ];
-     maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-   };
+The log output I get from the `nixos-rebuild switch ...` command is:
+```
+updating GRUB 2 menu...
+4 blocks
+4 blocks
+4 blocks
+4 blocks
+4 blocks
+4 blocks
+failed to move initrd secrets into place
+```
+The non initrd-secrets machine is still building, will post if it also fails tomorrow.
