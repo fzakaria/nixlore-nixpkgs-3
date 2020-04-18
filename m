@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] next-gtk-webkit: init at 1.5.0
-Date: Sat, 18 Apr 2020 18:02:34 +0000
-Message-ID: <85465.c615914604@nixpkgs.nixlore.dev>
-In-Reply-To: <85465@nixpkgs.nixlore.dev>
-References: <85465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: init at 0.10.1
+Date: Sat, 18 Apr 2020 18:05:30 +0000
+Message-ID: <85340.c615915503@nixpkgs.nixlore.dev>
+In-Reply-To: <85340@nixpkgs.nixlore.dev>
+References: <85340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85465#issuecomment-615914604
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85340#issuecomment-615915503
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Thinking something along the lines of 829f41459f2a1d4ef81c0627f761959c5da4bcab)
+Does this program have to run as root to work?
