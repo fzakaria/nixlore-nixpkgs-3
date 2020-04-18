@@ -1,15 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskellPackages: unbreak typerep-map, co-log and co-log-sys
-Date: Sat, 18 Apr 2020 09:11:01 +0000
-Message-ID: <85486.c615811397@nixpkgs.nixlore.dev>
-In-Reply-To: <85486@nixpkgs.nixlore.dev>
-References: <85486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-wrapper: remove dead npapi plugin code
+Date: Sat, 18 Apr 2020 09:15:49 +0000
+Message-ID: <85307.c615817544@nixpkgs.nixlore.dev>
+In-Reply-To: <85307@nixpkgs.nixlore.dev>
+References: <85307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85486#issuecomment-615811397
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85307#issuecomment-615817544
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by the way, unbreaking by disabling tests is very mechanical and can be easily automated
+Sorry, I missed this PR before. It would have been great if the `throw` could have been a `warn` for some period of time to avoid hard breaking of existing configurations.
