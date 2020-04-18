@@ -1,36 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ACME test cleanups
-Date: Sat, 18 Apr 2020 17:49:09 +0000
-Message-ID: <85503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pebble: v2.2.2 -> v2.3.0
+Date: Sat, 18 Apr 2020 17:49:10 +0000
+Message-ID: <85503.patch.6285d5eabda2@nixpkgs.nixlore.dev>
+In-Reply-To: <85503@nixpkgs.nixlore.dev>
+References: <85503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85503/commits/6285d5eabda26d0e696a328bcc9b8bf33dea1b3a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The parts of #83474 that don't add new functionality. Should be backported to 20.03 on merge.
-
-cc @flokli
-
-@GrahamcOfBorg test acme
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also add myself to maintainers and correct meta.homepage.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85503
-base-commit: 35eb7793a3c110894c44a57d78e4afc9b7e87ef6
+ pkgs/tools/admin/pebble/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/admin/pebble/default.nix b/pkgs/tools/admin/pebble/default.nix
+index 5aa220fd89e6..efd9bfe05964 100644
+--- a/pkgs/tools/admin/pebble/default.nix
++++ b/pkgs/tools/admin/pebble/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  version = "v2.2.2";
++  version = "v2.3.0";
+   pname = "pebble";
+ in buildGoPackage {
+   inherit pname version;
+@@ -14,13 +14,13 @@ in buildGoPackage {
+     owner = "letsencrypt";
+     repo = pname;
+     rev = version;
+-    sha256 = "10g6ivdxxp3632wk0gvmp75v9x668kchhmlczbsq8qnsc8sb8pwf";
++    sha256 = "1piwzzfqsdx6s2niczzp4mf4r3qn9nfdgpn7882g52cmmm0vzks2";
+   };
+ 
+   meta = {
+-    homepage = "https://github.com/letsencrypt/boulder";
++    homepage = "https://github.com/letsencrypt/pebble";
+     description = "A miniature version of Boulder, Pebble is a small RFC 8555 ACME test server not suited for a production CA";
+     license = [ lib.licenses.mpl20 ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ emily ];
+   };
+ }
