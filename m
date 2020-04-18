@@ -1,123 +1,35 @@
-From: "Tobias Schmidt" <tobias.schmidt@in.tum.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mailspring: init at 1.7.8
-Date: Sat, 18 Apr 2020 11:47:35 +0000
-Message-ID: <85492.patch.939f72a8f4dd@nixpkgs.nixlore.dev>
-In-Reply-To: <85492@nixpkgs.nixlore.dev>
-References: <85492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: per RFC45, remove more unquoted URLs
+Date: Sat, 18 Apr 2020 11:52:47 +0000
+Message-ID: <85493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492/commits/939f72a8f4dd4afbd5ceb59b332353d18ccbccb2
-X-GitHub-Login: toschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85493
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mailreaders/mailspring/default.nix        | 84 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/applications/networking/mailreaders/mailspring/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-new file mode 100644
-index 000000000000..3bb68d7805cf
---- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-@@ -0,0 +1,84 @@
-+{ stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, alsaLib
-+, coreutils
-+, db
-+, dpkg
-+, glib
-+, gtk3
-+, libkrb5
-+, libsecret
-+, nss
-+, openssl
-+, udev
-+, xorg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mailspring";
-+  version = "1.7.8";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
-+    sha256 = "207fbf813b6da018a5b848e5dc1194b5996daab39adbd873b2cecb0565c105ce";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+  ];
-+
-+  buildInputs = [
-+    alsaLib
-+    db
-+    glib
-+    gtk3
-+    libkrb5
-+    libsecret
-+    nss
-+    xorg.libxkbfile
-+    xorg.libXScrnSaver
-+    xorg.libXtst
-+  ];
-+
-+  runtimeDependencies = [
-+    coreutils
-+    openssl
-+    udev.lib
-+  ];
-+
-+  unpackPhase = ''
-+    dpkg -x $src .
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,lib}
-+    cp -ar ./usr/share $out
-+
-+    substituteInPlace $out/share/mailspring/resources/app.asar.unpacked/mailsync \
-+      --replace realpath ${coreutils}/bin/realpath \
-+      --replace dirname ${coreutils}/bin/dirname
-+
-+    ln -s $out/share/mailspring/mailspring $out/bin/mailspring
-+    ln -s ${openssl.out}/lib/libcrypto.so $out/lib/libcrypto.so.1.0.0
-+  '';
-+
-+  postFixup = /* sh */ ''
-+    substituteInPlace $out/share/applications/mailspring.desktop \
-+      --replace /usr/bin $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A beautiful, fast and maintained fork of Nylas Mail by one of the original authors";
-+    longDescription = ''
-+      Mailspring is an open-source mail client forked from Nylas Mail and built with Electron.
-+      Mailspring's sync engine runs locally, but its source is not open.
-+    '';
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ toschmidt ];
-+    homepage = "https://getmailspring.com";
-+    downloadPage = "https://github.com/Foundry376/Mailspring";
-+    platforms = platforms.x86_64;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a4a88ffc1c2d..8edd0b214111 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20677,6 +20677,8 @@ in
- 
-   normalize = callPackage ../applications/audio/normalize { };
- 
-+  mailspring = callPackage ../applications/networking/mailreaders/mailspring {};
-+
-   mm = callPackage ../applications/networking/instant-messengers/mm { };
- 
-   mm-common = callPackage ../development/libraries/mm-common { };
+This PR deals with the rest of the unquoted URLs in the tree.
+
+I also included occurrences in comments and documentation just to be consistent.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85493
+base-commit: e5450d9d004141fa9052d72bbb5238e50922b39f
