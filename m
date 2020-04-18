@@ -1,32 +1,51 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotifyd: add withMpris and withKeyring optionals
-Date: Sat, 18 Apr 2020 01:12:53 +0000
-Message-ID: <85471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotifyd: add withMpris and withKeyring optionals
+Date: Sat, 18 Apr 2020 01:12:54 +0000
+Message-ID: <85471.patch.11be0cd7453a@nixpkgs.nixlore.dev>
+In-Reply-To: <85471@nixpkgs.nixlore.dev>
+References: <85471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85471/commits/11be0cd7453ac41faf5b451ec36fe27ab20f1fa7
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-I tested mpris with `playerctl -l` and the keyring with `secret-tool store --label='name you choose' application rust-keyring service spotifyd username <your-username>`.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85471
-base-commit: b8cd08a92788f9e5832f94c7aa4620ffbf0b967d
+ pkgs/applications/audio/spotifyd/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+index 263fe986df31..121f9cbc960f 100644
+--- a/pkgs/applications/audio/spotifyd/default.nix
++++ b/pkgs/applications/audio/spotifyd/default.nix
+@@ -2,6 +2,9 @@
+ , withALSA ? true, alsaLib ? null
+ , withPulseAudio ? false, libpulseaudio ? null
+ , withPortAudio ? false, portaudio ? null
++, withMpris ? false
++, withKeyring ? false
++, dbus ? null
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -20,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = [
+     "--no-default-features"
+     "--features"
+-    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}"
++    "${stdenv.lib.optionalString withALSA "alsa_backend,"}${stdenv.lib.optionalString withPulseAudio "pulseaudio_backend,"}${stdenv.lib.optionalString withPortAudio "portaudio_backend,"}${stdenv.lib.optionalString withMpris "dbus_mpris,"}${stdenv.lib.optionalString withKeyring "dbus_keyring,"}"
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -28,7 +31,8 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ]
+     ++ stdenv.lib.optional withALSA alsaLib
+     ++ stdenv.lib.optional withPulseAudio libpulseaudio
+-    ++ stdenv.lib.optional withPortAudio portaudio;
++    ++ stdenv.lib.optional withPortAudio portaudio
++    ++ stdenv.lib.optional (withMpris || withKeyring) dbus;
+ 
+   doCheck = false;
+ 
