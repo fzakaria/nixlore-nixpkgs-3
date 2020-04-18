@@ -1,44 +1,34 @@
-From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.initrd.luks: remove x86_64/i586 AES modules
-Date: Sat, 18 Apr 2020 16:17:22 +0000
-Message-ID: <85074.c615897399@nixpkgs.nixlore.dev>
-In-Reply-To: <85074@nixpkgs.nixlore.dev>
-References: <85074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnnl: 1.2.2 -> 1.4
+Date: Sat, 18 Apr 2020 16:26:03 +0000
+Message-ID: <85499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85074#issuecomment-615897399
-X-GitHub-Login: ivanbrennan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85499
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace @Emantor I tested using `build-vm` as suggested, and as far as I can tell it looks good! The `FATAL` warning is gone, the build succeeded, and I was able to run the vm. That doesn't test the drive decryption, but it certainly _sounds_ like that should work.
+The upstream readme has a note about renaming the git repo and libname:
+https://github.com/oneapi-src/oneDNN#oneapi-deep-neural-network-library-onednn
 
-Again, since I only have access to one machine (and need it for work), I'm hesitant to try it for real (not in a vm, actually rebuild and reboot), but I'm probably being too cautious.
+Changelog: https://github.com/oneapi-src/oneDNN/releases/tag/v1.4
 
-For reference, my test involved:
-1. checking out the PR branch,
-```sh
-git clone git@github.com:Emantor/nixpkgs.git -b fix/boot_kernel_module ./test-nixpkgs
-```
-2. building against that checkout,
-```sh
-sudo nixos-rebuild build-vm -I nixpkgs=./test-nixpkgs --max-jobs 1
-```
-3. running the resulting vm,
-```sh
-./result/bin/run-nixosbox-vm
-```
+###### Things done
 
-The full build logs are in this gist: https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-nixos-build-vm-log
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The kernel modules section can also be seen here:
-https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-kernel-modules-log
-
-I noticed a bunch of warnings related to udev rules, like:
-```
-substituteStream(): WARNING: pattern '"/sbin/modprobe' doesn't match anything in file '/nix/store/0l4g1v3jj653psy5db80qajii7ql40s2-udev-rules/00-path.rules'
-```
-The relevant section of the build logs can be seen here: https://gist.github.com/ivanbrennan/e006577dd65d26d6a6f20435e9912f57#file-udev-rules-log
-
-I don't think the udev rules warnings are related, nor do they look problematic -- just something I noticed when searching the logs for "fatal", "error", and "warning"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85499
+base-commit: 1b0d8015fe04be3d2c843381b35c9e902904d05c
