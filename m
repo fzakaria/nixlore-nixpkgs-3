@@ -1,35 +1,23 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
-Date: Sat, 18 Apr 2020 18:35:03 +0000
-Message-ID: <83433.c615922739@nixpkgs.nixlore.dev>
+Date: Sat, 18 Apr 2020 19:40:12 +0000
+Message-ID: <83433.c615933610@nixpkgs.nixlore.dev>
 In-Reply-To: <83433@nixpkgs.nixlore.dev>
 References: <83433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-615922739
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-615933610
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a little unclear on the licensing of `mongodb` 3.4.24. I downloaded the sources from https://fastdl.mongodb.org/src/mongodb-src-r3.4.24.tar.gz, and looking at the `README` it states:
+Apparently this has been "fixed" in https://github.com/mongodb/mongo/commit/a66a5578d5b006cef85b16eac05c96b58c877ebe.
 
->LICENSE
->
-> Most MongoDB source files (src/mongo folder and below) are made available
-> under the terms of the GNU Affero General Public License (GNU AGPLv3). See
-> individual files for details.
+To quote https://www.mongodb.com/licensing/server-side-public-license/faq:
 
-compared to 3.6.13:
+> All versions of MongoDB Community Server released prior to October 16, 2018 will continue to be licensed under the Free Software Foundation's GNU AGPL v3.0.
 
->LICENSE
->
-> MongoDB is free and open-source. Versions released prior to October 16,
-> 2018 are published under the AGPL. All versions released after October
-> 16, 2018, including patch fixes for prior versions, are published under
-> the Server Side Public License (SSPL) v1. See individual files for
-> details.
+However I realize that this sentence is slightly ambiguous: while I interpreted it as "every release after this date is published under a new license", it seems to refer to release branches (so 3.4 would be free, but 3.6 isn't) though.
 
-These seem to contradict each other?
-
-Also, when looking at individual files, the license header comment states AGPLv3 in version 3.4.24 and SSPLv1 in version 3.6.13. Does the statement "See individual files for details." give more weight to the license in each individual file?
+@jarjee since you authored that change (and judging from your email you seem to work for mongodb), can you clarify whether 3.4 can be considered free? In that case, the issue could be solved for now I think.
