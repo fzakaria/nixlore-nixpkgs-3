@@ -1,17 +1,26 @@
-From: "immae" <immae@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update the release documentation
-Date: Sat, 18 Apr 2020 13:00:03 +0000
-Message-ID: <85369.c615865832@nixpkgs.nixlore.dev>
-In-Reply-To: <85369@nixpkgs.nixlore.dev>
-References: <85369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackages: unbreak typerep-map, co-log and co-log-sys
+Date: Sat, 18 Apr 2020 13:26:39 +0000
+Message-ID: <85486.rc410698485@nixpkgs.nixlore.dev>
+In-Reply-To: <85486.rc410692869@nixpkgs.nixlore.dev>
+References: <85486@nixpkgs.nixlore.dev> <85486.rc410692869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85369#issuecomment-615865832
-X-GitHub-Login: immae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85486#discussion_r410698485
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Maybe future work, but can we test this feature in a VM test?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1507,6 +1507,12 @@ self: super: {
+>    # Fixed at head, but hasn't cut a release in awhile.
+>    darcs = doJailbreak super.darcs;
+>  
+> +  # Test suits dependencies are outdated
+> +  typerep-map = dontCheck super.typerep-map;
+> +
+> +  # Test suites are not implemented
 
-I agree. I already tried to understand how tests worked, but I’m not fully at ease with the language yet, it’s still new to me. If you think it’s necessary for this PR it may take me a bit longer to manage to write it (or someone else to write it)
+typerep-map's test suite failed because dependencies could not be satisfied (QuichCheck etc. are out-dated)
+co-log-sys's test suite failed because it uses IO while also enables NoImplicitPrelude.
