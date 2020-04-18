@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micro: 1.4.1 -> 2.0.3
-Date: Sat, 18 Apr 2020 17:27:35 +0000
-Message-ID: <85501.c615908044@nixpkgs.nixlore.dev>
-In-Reply-To: <85501@nixpkgs.nixlore.dev>
-References: <85501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpie: 2.0.0 -> 2.1.0
+Date: Sat, 18 Apr 2020 17:30:42 +0000
+Message-ID: <85498.merged.1587231042@nixpkgs.nixlore.dev>
+In-Reply-To: <85498@nixpkgs.nixlore.dev>
+References: <85498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85501#issuecomment-615908044
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85498
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @dtzWill
+Merged into master as 3940ec2ed2f242999aa9412fe1be22795d7ee482.
