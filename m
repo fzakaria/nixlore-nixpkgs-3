@@ -1,19 +1,21 @@
-From: "leahneukirchen" <leahneukirchen@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: 1.0.0-beta2 -> git-2020-03-25
-Date: Sun, 19 Apr 2020 22:03:59 +0000
-Message-ID: <85482.r396066998@nixpkgs.nixlore.dev>
-In-Reply-To: <85482@nixpkgs.nixlore.dev>
-References: <85482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] xfce: update most packages
+Date: Sun, 19 Apr 2020 22:04:28 +0000
+Message-ID: <85318.c616232534@nixpkgs.nixlore.dev>
+In-Reply-To: <85318@nixpkgs.nixlore.dev>
+References: <85318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85482#pullrequestreview-396066998
-X-GitHub-Login: leahneukirchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318#issuecomment-616232534
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Actually, how are we going to handle migration for [eb19356](https://github.com/NixOS/nixpkgs/commit/eb19356524763a01d7d5536b3bb9b93df7ca1173) ?
 
-Verified that data can be encrypted/decrypted with both versions in both directions.
+Maybe just throw  message:
 
-Reviewed-by: leahneukirchen <leahneukirchen@users.noreply.github.com>
+``` nix
+  xfce4-dict-plugin = throw "xfce4-dict-plugin is now part of xfce4-dict.";
+```
