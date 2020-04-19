@@ -1,15 +1,17 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] macvim: 8.2.319 -> 8.2.539
-Date: Sun, 19 Apr 2020 03:43:13 +0000
-Message-ID: <85321.c616020400@nixpkgs.nixlore.dev>
-In-Reply-To: <85321@nixpkgs.nixlore.dev>
-References: <85321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 1.3.0 -> 1.4.0
+Date: Sun, 19 Apr 2020 05:07:47 +0000
+Message-ID: <85473.r395976854@nixpkgs.nixlore.dev>
+In-Reply-To: <85473@nixpkgs.nixlore.dev>
+References: <85473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85321#issuecomment-616020400
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85473#pullrequestreview-395976854
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `xcbuild` has too many issues to use, I went ahead and pushed a commit that gets rid of the fake libSystem header and instead just strips all the Nix linker paths for OS libraries out of LDFLAGS. This means we're doubling down on using Xcode's SDK to compile, but that's what we've mostly been doing this whole time, and this should prevent future Xcode versions from breaking the package again.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
