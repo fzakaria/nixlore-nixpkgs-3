@@ -1,36 +1,18 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: Introduce nix.buildLocation option
-Date: Sat, 18 Apr 2020 23:37:22 +0000
-Message-ID: <83166.rc410771892@nixpkgs.nixlore.dev>
-In-Reply-To: <83166.patch.5291925fd248@nixpkgs.nixlore.dev>
-References: <83166@nixpkgs.nixlore.dev> <83166.patch.5291925fd248@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2020 12:27:20 +0000
+Message-ID: <83166.c616121766@nixpkgs.nixlore.dev>
+In-Reply-To: <83166@nixpkgs.nixlore.dev>
+References: <83166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83166#discussion_r410771892
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83166#issuecomment-616121766
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -490,6 +502,8 @@ in
->          restartTriggers = [ nixConf ];
->        };
->  
-> +    systemd.tmpfiles.rules = [ "d ${cfg.buildLocation} 0775 root root -" ];
+As @gravndal already noted the `tmpfiles` change is problematic and could cause severe regressions (I didn't update yet, but I'd imaging many applications might crash and/or missbehave due to this).
 
-This breaks write permissions for non-root on `/tmp` with the default value and `boot.tmpOnTmpfs = true;`
-```
-setting up tmpfiles
-[/etc/tmpfiles.d/tmp.conf:11] Duplicate line for path "/tmp", ignoring.
-```
-```
-$ getfacl /tmp
-getfacl: Removing leading '/' from absolute path names
-# file: tmp/
-# owner: root
-# group: root
-user::rwx
-group::rwx
-other::r-x
-```
+See also #85552.
+I think this should be fixed (I would recommend to drop `systemd-tmpfiles` and only create the directory in `preStart` if it doesn't already exist) or reverted ASAP to reduce the impact.
