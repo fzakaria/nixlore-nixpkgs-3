@@ -1,35 +1,49 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Sun, 19 Apr 2020 15:31:44 +0000
-Message-ID: <85567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/nginx: enable sandboxing
+Date: Sun, 19 Apr 2020 15:31:45 +0000
+Message-ID: <85567.patch.628354c686e5@nixpkgs.nixlore.dev>
+In-Reply-To: <85567@nixpkgs.nixlore.dev>
+References: <85567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567/commits/628354c686e5ea5bb997ca9d387c68d62f89e787
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-PR based on https://github.com/NixOS/nixpkgs/pull/60646
-Enable run nginx web service  in sandboxing mode.
-
-cc @dasJ @flokli @aanderse @Mic92
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85567
-base-commit: a2ad2bad4876cab4447ab6d9b29193ffd8b073cf
+ .../services/web-servers/nginx/default.nix    | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 1e9cda7e4785..16c56dc745f9 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -710,6 +710,26 @@ in
+         LogsDirectoryMode = "0750";
+         # Capabilities
+         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
++        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
++        # Security
++        NoNewPrivileges = true;
++        # Sandboxing
++        ProtectSystem = "strict";
++        ProtectHome = mkDefault true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectHostname = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectControlGroups = true;
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
++        LockPersonality = true;
++        MemoryDenyWriteExecute = mkDefault true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        PrivateMounts = true;
++        # System Call Filtering
++        SystemCallArchitectures = "native";
+       };
+     };
+ 
