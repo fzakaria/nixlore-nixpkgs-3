@@ -1,27 +1,53 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
-Date: Sun, 19 Apr 2020 08:54:40 +0000
-Message-ID: <85488.rc410855346@nixpkgs.nixlore.dev>
-In-Reply-To: <85488.rc410702462@nixpkgs.nixlore.dev>
-References: <85488@nixpkgs.nixlore.dev> <85488.rc410702462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] treewide: replace bazaar with breezy
+Date: Sun, 19 Apr 2020 09:01:43 +0000
+Message-ID: <85539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#discussion_r410855346
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85539
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4554,6 +4554,7 @@ in
->  
->    lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
->  
-> +  ldcBootstrap = callPackage ../development/compilers/ldc/bootstrap.nix { };
+###### Motivation for this change
+Fix #80740
 
-@veprbl What do you mean?
+###### Things done
 
-It could simply be done by calling binary.nix directly from generic.nix like it was done in the previous solution [1].
-This way bootstrap.nix and ldcBootstrap in all-packages.nix would not be necessary any more.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (see below)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (see below)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[1] https://github.com/NixOS/nixpkgs/blob/19.09/pkgs/development/compilers/ldc/default.nix#L13
+###### nix-review report
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 package built:
+- cabal2nix
+  - dep2nix
+  - flatpak-builder
+  - hydra-migration
+  - hydra-unstable
+  - nix-prefetch-bzr
+  - nix-prefetch-scripts
+  - nix-update-source
+  - vcstool
+
+###### closure size increase
+
+As @jtojnar noticed, breezy constitues a large increase in closure size due to an issue in `python3Packages.secretstorage`. The solution is trivial but I decided to deal with this in another PR not to mix up the two changes in the results of nix-review.
+
+edit: Fixed in #85571
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85539
+base-commit: 2892a24695f1f7bb7031b4647914c129071432d9
