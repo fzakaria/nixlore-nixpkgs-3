@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Abort Qt builds that do not use a supported deriver
-Date: Sat, 11 Apr 2020 15:58:14 +0000
-Message-ID: <70691.c612452713@nixpkgs.nixlore.dev>
-In-Reply-To: <70691@nixpkgs.nixlore.dev>
-References: <70691@nixpkgs.nixlore.dev>
+Subject: Re: Emacs: providing ImageMagick support
+Date: Sun, 19 Apr 2020 09:36:30 +0000
+Message-ID: <70631.c616087195@nixpkgs.nixlore.dev>
+In-Reply-To: <70631@nixpkgs.nixlore.dev>
+References: <70631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70691#issuecomment-612452713
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70631#issuecomment-616087195
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@cab404
 
-https://discourse.nixos.org/t/declarative-wrappers-another-idea/6661/1
+You mentioned, "at least it works for telega".
+
+'cuz I tried some time ago, `telega` server failed to build on NixOS. As an example, `telega` upstream doc mentions:
+
+> It will install headers to /usr/local/include and library itself into /usr/local/lib. These paths are hardcoded in telega.el.
+
+AFAIR that is not the only hardcode place.
+
+Upstream things are so upstream.
+
+Is it working for you on NixOS and how you achieved it?
