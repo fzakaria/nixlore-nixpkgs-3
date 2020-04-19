@@ -1,187 +1,82 @@
 From: "Florian Pester" <florian.pester@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/modules: introduce forked-daapd module
-Date: Sun, 19 Apr 2020 11:46:53 +0000
-Message-ID: <85550.patch.5b153dde62af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests: add test for forked-daapd module
+Date: Sun, 19 Apr 2020 11:46:54 +0000
+Message-ID: <85550.patch.7eacbbf852fb@nixpkgs.nixlore.dev>
 In-Reply-To: <85550@nixpkgs.nixlore.dev>
 References: <85550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550/commits/5b153dde62afff9384420f9058fcf383f6d89310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85550/commits/7eacbbf852fb58b153f719788047945a40180990
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                |   1 +
- nixos/modules/services/misc/forked-daapd.nix | 149 +++++++++++++++++++
- 2 files changed, 150 insertions(+)
- create mode 100644 nixos/modules/services/misc/forked-daapd.nix
+ nixos/tests/all-tests.nix    |  1 +
+ nixos/tests/forked-daapd.nix | 44 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/tests/forked-daapd.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0a38fa317305..e377abc2d819 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -449,6 +449,7 @@
-   ./services/misc/ethminer.nix
-   ./services/misc/exhibitor.nix
-   ./services/misc/felix.nix
-+  ./services/misc/forked-daapd.nix
-   ./services/misc/freeswitch.nix
-   ./services/misc/fstrim.nix
-   ./services/misc/gammu-smsd.nix
-diff --git a/nixos/modules/services/misc/forked-daapd.nix b/nixos/modules/services/misc/forked-daapd.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3c10d6215186..0bf84ea00208 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -113,6 +113,7 @@ in
+   flannel = handleTestOn ["x86_64-linux"] ./flannel.nix {};
+   fluentd = handleTest ./fluentd.nix {};
+   fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
++  forked-daapd = handleTest ./forked-daapd.nix {};
+   freeswitch = handleTest ./freeswitch.nix {};
+   fsck = handleTest ./fsck.nix {};
+   ft2-clone = handleTest ./ft2-clone.nix {};
+diff --git a/nixos/tests/forked-daapd.nix b/nixos/tests/forked-daapd.nix
 new file mode 100644
-index 000000000000..23daf0c49c21
+index 000000000000..6acc2d9a582e
 --- /dev/null
-+++ b/nixos/modules/services/misc/forked-daapd.nix
-@@ -0,0 +1,149 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
++++ b/nixos/tests/forked-daapd.nix
+@@ -0,0 +1,44 @@
++import ./make-test-python.nix ({ pkgs, ... }:
 +
 +let
-+  cfg = config.services.forked-daapd;
-+
-+  configPrimitives = with types; (nullOr (either (either (either bool int) str) path));
-+  configPrimitivesWithList = with types; (either configPrimitives (listOf configPrimitives));
-+  configTypes = with types; (either configPrimitivesWithList (attrsOf configPrimitivesWithList));
-+  toStr = v: if isBool v then boolToString v else toString v;
-+
-+  boolToYes = b: if b then "yes" else "no";
-+  listToStrings = l: builtins.concatStringsSep " " (map (x: "\"${toString x}\",") l);
-+
-+  linesForAttrs = attrs: concatMap (name: let value = attrs.${name}; in
-+  if isAttrs value
-+    then [ "${name} {" ] ++ (linesForAttrs value) ++ [ "}" ]
-+  else if isList value then [ "${name} = { ${(listToStrings value)} }" ]
-+  else [ "${name}=${toStr value}" ]
-+  ) (attrNames attrs);
-+
-+  configFile = pkgs.writeText "forked-daapd.conf" (concatStringsSep "\n" (linesForAttrs cfg.config));
-+
++  configDir = "/var/lib/forked-daapd";
++  port = 3689;
 +in {
-+  options.services.forked-daapd = {
-+    enable = mkEnableOption "";
-+
-+    libraryPaths = mkOption {
-+      type = types.listOf types.path;
-+      description = "List of directories to index";
-+    };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "daapd";
-+      description = "User account under which forked-daapd runs.";
-+    };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.forked-daapd;
-+      description = "Package to use.";
-+    };
-+
-+    home = mkOption {
-+      type = types.path;
-+      default = "/var/lib/forked-daapd";
-+      description = "The directory where forked-daapd will create files. Make sure it is writable.";
-+    };
-+
-+    virtualHost = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = "Name of the nginx virtualhost to use and setup. If null, do not setup any virtualhost.";
-+    };
-+
-+    config = mkOption {
-+      type = types.attrsOf configTypes;
-+      default = {};
-+      example = literalExample ''
-+        general = {
-+          loglevel = debug;
-+        }
-+      '';
-+      description = "forked-daapd configuration file. Refer to the sample configuration";
-+    };
-+
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = "Open ports in the firewall";
-+    };
++  name = "forked-daapd";
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ flyfloh ];
 +  };
 +
-+  config = mkIf cfg.enable {
-+
-+    services.forked-daapd.config = mkMerge [
++  nodes = {
++    forked_daapd =
++      { pkgs, ... }:
 +      {
-+        general = {
-+          uid = cfg.user;
-+          logfile = mkDefault "${ cfg.home }/forked-daapd.log";
-+          db_path = mkDefault "${ cfg.home }/songs3.db";
-+          cache_path = mkDefault "${ cfg.home }/cache.db";
-+          websocket_port = mkDefault 3688;
++        services.forked-daapd = {
++          enable = true;
++          libraryPaths = [ "/media/music" ];
++          home = configDir;
++          openFirewall = true;
++          config = {
++            general = {
++              loglevel = "debug";
++            };
++          };
 +        };
-+        library = {
-+          directories = cfg.libraryPaths;
-+          port = mkDefault 3689;
-+        };
-+      }
-+      (mkIf cfg.openFirewall {
-+        airplay_shared = {
-+          control_port = mkDefault 3690;
-+          timing_port = mkDefault 3691;
-+        };
-+      })
-+    ];
-+
-+    systemd.services.forked-daapd = {
-+      description = "DAAP/DACP (iTunes), RSP and MPD server, supports AirPlay and Remote";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      serviceConfig = {
-+        ExecStart = ''
-+          ${cfg.package}/bin/forked-daapd -f -c ${configFile}
-+        '';
-+        Restart = "always";
-+        User = cfg.user;
-+        UMask = "0022";
 +      };
-+    };
-+
-+    services.avahi = {
-+      enable = true;
-+      publish.enable = true;
-+      publish.userServices = true;
-+      openFirewall = cfg.openFirewall;
-+    };
-+
-+    services.nginx = mkIf (cfg.virtualHost != null) {
-+      enable = true;
-+      recommendedProxySettings = true;
-+      virtualHosts.${cfg.virtualHost} = {
-+        locations."/".proxyPass = "http://localhost:${toString cfg.config.library.port}";
-+      };
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [
-+        cfg.config.general.websocket_port
-+        cfg.config.library.port
-+      ];
-+      allowedUDPPorts = [
-+        cfg.config.airplay_shared.control_port
-+        cfg.config.airplay_shared.timing_port
-+      ];
-+    };
-+
-+    users.users.daapd = {
-+      description = "forked-daapd service user";
-+      name = cfg.user;
-+      home = cfg.home;
-+      createHome = true;
-+      isSystemUser = true;
-+    };
 +  };
-+}
++
++  testScript = ''
++    start_all()
++    forked_daapd.wait_for_unit("forked-daapd.service")
++    with subtest("Check that the web interface can be reached"):
++        forked_daapd.wait_for_open_port(${toString port})
++        forked_daapd.succeed("curl --fail http://localhost:${toString port}/")
++    with subtest("Print log to ease debugging"):
++        output_log = forked_daapd.succeed("cat ${configDir}/forked-daapd.log")
++        print("\n### forked_daapd.log ###\n")
++        print(output_log + "\n")
++
++    with subtest("Check that no errors were logged"):
++        assert "ERROR" not in output_log
++  '';
++})
