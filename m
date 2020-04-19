@@ -1,12 +1,12 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openarena: add community map pack
-Date: Sun, 19 Apr 2020 15:04:38 +0000
-Message-ID: <84868.rc410924464@nixpkgs.nixlore.dev>
-In-Reply-To: <84868.patch.8d7d936affaf@nixpkgs.nixlore.dev>
-References: <84868@nixpkgs.nixlore.dev> <84868.patch.8d7d936affaf@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2020 15:09:36 +0000
+Message-ID: <84868.rc410925473@nixpkgs.nixlore.dev>
+In-Reply-To: <84868.rc410924464@nixpkgs.nixlore.dev>
+References: <84868@nixpkgs.nixlore.dev> <84868.rc410924464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#discussion_r410924464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#discussion_r410925473
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    cd openarena-0.8.8
 > +    unzip $communityMaps
 
-TODO: Delete sources/ which is ~70% of the unzipped space.
+Done.
