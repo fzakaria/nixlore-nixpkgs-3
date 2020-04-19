@@ -1,36 +1,39 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] linux: bump stable versions (5.6.4 -> 5.6.5 & 5.5.17 -> 5.5.18)
-Date: Sun, 19 Apr 2020 22:38:24 +0000
-Message-ID: <85586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] linux: 5.6.4 -> 5.6.5
+Date: Sun, 19 Apr 2020 22:38:25 +0000
+Message-ID: <85586.patch.8b50229c4331@nixpkgs.nixlore.dev>
+In-Reply-To: <85586@nixpkgs.nixlore.dev>
+References: <85586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85586/commits/8b50229c4331b768b01ba45d1a11c19def0cad35
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumps stable versions `5.6.4` -> `5.6.5` and `5.5.17` -> `5.5.18`.
-`5.6.5` built and booted successfully on my machine.
-
-Ran `pkgs/os-specific/linux/kernel/update.sh` which brought in the commits with the patches. Please tell me if I did something wrong :+1: 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85586
-base-commit: ec2710b0d750069f594b89f47006c21c6e074dca
+ pkgs/os-specific/linux/kernel/linux-5.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.6.nix b/pkgs/os-specific/linux/kernel/linux-5.6.nix
+index 950c60ac2681..d3334293dc19 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.6.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.6.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.6.4";
++  version = "5.6.5";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "14cxbc9xi4s3xwx4yb1yd4z0kidsk3d443skf5sgmdhcalg79wax";
++    sha256 = "1rjjkcmzsj9azggh960qnk2x44ns475b8nbd4nxazrz1rgdx76zp";
+   };
+ } // (args.argsOverride or {}))
