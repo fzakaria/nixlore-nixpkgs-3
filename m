@@ -1,32 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libqmi: enableParallelBuilding
-Date: Sun, 19 Apr 2020 11:47:14 +0000
-Message-ID: <85551.patch.e1319940cba8@nixpkgs.nixlore.dev>
-In-Reply-To: <85551@nixpkgs.nixlore.dev>
-References: <85551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
+Date: Sun, 19 Apr 2020 11:55:48 +0000
+Message-ID: <85451.c616115321@nixpkgs.nixlore.dev>
+In-Reply-To: <85451@nixpkgs.nixlore.dev>
+References: <85451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85551/commits/e1319940cba8cfdee423954ca3ea7a7e3403e5db
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-616115321
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me with -j48.
----
- pkgs/development/libraries/libqmi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I think I may have found a solution that doesn’t involve changing `LD_LIBRARY_PATH`. 
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 396706b88e63..b1504fc95404 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     libmbim
-   ];
- 
-+  enableParallelBuilding = true;
-+
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
+The `*.node` files in the package seem to be some kind of dynamic libraries loaded by Electron/Node and it seems that one of them (`slimcore.node` I suspect) is attempting to load pulseaudio dynamically. It seems that the RPATH from the main application binary is not taken into account when the module is attempting to dynamically load(?) pulseaudio.
+
+Adding `runtimeDependencies` to the RPATH of the Node modules seems to fix the issue.
+
+@Elyhaka can you test removing the `makeWrapper` bits and adding these? At least for me it changes the client to “Skype” in pavucontrol, like you [described](https://github.com/NixOS/nixpkgs/issues/85449#issuecomment-615365620).
+
+```nix
+  dontAutoPatchelf = true;
+
+  # Include runtimeDependencies in the RPATH of the included Node modules
+  # so that dynamic loading works. See: https://github.com/NixOS/nixpkgs/issues/85449
+  postFixup = ''
+    autoPatchelf "$out"
+
+    runtime_rpath="${lib.makeLibraryPath runtimeDependencies}"
+
+    for mod in $(find "$out/opt/teams" -name '*.node'); do
+      mod_rpath="$(patchelf --print-rpath "$mod")"
+
+      echo "Adding runtime dependencies to RPATH of Node module $mod"
+      patchelf --set-rpath "$runtime_rpath:$mod_rpath" "$mod"
+    done;
+  '';
+```
