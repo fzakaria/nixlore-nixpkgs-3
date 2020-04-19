@@ -1,15 +1,15 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] protonmail-bridge: 1.2.3-1 -> 1.2.6-1
-Date: Sun, 19 Apr 2020 16:11:16 +0000
-Message-ID: <84430.c616172298@nixpkgs.nixlore.dev>
-In-Reply-To: <84430@nixpkgs.nixlore.dev>
-References: <84430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] linux_*_hardened: use linux-hardened patch set
+Date: Sun, 19 Apr 2020 17:01:36 +0000
+Message-ID: <84522.merged.1587315696@nixpkgs.nixlore.dev>
+In-Reply-To: <84522@nixpkgs.nixlore.dev>
+References: <84522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84430#issuecomment-616172298
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This error has been posted at [stackoverflow](https://stackoverflow.com/a/53234995). Maybe adding the mentioned `QMAKE_CXXFLAGS += "-fno-sized-deallocation"` flag helps :-)
+Merged into master as 6f1165a0cbb59140b371f9d41ef0ba2b5d707408.
