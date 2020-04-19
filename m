@@ -1,61 +1,62 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] _3mux: init at 0.1.0
-Date: Sun, 19 Apr 2020 07:02:25 +0000
-Message-ID: <85536.patch.d196b90e446b@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] fwupdate: Clean up -I flags
+Date: Sun, 19 Apr 2020 07:02:26 +0000
+Message-ID: <85536.patch.17f2cf93dc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/d196b90e446b1b6268e2d8297d81814827b16d8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/17f2cf93dc3dfd49c7be85eee960994640b6f957
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/3mux/default.nix | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/misc/3mux/default.nix
+ .../linux/firmware/fwupdate/default.nix       | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/misc/3mux/default.nix b/pkgs/tools/misc/3mux/default.nix
-new file mode 100644
-index 000000000000..f2f0b3c6fcfb
---- /dev/null
-+++ b/pkgs/tools/misc/3mux/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/os-specific/linux/firmware/fwupdate/default.nix b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+index c14e04dc3440..bcafa7f3376d 100644
+--- a/pkgs/os-specific/linux/firmware/fwupdate/default.nix
++++ b/pkgs/os-specific/linux/firmware/fwupdate/default.nix
+@@ -1,6 +1,13 @@
+ { efivar, fetchurl, gettext, gnu-efi, libsmbios, pkgconfig, popt, stdenv }:
 +
-+buildGoModule rec {
-+  pname = "3mux";
-+  version = "0.1.0";
+ let
+   version = "12";
 +
-+  src = fetchFromGitHub {
-+    owner = "aaronjanse";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1iz839w636vv7208wyrmb9r77wv9m0q1j8km06kmi87m0hcbh807";
-+  };
++  arch =
++    if stdenv.hostPlatform.isx86_32
++    then "ia32"
++    else stdenv.hostPlatform.parsed.cpu.name;
 +
-+  modSha256 = "10lnzh22qzls1b4i9dbknbxw5v92bcs7sarqipvvk5fymadr3k2p";
-+
-+  meta = with lib; {
-+    description = "Terminal multiplexer inspired by i3";
-+    homepage = "https://github.com/aaronjanse/3mux";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aaronjanse filalex77 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e7d644b0524..b0ee936b2ddf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -504,6 +504,8 @@ in
+ in stdenv.mkDerivation {
+   pname = "fwupdate";
+   inherit version;
+@@ -13,7 +20,11 @@ in stdenv.mkDerivation {
+     ./do-not-create-sharedstatedir.patch
+   ];
  
-   _3llo = callPackage ../tools/misc/3llo { };
+-  NIX_CFLAGS_COMPILE = "-I${gnu-efi}/include/efi -Wno-error=address-of-packed-member";
++  NIX_CFLAGS_COMPILE = builtins.toString [
++    "-I${gnu-efi}/include/efi"
++    "-I${gnu-efi}/include/efi/${arch}"
++    "-Wno-error=address-of-packed-member"
++  ];
  
-+  _3mux = callPackage ../tools/misc/3mux { };
-+
-   _1password = callPackage ../applications/misc/1password { };
+   # TODO: Just apply the disable to the efi subdir
+   hardeningDisable = [ "stackprotector" ];
+@@ -41,12 +52,6 @@ in stdenv.mkDerivation {
+     efivar
+   ];
  
-   _6tunnel = callPackage ../tools/networking/6tunnel { };
+-  # TODO: fix wrt cross-compilation
+-  preConfigure = ''
+-    arch=$(cc -dumpmachine | cut -f1 -d- | sed 's,i[3456789]86,ia32,' )
+-    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -I${gnu-efi}/include/efi/$arch"
+-  '';
+-
+   postInstall = ''
+     rm -rf $out/src
+     rm -rf $out/lib/debug
