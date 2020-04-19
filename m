@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xonsh: source NixOS environment
-Date: Sun, 19 Apr 2020 09:25:28 +0000
-Message-ID: <84330.rc410860886@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2020 09:42:30 +0000
+Message-ID: <84330.rc410864292@nixpkgs.nixlore.dev>
 In-Reply-To: <84330.rc403683394@nixpkgs.nixlore.dev>
 References: <84330@nixpkgs.nixlore.dev> <84330.rc403683394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84330#discussion_r410860886
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84330#discussion_r410864292
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          # Source the NixOS environment config.
 
-This is a very strange bug.
+Indeed :stuck_out_tongue:
