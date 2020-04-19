@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deluge 2.0.3 and libtorrentRasterbar 1.2.5
-Date: Sat, 18 Apr 2020 00:00:05 +0000
-Message-ID: <77762.merged.1587168005@nixpkgs.nixlore.dev>
-In-Reply-To: <77762@nixpkgs.nixlore.dev>
-References: <77762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/onedrive: init
+Date: Sun, 19 Apr 2020 13:43:56 +0000
+Message-ID: <77734.c616138086@nixpkgs.nixlore.dev>
+In-Reply-To: <77734@nixpkgs.nixlore.dev>
+References: <77734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77762
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#issuecomment-616138086
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16a4332d60c55ab6ce78f0ce56643b83fc3e7fed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-dropbox-on-nixos/387/21
