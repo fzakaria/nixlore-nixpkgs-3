@@ -1,23 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] xfce: update most packages
-Date: Sun, 19 Apr 2020 22:16:21 +0000
-Message-ID: <85318.c616234008@nixpkgs.nixlore.dev>
-In-Reply-To: <85318@nixpkgs.nixlore.dev>
-References: <85318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ACME test cleanups
+Date: Sun, 19 Apr 2020 22:20:50 +0000
+Message-ID: <85503.c616234682@nixpkgs.nixlore.dev>
+In-Reply-To: <85503@nixpkgs.nixlore.dev>
+References: <85503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318#issuecomment-616234008
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85503#issuecomment-616234682
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Actually, how are we going to handle migration for [eb19356](https://github.com/NixOS/nixpkgs/commit/eb19356524763a01d7d5536b3bb9b93df7ca1173) ?
-> 
-> Maybe just throw message:
-> 
-> ```nix
->   xfce4-dict-plugin = throw "xfce4-dict-plugin is now part of xfce4-dict.";
-> ```
+It's #81848; will open a manual backport PR.
 
-Sounds good, there's an alias section in xfce/default.nix
+cc @grahamc – might it be a good idea to backport the implementation of `specialisation.*` to 20.03, without removing `nesting`? Currently there's no way to write a configuration or test using the feature that's compatible with both 20.03 and master.
