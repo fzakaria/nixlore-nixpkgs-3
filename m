@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lsp-plugins: 1.1.15 -> 1.1.19
-Date: Sun, 19 Apr 2020 18:26:11 +0000
-Message-ID: <85554.merged.1587320771@nixpkgs.nixlore.dev>
-In-Reply-To: <85554@nixpkgs.nixlore.dev>
-References: <85554@nixpkgs.nixlore.dev>
+Subject: Re: ACME test is nondeterministic
+Date: Sun, 19 Apr 2020 19:15:05 +0000
+Message-ID: <85376.c616209602@nixpkgs.nixlore.dev>
+In-Reply-To: <85376@nixpkgs.nixlore.dev>
+References: <85376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85554
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85376#issuecomment-616209602
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25c8da32758551a5579c5553dc12c19e8d25f618.
+Seems to have overlap with #85223.
