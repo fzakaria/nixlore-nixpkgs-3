@@ -1,44 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/release-notes: document bazaar removal
-Date: Sun, 19 Apr 2020 09:01:46 +0000
-Message-ID: <85539.patch.201bf4bfb885@nixpkgs.nixlore.dev>
-In-Reply-To: <85539@nixpkgs.nixlore.dev>
-References: <85539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uniutils: init @ 2.27
+Date: Sun, 19 Apr 2020 09:07:36 +0000
+Message-ID: <85540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85539/commits/201bf4bfb885f9e530b57c97e7a3f8d30ea9abda
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85540
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Present in 9 repo's at the time of writing:
+https://repology.org/project/uniutils/versions
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 41f9665a3cd5..3bbb7d71d491 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -400,6 +400,21 @@ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-       The rkt module has been removed, it was archived by upstream.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The <link xlink:href="https://bazaar.canonical.com">Bazaar</link> VCS is
-+      unmaintained and, as consequence of the Python 2 EOL, the packages
-+      <literal>bazaar</literal> and <literal>bazaarTools</literal> were
-+      removed. Breezy, the backward compatible fork of Bazaar (see the
-+      <link xlink:href="https://www.jelmer.uk/breezy-intro.html">announcement</link>),
-+      was packaged as <literal>breezy</literal> and can be used instead.
-+    </para>
-+    <para>
-+      Regarding Nixpkgs, <literal>fetchbzr</literal>,
-+      <literal>nix-prefetch-bzr</literal> and Bazaar support in Hydra will
-+      continue to work through Breezy.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85540
+base-commit: 22a3bf9fb9edad917fb6cd1066d58b5e426ee975
