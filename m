@@ -1,15 +1,27 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox kernel drivers broken on latest master with latest kernel
-Date: Sun, 19 Apr 2020 13:33:30 +0000
-Message-ID: <84586.c616135869@nixpkgs.nixlore.dev>
-In-Reply-To: <84586@nixpkgs.nixlore.dev>
-References: <84586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openarena: add community map pack
+Date: Sun, 19 Apr 2020 14:47:29 +0000
+Message-ID: <84868.rc410921382@nixpkgs.nixlore.dev>
+In-Reply-To: <84868.patch.8d7d936affaf@nixpkgs.nixlore.dev>
+References: <84868@nixpkgs.nixlore.dev> <84868.patch.8d7d936affaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84586#issuecomment-616135869
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84868#discussion_r410921382
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Virtualbox 6.1.6 was released last week, which fixes the Linux 5.6 issues. I opened a PR with a fix for `master`, which needs to be merged into #82693 to fix #84768.
+> diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+> @@ -10,6 +10,13 @@ stdenv.mkDerivation {
+>      sha256 = "0jmc1cmdz1rcvqc9ilzib1kilpwap6v0d331l6q53wsibdzsz3ss";
+>    };
+>  
+> +  # https://openarena.fandom.com/wiki/OACMP/Volume_1
+> +  communityMaps = fetchurl {
+> +    name = "oacmp-volume1-v3.zip";
+> +    urls = ["https://archive.org/download/openarena/oacmp-volume1-v3.zip"];
+
+The download links from https://openarena.fandom.com/wiki/OACMP/Volume_1 are not stable, so I have uploaded this zip to archive.org.
+
+To confirm I've not modified the zip from its original source, please could somebody download the original zip from https://openarena.fandom.com/wiki/OACMP/Volume_1 and confirm that the sha256 matches the sha256 in the PR.
