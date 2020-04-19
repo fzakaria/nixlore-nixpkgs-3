@@ -1,37 +1,36 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/tests/common/acme: enable Pebble strict mode
-Date: Sun, 19 Apr 2020 22:28:47 +0000
-Message-ID: <85584.patch.b0d26e9d67a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests/acme: don't restrict to x86_64
+Date: Sun, 19 Apr 2020 22:28:48 +0000
+Message-ID: <85584.patch.8283094333af@nixpkgs.nixlore.dev>
 In-Reply-To: <85584@nixpkgs.nixlore.dev>
 References: <85584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85584/commits/b0d26e9d67a12e2a5a299683d7c672656ca2ec69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85584/commits/8283094333af2d6f07fb6a781a95d8021173afbd
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This lets us get early warning about any bugs or backwards-compatibility
-hazards in lego.
+This was added in aade4e577bbb27f044217c51a006ab6ba544ebb5, but the
+implementation of the ACME module has been entirely rewritten since
+then, and the test seems to run fine on AArch64.
 
-Pebble will default to this in the future, but doesn't currently;
-see https://github.com/letsencrypt/pebble/blob/v2.3.0/README.md#strict-mode.
-
-(cherry picked from commit e6d5e83cf10f8d6d900c53f8b29399e3619434c7)
+(cherry picked from commit 352e30df8a38b1b673c19de817fedca7d3d95d71)
 ---
- nixos/tests/common/letsencrypt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/all-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/common/letsencrypt/default.nix b/nixos/tests/common/letsencrypt/default.nix
-index 110a2520971d..390f9259c1bd 100644
---- a/nixos/tests/common/letsencrypt/default.nix
-+++ b/nixos/tests/common/letsencrypt/default.nix
-@@ -76,6 +76,7 @@ let
-     httpPort = 80;
-     tlsPort = 443;
-     ocspResponderURL = "http://0.0.0.0:4002";
-+    strict = true;
-   };
- 
-   pebbleConfFile = pkgs.writeText "pebble.conf" (builtins.toJSON pebbleConf);
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6f15ba47c5cf..620814e242fc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -22,7 +22,7 @@ let
+ in
+ {
+   _3proxy = handleTest ./3proxy.nix {};
+-  acme = handleTestOn ["x86_64-linux"] ./acme.nix {};
++  acme = handleTest ./acme.nix {};
+   atd = handleTest ./atd.nix {};
+   automysqlbackup = handleTest ./automysqlbackup.nix {};
+   avahi = handleTest ./avahi.nix {};
