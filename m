@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Symbol not found _dyld_enumerate_tlv
-Date: Sat, 18 Apr 2020 17:21:43 +0000
-Message-ID: <78979.closed.1587230503@nixpkgs.nixlore.dev>
-In-Reply-To: <78979@nixpkgs.nixlore.dev>
-References: <78979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager_dmenu: 1.1 -> 1.5.0
+Date: Sun, 19 Apr 2020 12:15:09 +0000
+Message-ID: <78999.c616119185@nixpkgs.nixlore.dev>
+In-Reply-To: <78999@nixpkgs.nixlore.dev>
+References: <78999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78979
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78999#issuecomment-616119185
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I totally missed the conflict.  Fixed now!
