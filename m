@@ -1,22 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: replace bazaar with breezy
-Date: Sun, 19 Apr 2020 10:32:04 +0000
-Message-ID: <85539.rc410873307@nixpkgs.nixlore.dev>
-In-Reply-To: <85539.patch.6a13fe4ece2f@nixpkgs.nixlore.dev>
-References: <85539@nixpkgs.nixlore.dev> <85539.patch.6a13fe4ece2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: bootstrap from source
+Date: Sun, 19 Apr 2020 10:33:54 +0000
+Message-ID: <85542.rc410873633@nixpkgs.nixlore.dev>
+In-Reply-To: <85542.patch.c27a821584b0@nixpkgs.nixlore.dev>
+References: <85542@nixpkgs.nixlore.dev> <85542.patch.c27a821584b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85539#discussion_r410873307
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#discussion_r410873633
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -50,6 +50,7 @@ mapAliases ({
->    bar-xft = lemonbar-xft;  # added 2015-01-16
->    bashCompletion = bash-completion; # Added 2016-09-28
->    batti = throw "batti has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
-> +  bazaar = throw "bazaar has been deprecated by breezy."; # added 2020-04-19;
+> diff --git a/pkgs/development/compilers/rust/1_29.nix b/pkgs/development/compilers/rust/1_29.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rustc = buildPackages.mrustc-full;
+> +    cargo = buildPackages.mrustc-full;
+> +  };
+> +
+> +  selectRustPackage = pkgs: pkgs.rust_1_29;
+> +
+> +  rustcPatches = [
+> +    #./0002-serde.patch
 
-a superfluous semicolon at the end of the line
+This line should probably go away
