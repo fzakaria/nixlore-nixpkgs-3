@@ -1,36 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: bootstrap from source
-Date: Sun, 19 Apr 2020 10:19:25 +0000
-Message-ID: <85542.rc410871034@nixpkgs.nixlore.dev>
-In-Reply-To: <85542.patch.c214df698ba9@nixpkgs.nixlore.dev>
-References: <85542@nixpkgs.nixlore.dev> <85542.patch.c214df698ba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-autosync: 1.0.1 -> 1.0.2
+Date: Sun, 19 Apr 2020 10:20:24 +0000
+Message-ID: <85543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85542#discussion_r410871034
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85543
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mrustc/bootstrap.nix b/pkgs/development/compilers/mrustc/bootstrap.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  rustcVersion = "1.29.0";
-> +in
-> +
-> +stdenv.mkDerivation {
-> +  name = "mrustc-bootstrap";
-> +  version = "${mrustcVersion}_${rustcVersion}";
-> +
-> +  src = fetchGit {
+###### Things done
 
-use `fetchFromGitHub` instead:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-src = fetchFromGitHub {
-  owner = "thepowersgang";
-  repo = "mrustc";
-  rev = mrustcTag;
-  sha256 = "xxx";
-};
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85543
+base-commit: a9fa6028adaa37f92efb33c827b27f40617e4cd9
