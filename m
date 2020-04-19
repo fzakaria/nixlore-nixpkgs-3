@@ -1,15 +1,15 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
-Date: Sun, 19 Apr 2020 13:45:25 +0000
-Message-ID: <85488.c616138406@nixpkgs.nixlore.dev>
-In-Reply-To: <85488@nixpkgs.nixlore.dev>
-References: <85488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
+Date: Sun, 19 Apr 2020 14:02:47 +0000
+Message-ID: <85334.c616142170@nixpkgs.nixlore.dev>
+In-Reply-To: <85334@nixpkgs.nixlore.dev>
+References: <85334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-616138406
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334#issuecomment-616142170
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace @ThomasMader Locally, this now builds successfully on macOS and NixOS with tests passing.
+Decided in `#nixos-systemd` that this is good to go now :+1:
