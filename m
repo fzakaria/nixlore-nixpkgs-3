@@ -1,58 +1,37 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mscgen: clean up build
-Date: Sun, 19 Apr 2020 20:25:00 +0000
-Message-ID: <85580.patch.3a7dca9950e6@nixpkgs.nixlore.dev>
-In-Reply-To: <85580@nixpkgs.nixlore.dev>
-References: <85580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
+Date: Sun, 19 Apr 2020 20:28:38 +0000
+Message-ID: <85581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85580/commits/3a7dca9950e62aab97c3d9a56dbf1ac3eee7522c
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Remove freetype dependency:
-    - was not being used by build
-    - trying to enable freetype gives nontrivial error
-      'gdoTextWidth: Problem doing text layout (GDFONTPATH=)'
+###### Motivation for this change
+PR https://github.com/NixOS/nixpkgs/pull/84599 introduced an option 
+that breaks rebuilding nixos in case that user has set nodePackages to a different
+version than nodePackages_10_x. The package attribute npm is not part of any other
+nodePackages version than version 10.
 
-2. Correctly link manpages by specifying 'outputs'.
+This commit makes sure nixos may be build by users who set their nodePackages to a different
+version and do not want to have programs npm enabled.
 
-3. Separate nativeBuildInputs from buildInputs
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- pkgs/tools/graphics/mscgen/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/mscgen/default.nix b/pkgs/tools/graphics/mscgen/default.nix
-index a8aa9cffb983..f6bec5983c2a 100644
---- a/pkgs/tools/graphics/mscgen/default.nix
-+++ b/pkgs/tools/graphics/mscgen/default.nix
-@@ -2,7 +2,6 @@
- , bison
- , fetchurl
- , flex
--, freetype
- , gd
- , libjpeg
- , libpng
-@@ -24,13 +23,16 @@ stdenv.mkDerivation {
-     sha256 = "3c3481ae0599e1c2d30b7ed54ab45249127533ab2f20e768a0ae58d8551ddc23";
-   };
- 
--  buildInputs = [ bison flex freetype gd libjpeg libpng libwebp pkg-config zlib ];
-+  nativeBuildInputs = [ bison flex pkg-config ];
-+  buildInputs = [ gd libjpeg libpng libwebp zlib ];
- 
-   doCheck = true;
-   preCheck = ''
-     sed -i -e "s|#!/bin/bash|#!${runtimeShell}|" test/renderercheck.sh
-   '';
- 
-+  outputs = [ "out" "man" ];
-+
-   meta = {
-     homepage = "http://www.mcternan.me.uk/mscgen/";
-     description = "Convert Message Sequence Chart descriptions into PNG, SVG, or EPS images";
+GitHub: https://github.com/NixOS/nixpkgs/pull/85581
+base-commit: b3ae79263028c31107d286f04a2b8da127fd9282
