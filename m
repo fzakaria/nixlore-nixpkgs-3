@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] xfce: update most packages
-Date: Sun, 19 Apr 2020 21:41:42 +0000
-Message-ID: <85318.c616229677@nixpkgs.nixlore.dev>
-In-Reply-To: <85318@nixpkgs.nixlore.dev>
-References: <85318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnustep.base: 1.26.0 -> 1.27.0
+Date: Sun, 19 Apr 2020 21:47:55 +0000
+Message-ID: <85404.c616230412@nixpkgs.nixlore.dev>
+In-Reply-To: <85404@nixpkgs.nixlore.dev>
+References: <85404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85318#issuecomment-616229677
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85404#issuecomment-616230412
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also thing we removed gtk2 from exo already https://github.com/NixOS/nixpkgs/pull/85318/commits/dd8c3333875784ba32dc83af718c66297c84fbce. gtk2 support is going to be removed anyways IIRC, and we're going to release 20.09 with a new version of XFCE.
+Sure. I just wanted to bring it up, because a libobjc2 update by r-ryantm was merged some time ago, which broke SOGo. libobjc2 is not used by anything in nixpkgs.
