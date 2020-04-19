@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-wrapper: remove dead npapi plugin code
-Date: Sun, 19 Apr 2020 08:25:23 +0000
-Message-ID: <85307.c616074954@nixpkgs.nixlore.dev>
-In-Reply-To: <85307@nixpkgs.nixlore.dev>
-References: <85307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Sun, 19 Apr 2020 08:45:44 +0000
+Message-ID: <85488.c616078211@nixpkgs.nixlore.dev>
+In-Reply-To: <85488@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85307#issuecomment-616074954
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-616078211
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it should be fine to keep the `throw` unless more complaints arise. I've removed the options from HM so people's configurations should now build OK again. But for future changes like this it would good to have a grace period during which a warning is printed instead of immediately going for a hard error.
+@lionello What failure? Can you elaborate? Mostly I can't help without digging in too but maybe we are lucky.
