@@ -1,17 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ausweisapp2: init at 1.20.0
-Date: Sat, 18 Apr 2020 13:46:32 +0000
-Message-ID: <81210.r395915339@nixpkgs.nixlore.dev>
-In-Reply-To: <81210@nixpkgs.nixlore.dev>
-References: <81210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
+Date: Sun, 19 Apr 2020 05:59:17 +0000
+Message-ID: <81366.rc410825919@nixpkgs.nixlore.dev>
+In-Reply-To: <81366.rc407180229@nixpkgs.nixlore.dev>
+References: <81366@nixpkgs.nixlore.dev> <81366.rc407180229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210#pullrequestreview-395915339
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#discussion_r410825919
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
+> @@ -29,6 +29,29 @@ let
+>      fi
+>    '');
+>  
+> +  loggingPatch =
 
-Oh one more thing: Please squash your last two commits together (`git rebase -i origin/master`, mark the latest commit as "fixup"). The end result should only be two commits: Adding the license and adding the package.
+@Mic92 Thanks.
