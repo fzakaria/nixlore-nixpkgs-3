@@ -1,41 +1,52 @@
-From: "Hugo Reeves" <hugo@hugoreeves.com>
+From: "James Ottaway" <james.ottaway@stacktracehq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] joplin-desktop: 1.0.179 -> 1.0.200
-Date: Sun, 19 Apr 2020 07:02:28 +0000
-Message-ID: <85536.patch.b70a3dc5151c@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] git: 2.25.1 -> 2.26.1
+Date: Sun, 19 Apr 2020 07:02:29 +0000
+Message-ID: <85536.patch.fbd29dcbe7ec@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/b70a3dc5151c2c1be25f77be20f66c086491367a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/fbd29dcbe7ec7dc0e77082fc1c649189c1f3b2e6
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds successfully on NixOS
----
- pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This version addresses CVE-2020-5260.
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 8c066ddf0b82..11dd176b7c1f 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,7 +2,7 @@
+See https://lore.kernel.org/lkml/xmqqy2qy7xn8.fsf@gitster.c.googlers.com/
+---
+ .../version-management/git-and-tools/git/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index 6169c2d0296b..ef6ebbe6813b 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -21,7 +21,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
  
  let
-   pname = "joplin-desktop";
--  version = "1.0.179";
-+  version = "1.0.200";
-   desktopItem = makeDesktopItem {
-      name = "Joplin";
-      exec = "joplin-desktop";
-@@ -13,7 +13,7 @@ in appimageTools.wrapType2 rec {
-   name = "${pname}-${version}";
+-  version = "2.25.1";
++  version = "2.26.1";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+ 
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -33,7 +33,7 @@ stdenv.mkDerivation {
+ 
    src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.AppImage";
--    sha256 = "0v7d5wzwiznl755pl6jfg33g6jxr1cbm9j13jpbmfi497hj8w82k";
-+    sha256 = "14gwv8i6dprvl96mifadq0zj77a82rww8xd5bmzm8ql6sidi2216";
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "09lzwa183nblr6l8ib35g2xrjf9wm9yhk3szfvyzkwivdv69c9r2";
++    sha256 = "0s03ix9j1h0yychkh1l1cgpr1l9lwzn3rprl08rk8ii5ix02i0l8";
    };
  
- 
+   outputs = [ "out" ];
+@@ -189,7 +189,7 @@ stdenv.mkDerivation {
+       ln -s $out/libexec/git-core/git-http-backend $out/bin/git-http-backend
+     '' + stdenv.lib.optionalString perlSupport ''
+       # wrap perl commands
+-      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc" $out/bin/git-credential-netrc \
++      makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/bin/git-credential-netrc \
+                   --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
+       wrapProgram $out/libexec/git-core/git-cvsimport \
+                   --set GITPERLLIB "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
