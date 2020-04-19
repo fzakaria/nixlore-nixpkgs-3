@@ -1,40 +1,30 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/nginx: add release notes
-Date: Sun, 19 Apr 2020 15:31:46 +0000
-Message-ID: <85567.patch.97a0928ccb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] nixos/tests: fix nginx-pubhtml test
+Date: Sun, 19 Apr 2020 15:31:47 +0000
+Message-ID: <85567.patch.af6d0095f7f3@nixpkgs.nixlore.dev>
 In-Reply-To: <85567@nixpkgs.nixlore.dev>
 References: <85567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567/commits/97a0928ccb730eda7feec4d6ea515e149a933366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567/commits/af6d0095f7f3eecc59223da6141ceb88b1a3e0a0
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/tests/nginx-pubhtml.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index ede7bed609d8..71edc7f0f009 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -235,7 +235,16 @@ php.override {
-        Be aware that backwards state migrations are not supported by Deluge.
-      </para>
-    </listitem>
--
-+   <listitem>
-+     <para>
-+       Nginx web server is now started with additional sandbox/hardening options. By default, write access to
-+       <literal>services.nginx.stateDir</literal> is allowed. To allow writing to other folders,
-+       use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
-+       <programlisting>
-+systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-+       </programlisting>
-+     </para>
-+   </listitem>
-    <listitem>
-     <para>
-       The NixOS options <literal>nesting.clone</literal> and
+diff --git a/nixos/tests/nginx-pubhtml.nix b/nixos/tests/nginx-pubhtml.nix
+index 432913cb42d2..6e1e605628e9 100644
+--- a/nixos/tests/nginx-pubhtml.nix
++++ b/nixos/tests/nginx-pubhtml.nix
+@@ -2,6 +2,7 @@ import ./make-test-python.nix {
+   name = "nginx-pubhtml";
+ 
+   machine = { pkgs, ... }: {
++    systemd.services.nginx.serviceConfig.ProtectHome = "read-only";
+     services.nginx.enable = true;
+     services.nginx.virtualHosts.localhost = {
+       locations."~ ^/\\~([a-z0-9_]+)(/.*)?$".alias = "/home/$1/public_html$2";
