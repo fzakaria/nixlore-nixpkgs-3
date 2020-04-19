@@ -1,48 +1,15 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.ludios_wpull: unmark broken, mark disabled for Python 3.8
-Date: Sun, 19 Apr 2020 03:36:50 +0000
-Message-ID: <85533.patch.dd2570d992fa@nixpkgs.nixlore.dev>
-In-Reply-To: <85533@nixpkgs.nixlore.dev>
-References: <85533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] macvim: 8.2.319 -> 8.2.539
+Date: Sun, 19 Apr 2020 03:43:13 +0000
+Message-ID: <85321.c616020400@nixpkgs.nixlore.dev>
+In-Reply-To: <85321@nixpkgs.nixlore.dev>
+References: <85321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85533/commits/dd2570d992faa0ae140b01acd476583dedd9c5f7
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85321#issuecomment-616020400
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ludios_wpull depends on namedlist, which currently has failing tests
-on Python 3.8.
----
- pkgs/development/python-modules/ludios_wpull/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
-index 8ec06aa98d9b..6dd838ca3f4a 100644
---- a/pkgs/development/python-modules/ludios_wpull/default.nix
-+++ b/pkgs/development/python-modules/ludios_wpull/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , isPy3k
-+, isPy38
- , chardet
- , dnspython
- , html5-parser
-@@ -16,7 +17,7 @@ buildPythonPackage rec {
-   pname = "ludios_wpull";
-   version = "3.0.7";
- 
--  disabled = !isPy3k;
-+  disabled = !isPy3k || isPy38;
- 
-   src = fetchFromGitHub {
-     rev = version;
-@@ -35,6 +36,5 @@ buildPythonPackage rec {
-     homepage = https://github.com/ludios/wpull;
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ ivan ];
--    broken = true;
-   };
- }
+Since `xcbuild` has too many issues to use, I went ahead and pushed a commit that gets rid of the fake libSystem header and instead just strips all the Nix linker paths for OS libraries out of LDFLAGS. This means we're doubling down on using Xcode's SDK to compile, but that's what we've mostly been doing this whole time, and this should prevent future Xcode versions from breaking the package again.
