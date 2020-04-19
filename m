@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.03
-Date: Fri, 17 Apr 2020 21:15:58 +0000
-Message-ID: <80379.c615467031@nixpkgs.nixlore.dev>
-In-Reply-To: <80379@nixpkgs.nixlore.dev>
-References: <80379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 0.32.1 -> 0.33.0
+Date: Sun, 19 Apr 2020 15:45:36 +0000
+Message-ID: <80390.c616166389@nixpkgs.nixlore.dev>
+In-Reply-To: <80390@nixpkgs.nixlore.dev>
+References: <80390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80379#issuecomment-615467031
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80390#issuecomment-616166389
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed mitmproxy in 20.03 with 2e08e8cb260.  The update to 5.1.1 requires a bump of `cryptography`, which is probably better not to backport, see #85458.
+Superseded by #85432
