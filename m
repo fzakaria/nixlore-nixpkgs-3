@@ -1,23 +1,29 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
-Date: Sun, 19 Apr 2020 08:43:31 +0000
-Message-ID: <82694.rc410853439@nixpkgs.nixlore.dev>
-In-Reply-To: <82694.rc410703679@nixpkgs.nixlore.dev>
-References: <82694@nixpkgs.nixlore.dev> <82694.rc410703679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] engelsystem: init at 3.1.0
+Date: Sun, 19 Apr 2020 08:56:16 +0000
+Message-ID: <82753.rc410855658@nixpkgs.nixlore.dev>
+In-Reply-To: <82753.rc406789937@nixpkgs.nixlore.dev>
+References: <82753@nixpkgs.nixlore.dev> <82753.rc406789937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#discussion_r410853439
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82753#discussion_r410855658
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/bootstrap.nix b/pkgs/development/compilers/dmd/bootstrap.nix
-> @@ -0,0 +1,9 @@
-> +{ callPackage }:
-> +callPackage ./binary.nix {
-> +  version = "2.090.1";
+> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +      type = types.attrs;
+> +      default = {
+> +        database = {
+> +          unix_socket = "/var/run/mysqld/mysqld.sock";
+> +          host = "localhost";
+> +          database = "engelsystem";
+> +          username = "engelsystem";
+> +          password = "";
 
-Ok so they have some technical reasons for that, with dmd there is none, they even build the same compiler again in their Continuous Integration: https://github.com/dlang/dmd/blob/master/.circleci/run.sh#L135
+Yes, I think you're right about that.
 
-dmd is always guaranteed to be buildable by some old version upwards. That includes the latest.
+If you rebase on master, you should now be able to get rid of the `unix_socket` option, since it defaults to the right one.
