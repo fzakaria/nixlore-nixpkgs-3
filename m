@@ -1,31 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libreoffice: fix and update
-Date: Sun, 19 Apr 2020 17:30:34 +0000
-Message-ID: <85572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libreoffice: fix build with poppler 0.86
+Date: Sun, 19 Apr 2020 17:30:35 +0000
+Message-ID: <85572.patch.f7c774326985@nixpkgs.nixlore.dev>
+In-Reply-To: <85572@nixpkgs.nixlore.dev>
+References: <85572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85572/commits/f7c774326985dd5a734a7a6889c2ec60d2ad8bfd
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-LibreOffice doesn't compile on master right now.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+was broken with update in #81955 / 6187d5babc1e8c0b2df2bd16a1d8cf4cb9aed9c8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85572
-base-commit: 2a8f5b02b70bd515197ac1caaccb16946e9d94be
+ pkgs/applications/office/libreoffice/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 7625ba3bea82..976fc0fcd2d7 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -62,6 +62,11 @@ in (stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./xdg-open-brief.patch
++    (fetchpatch {
++      url = "https://git.pld-linux.org/gitweb.cgi?p=packages/libreoffice.git;a=blob_plain;f=poppler-0.86.patch;h=76b8356d5f22ef537a83b0f9b0debab591f152fe;hb=a2737a61353e305a9ee69640fb20d4582c218008";
++      name = "poppler-0.86.patch";
++      sha256 = "0q6k4l8imgp8ailcv0qx5l83afyw44hah24fi7gjrm9xgv5sbb8j";
++    })
+   ];
+ 
+   tarballPath = "external/tarballs";
