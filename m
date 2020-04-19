@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Sun, 19 Apr 2020 18:03:43 +0000
-Message-ID: <76653.rc410958488@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2020 18:14:54 +0000
+Message-ID: <76653.rc410960396@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc410888784@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc410888784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r410958488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r410960396
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +```
 > +$ agda -l standard-library -i . MyFile.agda
 
-I tried to add a test, but it OOMs on my machine: https://github.com/turion/nixpkgs/tree/agda-rework
+```
+machine # [   66.081633] [    648]     0   648 268560808    71603   757760        0             0 agda
+```
+Oh Agda...
