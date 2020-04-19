@@ -1,39 +1,34 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "Hugo Reeves" <hugo@hugoreeves.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] gitsrht: include minio
-Date: Sun, 19 Apr 2020 07:02:51 +0000
-Message-ID: <85536.patch.b4f8ce9e9243@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] joplin-desktop: add maintainer hugoreeves, change homepage
+Date: Sun, 19 Apr 2020 07:02:52 +0000
+Message-ID: <85536.patch.9301b2c95d34@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/b4f8ce9e924353f34d00a238f12c914c43121e9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/9301b2c95d34aca5d355494ca1d0ce3085663bf5
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/sourcehut/git.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/joplin-desktop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index b4d6ddcac37e..de4656e58816 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchgit, buildPythonPackage
- , python
- , buildGoModule
--, srht, pygit2, scmsrht }:
-+, srht, minio, pygit2, scmsrht }:
- 
- let
-   version = "0.50.3";
-@@ -55,6 +55,7 @@ in buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     srht
-+    minio
-     pygit2
-     scmsrht
-   ];
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 11dd176b7c1f..5787836487b4 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -40,9 +40,9 @@ in appimageTools.wrapType2 rec {
+       applications directly or from your own text editor. The notes are in
+       Markdown format.
+     '';
+-    homepage = "https://joplin.cozic.net/";
++    homepage = "https://joplinapp.org";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ rafaelgg raquelgb ];
++    maintainers = with maintainers; [ hugoreeves rafaelgg raquelgb ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
