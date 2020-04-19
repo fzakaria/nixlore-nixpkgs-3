@@ -1,39 +1,34 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] alsaTools: 1.1.7 -> 1.2.2
-Date: Sun, 19 Apr 2020 07:02:54 +0000
-Message-ID: <85536.patch.acb4710214f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] mesa-glu: use HTTPS instead of FTP
+Date: Sun, 19 Apr 2020 07:02:55 +0000
+Message-ID: <85536.patch.ba8c11651963@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/acb4710214f075fc5277443d9cf982fed213629b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/ba8c11651963c0182658d5ad9cfd70b24c4f64d2
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build regression (after alsa update, I assume).
-Despite the version number change, the diff is trivial:
-https://git.alsa-project.org/?p=alsa-tools.git;a=log;h=refs/tags/v1.2.2
----
- pkgs/os-specific/linux/alsa-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+FTP is often blocked by firewalls and is generally slower and less secure than HTTPS.
 
-diff --git a/pkgs/os-specific/linux/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-tools/default.nix
-index 151549aa67bd..2fef5e07c63c 100644
---- a/pkgs/os-specific/linux/alsa-tools/default.nix
-+++ b/pkgs/os-specific/linux/alsa-tools/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alsa-tools";
--  version = "1.1.7";
-+  version = "1.2.2";
+No change to `src` hash.
+---
+ pkgs/development/libraries/mesa-glu/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/mesa-glu/default.nix b/pkgs/development/libraries/mesa-glu/default.nix
+index adcfeead4876..9679ddb94e8c 100644
+--- a/pkgs/development/libraries/mesa-glu/default.nix
++++ b/pkgs/development/libraries/mesa-glu/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "9.0.1";
  
    src = fetchurl {
-     url = "mirror://alsa/tools/${pname}-${version}.tar.bz2";
--    sha256 = "1xjfghr9s0j6n91kgs95cc4r6qrjsgc4yj2w0nir3xpnm0l36950";
-+    sha256 = "0jbkjmq038zapj66a7nkppdf644v2mwj581xbmh6k4i8w6mcglxz";
+-    url = "ftp://ftp.freedesktop.org/pub/mesa/${pname}/${pname}-${version}.tar.xz";
++    url = "https://mesa.freedesktop.org/archive/${pname}/${pname}-${version}.tar.xz";
+     sha256 = "1g2m634p73mixkzv1qz1d0flwm390ydi41bwmchiqvdssqnlqnpv";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
