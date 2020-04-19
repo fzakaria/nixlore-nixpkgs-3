@@ -1,15 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
-Date: Sun, 19 Apr 2020 23:51:24 +0000
-Message-ID: <85581.r396077132@nixpkgs.nixlore.dev>
-In-Reply-To: <85581@nixpkgs.nixlore.dev>
-References: <85581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] openvswitch 2.12.0 -> 2.13.0
+Date: Sun, 19 Apr 2020 23:56:32 +0000
+Message-ID: <85557.c616246864@nixpkgs.nixlore.dev>
+In-Reply-To: <85557@nixpkgs.nixlore.dev>
+References: <85557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581#pullrequestreview-396077132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85557#issuecomment-616246864
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@calbrecht when submitting changes, please write a commit-message that is compliant with nixpkgs' [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+@kmcopper FYI, the `nixos-*` branches are immutable while fixes for stable branches should be filed against `release-*` :)
