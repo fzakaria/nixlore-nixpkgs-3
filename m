@@ -1,15 +1,22 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.28.0_=E2=86=92_2.28.1?=
-Date: Sun, 19 Apr 2020 14:54:17 +0000
-Message-ID: <85378.merged.1587308057@nixpkgs.nixlore.dev>
-In-Reply-To: <85378@nixpkgs.nixlore.dev>
-References: <85378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Sun, 19 Apr 2020 15:30:08 +0000
+Message-ID: <85488.rc410929578@nixpkgs.nixlore.dev>
+In-Reply-To: <85488.rc410702462@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev> <85488.rc410702462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85378
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#discussion_r410929578
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cbf2e186cd505457602c2ff0c6aa64053c40050.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4554,6 +4554,7 @@ in
+>  
+>    lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
+>  
+> +  ldcBootstrap = callPackage ../development/compilers/ldc/bootstrap.nix { };
+
+@ThomasMader If I need to override bootstrap ldc in an overlay, how do I do that?
