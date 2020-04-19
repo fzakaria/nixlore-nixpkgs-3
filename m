@@ -1,45 +1,58 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] bison: 3.5.1 -> 3.5.2
-Date: Sun, 19 Apr 2020 07:02:15 +0000
-Message-ID: <85536.patch.d7e7130f6413@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] [WIP] {help wanted} twolame: 2017-09-27 -> 0.4.0
+Date: Sun, 19 Apr 2020 07:02:16 +0000
+Message-ID: <85536.patch.1e25c474d9e2@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/d7e7130f64138f6382fd648398547bff12091642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/1e25c474d9e257a758a42934feec748a377b48e7
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/bison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/twolame/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index 41d28173da35..0fbf6a49b2f5 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/twolame/default.nix b/pkgs/development/libraries/twolame/default.nix
+index e1284c39aa3b..42fc91f9debe 100644
+--- a/pkgs/development/libraries/twolame/default.nix
++++ b/pkgs/development/libraries/twolame/default.nix
+@@ -1,25 +1,27 @@
+ { stdenv, fetchFromGitHub
+-, autoreconfHook, pkgconfig
+-, libsndfile }:
++, autoreconfHook
++, pkgconfig
++, libsndfile, xmlto, asciidoc }:
  
- stdenv.mkDerivation rec {
-   pname = "bison";
--  version = "3.5.1";
-+  version = "3.5.2";
+-stdenv.mkDerivation {
++with stdenv.lib;
++stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "09bg544pavpsivwh175ghgm7y3mkvdxfbwq41lfbwlb7v4i27vsc";
-+    sha256 = "1ylls1ba8y62q78vnzawy4ajpjkk5580crgi8krvfk8g13fvdnxl";
+   pname = "twolame";
+-  version = "2017-09-27";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "njh";
+     repo = "twolame";
+-    rev = "977c8ac55d8ca6d5f35d1d413a119dac2b3b0333";
+-    sha256 = "1rq3yc8ygzdqid9zk6pixmm4w9sk2vrlx217lhn5bjaglv7iyf7x";
++    rev = version;
++    sha256 = "0ckwdx5kmgmh1jq2wl6c9d57pf6z6p2wjdy6fw01a8f3clg21a8g";
    };
  
-   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   doInstallCheck = false; # fails
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig xmlto asciidoc ];
+   buildInputs = [ libsndfile ];
  
-   meta = {
--    homepage = https://www.gnu.org/software/bison/;
-+    homepage = "https://www.gnu.org/software/bison/";
-     description = "Yacc-compatible parser generator";
-     license = stdenv.lib.licenses.gpl3Plus;
+   doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
  
+-  meta = with stdenv.lib;{
++  meta = {
+     description = "A MP2 encoder";
+     longDescription = ''
+       TwoLAME is an optimised MPEG Audio Layer 2 (MP2) encoder based on
