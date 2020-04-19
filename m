@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] systemd: 243.7 -> 245
-Date: Sun, 19 Apr 2020 14:02:52 +0000
-Message-ID: <85334.merged.1587304972@nixpkgs.nixlore.dev>
-In-Reply-To: <85334@nixpkgs.nixlore.dev>
-References: <85334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
+Date: Sun, 19 Apr 2020 14:10:54 +0000
+Message-ID: <85189.rc410914440@nixpkgs.nixlore.dev>
+In-Reply-To: <85189.rc408417741@nixpkgs.nixlore.dev>
+References: <85189@nixpkgs.nixlore.dev> <85189.rc408417741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85334
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#discussion_r410914440
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 19de59a9bec006c712470f2bfa48bf420c0199b1.
+> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+> @@ -127,11 +125,16 @@ if [ "$NIX_@infixSalt@_ENFORCE_NO_NATIVE" = 1 ]; then
+> [...]
+> +fi
+> +NIX_@infixSalt@_CFLAGS_LINK="$NIX_@infixSalt@_CSTDLIB_LINK  $NIX_@infixSalt@_CFLAGS_LINK"
+> +
+>  if [[ "$isCpp" = 1 ]]; then
+> -    if [[ "$cppInclude" = 1 ]]; then
+> -        NIX_@infixSalt@_CFLAGS_COMPILE+=" ${NIX_@infixSalt@_CXXSTDLIB_COMPILE:-@default_cxx_stdlib_compile@}"
+> +    if [[ "$stdInclude" = 1 ]]; then
+> +        NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CXXSTDLIB_COMPILE $NIX_@infixSalt@_CFLAGS_COMPILE"
+
+This is converted back to the way it was.
