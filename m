@@ -1,48 +1,54 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] nixos/tests/acme: use CAP_NET_BIND_SERVICE
-Date: Sun, 19 Apr 2020 22:28:50 +0000
-Message-ID: <85584.patch.60e6ba663056@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/tests/common/acme: don't set nameservers for client
+Date: Sun, 19 Apr 2020 22:28:51 +0000
+Message-ID: <85584.patch.f035e2638fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <85584@nixpkgs.nixlore.dev>
 References: <85584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85584/commits/60e6ba663056eb84c50f3acb0443ab55b932be18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85584/commits/f035e2638fc416bf7ad5039ef269ff98b7c6d5f2
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 695fd78ac45763b02ae4c68abda28974bb72c96b)
----
- nixos/tests/acme.nix                       | 3 +--
- nixos/tests/common/acme/server/default.nix | 3 +--
- 2 files changed, 2 insertions(+), 4 deletions(-)
+The resolver is mainly useful for the ACME server, and acme.nix uses its
+own DNS server to test DNS-01 challenges.
 
-diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
-index 855642e41922..7cb81f024118 100644
---- a/nixos/tests/acme.nix
-+++ b/nixos/tests/acme.nix
-@@ -33,8 +33,7 @@ in import ./make-test-python.nix {
-         serviceConfig = {
-           ExecStart = "${pkgs.pebble}/bin/pebble-challtestsrv -dns01 ':53' -defaultIPv6 '' -defaultIPv4 '${nodes.webserver.config.networking.primaryIPAddress}'";
-           # Required to bind on privileged ports.
--          User = "root";
--          Group = "root";
-+          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         };
-       };
-     };
+(cherry picked from commit 21f183a3fe4eddbbb418cc1ee37a9f86526f675a)
+---
+ nixos/tests/common/acme/client/default.nix | 4 ----
+ nixos/tests/common/acme/server/default.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/tests/common/acme/client/default.nix b/nixos/tests/common/acme/client/default.nix
+index 22ba6f4df194..80893da02524 100644
+--- a/nixos/tests/common/acme/client/default.nix
++++ b/nixos/tests/common/acme/client/default.nix
+@@ -5,10 +5,6 @@ let
+ in
+ 
+ {
+-  networking.nameservers = [
+-    nodes.acme.config.networking.primaryIPAddress
+-  ];
+-
+   security.acme = {
+     server = "https://acme.test/dir";
+     email = "hostmaster@example.test";
 diff --git a/nixos/tests/common/acme/server/default.nix b/nixos/tests/common/acme/server/default.nix
-index 9d9c2b3621a6..36c1a477392c 100644
+index 36c1a477392c..1a0ee882572c 100644
 --- a/nixos/tests/common/acme/server/default.nix
 +++ b/nixos/tests/common/acme/server/default.nix
-@@ -127,8 +127,7 @@ in {
-         '';
-         serviceConfig = {
-           # Required to bind on privileged ports.
--          User = "root";
--          Group = "root";
-+          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-         };
-       };
-     };
+@@ -33,9 +33,9 @@
+ # override networking.nameservers like this:
+ #
+ # {
+-#   acme = { nodes, ... }: {
++#   acme = { nodes, lib, ... }: {
+ #     imports = [ ./common/acme/server ];
+-#     networking.nameservers = [
++#     networking.nameservers = lib.mkForce [
+ #       nodes.myresolver.config.networking.primaryIPAddress
+ #     ];
+ #   };
