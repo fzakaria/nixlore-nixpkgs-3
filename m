@@ -1,34 +1,56 @@
-From: "kmcopper" <kmcopper@users.noreply.github.com>
+From: "Kyle Copperfield" <kmcopper@danwin1210.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [WIP] Improvements to libvirt
-Date: Sun, 19 Apr 2020 13:44:24 +0000
-Message-ID: <85562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] libvirt: add kmcopper as maintainer
+Date: Sun, 19 Apr 2020 13:44:25 +0000
+Message-ID: <85562.patch.68f6bcd754d2@nixpkgs.nixlore.dev>
+In-Reply-To: <85562@nixpkgs.nixlore.dev>
+References: <85562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85562/commits/68f6bcd754d24e29c195ddd92ea167c53048cef3
 X-GitHub-Login: kmcopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Use python3 for libvirt. Add myself as additional maintainer for libvirt.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@fpletz @volth am I missing anything here in my rough first draft? Is this even something that is wanted?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85562
-base-commit: 0e4417f1185e2093eb4f084e144f49a66f701db9
+ pkgs/development/libraries/libvirt/default.nix      | 2 +-
+ pkgs/development/python-modules/libvirt/5.9.0.nix   | 2 +-
+ pkgs/development/python-modules/libvirt/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index c1b34879eef3..480a59f3853a 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -132,6 +132,6 @@ in stdenv.mkDerivation rec {
+     '';
+     license = licenses.lgpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ fpletz globin ];
++    maintainers = with maintainers; [ fpletz globin kmcopper ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/libvirt/5.9.0.nix b/pkgs/development/python-modules/libvirt/5.9.0.nix
+index 7b0b7c438d9a..e69c781e1740 100644
+--- a/pkgs/development/python-modules/libvirt/5.9.0.nix
++++ b/pkgs/development/python-modules/libvirt/5.9.0.nix
+@@ -22,6 +22,6 @@ buildPythonPackage rec {
+     homepage = "http://www.libvirt.org/";
+     description = "libvirt Python bindings";
+     license = licenses.lgpl2;
+-    maintainers = [ maintainers.fpletz ];
++    maintainers = with maintainers [ fpletz kmcopper ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
+index 43962c7d4d63..e11638a15629 100644
+--- a/pkgs/development/python-modules/libvirt/default.nix
++++ b/pkgs/development/python-modules/libvirt/default.nix
+@@ -22,6 +22,6 @@ buildPythonPackage rec {
+     homepage = "http://www.libvirt.org/";
+     description = "libvirt Python bindings";
+     license = licenses.lgpl2;
+-    maintainers = [ maintainers.fpletz ];
++    maintainers = with maintainers [ fpletz kmcopper ];
+   };
+ }
