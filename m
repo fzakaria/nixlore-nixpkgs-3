@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rshijack: init at 0.3.0
-Date: Sun, 19 Apr 2020 16:29:24 +0000
-Message-ID: <85343.merged.1587313764@nixpkgs.nixlore.dev>
-In-Reply-To: <85343@nixpkgs.nixlore.dev>
-References: <85343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: replace bazaar with breezy
+Date: Sun, 19 Apr 2020 16:38:03 +0000
+Message-ID: <85539.rc410942626@nixpkgs.nixlore.dev>
+In-Reply-To: <85539.rc410873307@nixpkgs.nixlore.dev>
+References: <85539@nixpkgs.nixlore.dev> <85539.rc410873307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85343
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85539#discussion_r410942626
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1406d8b314a4159cb5a6468225996a0b91009a0e.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -50,6 +50,7 @@ mapAliases ({
+>    bar-xft = lemonbar-xft;  # added 2015-01-16
+>    bashCompletion = bash-completion; # Added 2016-09-28
+>    batti = throw "batti has been removed from nixpkgs, as it was unmaintained"; # added 2019-12-10
+> +  bazaar = throw "bazaar has been deprecated by breezy."; # added 2020-04-19;
+
+Thank you, fixed.
