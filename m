@@ -1,49 +1,40 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/nginx: enable sandboxing
-Date: Sun, 19 Apr 2020 15:31:45 +0000
-Message-ID: <85567.patch.628354c686e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/nginx: add release notes
+Date: Sun, 19 Apr 2020 15:31:46 +0000
+Message-ID: <85567.patch.97a0928ccb73@nixpkgs.nixlore.dev>
 In-Reply-To: <85567@nixpkgs.nixlore.dev>
 References: <85567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567/commits/628354c686e5ea5bb997ca9d387c68d62f89e787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567/commits/97a0928ccb730eda7feec4d6ea515e149a933366
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/nginx/default.nix    | 20 +++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ nixos/doc/manual/release-notes/rl-2009.xml | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index 1e9cda7e4785..16c56dc745f9 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -710,6 +710,26 @@ in
-         LogsDirectoryMode = "0750";
-         # Capabilities
-         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
-+        # Security
-+        NoNewPrivileges = true;
-+        # Sandboxing
-+        ProtectSystem = "strict";
-+        ProtectHome = mkDefault true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectHostname = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectControlGroups = true;
-+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" ];
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = mkDefault true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        PrivateMounts = true;
-+        # System Call Filtering
-+        SystemCallArchitectures = "native";
-       };
-     };
- 
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index ede7bed609d8..71edc7f0f009 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -235,7 +235,16 @@ php.override {
+        Be aware that backwards state migrations are not supported by Deluge.
+      </para>
+    </listitem>
+-
++   <listitem>
++     <para>
++       Nginx web server is now started with additional sandbox/hardening options. By default, write access to
++       <literal>services.nginx.stateDir</literal> is allowed. To allow writing to other folders,
++       use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
++       <programlisting>
++systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
++       </programlisting>
++     </para>
++   </listitem>
+    <listitem>
+     <para>
+       The NixOS options <literal>nesting.clone</literal> and
