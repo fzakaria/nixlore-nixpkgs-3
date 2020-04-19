@@ -1,30 +1,15 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "asheshambasta" <asheshambasta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] emacsPackages.pod-mode: Fix platforms meta
-Date: Sun, 19 Apr 2020 07:03:07 +0000
-Message-ID: <85536.patch.3fe18a5b4ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #83888 from matthewbauer/blas-alternatives
+Date: Sun, 19 Apr 2020 07:03:08 +0000
+Message-ID: <85536.patch.cdfda4b455d0@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/3fe18a5b4ec0d56bed8ceab1daa32e54ba5484dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/cdfda4b455d0d904428fd157fba323f131fe8f6f
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs-modes/pod-mode/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/emacs-modes/pod-mode/default.nix b/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
-index 198adefc0163..549633b7dfbd 100644
---- a/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
-@@ -13,6 +13,6 @@ trivialBuild rec {
-     description = "Major mode for editing .pod-files";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ qyliss ];
--    platform = platforms.all;
-+    platforms = platforms.all;
-   };
- }
+[nixlore: commit cdfda4b455d0d904428fd157fba323f131fe8f6f is a merge and has no patch of its own.]
