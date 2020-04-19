@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.secretstorage: drop old dependency
-Date: Sun, 19 Apr 2020 17:13:35 +0000
-Message-ID: <85571.rc410949049@nixpkgs.nixlore.dev>
-In-Reply-To: <85571.patch.c9a77e4d6dd4@nixpkgs.nixlore.dev>
-References: <85571@nixpkgs.nixlore.dev> <85571.patch.c9a77e4d6dd4@nixpkgs.nixlore.dev>
+Date: Sun, 19 Apr 2020 17:18:35 +0000
+Message-ID: <85571.rc410949986@nixpkgs.nixlore.dev>
+In-Reply-To: <85571.rc410949049@nixpkgs.nixlore.dev>
+References: <85571@nixpkgs.nixlore.dev> <85571.rc410949049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85571#discussion_r410949049
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85571#discussion_r410949986
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      jeepney
 > -    pygobject3
 
-you forgot the arg at the top
+Oops, thank you.
