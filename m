@@ -1,15 +1,15 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] next-gtk-webkit: init at 1.5.0
-Date: Sun, 19 Apr 2020 16:05:29 +0000
-Message-ID: <85465.closed.1587312329@nixpkgs.nixlore.dev>
-In-Reply-To: <85465@nixpkgs.nixlore.dev>
-References: <85465@nixpkgs.nixlore.dev>
+Subject: Re: Unable to run `terraform login`
+Date: Sun, 19 Apr 2020 16:07:40 +0000
+Message-ID: <85544.closed.1587312460@nixpkgs.nixlore.dev>
+In-Reply-To: <85544@nixpkgs.nixlore.dev>
+References: <85544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85465
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85544
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
