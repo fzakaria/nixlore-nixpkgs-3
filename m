@@ -1,22 +1,15 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
-Date: Sun, 19 Apr 2020 13:12:32 +0000
-Message-ID: <85488.rc410902159@nixpkgs.nixlore.dev>
-In-Reply-To: <85488.rc410702462@nixpkgs.nixlore.dev>
-References: <85488@nixpkgs.nixlore.dev> <85488.rc410702462@nixpkgs.nixlore.dev>
+Subject: Re: nix-daemon sets /tmp 775 and tempfilesd ignores second entry which should revert to 777
+Date: Sun, 19 Apr 2020 13:17:27 +0000
+Message-ID: <85552.closed.1587302247@nixpkgs.nixlore.dev>
+In-Reply-To: <85552@nixpkgs.nixlore.dev>
+References: <85552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#discussion_r410902159
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85552
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4554,6 +4554,7 @@ in
->  
->    lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
->  
-> +  ldcBootstrap = callPackage ../development/compilers/ldc/bootstrap.nix { };
-
-removed.
+Closed.
