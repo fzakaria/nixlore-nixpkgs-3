@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joplin-desktop: 1.0.179 -> 1.0.200
-Date: Sun, 19 Apr 2020 00:48:45 +0000
-Message-ID: <85248.merged.1587257325@nixpkgs.nixlore.dev>
-In-Reply-To: <85248@nixpkgs.nixlore.dev>
-References: <85248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "calibre: 4.12.0 -> 4.13.0"
+Date: Sun, 19 Apr 2020 00:51:41 +0000
+Message-ID: <85528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85248
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85528
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8804e2f53ff6ac4d4a1951d09d04c5e9890afff8.
+Reverts NixOS/nixpkgs#84370
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85528
+base-commit: 8804e2f53ff6ac4d4a1951d09d04c5e9890afff8
