@@ -1,22 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
-Date: Sun, 19 Apr 2020 05:59:17 +0000
-Message-ID: <81366.rc410825919@nixpkgs.nixlore.dev>
-In-Reply-To: <81366.rc407180229@nixpkgs.nixlore.dev>
-References: <81366@nixpkgs.nixlore.dev> <81366.rc407180229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ausweisapp2: init at 1.20.0
+Date: Sun, 19 Apr 2020 09:40:22 +0000
+Message-ID: <81210.c616087970@nixpkgs.nixlore.dev>
+In-Reply-To: <81210@nixpkgs.nixlore.dev>
+References: <81210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#discussion_r410825919
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210#issuecomment-616087970
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
-> @@ -29,6 +29,29 @@ let
->      fi
->    '');
->  
-> +  loggingPatch =
-
-@Mic92 Thanks.
+Done, the branch is rebased and squashed.
