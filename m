@@ -1,118 +1,80 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pkgs/release-alternatives.nix: create
-Date: Sun, 19 Apr 2020 07:03:01 +0000
-Message-ID: <85536.patch.7841b4290f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] setup-hooks/audit-blas.sh: init
+Date: Sun, 19 Apr 2020 07:03:02 +0000
+Message-ID: <85536.patch.d83e9c95738d@nixpkgs.nixlore.dev>
 In-Reply-To: <85536@nixpkgs.nixlore.dev>
 References: <85536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/7841b4290f72af6041163cc1bdcab6a710b0d4a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85536/commits/d83e9c95738df2e9f912c239201f50e53e40810b
 X-GitHub-Login: asheshambasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add some ability to test the different BLAS/LAPACK implementations
-together.
+Add a simple hook that makes sure blas and lapack are linked to the
+right place.
 ---
- pkgs/top-level/release-alternatives.nix | 91 +++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/top-level/release-alternatives.nix
+ pkgs/build-support/setup-hooks/audit-blas.sh | 37 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  4 +++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/audit-blas.sh
 
-diff --git a/pkgs/top-level/release-alternatives.nix b/pkgs/top-level/release-alternatives.nix
+diff --git a/pkgs/build-support/setup-hooks/audit-blas.sh b/pkgs/build-support/setup-hooks/audit-blas.sh
 new file mode 100644
-index 000000000000..230e20417bcc
+index 000000000000..6a40073fb234
 --- /dev/null
-+++ b/pkgs/top-level/release-alternatives.nix
-@@ -0,0 +1,91 @@
-+{ pkgsFun ? import ../..
-+, lib ? import ../../lib
-+, supportedSystems ? ["x86_64-linux"]
-+, allowUnfree ? false }:
++++ b/pkgs/build-support/setup-hooks/audit-blas.sh
+@@ -0,0 +1,37 @@
++# Ensure that we are always linking against “libblas.so.3” and
++# “liblapack.so.3”.
 +
-+let
++auditBlas() {
++    local dir="$prefix"
++    [ -e "$dir" ] || return 0
 +
-+  # called BLAS here, but also tests LAPACK
-+  blasUsers = [
-+    # "julia_07" "julia_10" "julia_11" "julia_13" "octave" "octaveFull"
-+    "fflas-ffpack" "linbox" "R" "ipopt" "hpl" "rspamd" "octopus"
-+    "sundials" "sundials_2" "superlu" "suitesparse_5_3" "suitesparse_4_4"
-+    "suitesparse_4_2" "scs" "scalapack" "petsc" "cholmod-extra"
-+    "arpack" "qrupdate" "libcint" "iml" "globalarrays" "arrayfire" "armadillo"
-+    "xfitter" "lammps" "plink-ng" "quantum-espresso" "siesta"
-+    "siesta-mpi" "shogun" "calculix" "csdp" "getdp" "giac" "gmsh" "jags"
-+    "lammps" "lammps-mpi"
++    local i
++    while IFS= read -r -d $'\0' i; do
++        if ! isELF "$i"; then continue; fi
 +
-+    # requires openblas
-+    # "caffe" "mxnet" "flint" "sage" "sageWithDoc"
++        if $OBJDUMP -p "$i" | grep 'NEEDED' | awk '{ print $2; }' | grep -q '\(libmkl_rt.so\|libopenblas.so.0\)'; then
++            echo "$i refers to a specific implementation of BLAS or LAPACK."
++            echo "This prevents users from switching BLAS/LAPACK implementations."
++            echo "Add \`blas' or \`lapack' to buildInputs instead of \`mkl' or \`openblas'."
++            exit 1
++        fi
 +
-+    # broken
-+    # "gnss-sdr" "octave-jit" "openmodelica" "torch"
-+
-+    # subpackages
-+    ["pythonPackages" "numpy"] ["pythonPackages" "prox-tv"] ["pythonPackages" "scs"]
-+    ["pythonPackages" "pysparse"] ["pythonPackages" "cvxopt"]
-+    # ["pythonPackages" "fenics"]
-+    ["rPackages" "slfm"] ["rPackages" "SamplerCompare"]
-+    # ["rPackages" "EMCluster"]
-+    # ["ocamlPackages" "lacaml"]
-+    # ["ocamlPackages" "owl"]
-+    ["haskellPackages" "bindings-levmar"]
-+  ] ++ lib.optionals allowUnfree [ "magma" ];
-+  blas64Users = [
-+    "rspamd" "suitesparse_5_3" "suitesparse_4_4"
-+    "suitesparse_4_2" "scs" "petsc" "magma" "cholmod-extra"
-+    "arpack" "qrupdate" "iml" "globalarrays" "arrayfire"
-+    "xfitter" "lammps" "plink-ng" "quantum-espresso"
-+    "calculix" "csdp" "getdp" "giac" "jags"
-+    "lammps" "lammps-mpi"
-+    # ["ocamlPackages" "lacaml"]
-+    ["haskellPackages" "bindings-levmar"]
-+  ] ++ lib.optionals allowUnfree [ "magma" ];
-+  blasProviders = system: [ "openblasCompat" "lapack-reference" "openblas" ]
-+    ++ lib.optionals (allowUnfree && system.isx86) ["mkl" "mkl64"];
-+
-+  blas64Providers = [ "mkl64" "openblas"];
-+
-+  mapListToAttrs = xs: f: builtins.listToAttrs (map (name: {
-+    name = if builtins.isList name
-+           then builtins.elemAt name (builtins.length name - 1)
-+           else name;
-+    value = f name;
-+  }) xs);
-+
-+in
-+
-+{
-+  blas = mapListToAttrs supportedSystems (system': let system = lib.systems.elaborate { system = system'; };
-+    in mapListToAttrs (blasProviders system) (provider: let
-+      is64bit = builtins.elem provider (["mkl64"] ++ lib.optional system.is64bit "openblas");
-+      pkgs = pkgsFun {
-+        config = { inherit allowUnfree; };
-+        system = system';
-+        overlays = [(self: super: {
-+          lapack = super.lapack.override {
-+            lapackProvider = if provider == "mkl64"
-+                             then super.mkl
-+                             else builtins.getAttr provider super;
-+            inherit is64bit;
-+          };
-+          blas = super.blas.override {
-+            blasProvider = if provider == "mkl64"
-+                           then super.mkl
-+                           else builtins.getAttr provider super;
-+            inherit is64bit;
-+          };
-+        })];
-+      };
-+    in mapListToAttrs (if builtins.elem provider blas64Providers
-+                       then blas64Users else blasUsers)
-+                      (attr: if builtins.isList attr
-+                             then lib.getAttrFromPath attr pkgs
-+                             else builtins.getAttr attr pkgs)
-+
-+        // { recurseForDerivations = true; })
-+      // { recurseForDerivations = true; })
-+    // { recurseForDerivations = true; };
-+  recurseForDerivations = true;
++        (IFS=:
++         for dir in "$(patchelf --print-rpath "$i")"; do
++             if [ -f "$dir/libblas.so.3" ] || [ -f "$dir/libblas.so" ]; then
++                 if [ "$dir" != "@blas@/lib" ]; then
++                     echo "$dir is not allowed to contain a library named libblas.so.3"
++                     exit 1
++                 fi
++             fi
++             if [ -f "$dir/liblapack.so.3" ] || [ -f "$dir/liblapack.so" ]; then
++                 if [ "$dir" != "@lapack@/lib" ]; then
++                     echo "$dir is not allowed to contain a library named liblapack.so.3"
++                     exit 1
++                 fi
++             fi
++         done)
++    done < <(find "$dir" -type f -print0)
 +}
++
++fixupOutputHooks+=(auditBlas)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3c9d5274abde..37e000a25d78 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -104,6 +104,10 @@ in
+ 
+   ### BUILD SUPPORT
+ 
++  auditBlasHook = makeSetupHook
++    { name = "auto-blas-hook"; deps = [ blas lapack ]; }
++    ../build-support/setup-hooks/audit-blas.sh;
++
+   autoreconfHook = makeSetupHook
+     { deps = [ autoconf automake gettext libtool ]; }
+     ../build-support/setup-hooks/autoreconf.sh;
