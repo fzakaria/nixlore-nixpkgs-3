@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
-Date: Mon, 20 Apr 2020 10:13:25 +0000
-Message-ID: <84826.c616450327@nixpkgs.nixlore.dev>
-In-Reply-To: <84826@nixpkgs.nixlore.dev>
-References: <84826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plan9port: 2019-02-25 -> 2020-01-08
+Date: Mon, 20 Apr 2020 10:40:11 +0000
+Message-ID: <84920.c616464687@nixpkgs.nixlore.dev>
+In-Reply-To: <84920@nixpkgs.nixlore.dev>
+References: <84920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-616450327
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84920#issuecomment-616464687
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guix shares Go modules and Rust crates for all projects:
-
-https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/crates-io.scm?id=f87fa003617fe990bef4005800a9f40726494b25
-
-https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/golang.scm?id=073c64dc792c79c2a988edae9f4e568d3b09f3b5
+If we use at least https://github.com/9fans/plan9port/commit/0237dec768a4ee36ae9e18ce8566d2c999d78410 then it might compile on aarch64? (https://github.com/9fans/plan9port/issues/363)
