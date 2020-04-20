@@ -1,19 +1,40 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux: bump stable versions (5.6.4 -> 5.6.5 & 5.5.17 -> 5.5.18)
-Date: Mon, 20 Apr 2020 01:18:57 +0000
-Message-ID: <85586.r396090028@nixpkgs.nixlore.dev>
-In-Reply-To: <85586@nixpkgs.nixlore.dev>
-References: <85586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyopengl: avoid dragging in 500M of -dev packages
+Date: Mon, 20 Apr 2020 02:36:58 +0000
+Message-ID: <85591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85586#pullrequestreview-396090028
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85591
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-The hardened patch updates look good to me, glad to see the script worked okay for someone else!
+Only the actual shared libraries are required to be installed, and they
+are imported directly by path via ctypes. The package's patchPhase
+already takes care of embedding the Nix store paths of the required
+libraries into pyopengl.
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+This reduces the transitive closure size of PyOpenGL: 622M -> 136M.
+
+Tested by running two PyOpenGL applications (printrun from nixpkgs, and [blitzloop from my own package set](https://github.com/delroth/infra.delroth.net/blob/master/pkgs/blitzloop.nix)). Both still work as expected.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85591
+base-commit: 4c910ed4d6824ac83c5a51a23ddff7a581f1c118
