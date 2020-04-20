@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: manually strip before running patchelf
-Date: Mon, 20 Apr 2020 04:33:15 +0000
-Message-ID: <85592.c616302261@nixpkgs.nixlore.dev>
-In-Reply-To: <85592@nixpkgs.nixlore.dev>
-References: <85592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mscgen: fix build
+Date: Mon, 20 Apr 2020 04:34:11 +0000
+Message-ID: <85580.rc411086520@nixpkgs.nixlore.dev>
+In-Reply-To: <85580.patch.3a7dca9950e6@nixpkgs.nixlore.dev>
+References: <85580@nixpkgs.nixlore.dev> <85580.patch.3a7dca9950e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85592#issuecomment-616302261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85580#discussion_r411086520
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build alacritty
+> diff --git a/pkgs/tools/graphics/mscgen/default.nix b/pkgs/tools/graphics/mscgen/default.nix
+> @@ -12,7 +24,7 @@ stdenv.mkDerivation {
+>      sha256 = "3c3481ae0599e1c2d30b7ed54ab45249127533ab2f20e768a0ae58d8551ddc23";
+>    };
+>  
+> -  buildInputs = [ flex bison gd libjpeg libpng freetype zlib libwebp ];
+> +  buildInputs = [ bison flex freetype gd libjpeg libpng libwebp pkg-config zlib ];
+
+bison, flex and pkg-config should be in `nativeBuildInputs`.
