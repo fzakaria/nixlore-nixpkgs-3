@@ -1,21 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-containers: Add support for custom nixpkgs argument
-Date: Mon, 20 Apr 2020 06:40:24 +0000
-Message-ID: <85570.c616343110@nixpkgs.nixlore.dev>
-In-Reply-To: <85570@nixpkgs.nixlore.dev>
-References: <85570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyopengl: avoid dragging in 500M of -dev packages
+Date: Mon, 20 Apr 2020 06:54:37 +0000
+Message-ID: <85591.merged.1587365677@nixpkgs.nixlore.dev>
+In-Reply-To: <85591@nixpkgs.nixlore.dev>
+References: <85591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85570#issuecomment-616343110
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85591
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should add the VM-test to nixos/tests/all-tests.nix to make sure it's built by Hydra.
-
-:+1: 
-
-> Would it make sense to add sth. similar to imperative nixos-containers?
-
-Maybe? I'd rather not touch imperative containers tbh.
+Merged into master as f52443efaef6b32500e75d9a275152a3797fb0eb.
