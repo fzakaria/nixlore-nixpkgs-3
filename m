@@ -1,27 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Mon, 20 Apr 2020 16:50:14 +0000
-Message-ID: <85567.rc411533976@nixpkgs.nixlore.dev>
-In-Reply-To: <85567.rc411474544@nixpkgs.nixlore.dev>
-References: <85567@nixpkgs.nixlore.dev> <85567.rc411474544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mscgen: fix build
+Date: Mon, 20 Apr 2020 16:50:55 +0000
+Message-ID: <85580.c616678807@nixpkgs.nixlore.dev>
+In-Reply-To: <85580@nixpkgs.nixlore.dev>
+References: <85580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r411533976
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85580#issuecomment-616678807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -212,7 +212,20 @@ environment.systemPackages = [
-> [...]
-> +     <para>
-> +       Now nginx web server started in sandbox mode. By default, recording is
-> +       allowed in <literal>/var/spool/nginx</literal>. To allow writing to other folders,
-> +       use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
-> +       <programlisting>
-> +systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-> +       </programlisting>
-> +       Breaks the nginx lua and pagespeed modules. To correct work need disable <literal>MemoryDenyWriteExecute</literal>
+Result of `nixpkgs-review pr 85580` [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know how to implement
+  2 packages built:
+- asciidoc-full-with-plugins
+
+- mscgen
