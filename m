@@ -1,16 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sn0int: init at 0.18.2
-Date: Mon, 20 Apr 2020 05:23:27 +0000
-Message-ID: <85282.c616317540@nixpkgs.nixlore.dev>
-In-Reply-To: <85282@nixpkgs.nixlore.dev>
-References: <85282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] C++ compilers: Be sane with standard libraries
+Date: Mon, 20 Apr 2020 05:23:34 +0000
+Message-ID: <85189.c616317583@nixpkgs.nixlore.dev>
+In-Reply-To: <85189@nixpkgs.nixlore.dev>
+References: <85189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85282#issuecomment-616317540
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85189#issuecomment-616317583
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @worldofpeace, thanks for the review.
-Is there any improvement I can do for this PR?
+OK with the last push I have both `stdenv`s building, so now we can clean up in earnest.
