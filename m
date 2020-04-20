@@ -1,15 +1,23 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] PHP maintainer team
-Date: Mon, 20 Apr 2020 06:58:19 +0000
-Message-ID: <85575.c616350317@nixpkgs.nixlore.dev>
-In-Reply-To: <85575@nixpkgs.nixlore.dev>
-References: <85575@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 07:28:31 +0000
+Message-ID: <85575.rc411154522@nixpkgs.nixlore.dev>
+In-Reply-To: <85575.patch.4a2c4f9e03e1@nixpkgs.nixlore.dev>
+References: <85575@nixpkgs.nixlore.dev> <85575.patch.4a2c4f9e03e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85575#issuecomment-616350317
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85575#discussion_r411154522
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I requested a review of you because I know you're active in the ecosystem as well, but for some reason I didn't add you to the team. Do you want in on the maintainer team?
+> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+> @@ -486,6 +501,8 @@ in
+>  
+>        nativeBuildInputs = [ pkgs.pkgconfig ];
+>        buildInputs = with pkgs; [ cyrus_sasl zlib ];
+> +
+> +      meta.maintainers = pkgs.lib.teams.php.members;
+
+It should be possible to remove `pkgs` from all of these, since `lib` is already in scope.
