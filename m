@@ -1,16 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MIME-type association: Calibre regularly makes itself the default application
-Date: Mon, 20 Apr 2020 11:59:53 +0000
-Message-ID: <85587.c616506643@nixpkgs.nixlore.dev>
-In-Reply-To: <85587@nixpkgs.nixlore.dev>
-References: <85587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime : 0.12.0 -> 0.15.0
+Date: Mon, 20 Apr 2020 12:15:10 +0000
+Message-ID: <85602.c616514110@nixpkgs.nixlore.dev>
+In-Reply-To: <85602@nixpkgs.nixlore.dev>
+References: <85602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85587#issuecomment-616506643
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85602#issuecomment-616514110
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently changed calibre @schmittlauch and it seems a bunch of distro's have downstream patches because calibre is overdoing mime type associations and whole bunch of other stuff.
-If you're up to it, perhaps you can try to translate such changes from other distros by looking at their build expressions https://repology.org/project/calibre/versions.
+Darwin build failure reported at https://github.com/bytecodealliance/wasmtime/issues/1556
