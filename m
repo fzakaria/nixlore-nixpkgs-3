@@ -1,17 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
-Date: Mon, 20 Apr 2020 16:49:16 +0000
-Message-ID: <85581.c616677812@nixpkgs.nixlore.dev>
-In-Reply-To: <85581@nixpkgs.nixlore.dev>
-References: <85581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
+Date: Mon, 20 Apr 2020 16:50:14 +0000
+Message-ID: <85567.rc411533976@nixpkgs.nixlore.dev>
+In-Reply-To: <85567.rc411474544@nixpkgs.nixlore.dev>
+References: <85567@nixpkgs.nixlore.dev> <85567.rc411474544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581#issuecomment-616677812
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r411533976
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @calbrecht when submitting changes, please write a commit-message that is compliant with nixpkgs' [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+> @@ -212,7 +212,20 @@ environment.systemPackages = [
+> [...]
+> +     <para>
+> +       Now nginx web server started in sandbox mode. By default, recording is
+> +       allowed in <literal>/var/spool/nginx</literal>. To allow writing to other folders,
+> +       use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
+> +       <programlisting>
+> +systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+> +       </programlisting>
+> +       Breaks the nginx lua and pagespeed modules. To correct work need disable <literal>MemoryDenyWriteExecute</literal>
 
-done.
+I don't know how to implement
