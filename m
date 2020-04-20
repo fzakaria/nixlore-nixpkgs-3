@@ -1,17 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
-Date: Mon, 20 Apr 2020 11:27:48 +0000
-Message-ID: <85229.r396367405@nixpkgs.nixlore.dev>
-In-Reply-To: <85229@nixpkgs.nixlore.dev>
-References: <85229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Mon, 20 Apr 2020 11:52:20 +0000
+Message-ID: <85488.c616502799@nixpkgs.nixlore.dev>
+In-Reply-To: <85488@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#pullrequestreview-396367405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-616502799
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @worldofpeace would it be possible to get this into 20.03 or is the release already frozen?
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+We've been go for the final release for a week https://discourse.nixos.org/t/go-no-go-meeting-nixos-20-03-markhor/, so we're very past the freeze.
