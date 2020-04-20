@@ -1,59 +1,31 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nodePackages: regeneration error
-Date: Mon, 20 Apr 2020 14:56:57 +0000
-Message-ID: <85618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode, vscodium: 1.44.1 -> 1.44.2
+Date: Mon, 20 Apr 2020 15:00:01 +0000
+Message-ID: <85619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85618
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85619
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`pkgs/development/node-packages/generate.sh` on current master fails:
-```
-< ... omitted ... >
-http 200 https://registry.npmjs.org/nodemon
-info attempt registry request try #1 at 10:55:29 PM
-http request GET https://registry.npmjs.org/ts-node
-http 200 https://registry.npmjs.org/ts-node
-info attempt registry request try #1 at 10:55:32 PM
-http request GET https://registry.npmjs.org/@apollographql%2Fapollo-tools
-http 200 https://registry.npmjs.org/@apollographql%2Fapollo-tools
-Cannot resolve version: @apollographql/apollo-tools@>=0.4.6 <0.5.0
-```
-It's hard to discover which package causes the error.
-Note that the latest version of package `@apollographql/apollo-tools` on [npm](https://www.npmjs.com/package/@apollographql/apollo-tools) is 0.4.5 now.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `cd pkgs/development/node-packages && ./generate.sh`
+###### Things done
 
-**Expected behavior**
-Successfully update `node-packages-v*.nix`.
-
-**Notify maintainers**
-
-@Mic92
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.32, NixOS, 20.09pre221706.b61999e4ad6 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(root): `"nixos-20.09pre221706.b61999e4ad6"`
- - channels(oxa): `"home-manager, mozilla"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: nodeModules
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85618
+GitHub: https://github.com/NixOS/nixpkgs/pull/85619
+base-commit: d9af81af16b6ed2415e7c16af56a911c683aa511
