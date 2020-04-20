@@ -1,35 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cni: 0.7.0 -> 0.7.1, cni-plugins: 0.8.4 -> 0.8.5
-Date: Mon, 20 Apr 2020 23:34:31 +0000
-Message-ID: <85641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cni: 0.7.0 -> 0.7.1
+Date: Mon, 20 Apr 2020 23:34:32 +0000
+Message-ID: <85641.patch.7448089fd68d@nixpkgs.nixlore.dev>
+In-Reply-To: <85641@nixpkgs.nixlore.dev>
+References: <85641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85641/commits/7448089fd68d8e4a3b7d643551e1891675a65be2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containernetworking/cni/releases/tag/v0.7.1
-
-https://github.com/containernetworking/plugins/releases/tag/v0.8.5
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85641
-base-commit: d8b7b590c7b1166fad48935d757c3ff10375c89a
+ pkgs/applications/networking/cluster/cni/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/cni/default.nix b/pkgs/applications/networking/cluster/cni/default.nix
+index 8e74f834eaf4..49d3aaa298de 100644
+--- a/pkgs/applications/networking/cluster/cni/default.nix
++++ b/pkgs/applications/networking/cluster/cni/default.nix
+@@ -1,18 +1,19 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage }:
++{ lib, fetchFromGitHub, buildGoPackage }:
+ 
+ buildGoPackage rec {
+   pname = "cni";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containernetworking";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "15ad323dw44k82bfx9r8w5q2kn7jix60p9v4ciyzx2p5pip36wp8";
++    sha256 = "02qn1br8164d99978acalisy1sx294g1axnii4yh1wji0fc735xz";
+   };
+ 
+   goPackagePath = "github.com/containernetworking/cni";
+-  meta = with stdenv.lib; {
++
++  meta = with lib; {
+     description = "Container Network Interface - networking for Linux containers";
+     license = licenses.asl20;
+     homepage = "https://github.com/containernetworking/cni";
