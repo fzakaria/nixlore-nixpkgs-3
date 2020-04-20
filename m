@@ -1,33 +1,24 @@
 From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Mon, 20 Apr 2020 10:32:05 +0000
-Message-ID: <82920.rc411270359@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.rc411202333@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.rc411202333@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 11:10:07 +0000
+Message-ID: <82920.c616480500@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r411270359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-616480500
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-> @@ -0,0 +1,503 @@
-> [...]
-> +    };
-> +    bosh = "//${cfg.hostName}/http-bind";
-> +  };
-> +
-> +  # HOCON is a JSON superset that videobridge2 uses for configuration.
-> +  # It can substitute environment variables which we use for passwords here.
-> +  # https://github.com/lightbend/config/blob/master/README.md
-> +  toHOCON = v: builtins.replaceStrings [ ''"__ENV__'' ''__ENV__"'' ] [ "\${" "}" ] (builtins.toJSON v);
+@ArdaXi 
+> I think that first it would help to have the videobridge split out into a separate module.
 
-I'm afraid I don't understand the proposed solution.
+My plan is to add `config.services.jitsi-meet.videobridge.enable` and another option to configure connections to XMPP server(s). Was considering putting videobridge as well as jicofo under their own attributes under `config.services`, however the way it is now makes it easier to set up the single host configuration most people probably want. What do you think?
 
-Do you mean using `${SOME_VAR}` instead of `__ENV__SOME_VAR__ENV__` to represent variables internally? We'd still have to have a step that removes the quotes, transforming `{ "foo": "${BAR}" }` to `{ "foo": ${BAR} }`, as HOCON doesn't interpolate environment variables inside string literals.
+@NinjaTrappeur that looks good, I'll be happy to rebase this module on top of your changes!
 
-Or do you mean constructing the configuration directly from strings? Then it won't be possible for the user to customize it through `services.jitsi-meet.config`.
+Re ACME certs, the plan was to add the support in future PR but I guess it can fit in this one. Regarding tests, I have no clue how to test anything more than that the services start and web application is reachable:(
 
-Can you elaborate a bit please?
+Btw I'm also working on this on my spare time, if this doesn't belong to nixpkgs then please let me know sooner rather than later.
