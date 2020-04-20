@@ -1,35 +1,15 @@
-From: "Mike Sperber" <sperber@deinprogramm.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tensorflow*: unmark newly unbroken packages
-Date: Mon, 20 Apr 2020 11:32:29 +0000
-Message-ID: <85609.patch.29e14e0bf1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <85609@nixpkgs.nixlore.dev>
-References: <85609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
+Date: Mon, 20 Apr 2020 11:33:13 +0000
+Message-ID: <85604.c616493308@nixpkgs.nixlore.dev>
+In-Reply-To: <85604@nixpkgs.nixlore.dev>
+References: <85604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85609/commits/29e14e0bf1d9ca185fdc2015b884e1c28c237d3e
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#issuecomment-616493308
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix.yaml          | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index ad59a764ebd5..84609fcccdb1 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -9786,12 +9786,6 @@ broken-packages:
-   - tempus
-   - tensor
-   - tensor-safe
--  - tensorflow
--  - tensorflow-core-ops
--  - tensorflow-logging
--  - tensorflow-opgen
--  - tensorflow-ops
--  - tensorflow-proto
-   - termbox
-   - termbox-banana
-   - termbox-bindings
+I've also moved declarative docker containers to podman in https://github.com/adisbladis/nixpkgs/tree/podman-declarative-containers. This will be a follow-up PR.
