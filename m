@@ -1,32 +1,42 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmon: 1.0.1 -> 1.1.0
-Date: Mon, 20 Apr 2020 15:13:27 +0000
-Message-ID: <85621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmon: 1.0.1 -> 1.1.0
+Date: Mon, 20 Apr 2020 15:13:28 +0000
+Message-ID: <85621.patch.dc28779cee5b@nixpkgs.nixlore.dev>
+In-Reply-To: <85621@nixpkgs.nixlore.dev>
+References: <85621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85621/commits/dc28779cee5b9ee8fda624632b0f9d5f4381930d
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/orhun/kmon/releases/tag/v1.1.0
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85621
-base-commit: f9fbc9b11887ff8a3e043fb200a5abff4b86d16c
+ pkgs/tools/system/kmon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/kmon/default.nix b/pkgs/tools/system/kmon/default.nix
+index c1e511fa0c2c..1a4cdb9acdfe 100644
+--- a/pkgs/tools/system/kmon/default.nix
++++ b/pkgs/tools/system/kmon/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kmon";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0kmkcs13cccmjjfbl25bs3m54zcjcs38fiv84q0vy09a4dnx3gn8";
++    sha256 = "0lpwp5fzlf037bn03x1dldw8nfa5pyqi4qsqbscwn42idvs94mhx";
+   };
+ 
+-  cargoSha256 = "0l1yq9k6lyk0ww1nzk93axylgrwipkmmqh9r6fq4a31wjlblrkkb";
++  cargoSha256 = "1g5k6dkv0zznh8q359n7sg9wf0gcix6m36pg9ql8wi5hnlsvg1s1";
+ 
+   nativeBuildInputs = [ python3 ];
+ 
