@@ -1,15 +1,23 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Sun, 19 Apr 2020 09:53:34 +0000
-Message-ID: <83769.c616090831@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
+Date: Mon, 20 Apr 2020 06:32:31 +0000
+Message-ID: <83888.rc411126209@nixpkgs.nixlore.dev>
+In-Reply-To: <83888.rc410704966@nixpkgs.nixlore.dev>
+References: <83888@nixpkgs.nixlore.dev> <83888.rc410704966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769#issuecomment-616090831
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#discussion_r411126209
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut could you please help us check and merge if everything's fine by you?
+> diff --git a/pkgs/development/libraries/science/math/magma/default.nix b/pkgs/development/libraries/science/math/magma/default.nix
+> @@ -18,7 +18,7 @@ in stdenv.mkDerivation {
+>    };
+>  
+>    buildInputs = [ gfortran cudatoolkit libpthreadstubs cmake ]
+> -    ++ (if mklSupport then [ mkl ] else [ liblapack ]);
+> +    ++ (if mklSupport then [ mkl ] else [ lapack blas ]);
+
+Either that or add a source-code comment why it does not, I think.
