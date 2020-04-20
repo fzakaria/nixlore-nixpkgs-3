@@ -1,17 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "eamsden" <eamsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfarranger: 1.4.2 -> 1.5.0
-Date: Mon, 20 Apr 2020 18:47:59 +0000
-Message-ID: <85298.c616741421@nixpkgs.nixlore.dev>
-In-Reply-To: <85298@nixpkgs.nixlore.dev>
-References: <85298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-autosync: 1.0.1 -> 1.0.2
+Date: Mon, 20 Apr 2020 20:04:28 +0000
+Message-ID: <85543.r396772115@nixpkgs.nixlore.dev>
+In-Reply-To: <85543@nixpkgs.nixlore.dev>
+References: <85543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85298#issuecomment-616741421
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85543#pullrequestreview-396772115
+X-GitHub-Login: eamsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently scipy is broken on master.
+Approved.
 
-https://github.com/NixOS/nixpkgs/issues/76499#issuecomment-616158134
+LGTM
+
+Reviewed-by: eamsden <eamsden@users.noreply.github.com>
