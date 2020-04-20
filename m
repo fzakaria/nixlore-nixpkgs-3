@@ -1,17 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] java: set an additional JAVA_HOME per major version
-Date: Mon, 20 Apr 2020 13:50:46 +0000
-Message-ID: <76699.c616567270@nixpkgs.nixlore.dev>
-In-Reply-To: <76699@nixpkgs.nixlore.dev>
-References: <76699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda rework
+Date: Mon, 20 Apr 2020 14:23:40 +0000
+Message-ID: <76653.rc411420320@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc410888784@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc410888784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76699#issuecomment-616567270
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411420320
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this use case very common? Or is your proposal an abstraction of multiple use cases? Are there others than this which would benefit from your proposal?
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -0,0 +1,80 @@
+> [...]
+> +  homeLibraries = "path/to/my/package.agda-lib";
+> +}
+> +```
+> +
+> +Agda will not by default use these libraries. To tell agda to use the library we have some options:
+> +- Call `agda` with the library flag:
+> +```
+> +$ agda -l standard-library -i . MyFile.agda
 
-I'll be the first to admit it's a somewhat niche situation, but it would definitely benefit other build tools and IDE's that allow 'interactively' switching between Java versions.
+@alexarice to be more precise: Adding the `homeLibraries` attribute causes agda to crash. In fact, I can reproduce this on my own machine! (I just reproduced all the steps in the `/tmp` directory.)
