@@ -1,27 +1,36 @@
-From: "iv-nn" <iv-nn@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rutorrent: init at 3.10-beta
-Date: Mon, 20 Apr 2020 14:24:25 +0000
-Message-ID: <85613.rc411420899@nixpkgs.nixlore.dev>
-In-Reply-To: <85613.patch.f1408f7a39b8@nixpkgs.nixlore.dev>
-References: <85613@nixpkgs.nixlore.dev> <85613.patch.f1408f7a39b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: 2.17.1 -> 2.17.2
+Date: Mon, 20 Apr 2020 14:27:05 +0000
+Message-ID: <85615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613#discussion_r411420899
-X-GitHub-Login: iv-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85615
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
-> @@ -0,0 +1,281 @@
-> [...]
-> +          extraConfig = ''
-> +            include ${pkgs.nginx}/conf/scgi_params;
-> +            scgi_pass unix:${cfg.rpcSocket};
-> +          '';
-> +        };
-> +
-> +        services.rtorrent.configText = ''
-> +          schedule = scgi_group,0,0,"execute.nothrow=chown,\":nginx\",(cfg.rpcsock)"
+###### Motivation for this change
 
-This is dirty but I need a way to make rtorrent's rpc socket accessible by nginx if `exposeInsecureRPC2mount` is set. This would get overwritten if someone use `mkForce` to set it's rtorrent's `configText`. Maybe I should use some systemd post start hook to chown the socket.
+https://github.com/prometheus/prometheus/releases/tag/v2.17.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/85615)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85615
+base-commit: b16a5e2847b4e78a29be9fb2d157706f4ca84083
