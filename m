@@ -1,18 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] python3Packages.cirq: fix test failures (ZHF)
-Date: Mon, 20 Apr 2020 18:44:47 +0000
-Message-ID: <85415.c616739966@nixpkgs.nixlore.dev>
-In-Reply-To: <85415@nixpkgs.nixlore.dev>
-References: <85415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfarranger: 1.4.2 -> 1.5.0
+Date: Mon, 20 Apr 2020 18:47:59 +0000
+Message-ID: <85298.c616741421@nixpkgs.nixlore.dev>
+In-Reply-To: <85298@nixpkgs.nixlore.dev>
+References: <85298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85415#issuecomment-616739966
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85298#issuecomment-616741421
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace ack, unmarked broken
-@jonringer apologies, I thought it would get approved quick and was trying to rush through things at the end of the day Friday. Fixed up now.
+Apparently scipy is broken on master.
 
-@GrahamcOfBorg build python37Packages.cirq python38Packages.cirq
+https://github.com/NixOS/nixpkgs/issues/76499#issuecomment-616158134
