@@ -1,33 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "John Cotton Ericson" <jcericson@macos-ny-2.office.obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] numpy: set lapack,blas library names correctly
-Date: Mon, 20 Apr 2020 19:04:31 +0000
-Message-ID: <85631.patch.015f46beba0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] numpy: Use blas and lapack dev outputs for include dirs
+Date: Mon, 20 Apr 2020 19:04:32 +0000
+Message-ID: <85631.patch.4ff9d2672a03@nixpkgs.nixlore.dev>
 In-Reply-To: <85631@nixpkgs.nixlore.dev>
 References: <85631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85631/commits/015f46beba0d753572f617951a295fa134d7a6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85631/commits/4ff9d2672a034151239cd84873b34ddadbcaac84
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/numpy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 949d5e5898b3..7009d1d1cd03 100644
+index 7009d1d1cd03..cdfe9db5d2b2 100644
 --- a/pkgs/development/python-modules/numpy/default.nix
 +++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -21,9 +21,7 @@ let
+@@ -19,7 +19,7 @@ let
+     name = "site.cfg";
+     text = (lib.generators.toINI {} {
        ${blas.implementation} = {
-         include_dirs = "${blas}/include:${lapack}/include";
+-        include_dirs = "${blas}/include:${lapack}/include";
++        include_dirs = "${lib.getDev blas}/include:${lib.getDev lapack}/include";
          library_dirs = "${blas}/lib:${lapack}/lib";
--      } // lib.optionalAttrs (blas.implementation == "mkl") {
--        mkl_libs = "mkl_rt";
--        lapack_libs = "";
-+        libraries = "lapack,lapacke,blas,cblas";
+         libraries = "lapack,lapacke,blas,cblas";
        };
-     });
-   };
