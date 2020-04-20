@@ -1,166 +1,39 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/https-dns-proxy: init module
-Date: Mon, 20 Apr 2020 06:06:21 +0000
-Message-ID: <85599.patch.25ddca86d894@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] https-dns-proxy: 2020-04-19 -> 2021-03-29
+Date: Mon, 20 Apr 2020 06:06:22 +0000
+Message-ID: <85599.patch.b7d30b03c05d@nixpkgs.nixlore.dev>
 In-Reply-To: <85599@nixpkgs.nixlore.dev>
 References: <85599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85599/commits/25ddca86d894f67a7b22662cd6f328dd1ef5eeb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85599/commits/b7d30b03c05d62ab75a07963bc251bcd575b8f64
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/networking/https-dns-proxy.nix   | 128 ++++++++++++++++++
- 2 files changed, 129 insertions(+)
- create mode 100644 nixos/modules/services/networking/https-dns-proxy.nix
+ pkgs/servers/dns/https-dns-proxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4a63a09ab846..209f11558117 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -677,6 +677,7 @@
-   ./services/networking/haproxy.nix
-   ./services/networking/hostapd.nix
-   ./services/networking/htpdate.nix
-+  ./services/networking/https-dns-proxy.nix
-   ./services/networking/hylafax/default.nix
-   ./services/networking/i2pd.nix
-   ./services/networking/i2p.nix
-diff --git a/nixos/modules/services/networking/https-dns-proxy.nix b/nixos/modules/services/networking/https-dns-proxy.nix
-new file mode 100644
-index 000000000000..85d6c362b466
---- /dev/null
-+++ b/nixos/modules/services/networking/https-dns-proxy.nix
-@@ -0,0 +1,128 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  inherit (lib)
-+    concatStringsSep
-+    mkEnableOption mkIf mkOption types;
-+
-+  cfg = config.services.https-dns-proxy;
-+
-+  providers = {
-+    cloudflare = {
-+      ips = [ "1.1.1.1" "1.0.0.1" ];
-+      url = "https://cloudflare-dns.com/dns-query";
-+    };
-+    google = {
-+      ips = [ "8.8.8.8" "8.8.4.4" ];
-+      url = "https://dns.google/dns-query";
-+    };
-+    quad9 = {
-+      ips = [ "9.9.9.9" "149.112.112.112" ];
-+      url = "https://dns.quad9.net/dns-query";
-+    };
-+  };
-+
-+  defaultProvider = "quad9";
-+
-+  providerCfg =
-+    let
-+      isCustom = cfg.provider.kind == "custom";
-+    in
-+    lib.concatStringsSep " " [
-+      "-b"
-+      (concatStringsSep "," (if isCustom then cfg.provider.ips else providers."${cfg.provider.kind}".ips))
-+      "-r"
-+      (if isCustom then cfg.provider.url else providers."${cfg.provider.kind}".url)
-+    ];
-+
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ peterhoeg ];
-+
-+  ###### interface
-+
-+  options.services.https-dns-proxy = {
-+    enable = mkEnableOption "https-dns-proxy daemon";
-+
-+    address = mkOption {
-+      description = "The address on which to listen";
-+      type = types.str;
-+      default = "127.0.0.1";
-+    };
-+
-+    port = mkOption {
-+      description = "The port on which to listen";
-+      type = types.port;
-+      default = 5053;
-+    };
-+
-+    provider = {
-+      kind = mkOption {
-+        description = ''
-+          The upstream provider to use or custom in case you do not trust any of
-+          the predefined providers or just want to use your own.
-+
-+          The default is ${defaultProvider} and there are privacy and security trade-offs
-+          when using any upstream provider. Please consider that before using any
-+          of them.
-+
-+          If you pick a custom provider, you will need to provide the bootstrap
-+          IP addresses as well as the resolver https URL.
-+        '';
-+        type = types.enum ((builtins.attrNames providers) ++ [ "custom" ]);
-+        default = defaultProvider;
-+      };
-+
-+      ips = mkOption {
-+        description = "The custom provider IPs";
-+        type = types.listOf types.str;
-+      };
-+
-+      url = mkOption {
-+        description = "The custom provider URL";
-+        type = types.str;
-+      };
-+    };
-+
-+    preferIPv4 = mkOption {
-+      description = ''
-+        https_dns_proxy will by default use IPv6 and fail if it is not available.
-+        To play it safe, we choose IPv4.
-+      '';
-+      type = types.bool;
-+      default = true;
-+    };
-+
-+    extraArgs = mkOption {
-+      description = "Additional arguments to pass to the process.";
-+      type = types.listOf types.str;
-+      default = [ "-v" ];
-+    };
-+  };
-+
-+  ###### implementation
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.https-dns-proxy = {
-+      description = "DNS to DNS over HTTPS (DoH) proxy";
-+      after = [ "network.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = rec {
-+        Type = "exec";
-+        DynamicUser = true;
-+        ExecStart = lib.concatStringsSep " " (
-+          [
-+            "${pkgs.https-dns-proxy}/bin/https_dns_proxy"
-+            "-a ${toString cfg.address}"
-+            "-p ${toString cfg.port}"
-+            "-l -"
-+            providerCfg
-+          ]
-+          ++ lib.optional cfg.preferIPv4 "-4"
-+          ++ cfg.extraArgs
-+        );
-+        Restart = "on-failure";
-+      };
-+    };
-+  };
-+}
+diff --git a/pkgs/servers/dns/https-dns-proxy/default.nix b/pkgs/servers/dns/https-dns-proxy/default.nix
+index c32d3eca2263..5e2efae8a287 100644
+--- a/pkgs/servers/dns/https-dns-proxy/default.nix
++++ b/pkgs/servers/dns/https-dns-proxy/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   pname = "https-dns-proxy";
+   # there are no stable releases (yet?)
+-  version = "unstable-20200419";
++  version = "unstable-2021-03-29";
+ 
+   src = fetchFromGitHub {
+     owner = "aarond10";
+     repo = "https_dns_proxy";
+-    rev = "79fc7b085e3b1ad64c8332f7115dfe2bf5f1f3e4";
+-    sha256 = "1cdfswfjby4alp6gy7yyjm76kfyclh5ax0zadnqs2pyigg9plh0b";
++    rev = "bbd9ef272dcda3ead515871f594768af13192af7";
++    sha256 = "sha256-r+IpDklI3vITK8ZlZvIFm3JdDe2r8DK2ND3n1a/ThrM=";
+   };
+ 
+   nativeBuildInputs = [ cmake gtest ];
