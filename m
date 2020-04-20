@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_2: 2.5.0 -> 2.5.1
-Date: Mon, 20 Apr 2020 07:08:37 +0000
-Message-ID: <85474.merged.1587366517@nixpkgs.nixlore.dev>
-In-Reply-To: <85474@nixpkgs.nixlore.dev>
-References: <85474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Mon, 20 Apr 2020 08:03:34 +0000
+Message-ID: <85488.rc411174790@nixpkgs.nixlore.dev>
+In-Reply-To: <85488.rc410702462@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev> <85488.rc410702462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85474
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#discussion_r411174790
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c3a0bd1835a3907bf23f5f7bd7c9d18ef163ec.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4554,6 +4554,7 @@ in
+>  
+>    lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
+>  
+> +  ldcBootstrap = callPackage ../development/compilers/ldc/bootstrap.nix { };
+
+@veprbl I see, @lionello already solved it by using callPackage as the default parameter like this -> ldcBootstrap ? callPackage ./bootstrap.nix { }
