@@ -1,18 +1,22 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptags: init at 0.3.2
-Date: Mon, 20 Apr 2020 21:40:34 +0000
-Message-ID: <85112.c616825128@nixpkgs.nixlore.dev>
-In-Reply-To: <85112@nixpkgs.nixlore.dev>
-References: <85112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lektor: fix "ImportError: No module named pkg_resources"
+Date: Mon, 20 Apr 2020 21:40:55 +0000
+Message-ID: <85472.rc411711272@nixpkgs.nixlore.dev>
+In-Reply-To: <85472.patch.4a516c0a9de0@nixpkgs.nixlore.dev>
+References: <85472@nixpkgs.nixlore.dev> <85472.patch.4a516c0a9de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85112#issuecomment-616825128
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85472#discussion_r411711272
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple I had a look at your solution to make `git ls-files` work, using `fetchSubmodules` and `leaveDotGit`.
-When looking for documentation about these options, I have found interesting arguments about avoiding using `leaveDotGit` as it might break the deterministic nature of the builds.
+> diff --git a/pkgs/development/python-modules/lektor/default.nix b/pkgs/development/python-modules/lektor/default.nix
+> @@ -37,6 +38,8 @@ buildPythonPackage rec {
+>      flask pyopenssl ndg-httpsclient
 
-I think the safer approach here is to simply run the binary as a sanity check.
+setuptools is available during build/installation. This needs to be exposed at runtime
+```suggestion
+    flask pyopenssl ndg-httpsclient setuptools
+```
