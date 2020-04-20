@@ -1,38 +1,35 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 2.17.1 -> 2.17.2
-Date: Mon, 20 Apr 2020 14:27:06 +0000
-Message-ID: <85615.patch.0cd48c19f6c4@nixpkgs.nixlore.dev>
-In-Reply-To: <85615@nixpkgs.nixlore.dev>
-References: <85615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.text-format: don't mark as broken
+Date: Mon, 20 Apr 2020 14:29:40 +0000
+Message-ID: <85616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85615/commits/0cd48c19f6c414c1c8151c302513e5cc1651ad59
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85616
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index d0b413a10a01..e43e625e449d 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -1,13 +1,13 @@
- { lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage }:
- 
- let
--  version = "2.17.1";
-+  version = "2.17.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus";
-     repo = "prometheus";
--    sha256 = "0ai9l7gx25x5m07617c0cjzwxknywwq822fn2q5b850hvs48whyv";
-+    sha256 = "1q89c98rdypfcw8sqzipwlmxg8vrm4b9vdryygnacxv4am7bxsia";
-   };
- 
-   webui = mkYarnPackage {
+The package builds fine.
+
+###### Things done
+
+Built the package with `NIXPKGS_ALLOW_BROKEN=1`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85616
+base-commit: 01456def66db76e22a081d9f05d3396c6f62f897
