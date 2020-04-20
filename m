@@ -1,16 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Support more than 99 nodes in NixOS tests & export toHex and toBase
-Date: Mon, 20 Apr 2020 20:31:50 +0000
-Message-ID: <85635.c616792204@nixpkgs.nixlore.dev>
-In-Reply-To: <85635@nixpkgs.nixlore.dev>
-References: <85635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab:12.8.8 -> 12.8.9
+Date: Mon, 20 Apr 2020 20:35:50 +0000
+Message-ID: <85623.c616794436@nixpkgs.nixlore.dev>
+In-Reply-To: <85623@nixpkgs.nixlore.dev>
+References: <85623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85635#issuecomment-616792204
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85623#issuecomment-616794436
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test networking.networkd
-@GrahamcOfBorg test networking.scripted
+It's important that you use bundix from the same nixpkgs version, so bundler won't differ.
