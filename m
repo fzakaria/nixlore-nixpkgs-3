@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 14:53:02 +0000
-Message-ID: <76653.rc411443603@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 15:42:40 +0000
+Message-ID: <76653.rc411483324@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc411421034@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc411421034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411443603
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411483324
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pkgs = [ agda.standard-library ];
 > +  homeLibraries = "path/to/my/package.agda-lib";
 
-Hmm, I can confirm that. This means that for some reason agda is trying to put the files somewhere where they don't belong? Isn't `--local-interfaces` the default?
+Sorry I was a bit busy. I've tested this in a nix-shell with a default agda and I get the same error. Somewhere in the 2.6.0.1 to 2.6.1 change there was a change from putting interface files next to the original and putting them all in a _build directory. The build directory should go at the base of the current library you are working and next to the file otherwise, however it seems on nix, agda tries to put _build in /nix/store for some unknown reason (this only happens when you are not working in a library, which I think is why I hadn't noticed it.
 
-Also, does this give any insight:
-```
-$ agda -l standard-library -l mylib -i . TestUserLibrary.agda -v 10000
-Importing the primitive modules.
-Library dir = "/nix/store/7hbp89vwrih5hhdja12warhh5s8svn4n-Agda-2.6.1-data/share/ghc-8.8.3/x86_64-linux-ghc-8.8.3/Agda-2.6.1/lib"
-SetRange is setting the current range to /nix/store/7hbp89vwrih5hhdja12warhh5s8svn4n-Agda-2.6.1-data/share/ghc-8.8.3/x86_64-linux-ghc-8.8.3/Agda-2.6.1/lib/prim/Agda/Primitive.agda:5,8-22 which is outside of the current file Nothing
-/nix/store/_build: createDirectory: permission denied (Read-only
-file system)
-```
+I'll make an issue on agda for this and suggest we put on --local-interfaces for now on these tests?
