@@ -1,17 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.bap: 1.6.0 -> 2.0.0
-Date: Mon, 20 Apr 2020 03:20:11 +0000
-Message-ID: <85588.c616286484@nixpkgs.nixlore.dev>
-In-Reply-To: <85588@nixpkgs.nixlore.dev>
-References: <85588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/programs.npm: Fix rebuild of nixos system
+Date: Mon, 20 Apr 2020 03:29:28 +0000
+Message-ID: <85581.rc411069342@nixpkgs.nixlore.dev>
+In-Reply-To: <85581.rc411019269@nixpkgs.nixlore.dev>
+References: <85581@nixpkgs.nixlore.dev> <85581.rc411019269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85588#issuecomment-616286484
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85581#discussion_r411069342
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/nixos/modules/programs/npm.nix b/nixos/modules/programs/npm.nix
+> @@ -14,9 +14,9 @@ in
+>        enable = mkEnableOption "<command>npm</command> global config";
+> 
+>        package = mkOption {
+> -        type = types.path;
+> +        type = types.path or null;
 
-Dunno why the bot hasn't kicked off yet. Let's see if a gentle nudge helps.
+Made it `types.package`
