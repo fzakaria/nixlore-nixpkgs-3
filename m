@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
-Date: Mon, 20 Apr 2020 13:46:15 +0000
-Message-ID: <85229.c616564475@nixpkgs.nixlore.dev>
-In-Reply-To: <85229@nixpkgs.nixlore.dev>
-References: <85229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Mon, 20 Apr 2020 14:10:02 +0000
+Message-ID: <85488.c616579067@nixpkgs.nixlore.dev>
+In-Reply-To: <85488@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#issuecomment-616564475
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-616579067
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is approved @romildo but we need to target staging since this appears to be a mass rebuild.
-
-@worldofpeace Targeting staging introduces some file conflicts. I suppose I have to fix them. Any direction on how to do it?
+Thanks! Please check the dmd one as well: https://github.com/NixOS/nixpkgs/pull/82694
