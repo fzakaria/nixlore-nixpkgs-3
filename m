@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtemu: init at 2.1
-Date: Mon, 20 Apr 2020 00:23:34 +0000
-Message-ID: <84941.merged.1587342214@nixpkgs.nixlore.dev>
-In-Reply-To: <84941@nixpkgs.nixlore.dev>
-References: <84941@nixpkgs.nixlore.dev>
+Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
+Date: Mon, 20 Apr 2020 10:13:25 +0000
+Message-ID: <84826.c616450327@nixpkgs.nixlore.dev>
+In-Reply-To: <84826@nixpkgs.nixlore.dev>
+References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84941
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-616450327
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dd72ea0c380eac516815a173e9047bb4608a6a2.
+Guix shares Go modules and Rust crates for all projects:
+
+https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/crates-io.scm?id=f87fa003617fe990bef4005800a9f40726494b25
+
+https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/golang.scm?id=073c64dc792c79c2a988edae9f4e568d3b09f3b5
