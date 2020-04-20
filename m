@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 17:04:09 +0000
-Message-ID: <76653.rc411543263@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 17:06:52 +0000
+Message-ID: <76653.rc411544946@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc411421034@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc411421034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411543263
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411544946
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pkgs = [ agda.standard-library ];
 > +  homeLibraries = "path/to/my/package.agda-lib";
 
-Isn't one of the points of this PR that `nix` will precompile the interface files of, say, the standard library? So it doesn't need to be recompiled?
+Yes, tbh I'm not sure how to fix this. We could set --local-interfaces everywhere (i.e even when building libraries)
