@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/dokuwiki: add support for multi-site, additional plugins and templates
-Date: Mon, 20 Apr 2020 17:39:49 +0000
-Message-ID: <83769.merged.1587404389@nixpkgs.nixlore.dev>
-In-Reply-To: <83769@nixpkgs.nixlore.dev>
-References: <83769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add BLAS/LAPACK switching mechanism
+Date: Mon, 20 Apr 2020 19:51:54 +0000
+Message-ID: <83888.c616773056@nixpkgs.nixlore.dev>
+In-Reply-To: <83888@nixpkgs.nixlore.dev>
+References: <83888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83769
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83888#issuecomment-616773056
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60100a7c922df1ef0fe6273af9d76721e9878805.
+It seems that it breaks scipy.
