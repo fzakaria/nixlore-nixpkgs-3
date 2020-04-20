@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {caddy2,h2o}: use hash of path as ETag in Nix store
-Date: Mon, 20 Apr 2020 00:04:31 +0000
-Message-ID: <83111.c616248167@nixpkgs.nixlore.dev>
-In-Reply-To: <83111@nixpkgs.nixlore.dev>
-References: <83111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide get rid of go 1.12
+Date: Mon, 20 Apr 2020 01:08:14 +0000
+Message-ID: <83253.c616258218@nixpkgs.nixlore.dev>
+In-Reply-To: <83253@nixpkgs.nixlore.dev>
+References: <83253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83111#issuecomment-616248167
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83253#issuecomment-616258218
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. cc @aszlig again, if you don't mind taking a look :)
-
-@GrahamcOfBorg test nginx-etag caddy2-etag h2o-etag
+@kalbasit @worldofpeace  Any chance you could review + merge?
