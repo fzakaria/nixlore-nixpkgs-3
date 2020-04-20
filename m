@@ -1,43 +1,50 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.Euterpea: fix build, unbreak
-Date: Mon, 20 Apr 2020 13:26:01 +0000
-Message-ID: <85611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.Euterpea: fix build, unbreak
+Date: Mon, 20 Apr 2020 13:26:02 +0000
+Message-ID: <85611.patch.63ea47f395c4@nixpkgs.nixlore.dev>
+In-Reply-To: <85611@nixpkgs.nixlore.dev>
+References: <85611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85611/commits/63ea47f395c493c30aa5cc4131636b9ea855e0ea
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Build was failing due to unnecessary version constraints. The project is taking its time fixing it and it's very easy to patch (See <https://github.com/Euterpea/Euterpea2/issues/40>).
-
-###### Things done
-
-Build all `haskellPackages` that depend on `Euterpea`:
-
-* HSoM: builds fine
-* Jazzkell: builds fine
-* hs-pattrans: broken due to unrelated issue
-* myTestlll: broken due to unrelated issue
-* mezzo: broken due to unrelated issue
-* Kulitta: builds fine
-* AlgoRhythm: broken due to unrelated issue
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Build is failing due to too restrictive version constraints which were
+the only thing needing fixing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85611
-base-commit: 9694998f3c6bd1a45ff64093364fa104bb59842a
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
+ .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3966cebace13..dd56f7ed1bae 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -598,6 +598,12 @@ self: super: {
+   elm-server = markBroken super.elm-server;
+   elm-yesod = markBroken super.elm-yesod;
+ 
++  # https://github.com/Euterpea/Euterpea2/issues/40
++  Euterpea = appendPatch super.Euterpea (pkgs.fetchpatch {
++    url = "https://github.com/Euterpea/Euterpea2/pull/38.patch";
++    sha256 = "13g462qmj8c7if797gnyvf8h0cddmm3xy0pjldw48w8f8sr4qsj0";
++  });
++
+   # https://github.com/athanclark/sets/issues/2
+   sets = dontCheck super.sets;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 84609fcccdb1..71b91c2e43b4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -4510,7 +4510,6 @@ broken-packages:
+   - eths-rlp
+   - euphoria
+   - eurofxref
+-  - Euterpea
+   - eve
+   - eve-cli
+   - event
