@@ -1,27 +1,18 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
-Date: Mon, 20 Apr 2020 10:07:29 +0000
-Message-ID: <85604.rc411255342@nixpkgs.nixlore.dev>
-In-Reply-To: <85604.rc411225141@nixpkgs.nixlore.dev>
-References: <85604@nixpkgs.nixlore.dev> <85604.rc411225141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mu: 1.2 -> 1.4.1
+Date: Mon, 20 Apr 2020 10:25:24 +0000
+Message-ID: <85606.c616456559@nixpkgs.nixlore.dev>
+In-Reply-To: <85606@nixpkgs.nixlore.dev>
+References: <85606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#discussion_r411255342
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85606#issuecomment-616456559
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [
-> +      pkgs.podman # Docker compat
-> +      pkgs.runc # Container runtime
+Result of `nixpkgs-review pr 85606` [1](https://github.com/Mic92/nixpkgs-review)
 
-Hum I am using `runc` with rootless support. I think in the latests rc(s) it supports it
+  1 package built:
+- mu
