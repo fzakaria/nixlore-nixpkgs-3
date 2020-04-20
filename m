@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace Bazaar with Breezy
-Date: Sat, 18 Apr 2020 17:57:02 +0000
-Message-ID: <80740.c615913425@nixpkgs.nixlore.dev>
-In-Reply-To: <80740@nixpkgs.nixlore.dev>
-References: <80740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tockloader: init at v1.4.0
+Date: Mon, 20 Apr 2020 23:15:22 +0000
+Message-ID: <80829.c616859302@nixpkgs.nixlore.dev>
+In-Reply-To: <80829@nixpkgs.nixlore.dev>
+References: <80829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80740#issuecomment-615913425
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80829#issuecomment-616859302
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj There's one detail I'd recommend changing in the possible actions `Add deprecation warning for bazaar (20.09)`. I believe we're trying to deprecate python 2 in 20.09, so we should go straight to removal.
+Updated to disable python2 support, which was failing.
