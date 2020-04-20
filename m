@@ -1,27 +1,17 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyroma: init at 2.6
-Date: Mon, 20 Apr 2020 16:14:39 +0000
-Message-ID: <84932.rc411508605@nixpkgs.nixlore.dev>
-In-Reply-To: <84932.rc406916898@nixpkgs.nixlore.dev>
-References: <84932@nixpkgs.nixlore.dev> <84932.rc406916898@nixpkgs.nixlore.dev>
+Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
+Date: Mon, 20 Apr 2020 16:25:50 +0000
+Message-ID: <84826.c616663815@nixpkgs.nixlore.dev>
+In-Reply-To: <84826@nixpkgs.nixlore.dev>
+References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84932#discussion_r411508605
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-616663815
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyroma/default.nix b/pkgs/development/python-modules/pyroma/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  version = "2.6";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "00j1j81kiipi5yppmk385cbfccf2ih0xyapl7pw6nqhrf8vh1764";
-> +  };
-> +
-> +  buildInputs = [ docutils pygments ];
+We know from experience with the python packages that having one version of each dependency doesn't scale. It also means that we are not using the versions of dependencies that were tested by upstream.
 
-Didn't realize I needed to include `setuptools` as well.  Thanks!
+That being said, it might be possible to generate a big index of all the dependencies and gain some compression by doing that.
