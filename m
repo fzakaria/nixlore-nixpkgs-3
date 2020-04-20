@@ -1,35 +1,38 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "David Anderson" <dave@natulte.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tailscale: set a CacheDir in the systemd unit.
-Date: Mon, 20 Apr 2020 06:00:12 +0000
-Message-ID: <85598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: set a CacheDir in the systemd unit.
+Date: Mon, 20 Apr 2020 06:00:13 +0000
+Message-ID: <85598.patch.cee5ddbb2846@nixpkgs.nixlore.dev>
+In-Reply-To: <85598@nixpkgs.nixlore.dev>
+References: <85598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85598/commits/cee5ddbb284692d98e35f97d2aba0ab9b422ff3a
 X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes a bug where tailscaled drops some files into / when CacheDir
+is unset.
 
-Mirroring change made upstream in: https://github.com/tailscale/tailscale/commit/362d6af4e235396bd555b9175c7426063ee50404
-
-Without this change, tailscaled drops some cache files in /.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: David Anderson <dave@natulte.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85598
-base-commit: 166bf2314a0df8bb7bf5d226ff48aab7c71977ad
+ nixos/modules/services/networking/tailscale.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 513c42b40117..4d6aeb75ebd1 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -37,7 +37,10 @@ in {
+         RuntimeDirectoryMode = 755;
+ 
+         StateDirectory = "tailscale";
+-        StateDirectoryMode = 700;
++        StateDirectoryMode = 750;
++
++        CacheDirectory = "tailscale";
++        CacheDirectoryMode = 750;
+ 
+         Restart = "on-failure";
+       };
