@@ -1,27 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Mon, 20 Apr 2020 15:52:50 +0000
-Message-ID: <82920.rc411491297@nixpkgs.nixlore.dev>
-In-Reply-To: <82920.rc411202333@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev> <82920.rc411202333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Mon, 20 Apr 2020 15:53:05 +0000
+Message-ID: <82694.rc411491502@nixpkgs.nixlore.dev>
+In-Reply-To: <82694.rc411447647@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev> <82694.rc411447647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#discussion_r411491297
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#discussion_r411491502
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
-> @@ -0,0 +1,503 @@
-> [...]
-> +    };
-> +    bosh = "//${cfg.hostName}/http-bind";
-> +  };
-> +
-> +  # HOCON is a JSON superset that videobridge2 uses for configuration.
-> +  # It can substitute environment variables which we use for passwords here.
-> +  # https://github.com/lightbend/config/blob/master/README.md
-> +  toHOCON = v: builtins.replaceStrings [ ''"__ENV__'' ''__ENV__"'' ] [ "\${" "}" ] (builtins.toJSON v);
+> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+> @@ -64,10 +64,13 @@ stdenv.mkDerivation rec {
+>        patchShebangs .
+>    '';
+>  
+> -  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isLinux ''
+> +  postPatch = ''
+> +    # Fix runnable/extra-files/cpp11.cpp:2:10: fatal error: 'cstddef' file not found
+> +    substituteInPlace dmd/test/runnable/cpp11.d --replace " -std=c++11" " -std=c++11 -x c++"
 
-Aaah… so the problem here is that `builtins.toJSON` will quote all strings, and HOCON won't replace environment vars if they're inside double quotes?
+Ah there was even a CC=$CXX in the previous default.nix, this probably fixes the issue too.
+
+@lionello  The cpp11 test files have been moved upstream already so this substitute fix would only work until the next version bump.
+Better to fix it via clang++ instead.
