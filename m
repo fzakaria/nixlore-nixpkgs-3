@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak Tensorflow Haskell packages #3
-Date: Mon, 20 Apr 2020 11:35:04 +0000
-Message-ID: <85609.merged.1587382504@nixpkgs.nixlore.dev>
-In-Reply-To: <85609@nixpkgs.nixlore.dev>
-References: <85609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] edk2: Support build on macOS
+Date: Mon, 20 Apr 2020 11:36:30 +0000
+Message-ID: <85603.rc411306687@nixpkgs.nixlore.dev>
+In-Reply-To: <85603.rc411295349@nixpkgs.nixlore.dev>
+References: <85603@nixpkgs.nixlore.dev> <85603.rc411295349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85609
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85603#discussion_r411306687
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 01456def66db76e22a081d9f05d3396c6f62f897.
+> diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+> @@ -25,8 +43,10 @@ edk2 = stdenv.mkDerivation {
+> [...]
+>    buildInputs = [ libuuid pythonEnv ];
+>  
+> -  makeFlags = [ "-C BaseTools" ];
+> -  NIX_CFLAGS_COMPILE = "-Wno-return-type -Wno-error=stringop-truncation";
+> +  makeFlags = [ "-C BaseTools" ]
+> +    ++ lib.optional (stdenv.isDarwin) [ "BUILD_CC=clang BUILD_CXX=clang++ BUILD_AS=clang" ];
+> +
+> +  NIX_CFLAGS_COMPILE = "-Wno-return-type" + lib.optionalString (!stdenv.isDarwin) " -Wno-error=stringop-truncation";
+
+Right.
