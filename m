@@ -1,22 +1,34 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter-dev: Crashes when building web app (ro filesystem)
-Date: Mon, 20 Apr 2020 19:22:09 +0000
-Message-ID: <85574.c616757931@nixpkgs.nixlore.dev>
-In-Reply-To: <85574@nixpkgs.nixlore.dev>
-References: <85574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] pythonPackages.stem: remove marked as broken
+Date: Mon, 20 Apr 2020 19:32:46 +0000
+Message-ID: <85632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85574#issuecomment-616757931
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85632
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @GRBurst, thanks for your issue. After investigation, I found that the flutter is trying to rebuild its dependencies. One way to fix this would be to rebuild the package.
+Builds for me as is.
 
-The nix `flutter` package is far from perfect. I would like to improve it but I don't know how to do it the proper way without taking a lot of time patching flutter source code.
-This kind of behavior could be avoided by disabling versions dependencies and build a true "stateless" (I don't know how to say it haha) package.
+###### Motivation for this change
+Builds for me.
 
-I will try to disable dependencies check. It will take a little of my time. So, I won't be able to deliver a patch anytime soon, is it ok to you ?
+###### Things done
 
-By the way, thank you for the log. It was really helpful !
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85632
+base-commit: 5272327b81ed355bbed5659b8d303cf2979b6953
