@@ -1,33 +1,41 @@
-From: "adegomme" <adegomme@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3[7,8]Packages.scipy fails to build on master
-Date: Mon, 20 Apr 2020 23:23:22 +0000
-Message-ID: <85637.c616861839@nixpkgs.nixlore.dev>
-In-Reply-To: <85637@nixpkgs.nixlore.dev>
-References: <85637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlab: 1.10.0 -> 2.0.0
+Date: Mon, 20 Apr 2020 23:23:34 +0000
+Message-ID: <85640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85637#issuecomment-616861839
-X-GitHub-Login: adegomme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85640
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just had an issue which may be related when upgrading, numpy fails to build indeed, complaining about blas/lapack missing, while it was working before.
+Also added a configurable wrapper that puts a TeX Distribution into `PATH`.
+Defaults to `texlive.combined.scheme-small`.
 
-numpy.distutils.system_info.NotFoundError: No lapack/blas resources found.
+Without this wrapper, the following message is displayed on startup:
+```
+Your TeX distribution could not be detected. Please make sure that your distribution is in your PATH.
+```
+###### Motivation for this change
+Upgrade to latest version of texlab: https://github.com/latex-lsp/texlab/releases/tag/v2.0.0
 
-when looking at the numpy/distutils/site.cfg file there is something odd
-[openblas]
-include_dirs=/nix/store/3gia15f4i46fvxxr6n4n3jlp8di2rxyw-blas-3/include:/nix/store/qrfg733cck2znlfp7bagrlqsrjxja9bm-lapa
-ck-3/include
-library_dirs=/nix/store/3gia15f4i46fvxxr6n4n3jlp8di2rxyw-blas-3/lib:/nix/store/qrfg733cck2znlfp7bagrlqsrjxja9bm-lapack-3
-/lib
+###### Things done
 
-the library_dirs exist, but the include_dirs ones don't exist, there is only a lib folder in both /nix/store/3gia15f4i46fvxxr6n4n3jlp8di2rxyw-blas-3/ and /nix/store/qrfg733cck2znlfp7bagrlqsrjxja9bm-lapa
-ck-3/
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-the corresponding include files seem to be located elsewhere, with include folders available in /nix/store/4qsm27xznwbr5jsr7vrqiisgf1x32m8q-blas-3-dev (cblas.h and another) and /nix/store/spin20lh423dk5xa9wq1jp9mw1ia1775-lapack-3-dev (lapack.h and co)
+@doronbehar
 
-just my two cents as I have no idea whether this will be useful or not.
-
-Just saw the bisect and the pointed commit seems indeed to touch include_dirs and library_dir, so I leave that here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85640
+base-commit: d8b7b590c7b1166fad48935d757c3ff10375c89a
