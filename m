@@ -1,48 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3[7,8]Packages.scipy fails to build on master
-Date: Mon, 20 Apr 2020 21:15:06 +0000
-Message-ID: <85637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
+Date: Mon, 20 Apr 2020 21:15:46 +0000
+Message-ID: <85604.rc411697424@nixpkgs.nixlore.dev>
+In-Reply-To: <85604.patch.43f383c46472@nixpkgs.nixlore.dev>
+References: <85604@nixpkgs.nixlore.dev> <85604.patch.43f383c46472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85637
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#discussion_r411697424
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-``python37Packages.scipy`` build fails on master commit.
-https://github.com/NixOS/nixpkgs/commit/3bbd074217cd11b6e14abec24655091b83aacc6f
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +      pkgs.utillinux # nsenter
+> +      pkgs.iptables
+> +    ]
+> +    ++ lib.optional cfg.dockerCompat dockerCompat;
+> +
+> +    environment.etc."containers/libpod.conf".text = ''
+> +      cni_plugin_dir = ["${pkgs.cni-plugins}/bin/"]
+> +      cni_config_dir = "/etc/cni/net.d/"
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ``git checkout 3bbd074217cd11b6e14abec24655091b83aacc6f``
-2. ``nix-build -A python37Packages.scipy``
-
-**Expected behavior**
-Clean build
-
-**Screenshots**
-Looks like it can't find the lapack/blas libraries using numpy build system.
-
-**Additional context**
-Running ``nix-bisect`` currently, will update when get results.
-Obviously affects most python packages, due to widespread numpy/scipy dependencies
-
-**Notify maintainers**
-@FRidh 
-(waiting on ``nix-bisect`` to find super-dependency that changed to notify that maintainer)
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: python3.pkgs.scipy
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85637
+IIRC `cni-plugins`, etc. doesn't work with rootless so could make this optional, might not be worth the effort though.
