@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3[7,8]Packages.scipy fails to build on master
-Date: Mon, 20 Apr 2020 21:40:14 +0000
-Message-ID: <85637.c616824948@nixpkgs.nixlore.dev>
-In-Reply-To: <85637@nixpkgs.nixlore.dev>
-References: <85637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
+Date: Mon, 20 Apr 2020 21:50:30 +0000
+Message-ID: <85604.r396808829@nixpkgs.nixlore.dev>
+In-Reply-To: <85604@nixpkgs.nixlore.dev>
+References: <85604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85637#issuecomment-616824948
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#pullrequestreview-396808829
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's numpy: https://hydra.nixos.org/build/116949583
+Thanks for working on this!
+
+Tested, works well. Looks great, just a couple of nits.
