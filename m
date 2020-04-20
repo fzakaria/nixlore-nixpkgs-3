@@ -1,15 +1,32 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport #84271 to 20.03
-Date: Mon, 20 Apr 2020 15:38:51 +0000
-Message-ID: <85612.c616634146@nixpkgs.nixlore.dev>
-In-Reply-To: <85612@nixpkgs.nixlore.dev>
-References: <85612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-simple-deploy: init at 0.1.1
+Date: Mon, 20 Apr 2020 15:39:32 +0000
+Message-ID: <85625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85612#issuecomment-616634146
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85625
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this needs the backport as there is no package you maintain in the `20.03`, or is there?
+###### Motivation for this change
+An alternative to (currently broken) `nix-deploy`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85625
+base-commit: f76d7b5e418b17faac5953e4fc617fbd8d9622c1
