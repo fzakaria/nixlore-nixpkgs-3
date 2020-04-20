@@ -1,19 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 12.8.10 -> 12.10.6
-Date: Mon, 20 Apr 2020 15:22:46 +0000
-Message-ID: <85293.c616624107@nixpkgs.nixlore.dev>
-In-Reply-To: <85293@nixpkgs.nixlore.dev>
-References: <85293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Mon, 20 Apr 2020 15:56:13 +0000
+Message-ID: <85488.rc411494104@nixpkgs.nixlore.dev>
+In-Reply-To: <85488.rc410702462@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev> <85488.rc410702462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85293#issuecomment-616624107
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#discussion_r411494104
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, this comment actually fell off my radar.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4554,6 +4554,7 @@ in
+>  
+>    lalezar-fonts = callPackage ../data/fonts/lalezar-fonts { };
+>  
+> +  ldcBootstrap = callPackage ../development/compilers/ldc/bootstrap.nix { };
 
-The `./update.py update-data` script has a `--rev` argument, unfortunately didn't have for `update-all`, meaning you'd have had to run the individual stages manually without any good reason.
-
-I fixed this and ran the update, PR in https://github.com/NixOS/nixpkgs/pull/85623.
+Yes, this looks better. It would also help if the original bootstrap value was exposed. e.g. add `passthru = { inherit ldcBootstrap; }`.
