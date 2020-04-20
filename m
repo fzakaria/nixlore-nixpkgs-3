@@ -1,27 +1,48 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
-Date: Mon, 20 Apr 2020 21:15:46 +0000
-Message-ID: <85604.rc411697424@nixpkgs.nixlore.dev>
-In-Reply-To: <85604.patch.43f383c46472@nixpkgs.nixlore.dev>
-References: <85604@nixpkgs.nixlore.dev> <85604.patch.43f383c46472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab:12.8.8 -> 12.8.9
+Date: Mon, 20 Apr 2020 21:16:40 +0000
+Message-ID: <85623.c616813986@nixpkgs.nixlore.dev>
+In-Reply-To: <85623@nixpkgs.nixlore.dev>
+References: <85623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#discussion_r411697424
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85623#issuecomment-616813986
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +      pkgs.utillinux # nsenter
-> +      pkgs.iptables
-> +    ]
-> +    ++ lib.optional cfg.dockerCompat dockerCompat;
-> +
-> +    environment.etc."containers/libpod.conf".text = ''
-> +      cni_plugin_dir = ["${pkgs.cni-plugins}/bin/"]
-> +      cni_config_dir = "/etc/cni/net.d/"
+I changed the `update.py` to call `bundix -l` instead, to force writing the lockfile. There's still a problem with Bundix treating the warning that bundler emits about upgrading the lockfile version as an error.
+To work around that, I invoke `bundle lock` separately, and then run a simple `bundix` afterwards:
 
-IIRC `cni-plugins`, etc. doesn't work with rootless so could make this optional, might not be worth the effort though.
+```
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index a2a3a6d05b7..272f6d143c1 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i python3 -p bundix common-updater-scripts nix nix-prefetch-git python3 python3Packages.requests python3Packages.lxml python3Packages.click python3Packages.click-log vgo2nix yarn2nix
++#! nix-shell -i python3 -p bundix bundler common-updater-scripts nix nix-prefetch-git python3 python3Packages.requests python3Packages.lxml python3Packages.click python3Packages.click-log vgo2nix yarn2nix
+ 
+ import click
+ import click_log
+@@ -135,6 +135,7 @@ def update_rubyenv():
+         with open(rubyenv_dir / fn, 'w') as f:
+             f.write(repo.get_file(fn, rev))
+ 
++    subprocess.check_output(['bundle', 'lock'], cwd=rubyenv_dir)
+     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
+ 
+ 
+@@ -174,6 +175,7 @@ def update_gitaly():
+         with open(gitaly_dir / fn, 'w') as f:
+             f.write(repo.get_file(fn, f"v{gitaly_server_version}"))
+ 
++    subprocess.check_output(['bundle', 'lock'], cwd=gitaly_dir)
+     subprocess.check_output(['bundix'], cwd=gitaly_dir)
+ 
+     os.environ['GOROOT'] = ""
+```
+
+There's still an error from vgo2nix, but I think that's out of scope for me :)
