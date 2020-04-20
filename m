@@ -1,92 +1,78 @@
 From: "ivann" <ivann@0xf.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] rutorrent: make user and group configurable
-Date: Mon, 20 Apr 2020 14:12:22 +0000
-Message-ID: <85613.patch.08225706fb61@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] rutorrent: fix name capitalization
+Date: Mon, 20 Apr 2020 14:12:23 +0000
+Message-ID: <85613.patch.d87fd42abf1a@nixpkgs.nixlore.dev>
 In-Reply-To: <85613@nixpkgs.nixlore.dev>
 References: <85613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613/commits/08225706fb61bfdcf7c66c9ddba9ce4935944197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85613/commits/d87fd42abf1ad5c032aaccaab574e839275bd464
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/rutorrent.nix | 32 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ nixos/modules/services/web-apps/rutorrent.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/rutorrent.nix b/nixos/modules/services/web-apps/rutorrent.nix
-index b640ee673d95..821def1b7e96 100644
+index 821def1b7e96..d54e22cfb8bd 100644
 --- a/nixos/modules/services/web-apps/rutorrent.nix
 +++ b/nixos/modules/services/web-apps/rutorrent.nix
-@@ -32,6 +32,22 @@ in {
-         description = "Storage path of rutorrent.";
-       };
+@@ -19,24 +19,24 @@ let
+ in {
+   options = {
+     services.rutorrent = {
+-      enable = mkEnableOption "rutorrent";
++      enable = mkEnableOption "ruTorrent";
  
-+      user = mkOption {
-+        type = types.str;
-+        default = "rutorrent";
-+        description = ''
-+          User which runs the rutorrent service.
-+        '';
-+      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "rutorrent";
-+        description = ''
-+          Group which runs the rutorrent service.
-+        '';
-+      };
-+
-       rpcSocket = mkOption {
+       hostName = mkOption {
          type = types.str;
-         default = config.services.rtorrent.rpcSocket;
-@@ -194,29 +210,29 @@ in {
-               ${optionalString (cfg.plugins != [])
-                 ''cp -r ${concatMapStringsSep " " (p: "${pkgs.rutorrent}/plugins/${p}") cfg.plugins} ${cfg.dataDir}/plugins/''}
- 
--              chown -R rutorrent:rutorrent ${cfg.dataDir}/{conf,share,logs,plugins}
-+              chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}/{conf,share,logs,plugins}
-               chmod -R 755 ${cfg.dataDir}/{conf,share,logs,plugins}
-             '';
-             serviceConfig.Type = "oneshot";
-           };
-         };
- 
--        tmpfiles.rules = [ "d '${cfg.dataDir}' 0775 rutorrent rutorrent -" ];
-+        tmpfiles.rules = [ "d '${cfg.dataDir}' 0775 ${cfg.user} ${cfg.group} -" ];
+-        description = "FQDN for the rutorrent instance.";
++        description = "FQDN for the ruTorrent instance.";
        };
  
--      users.groups.rutorrent = {};
-+      users.groups."${cfg.group}" = {};
+       dataDir = mkOption {
+         type = types.str;
+         default = "/var/lib/rutorrent";
+-        description = "Storage path of rutorrent.";
++        description = "Storage path of ruTorrent.";
+       };
  
-       users.users = {
--        rutorrent = {
-+        "${cfg.user}" = {
+       user = mkOption {
+         type = types.str;
+         default = "rutorrent";
+         description = ''
+-          User which runs the rutorrent service.
++          User which runs the ruTorrent service.
+         '';
+       };
+ 
+@@ -44,7 +44,7 @@ in {
+         type = types.str;
+         default = "rutorrent";
+         description = ''
+-          Group which runs the rutorrent service.
++          Group which runs the ruTorrent service.
+         '';
+       };
+ 
+@@ -78,7 +78,7 @@ in {
+           "pm.max_requests" = 500;
+         };
+         description = ''
+-          Options for rutorrent's PHP pool. See the documentation on <literal>php-fpm.conf</literal> for details on configuration directives.
++          Options for ruTorrent's PHP pool. See the documentation on <literal>php-fpm.conf</literal> for details on configuration directives.
+         '';
+       };
+ 
+@@ -227,7 +227,7 @@ in {
            home = cfg.dataDir;
--          group = "rutorrent";
-+          group = cfg.group;
+           group = cfg.group;
            extraGroups = [ config.services.rtorrent.group ];
-           description = "rutorrent Daemon user";
+-          description = "rutorrent Daemon user";
++          description = "ruTorrent Daemon user";
            isSystemUser = true;
          };
  
-         "${config.services.rtorrent.user}" = {
--          extraGroups = [ "rutorrent" ];
-+          extraGroups = [ cfg.group ];
-         };
-       };
-     }
-@@ -225,8 +241,8 @@ in {
-       { services = {
-           phpfpm = {
-             pools.rutorrent = {
--              user = "rutorrent";
--              group = "rtorrent";
-+              user = cfg.user;
-+              group = config.services.rtorrent.group;
-               settings = mapAttrs (name: mkDefault) {
-                 "listen.owner" = config.services.nginx.user;
-                 "listen.group" = config.services.nginx.group;
