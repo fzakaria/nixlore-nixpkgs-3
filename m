@@ -1,15 +1,27 @@
-From: "akirakyle" <akirakyle@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix several broken python packages
-Date: Mon, 20 Apr 2020 05:15:49 +0000
-Message-ID: <76661.c616314793@nixpkgs.nixlore.dev>
-In-Reply-To: <76661@nixpkgs.nixlore.dev>
-References: <76661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Agda rework
+Date: Mon, 20 Apr 2020 08:22:22 +0000
+Message-ID: <76653.rc411186577@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.rc410888643@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.rc410888643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661#issuecomment-616314793
-X-GitHub-Login: akirakyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411186577
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any progress on this? It looks like qutip moved testing to pytest and have a faster subset of tests that can be run.
+> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
+> @@ -0,0 +1,80 @@
+> [...]
+> +```
+> +
+> +Agda will not by default use these libraries. To tell agda to use the library we have some options:
+> +- Call `agda` with the library flag:
+> +```
+> +$ agda -l standard-library -i . MyFile.agda
+> +```
+> +- Write a `.agda-lib` file for the project you are working on which may look like:
+
+Oh yes, right. I think I mixed it up with `AGDA_DIR/libraries` (https://agda.readthedocs.io/en/latest/tools/package-system.html#example-using-the-standard-library).
