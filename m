@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 16:00:27 +0000
-Message-ID: <76653.rc411497432@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 17:04:09 +0000
+Message-ID: <76653.rc411543263@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc411421034@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc411421034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411497432
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411543263
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pkgs = [ agda.standard-library ];
 > +  homeLibraries = "path/to/my/package.agda-lib";
 
-This is only for compiling, not for interface files
+Isn't one of the points of this PR that `nix` will precompile the interface files of, say, the standard library? So it doesn't need to be recompiled?
