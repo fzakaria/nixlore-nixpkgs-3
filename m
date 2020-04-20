@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] pythonPackages.stem: remove marked as broken
-Date: Mon, 20 Apr 2020 20:43:23 +0000
-Message-ID: <85632.c616798058@nixpkgs.nixlore.dev>
-In-Reply-To: <85632@nixpkgs.nixlore.dev>
-References: <85632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab:12.8.8 -> 12.8.9
+Date: Mon, 20 Apr 2020 20:48:15 +0000
+Message-ID: <85623.c616800681@nixpkgs.nixlore.dev>
+In-Reply-To: <85623@nixpkgs.nixlore.dev>
+References: <85623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85632#issuecomment-616798058
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85623#issuecomment-616800681
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryneeverett If you look at the output on CI some builds failed.
+I did set `NIX_PATH=nixpkgs=/path/to/nixpkgs-gitlab`, and then invoked `update.py`, which uses a nix-shell to provide bundix.
+
+This should be correct, shouldn't it?
