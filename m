@@ -1,19 +1,15 @@
-From: "c0deaddict" <c0deaddict@users.noreply.github.com>
+From: "ArdaXi" <ArdaXi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: init at 0.132.0
-Date: Mon, 20 Apr 2020 09:22:43 +0000
-Message-ID: <82986.c616423485@nixpkgs.nixlore.dev>
-In-Reply-To: <82986@nixpkgs.nixlore.dev>
-References: <82986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
+Date: Mon, 20 Apr 2020 10:00:12 +0000
+Message-ID: <82920.c616443294@nixpkgs.nixlore.dev>
+In-Reply-To: <82920@nixpkgs.nixlore.dev>
+References: <82920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82986#issuecomment-616423485
-X-GitHub-Login: c0deaddict
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-616443294
+X-GitHub-Login: ArdaXi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing. 
-
-Strange that the hash changed, it worked before I pushed it.
-
-A new version of goreleaser is out, i've updated the version and hashes accordingly.
+@flokli I certainly didn't want to say "merge it before it's ready." The points I'm mentioning are, in my opinion, not things that would need to be addressed before it works. The implementation I had in mind would not break existing configurations.
