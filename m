@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "akirakyle" <akirakyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Sun, 19 Apr 2020 23:41:24 +0000
-Message-ID: <76653.rc411018498@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc410888784@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc410888784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix several broken python packages
+Date: Mon, 20 Apr 2020 05:15:49 +0000
+Message-ID: <76661.c616314793@nixpkgs.nixlore.dev>
+In-Reply-To: <76661@nixpkgs.nixlore.dev>
+References: <76661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411018498
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76661#issuecomment-616314793
+X-GitHub-Login: akirakyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -0,0 +1,80 @@
-> [...]
-> +  homeLibraries = "path/to/my/package.agda-lib";
-> +}
-> +```
-> +
-> +Agda will not by default use these libraries. To tell agda to use the library we have some options:
-> +- Call `agda` with the library flag:
-> +```
-> +$ agda -l standard-library -i . MyFile.agda
-
-There is a `virtualisation.memorySize` option for tests. I might have a look tomorrow
+Any progress on this? It looks like qutip moved testing to pytest and have a faster subset of tests that can be run.
