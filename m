@@ -1,17 +1,24 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oauth2_proxy: 3.2.0 -> 5.1.0
-Date: Mon, 20 Apr 2020 15:54:55 +0000
-Message-ID: <79840.r396588068@nixpkgs.nixlore.dev>
-In-Reply-To: <79840@nixpkgs.nixlore.dev>
-References: <79840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdds: 1.5.0 -> 1.6.0
+Date: Mon, 20 Apr 2020 18:27:10 +0000
+Message-ID: <79953.c616731406@nixpkgs.nixlore.dev>
+In-Reply-To: <79953@nixpkgs.nixlore.dev>
+References: <79953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79840#pullrequestreview-396588068
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79953#issuecomment-616731406
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nix-review pr 79953` [1](https://github.com/Mic92/nix-review)
 
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+  7 package were build:
+- libreoffice (libreoffice-still ,libreoffice-still-unwrapped)
+  - libreoffice-fresh (libreoffice-still ,libreoffice-still-unwrapped)
+  - libreoffice-fresh-unwrapped (libreoffice-still ,libreoffice-still-unwrapped)
+  - libreoffice-unwrapped (libreoffice-still ,libreoffice-still-unwrapped)
+  - mdds (libreoffice-still ,libreoffice-still-unwrapped)
+  - odpdown (libreoffice-still ,libreoffice-still-unwrapped)
+  - unoconv (libreoffice-still ,libreoffice-still-unwrapped)
