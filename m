@@ -1,13 +1,13 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 10:51:19 +0000
-Message-ID: <76653.rc411281053@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 10:52:47 +0000
+Message-ID: <76653.rc411281824@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc410888784@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc410888784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411281053
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411281824
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +```
 > +$ agda -l standard-library -i . MyFile.agda
 
-Yeah, `agda`'s memory usage in general is abominal. Maybe only _typechecking_ instead of compiling saves some memory? (But I think that's what I'm already doing here..?)
+This does only typecheck. Did you try changing `virtualisation.memorySize`?
