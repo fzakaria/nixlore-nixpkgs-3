@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 12:18:22 +0000
-Message-ID: <76653.rc411330512@nixpkgs.nixlore.dev>
+Date: Mon, 20 Apr 2020 12:20:07 +0000
+Message-ID: <76653.rc411331530@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.rc410888784@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.rc410888784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411330512
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411331530
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +```
 > +$ agda -l standard-library -i . MyFile.agda
 
-I'll have a look in a bit
+Oh. I think I put it in the wrong place. I needed to add that to `machine`, not to the toplevel config. Now it works!
