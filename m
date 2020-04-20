@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: improve our downstream patch situation
-Date: Thu, 16 Apr 2020 22:35:23 +0000
-Message-ID: <80038.c614931582@nixpkgs.nixlore.dev>
-In-Reply-To: <80038@nixpkgs.nixlore.dev>
-References: <80038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oauth2_proxy: 3.2.0 -> 5.1.0
+Date: Mon, 20 Apr 2020 08:12:38 +0000
+Message-ID: <79840.c616385448@nixpkgs.nixlore.dev>
+In-Reply-To: <79840@nixpkgs.nixlore.dev>
+References: <79840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/80038#issuecomment-614931582
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79840#issuecomment-616385448
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once that PR has gone through, I'll clean up and post the comments from the [`systemd-mainline`](https://github.com/flokli/nixpkgs/tree/systemd-mainline) branch here, so we can discuss about upstreaming what's possible.
+@yorickvP Please take another look.
