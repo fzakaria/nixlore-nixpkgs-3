@@ -1,27 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: Simplify unit script names
-Date: Mon, 20 Apr 2020 13:33:48 +0000
-Message-ID: <85428.rc411380477@nixpkgs.nixlore.dev>
-In-Reply-To: <85428.rc411231474@nixpkgs.nixlore.dev>
-References: <85428@nixpkgs.nixlore.dev> <85428.rc411231474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] tree-wide: add missing parent icon themes
+Date: Mon, 20 Apr 2020 13:46:15 +0000
+Message-ID: <85229.c616564475@nixpkgs.nixlore.dev>
+In-Reply-To: <85229@nixpkgs.nixlore.dev>
+References: <85229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85428#discussion_r411380477
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85229#issuecomment-616564475
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -201,8 +201,23 @@ let
-> [...]
-> +        executable = true;
-> +        destination = "/bin/${scriptName}";
-> +        text = ''
-> +          #!${pkgs.runtimeShell} -e
-> +          ${text}
-> +        '';
-> +        checkPhase = ''
-> +          ${pkgs.stdenv.shell} -n "$out/bin/${scriptName}"
+> This is approved @romildo but we need to target staging since this appears to be a mass rebuild.
 
-Yes, I copied it from there.
+@worldofpeace Targeting staging introduces some file conflicts. I suppose I have to fix them. Any direction on how to do it?
