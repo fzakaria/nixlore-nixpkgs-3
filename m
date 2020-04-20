@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-nspawn: reload or restart machines on config change
-Date: Sun, 19 Apr 2020 22:43:18 +0000
-Message-ID: <84608.rc411008063@nixpkgs.nixlore.dev>
-In-Reply-To: <84608.rc404842775@nixpkgs.nixlore.dev>
-References: <84608@nixpkgs.nixlore.dev> <84608.rc404842775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtemu: init at 2.1
+Date: Mon, 20 Apr 2020 00:23:34 +0000
+Message-ID: <84941.merged.1587342214@nixpkgs.nixlore.dev>
+In-Reply-To: <84941@nixpkgs.nixlore.dev>
+References: <84941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84608#discussion_r411008063
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84941
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-> @@ -126,7 +153,7 @@ in {
->            systemd.services."systemd-nspawn@".serviceConfig.ExecStart = [ 
->              ""  # deliberately empty. signals systemd to override the ExecStart
->              # Only difference between upstream is that we do not pass the -U flag
-> -            "${config.systemd.package}/bin/systemd-nspawn --quiet --keep-unit --boot --link-journal=try-guest --network-veth --settings=override --machine=%i"
-> +            "${config.systemd.package}/bin/systemd-nspawn --quiet --boot --link-journal=try-guest --network-veth --settings=override --machine=%i"
-
-@Ma27 can you check this again now that systemd 245.3 has been merged to staging?
+Merged into master as 6dd72ea0c380eac516815a173e9047bb4608a6a2.
