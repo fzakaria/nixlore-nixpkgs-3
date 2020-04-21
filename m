@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Tue, 21 Apr 2020 00:41:48 +0000
-Message-ID: <84117.rc411786458@nixpkgs.nixlore.dev>
-In-Reply-To: <84117.rc411703390@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev> <84117.rc411703390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda: 0.D -> 0.E
+Date: Tue, 21 Apr 2020 05:16:13 +0000
+Message-ID: <84261.c616957082@nixpkgs.nixlore.dev>
+In-Reply-To: <84261@nixpkgs.nixlore.dev>
+References: <84261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#discussion_r411786458
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84261#issuecomment-616957082
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/yuzu-mainline/default.nix b/pkgs/misc/emulators/yuzu-mainline/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "yuzu-mainline";
-> +  version = "unstable-2020-04-13";
-> +
-> +  src = fetchgit {
-> +    url = "https://github.com/yuzu-emu/yuzu-mainline";
-> +    rev = "20c42dc9ea8bdc208d9d274350af2ff347876c76";
-> +    sha256 = "0s6vnvbyshbrl1xxiwdrxc2jl75jyjlf4kidl88c7pwj3m2gcwss";
-
-Oh, duh. The previous attempt at packaging this application had the same problem: https://github.com/NixOS/nixpkgs/pull/58312
+@worldofpeace Thank you for merging. I am not sure how to correctly add a section to nixpkgs manual. The document is at the moment prepared as `README.md` in NixOS/nixpkgs/pull/84873. Do you think it is sufficent to move the README to `doc/builders/packages/`?
