@@ -1,33 +1,40 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apostrophe: unstable-2020-03-29 -> 2.2.0.2
-Date: Tue, 21 Apr 2020 10:22:49 +0000
-Message-ID: <85667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apostrophe: unstable-2020-03-29 -> 2.2.0.2
+Date: Tue, 21 Apr 2020 10:22:50 +0000
+Message-ID: <85667.patch.96c04f329585@nixpkgs.nixlore.dev>
+In-Reply-To: <85667@nixpkgs.nixlore.dev>
+References: <85667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85667/commits/96c04f32958590e244fbf0ea6cac1dc958f6b886
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `apostrophe` to a new release that now finally includes the `meson` build system we have been using in the nix package.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85667
-base-commit: 6d446c1dc93eee0887730ce3d5eb6b158c0c68a9
+ pkgs/applications/editors/apostrophe/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/apostrophe/default.nix b/pkgs/applications/editors/apostrophe/default.nix
+index 623f86a61c2c..391a87345632 100644
+--- a/pkgs/applications/editors/apostrophe/default.nix
++++ b/pkgs/applications/editors/apostrophe/default.nix
+@@ -11,14 +11,14 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "apostrophe";
+-  version = "unstable-2020-03-29";
++  version = "2.2.0.2";
+ 
+   src = fetchFromGitLab {
+     owner  = "somas";
+     repo   = pname;
+     domain = "gitlab.gnome.org";
+-    rev    = "219fa8976e3b8a6f0cea15cfefe4e336423f2bdb";
+-    sha256 = "192n5qs3x6rx62mqxd6wajwm453pns8kjyz5v3xc891an6bm1kqx";
++    rev    = "v${version}";
++    sha256 = "13wvfkg0jw9mayd9ifzkqnhf8fmfjgr1lsj4niqbyrw130y9r9f6";
+   };
+ 
+   nativeBuildInputs = [ meson ninja cmake pkgconfig desktop-file-utils
