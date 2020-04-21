@@ -1,40 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] setup-hooks/auto-patchelf.sh: get prefixed readelf
-Date: Tue, 21 Apr 2020 09:23:07 +0000
-Message-ID: <85664.patch.433d5178ca50@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] libcec: get native cmake for cross
+Date: Tue, 21 Apr 2020 09:23:08 +0000
+Message-ID: <85664.patch.72363f71bf11@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/433d5178ca50dd8225f5963b7cbec8da4ab70db9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/72363f71bf1168366c90f811824b0b405908d88f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 4 ++--
+ pkgs/development/libraries/libcec/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 52c50091d08c..72970623ed79 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -15,7 +15,7 @@ isExecutable() {
-     # *or* there is an INTERP section. This also catches position-independent
-     # executables, as they typically have an INTERP section but their ELF type
-     # is DYN.
--    isExeResult="$(LANG=C readelf -h -l "$1" 2> /dev/null \
-+    isExeResult="$(LANG=C $READELF -h -l "$1" 2> /dev/null \
-         | grep '^ *Type: *EXEC\>\|^ *INTERP\>')"
-     # not using grep -q, because it can cause Broken pipe
-     [ -n "$isExeResult" ]
-@@ -207,7 +207,7 @@ autoPatchelf() {
-     # outside of this function.
-     while IFS= read -r -d $'\0' file; do
-       isELF "$file" || continue
--      segmentHeaders="$(LANG=C readelf -l "$file")"
-+      segmentHeaders="$(LANG=C $READELF -l "$file")"
-       # Skip if the ELF file doesn't have segment headers (eg. object files).
-       # not using grep -q, because it can cause Broken pipe
-       [ -n "$(echo "$segmentHeaders" | grep '^Program Headers:')" ] || continue
+diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
+index 070cb58149c4..5f1de76a99c0 100644
+--- a/pkgs/development/libraries/libcec/default.nix
++++ b/pkgs/development/libraries/libcec/default.nix
+@@ -11,8 +11,8 @@ stdenv.mkDerivation {
+     sha256 = "02j09y06csaic4m0fyb4dr9l3hl15nxbbniwq0i1qlccpxjak0j3";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ cmake udev libcec_platform ] ++
++  nativeBuildInputs = [ pkgconfig cmake ];
++  buildInputs = [ udev libcec_platform ] ++
+     stdenv.lib.optional (libraspberrypi != null) libraspberrypi;
+ 
+   cmakeFlags = [ "-DBUILD_SHARED_LIBS=1" ];
