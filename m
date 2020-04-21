@@ -1,42 +1,38 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] gdk-pixbuf: support cross compilation
-Date: Tue, 21 Apr 2020 09:22:48 +0000
-Message-ID: <85664.patch.139fd8b39789@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] plymouth: set systemd-tty-ask-password-agent path
+Date: Tue, 21 Apr 2020 09:22:49 +0000
+Message-ID: <85664.patch.3a71e62c5646@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/139fd8b3978931a4d0056d87dcebbc47307c32ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/3a71e62c5646dab388af04743cbadda1f8374cb9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add glib to nativeBuildInputs
-- only update loaders cache on native builds
+This is needed in cross where systemd is not in path.
 ---
- pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/plymouth/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index 0ecbb35c1670..b44fd34ac9d8 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+index 1a8e3685e9c7..ccce9de0e320 100644
+--- a/pkgs/os-specific/linux/plymouth/default.nix
++++ b/pkgs/os-specific/linux/plymouth/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libxslt, docbook_xsl
+-, gtk3, udev, systemd
++, gtk3, udev, systemd, lib
+ }:
  
-   nativeBuildInputs = [
-     meson ninja pkgconfig gettext python3 libxml2 libxslt docbook_xsl docbook_xml_dtd_43
--    gtk-doc gobject-introspection makeWrapper
-+    gtk-doc gobject-introspection makeWrapper glib
-   ]
-     ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ stdenv.mkDerivation rec {
+@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
+     "--enable-pango"
+     "--enable-gdm-transition"
+     "--enable-gtk"
++    "ac_cv_path_SYSTEMD_ASK_PASSWORD_AGENT=${lib.getBin systemd}/bin/systemd-tty-ask-password-agent"
+   ];
  
-@@ -68,7 +68,7 @@ in stdenv.mkDerivation rec {
-     + ''
-       moveToOutput "bin" "$dev"
-       moveToOutput "bin/gdk-pixbuf-thumbnailer" "$out"
--
-+    '' + stdenv.lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-       # We need to install 'loaders.cache' in lib/gdk-pixbuf-2.0/2.10.0/
-       $dev/bin/gdk-pixbuf-query-loaders --update-cache
-     '';
+   configurePlatforms = [ "host" ];
