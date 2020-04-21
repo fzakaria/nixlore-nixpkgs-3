@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 21 Apr 2020 15:13:34 +0000
-Message-ID: <76653.rc412274012@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 15:14:48 +0000
+Message-ID: <76653.rc412274995@nixpkgs.nixlore.dev>
 In-Reply-To: <76653.patch.d30e2468e0c7@nixpkgs.nixlore.dev>
 References: <76653@nixpkgs.nixlore.dev> <76653.patch.d30e2468e0c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r412274012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r412274995
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
 > @@ -0,0 +1,81 @@
 > [...]
-> +depends: standard-library
 > +```
-> +- Create the file `~/.agda/defaults` and add any libraries you want to use by default.
 > +
-> +More information can be found [here](https://agda.readthedocs.io/en/v2.6.0.1/tools/package-system.html).
+> +## Writing Agda packages
+> +To write a nix derivation for an agda library, first check that the library has a `*.agda-lib` file.
 > +
-> +## Compiling Agda
-> +Agda modules can be compiled with the `--compile` flag. A version of `ghc` with `ieee` is made available to the Agda program via the `--with-compiler` flag. This can be overriden by a different version of `ghc` as follows:
+> +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
+> ++ The `buildInputsAgda` should be used for agda library dependencies.
+> ++ `everythingFile` can be used to specify the location of the `Everything.agda` file, defaulting to `./Everything.agda`. If this file does not exist then either it should be patched in or the buildPhase should be overriden (see below).
 
 ```suggestion
-Agda modules can be compiled with the `--compile` flag. A version of `ghc` with `ieee` is made available to the Agda program via the `--with-compiler` flag.
-This can be overridden by a different version of `ghc` as follows:
++ `everythingFile` can be used to specify the location of the `Everything.agda` file, defaulting to `./Everything.agda`. If this file does not exist then either it should be patched in or the `buildPhase` should be overridden (see below).
 ```
