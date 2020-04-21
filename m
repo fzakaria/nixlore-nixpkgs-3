@@ -1,41 +1,61 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl8812au: 5.2.20.2_28373.20190903 -> 5.6.4.2_35491.20200318
-Date: Tue, 21 Apr 2020 18:23:55 +0000
-Message-ID: <85705.patch.c9d17dad07e4@nixpkgs.nixlore.dev>
-In-Reply-To: <85705@nixpkgs.nixlore.dev>
-References: <85705@nixpkgs.nixlore.dev>
+Subject: Needed `/run/nginx` for nginx directory absent in 20.03
+Date: Tue, 21 Apr 2020 18:30:31 +0000
+Message-ID: <85706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85705/commits/c9d17dad07e4145cd116225a9dfe004214e27767
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85706
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl8812au/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
-index 99afd575eee6..cb93c635afe0 100644
---- a/pkgs/os-specific/linux/rtl8812au/default.nix
-+++ b/pkgs/os-specific/linux/rtl8812au/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "rtl8812au-${kernel.version}-${version}";
--  version = "5.2.20.2_28373.20190903";
-+  version = "5.6.4.2_35491.20200318";
- 
-   src = fetchFromGitHub {
--    owner = "zebulon2";
--    repo = "rtl8812au-driver-5.2.20";
--    rev = "30d47a0a3f43ccb19e8fd59fe93d74a955147bf2";
--    sha256 = "1fy0f8ihxd0i5kr8gmky8v8xl0ns6bhxfdn64c97c5irzdvg37sr";
-+    owner = "gordboy";
-+    repo = "rtl8812au-5.6.4.2";
-+    rev = "49e98ff9bfdbe2ddce843808713de383132002e0";
-+    sha256 = "0f4isqasm9rli5v6a7xpphyh509wdxs1zcfvgdsnyhnv8amhqxgs";
-   };
- 
-   nativeBuildInputs = [ bc nukeReferences ];
+After #56255, the pid file of Nginx was changed from `/var/spool/nginx/log/nginx.pid` to `/run/nginx/nginx.pid`, but while the `/var/spool/nginx` was kinda guaranteed to be there with the dir being the `stateDir` option, created through systemd-tmpfiles, this is not the case for `/run/nginx`, making the Nginx fail to start.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. enable nginx while not having a `/run/nginx` directory
+2. start nginx
+3. watch it fail
+
+**Expected behavior**
+
+Nginx should not fail to start for a valid NixOS configuration.
+
+**Screenshots**
+```
+nginx: [emerg] open() "/run/nginx/nginx.pid" failed (2: No such file or directory)
+nginx: configuration file /nix/store/<hash>-nginx.conf test failed
+```
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+@Izorkin @thoughtpolice @7c6f434c @fpletz @globin
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.106-hardened, NixOS, 20.03.1422.1e90c46c2d9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"home-manager-20.03, nixos-20.03.1422.1e90c46c2d9, nixpkgs-unstable-20.09pre221814.10100a97c89"`
+ - channels(minijackson): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - nginx
+# a list of nixos modules affected by the problem
+module:
+  - nginx
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85706
