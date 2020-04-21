@@ -1,27 +1,27 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 21 Apr 2020 21:43:50 +0000
-Message-ID: <76653.rc412512528@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc412276556@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc412276556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: init at 2.59c
+Date: Tue, 21 Apr 2020 21:44:37 +0000
+Message-ID: <76645.rc412512990@nixpkgs.nixlore.dev>
+In-Reply-To: <76645.rc412503586@nixpkgs.nixlore.dev>
+References: <76645@nixpkgs.nixlore.dev> <76645.rc412503586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r412512528
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76645#discussion_r412512990
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -0,0 +1,81 @@
+> diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
+> @@ -0,0 +1,138 @@
 > [...]
-> +## Writing Agda packages
-> +To write a nix derivation for an agda library, first check that the library has a `*.agda-lib` file.
-> +
-> +A derivation can then be written using `agda.mkDerivation`. This has similar arguments to `stdenv.mkDerivation` with the following exceptions:
-> ++ The `buildInputsAgda` should be used for agda library dependencies.
-> ++ `everythingFile` can be used to specify the location of the `Everything.agda` file, defaulting to `./Everything.agda`. If this file does not exist then either it should be patched in or the buildPhase should be overriden (see below).
-> ++ `libraryName` should be the name that appears in the `*.agda-lib` file, defaulting to `pname`.
-> ++ `libraryFile` should be the file name of the `*.agda-lib` file, defaulting to `${libraryName}.agda-lib`.
+> +      # proper AFL_CC and AFL_CXX so we don't pick up the wrong one out
+> +      # of $PATH.
+> +      # first though we need to replace the afl-clang-fast++ symlink with
+> +      # a real copy to prevent wrapProgram skipping the symlink and confusing
+> +      # nix's cc wrapper
+> +      rm $out/bin/afl-clang-fast++
+> +      cp $out/bin/afl-clang-fast $out/bin/afl-clang-fast++
+> +      for x in $out/bin/afl-clang-fast $out/bin/afl-clang-fast++; do
 
-I'll add to the end of the docs
+Oh that's cool.
