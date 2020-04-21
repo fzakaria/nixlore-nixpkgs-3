@@ -1,36 +1,31 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libfakeXinerama: fix dangling symlinks
-Date: Tue, 21 Apr 2020 20:47:02 +0000
-Message-ID: <85718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libfakeXinerama: fix dangling symlinks
+Date: Tue, 21 Apr 2020 20:47:03 +0000
+Message-ID: <85718.patch.a3842f39c03e@nixpkgs.nixlore.dev>
+In-Reply-To: <85718@nixpkgs.nixlore.dev>
+References: <85718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85718/commits/a3842f39c03e9c711a8dae6583b790ec65bfb591
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #85694
-
-###### Motivation for this change
-The invalid libraries were causing a bug in xpra. Also dangling symlinks are usually undesirable.
-
-###### Things done
-
-Add 1 symlink to complete the chain.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85718
-base-commit: c1a6e60335b599881a6aeb9cb10094495a0e0fe0
+ pkgs/tools/X11/xpra/libfakeXinerama.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/X11/xpra/libfakeXinerama.nix b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+index 712f47fb2c81..da5be29cae17 100644
+--- a/pkgs/tools/X11/xpra/libfakeXinerama.nix
++++ b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+@@ -20,6 +20,7 @@ stdenv.mkDerivation  rec {
+   installPhase = ''
+     mkdir -p $out/lib
+     cp libfakeXinerama.so.1.0 $out/lib
++    ln -s libfakeXinerama.so.1.0 $out/lib/libXinerama.so.1.0
+     ln -s libXinerama.so.1.0 $out/lib/libXinerama.so.1
+     ln -s libXinerama.so.1 $out/lib/libXinerama.so
+   '';
