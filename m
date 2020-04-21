@@ -1,37 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] Revert "perlPackages.XMLParser: 2.46 -> 2.44"
-Date: Tue, 21 Apr 2020 09:23:25 +0000
-Message-ID: <85664.patch.37be0ab53bc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python2Packages.cryptography: add missing ipaddress dependency
+Date: Tue, 21 Apr 2020 09:23:26 +0000
+Message-ID: <85664.patch.b3ef0f3ce7cd@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/37be0ab53bc10c78b657826a0f93c11e70f183e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/b3ef0f3ce7cdbd228401f4f8afc2c01e26171282
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ca04f87ff5c139452fc0981fad861c1f0b6db99d.
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cryptography/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2b277d332e16..1de5915a24f5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -21047,10 +21047,10 @@ let
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 8d655de97b89..22f647b216d5 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , fetchpatch
++, isPy27
++, ipaddress
+ , openssl
+ , cryptography_vectors
+ , darwin
+@@ -33,7 +35,8 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     packaging
+     six
+-  ] ++ stdenv.lib.optional (!isPyPy) cffi;
++  ] ++ stdenv.lib.optional (!isPyPy) cffi
++  ++ stdenv.lib.optionals isPy27 [ ipaddress ];
  
-   XMLParser = buildPerlPackage {
-     pname = "XML-Parser";
--    version = "2.44";
-+    version = "2.46";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.44.tar.gz;
--      sha256 = "05ij0g6bfn27iaggxf8nl5rhlwx6f6p6xmdav6rjcly3x5zd1s8s";
-+      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz;
-+      sha256 = "0pai3ik47q7rgnix9644c673fwydz52gqkxr9kxwq765j4j36cfk";
-     };
-     patches = [ ../development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch ];
-     postPatch = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+   checkInputs = [
+     cryptography_vectors
