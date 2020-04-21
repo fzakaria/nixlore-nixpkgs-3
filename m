@@ -1,30 +1,17 @@
-From: "B. Kelly" <bk@ancilla.ca>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] airsonic: switch to building from source code rather than installing binary
-Date: Tue, 21 Apr 2020 20:08:36 +0000
-Message-ID: <85714.patch.ff244197b95b@nixpkgs.nixlore.dev>
-In-Reply-To: <85714@nixpkgs.nixlore.dev>
-References: <85714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert grub update, grub 2.04 -> 2.02
+Date: Tue, 21 Apr 2020 20:12:20 +0000
+Message-ID: <85704.c617388862@nixpkgs.nixlore.dev>
+In-Reply-To: <85704@nixpkgs.nixlore.dev>
+References: <85704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85714/commits/ff244197b95b9c9b697cc9e87acc0d96e475ff09
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85704#issuecomment-617388862
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to apply patches to it at build time.
----
- pkgs/servers/misc/airsonic/default.nix  |   54 +-
- pkgs/servers/misc/airsonic/mavenix.lock | 8001 +++++++++++++++++++++++
- pkgs/servers/misc/airsonic/mavenix.nix  |  279 +
- 3 files changed, 8319 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/servers/misc/airsonic/mavenix.lock
- create mode 100644 pkgs/servers/misc/airsonic/mavenix.nix
+@Infinisil I intentionally reverted it only on 19.09 so that the update would remain on master and could be fixed later on.
 
-[nixlore: this patch is 326083 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/misc/airsonic/default.nix b/pkgs/servers/misc/airsonic/default.nix
-diff --git a/pkgs/servers/misc/airsonic/mavenix.lock b/pkgs/servers/misc/airsonic/mavenix.lock
-diff --git a/pkgs/servers/misc/airsonic/mavenix.nix b/pkgs/servers/misc/airsonic/mavenix.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ff244197b95b9c9b697cc9e87acc0d96e475ff09.patch
+Idea: this could be a little sillier than we thought. I've often had issues with my ESP being corrupted simply by rebooting too quickly (or too brutally :/ ) after a nixos-rebuild thanks to FAT's lack of journalling. Maybe it's actually a case of that?
