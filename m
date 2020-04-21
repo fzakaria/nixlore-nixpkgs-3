@@ -1,15 +1,15 @@
-From: "pukkamustard" <pukkamustard@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/guix: init at 1.0.0
-Date: Tue, 21 Apr 2020 05:01:41 +0000
-Message-ID: <56430.closed.1587445301@nixpkgs.nixlore.dev>
-In-Reply-To: <56430@nixpkgs.nixlore.dev>
-References: <56430@nixpkgs.nixlore.dev>
+Subject: Re: NixOS image missing from GNOME Boxes
+Date: Tue, 21 Apr 2020 20:20:18 +0000
+Message-ID: <56427.c617393072@nixpkgs.nixlore.dev>
+In-Reply-To: <56427@nixpkgs.nixlore.dev>
+References: <56427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/56430
-X-GitHub-Login: pukkamustard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/56427#issuecomment-617393072
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We now have nixos in osinfo-db https://gitlab.com/libosinfo/osinfo-db/-/commit/ab0ae67cf3df4ff6abd7ced9b482902bf04071eb
