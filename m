@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: add ps to closure
-Date: Tue, 21 Apr 2020 21:30:37 +0000
-Message-ID: <85719.r397690696@nixpkgs.nixlore.dev>
-In-Reply-To: <85719@nixpkgs.nixlore.dev>
-References: <85719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert grub update, grub 2.04 -> 2.02
+Date: Tue, 21 Apr 2020 21:35:15 +0000
+Message-ID: <85704.c617426813@nixpkgs.nixlore.dev>
+In-Reply-To: <85704@nixpkgs.nixlore.dev>
+References: <85704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85719#pullrequestreview-397690696
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85704#issuecomment-617426813
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I believe @disassembler and I addressed in the go/no-go meeting that we can't do a revert because it will be indefinite.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+@worldofpeace why can't we stick to 2.02 indefinitely? (or until the bug is resolved upstream)
