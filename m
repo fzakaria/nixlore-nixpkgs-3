@@ -1,55 +1,47 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 0.4.19 -> 0.5.0
-Date: Tue, 21 Apr 2020 01:25:56 +0000
-Message-ID: <85648.patch.fd580728d9e1@nixpkgs.nixlore.dev>
-In-Reply-To: <85648@nixpkgs.nixlore.dev>
-References: <85648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.Euterpea: fix build, unbreak
+Date: Tue, 21 Apr 2020 01:33:14 +0000
+Message-ID: <85611.r396928329@nixpkgs.nixlore.dev>
+In-Reply-To: <85611@nixpkgs.nixlore.dev>
+References: <85611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85648/commits/fd580728d9e1bb51a56b15f85423c9622d0b04e8
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85611#pullrequestreview-396928329
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-expand/default.nix        | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index 73dcb96201ed..8274c50f582d 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -1,25 +1,21 @@
--{ stdenv, rustPlatform, fetchFromGitHub, llvmPackages, darwin }:
-+{ lib, rustPlatform, fetchFromGitHub }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "0.4.19";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "15izqd6nbpxjjymdmcpzjmaiygs1vdrpg9cw1nzmrkb8fc4h5ch5";
-+    sha256 = "1zpnhigsa0cyr3lj0h7z2xhi01zjrnakvvrgmqz4lyf5gabh9vcg";
-   };
- 
--  cargoSha256 = "0sbpymxhhwxg13w9821b17nda6p3ycqr81i7bj4fxil0n3sb910h";
-+  cargoSha256 = "1rdh1b240gcjbk3wc384x459lbp8dy9a9mgrampqjk1n115zgbzp";
- 
--  buildInputs = [ llvmPackages.libclang ]
--    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
--
--  LIBCLANG_PATH = "${llvmPackages.libclang}/lib";
--
--  meta = with stdenv.lib; {
--    description = "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
-+  meta = with lib; {
-+    description =
-+      "A utility and Cargo subcommand designed to let people expand macros in their Rust source code";
-     homepage = "https://github.com/dtolnay/cargo-expand";
-     license = with licenses; [ mit asl20 ];
-     platforms = platforms.all;
+I think the sha256 in the patch file needs to be changed.  Maybe instead of using the `https://github.com/Euterpea/Euterpea2/pull/38.patch` URL, you could just link directly to the commit in question.  That way you know it won't change out from under you if the PR gets updated.
+
+Here's what I got when trying to build this:
+```console
+$ nix-build -A haskellPackages.Euterpea --arg config '{allowBroken=true;}'
+these derivations will be built:
+  /nix/store/snbkn69rr9zn828qqagwzfcgfqik79d7-38.patch.drv
+  /nix/store/557mnw27p2hy1950ixmnl962n3jy3by0-Euterpea-2.0.7.drv
+these paths will be fetched (6.51 MiB download, 47.70 MiB unpacked):
+  /nix/store/0v90nid073gfp3fikw9q82a38a2p0kx6-Stream-0.4.7.2-doc
+  /nix/store/17s7csrjl1xrs8vbvdzrpabv5g149b4d-lazysmallcheck-0.6-doc
+  /nix/store/19gfzmrbb1nncqd7fpij14kli485icm8-Stream-0.4.7.2
+...
+building '/nix/store/snbkn69rr9zn828qqagwzfcgfqik79d7-38.patch.drv'...
+
+trying https://github.com/Euterpea/Euterpea2/pull/38.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   143  100   143    0     0    361      0 --:--:-- --:--:-- --:--:--   361
+100  1001    0  1001    0     0   1101      0 --:--:-- --:--:-- --:--:--  977k
+hash mismatch in fixed-output derivation '/nix/store/zvf8fqhwrkd2lbwv9fysf4imdpqjhpfb-38.patch':
+  wanted: sha256:06dh0rhqd9smc65r3lgxm6mbqrdg8sbqwyhc41mpr0csvn7kzgry
+  got:    sha256:0g594ks4c1ls5xn0ywzj05dd897zwij1lnq6mijqfwh6bfwwh9da
+cannot build derivation '/nix/store/557mnw27p2hy1950ixmnl962n3jy3by0-Euterpea-2.0.7.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/557mnw27p2hy1950ixmnl962n3jy3by0-Euterpea-2.0.7.drv' failed
+```
+Also, If I were to make one more comment, it would be that your version ranges in the patch you've linked to are probably too strict.
+
+You'd probably be fine with `HCodecs >= 0.5.1 && <= 0.6` and `bytestring>=0.10.4.0 && <= 0.11`.
+
+Removing the upper bounds would probably be fine as well.
