@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] journald service: Increase default rate limit 1000 -> 10000.
-Date: Tue, 21 Apr 2020 19:06:49 +0000
-Message-ID: <85692.merged.1587496009@nixpkgs.nixlore.dev>
-In-Reply-To: <85692@nixpkgs.nixlore.dev>
-References: <85692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert grub update, grub 2.04 -> 2.02
+Date: Tue, 21 Apr 2020 19:10:27 +0000
+Message-ID: <85704.c617357923@nixpkgs.nixlore.dev>
+In-Reply-To: <85704@nixpkgs.nixlore.dev>
+References: <85704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85692
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85704#issuecomment-617357923
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91e3358f6262b461d8db4b43c4799034f1183f20.
+@Infinisil I meant the issue from last time is a revert was done, but during the period of the revert no proactive action was taken. Part of that is, as you said, it's hardware specific.
+
+Someone GRUB knowledgeable needs to somehow forward a bug to them https://www.gnu.org/software/grub/manual/grub/html_node/Reporting-bugs.html https://savannah.gnu.org/bugs/?group=grub. Which is hard when it seems to be so specific.
