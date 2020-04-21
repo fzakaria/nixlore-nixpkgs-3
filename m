@@ -1,16 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.pylatexenc: 2.1 -> 2.2
-Date: Tue, 21 Apr 2020 12:55:11 +0000
-Message-ID: <85676.c617161182@nixpkgs.nixlore.dev>
-In-Reply-To: <85676@nixpkgs.nixlore.dev>
-References: <85676@nixpkgs.nixlore.dev>
+Subject: Re: waybar not showing bar
+Date: Tue, 21 Apr 2020 12:56:30 +0000
+Message-ID: <85668.c617161895@nixpkgs.nixlore.dev>
+In-Reply-To: <85668@nixpkgs.nixlore.dev>
+References: <85668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85676#issuecomment-617161182
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85668#issuecomment-617161895
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.pylatexenc python37Packages.pylatexenc python38Packages.pylatexenc
-downstream packages like ``python3Packages.qiskit-terra`` currently fail due to #83888 merge causing scipy failures (see https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-617154731), so ``nixpkgs-review pr 85676`` doesn't run cleanly.
+Is this a duplicate of #85555 ?
+
+I haven't done an extensive search, it's just that the symptoms are quite similar, and the timing of reporting is quite close ^^
