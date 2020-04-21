@@ -1,10 +1,12 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x42-plugins: 20200114 -> 20200411
-Date: Tue, 21 Apr 2020 16:23:29 +0000
-Message-ID: <85691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x42-plugins: 20200114 -> 20200411
+Date: Tue, 21 Apr 2020 16:23:30 +0000
+Message-ID: <85691.patch.b3d4716a87a9@nixpkgs.nixlore.dev>
+In-Reply-To: <85691@nixpkgs.nixlore.dev>
+References: <85691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85691/commits/b3d4716a87a9a6d69274b8f30e64da6329b827b0
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 The patchShebangs need to stay. Upstream changed them to /usr/bin/env,
 but I forgot that doesn't exist at build time.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85691
-base-commit: a85868fee95ecee6cc36a704f566c65ea13c4098
+ pkgs/applications/audio/x42-plugins/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index 8ec53b0c66ad..20f87725f991 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
+@@ -3,12 +3,12 @@
+ , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20200114";
++  version = "20200411";
+   pname = "x42-plugins";
+ 
+   src = fetchurl {
+     url = "https://gareus.org/misc/x42-plugins/${pname}-${version}.tar.xz";
+-    sha256 = "02f8wnsl9wg7pgf4sshr0hdjfjkwln870ffgjmb01nqk37v7hiyn";
++    sha256 = "0y6778l2zc80kvp31mqw3vkcyi7g613jxn3g3lxqfa31i617gh6j";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     patchShebangs ./stepseq.lv2/gridgen.sh
+-    patchShebangs ./matrixmixer.lv2/genttl.sh #TODO: remove at next update, see https://github.com/x42/matrixmixer.lv2/issues/2
+-    patchShebangs ./matrixmixer.lv2/genhead.sh #TODO: remove at next update, see https://github.com/x42/matrixmixer.lv2/issues/2
++    patchShebangs ./matrixmixer.lv2/genttl.sh
++    patchShebangs ./matrixmixer.lv2/genhead.sh
+     sed -i 's|/usr/include/zita-convolver.h|${zita-convolver}/include/zita-convolver.h|g' ./convoLV2/Makefile
+   '';
+ 
