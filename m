@@ -1,27 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
-Date: Tue, 21 Apr 2020 08:48:16 +0000
-Message-ID: <85604.rc411996112@nixpkgs.nixlore.dev>
-In-Reply-To: <85604.rc411914550@nixpkgs.nixlore.dev>
-References: <85604@nixpkgs.nixlore.dev> <85604.rc411914550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playonlinux: fix build
+Date: Tue, 21 Apr 2020 08:51:45 +0000
+Message-ID: <85661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#discussion_r411996112
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85661
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -0,0 +1,194 @@
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +
-> +    environment.systemPackages = [
-> +      pkgs.podman # Docker compat
-> +      pkgs.runc # Default container runtime
-> +      pkgs.crun # Default container runtime (cgroups v2)
-> +      pkgs.conmon # Container runtime monitor
-> +      pkgs.skopeo # Interact with container registry
+###### Motivation for this change
 
-I think it's just a remnant from my personal module. We can remove Skopeo as podman also knows how to interact with registries.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85661
+base-commit: 22a3bf9fb9edad917fb6cd1066d58b5e426ee975
