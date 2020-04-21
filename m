@@ -1,25 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rss2email: move from /var to /var/lib
-Date: Tue, 21 Apr 2020 22:00:04 +0000
-Message-ID: <85317.rc412521141@nixpkgs.nixlore.dev>
-In-Reply-To: <85317.rc409305793@nixpkgs.nixlore.dev>
-References: <85317@nixpkgs.nixlore.dev> <85317.rc409305793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
+Date: Tue, 21 Apr 2020 22:01:13 +0000
+Message-ID: <85488.c617436614@nixpkgs.nixlore.dev>
+In-Reply-To: <85488@nixpkgs.nixlore.dev>
+References: <85488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85317#discussion_r412521141
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-617436614
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -108,15 +110,16 @@ in {
->      in
->      {
->        preStart = ''
-> -        cp ${conf} /var/rss2email/conf.cfg
-> -        if [ ! -f /var/rss2email/db.json ]; then
-> -          echo '{"version":2,"feeds":[]}' > /var/rss2email/db.json
-> +        cp -f ${conf} /var/lib/rss2email/conf.cfg
-
-Can we open an issue upstream. to raise awareness on that?
+Oh, did we need to merge dmd together?
