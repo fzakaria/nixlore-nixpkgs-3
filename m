@@ -1,79 +1,32 @@
-From: "B. Kelly" <bk@ancilla.ca>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/borgbackup: add minAge option and backup rate limiting based on it
-Date: Tue, 21 Apr 2020 17:01:44 +0000
-Message-ID: <85696.patch.9fa1d8866dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <85696@nixpkgs.nixlore.dev>
-References: <85696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] timg: init at 2020-04-09, tiv: init at 2020-04-09
+Date: Tue, 21 Apr 2020 17:03:41 +0000
+Message-ID: <85697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85696/commits/9fa1d8866dc8ef1759f07a9f7a5bce37015f82e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85697
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/borgbackup.nix | 36 +++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+###### Motivation for this change
+These are simple image viewers for the tty, similar to `catimg` but with different feature sets -- `timg` has better scaling options, and `tiv` uses 8x4 block drawing characters to achieve higher resolution.
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index be661b201f0d..d32b1ddcccc6 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -32,7 +32,7 @@ let
- 
-     archiveName="${cfg.archiveBaseName}-$(date ${cfg.dateFormat})"
-     archiveSuffix="${optionalString cfg.appendFailedSuffix ".failed"}"
--    ${cfg.preHook}
-+
-   '' + optionalString cfg.doInit ''
-     # Run borg init if the repo doesn't exist yet
-     if ! borg list $extraArgs > /dev/null; then
-@@ -42,6 +42,24 @@ let
-       ${cfg.postInit}
-     fi
-   '' + ''
-+    # Check if the backup is old enough.
-+    now=$(date +%s)
-+    last_backup_time="$(
-+      borg list $extraArgs -P ${cfg.archiveBaseName}- --last 1 --json \
-+        | ${pkgs.jq}/bin/jq -r ".archives[0].start" \
-+        | date -f - +%s)"
-+    last_backup_time=''${last_backup_time:-0}
-+    last_backup_age=$(( now - last_backup_time ))
-+    if (( last_backup_age <= ${toString cfg.minAge} )); then
-+      echo "Backup ${cfg.archiveBaseName} is more recent (''${last_backup_age}s)" \
-+        " than configured minimum age ${toString cfg.minAge}s."
-+      exit 0
-+    fi
-+
-+    ${cfg.preHook}
-+
-+    # Create the new backup.
-+    echo "Creating new backup $archiveName"
-     borg create $extraArgs \
-       --compression ${cfg.compression} \
-       --exclude-from ${mkExcludeFile cfg} \
-@@ -292,6 +310,22 @@ in {
-             '';
-           };
- 
-+          minAge = mkOption {
-+            type = types.int;
-+            default = 0;
-+            description = ''
-+              How old the backup should be before another one is created, in
-+              seconds. If the backup script runs but the most recent backup
-+              isn't at least this old, it will exit without calling "borg create".
-+              This is useful for backing up things that are only intermittently
-+              available, like laptops or removable storage; you want to check
-+              comparatively frequently to see if they're available (using
-+              <literal>startAt</literal>), but don't want to back them up every
-+              single time you check.
-+            '';
-+            example = literalExample "60 * 60 * 23";
-+          };
-+
-           user = mkOption {
-             type = types.str;
-             description = ''
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85697
+base-commit: ed5a07c0ef18921ede46813ea15dea98ece6f718
