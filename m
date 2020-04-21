@@ -1,36 +1,55 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gsm: 1.0.18 -> 1.0.19
-Date: Tue, 21 Apr 2020 09:22:38 +0000
-Message-ID: <85664.patch.88f46e7e7228@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] retroarch: add wayland dependency and fix cross
+Date: Tue, 21 Apr 2020 09:22:39 +0000
+Message-ID: <85664.patch.7d278d7e33df@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/88f46e7e7228e6057a20d400cbb5edba9a3322e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/7d278d7e33dfe8f9f8dbe690648b06916e2f55a4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Need custom pkg-config setting
+- add wayland & libxkbcommon
 ---
- pkgs/development/libraries/gsm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/emulators/retroarch/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gsm/default.nix b/pkgs/development/libraries/gsm/default.nix
-index 1405d4782ad3..e24fca00a70b 100644
---- a/pkgs/development/libraries/gsm/default.nix
-+++ b/pkgs/development/libraries/gsm/default.nix
-@@ -9,11 +9,11 @@ in
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+index 02d098654321..812b9eabc5a4 100644
+--- a/pkgs/misc/emulators/retroarch/default.nix
++++ b/pkgs/misc/emulators/retroarch/default.nix
+@@ -15,6 +15,8 @@
+ , enableNvidiaCgToolkit ? false, nvidia_cg_toolkit ? null
+ , withVulkan ? stdenv.isLinux, vulkan-loader ? null
+ , fetchurl
++, wayland
++, libxkbcommon
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "gsm";
--  version = "1.0.18";
-+  version = "1.0.19";
- 
-   src = fetchurl {
-     url = "http://www.quut.com/gsm/${pname}-${version}.tar.gz";
--    sha256 = "041amvpz8cvxykl3pwqldrzxligmmzcg8ncdnxbg32rlqf3q1xh4";
-+    sha256 = "1xkha9ss5g5qnfaybi8il0mcvp8knwg9plgh8404vh58d0pna0s9";
+ with stdenv.lib;
+@@ -30,7 +32,7 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
    };
  
-   patchPhase = ''
+-  nativeBuildInputs = [ pkgconfig ]
++  nativeBuildInputs = [ pkgconfig wayland ]
+                       ++ optional withVulkan makeWrapper;
+ 
+   buildInputs = [ ffmpeg freetype libxml2 libGLU libGL python3 SDL2 which ]
+@@ -38,7 +40,11 @@ stdenv.mkDerivation rec {
+                 ++ optional withVulkan vulkan-loader
+                 ++ optionals stdenv.isDarwin [ libobjc AppKit Foundation ]
+                 ++ optionals stdenv.isLinux [ alsaLib libdrm libpulseaudio libv4l libX11
+-                                              libXdmcp libXext libXxf86vm mesa udev ];
++                                              libXdmcp libXext libXxf86vm mesa udev
++                                              wayland libxkbcommon ];
++
++  # we use prefix-less pkg-config
++  PKG_CONF_PATH = "pkg-config";
+ 
+   enableParallelBuilding = true;
+ 
