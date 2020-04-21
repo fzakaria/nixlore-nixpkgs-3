@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.8.17 -> 1.8.18
-Date: Tue, 21 Apr 2020 09:23:12 +0000
-Message-ID: <85379.c617062494@nixpkgs.nixlore.dev>
-In-Reply-To: <85379@nixpkgs.nixlore.dev>
-References: <85379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages: Refactor `lib` and expression for related packages
+Date: Tue, 21 Apr 2020 11:10:33 +0000
+Message-ID: <85324.c617112320@nixpkgs.nixlore.dev>
+In-Reply-To: <85324@nixpkgs.nixlore.dev>
+References: <85324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85379#issuecomment-617062494
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85324#issuecomment-617112320
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh My tool does not set a timeout, but it is pass one. Depends on what @ryantm does.
+@GrahamcOfBorg build elmPackages
