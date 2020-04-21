@@ -1,25 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.webify: fix build
-Date: Tue, 21 Apr 2020 08:59:01 +0000
-Message-ID: <85662.rc412004454@nixpkgs.nixlore.dev>
-In-Reply-To: <85662.patch.b60bbcf3797c@nixpkgs.nixlore.dev>
-References: <85662@nixpkgs.nixlore.dev> <85662.patch.b60bbcf3797c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
+Date: Tue, 21 Apr 2020 09:04:41 +0000
+Message-ID: <85604.rc412008584@nixpkgs.nixlore.dev>
+In-Reply-To: <85604.rc411915511@nixpkgs.nixlore.dev>
+References: <85604@nixpkgs.nixlore.dev> <85604.rc411915511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85662#discussion_r412004454
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#discussion_r412008584
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1508,4 +1508,9 @@ self: super: {
->    # Test suite requires running a database server. Testing is done upstream.
->    hasql-pool = dontCheck super.hasql-pool;
->  
-> +  webify = appendPatch super.webify (pkgs.fetchpatch {
-> +    url = "https://github.com/ananthakumaran/webify/pull/27/commits/6d653e7bdc1ffda75ead46851b5db45e87cb2aa0.patch";
-> +    sha256 = "sha256:0xbfhzhzg94b4r5qy5dg1c40liswwpqarrc2chcwgfbfnrmwkfc2";
-> +  });
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +      pkgs.crun # Default container runtime (cgroups v2)
+> +      pkgs.conmon # Container runtime monitor
+> +      pkgs.skopeo # Interact with container registry
+> +      pkgs.slirp4netns # User-mode networking for unprivileged namespaces
+> +      pkgs.fuse-overlayfs # CoW for images, much faster than default vfs
+> +      pkgs.utillinux # nsenter
+> +      pkgs.iptables
+> +    ]
 
-Please add a comment here for why this patch is needed, and when you expect we can remove the patch.
+I did not have to add it, but it's a good idea.
