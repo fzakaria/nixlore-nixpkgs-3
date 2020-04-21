@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambootracker: init at 0.4.3
-Date: Tue, 21 Apr 2020 20:41:32 +0000
-Message-ID: <81840.c617403113@nixpkgs.nixlore.dev>
-In-Reply-To: <81840@nixpkgs.nixlore.dev>
-References: <81840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.16 -> 0.7.17
+Date: Tue, 21 Apr 2020 22:36:41 +0000
+Message-ID: <81731.c617448894@nixpkgs.nixlore.dev>
+In-Reply-To: <81731@nixpkgs.nixlore.dev>
+References: <81731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81840#issuecomment-617403113
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81731#issuecomment-617448894
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to new v0.4.1 release.
-
-We added a workaround for the missing installation of i18n files on our side (it's caused by nixpkgs' qtbase version, QTBUG-77398), so I removed that part of the postInstall phase.
+Guess we can merge it since it looks like only geary failed and that is fixed now. We can deal with the unlikely potential failures individually.
