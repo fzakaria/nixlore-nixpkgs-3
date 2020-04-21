@@ -1,27 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] BLAS/LAPACK fix fallout from #83888
-Date: Tue, 21 Apr 2020 08:33:30 +0000
-Message-ID: <85636.rc411985008@nixpkgs.nixlore.dev>
-In-Reply-To: <85636.rc411774054@nixpkgs.nixlore.dev>
-References: <85636@nixpkgs.nixlore.dev> <85636.rc411774054@nixpkgs.nixlore.dev>
+Subject: Re: flutter-dev: Crashes when building web app (ro filesystem)
+Date: Tue, 21 Apr 2020 08:39:40 +0000
+Message-ID: <85574.c617040024@nixpkgs.nixlore.dev>
+In-Reply-To: <85574@nixpkgs.nixlore.dev>
+References: <85574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#discussion_r411985008
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85574#issuecomment-617040024
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/overlays.xml b/doc/using/overlays.xml
-> @@ -137,4 +137,80 @@ self: super:
-> [...]
-> +     <para>
-> +       This overlay uses Intel’s MKL library for both BLAS and LAPACK
-> +       interfaces. Note that the same can be accomplished at runtime
-> +       using <literal>LD_PRELOAD</literal> of libblas.so.3 and
-> +       liblapack.so.3.
-> +     </para>
-> +   </section>
-> + </section>
+> So, I won't be able to deliver a patch anytime soon, is it ok to you ?
 
-Can we add a paragraph and an example for howto select LP64/ILP64 with the new version. Consider the following situation: someone is writing a new derivation which needs a specific API (eg. ILP64, thanks btw for chaning the name) and uses the new attributes (blas, lapack) as inputs. What needs to be done to ensure this? I guess that `assert (blas.is64bit) ...` is only a safeguard, not the selector?
+@babariviere yeah sure - I am not in a hurry with this. Most important is that you are aware of this issue ;-)
+
+> By the way, thank you for the log. It was really helpful !
+
+:-)
