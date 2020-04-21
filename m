@@ -1,39 +1,52 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] journald service: Increase default rate limit 1000 -> 10000.
-Date: Tue, 21 Apr 2020 16:31:41 +0000
-Message-ID: <85692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] journald service: Increase default rate limit 1000 -> 10000.
+Date: Tue, 21 Apr 2020 16:31:42 +0000
+Message-ID: <85692.patch.d16d34732cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <85692@nixpkgs.nixlore.dev>
+References: <85692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85692/commits/d16d34732cf132c0ed53f604f323725b7f806bfd
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Follows the upstream change of this default:
 
 https://github.com/systemd/systemd/pull/8660
-
-I also personally think it is a better default; in fact I had changed it for my systems the same way before I noticed that upstream made this change already in 2018 and NixOS was not updated.
-
-Feels like it'd be cool to have something that notifies us of upstream changed defaults that we have copied into Nix configuration.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85692
-base-commit: a85868fee95ecee6cc36a704f566c65ea13c4098
+ nixos/doc/manual/release-notes/rl-2009.xml | 6 ++++++
+ nixos/modules/system/boot/systemd.nix      | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 0f22f4331f4d..21da575cad30 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -267,6 +267,12 @@ environment.systemPackages = [
+   <title>Other Notable Changes</title>
+ 
+   <itemizedlist>
++   <listitem>
++    <para>
++     <option>services.journald.rateLimitBurst</option> was updated from
++     <literal>1000</literal> to <literal>10000</literal> to follow the new
++     upstream systemd default.
++    </para>
+    <listitem>
+     <para>
+      The <package>notmuch</package> package move its emacs-related binaries and
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 518d875841bd..f955746f78a0 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -597,7 +597,7 @@ in
+     };
+ 
+     services.journald.rateLimitBurst = mkOption {
+-      default = 1000;
++      default = 10000;
+       type = types.int;
+       description = ''
+         Configures the rate limiting burst limit (number of messages per
