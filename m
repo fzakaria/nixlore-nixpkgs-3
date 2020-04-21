@@ -1,10 +1,12 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aflplusplus: init at 2.64c
-Date: Tue, 21 Apr 2020 21:06:38 +0000
-Message-ID: <85720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aflplusplus: init at 2.64c
+Date: Tue, 21 Apr 2020 21:06:39 +0000
+Message-ID: <85720.patch.05fb67e4563d@nixpkgs.nixlore.dev>
+In-Reply-To: <85720@nixpkgs.nixlore.dev>
+References: <85720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85720/commits/05fb67e4563da20d377ebd62d6e74ff1beb8c1eb
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +18,87 @@ included in the nixpkgs repository. Currently, only source fuzzing mode
 is supported, as I'm not too interested in supporting the qemu fuzzing
 mode.
 
-AFL or AFLplusplus wraps the compiler (clang or gcc) and adds instrumentation to aid fuzzing. It also includes a set of tools to help with corpus creation and management, and the actual fuzzing application.
-
-**Note: you need to install clang_9 to use the aflplusplus compiler and python3 for some of the included tools**
-
-###### Motivation for this change
-
-I like using AFL for fuzzing, and AFLplusplus has a lot of improvements over AFL.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@thoughtpolice and @risicle are listed as maintainers for AFL, maybe they're interested in this too (either for maintaining or as a user).
-
+If anyone wants to take a stab at it, make sure to make a separate
+derivation for the qemu build and, ideally, make it so that the qemu
+mode/build can be disabled. This prevents issues where aflplusplus
+can't be used anymore even if you don't use the qemu mode.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85720
-base-commit: c1a6e60335b599881a6aeb9cb10094495a0e0fe0
+ pkgs/tools/security/aflplusplus/default.nix | 52 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  5 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/tools/security/aflplusplus/default.nix
+
+diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
+new file mode 100644
+index 000000000000..6199eaa073da
+--- /dev/null
++++ b/pkgs/tools/security/aflplusplus/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, stdenvNoCC, fetchFromGitHub, makeWrapper, fetchgit
++, clang_9, llvm_9, gcc9, which, gmp, python3
++}:
++
++let
++  aflplusplus = stdenvNoCC.mkDerivation rec {
++    pname = "aflplusplus";
++    version = "2.64c";
++
++    src = fetchFromGitHub {
++      owner = "vanhauser-thc";
++      repo = pname;
++      rev = "${version}";
++      sha256 = "0n618pk6nlmkcbv1qm05fny4mnhcprrw0ppmra1phvk1y22iildj";
++    };
++
++    enableParallelBuilding = true;
++
++    nativeBuildInputs = [ makeWrapper which clang_9 gcc9 ];
++    # python3 is not fully required, but used for the plugin/custom mutator system.
++    buildInputs = [ llvm_9 gmp python3 ];
++
++    makeFlags = [ "PREFIX=$(out)" ];
++    # Only build the source-code fuzzers here for now.
++    buildPhase = ''
++      make source-only $makeFlags -j$NIX_BUILD_CORES
++    '';
++
++    checkPhase = ''
++      make tests
++    '';
++
++    postInstall = ''
++      # Patch shebangs before wrapping
++      patchShebangs $out/bin
++    '';
++
++    meta = {
++      description = "Powerful fuzzer via genetic algorithms and instrumentation";
++      longDescription = ''
++        AFL++ is a fork of AFL with community patches and improved performance.
++        AFL(++) is a fuzzer that can help find bugs in source code written in C or C++.
++        It implements guided fuzzing that helps finding testcases for bugs quickly.
++      '';
++      homepage    = "https://github.com/vanhauser-thc/AFLplusplus";
++      license     = stdenv.lib.licenses.asl20;
++      platforms   = ["x86_64-linux" "i686-linux"];
++      maintainers = with stdenv.lib.maintainers; [ Mindavi ];
++    };
++  };
++in aflplusplus
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e45856b05d7..0bf243f1f961 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -573,6 +573,11 @@ in
+     stdenv = clangStdenv;
+   };
+ 
++  aflplusplus = callPackage ../tools/security/aflplusplus {
++    stdenv = clangStdenv;
++  };
++
++
+   libdislocator = callPackage ../tools/security/afl/libdislocator.nix { };
+ 
+   afpfs-ng = callPackage ../tools/filesystems/afpfs-ng { };
