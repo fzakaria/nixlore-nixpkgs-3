@@ -1,39 +1,34 @@
 From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] linux: 5.6.5 -> 5.6.6
-Date: Tue, 21 Apr 2020 20:14:12 +0000
-Message-ID: <85715.patch.c9cf25bc6174@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] linux/hardened-patches/5.4.33: remove
+Date: Tue, 21 Apr 2020 20:14:13 +0000
+Message-ID: <85715.patch.15807c58ad58@nixpkgs.nixlore.dev>
 In-Reply-To: <85715@nixpkgs.nixlore.dev>
 References: <85715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85715/commits/c9cf25bc617492b7b3907768d80bda32d7f5d917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85715/commits/15807c58ad585202c028d791d8c4d166bbf79be7
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-5.6.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened-patches.json | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.6.nix b/pkgs/os-specific/linux/kernel/linux-5.6.nix
-index d3334293dc19..4ed77c983011 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.6.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.6.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.6.5";
-+  version = "5.6.6";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1rjjkcmzsj9azggh960qnk2x44ns475b8nbd4nxazrz1rgdx76zp";
-+    sha256 = "1m3blvkma08v5y11jh0vhf4sr7jbcylkh15bssb5dgp40p8cx134";
-   };
- } // (args.argsOverride or {}))
+diff --git a/pkgs/os-specific/linux/kernel/hardened-patches.json b/pkgs/os-specific/linux/kernel/hardened-patches.json
+index 97fbbb405e3e..e630469c9990 100644
+--- a/pkgs/os-specific/linux/kernel/hardened-patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened-patches.json
+@@ -9,11 +9,6 @@
+         "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.19.116.a/linux-hardened-4.19.116.a.patch",
+         "version_suffix": "a"
+     },
+-    "5.4.33": {
+-        "sha256": "1hjfvhyvz5kyvx25809brhsvfv9mjv9q1mw6ydb71gfwhw6q8d8b",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.33.a/linux-hardened-5.4.33.a.patch",
+-        "version_suffix": "a"
+-    },
+     "5.5.18": {
+         "sha256": "0v7vla784sf1fk6d8qa5x8hkyhjb1jkw4lxxcgvvlqbmxl8md8ld",
+         "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.5.18.a/linux-hardened-5.5.18.a.patch",
