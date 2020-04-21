@@ -1,43 +1,46 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: 1.10.0 -> 2.0.0
-Date: Tue, 21 Apr 2020 17:21:12 +0000
-Message-ID: <85700.patch.f06e1651f3cb@nixpkgs.nixlore.dev>
-In-Reply-To: <85700@nixpkgs.nixlore.dev>
-References: <85700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Tue, 21 Apr 2020 17:22:26 +0000
+Message-ID: <85690.c617300084@nixpkgs.nixlore.dev>
+In-Reply-To: <85690@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85700/commits/f06e1651f3cb6abe89f8ef8efd8ef7065ec162d1
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#issuecomment-617300084
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/latex-lsp/texlab/releases/tag/v2.0.0
----
- pkgs/development/tools/misc/texlab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The 32-bit derivation can be tested with this:
+```nix
+{ pkgs ? import ./nixpkgs {}, is32bit ? false }:
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index 1edc86017ba6..5cc67cb5e176 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "1.10.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "12zfcvbihirh38xxzc8fbx293m4vsrhq6kh0qnhnhlrx75m09l9i";
-+    sha256 = "0y8cv8y92a4nqwrvqk2cxgs6nspqjk8jm4spr8rgkwlpfbrg74xn";
-   };
- 
--  cargoSha256 = "08fi0c4s0d1p2rqxvj1y82zg6xl3n0ikgyhgrjwh6xay8f0121f0";
-+  cargoSha256 = "1qi1c4v5d5a4xcf1bjbdicrv35w6chl5swlm96c1h3pr9s09lqy7";
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
+with pkgs.lib;
+let
+  deps = pkgs: {
+    inherit (pkgs)
+      obs-studio
+      obs-v4l2sink;
+  };
+  depsAttrset = if is32bit
+    then deps pkgs.pkgsi686Linux.pkgs
+    else deps pkgs;
+in pkgs.stdenv.mkDerivation {
+  name = "env";
+  buildInputs = attrValues depsAttrset;
+  shellHook = ''
+    echo "obs-studio: ${depsAttrset.obs-studio.outPath}"
+    echo "obs-v4l2sink: ${depsAttrset.obs-v4l2sink.outPath}"
+    ln -sfT \
+      ${depsAttrset.obs-v4l2sink}/share/obs/obs-plugins/v4l2sink \
+      ~/.config/obs-studio/plugins/v4l2sink
+  '';
+  unpackPhase = ":";
+  installPhase = "touch $out";
+}
+```
+
+```
+$ nix-shell --arg is32bit true
+```
