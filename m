@@ -1,42 +1,18 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] systemd: 245 -> 245.3
-Date: Tue, 21 Apr 2020 09:24:11 +0000
-Message-ID: <85664.patch.b0b7f673dcf2@nixpkgs.nixlore.dev>
-In-Reply-To: <85664@nixpkgs.nixlore.dev>
-References: <85664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/virtualisation.podman: Init module
+Date: Tue, 21 Apr 2020 09:27:51 +0000
+Message-ID: <85604.c617064935@nixpkgs.nixlore.dev>
+In-Reply-To: <85604@nixpkgs.nixlore.dev>
+References: <85604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/b0b7f673dcf2098779ca4369496add67626a5ecc
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85604#issuecomment-617064935
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 6e427cfc6a0b..72c27a1f9f6e 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -31,7 +31,7 @@ let gnupg-minimal = gnupg.override {
-   bzip2 = null;
- };
- in stdenv.mkDerivation {
--  version = "245";
-+  version = "245.3";
-   pname = "systemd";
- 
-   # When updating, use https://github.com/systemd/systemd-stable tree, not the development one!
-@@ -39,8 +39,8 @@ in stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd-stable";
--    rev = "ea500ac513cf51bcb79a5666f1519499d029428f";
--    sha256 = "10jjj3maqhi6qschw9c45phjg9azpp84wlfackcqc20vj5dqm5sq";
-+    rev = "0f5047b7d393cfba37f91e25cae559a0bc910582";
-+    sha256 = "0wyh14gbvvpgdmk1mjgpxr9i4pv1i9n7pnwpa0gvjh6hq948fyn2";
-   };
- 
-   patches = [
+I have created a new `virtualisation.containers` module. 
+The `cri-o` module was also creating `/etc/containers/policy.json` so these modules would be mutually exclusive.
+With this change things composes much better with multiple container runtimes.
+This leads to a much smaller `podman` module with a better defined scope.
