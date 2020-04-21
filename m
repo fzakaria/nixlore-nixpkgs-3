@@ -1,15 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge pull request #82298 from Ralith/netem
-Date: Tue, 21 Apr 2020 09:23:24 +0000
-Message-ID: <85664.patch.b7bf29993b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Revert "perlPackages.XMLParser: 2.46 -> 2.44"
+Date: Tue, 21 Apr 2020 09:23:25 +0000
+Message-ID: <85664.patch.37be0ab53bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/b7bf29993b5963f810d9d06b55fb85b0be626c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/37be0ab53bc10c78b657826a0f93c11e70f183e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b7bf29993b5963f810d9d06b55fb85b0be626c1d is a merge and has no patch of its own.]
+This reverts commit ca04f87ff5c139452fc0981fad861c1f0b6db99d.
+---
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2b277d332e16..1de5915a24f5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -21047,10 +21047,10 @@ let
+ 
+   XMLParser = buildPerlPackage {
+     pname = "XML-Parser";
+-    version = "2.44";
++    version = "2.46";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.44.tar.gz;
+-      sha256 = "05ij0g6bfn27iaggxf8nl5rhlwx6f6p6xmdav6rjcly3x5zd1s8s";
++      url = mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz;
++      sha256 = "0pai3ik47q7rgnix9644c673fwydz52gqkxr9kxwq765j4j36cfk";
+     };
+     patches = [ ../development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch ];
+     postPatch = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
