@@ -1,32 +1,35 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Build airsonic from source and allow patches
-Date: Tue, 21 Apr 2020 20:08:34 +0000
-Message-ID: <85714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add myself to maintainer list
+Date: Tue, 21 Apr 2020 20:08:35 +0000
+Message-ID: <85714.patch.b3ffe7e663af@nixpkgs.nixlore.dev>
+In-Reply-To: <85714@nixpkgs.nixlore.dev>
+References: <85714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85714/commits/b3ffe7e663afe31d96157d00873e80d650b0ad48
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current package simply installs the Airsonic binary. This change (a) makes it build from source instead, so that patches can be applied, and (b) adds a patch that inverts the (hard-coded) podcast sort order so that "play all" on a podcast plays them in chronological order rather than reverse chronological.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85714
-base-commit: b14be7257a21f4f79e29696c9623a47b95328058
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index afd66bf1823b..eff681fa976c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8294,6 +8294,12 @@
+     githubId = 27586264;
+     name = "Tobias Schmidt";
+   };
++  ToxicFrog = {
++    email = "toxicfrog@ancilla.ca";
++    github = "ToxicFrog";
++    githubId = 90456;
++    name = "Rebecca (Bex) Kelly";
++  };
+   travisbhartwell = {
+     email = "nafai@travishartwell.net";
+     github = "travisbhartwell";
