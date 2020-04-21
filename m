@@ -1,48 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] libva: add wayland as native build input
-Date: Tue, 21 Apr 2020 09:22:50 +0000
-Message-ID: <85664.patch.65b967fd381a@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] xorg.libXScrnSaver: add utilmacros and malloc 0
+Date: Tue, 21 Apr 2020 09:22:51 +0000
+Message-ID: <85664.patch.777a2b4c56d7@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/65b967fd381a21e655e44da4d5b39f0660c63bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/777a2b4c56d7c3658771a0109acabaec92997db8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also set wayland-scanner to proper path
 ---
- pkgs/development/libraries/libva/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/x11/xorg/overrides.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 0d00c9cb253d..ef8cc54dae15 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -2,6 +2,7 @@
- , libXext, libdrm, libXfixes, wayland, libffi, libX11
- , libGL, mesa
- , minimal ? false, libva-minimal
-+, buildPackages
- }:
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 58ebc6d984ee..7a58210b0515 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -258,6 +258,12 @@ self: super:
+     outputs = [ "out" "dev" "devdoc" ];
+   });
  
- stdenv.mkDerivation rec {
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "dev" "out" ];
- 
--  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
- 
-   buildInputs = [ libdrm ]
-     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
-@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     # Add FHS paths for non-NixOS applications.
-     "--with-drivers-path=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
-+    "ac_cv_path_WAYLAND_SCANNER=${buildPackages.wayland}/bin/wayland-scanner"
-   ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
- 
-   installFlags = [
++  libXScrnSaver = super.libXScrnSaver.overrideAttrs (attrs: {
++    buildInputs = with self; attrs.buildInputs ++ [ utilmacros ];
++    configureFlags = attrs.configureFlags or []
++      ++ malloc0ReturnsNullCrossFlag;
++  });
++
+   libXv = super.libXv.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" "devdoc" ];
+     configureFlags = attrs.configureFlags or []
