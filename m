@@ -1,38 +1,48 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] plymouth: set systemd-tty-ask-password-agent path
-Date: Tue, 21 Apr 2020 09:22:49 +0000
-Message-ID: <85664.patch.3a71e62c5646@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] libva: add wayland as native build input
+Date: Tue, 21 Apr 2020 09:22:50 +0000
+Message-ID: <85664.patch.65b967fd381a@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/3a71e62c5646dab388af04743cbadda1f8374cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/65b967fd381a21e655e44da4d5b39f0660c63bbe
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed in cross where systemd is not in path.
+Also set wayland-scanner to proper path
 ---
- pkgs/os-specific/linux/plymouth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libva/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-index 1a8e3685e9c7..ccce9de0e320 100644
---- a/pkgs/os-specific/linux/plymouth/default.nix
-+++ b/pkgs/os-specific/linux/plymouth/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, autoreconfHook, pkgconfig, libxslt, docbook_xsl
--, gtk3, udev, systemd
-+, gtk3, udev, systemd, lib
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 0d00c9cb253d..ef8cc54dae15 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -2,6 +2,7 @@
+ , libXext, libdrm, libXfixes, wayland, libffi, libX11
+ , libGL, mesa
+ , minimal ? false, libva-minimal
++, buildPackages
  }:
  
  stdenv.mkDerivation rec {
-@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
-     "--enable-pango"
-     "--enable-gdm-transition"
-     "--enable-gtk"
-+    "ac_cv_path_SYSTEMD_ASK_PASSWORD_AGENT=${lib.getBin systemd}/bin/systemd-tty-ask-password-agent"
-   ];
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   configurePlatforms = [ "host" ];
+   outputs = [ "dev" "out" ];
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
+ 
+   buildInputs = [ libdrm ]
+     ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
+@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     # Add FHS paths for non-NixOS applications.
+     "--with-drivers-path=${mesa.drivers.driverLink}/lib/dri:/usr/lib/dri:/usr/lib32/dri"
++    "ac_cv_path_WAYLAND_SCANNER=${buildPackages.wayland}/bin/wayland-scanner"
+   ] ++ lib.optionals (!minimal) [ "--enable-glx" ];
+ 
+   installFlags = [
