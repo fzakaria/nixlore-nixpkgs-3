@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: 32.0.0.344 -> 32.0.0.363
-Date: Tue, 21 Apr 2020 05:14:56 +0000
-Message-ID: <85373.closed.1587446096@nixpkgs.nixlore.dev>
-In-Reply-To: <85373@nixpkgs.nixlore.dev>
-References: <85373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lektor: fix "ImportError: No module named pkg_resources"
+Date: Tue, 21 Apr 2020 05:42:36 +0000
+Message-ID: <85472.merged.1587447756@nixpkgs.nixlore.dev>
+In-Reply-To: <85472@nixpkgs.nixlore.dev>
+References: <85472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85373
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85472
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5dc6f02d77997bf8eaa3591cc59dbaae4c304577.
