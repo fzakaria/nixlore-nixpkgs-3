@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus-setup fails to start
-Date: Tue, 21 Apr 2020 01:24:34 +0000
-Message-ID: <85515.c616894901@nixpkgs.nixlore.dev>
-In-Reply-To: <85515@nixpkgs.nixlore.dev>
-References: <85515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] mesa-glu: use HTTPS instead of FTP
+Date: Tue, 21 Apr 2020 03:47:18 +0000
+Message-ID: <85477.merged.1587440838@nixpkgs.nixlore.dev>
+In-Reply-To: <85477@nixpkgs.nixlore.dev>
+References: <85477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85515#issuecomment-616894901
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85477
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No. Only a minimal test case that reproduces it. Will not be able to look
-into it until the day after tomorrow.
-
-On Tue, 21 Apr 2020, 02:55 SuperBo, <notifications@github.com> wrote:
-
-> So you already have solution for this problem, haven't you?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/85515#issuecomment-616886276>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY5T7SWHSMRCJPIP7F3RNTVJTANCNFSM4MLPU65A>
-> .
->
+Merged into release-20.03 as 1e90c46c2d98f9391df79954a74d14f263cad729.
