@@ -1,73 +1,71 @@
 From: "B. Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] timg: init at 2020-04-09
-Date: Tue, 21 Apr 2020 17:03:43 +0000
-Message-ID: <85697.patch.f55c65a08da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tiv: init at 2020-04-09
+Date: Tue, 21 Apr 2020 17:03:44 +0000
+Message-ID: <85697.patch.06034e9109d0@nixpkgs.nixlore.dev>
 In-Reply-To: <85697@nixpkgs.nixlore.dev>
 References: <85697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85697/commits/f55c65a08da77ba00d1d9f3766e26597e10330e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85697/commits/06034e9109d090ae25f2ee7a8de0c42da4282c1e
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/timg/default.nix | 34 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/misc/timg/default.nix
+ pkgs/tools/misc/tiv/default.nix | 32 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/tiv/default.nix
 
-diff --git a/pkgs/tools/misc/timg/default.nix b/pkgs/tools/misc/timg/default.nix
+diff --git a/pkgs/tools/misc/tiv/default.nix b/pkgs/tools/misc/tiv/default.nix
 new file mode 100644
-index 000000000000..195a24ab9997
+index 000000000000..541483057432
 --- /dev/null
-+++ b/pkgs/tools/misc/timg/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/tools/misc/tiv/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv, pkgs, fetchFromGitHub }:
 +
 +with stdenv.lib;
 +
 +stdenv.mkDerivation rec {
-+  name = "timg-${version}";
-+  version = "2018-04-22";
++  name = "tiv-${version}";
++  version = "2020-04-09";
 +
 +  src = fetchFromGitHub {
-+    owner = "hzeller";
-+    repo = "timg";
-+    rev = "4a300cfe9c159ffb5d357b41b3c69c57219da9e8";
-+    sha256 = "0vx4i1ibgc0rmjdb607qbdbwxz9m89vam3hgzz2kvji1zl4b90ns";
++    owner = "stefanhaustein";
++    repo = "TerminalImageViewer";
++    rev = "f78b65c1f375e688c7500f644a1766e48b783933";
++    sha256 = "055qf1fpapvrckkwlx1zsy1z4dyr87zjj79l7z6vh7d54fs4alpv";
 +  };
 +
-+  nativeBuildInputs = with pkgs; [gnumake];
-+  buildInputs = with pkgs; [libwebp graphicsmagick];
-+
-+  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
-+
-+  buildPhase = ''make -C src'';
++  nativeBuildInputs = with pkgs; [gnumake gcc];
++  buildInputs = with pkgs; [imagemagick];
++  phases = ["unpackPhase" "buildPhase" "installPhase"];
++  buildPhase = ''make -C src/main/cpp'';
 +  installPhase = ''
 +    mkdir -p "$out/bin/"
-+    cp -a src/timg "$out/bin/timg"
++    cp -a src/main/cpp/tiv "$out/bin/"
 +  '';
 +
 +  meta = {
-+    license = licenses.gpl2;
-+    homepage = "https://github.com/hzeller/timg";
-+    description = "A viewer that uses 24-Bit color capabilities and 1x2 unicode character blocks to display images in the terminal.";
++    license = licenses.asl20;
++    homepage = "https://github.com/stefanhaustein/TerminalImageViewer";
++    description = "Small C++ program to display images in a (modern) terminal using RGB ANSI codes and unicode 4x8 block graphic characters.";
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ ToxicFrog ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8344ae403194..763e52439179 100644
+index 763e52439179..450f0145c5d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22815,6 +22815,8 @@ in
+@@ -22827,6 +22827,8 @@ in
  
-   timewarrior = callPackage ../applications/misc/timewarrior { };
+   tipp10 = qt5.callPackage ../applications/misc/tipp10 { };
  
-+  timg = callPackage ../tools/misc/timg { };
++  tiv = callPackage ../tools/misc/tiv { };
 +
-   timidity = callPackage ../tools/misc/timidity { };
+   tixati = callPackage ../applications/networking/p2p/tixati { };
  
-   tint2 = callPackage ../applications/misc/tint2 { };
+   tkcvs = callPackage ../applications/version-management/tkcvs { };
