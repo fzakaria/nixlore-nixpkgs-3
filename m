@@ -1,34 +1,23 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "andys8" <andys8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rl-2009: GNOME ISO
-Date: Tue, 21 Apr 2020 19:51:44 +0000
-Message-ID: <85711.patch.873f20f63e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <85711@nixpkgs.nixlore.dev>
-References: <85711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Haskell: apply-refact version has to match ghc
+Date: Tue, 21 Apr 2020 19:52:21 +0000
+Message-ID: <85617.rc412446761@nixpkgs.nixlore.dev>
+In-Reply-To: <85617.rc411809769@nixpkgs.nixlore.dev>
+References: <85617@nixpkgs.nixlore.dev> <85617.rc411809769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85711/commits/873f20f63e4ae008aa27ad9068bbeab98617177d
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85617#discussion_r412446761
+X-GitHub-Login: andys8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix
+> @@ -91,4 +91,7 @@ self: super: {
+>    # ghc versions prior to 8.8.x needs additional dependency to compile successfully.
+>    ghc-lib-parser-ex = addBuildDepend super.ghc-lib-parser-ex self.ghc-lib-parser;
+>  
+> +  # Only 0.6 is compatible with ghc 8.6 https://hackage.haskell.org/package/apply-refact/changelog
+> +  apply-refact = super.apply-refact_0_6_0_0;
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index c800cbc75a5a..e886091d53b0 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -26,6 +26,11 @@
-    <listitem>
-     <para>GNOME desktop environment was upgraded to 3.36, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.36/">release notes</link>.</para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     We now distribute a GNOME ISO.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-      PHP now defaults to PHP 7.4, updated from 7.3.
+Thanks for the feedback. I tried to integrate it. Is the automatic generation of packages working on `haskell-updates` only or on forks of it, too?
