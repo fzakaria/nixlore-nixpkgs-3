@@ -1,46 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] linux config: Set TCP_CONG_CUBIC=yes to restore the default
-Date: Tue, 21 Apr 2020 09:22:33 +0000
-Message-ID: <85664.patch.60f4345e37d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gcc: move .dll.a* outputs to $lib
+Date: Tue, 21 Apr 2020 09:22:34 +0000
+Message-ID: <85664.patch.c304c1e7d0f5@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/60f4345e37d6b4c02ab8ca8fa104ae8a32ccf856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/c304c1e7d0f5bc673c8e7626bfe09270caf5f733
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will switch the default TCP congestion control algorithm from
-new Reno to CUBIC. CUBIC is the default since Linux kernel 2.6.19
-(see 597811ec167fa) and most (all?) distributions keep this default
-(e.g. Debian and Ubuntu). On NixOS the default was still new Reno
-because generate-config.pl changes TCP_CONG_CUBIC from y to m (since we
-try to build everything as a module by default).
+These are expected to be here for Windows compilation. The change in
+e1831ebea3bcb415800a74fe458f802e63549e1c didn’t move these
+correctly (while still patching the search paths).
 
-To check the active and available algorithms:
-$ sysctl net.ipv4.tcp_congestion_control
-net.ipv4.tcp_congestion_control = cubic
-$ sysctl net.ipv4.tcp_available_congestion_control
-net.ipv4.tcp_available_congestion_control = cubic reno
-
-Note: E.g. x86_64_defconfig sets TCP_CONG_CUBIC=y indirectly via
-CONFIG_TCP_CONG_ADVANCED=y (but CUBIC is also the default if set to no,
-see net/ipv4/Kconfig).
+https://hydra.nixos.org/build/114202790
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ pkgs/development/compilers/gcc/builder.sh | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index f9579a9fde53..dbac890dfd11 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -120,6 +120,7 @@ let
-       XDP_SOCKETS        = whenAtLeast "4.19" yes;
-       XDP_SOCKETS_DIAG   = whenAtLeast "4.19" yes;
-       WAN                = yes;
-+      TCP_CONG_CUBIC     = yes; # This is the default congestion control algorithm since 2.6.19
-       # Required by systemd per-cgroup firewalling
-       CGROUP_BPF                  = option yes;
-       CGROUP_NET_PRIO             = yes; # Required by systemd
+diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
+index b153687980a0..112439ba4d36 100644
+--- a/pkgs/development/compilers/gcc/builder.sh
++++ b/pkgs/development/compilers/gcc/builder.sh
+@@ -216,6 +216,7 @@ postInstall() {
+     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.so*" "$lib"
+     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.la"  "$lib"
+     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dylib" "$lib"
++    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dll.a" "$lib"
+     moveToOutput "share/gcc-*/python" "$lib"
+ 
+     for i in "$lib/${targetConfig}"/lib/*.{la,py}; do
