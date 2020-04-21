@@ -1,35 +1,45 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Griffin Smith" <root@gws.fyi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gcc: move .dll.a* outputs to $lib
-Date: Tue, 21 Apr 2020 09:22:34 +0000
-Message-ID: <85664.patch.c304c1e7d0f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] cairo: pass --disable-xlib to config if no x11
+Date: Tue, 21 Apr 2020 09:22:35 +0000
+Message-ID: <85664.patch.84f720d9a40a@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/c304c1e7d0f5bc673c8e7626bfe09270caf5f733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/84f720d9a40aae4307ab40c877864f975012b2f9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are expected to be here for Windows compilation. The change in
-e1831ebea3bcb415800a74fe458f802e63549e1c didn’t move these
-correctly (while still patching the search paths).
-
-https://hydra.nixos.org/build/114202790
+It appears that cairo's configure script, at least on MacOS but perhaps
+elsewhere, unconditionally enables xlib support, even if the library
+isn't present, which breaks the build on MacOS always (since x11 is
+disabled by default now). This explicitly passes `--disable-x11` if
+x11Support is set to false, which fixes the build for me.
 ---
- pkgs/development/compilers/gcc/builder.sh | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/cairo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-index b153687980a0..112439ba4d36 100644
---- a/pkgs/development/compilers/gcc/builder.sh
-+++ b/pkgs/development/compilers/gcc/builder.sh
-@@ -216,6 +216,7 @@ postInstall() {
-     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.so*" "$lib"
-     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.la"  "$lib"
-     moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dylib" "$lib"
-+    moveToOutput "${targetConfig+$targetConfig/}lib/lib*.dll.a" "$lib"
-     moveToOutput "share/gcc-*/python" "$lib"
+diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
+index 80f8f9498d7c..4f02cb057fa9 100644
+--- a/pkgs/development/libraries/cairo/default.nix
++++ b/pkgs/development/libraries/cairo/default.nix
+@@ -61,7 +61,7 @@ in stdenv.mkDerivation rec {
+     ++ optional glSupport libGL
+     ; # TODO: maybe liblzo but what would it be for here?
  
-     for i in "$lib/${targetConfig}"/lib/*.{la,py}; do
+-  configureFlags = if stdenv.isDarwin then [
++  configureFlags = (if stdenv.isDarwin then [
+     "--disable-dependency-tracking"
+     "--enable-quartz"
+     "--enable-quartz-font"
+@@ -71,7 +71,7 @@ in stdenv.mkDerivation rec {
+     ++ optional xcbSupport "--enable-xcb"
+     ++ optional glSupport "--enable-gl"
+     ++ optional pdfSupport "--enable-pdf"
+-  );
++  )) ++ optional (!x11Support) "--disable-xlib";
+ 
+   preConfigure =
+   # On FreeBSD, `-ldl' doesn't exist.
