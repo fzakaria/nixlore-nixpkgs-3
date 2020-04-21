@@ -1,27 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pulsectl: init at 20.4.3
-Date: Tue, 21 Apr 2020 10:56:01 +0000
-Message-ID: <85565.rc412082810@nixpkgs.nixlore.dev>
-In-Reply-To: <85565.rc411884045@nixpkgs.nixlore.dev>
-References: <85565@nixpkgs.nixlore.dev> <85565.rc411884045@nixpkgs.nixlore.dev>
+Subject: waybar not showing bar
+Date: Tue, 21 Apr 2020 11:01:51 +0000
+Message-ID: <85668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85565#discussion_r412082810
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85668
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      libpulse = "${libpulseaudio.out}/lib/libpulse${stdenv.hostPlatform.extensions.sharedLibrary}";
-> +      librt = "${glibc.out}/lib/librt${stdenv.hostPlatform.extensions.sharedLibrary}";
-> +    })
-> +  ];
-> +
-> +  checkInputs = [ pulseaudio ];
-> +  checkPhase = ''
-> +    python -m unittest pulsectl.tests.all
+**Describe the bug**
+I can start waybar and the process is running, but no bar appears. This happens since e233a9d4dd1484d2b79e496d45f5e785642638ef (I am still investigating which exact commit on staging broke it).
 
-Done
+**To Reproduce**
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85668
