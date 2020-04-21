@@ -1,15 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
-Date: Tue, 21 Apr 2020 18:00:59 +0000
-Message-ID: <84943.c617321863@nixpkgs.nixlore.dev>
-In-Reply-To: <84943@nixpkgs.nixlore.dev>
-References: <84943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.soco: 0.18.1 -> 0.19
+Date: Tue, 21 Apr 2020 20:13:42 +0000
+Message-ID: <84567.c617389611@nixpkgs.nixlore.dev>
+In-Reply-To: <84567@nixpkgs.nixlore.dev>
+References: <84567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-617321863
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84567#issuecomment-617389611
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python37Packages.qiskit python38Packages.qiskit-ignis
+@minijackson yes, fixing a broken package is an acceptable reason for opening a backporting PR.
