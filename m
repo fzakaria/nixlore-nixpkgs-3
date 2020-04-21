@@ -1,18 +1,16 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/resilio: fix directoryRoot configuration
-Date: Tue, 21 Apr 2020 15:28:09 +0000
-Message-ID: <85689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/resilio: fix directoryRoot configuration
+Date: Tue, 21 Apr 2020 15:28:10 +0000
+Message-ID: <85689.patch.b9e0992e8796@nixpkgs.nixlore.dev>
+In-Reply-To: <85689@nixpkgs.nixlore.dev>
+References: <85689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85689/commits/b9e0992e879667afc29104af5b9f95cd87a26d79
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-This is a replacement for #62948, which didn't seem to go anywhere. I decided to submit the bug fix for the Resilio Sync module as this separate PR, rather than combining two changes in one PR as in #62948.
 
 The resilio module places the directoryRoot configuration in the webui
 section. However, the generated configuration fails on the current
@@ -22,21 +20,27 @@ Invalid key context: 'directory_root' must be in global config section
 
 This change places this key in the global configuration section to
 solve this error.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85689
-base-commit: a41fb93355d33dd390884c795a6be5f7bae2ffea
+ nixos/modules/services/networking/resilio.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
+index 266318296d7a..6193d7340fc4 100644
+--- a/nixos/modules/services/networking/resilio.nix
++++ b/nixos/modules/services/networking/resilio.nix
+@@ -30,12 +30,12 @@ let
+     download_limit = cfg.downloadLimit;
+     upload_limit = cfg.uploadLimit;
+     lan_encrypt_data = cfg.encryptLAN;
+-  } // optionalAttrs cfg.enableWebUI {
++  } // optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; }
++    // optionalAttrs cfg.enableWebUI {
+     webui = { listen = "${cfg.httpListenAddr}:${toString cfg.httpListenPort}"; } //
+       (optionalAttrs (cfg.httpLogin != "") { login = cfg.httpLogin; }) //
+       (optionalAttrs (cfg.httpPass != "") { password = cfg.httpPass; }) //
+-      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; }) //
+-      (optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; });
++      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; });
+   } // optionalAttrs (sharedFoldersRecord != []) {
+     shared_folders = sharedFoldersRecord;
+   }));
