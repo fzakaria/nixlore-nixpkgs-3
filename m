@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert grub update, grub 2.04 -> 2.02
-Date: Tue, 21 Apr 2020 22:00:34 +0000
-Message-ID: <85704.c617436371@nixpkgs.nixlore.dev>
-In-Reply-To: <85704@nixpkgs.nixlore.dev>
-References: <85704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 1.10.0 -> 2.0.0
+Date: Tue, 21 Apr 2020 22:06:34 +0000
+Message-ID: <85700.c617438601@nixpkgs.nixlore.dev>
+In-Reply-To: <85700@nixpkgs.nixlore.dev>
+References: <85700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85704#issuecomment-617436371
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85700#issuecomment-617438601
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I believe @disassembler and I addressed in the go/no-go meeting that we can't do a revert because it will be indefinite.
-> 
-> @worldofpeace why can't we stick to 2.02 indefinitely? (or until the bug is resolved upstream)
-
-Because that's just a terrible practice to do in any infrastructure. Just not use something indefinitely because it has a bug. I hope that doesn't come off too negative :joy_cat: but I see this to be true.
+Shouldn't we be encoding runtime dependencies in the derivation? Without a wrapper, texlab will depend on the TeX distribution installed in the user's environment, which is impure.
