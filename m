@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] BLAS/LAPACK fix fallout from #83888
-Date: Tue, 21 Apr 2020 16:09:29 +0000
-Message-ID: <85636.rc412299263@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 16:13:11 +0000
+Message-ID: <85636.rc412300340@nixpkgs.nixlore.dev>
 In-Reply-To: <85636.rc411774054@nixpkgs.nixlore.dev>
 References: <85636@nixpkgs.nixlore.dev> <85636.rc411774054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#discussion_r412299263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#discussion_r412300340
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
