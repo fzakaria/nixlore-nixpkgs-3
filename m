@@ -1,22 +1,17 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] srcOnly: remove the ellipsis
-Date: Tue, 21 Apr 2020 13:16:23 +0000
-Message-ID: <80903.c617172927@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 15:16:08 +0000
+Message-ID: <80903.c617244836@nixpkgs.nixlore.dev>
 In-Reply-To: <80903@nixpkgs.nixlore.dev>
 References: <80903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80903#issuecomment-617172927
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80903#issuecomment-617244836
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This completely breaks `srcOnly` — the extra args are _meant_ to be ignored:
-```
-nix-repl> srcOnly guile
-error: anonymous function at /home/src/nixpkgs/pkgs/build-support/src-only/default.nix:1:1 called with unexpected argument 'drvPath', at /home/src/nixpkgs/lib/customisation.nix:69:16
+Sorry about the breakage. Are you going to push the revert?
 
-nix-repl> srcOnly hello
-error: anonymous function at /home/src/nixpkgs/pkgs/build-support/src-only/default.nix:1:1 called with unexpected argument 'drvPath', at /home/src/nixpkgs/lib/customisation.nix:69:16
-```
+Some extra usage example would be nice to avoid future confusion (and also me not merging things without a proper review).
