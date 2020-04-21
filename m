@@ -1,51 +1,48 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] darwin.binutils.bintools: propagate man pages from cctools
-Date: Tue, 21 Apr 2020 04:01:28 +0000
-Message-ID: <85653.patch.125c469d3ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] darwin.cctools: install ar man pages
+Date: Tue, 21 Apr 2020 04:01:29 +0000
+Message-ID: <85653.patch.c00ad799a084@nixpkgs.nixlore.dev>
 In-Reply-To: <85653@nixpkgs.nixlore.dev>
 References: <85653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85653/commits/125c469d3ee8ee6d4aea285e0aff456031435572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85653/commits/c00ad799a084ec2896ebfefff3ae6b31eade49d5
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In the distribution they are located in a separate directory from the
+others and the standard installation doesn't process them.
 ---
- pkgs/os-specific/darwin/binutils/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/os-specific/darwin/cctools/port.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/binutils/default.nix b/pkgs/os-specific/darwin/binutils/default.nix
-index e31f9b91f97d..fad33b21d046 100644
---- a/pkgs/os-specific/darwin/binutils/default.nix
-+++ b/pkgs/os-specific/darwin/binutils/default.nix
-@@ -16,7 +16,7 @@ in
- stdenv.mkDerivation {
-   pname = "${targetPrefix}cctools-binutils-darwin";
-   inherit (cctools) version;
--  outputs = [ "out" "info" "man" ];
-+  outputs = [ "out" "man" ];
-   buildCommand = ''
-     mkdir -p $out/bin $out/include
+diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
+index e73d185fc414..0c25f225291e 100644
+--- a/pkgs/os-specific/darwin/cctools/port.nix
++++ b/pkgs/os-specific/darwin/cctools/port.nix
+@@ -1,4 +1,5 @@
+ { stdenv, fetchFromGitHub, autoconf, automake, libtool, autoreconfHook
++, installShellFiles
+ , libcxxabi, libuuid
+ , libobjc ? null, maloader ? null
+ , enableTapiSupport ? true, libtapi
+@@ -30,7 +31,7 @@ let
  
-@@ -42,12 +42,13 @@ stdenv.mkDerivation {
+     outputs = [ "out" "dev" "man" ];
  
-     ln -s ${cctools}/libexec $out/libexec
+-    nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
++    nativeBuildInputs = [ autoconf automake libtool autoreconfHook installShellFiles ];
+     buildInputs = [ libuuid ]
+       ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ]
+       ++ stdenv.lib.optional enableTapiSupport libtapi;
+@@ -88,6 +89,8 @@ let
+       pushd include
+       make DSTROOT=$out/include RC_OS=common install
+       popd
++
++      installManPage ar/ar.{1,5}
+     '';
  
--    mkdir -p "$info/nix-support" "$man/nix-support"
--    printWords ${binutils-unwrapped.info} \
--      >> $info/nix-support/propagated-build-inputs
--    # FIXME: cctools missing man pages
--    printWords ${binutils-unwrapped.man} \
--      >> $man/nix-support/propagated-build-inputs
-+    mkdir -p "$man"/share/man/man{1,5}
-+    for i in ${builtins.concatStringsSep " " cmds}; do
-+      for path in "${cctools.man}"/share/man/man?/$i.*; do
-+        dest_path="$man''${path#${cctools.man}}"
-+        ln -sv "$path" "$dest_path"
-+      done
-+    done
-   '';
- 
-   passthru = {
+     passthru = {
