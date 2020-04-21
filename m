@@ -1,22 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Init privacyIDEA packages and modules
-Date: Tue, 21 Apr 2020 20:35:56 +0000
-Message-ID: <85687.rc412473323@nixpkgs.nixlore.dev>
-In-Reply-To: <85687.rc412358182@nixpkgs.nixlore.dev>
-References: <85687@nixpkgs.nixlore.dev> <85687.rc412358182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: set a CacheDir in the systemd unit.
+Date: Tue, 21 Apr 2020 20:38:24 +0000
+Message-ID: <85598.rc412474889@nixpkgs.nixlore.dev>
+In-Reply-To: <85598.rc411459242@nixpkgs.nixlore.dev>
+References: <85598@nixpkgs.nixlore.dev> <85598.rc411459242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687#discussion_r412473323
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85598#discussion_r412474889
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3195,6 +3197,9 @@ in {
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -39,6 +39,9 @@ in {
+>          StateDirectory = "tailscale";
+>          StateDirectoryMode = 700;
 >  
->    priority = callPackage ../development/python-modules/priority { };
->  
-> +  privacyidea = callPackage ../servers/privacyidea { };
+> +        CacheDirectory = "tailscale";
+> +        CacheDirectoryMode = 700;
 
-They are meant to be started by uwsgi/twisted, see module, do you define that as application or not?
+Thanks!
