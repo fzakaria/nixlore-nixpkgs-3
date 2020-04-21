@@ -1,53 +1,47 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] gdk-pixbuf: make target env hook
-Date: Tue, 21 Apr 2020 09:22:55 +0000
-Message-ID: <85664.patch.6c5983a29153@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] fontconfig: only generate cache on native compilation
+Date: Tue, 21 Apr 2020 09:22:56 +0000
+Message-ID: <85664.patch.8a5059e1cc71@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/6c5983a291530f040deb97881e80cca373a5b29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/8a5059e1cc717299b4e58459c70591e12db0fca2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, we need to emulate the system to get a real cache.
-Native version doesn’t know the right paths.
+We can’t cross-compile the cache, so just skip it for now.
 ---
- nixos/modules/services/x11/gdk-pixbuf.nix           | 4 ++--
- pkgs/development/libraries/gdk-pixbuf/setup-hook.sh | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/config/fonts/fontconfig.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/x11/gdk-pixbuf.nix b/nixos/modules/services/x11/gdk-pixbuf.nix
-index 9ad926369ec7..e6a24a2f1a30 100644
---- a/nixos/modules/services/x11/gdk-pixbuf.nix
-+++ b/nixos/modules/services/x11/gdk-pixbuf.nix
-@@ -19,7 +19,7 @@ let
-           continue
-         fi
-         GDK_PIXBUF_MODULEDIR="$module_dir" \
--          ${pkgs.gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders
-+          ${pkgs.stdenv.hostPlatform.emulator pkgs.buildPackages} ${pkgs.gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders
-       done
-     ) > "$out"
-   '';
-@@ -37,7 +37,7 @@ in
-   # If there is any package configured in modulePackages, we generate the
-   # loaders.cache based on that and set the environment variable
-   # GDK_PIXBUF_MODULE_FILE to point to it.
--  config = mkIf (cfg.modulePackages != []) {
-+  config = mkIf (cfg.modulePackages != [] || pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform) {
-     environment.variables = {
-       GDK_PIXBUF_MODULE_FILE = "${loadersCache}";
-     };
-diff --git a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh b/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
-index 06958be32131..bdfd00009dc5 100644
---- a/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
-+++ b/pkgs/development/libraries/gdk-pixbuf/setup-hook.sh
-@@ -14,4 +14,4 @@ findGdkPixbufLoaders() {
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index 3bfa1893a8ba..6ac64b0ec9c6 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -45,6 +45,9 @@ let
  
- }
+   # generate the font cache setting file for a fontconfig version
+   # use latest when no version is passed
++  # When cross-compiling, we can’t generate the cache, so we skip the
++  # <cachedir> part. fontconfig still works but is a little slower in
++  # looking things up.
+   makeCacheConf = { version ? null }:
+     let
+       fcPackage = if version == null
+@@ -60,11 +63,13 @@ let
+       <fontconfig>
+         <!-- Font directories -->
+         ${concatStringsSep "\n" (map (font: "<dir>${font}</dir>") config.fonts.fonts)}
++        ${optionalString (pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) ''
+         <!-- Pre-generated font caches -->
+         <cachedir>${cache}</cachedir>
+         ${optionalString (pkgs.stdenv.isx86_64 && cfg.cache32Bit) ''
+           <cachedir>${cache32}</cachedir>
+         ''}
++        ''}
+       </fontconfig>
+     '';
  
--addEnvHooks "$hostOffset" findGdkPixbufLoaders
-+addEnvHooks "$targetOffset" findGdkPixbufLoaders
