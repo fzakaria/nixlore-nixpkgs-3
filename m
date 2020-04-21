@@ -1,35 +1,35 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] alsa-plugins: move pkgconfig to native
-Date: Tue, 21 Apr 2020 09:23:01 +0000
-Message-ID: <85664.patch.024877e7b2ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] libvisual: fix null malloc check on cross
+Date: Tue, 21 Apr 2020 09:23:02 +0000
+Message-ID: <85664.patch.a656aeb7f134@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/024877e7b2ae4aca95c6867313414bdf6460b4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/a656aeb7f134a3ac8376dcf527cf29327d2d796e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this is needed to build
 ---
- pkgs/os-specific/linux/alsa-plugins/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libvisual/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-plugins/default.nix
-index b524d7906da4..a69d86c5c4d6 100644
---- a/pkgs/os-specific/linux/alsa-plugins/default.nix
-+++ b/pkgs/os-specific/linux/alsa-plugins/default.nix
-@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0z9k3ssbfk2ky2w13avgyf202j1drsz9sv3834bp33cj1i2hc3qw";
-   };
+diff --git a/pkgs/development/libraries/libvisual/default.nix b/pkgs/development/libraries/libvisual/default.nix
+index 6e8e2d95b6b0..28d4331daaa2 100644
+--- a/pkgs/development/libraries/libvisual/default.nix
++++ b/pkgs/development/libraries/libvisual/default.nix
+@@ -13,6 +13,11 @@ stdenv.mkDerivation rec {
  
-+  nativeBuildInputs = [ pkgconfig ];
+   hardeningDisable = [ "format" ];
+ 
++  configureFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
 +
-   # ToDo: a52, etc.?
-   buildInputs =
--    [ pkgconfig alsaLib libogg ]
-+    [ alsaLib libogg ]
-     ++ lib.optional (libpulseaudio != null) libpulseaudio
-     ++ lib.optional (libjack2 != null) libjack2;
- 
+   meta = {
+     description = "An abstraction library for audio visualisations";
+     homepage = https://sourceforge.net/projects/libvisual/;
