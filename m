@@ -1,46 +1,30 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/resilio: fix directoryRoot configuration
-Date: Tue, 21 Apr 2020 15:28:10 +0000
-Message-ID: <85689.patch.b9e0992e8796@nixpkgs.nixlore.dev>
-In-Reply-To: <85689@nixpkgs.nixlore.dev>
-References: <85689@nixpkgs.nixlore.dev>
+Subject: Re: python3[7,8]Packages.scipy fails to build on master
+Date: Tue, 21 Apr 2020 15:44:11 +0000
+Message-ID: <85637.c617256272@nixpkgs.nixlore.dev>
+In-Reply-To: <85637@nixpkgs.nixlore.dev>
+References: <85637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85689/commits/b9e0992e879667afc29104af5b9f95cd87a26d79
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85637#issuecomment-617256272
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The resilio module places the directoryRoot configuration in the webui
-section. However, the generated configuration fails on the current
-version of Resilio Sync with:
+I'm having a problem with `python37Packages.numpy` on Darwin that looks like this.  Except I bisected it to 1c8aba83340be3713f68410d1d273a8b15e7e007 "treewide: use blas and lapack" .  I can build the same config fine on NixOS.
 
-Invalid key context: 'directory_root' must be in global config section
+```
+git checkout 1c8aba83340be3713f68410d1d273a8b15e7e007
+nix-build . -A python37Packages.numpy
+```
 
-This change places this key in the global configuration section to
-solve this error.
----
- nixos/modules/services/networking/resilio.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 266318296d7a..6193d7340fc4 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -30,12 +30,12 @@ let
-     download_limit = cfg.downloadLimit;
-     upload_limit = cfg.uploadLimit;
-     lan_encrypt_data = cfg.encryptLAN;
--  } // optionalAttrs cfg.enableWebUI {
-+  } // optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; }
-+    // optionalAttrs cfg.enableWebUI {
-     webui = { listen = "${cfg.httpListenAddr}:${toString cfg.httpListenPort}"; } //
-       (optionalAttrs (cfg.httpLogin != "") { login = cfg.httpLogin; }) //
-       (optionalAttrs (cfg.httpPass != "") { password = cfg.httpPass; }) //
--      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; }) //
--      (optionalAttrs (cfg.directoryRoot != "") { directory_root = cfg.directoryRoot; });
-+      (optionalAttrs (cfg.apiKey != "") { api_key = cfg.apiKey; });
-   } // optionalAttrs (sharedFoldersRecord != []) {
-     shared_folders = sharedFoldersRecord;
-   }));
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 19.2.0, macOS 10.15.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixpkgs-20.09pre221715.5f814bf9cc4"`
+ - channels(jfelice): `"darwin"`
+ - nixpkgs: `/Users/jfelice/src/dotfiles/nixpkgs`
