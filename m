@@ -1,45 +1,36 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] dconf: fix build
-Date: Tue, 21 Apr 2020 09:24:00 +0000
-Message-ID: <85664.patch.cae8d97c232f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] gst_all_1.gstreamer: fix build
+Date: Tue, 21 Apr 2020 09:24:01 +0000
+Message-ID: <85664.patch.d1009f4d99db@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/cae8d97c232fc12698445b8432673f9e51e21e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/d1009f4d99dbb6600f08ab0ef214806acc675670
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dconf/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/libraries/gstreamer/core/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/libraries/dconf/default.nix b/pkgs/development/libraries/dconf/default.nix
-index 7ba2146a7d18..1612b0986006 100644
---- a/pkgs/development/libraries/dconf/default.nix
-+++ b/pkgs/development/libraries/dconf/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchurl
-+, fetchpatch
- , meson
- , ninja
- , python3
-@@ -27,6 +28,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0bfs069pjv6lhp7xrzmrhz3876ay2ryqxzc6mlva1hhz34ibprlz";
-   };
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index 67a0aa9f3f89..88bf77a638cc 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
  
-+  patches = [
-+    # Fix bash-completion installation
-+    # https://gitlab.gnome.org/GNOME/dconf/merge_requests/58
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/dconf/commit/b3c9423c6151f3c28e526083ea2f04987a780fdf.patch";
-+      sha256 = "zrIPKmgEpa1iIGUKv03+z+GNwJwgdf2hDATgP3i8qk0=";
-+    })
-+  ];
+   patches = [
+     ./fix_pkgconfig_includedir.patch
 +
++    # Fix build with bash-completion 2.10
++    # https://gitlab.freedesktop.org/gstreamer/gstreamer/merge_requests/436
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/gstreamer/gstreamer/commit/dd2ec3681e2d38e13e01477efa36e851650690fb.patch";
++      sha256 = "CMYQF2MTsC5A0btMpLVLemkwsMtEbzhDXVE3u49xHB4=";
++    })
+   ];
+ 
    nativeBuildInputs = [
-     meson
-     ninja
