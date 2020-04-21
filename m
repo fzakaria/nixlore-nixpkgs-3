@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ausweisapp2: init at 1.20.0
-Date: Mon, 20 Apr 2020 22:07:41 +0000
-Message-ID: <81210.merged.1587420461@nixpkgs.nixlore.dev>
-In-Reply-To: <81210@nixpkgs.nixlore.dev>
-References: <81210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: Don't depend on gzip being in $PATH
+Date: Tue, 21 Apr 2020 06:24:28 +0000
+Message-ID: <81227.merged.1587450268@nixpkgs.nixlore.dev>
+In-Reply-To: <81227@nixpkgs.nixlore.dev>
+References: <81227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81210
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81227
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166bf2314a0df8bb7bf5d226ff48aab7c71977ad.
+Merged into staging as d2d7fbc431a06ec58f537921dc1b898167a69adc.
