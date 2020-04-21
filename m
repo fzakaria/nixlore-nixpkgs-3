@@ -1,19 +1,15 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.8.3 -> 0.8.4
-Date: Tue, 21 Apr 2020 15:08:13 +0000
-Message-ID: <85665.r397427137@nixpkgs.nixlore.dev>
-In-Reply-To: <85665@nixpkgs.nixlore.dev>
-References: <85665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: add 2004
+Date: Tue, 21 Apr 2020 15:26:40 +0000
+Message-ID: <85608.c617251068@nixpkgs.nixlore.dev>
+In-Reply-To: <85608@nixpkgs.nixlore.dev>
+References: <85608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85665#pullrequestreview-397427137
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85608#issuecomment-617251068
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tried this a bit locally and it seems to be working for me.
-
-Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
+Thanks! I've already seen it, I'll hopefully be able to test it today :)
