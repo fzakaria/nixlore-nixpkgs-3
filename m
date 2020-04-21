@@ -1,17 +1,27 @@
-From: "chrbauer" <chrbauer@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwsafe 1.09.0 -> 3.52.0
-Date: Tue, 21 Apr 2020 19:15:57 +0000
-Message-ID: <85709.c617360527@nixpkgs.nixlore.dev>
-In-Reply-To: <85709@nixpkgs.nixlore.dev>
-References: <85709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add openttd `nml` and `grfcodec` tools
+Date: Tue, 21 Apr 2020 19:23:20 +0000
+Message-ID: <85698.rc412428988@nixpkgs.nixlore.dev>
+In-Reply-To: <85698.patch.277d1a156909@nixpkgs.nixlore.dev>
+References: <85698@nixpkgs.nixlore.dev> <85698.patch.277d1a156909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85709#issuecomment-617360527
-X-GitHub-Login: chrbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85698#discussion_r412428988
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the pwsafe version and hash, wxGTK30 -> wxGTK31. I still shows the wrong version number V1.09 for me.
+> diff --git a/pkgs/games/openttd/grfcodec.nix b/pkgs/games/openttd/grfcodec.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -a grfcodec grfid grfstrip nforenum $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Low-level (dis)assembler and linter for OpenTTD GRF files";
+> +    homepage    = http://openttd.org/;
 
-The old 1.09 had too many bugs for me. I'll hope this one is more usable.
+use quotes for URLs (RFC45)
