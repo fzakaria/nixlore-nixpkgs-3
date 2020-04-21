@@ -1,28 +1,34 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] improve obs-v4l2sink
-Date: Tue, 21 Apr 2020 16:23:01 +0000
-Message-ID: <85690.rc412303218@nixpkgs.nixlore.dev>
-In-Reply-To: <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
-References: <85690@nixpkgs.nixlore.dev> <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] x42-plugins: 20200114 -> 20200411
+Date: Tue, 21 Apr 2020 16:23:29 +0000
+Message-ID: <85691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412303218
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85691
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
-> @@ -1,42 +1,49 @@
-> [...]
-> +    rev = version;
-> +    sha256 = "0l4lavaywih5lzwgxcbnvdrxhpvkrmh56li06s3aryikngxwsk3z";
->    };
->  
-> -  nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
-> -  buildInputs = [ obs-studio ];
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ qt5.qtbase.dev obs-studio ];
+The patchShebangs need to stay. Upstream changed them to /usr/bin/env,
+but I forgot that doesn't exist at build time.
 
-I'm not sure whether `wrapQtAppsHook` is needed (or preferable) in this case, considering it's a library.
-I tried to follow the obs-v4l2sink README's build steps as closely as possible and this approach seemed to work.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85691
+base-commit: a85868fee95ecee6cc36a704f566c65ea13c4098
