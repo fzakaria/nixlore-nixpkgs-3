@@ -1,42 +1,39 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] dvtm: add ncurses dev input to PATH
-Date: Tue, 21 Apr 2020 09:23:15 +0000
-Message-ID: <85664.patch.51ab06286322@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python-dbusmock: avoid eval error when missing test output of bluez
+Date: Tue, 21 Apr 2020 09:23:16 +0000
+Message-ID: <85664.patch.c6ff360cc437@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/51ab06286322c76de70faaaf330b827426dd0f21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/c6ff360cc437d366c10f2f827edd5a7fb47e73c3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes cross compilation
+This fixes an evaluation error that occurs when we don’t have
+bluez.test. getOutput defaults to "out" in these cases.
 ---
- pkgs/tools/misc/dvtm/dvtm.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-dbusmock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/dvtm/dvtm.nix b/pkgs/tools/misc/dvtm/dvtm.nix
-index df2e25c7ea33..a472d92ff17a 100644
---- a/pkgs/tools/misc/dvtm/dvtm.nix
-+++ b/pkgs/tools/misc/dvtm/dvtm.nix
-@@ -9,6 +9,7 @@ stdenv.mkDerivation {
-     cp ${builtins.toFile "config.h" customConfig} ./config.h
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index 9cfc68dee465..9ab696122956 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -44,12 +44,12 @@ buildPythonPackage rec {
+ 
+   checkInputs = [
+     nose dbus dbus-python which pycodestyle pyflakes
+-    pygobject3 bluez bluez.test networkmanager
++    pygobject3 bluez (lib.getOutput "test" bluez) networkmanager
+   ];
+ 
+   checkPhase = ''
+     runHook preCheck
+-    export PATH="$PATH:${bluez.test}/test";
++    export PATH="$PATH:${lib.getOutput "test" bluez}/test";
+     nosetests -v
+     runHook postCheck
    '';
- 
-+  nativeBuildInputs = [ ncurses ];
-   buildInputs = [ ncurses ];
- 
-   prePatch = ''
-@@ -16,9 +17,7 @@ stdenv.mkDerivation {
-       --replace /usr/share/terminfo $out/share/terminfo
-   '';
- 
--  installPhase = ''
--    make PREFIX=$out install
--  '';
-+  makeFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     description = "Dynamic virtual terminal manager";
