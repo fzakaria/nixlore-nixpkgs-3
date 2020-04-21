@@ -1,53 +1,15 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] setup.sh: add dontPatch
-Date: Tue, 21 Apr 2020 09:23:42 +0000
-Message-ID: <85664.patch.5384d7288522@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Merge pull request #84988 from r-ryantm/auto-update/samba
+Date: Tue, 21 Apr 2020 09:23:43 +0000
+Message-ID: <85664.patch.d3711b97ffc6@nixpkgs.nixlore.dev>
 In-Reply-To: <85664@nixpkgs.nixlore.dev>
 References: <85664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/5384d7288522cd44ba5e766a29576426a219b400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85664/commits/d3711b97ffc64705c56e16c8b88c4128538c8072
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #85038
----
- doc/stdenv/stdenv.xml        | 10 ++++++++++
- pkgs/stdenv/generic/setup.sh |  1 +
- 2 files changed, 11 insertions(+)
-
-diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
-index 1e97bf6157bb..78e71b032d7d 100644
---- a/doc/stdenv/stdenv.xml
-+++ b/doc/stdenv/stdenv.xml
-@@ -727,6 +727,16 @@ passthru.updateScript = [ ../../update.sh pname "--requested-release=unstable" ]
- 
-    <variablelist>
-     <title>Variables controlling the patch phase</title>
-+    <varlistentry>
-+     <term>
-+      <varname>dontPatch</varname>
-+     </term>
-+     <listitem>
-+      <para>
-+       Set to true to skip the patch phase.
-+      </para>
-+     </listitem>
-+    </varlistentry>
-     <varlistentry>
-      <term>
-       <varname>patches</varname>
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index ad52c8e5a7c9..839757945a2b 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1266,6 +1266,7 @@ genericBuild() {
- 
-     for curPhase in $phases; do
-         if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then continue; fi
-+        if [[ "$curPhase" = patchPhase && -n "${dontPatch:-}" ]]; then continue; fi
-         if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
-         if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
-         if [[ "$curPhase" = checkPhase && -z "${doCheck:-}" ]]; then continue; fi
+[nixlore: commit d3711b97ffc64705c56e16c8b88c4128538c8072 is a merge and has no patch of its own.]
