@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: fix build for aarch64
-Date: Tue, 21 Apr 2020 17:49:57 +0000
-Message-ID: <84693.c617315905@nixpkgs.nixlore.dev>
-In-Reply-To: <84693@nixpkgs.nixlore.dev>
-References: <84693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
+Date: Tue, 21 Apr 2020 18:00:59 +0000
+Message-ID: <84943.c617321863@nixpkgs.nixlore.dev>
+In-Reply-To: <84943@nixpkgs.nixlore.dev>
+References: <84943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84693#issuecomment-617315905
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-617321863
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needs rebase
+@GrahamcOfBorg build python37Packages.qiskit python38Packages.qiskit-ignis
