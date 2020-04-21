@@ -1,29 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Mon, 20 Apr 2020 18:41:36 +0000
-Message-ID: <76653.rc411605650@nixpkgs.nixlore.dev>
-In-Reply-To: <76653.rc411421034@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev> <76653.rc411421034@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 11:50:28 +0000
+Message-ID: <76653.c617131871@nixpkgs.nixlore.dev>
+In-Reply-To: <76653@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r411605650
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-617131871
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/agda.section.md b/doc/languages-frameworks/agda.section.md
-> @@ -0,0 +1,80 @@
-> [...]
-> +```
-> +
-> +If you want to use a library in your home directory (for instance if it doesn't have a nix derivation or is a development version) then an attribute set can be passed into `agda.withPackages` with the following arguments:
-> +
-> +```
-> +agda.withPackages {
-> +  pkgs = [ agda.standard-library ];
-> +  homeLibraries = "path/to/my/package.agda-lib";
+I have fixed up all the tests by making sure .agda-lib files don't get put in the store. I'll have a look at the remaining documentation issues in a bit. 
 
-> Yes, tbh I'm not sure how to fix this. We could set --local-interfaces everywhere (i.e even when building libraries)
-
-I think that's a fair workaround. After all, from what you said I get the impression that this `_build` directory is a fairly new feature, so it's ok to not immediately support it.
+I am thinking it is best for now to not try to add an agda-lib file to agda as suggested in https://github.com/agda/agda/issues/4613 , and allow this to be done by upstream agda. We can either ignore the issue and hope we don't accidently put any agda-lib files in the store again or we can put on `--local-interfaces` everywhere
