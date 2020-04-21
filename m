@@ -1,29 +1,42 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "peelz" <LouisTakePILLz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r8125: 9.003.02 -> 9.003.05
-Date: Tue, 21 Apr 2020 11:14:18 +0000
-Message-ID: <85669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r8125: 9.003.02 -> 9.003.05
+Date: Tue, 21 Apr 2020 11:14:19 +0000
+Message-ID: <85669.patch.02b3cac1090c@nixpkgs.nixlore.dev>
+In-Reply-To: <85669@nixpkgs.nixlore.dev>
+References: <85669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85669/commits/02b3cac1090c3925096e7ff1c58cb0b41c233f09
 X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested the kernel module ~~Tested execution of all binary files (usually in `./result/bin/`)~~
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85669
-base-commit: 6e673204e8c7c9809ceb3080b67b085c0e9d7e34
+ pkgs/os-specific/linux/r8125/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/r8125/default.nix b/pkgs/os-specific/linux/r8125/default.nix
+index a837b2261380..8cdf11f80add 100644
+--- a/pkgs/os-specific/linux/r8125/default.nix
++++ b/pkgs/os-specific/linux/r8125/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   pname = "r8125";
+   # On update please verify (using `diff -r`) that the source matches the
+   # realtek version.
+-  version = "9.003.02";
++  version = "9.003.05";
+ 
+   # This is a mirror. The original website[1] doesn't allow non-interactive
+   # downloads, instead emailing you a download link.
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "ibmibmibm";
+     repo = "r8125";
+-    rev = "${version}";
+-    sha256 = "09ip17x8nhcpxkkhyyawkmd10n73j2ffh1i2nmsr7l3jfq7f9zac";
++    rev = version;
++    sha256 = "016vh997xjs01si0zzs572vgflq3czxd0v4m7h1m3qxcv2cvq7i0";
+   };
+ 
+   hardeningDisable = [ "pic" ];
