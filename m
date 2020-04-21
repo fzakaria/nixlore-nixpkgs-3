@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: 1.5.0 -> 1.6.0
-Date: Mon, 20 Apr 2020 18:27:23 +0000
-Message-ID: <79953.merged.1587407243@nixpkgs.nixlore.dev>
-In-Reply-To: <79953@nixpkgs.nixlore.dev>
-References: <79953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oauth2_proxy: 3.2.0 -> 5.1.0
+Date: Tue, 21 Apr 2020 07:31:18 +0000
+Message-ID: <79840.c617006206@nixpkgs.nixlore.dev>
+In-Reply-To: <79840@nixpkgs.nixlore.dev>
+References: <79840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79953
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79840#issuecomment-617006206
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbd074217cd11b6e14abec24655091b83aacc6f.
+@GrahamcOfBorg build oauth2_proxy
