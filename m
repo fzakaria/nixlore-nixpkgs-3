@@ -1,17 +1,26 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Agda rework
-Date: Tue, 21 Apr 2020 11:50:28 +0000
-Message-ID: <76653.c617131871@nixpkgs.nixlore.dev>
-In-Reply-To: <76653@nixpkgs.nixlore.dev>
-References: <76653@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 13:39:17 +0000
+Message-ID: <76653.rc412192812@nixpkgs.nixlore.dev>
+In-Reply-To: <76653.patch.b78a5a0e7980@nixpkgs.nixlore.dev>
+References: <76653@nixpkgs.nixlore.dev> <76653.patch.b78a5a0e7980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#issuecomment-617131871
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76653#discussion_r412192812
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed up all the tests by making sure .agda-lib files don't get put in the store. I'll have a look at the remaining documentation issues in a bit. 
+> diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
+> @@ -0,0 +1,63 @@
+> +import ./make-test-python.nix ({ pkgs, ... }:
+> +
+> +let
+> +  testfile = pkgs.writeText "TestModule.agda" ''
+> +    module TestModule where
+> +  '';
+> +  # Make sure this does not get put in the nix store as an agda-lib file
+> +  mylibFile = pkgs.writeText "agda-lib-file" ''
 
-I am thinking it is best for now to not try to add an agda-lib file to agda as suggested in https://github.com/agda/agda/issues/4613 , and allow this to be done by upstream agda. We can either ignore the issue and hope we don't accidently put any agda-lib files in the store again or we can put on `--local-interfaces` everywhere
+Another fix would be to use `pkgs.writeTextDir` I believe.
