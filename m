@@ -1,37 +1,27 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfido2: make builds reproducible
-Date: Tue, 21 Apr 2020 07:45:18 +0000
-Message-ID: <85659.patch.e812c48f2dff@nixpkgs.nixlore.dev>
-In-Reply-To: <85659@nixpkgs.nixlore.dev>
-References: <85659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] BLAS/LAPACK fix fallout from #83888
+Date: Tue, 21 Apr 2020 08:33:30 +0000
+Message-ID: <85636.rc411985008@nixpkgs.nixlore.dev>
+In-Reply-To: <85636.rc411774054@nixpkgs.nixlore.dev>
+References: <85636@nixpkgs.nixlore.dev> <85636.rc411774054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85659/commits/e812c48f2dff365b30b75a9c41d320cdad288f4a
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#discussion_r411985008
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfido2/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/doc/using/overlays.xml b/doc/using/overlays.xml
+> @@ -137,4 +137,80 @@ self: super:
+> [...]
+> +     <para>
+> +       This overlay uses Intel’s MKL library for both BLAS and LAPACK
+> +       interfaces. Note that the same can be accomplished at runtime
+> +       using <literal>LD_PRELOAD</literal> of libblas.so.3 and
+> +       liblapack.so.3.
+> +     </para>
+> +   </section>
+> + </section>
 
-diff --git a/pkgs/development/libraries/libfido2/default.nix b/pkgs/development/libraries/libfido2/default.nix
-index 30ecdda3da2c..b062b10732e2 100644
---- a/pkgs/development/libraries/libfido2/default.nix
-+++ b/pkgs/development/libraries/libfido2/default.nix
-@@ -22,6 +22,14 @@ stdenv.mkDerivation rec {
-   buildInputs = [ hidapi libcbor openssl ]
-     ++ stdenv.lib.optionals stdenv.isLinux [ udev ];
- 
-+  patches = [
-+    # make build reproducible
-+    (fetchpatch {
-+      url = "https://github.com/Yubico/libfido2/commit/e79f7d7996e70d6b2ae9826fce81d61659cab4f6.patch";
-+      sha256 = "0jwg69f95qqf0ym24q1ka50d3d3338cyw4fdfzpw4sab0shiaq9v";
-+    })
-+  ];
-+
-   cmakeFlags = [
-     "-DUDEV_RULES_DIR=${placeholder "out"}/etc/udev/rules.d"
-     "-DUSE_HIDAPI=1"
+Can we add a paragraph and an example for howto select LP64/ILP64 with the new version. Consider the following situation: someone is writing a new derivation which needs a specific API (eg. ILP64, thanks btw for chaning the name) and uses the new attributes (blas, lapack) as inputs. What needs to be done to ensure this? I guess that `assert (blas.is64bit) ...` is only a safeguard, not the selector?
