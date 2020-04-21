@@ -1,56 +1,40 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Tue, 21 Apr 2020 10:13:48 +0000
-Message-ID: <85567.rc412056663@nixpkgs.nixlore.dev>
-In-Reply-To: <85567.rc411474544@nixpkgs.nixlore.dev>
-References: <85567@nixpkgs.nixlore.dev> <85567.rc411474544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.26.1 -> 2.26.2 (security, CVE-2020-11008)
+Date: Tue, 21 Apr 2020 10:14:05 +0000
+Message-ID: <85666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r412056663
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85666
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -212,7 +212,20 @@ environment.systemPackages = [
-> [...]
-> +     <para>
-> +       Now nginx web server started in sandbox mode. By default, recording is
-> +       allowed in <literal>/var/spool/nginx</literal>. To allow writing to other folders,
-> +       use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
-> +       <programlisting>
-> +systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
-> +       </programlisting>
-> +       Breaks the nginx lua and pagespeed modules. To correct work need disable <literal>MemoryDenyWriteExecute</literal>
+See: https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.17.5.txt
 
-@flokli simple worked variant 
-```
-  nixpkgs.overlays = [
-    (self: super: {
-      php = pkgs.php72;
-      phpPackages = pkgs.php72Packages;
-      nginx = super.nginx.override {
-        withDebug = false;
-        withStream = false;
-        withMail = false;
-        modules = [
-          pkgs.nginxModules.lua
-        ];
-      };
-    })
-  ];
-```
-and
-```
-MemoryDenyWriteExecute = (if pkgs.nginx.modules == [ pkgs.nginxModules.lua ] then false else true);
-```
-If change to 
-```
-        modules = [
-          pkgs.nginxModules.lua
-          pkgs.nginxModules.rtmp
-        ];
-```
-Not worked.
-What other method is there?
+###### Motivation for this change
+
+I did already test the basic functionality and it should be fine, ~~but I'll do some additional checks to be sure.~~ -> LGTM :)
+
+Diffoscope: No file additions/removals.
+
+~~TODO: Needs port to stable (but `2.25.3 -> 2.25.4` might be better / more appropriate).~~
+Done: See links/references at the bottom of this page.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85666
+base-commit: f7f742f9fb296ad5fe11e698707dd0582d405330
