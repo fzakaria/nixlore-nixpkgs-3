@@ -1,17 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "elseym" <elseym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: System git version suffix is not computed correctly when nixpkgs is a git worktree
-Date: Mon, 20 Apr 2020 20:56:04 +0000
-Message-ID: <48539.c616804324@nixpkgs.nixlore.dev>
+Date: Tue, 21 Apr 2020 13:37:21 +0000
+Message-ID: <48539.c617185120@nixpkgs.nixlore.dev>
 In-Reply-To: <48539@nixpkgs.nixlore.dev>
 References: <48539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48539#issuecomment-616804324
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48539#issuecomment-617185120
+X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the only place this is called checks to see if the `.git` is a git repository first, and seems to fail that check. I'm not sure how this altered code is ever called unless someone is manually called commitIdFromGitRepo in their own nix code.
+f0f040c3f7f07fa4dc28b32d44e1db78fa3a0cc1 removed parsing of the git revision from the git-repository for both `config.system.nixos.revision` and `config.system.nixos.versionSuffix`. afaics `revisionWithDefault` is now only used when building the docs.
 
-https://github.com/NixOS/nixpkgs/blob/3bbd074217cd11b6e14abec24655091b83aacc6f/lib/trivial.nix#L183-L198
+maybe your 'cmpkgs' is newer than this commit and therefore doesn't provide this functionality anymore? or maybe your git-worktree-checkout is broken (on a git-worktree-level, so that the now 'dead-code' in `lib.commitIdFromGitRepo` can't parse it).
