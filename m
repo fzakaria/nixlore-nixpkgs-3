@@ -1,45 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: waybar not showing bar
-Date: Tue, 21 Apr 2020 11:01:51 +0000
-Message-ID: <85668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r8125: 9.003.02 -> 9.003.05
+Date: Tue, 21 Apr 2020 11:14:18 +0000
+Message-ID: <85669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85668
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85669
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I can start waybar and the process is running, but no bar appears. This happens since e233a9d4dd1484d2b79e496d45f5e785642638ef (I am still investigating which exact commit on staging broke it).
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested the kernel module ~~Tested execution of all binary files (usually in `./result/bin/`)~~
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85668
+GitHub: https://github.com/NixOS/nixpkgs/pull/85669
+base-commit: 6e673204e8c7c9809ceb3080b67b085c0e9d7e34
