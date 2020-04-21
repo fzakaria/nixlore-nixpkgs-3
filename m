@@ -1,17 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.stylish-haskell: fix broken dependencies
-Date: Tue, 21 Apr 2020 10:40:18 +0000
-Message-ID: <85656.c617099545@nixpkgs.nixlore.dev>
-In-Reply-To: <85656@nixpkgs.nixlore.dev>
-References: <85656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pulsectl: init at 20.4.3
+Date: Tue, 21 Apr 2020 10:56:01 +0000
+Message-ID: <85565.rc412082810@nixpkgs.nixlore.dev>
+In-Reply-To: <85565.rc411884045@nixpkgs.nixlore.dev>
+References: <85565@nixpkgs.nixlore.dev> <85565.rc411884045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85656#issuecomment-617099545
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85565#discussion_r412082810
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure if I should pull request this to the 20.03 branch or just wait until the whole stackage version is updated for 20.03
+> diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +      libpulse = "${libpulseaudio.out}/lib/libpulse${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +      librt = "${glibc.out}/lib/librt${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +    })
+> +  ];
+> +
+> +  checkInputs = [ pulseaudio ];
+> +  checkPhase = ''
+> +    python -m unittest pulsectl.tests.all
 
-The release branches don't have the Hackage package sets updated automatically, so just targeting the 20.03 release with this PR is fine!
+Done
