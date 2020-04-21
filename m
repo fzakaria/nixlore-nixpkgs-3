@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Init privacyIDEA packages and modules
-Date: Tue, 21 Apr 2020 19:46:33 +0000
-Message-ID: <85687.rc412443308@nixpkgs.nixlore.dev>
-In-Reply-To: <85687.patch.f1f0e82c5093@nixpkgs.nixlore.dev>
-References: <85687@nixpkgs.nixlore.dev> <85687.patch.f1f0e82c5093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8812au: 5.2.20.2_28373.20190903 -> 5.6.4.2_35491.20200318
+Date: Tue, 21 Apr 2020 19:48:23 +0000
+Message-ID: <85705.c617377101@nixpkgs.nixlore.dev>
+In-Reply-To: <85705@nixpkgs.nixlore.dev>
+References: <85705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687#discussion_r412443308
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85705#issuecomment-617377101
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/privacyidea.nix b/nixos/modules/services/security/privacyidea.nix
-> @@ -0,0 +1,296 @@
-> [...]
-> +        type = types.str;
-> +        default = "/var/lib/privacyidea";
-> +        description = ''
-> +          Directory where all PrivacyIDEA files will be placed by default.
-> +        '';
-> +      };
-> +
-> +      runDir = mkOption {
-
-I'm not familiar with this software... is there a practical use case for changing this option from the default value?
+We should backport this to 20.03
