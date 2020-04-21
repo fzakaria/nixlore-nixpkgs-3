@@ -1,62 +1,64 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python.pkgs.flask-versioned: init at 0.9.4-20101221
-Date: Tue, 21 Apr 2020 14:58:34 +0000
-Message-ID: <85687.patch.1a2852b447e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python.pkgs.huey: init at 2.2.0
+Date: Tue, 21 Apr 2020 14:58:35 +0000
+Message-ID: <85687.patch.38c5add29c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <85687@nixpkgs.nixlore.dev>
 References: <85687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687/commits/1a2852b447e97bae0967f00a4451ece6936762ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85687/commits/38c5add29c0ab1b637ce060ba288f82d29a1501a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flask-versioned/default.nix               | 23 +++++++++++++++++++
+ .../python-modules/huey/default.nix           | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-versioned/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/huey/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-versioned/default.nix b/pkgs/development/python-modules/flask-versioned/default.nix
+diff --git a/pkgs/development/python-modules/huey/default.nix b/pkgs/development/python-modules/huey/default.nix
 new file mode 100644
-index 000000000000..c4e9f16bceb2
+index 000000000000..28a801de71a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-versioned/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, flask }:
++++ b/pkgs/development/python-modules/huey/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildPythonPackage, fetchFromGitHub, redis }:
 +
 +buildPythonPackage rec {
-+  pname = "Flask-Versioned";
-+  version = "0.9.4-20101221";
++  pname = "huey";
++  version = "2.2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "pilt";
-+    repo = "flask-versioned";
-+    rev = "38046fb53a09060de437c90a5f7370a6b94ffc31"; # no tags
-+    sha256 = "1wim9hvx7lxzfg35c0nc7p34j4vw9mzisgijlz4ibgykah4g1y37";
++    owner = "coleifer";
++    repo = pname;
++    rev = version;
++    sha256 = "1hgic7qrmb1kxvfgf2qqiw39nqyknf17pjvli8jfzvd9mv7cb7hh";
 +  };
 +
-+  propagatedBuildInputs = [ flask ];
++  propagatedBuildInputs = [ redis ];
 +
-+  meta = with stdenv.lib; {
-+    description = "Flask plugin to rewrite file paths to add version info";
-+    homepage = https://github.com/pilt/flask-versioned;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ globin ];
++  # connects to redis
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A little task queue for python";
++    homepage = "https://github.com/coleifer/huey";
++    license = licenses.mit;
++    maintainers = [ maintainers.globin ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad05977984c6..55752407edb3 100644
+index 55752407edb3..cdee7870eb47 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3711,6 +3711,8 @@ in {
+@@ -2895,6 +2895,8 @@ in {
  
-   flask_testing = callPackage ../development/python-modules/flask-testing { };
+   hglib = callPackage ../development/python-modules/hglib {};
  
-+  flask-versioned = callPackage ../development/python-modules/flask-versioned { };
++  huey = callPackage ../development/python-modules/huey { };
 +
-   flask_wtf = callPackage ../development/python-modules/flask-wtf { };
+   humanize = callPackage ../development/python-modules/humanize { };
  
-   wtforms = callPackage ../development/python-modules/wtforms { };
+   humanfriendly = callPackage ../development/python-modules/humanfriendly { };
