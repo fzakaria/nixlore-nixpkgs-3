@@ -1,31 +1,28 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] BLAS/LAPACK fix fallout from #83888
-Date: Tue, 21 Apr 2020 16:13:11 +0000
-Message-ID: <85636.rc412300340@nixpkgs.nixlore.dev>
-In-Reply-To: <85636.rc411774054@nixpkgs.nixlore.dev>
-References: <85636@nixpkgs.nixlore.dev> <85636.rc411774054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Tue, 21 Apr 2020 16:23:01 +0000
+Message-ID: <85690.rc412303218@nixpkgs.nixlore.dev>
+In-Reply-To: <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev> <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85636#discussion_r412300340
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412303218
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/overlays.xml b/doc/using/overlays.xml
-> @@ -137,4 +137,80 @@ self: super:
+> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
+> @@ -1,42 +1,49 @@
 > [...]
-> +     <para>
-> +       This overlay uses Intel’s MKL library for both BLAS and LAPACK
-> +       interfaces. Note that the same can be accomplished at runtime
-> +       using <literal>LD_PRELOAD</literal> of libblas.so.3 and
-> +       liblapack.so.3.
-> +     </para>
-> +   </section>
-> + </section>
+> +    rev = version;
+> +    sha256 = "0l4lavaywih5lzwgxcbnvdrxhpvkrmh56li06s3aryikngxwsk3z";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
+> -  buildInputs = [ obs-studio ];
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ qt5.qtbase.dev obs-studio ];
 
-Updated the documentation based on this. Let me know if anything more is needed.
-
-> What needs to be done to ensure this? I guess that assert (blas.is64bit) ... is only a safeguard, not the selector?
-
-Yes - right now assert is the only good way to do this. By default, LP64 should be used for compatibility, with ILP64 carrying the assertion. Perhaps there is a better way to handle this?
+I'm not sure whether `wrapQtAppsHook` is needed (or preferable) in this case, considering it's a library.
+I tried to follow the obs-v4l2sink README's build steps as closely as possible and this approach seemed to work.
