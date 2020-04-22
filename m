@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison: fix unison-fsmonitor wrapper in an empty PATH
-Date: Wed, 22 Apr 2020 11:23:07 +0000
-Message-ID: <85761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison: fix unison-fsmonitor wrapper in an empty PATH
+Date: Wed, 22 Apr 2020 11:23:08 +0000
+Message-ID: <85761.patch.c5ffdb39ca2e@nixpkgs.nixlore.dev>
+In-Reply-To: <85761@nixpkgs.nixlore.dev>
+References: <85761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85761/commits/c5ffdb39ca2e6f473c336ffd6743ab336edc31b7
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +16,26 @@ Fixes:
 /nix/store/hyk3aky49zm2chq5cwclrsm56iqwfzwj-unison-2.51.2/bin/unison-fsmonitor: line 2: grep: command not found
 
 Happens when running unison in a systemd service.
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85761
-base-commit: ace7b9313181c4fc57fecd58880e467411355276
+ pkgs/applications/networking/sync/unison/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/unison/default.nix b/pkgs/applications/networking/sync/unison/default.nix
+index 535757503ca6..7b7318544c56 100644
+--- a/pkgs/applications/networking/sync/unison/default.nix
++++ b/pkgs/applications/networking/sync/unison/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchFromGitHub, ocamlPackages, fontschumachermisc, xset, makeWrapper, ncurses
++{stdenv, fetchFromGitHub, ocamlPackages, fontschumachermisc, xset, makeWrapper, ncurses, gnugrep
+ , enableX11 ? true}:
+ 
+ let inherit (ocamlPackages) ocaml lablgtk; in
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (rec {
+   postInstall = if enableX11 then ''
+     for i in $(cd $out/bin && ls); do
+       wrapProgram $out/bin/$i \
+-        --run "[ -n \"\$DISPLAY\" ] && (${xset}/bin/xset q | grep -q \"${fontschumachermisc}\" || ${xset}/bin/xset +fp \"${fontschumachermisc}/lib/X11/fonts/misc\")"
++        --run "[ -n \"\$DISPLAY\" ] && (${xset}/bin/xset q | ${gnugrep}/bin/grep -q \"${fontschumachermisc}\" || ${xset}/bin/xset +fp \"${fontschumachermisc}/lib/X11/fonts/misc\")"
+     done
+   '' else "";
+ 
