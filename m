@@ -1,34 +1,78 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Joshua Fern" <JoshuaFern@ProtonMail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dosbox-staging: init at v0.75.0
-Date: Wed, 22 Apr 2020 02:37:53 +0000
-Message-ID: <85744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dosbox-staging: init at v0.75.0-rc1
+Date: Wed, 22 Apr 2020 02:37:54 +0000
+Message-ID: <85744.patch.e01bfe526692@nixpkgs.nixlore.dev>
+In-Reply-To: <85744@nixpkgs.nixlore.dev>
+References: <85744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744/commits/e01bfe52669263ffa24b7c41cbdd36380a3d9d9b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[dosbox-staging](https://github.com/dosbox-staging/dosbox-staging) attempts to modernize the DOSBox codebase by using current development practices and tools, fixing issues, and adding features that better support today's systems.
-
-If you review and install this package, please check that your icon/desktop file is working correctly on your DE of choice.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85744
-base-commit: b231ac2101b1d5289525ff60fdaa442680570740
+ .../misc/emulators/dosbox-staging/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/misc/emulators/dosbox-staging/default.nix
+
+diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
+new file mode 100644
+index 000000000000..1e238012e033
+--- /dev/null
++++ b/pkgs/misc/emulators/dosbox-staging/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, lib, fetchFromGitHub, autoconf, autoconf-archive, automake, pkgconfig, alsaLib, SDL2, SDL2_net, libGL, libGLU, libogg, opusfile }:
++
++stdenv.mkDerivation rec {
++  pname = "dosbox-staging";
++  version = "v0.75.0-rc1";
++
++  src = fetchFromGitHub {
++    owner = "dreamer";
++    repo = pname;
++    rev = version;
++    sha256 = "0yr4ifpwk49cgy60y56hkpsyx89f8n45yqq5a9f8rvyq56m1nr1x";
++  };
++
++  hardeningDisable = [ "format" ];
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ autoconf autoconf-archive automake SDL2 libGL libGLU libogg opusfile alsaLib SDL2_net ];
++
++  preConfigure = "./autogen.sh";
++
++  preBuild = ''
++    buildFlagsArray=( "CXXFLAGS=-O3 -DNDEBUG" )
++  '';
++
++  postInstall = ''
++    mkdir -p $out/share/applications
++    cp $src/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
++    mkdir -p $out/share/icons/hicolor/scalable/apps
++    cp $src/contrib/icons/dosbox-staging.svg $out/share/icons/hicolor/scalable/apps/dosbox-staging.svg
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A modernized DOS emulator";
++    homepage = "https://github.com/dreamer/dosbox-staging";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ joshuafern ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index febca8418674..9b4a4b728187 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25227,6 +25227,8 @@ in
+ 
+   dosbox = callPackage ../misc/emulators/dosbox { };
+ 
++  dosbox-staging = callPackage ../misc/emulators/dosbox-staging { };
++
+   dpkg = callPackage ../tools/package-management/dpkg { };
+ 
+   dumb = callPackage ../misc/dumb { };
