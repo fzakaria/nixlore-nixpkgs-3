@@ -1,23 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
-Date: Wed, 22 Apr 2020 04:54:24 +0000
-Message-ID: <85225.rc412668896@nixpkgs.nixlore.dev>
-In-Reply-To: <85225.rc412519255@nixpkgs.nixlore.dev>
-References: <85225@nixpkgs.nixlore.dev> <85225.rc412519255@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.merlin:_3.3.3_=E2=86=92_3.3.4?=
+Date: Wed, 22 Apr 2020 05:24:49 +0000
+Message-ID: <85275.merged.1587533089@nixpkgs.nixlore.dev>
+In-Reply-To: <85275@nixpkgs.nixlore.dev>
+References: <85275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r412668896
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85275
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
-> @@ -89,43 +89,49 @@ in {
->  
->      systemd.services.unit = {
->        description = "Unit App Server";
-> -      after = [ "network.target" ];
-> +      after = [ "network-online.target" ];
-
-There were cases when the service did not strated after a reboot.
+Merged into master as 513e1339c0728df254b40efd49a67fb8653681e3.
