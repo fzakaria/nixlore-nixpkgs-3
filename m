@@ -1,41 +1,37 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] ninja: fix 404'ing patch
-Date: Wed, 22 Apr 2020 01:27:03 +0000
-Message-ID: <85742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ninja: fix 404'ing patch
+Date: Wed, 22 Apr 2020 01:27:04 +0000
+Message-ID: <85742.patch.91d4e9aa97ab@nixpkgs.nixlore.dev>
+In-Reply-To: <85742@nixpkgs.nixlore.dev>
+References: <85742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85742/commits/91d4e9aa97ab19a1364159a7617336aeb6a864f8
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Kyndig on IRC noticed that building `ninja` from source would fail due
-to this patch 404'ing (because the repo appears to no longer exist).
-Fetch from upstream instead.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @worldofpeace
-
-Verified nothing changed with `nixpkgs-review rev HEAD --branch release-20.03`.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/85741.
-
+to a patch 404'ing (because the repo appears to no longer exist). Fetch
+from upstream instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85742
-base-commit: 9e523c4d71e43461e4429a5ccbae8b0880ff2478
+ pkgs/development/tools/build-managers/ninja/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/ninja/default.nix b/pkgs/development/tools/build-managers/ninja/default.nix
+index 7001510d52d6..b9d865c72124 100644
+--- a/pkgs/development/tools/build-managers/ninja/default.nix
++++ b/pkgs/development/tools/build-managers/ninja/default.nix
+@@ -21,10 +21,9 @@ stdenv.mkDerivation rec {
+       sha256 = "0zsg46jflsh644jccrcgyfalr7fkzrv041kyi8644nyk923gcrl9";
+     })
+     # https://github.com/ninja-build/ninja/issues/1510 - fix w/musl, possibly BSDs?
+-    #
+     (fetchpatch {
+       name = "fix-issue-1510.patch";
+-      url = https://github.com/makepost/ninja/commit/567815df38a2ff54ad7478a90bd75c91e434236a.patch;
++      url = "https://github.com/ninja-build/ninja/commit/567815df38a2ff54ad7478a90bd75c91e434236a.patch";
+       sha256 = "0zd0xyi7h2066nw1dsk76c7yf71b0f7v4p5nljda7jxi01vpdh69";
+     })
+   ];
