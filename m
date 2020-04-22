@@ -1,15 +1,15 @@
-From: "ptman" <ptman@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alertmanager behaviour changed on upgrade from 19.09 -> 20.03
-Date: Wed, 22 Apr 2020 09:05:48 +0000
-Message-ID: <85660.c617652420@nixpkgs.nixlore.dev>
-In-Reply-To: <85660@nixpkgs.nixlore.dev>
-References: <85660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwsafe 1.09.0 -> 3.52.0
+Date: Wed, 22 Apr 2020 09:06:58 +0000
+Message-ID: <85709.merged.1587546418@nixpkgs.nixlore.dev>
+In-Reply-To: <85709@nixpkgs.nixlore.dev>
+References: <85709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85660#issuecomment-617652420
-X-GitHub-Login: ptman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85709
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setting logLevel = "debug"; doesn't help with the grafana error
+Merged into master as 602350a1b656b8a913d9dbd914a5187bc2f22db1.
