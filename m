@@ -1,27 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onionshare: init at 2.2
-Date: Wed, 22 Apr 2020 19:15:34 +0000
-Message-ID: <85765.rc413251392@nixpkgs.nixlore.dev>
-In-Reply-To: <85765.rc413244361@nixpkgs.nixlore.dev>
-References: <85765@nixpkgs.nixlore.dev> <85765.rc413244361@nixpkgs.nixlore.dev>
+Subject: Re: Digitalocean metadata doesn't work anymore after switching to 20.03
+Date: Wed, 22 Apr 2020 19:19:07 +0000
+Message-ID: <85796.closed.1587583147@nixpkgs.nixlore.dev>
+In-Reply-To: <85796@nixpkgs.nixlore.dev>
+References: <85796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85765#discussion_r413251392
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85796
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +    ];
-> +
-> +    patches = [ ./fix-paths.patch ];
-> +
-> +    # replace @tor@, @obfs4@, @geoip@ w/ store paths.
-> +    inherit tor obfs4;
-> +    inherit (tor) geoip;
-> +    postPatch = "substituteAllInPlace onionshare/common.py";
-
-What is the goal of your requested change?
+Closed.
