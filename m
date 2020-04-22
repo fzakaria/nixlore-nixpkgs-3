@@ -1,32 +1,33 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/29] phototonic: use qt5's mkDerivation
-Date: Wed, 22 Apr 2020 19:40:20 +0000
-Message-ID: <85805.patch.24490a6e4a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/29] openbrf: use qt5's mkDerivation
+Date: Wed, 22 Apr 2020 19:40:21 +0000
+Message-ID: <85805.patch.02635e374779@nixpkgs.nixlore.dev>
 In-Reply-To: <85805@nixpkgs.nixlore.dev>
 References: <85805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85805/commits/24490a6e4a74c64c6cb976eb10ed96fed1ba6eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85805/commits/02635e3747799b9c99d14f81bcb597c27b84a0d2
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 606a15d9d8d3fb9239396f093ed1b2e196c92376)
+(cherry picked from commit 9f0dba130281d5828991163b4b1c0e2123a81281)
 ---
- pkgs/applications/graphics/phototonic/default.nix | 4 ++--
+ pkgs/applications/misc/openbrf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/phototonic/default.nix b/pkgs/applications/graphics/phototonic/default.nix
-index 5e7fb5cf7a0a..9d18d6051100 100644
---- a/pkgs/applications/graphics/phototonic/default.nix
-+++ b/pkgs/applications/graphics/phototonic/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchFromGitHub, qtbase, qmake, exiv2 }:
-+{ mkDerivation, stdenv, fetchFromGitHub, qtbase, qmake, exiv2 }:
+diff --git a/pkgs/applications/misc/openbrf/default.nix b/pkgs/applications/misc/openbrf/default.nix
+index b8b6e42d5cf5..1ec2f6ce89db 100644
+--- a/pkgs/applications/misc/openbrf/default.nix
++++ b/pkgs/applications/misc/openbrf/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv, fetchFromGitHub, qtbase, vcg, glew, qmake, libGLU_combined }:
++{ mkDerivation, stdenv, fetchFromGitHub, qtbase, vcg, glew, qmake, libGLU_combined }:
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "phototonic";
-   version = "2.1";
  
+-stdenv.mkDerivation {
++mkDerivation {
+   name = "openbrf-unstable-2016-01-09";
+ 
+   src = fetchFromGitHub {
