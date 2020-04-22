@@ -1,27 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dropbox: new module
-Date: Wed, 22 Apr 2020 03:39:05 +0000
-Message-ID: <85699.rc412645034@nixpkgs.nixlore.dev>
-In-Reply-To: <85699.patch.c8d7d38feade@nixpkgs.nixlore.dev>
-References: <85699@nixpkgs.nixlore.dev> <85699.patch.c8d7d38feade@nixpkgs.nixlore.dev>
+Subject: Re: hakyll package on 20.03 has preview server disabled
+Date: Wed, 22 Apr 2020 03:58:48 +0000
+Message-ID: <85670.c617534797@nixpkgs.nixlore.dev>
+In-Reply-To: <85670@nixpkgs.nixlore.dev>
+References: <85670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699#discussion_r412645034
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85670#issuecomment-617534797
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dropbox.nix b/nixos/modules/services/networking/dropbox.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +      description = "Dropbox daemon";
-> +      after = [ "xembedsniproxy.service" ];
-> +      wants = [ "xembedsniproxy.service" ];
-> +      environment = {
-> +        QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
-> +        QML2_IMPORT_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtQmlPrefix;
-> +      };
-> +      serviceConfig = {
+Here's a snippet of the build output of `callHackage "hakyll" "4.13.0.1" {}`:
+```
+Configuring hakyll-4.13.0.1...
+Flags chosen: buildwebsite=False, checkexternal=True, previewserver=False,
+usepandoc=True, watchserver=True
+```
 
-Upstream service file would be indeed nicer. How do other distros handle this?
+I don't understand why the `previewServer=False` flag is being set though. Still investigating.
