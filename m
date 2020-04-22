@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.gappalib:_1.4.1_=E2=86=92_1.4.3?=
 Date: Wed, 22 Apr 2020 13:04:53 +0000
-Message-ID: <85690.rc412963623@nixpkgs.nixlore.dev>
-In-Reply-To: <85690.rc412954111@nixpkgs.nixlore.dev>
-References: <85690@nixpkgs.nixlore.dev> <85690.rc412954111@nixpkgs.nixlore.dev>
+Message-ID: <85771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412963623
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85771
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
-> @@ -1,42 +1,49 @@
-> [...]
-> -  nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
-> -  buildInputs = [ obs-studio ];
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ qt5.qtbase.dev obs-studio ];
->  
->    patches = [
-> -    ./0001-find-ObsPluginHelpers.cmake-in-the-obs-src.patch
-> +    ./fix-v4l2device_close-segfault.patch
+###### Motivation for this change
 
-Oh, it leads to UB. :woman_shrugging:
+Compatibility with Coq ≥ 8.10
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85771
+base-commit: 81902419ddb83f4d3cbe1750317ce1669e2ca73e
