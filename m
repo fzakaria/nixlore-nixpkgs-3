@@ -1,48 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_i3:_4.18_=E2=86=92_4.18.1?=
-Date: Wed, 22 Apr 2020 07:38:53 +0000
-Message-ID: <85749.patch.66a94696c599@nixpkgs.nixlore.dev>
-In-Reply-To: <85749@nixpkgs.nixlore.dev>
-References: <85749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] srcOnly: fix invocation and document
+Date: Wed, 22 Apr 2020 07:50:38 +0000
+Message-ID: <85750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85749/commits/66a94696c599ec8aa02b65e01c4798c6b675ad00
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85750
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a bugfix release for v4.18.
+###### Motivation for this change
 
-  • Move parent nodes in scratchpad correctly
-  • i3bar: Call cont_child() more liberally
-  • Fix load_layout crash when floating node doesn't have CT_FLOATING_CON parent
-  • Fix SEGFAULT when i3bar receives invalid input
-  • Revert "floating_reposition: avoid extra tree_render"
-  • Call tree_render if floating move changes workspace
-  • Update EWMH properties on workspace move
-  • cmd_focus_sibling: Fix crash on workspace level
+Previously, callPackage would try and fill the arguments such as `name`
+and `src` which would cause problems if those existed as top-level
+attributes. This also makes it clearer what part is the function
+signature.
 
-https://i3wm.org/downloads/RELEASE-NOTES-4.18.1.txt
+Then document the derivation inline in the code to explain the ellipsis
+and various use-cases.
+
+This is a follow-up on #80903
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/window-managers/i3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index fd964215d455..eec7d88dbc72 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "i3";
--  version = "4.18";
-+  version = "4.18.1";
- 
-   src = fetchurl {
-     url = "https://i3wm.org/downloads/${pname}-${version}.tar.bz2";
--    sha256 = "0dv5g8ycfmijxfjyw8hzsxaf80v09lb73zh7x2vszy78h3amifqz";
-+    sha256 = "0z709cianlzw0x0qwq4361347354xd9ckj1v7vjvhb1zh3x91gws";
-   };
- 
-   nativeBuildInputs = [ which pkgconfig makeWrapper ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/85750
+base-commit: bf801d4ce659768a6580b94fdeb18924c65af628
