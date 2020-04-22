@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] crystal: use llvm 10 exclusively
-Date: Wed, 22 Apr 2020 02:53:47 +0000
-Message-ID: <85445.c617518017@nixpkgs.nixlore.dev>
-In-Reply-To: <85445@nixpkgs.nixlore.dev>
-References: <85445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: optionally wrap mediaplayer.py
+Date: Wed, 22 Apr 2020 03:15:26 +0000
+Message-ID: <85507.c617523654@nixpkgs.nixlore.dev>
+In-Reply-To: <85507@nixpkgs.nixlore.dev>
+References: <85507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85445#issuecomment-617518017
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85507#issuecomment-617523654
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot help with the testing on mac but when #83054 lands, it'll be easy to check all the dependents on linux at least.
+I made the change. Thanks.
