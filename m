@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: replace bazaar with breezy
-Date: Wed, 22 Apr 2020 02:31:15 +0000
-Message-ID: <85539.r397800659@nixpkgs.nixlore.dev>
-In-Reply-To: <85539@nixpkgs.nixlore.dev>
-References: <85539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] crystal: use llvm 10 exclusively
+Date: Wed, 22 Apr 2020 02:52:50 +0000
+Message-ID: <85445.rc412630547@nixpkgs.nixlore.dev>
+In-Reply-To: <85445.rc410884775@nixpkgs.nixlore.dev>
+References: <85445@nixpkgs.nixlore.dev> <85445.rc410884775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85539#pullrequestreview-397800659
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85445#discussion_r412630547
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -108,6 +108,8 @@ let
+>        "all" "docs"
+>      ];
+>  
+> +    LLVM_CONFIG = "${llvm}/bin/llvm-config";
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Ahh, but we still need it for the old versions. Doh.
