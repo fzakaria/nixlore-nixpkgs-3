@@ -1,23 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_openssl:_1.1.1f_=E2=86=92_1.1.1g?=
-Date: Wed, 22 Apr 2020 00:16:32 +0000
-Message-ID: <85734@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_openssl:_1.1.1f_=E2=86=92_1.1.1g?=
+Date: Wed, 22 Apr 2020 00:16:33 +0000
+Message-ID: <85734.patch.ab06bb17dae2@nixpkgs.nixlore.dev>
+In-Reply-To: <85734@nixpkgs.nixlore.dev>
+References: <85734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85734/commits/ab06bb17dae2c7ad2f810a38f184fe4a601b6f8d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #85732
-
----
-
 Fixes: CVE-2020-1967
-```
+
 Segmentation fault in SSL_check_chain (CVE-2020-1967)
 =====================================================
 
@@ -40,22 +36,23 @@ This issue was found by Bernd Edlinger and reported to OpenSSL on 7th April
 - -fanalyzer. Additional analysis was performed by Matt Caswell and Benjamin
 Kaduk.
 
-(cherry picked from commit 6eb4ffd81349c848053ac96ac5b32a5d0ba218c3)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bb4f46855f596f8ba5814459d5d36c9c94ecb259)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85734
-base-commit: a8e2838a29cb4782bd6a1576ac8ff28aa9233486
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 97347dd02e31..7c56fb847fac 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -152,8 +152,8 @@ in {
+   };
+ 
+   openssl_1_1 = common {
+-    version = "1.1.1f";
+-    sha256 = "186c6bfe6ecfba7a5b48c47f8a1673d0f3b0e5ba2e25602dd23b629975da3f35";
++    version = "1.1.1g";
++    sha256 = "0ikdcc038i7jk8h7asq5xcn8b1xc2rrbc88yfm4hqbz3y5s4gc6x";
+     patches = [
+       ./1.1/nix-ssl-cert-file.patch
+ 
