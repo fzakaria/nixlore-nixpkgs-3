@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/texlive: Fix texlive pstricks
-Date: Wed, 22 Apr 2020 16:31:38 +0000
-Message-ID: <85736.rc413133260@nixpkgs.nixlore.dev>
-In-Reply-To: <85736.patch.bb79233b94bd@nixpkgs.nixlore.dev>
-References: <85736@nixpkgs.nixlore.dev> <85736.patch.bb79233b94bd@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 16:34:23 +0000
+Message-ID: <85736.rc413135235@nixpkgs.nixlore.dev>
+In-Reply-To: <85736.rc413133260@nixpkgs.nixlore.dev>
+References: <85736@nixpkgs.nixlore.dev> <85736.rc413133260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#discussion_r413133260
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#discussion_r413135235
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        sha256 = "0qvrc7yxhbl5f4g340z8aql388bwib0m2gxd473skbmviy5bjr3f";
 > +        excludes = [ "texk/dvipdfm-x/ChangeLog" ];
 
-You don't actually need to exclude changelog for this url, it's already excluded in the original.
+indeed, fixed
