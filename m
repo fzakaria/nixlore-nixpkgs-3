@@ -1,19 +1,26 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulumi-bin: darwin fix
-Date: Wed, 22 Apr 2020 18:39:08 +0000
-Message-ID: <85801.r398472363@nixpkgs.nixlore.dev>
-In-Reply-To: <85801@nixpkgs.nixlore.dev>
-References: <85801@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.8 and virtualenv 16.7.9 don't seem to work together
+Date: Wed, 22 Apr 2020 18:45:15 +0000
+Message-ID: <85791.c617961269@nixpkgs.nixlore.dev>
+In-Reply-To: <85791@nixpkgs.nixlore.dev>
+References: <85791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85801#pullrequestreview-398472363
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85791#issuecomment-617961269
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nicksloan to get you unstuck, please refer to https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#how-to-consume-python-modules-using-pip-in-a-virtual-environment-like-i-am-used-to-on-other-operating-systems . Should get you started with a valid dev environment.
 
-Tested it on linux, I don't a Mac, and looks good to me.
+I generally also have to do:
+```
+  postShellHook = ''
+    # Allow the use of wheels.
+    unset SOURCE_DATE_EPOCH
 
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+    PYTHONPATH=$PWD/$venvDir/${python.sitePackages}:$PYTHONPATH
+  '';
+```
+for python to pick up the newly installed packages
