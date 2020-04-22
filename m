@@ -1,27 +1,17 @@
 From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] BLAS/LAPACK fixup and expand docs
-Date: Wed, 22 Apr 2020 22:21:23 +0000
-Message-ID: <85799.rc413372540@nixpkgs.nixlore.dev>
-In-Reply-To: <85799.patch.5a500ff0babb@nixpkgs.nixlore.dev>
-References: <85799@nixpkgs.nixlore.dev> <85799.patch.5a500ff0babb@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 22:22:18 +0000
+Message-ID: <85799.r398624457@nixpkgs.nixlore.dev>
+In-Reply-To: <85799@nixpkgs.nixlore.dev>
+References: <85799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85799#discussion_r413372540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85799#pullrequestreview-398624457
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-> @@ -178,10 +178,10 @@ EOF
-> [...]
-> -    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libblas${stdenv.hostPlatform.extensions.sharedLibrary}
-> -    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcblas${stdenv.hostPlatform.extensions.sharedLibrary}
-> -    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}
-> -    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/liblapacke${stdenv.hostPlatform.extensions.sharedLibrary}
-> +    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libblas${stdenv.hostPlatform.extensions.sharedLibrary}${stdenv.lib.optionalString stdenv.hostPlatform.isLinux ".3"}
-> +    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcblas${stdenv.hostPlatform.extensions.sharedLibrary}${stdenv.lib.optionalString stdenv.hostPlatform.isLinux ".3"}
-> +    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}${stdenv.lib.optionalString stdenv.hostPlatform.isLinux ".3"}
-> +    ln -s $out/lib/libopenblas${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/liblapacke${stdenv.hostPlatform.extensions.sharedLibrary}${stdenv.lib.optionalString stdenv.hostPlatform.isLinux ".3"}
+Changes requested.
 
-This is getting long enough that it might be worth factoring out into a helper var.
+Found an issue w/ the docs; otherwise LGTM.  Currently compiling with and without `mkl` in the stack and will report back when it's done.
