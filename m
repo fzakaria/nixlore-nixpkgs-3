@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.17.0 -> 1.18.0
-Date: Mon, 20 Apr 2020 14:52:26 +0000
-Message-ID: <72556.closed.1587394346@nixpkgs.nixlore.dev>
-In-Reply-To: <72556@nixpkgs.nixlore.dev>
-References: <72556@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests: Leftover tasks towards unified Python integration tests
+Date: Wed, 22 Apr 2020 07:56:10 +0000
+Message-ID: <72828.c617616067@nixpkgs.nixlore.dev>
+In-Reply-To: <72828@nixpkgs.nixlore.dev>
+References: <72828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72556
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/72828#issuecomment-617616067
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+16 to go where most are broken :)
