@@ -1,64 +1,52 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] srcOnly: fix invocation and document
-Date: Wed, 22 Apr 2020 07:50:39 +0000
-Message-ID: <85750.patch.bbbc41918634@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] srcOnly: rename buildInputs to nativeBuildInputs
+Date: Wed, 22 Apr 2020 07:50:40 +0000
+Message-ID: <85750.patch.31ead7d030b2@nixpkgs.nixlore.dev>
 In-Reply-To: <85750@nixpkgs.nixlore.dev>
 References: <85750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85750/commits/bbbc41918634c2388f1fd39db1c8f162e3ab4b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85750/commits/31ead7d030b235fcbb7b6a6d92600f23702c7505
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, callPackage would try and fill the arguments such as `name`
-and `src` which would cause problems if those existed as top-level
-attributes. This also makes it clearer what part is the function
-signature.
-
-Then document the derivation inline in the code to explain the ellipsis
-and various use-cases.
+The only reason to pass build inputs is to extend the unpackPhase with
+custom unpack commands. Eg: add "unrar" to unpack rar sources. And those
+should really be passed as native build inputs. Why? Because
+nativeBuildInputs is for dependencies that are used at build time but
+will not propagate as runtime dependencies. And also, cross-compilation.
 ---
- pkgs/build-support/src-only/default.nix | 17 ++++++++++++++++-
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 17 insertions(+), 2 deletions(-)
+ pkgs/build-support/src-only/default.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/src-only/default.nix b/pkgs/build-support/src-only/default.nix
-index a93b36480908..8ca262a998b2 100644
+index 8ca262a998b2..c721fdf40c69 100644
 --- a/pkgs/build-support/src-only/default.nix
 +++ b/pkgs/build-support/src-only/default.nix
-@@ -1,4 +1,19 @@
--{stdenv, name, src, patches ? [], buildInputs ? [], ...}: 
-+{ stdenv }@orig:
-+# srcOnly is a utility builder that only fetches and unpacks the given `src`,
-+# maybe pathings it in the process with the optional `patches` and
-+# `buildInputs` attributes.
-+#
-+# It can be invoked directly, or be used to wrap an existing derivation. Eg:
-+#
-+# > srcOnly pkgs.hello
-+#
-+{ name
-+, src
-+, stdenv ? orig.stdenv
-+, patches ? []
-+, buildInputs ? []
-+, ... # needed when passing an existing derivation
-+}:
+@@ -11,11 +11,21 @@
+ , src
+ , stdenv ? orig.stdenv
+ , patches ? []
+-, buildInputs ? []
+-, ... # needed when passing an existing derivation
++, # deprecated, use the nativeBuildInputs
++  buildInputs ? []
++, # used to pass extra unpackers
++  nativeBuildInputs ? []
++, # needed when passing an existing derivation
++  ...
+ }:
  stdenv.mkDerivation {
-   inherit src buildInputs patches name;
+-  inherit src buildInputs patches name;
++  inherit
++    buildInputs
++    name
++    nativeBuildInputs
++    patches
++    src
++    ;
    installPhase = "cp -r . $out";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index febca8418674..7e61b0103161 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -450,7 +450,7 @@ in
- 
-   singularity-tools = callPackage ../build-support/singularity-tools { };
- 
--  srcOnly = args: callPackage ../build-support/src-only args;
-+  srcOnly = callPackage ../build-support/src-only { };
- 
-   substituteAll = callPackage ../build-support/substitute/substitute-all.nix { };
- 
+   phases = ["unpackPhase" "patchPhase" "installPhase"];
+ }
