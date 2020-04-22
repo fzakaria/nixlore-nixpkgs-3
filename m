@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 81.0.4044.113 -> 81.0.4044.122
-Date: Wed, 22 Apr 2020 07:51:45 +0000
-Message-ID: <85729.c617613894@nixpkgs.nixlore.dev>
-In-Reply-To: <85729@nixpkgs.nixlore.dev>
-References: <85729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_i3:_4.18_=E2=86=92_4.18.1?=
+Date: Wed, 22 Apr 2020 07:52:33 +0000
+Message-ID: <85749.merged.1587541953@nixpkgs.nixlore.dev>
+In-Reply-To: <85749@nixpkgs.nixlore.dev>
+References: <85749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85729#issuecomment-617613894
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85749
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM on Aarch64. Tested the usual: YouTube and some general browsing.
+Merged into master as 3754cd434fc46e036343ffc8e5ec27d1de937dfd.
