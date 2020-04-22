@@ -1,34 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.luaexpat: unbreak, it builds just fine
-Date: Wed, 22 Apr 2020 21:21:26 +0000
-Message-ID: <85814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.luaexpat: unbreak, it builds just fine
+Date: Wed, 22 Apr 2020 21:21:27 +0000
+Message-ID: <85814.patch.a01979ad4b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <85814@nixpkgs.nixlore.dev>
+References: <85814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85814/commits/a01979ad4b8e880e25d86d51fb8f44a1243b7bbe
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
 While upgrading my Jabber server to 20.03 I noticed that the package was
 marked broken but builds just fine.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85814
-base-commit: 10bfa0159c2f5941057420283adac2ed0ddc274e
+ pkgs/development/lua-modules/generated-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 07115f9f72c4..d95ce128b737 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -990,7 +990,6 @@ luaexpat = buildLuarocksPackage {
+     license = {
+       fullName = "MIT/X11";
+     };
+-    broken = true;
+   };
+ };
+ luaffi = buildLuarocksPackage {
