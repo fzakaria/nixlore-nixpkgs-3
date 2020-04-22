@@ -1,24 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/texlive: Fix texlive pstricks
-Date: Wed, 22 Apr 2020 03:07:06 +0000
-Message-ID: <85736.rc412635089@nixpkgs.nixlore.dev>
-In-Reply-To: <85736.rc412629838@nixpkgs.nixlore.dev>
-References: <85736@nixpkgs.nixlore.dev> <85736.rc412629838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dropbox: new module
+Date: Wed, 22 Apr 2020 03:07:11 +0000
+Message-ID: <85699.rc412635118@nixpkgs.nixlore.dev>
+In-Reply-To: <85699.patch.c8d7d38feade@nixpkgs.nixlore.dev>
+References: <85699@nixpkgs.nixlore.dev> <85699.patch.c8d7d38feade@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#discussion_r412635089
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699#discussion_r412635118
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -76,6 +76,9 @@ let
->          url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/texlive-poppler-0.86.patch?h=packages/texlive-bin&id=60244e41bb6f1501e8ed1fc9e6b7ba8d3f283398";
->          sha256 = "0pdvhaqc3zgz7hp0x3a4qs0nh26fkvgmr6w1cjljqhp1nyiw2f1l";
->        })
+> diff --git a/nixos/modules/services/networking/dropbox.nix b/nixos/modules/services/networking/dropbox.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    environment.systemPackages = with pkgs; [ dropbox-cli ];
 > +
-> +      # Needed for ghostscript>=9.50
-> +      ./xdvipdfmx-fix.patch
+> +    systemd.user.services.dropbox = {
+> +      description = "Dropbox daemon";
+> +      after = [ "xembedsniproxy.service" ];
+> +      wants = [ "xembedsniproxy.service" ];
+> +      environment = {
+> +        QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
 
-svn might be better
+Could you add a comment why this is needed? Should not the app be wrapped with `wrapQtAppsHook`?
