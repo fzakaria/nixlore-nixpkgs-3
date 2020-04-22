@@ -1,17 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Improve backport instructions
-Date: Wed, 22 Apr 2020 05:56:23 +0000
-Message-ID: <85727.c617567461@nixpkgs.nixlore.dev>
-In-Reply-To: <85727@nixpkgs.nixlore.dev>
-References: <85727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Wed, 22 Apr 2020 05:59:39 +0000
+Message-ID: <85690.rc412692136@nixpkgs.nixlore.dev>
+In-Reply-To: <85690.rc412303218@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev> <85690.rc412303218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85727#issuecomment-617567461
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412692136
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure whether we should describe how to use `git`. While I can understand having a full set of instructions can be helpful to newcomers that are also somewhat unfamiliar with `git`, people use `git` differently. For example, I typically work with a detached HEAD, and push to `refs/heads/<somebranch>` without creating a local branch first.
+> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
+> @@ -1,42 +1,49 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "0l4lavaywih5lzwgxcbnvdrxhpvkrmh56li06s3aryikngxwsk3z";
+>    };
+>  
+> -  nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
+> -  buildInputs = [ obs-studio ];
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ qt5.qtbase.dev obs-studio ];
 
-Not saying it's not correct, but keep it in mind when writing instructions.
+The original derivation builds just fine, so `wrapQtAppsHook` is at least supplying the qt5 libs (I've tested without `libsForQt5.callPackage` in `top-level/all-packages.nix`)
+
+What I'm wondering is whether it would be better to drop the explicit `qt5.qtbase` dependency in favor of `wrapQtAppsHook`.
