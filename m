@@ -1,38 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/manual: fix build
-Date: Wed, 22 Apr 2020 16:00:38 +0000
-Message-ID: <85788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/manual: fix build
+Date: Wed, 22 Apr 2020 16:00:39 +0000
+Message-ID: <85788.patch.830733db2471@nixpkgs.nixlore.dev>
+In-Reply-To: <85788@nixpkgs.nixlore.dev>
+References: <85788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85788/commits/830733db24719e04f1cff9287d2065d573acd5d6
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Manual doesn't build.
-
-###### Things done
-
-Rendered:
-[
-![manual](https://user-images.githubusercontent.com/157610/80004786-ab3e6d00-84ba-11ea-8a91-067bbcd48d84.png)
-](https://user-images.githubusercontent.com/157610/80004786-ab3e6d00-84ba-11ea-8a91-067bbcd48d84.png)
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85788
-base-commit: 434032913660fc7eb45e51a8a2c001d171a2f562
+ nixos/modules/virtualisation/nixos-containers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index 4f5be91939db..016d68ea3018 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -442,7 +442,7 @@ in
+         Whether this NixOS machine is a lightweight container running
+         in another NixOS system. If set to true, support for nested
+         containers is disabled by default, but can be reenabled by
+-        setting <config>boot.enableContainers</config> to true.
++        setting <option>boot.enableContainers</option> to true.
+       '';
+     };
+ 
