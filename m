@@ -1,29 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Wed, 22 Apr 2020 20:21:09 +0000
-Message-ID: <85043.rc413302181@nixpkgs.nixlore.dev>
-In-Reply-To: <85043.rc413291358@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev> <85043.rc413291358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Use qt5's mkDerivation in packages that otherwise crash
+Date: Wed, 22 Apr 2020 20:24:50 +0000
+Message-ID: <84673.c618020138@nixpkgs.nixlore.dev>
+In-Reply-To: <84673@nixpkgs.nixlore.dev>
+References: <84673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r413302181
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673#issuecomment-618020138
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -724,14 +728,15 @@ in
-> [...]
->            Group = cfg.group;
->            Type = "forking";
->            PIDFile = "${runtimeDir}/httpd.pid";
->            Restart = "always";
->            RestartSec = "5s";
->            RuntimeDirectory = "httpd httpd/runtime";
->            RuntimeDirectoryMode = "0750";
-> +          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+Just to have it on the record, copying my rant from IRC:
 
-If the `service` runs as `wwwrun` then they should be no need for `CapabilityBoundingSet`. If the service runs a `root` (using `wwwrun` for children processes) it seems likely the sysadmin likely has needs we can't anticipate and using `CapabilityBoundingSet` might be overstepping. I really want to make it easy for a sysadmin to keep the current (and distro standard) behavior for `httpd` if they need to.
+> the fact that qt's `mkDerivation` should be removed was acknowledged by Thomas
+> since it does not bring almost any benefits compared to `wrapQtAppsHook` I see no reason to continue using it, especially if it is to be deprecated
+> the fact that documentation promotes it is unfortunate but it is a documentation bug that can be rectified
 
-@flokli any thoughts on that?
+but since you already did the work and we do not want to make you redo it, I agreed with merging this for now:
+
+> I guess we can merge it now and then do a removing sprint
