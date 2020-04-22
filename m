@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_i3:_4.18_=E2=86=92_4.18.1?=
-Date: Wed, 22 Apr 2020 07:38:52 +0000
-Message-ID: <85749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_i3:_4.18_=E2=86=92_4.18.1?=
+Date: Wed, 22 Apr 2020 07:38:53 +0000
+Message-ID: <85749.patch.66a94696c599@nixpkgs.nixlore.dev>
+In-Reply-To: <85749@nixpkgs.nixlore.dev>
+References: <85749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85749/commits/66a94696c599ec8aa02b65e01c4798c6b675ad00
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 This is a bugfix release for v4.18.
 
@@ -24,23 +24,25 @@ This is a bugfix release for v4.18.
   • cmd_focus_sibling: Fix crash on workspace level
 
 https://i3wm.org/downloads/RELEASE-NOTES-4.18.1.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@modulistic @fpletz @globin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85749
-base-commit: 539fb74a5b43f87d78be730b41e634e19ae1e7a2
+ pkgs/applications/window-managers/i3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index fd964215d455..eec7d88dbc72 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "i3";
+-  version = "4.18";
++  version = "4.18.1";
+ 
+   src = fetchurl {
+     url = "https://i3wm.org/downloads/${pname}-${version}.tar.bz2";
+-    sha256 = "0dv5g8ycfmijxfjyw8hzsxaf80v09lb73zh7x2vszy78h3amifqz";
++    sha256 = "0z709cianlzw0x0qwq4361347354xd9ckj1v7vjvhb1zh3x91gws";
+   };
+ 
+   nativeBuildInputs = [ which pkgconfig makeWrapper ];
