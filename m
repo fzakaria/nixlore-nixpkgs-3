@@ -1,33 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.gappalib:_1.4.1_=E2=86=92_1.4.3?=
-Date: Wed, 22 Apr 2020 13:04:53 +0000
-Message-ID: <85771@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.gappalib:_1.4.1_=E2=86=92_1.4.3?=
+Date: Wed, 22 Apr 2020 13:04:54 +0000
+Message-ID: <85771.patch.93352269c21e@nixpkgs.nixlore.dev>
+In-Reply-To: <85771@nixpkgs.nixlore.dev>
+References: <85771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85771/commits/93352269c21e7e90abddda5d660ac5726dfa355f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Compatibility with Coq ≥ 8.10
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85771
-base-commit: 81902419ddb83f4d3cbe1750317ce1669e2ca73e
+ pkgs/development/coq-modules/gappalib/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/gappalib/default.nix b/pkgs/development/coq-modules/gappalib/default.nix
+index c432d2175ece..eb431b9faf25 100644
+--- a/pkgs/development/coq-modules/gappalib/default.nix
++++ b/pkgs/development/coq-modules/gappalib/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, which, coq, flocq }:
+ 
+ stdenv.mkDerivation {
+-  name = "coq${coq.coq-version}-gappalib-1.4.1";
++  name = "coq${coq.coq-version}-gappalib-1.4.3";
+   src = fetchurl {
+-    url = "https://gforge.inria.fr/frs/download.php/file/37917/gappalib-coq-1.4.1.tar.gz";
+-    sha256 = "0d3f23a871haglg8hq1jgxz3y5nryiwy12b5xfnfjn279jfqqjw4";
++    url = "https://gforge.inria.fr/frs/download.php/file/38302/gappalib-coq-1.4.3.tar.gz";
++    sha256 = "108k9dks04wbcqz38pf0zz11hz5imbzimpnkgjrk5gp1hifih370";
+   };
+ 
+   nativeBuildInputs = [ which ];
+@@ -24,7 +24,7 @@ stdenv.mkDerivation {
+   };
+ 
+   passthru = {
+-    compatibleCoqVersions = stdenv.lib.flip builtins.elem [ "8.7" "8.8" "8.9" ];
++    compatibleCoqVersions = stdenv.lib.flip builtins.elem [ "8.8" "8.9" "8.10" "8.11" ];
+   };
+ 
+ }
