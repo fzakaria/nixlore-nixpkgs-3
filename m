@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.8 and virtualenv 16.7.9 don't seem to work together
-Date: Wed, 22 Apr 2020 16:59:26 +0000
-Message-ID: <85791.c617904513@nixpkgs.nixlore.dev>
-In-Reply-To: <85791@nixpkgs.nixlore.dev>
-References: <85791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/texlive: Fix texlive pstricks
+Date: Wed, 22 Apr 2020 17:00:27 +0000
+Message-ID: <85736.c617905079@nixpkgs.nixlore.dev>
+In-Reply-To: <85736@nixpkgs.nixlore.dev>
+References: <85736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85791#issuecomment-617904513
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#issuecomment-617905079
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When possible, I recommend *not* using `virtualenv` but `venv`, which is part of the standard library in Python 3.
+@GrahamcOfBorg build texlive.bin.dvisvgm
