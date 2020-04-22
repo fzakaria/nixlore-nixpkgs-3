@@ -1,13 +1,13 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Wed, 22 Apr 2020 20:06:39 +0000
-Message-ID: <85043.rc413291358@nixpkgs.nixlore.dev>
-In-Reply-To: <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev> <85043.patch.d0de9702795d@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 20:21:09 +0000
+Message-ID: <85043.rc413302181@nixpkgs.nixlore.dev>
+In-Reply-To: <85043.rc413291358@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev> <85043.rc413291358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r413291358
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#discussion_r413302181
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,28 +24,6 @@ Content-Transfer-Encoding: 8bit
 >            RuntimeDirectoryMode = "0750";
 > +          AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
 
-With only 
-```
-AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-```
-capabilities:
-```
-CapInh: 0000000000000400
-CapPrm: 0000000000000400
-CapEff: 0000000000000400
-CapBnd: 0000003fffffffff
-CapAmb: 0000000000000400
-```
-With
-```
-AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-```
-```
-CapInh: 0000000000000400
-CapPrm: 0000000000000400
-CapEff: 0000000000000400
-CapBnd: 0000000000000400
-CapAmb: 0000000000000400
-```
-May add `CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];` ?
+If the `service` runs as `wwwrun` then they should be no need for `CapabilityBoundingSet`. If the service runs a `root` (using `wwwrun` for children processes) it seems likely the sysadmin likely has needs we can't anticipate and using `CapabilityBoundingSet` might be overstepping. I really want to make it easy for a sysadmin to keep the current (and distro standard) behavior for `httpd` if they need to.
+
+@flokli any thoughts on that?
