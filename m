@@ -1,19 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Wed, 22 Apr 2020 00:42:13 +0000
-Message-ID: <85043.c617482517@nixpkgs.nixlore.dev>
-In-Reply-To: <85043@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 0.17.0 -> 0.18.0
+Date: Wed, 22 Apr 2020 05:12:41 +0000
+Message-ID: <84661.rc412674832@nixpkgs.nixlore.dev>
+In-Reply-To: <84661.rc408445117@nixpkgs.nixlore.dev>
+References: <84661@nixpkgs.nixlore.dev> <84661.rc408445117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#issuecomment-617482517
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84661#discussion_r412674832
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally I was planning on leaving this unmerged for some time to allow for testing, but upon further contemplation I am thinking to merge this in the next couple days. The major change is as simple as `systemd.services.httpd.serviceConfig.User = lib.mkForce "root";` to undo and being in `master` will force more testing than might occur otherwise. We're early enough in the `20.09` release cycle that I feel confident this will be thoroughly tested in time.
+> diff --git a/pkgs/development/interpreters/hy/default.nix b/pkgs/development/interpreters/hy/default.nix
+> @@ -1,23 +1,33 @@
+> [...]
+>    ];
+>  
+> +  checkPhase = ''
+> +    PATH=$out/bin:$PATH pytest
+> +  '';
+> +
+> +  # Hy does not include tests in the source distribution from PyPI, so skip testing.
+> +  doCheck = false;
 
-If anyone has any major objections please speak up or in a few days time I'll be merging.
+Ideally there would be unit tests, but some packages I've reviewed only have integration tests, or no tests at all. 
 
-@Izorkin I'm still looking to reproduce your error (which is `NUR` related, presumably) so please get back to me when you can.
+But I would prefer to have unit tests
