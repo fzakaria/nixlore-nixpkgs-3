@@ -1,15 +1,31 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix khal
-Date: Wed, 22 Apr 2020 21:10:13 +0000
-Message-ID: <85811.c618042240@nixpkgs.nixlore.dev>
-In-Reply-To: <85811@nixpkgs.nixlore.dev>
-References: <85811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Wed, 22 Apr 2020 21:12:39 +0000
+Message-ID: <85810.rc413336595@nixpkgs.nixlore.dev>
+In-Reply-To: <85810.r398593305@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev> <85810.r398593305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85811#issuecomment-618042240
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r413336595
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which was the previous working version? I'm just about to setup khal. I would say this PR leaves khal in the same state as before. since I'm only fixing the test.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -661,6 +661,12 @@
+> [...]
+>      name = "Arthur Lee";
+>    };
+> +  arturcygan = {
+> +    email = "arczicygan@gmail.com";
+> +    github = "arcz";
+> +    githubId = 4679721;
+> +    name = "Artur Cygan";
+> +  };
+
+Please make this into a separate commit:
+
+```
+maintainers: add arturcygan
+```
