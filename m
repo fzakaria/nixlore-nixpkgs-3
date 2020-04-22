@@ -1,12 +1,12 @@
 From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] improve obs-v4l2sink
-Date: Wed, 22 Apr 2020 06:03:45 +0000
-Message-ID: <85690.rc412693801@nixpkgs.nixlore.dev>
-In-Reply-To: <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
-References: <85690@nixpkgs.nixlore.dev> <85690.patch.f2211de99ebd@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 06:19:15 +0000
+Message-ID: <85690.rc412700351@nixpkgs.nixlore.dev>
+In-Reply-To: <85690.rc412693801@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev> <85690.rc412693801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412693801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412700351
 X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "20181012";
 > +stdenv.mkDerivation rec {
 
-This should probably be `mkDerivation` (fed by the argset) if `libsForQt5.callPackage` is used, although I'm not sure if `libsForQt5.callPackage` is necessary in the first place.
-
-Thoughts?
+According to #76433, the qt-specific `mkDerivation` will automatically supply `wrapQtAppsHook`.
