@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Find a solution to distribute `mongodb` despite its license restrictions
-Date: Tue, 21 Apr 2020 16:38:53 +0000
-Message-ID: <83433.c617274485@nixpkgs.nixlore.dev>
-In-Reply-To: <83433@nixpkgs.nixlore.dev>
-References: <83433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] fitnesstrax: init at 0.1.0
+Date: Wed, 22 Apr 2020 15:53:34 +0000
+Message-ID: <83336.rc413104160@nixpkgs.nixlore.dev>
+In-Reply-To: <83336.rc403383390@nixpkgs.nixlore.dev>
+References: <83336@nixpkgs.nixlore.dev> <83336.rc403383390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83433#issuecomment-617274485
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83336#discussion_r413104160
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the license accordingly. Will push this to `release-20.03` as well. I'll leave the ticket open for now since this issue still exists and will become a problem again when MongoDB 3.4 is end of life.
+> diff --git a/pkgs/applications/misc/fitnesstrax/default.nix b/pkgs/applications/misc/fitnesstrax/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  name = "fitnesstrax";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "luminescent-dreams";
+> +    repo = "fitnesstrax";
+> +    rev = "${name}-${version}";
+
+done!
