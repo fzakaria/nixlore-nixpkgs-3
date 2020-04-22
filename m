@@ -1,19 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Improve backport instructions
-Date: Wed, 22 Apr 2020 09:20:49 +0000
-Message-ID: <85727.c617660356@nixpkgs.nixlore.dev>
-In-Reply-To: <85727@nixpkgs.nixlore.dev>
-References: <85727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trufflehog: 2.0.97 -> 2.1.11
+Date: Wed, 22 Apr 2020 09:21:00 +0000
+Message-ID: <85730.rc412817808@nixpkgs.nixlore.dev>
+In-Reply-To: <85730@nixpkgs.nixlore.dev>
+References: <85730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85727#issuecomment-617660356
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85730#discussion_r412817808
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did they clone the repo? From a Nixpkgs GitHub fork or not?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25961,7 +25961,9 @@ in
+>  
+>    tusk = callPackage ../applications/office/tusk { };
+>  
+> -  trufflehog = callPackage ../tools/security/trufflehog { };
+> +  trufflehog = callPackage ../tools/security/trufflehog { 
+> +    pythonPackages = python3Packages;
 
-Looking at the entire instruction and the manual — at least in a way that pushes go to the fork.
-
-I agree we are not aiming at copy-paste quality here (at least not yet), and maybe a more realistic goal is to aim at unambiguity where enough is said to be sure one is doing what is expected (or to be unsure what exactly to do and go ask…)
+The nix expression is easier to read, if you just use python3Packages within the package.
