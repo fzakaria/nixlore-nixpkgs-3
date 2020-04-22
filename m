@@ -1,30 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
-Date: Wed, 22 Apr 2020 21:13:48 +0000
-Message-ID: <85810.rc413337267@nixpkgs.nixlore.dev>
-In-Reply-To: <85810.r398593305@nixpkgs.nixlore.dev>
-References: <85810@nixpkgs.nixlore.dev> <85810.r398593305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onionshare: init at 2.2
+Date: Wed, 22 Apr 2020 21:16:31 +0000
+Message-ID: <85765.rc413338929@nixpkgs.nixlore.dev>
+In-Reply-To: <85765.rc413244361@nixpkgs.nixlore.dev>
+References: <85765@nixpkgs.nixlore.dev> <85765.rc413244361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r413337267
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85765#discussion_r413338929
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+> @@ -0,0 +1,110 @@
 > [...]
-> +  version = "0.1.7";
+> +    ];
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0s4nr3jrm7665qyd04j3rxij0a58dwrfvc0sn05c7c5zwr0x155s";
-> +  };
+> +    patches = [ ./fix-paths.patch ];
 > +
-> +  buildInputs = with python3Packages; [ pysha3 ];
+> +    # replace @tor@, @obfs4@, @geoip@ w/ store paths.
+> +    inherit tor obfs4;
+> +    inherit (tor) geoip;
+> +    postPatch = "substituteAllInPlace onionshare/common.py";
 
-python packages are added to propagatedBuildInputs
-```suggestion
-  propagatedBuildInputs = [ pysha3 ];
-```
+The goal is to make it look less cluttered and follow the soft standard of what happens in most other packages.
+
+To deal with `@out@`, the best way would be to keep `postPatch`, but change it to `substituteInPlace onionshare/common.py --subst-var out`.
