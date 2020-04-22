@@ -1,38 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: 2.2.0 -> 2.3.0
-Date: Wed, 22 Apr 2020 11:55:19 +0000
-Message-ID: <85766.patch.43790ee675fd@nixpkgs.nixlore.dev>
-In-Reply-To: <85766@nixpkgs.nixlore.dev>
-References: <85766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgwrite: update to 1.4
+Date: Wed, 22 Apr 2020 12:00:11 +0000
+Message-ID: <85763.c617734693@nixpkgs.nixlore.dev>
+In-Reply-To: <85763@nixpkgs.nixlore.dev>
+References: <85763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85766/commits/43790ee675fd03d1ebc10f7f1c355ab108a515bd
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85763#issuecomment-617734693
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nixpkgs-review/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
-index d8811b2a7e2f..b6455cc1705b 100644
---- a/pkgs/tools/package-management/nixpkgs-review/default.nix
-+++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
-@@ -8,13 +8,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "nixpkgs-review";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
-     rev = version;
--    sha256 = "0qsvrcxl97nih1yprydzlqc6n1ppg726664d6harx5kjzp5776mr";
-+    sha256 = "0qkvjl4f8a1905yj3ml32rfdr5q76igz21gn3dcya0pfqhrnb28i";
-   };
- 
-   makeWrapperArgs = [
+It doesn't work on Python 3.8, but there's a newer svgwrite version 1.4 that does. The latter dropped support for Python 2 however. What to do?
