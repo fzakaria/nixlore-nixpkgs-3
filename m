@@ -1,31 +1,52 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] journald service docs: Add helpful comments about the journal getting full
-Date: Wed, 22 Apr 2020 00:18:46 +0000
-Message-ID: <85735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] journald service: Add helpful comments about the journal getting full
+Date: Wed, 22 Apr 2020 00:18:47 +0000
+Message-ID: <85735.patch.811411db6e67@nixpkgs.nixlore.dev>
+In-Reply-To: <85735@nixpkgs.nixlore.dev>
+References: <85735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85735/commits/811411db6e67aac454cbdae8ff375ed467ef4eba
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Follow-up to #85692: Explain that, and how, the journal can get full very quickly when applications spam.
-
-Computation:
-```
-10000 {message burst limit} * 2 {30s slots per minute} * 60 {minutes per hour} * 100 {Bytes per log line} / 1e9 {B/GB}
-= 0.12 {GB/hour}
-
-At 4 GB limit that's 33 hours of logging == 1 day and a bit.
-```
-###### Things done
-
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85735
-base-commit: ffc0e67742b5ecb9116b1fb4689445d5dccf7f40
+ nixos/modules/system/boot/systemd.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index f955746f78a0..2167df60bc9a 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -593,6 +593,9 @@ in
+         each other's limit. The value may be specified in the following
+         units: s, min, h, ms, us. To turn off any kind of rate limiting,
+         set either value to 0.
++
++        See <option>services.journald.rateLimitBurst</option> for important
++        considerations when setting this value.
+       '';
+     };
+ 
+@@ -604,6 +607,19 @@ in
+         interval) that is applied to all messages generated on the system.
+         This rate limiting is applied per-service, so that two services
+         which log do not interfere with each other's limit.
++
++        Note that the effective rate limit is multiplied by a factor derived
++        from the available free disk space for the journal as described on
++        <link xlink:href="https://www.freedesktop.org/software/systemd/man/journald.conf.html">
++        journald.conf(5)</link>.
++
++        Note that the total amount of logs stored is limited by journald settings
++        such as <literal>SystemMaxUse</literal>, which defaults to a 4 GB cap.
++
++        It is thus recommended to compute what period of time that you will be
++        able to store logs for when an application logs at full burst rate.
++        With default settings for log lines that are 100 Bytes long, this can
++        amount to just a few hours.
+       '';
+     };
+ 
