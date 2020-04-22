@@ -1,33 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.12.0 -> 0.13.0
-Date: Wed, 22 Apr 2020 02:25:44 +0000
-Message-ID: <85737.c617509548@nixpkgs.nixlore.dev>
-In-Reply-To: <85737@nixpkgs.nixlore.dev>
-References: <85737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dosbox-staging: init at v0.75.0
+Date: Wed, 22 Apr 2020 02:37:53 +0000
+Message-ID: <85744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85737#issuecomment-617509548
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review failed for me
-```
-test shell::pipeline::doesnt_break_on_utf8 ... ok
-test shell::pipeline::commands::internal::tilde_expansion::as_home_directory_when_passed_as_argument_and_begins_with_tilde ... ok
-test shell::pipeline::commands::internal::takes_rows_of_nu_value_strings_and_pipes_it_to_stdin_of_external ... FAILED
+###### Motivation for this change
+[dosbox-staging](https://github.com/dosbox-staging/dosbox-staging) attempts to modernize the DOSBox codebase by using current development practices and tools, fixing issues, and adding features that better support today's systems.
 
-failures:
+If you review and install this package, please check that your icon/desktop file is working correctly on your DE of choice.
 
----- shell::pipeline::commands::internal::takes_rows_of_nu_value_strings_and_pipes_it_to_stdin_of_external stdout ----
-=== stderr
+###### Things done
 
-thread 'shell::pipeline::commands::internal::takes_rows_of_nu_value_strings_and_pipes_it_to_stdin_of_external' panicked at 'assertion failed: `(left == right)`
-  left: `""`,
- right: `"AndKitKat"`', tests/shell/pipeline/commands/internal.rs:31:9
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-failures:
-    shell::pipeline::commands::internal::takes_rows_of_nu_value_strings_and_pipes_it_to_stdin_of_external
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85744
+base-commit: b231ac2101b1d5289525ff60fdaa442680570740
