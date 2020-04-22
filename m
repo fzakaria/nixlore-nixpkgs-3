@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulumi fails to install
+Subject: Re: [PATCH 0/2] pulumi-bin: darwin fix
 Date: Wed, 22 Apr 2020 18:54:14 +0000
-Message-ID: <85745.closed.1587581654@nixpkgs.nixlore.dev>
-In-Reply-To: <85745@nixpkgs.nixlore.dev>
-References: <85745@nixpkgs.nixlore.dev>
+Message-ID: <85801.merged.1587581654@nixpkgs.nixlore.dev>
+In-Reply-To: <85801@nixpkgs.nixlore.dev>
+References: <85801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85801
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e391c83f0fe383006c0172105166326b3c453e13.
