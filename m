@@ -1,19 +1,27 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert grub update, grub 2.04 -> 2.02
-Date: Wed, 22 Apr 2020 10:39:29 +0000
-Message-ID: <85704.c617698079@nixpkgs.nixlore.dev>
-In-Reply-To: <85704@nixpkgs.nixlore.dev>
-References: <85704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dropbox: new module
+Date: Wed, 22 Apr 2020 10:56:03 +0000
+Message-ID: <85699.rc412880624@nixpkgs.nixlore.dev>
+In-Reply-To: <85699.rc412635182@nixpkgs.nixlore.dev>
+References: <85699@nixpkgs.nixlore.dev> <85699.rc412635182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85704#issuecomment-617698079
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699#discussion_r412880624
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[This comment](https://github.com/NixOS/nixpkgs/issues/61718#issuecomment-617618503) links to a Debian bug report explaining the issue in detail.
+> diff --git a/nixos/modules/services/networking/dropbox.nix b/nixos/modules/services/networking/dropbox.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  config = mkIf (cfg.enable || cfg.install) {
+> +
+> +    environment.systemPackages = with pkgs; [ dropbox-cli ];
+> +
+> +    systemd.user.services.dropbox = {
+> +      description = "Dropbox daemon";
+> +      after = [ "xembedsniproxy.service" ];
 
-It seems the underlying problem is not in upstream, but rather a misconfiguration on the user's machine.
-
-Given that, I think the best thing to do is add an entry to the release notes pointing to instructions on how to fix this manually, rather than reverting.
+@peterhoeg can you comment on the dependency on `xembedsniproxy.service`? What is its purpose?
