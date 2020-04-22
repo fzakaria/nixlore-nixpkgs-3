@@ -1,27 +1,27 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] improve obs-v4l2sink
-Date: Wed, 22 Apr 2020 13:05:31 +0000
-Message-ID: <85690.rc412964110@nixpkgs.nixlore.dev>
-In-Reply-To: <85690.rc412955456@nixpkgs.nixlore.dev>
-References: <85690@nixpkgs.nixlore.dev> <85690.rc412955456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add openttd `nml` and `grfcodec` tools
+Date: Wed, 22 Apr 2020 13:05:43 +0000
+Message-ID: <85698.rc412964251@nixpkgs.nixlore.dev>
+In-Reply-To: <85698.patch.277d1a156909@nixpkgs.nixlore.dev>
+References: <85698@nixpkgs.nixlore.dev> <85698.patch.277d1a156909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412964110
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85698#discussion_r412964251
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
-> @@ -1,42 +1,49 @@
+> diff --git a/pkgs/games/openttd/grfcodec.nix b/pkgs/games/openttd/grfcodec.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  pluginPath = {
-> +    i686-linux = "bin/32bit";
-> +    x86_64-linux = "bin/64bit";
-> +  }.${stdenv.targetPlatform.system} or (throw "Unsupported system: ${stdenv.targetPlatform.system}");
+> +    sha256 = "15dl3v9n02j0zrlxazkv90zsp9z14swqz4c0q36b5hsfcdxjdhnl";
+> +  };
 > +
-> +  postInstall = ''
-> +    mkdir -p $out/share/obs/obs-plugins/v4l2sink/$pluginPath
-> +    ln -s $out/lib/obs-plugins/v4l2sink.so $out/share/obs/obs-plugins/v4l2sink/$pluginPath
+> +  # prePatch = ''
+> +  #   sed -E -i 's,Image.VERSION,Image.PILLOW_VERSION,g' nml/version_info.py
+> +  # '';
+> +
+> +  buildInputs = with pkgs; [boost];
 
-obs-studio seems to expects a specific directory structure for plugins, otherwise it won't find it.
+`buildInputs = [ boost ]; ` should suffice (replace `pkgs` with `boost` on line 1)
