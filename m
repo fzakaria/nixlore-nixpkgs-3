@@ -1,27 +1,29 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dropbox: new module
-Date: Wed, 22 Apr 2020 14:13:36 +0000
-Message-ID: <85699.rc413019631@nixpkgs.nixlore.dev>
-In-Reply-To: <85699.rc412635182@nixpkgs.nixlore.dev>
-References: <85699@nixpkgs.nixlore.dev> <85699.rc412635182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Wed, 22 Apr 2020 14:15:31 +0000
+Message-ID: <85690.rc413021226@nixpkgs.nixlore.dev>
+In-Reply-To: <85690.rc412949134@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev> <85690.rc412949134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85699#discussion_r413019631
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r413021226
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dropbox.nix b/nixos/modules/services/networking/dropbox.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
+> @@ -1,42 +1,49 @@
 > [...]
-> +
-> +  config = mkIf (cfg.enable || cfg.install) {
-> +
-> +    environment.systemPackages = with pkgs; [ dropbox-cli ];
-> +
-> +    systemd.user.services.dropbox = {
-> +      description = "Dropbox daemon";
-> +      after = [ "xembedsniproxy.service" ];
+> +}:
+>  
+> -stdenv.mkDerivation {
+> -  pname = "obs-v4l2sink-unstable";
+> -  version = "20181012";
+> +stdenv.mkDerivation rec {
+> +  pname = "obs-v4l2sink";
+> +  version = "0.1.0";
 
-It used to be the only way to have dropbox show a trayicon - I have no idea if that is still the case as I'm not using dropbox any more.
+OBS doesn't seem to recognize the plugin since I upgraded to 20.03 (even with the current derivation on master).
+
+Edit: works now -- it had to do with obs recursively looking for `bin/64bit` in my plugins folder on 19.09. Not sure why...
