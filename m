@@ -2,14 +2,14 @@ From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Introduce NixOPS plugin structure
 Date: Wed, 22 Apr 2020 11:10:01 +0000
-Message-ID: <72266.c617711529@nixpkgs.nixlore.dev>
+Message-ID: <72266.closed.1587553801@nixpkgs.nixlore.dev>
 In-Reply-To: <72266@nixpkgs.nixlore.dev>
 References: <72266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72266#issuecomment-617711529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/72266
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/83548
+Closed without merging.
