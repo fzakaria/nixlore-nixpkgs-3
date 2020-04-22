@@ -1,73 +1,37 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pulumi fails to install
-Date: Wed, 22 Apr 2020 03:33:07 +0000
-Message-ID: <85745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-containers: add docs about nested containers
+Date: Wed, 22 Apr 2020 03:36:24 +0000
+Message-ID: <85746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85745
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85746
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The derivation 
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -iA nixpkgs.pulumi-bin
+Recently I started experimenting with our lightweight containers and was very impressed by how well they work. I'm grateful to all who have worked to bring this feature to light.
 
-**Expected behavior**
-Successful install.
+I was also pleasantly surprised to notice that nested containers work just fine. However, I fell into a small trap, which this pull request hopefully removes by improving the documentation:
 
-**Additional context**
-```
-% nix-env -iA nixpkgs.pulumi-bin                                              
-installing 'pulumi-1.12.0'
-these derivations will be built:
-  /nix/store/qnm1ddcifxwfg1vb5264q2z6x8bmi3mv-pulumi-1.12.0.drv
-building '/nix/store/qnm1ddcifxwfg1vb5264q2z6x8bmi3mv-pulumi-1.12.0.drv'...
-unpacking sources
-unpacking source archive /nix/store/n814rxxih5njz148fslwg7iib22v1xps-pulumi-v1.12.0-darwin-x64.tar.gz
-unpacking source archive /nix/store/rzjiblcys36pmd1gjv0r82sxdsn9i7sc-pulumi-resource-random-v1.5.0-darwin-amd64.tar.gz
-unpacking source archive /nix/store/py2kdm3g4ffbg59b8siag7069djbiwm6-pulumi-resource-gcp-v2.8.0-darwin-amd64.tar.gz
-unpacking source archive /nix/store/wr39f5l3phrn5llpvk5f0jg3vim8zapl-pulumi-resource-kubernetes-v1.5.6-darwin-amd64.tar.gz
-unpacking source archive /nix/store/j3k50a2lh82hd2s59kxj2xrs7d494mwz-pulumi-resource-aws-v1.24.0-darwin-amd64.tar.gz
-source root is pulumi
-setting SOURCE_DATE_EPOCH to timestamp 1583417446 of file pulumi/pulumi-resource-gcp
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
-/nix/store/xqj4gigqdhyk1zn3a3mq65fk845brw7p-stdenv-darwin/setup: line 1311: wrapProgram: command not found
-builder for '/nix/store/qnm1ddcifxwfg1vb5264q2z6x8bmi3mv-pulumi-1.12.0.drv' failed with exit code 127
-error: build of '/nix/store/qnm1ddcifxwfg1vb5264q2z6x8bmi3mv-pulumi-1.12.0.drv' failed
-```
+By default, support for containers is disabled for machines which are themselves containers to a host. This default is readily apparent from the source (`default = !config.boot.isContainer`) but not from the generated documentation (which simply lists `Default: true`). This pull request adds two short sentences to the documentation, hopefully clarifying the situation.
 
-**Notify maintainers**
-@peterromfeldhk 
-@jlesquembre 
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-% nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
-  /nix/store/f66c7p1j3hxmglcwqvsjghbafqxv7y5a-nix-info
-  /nix/store/vsykql6171j54wn2m2bqpjnygxp30dwi-DarwinTools-1
-copying path '/nix/store/vsykql6171j54wn2m2bqpjnygxp30dwi-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/f66c7p1j3hxmglcwqvsjghbafqxv7y5a-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.4.0, macOS 10.15.4`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.3`
- - channels(ldeck): `"nixpkgs-20.09pre218717.05f0934825c"`
- - nixpkgs: `/Users/ldeck/.nix-defexpr/channels/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85745
+GitHub: https://github.com/NixOS/nixpkgs/pull/85746
+base-commit: 512a85d334ea20186a1f150df3b4447bd0c3e7fa
