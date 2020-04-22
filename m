@@ -1,15 +1,16 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Use qt5's mkDerivation in packages that otherwise crash
-Date: Wed, 22 Apr 2020 13:24:19 +0000
-Message-ID: <84673.c617777010@nixpkgs.nixlore.dev>
-In-Reply-To: <84673@nixpkgs.nixlore.dev>
-References: <84673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
+Date: Wed, 22 Apr 2020 15:13:58 +0000
+Message-ID: <84943.c617841044@nixpkgs.nixlore.dev>
+In-Reply-To: <84943@nixpkgs.nixlore.dev>
+References: <84943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673#issuecomment-617777010
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-617841044
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace rebased
+fixed a minor reference issue (from comments only) & updated to latest master version.
+@GrahamcOfBorg build python37Packages.qiskit python38Packages.qiskit-ignis
