@@ -1,67 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_babeld:_1.9.1_=E2=86=92_1.9.2?=
-Date: Wed, 22 Apr 2020 09:58:47 +0000
-Message-ID: <85756.patch.34c230ad12ef@nixpkgs.nixlore.dev>
-In-Reply-To: <85756@nixpkgs.nixlore.dev>
-References: <85756@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.binary-strict: marked as broken although it builds just fine
+Date: Wed, 22 Apr 2020 10:00:59 +0000
+Message-ID: <85722.c617680434@nixpkgs.nixlore.dev>
+In-Reply-To: <85722@nixpkgs.nixlore.dev>
+References: <85722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85756/commits/34c230ad12ef4542c088964e2a450fba6a87ad65
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85722#issuecomment-617680434
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear all,
-
-Babeld-1.9.2 is available from
-
-  https://www.irif.fr/~jch/software/files/babeld-1.9.2.tar.gz
-  https://www.irif.fr/~jch/software/files/babeld-1.9.2.tar.gz.asc
-
-For more information about the Babel routing protocol, please see
-
-  https://www.irif.fr/~jch/software/babel/
-
-This is a bug fix release.  It fixes two bugs where IPv4 prefixes could be
-represented incorrectly, with a range of confusing symptoms ; many thanks
-to Faban Bläse for diagnosing the issue.  In addition, it fixes incorrect
-parsing of unknown address encodings, thanks to Théo Bastian for the fix.
-
-21 April 2020: babeld-1.9.2
-
-  * Fixed two issues that could cause IPv4 routes to be represented
-    incorrectly, with a range of confusing symptoms.  Thanks to
-    Fabian Bläse.
-  * Fixed incorrect parsing of TLVs with an unknown Address Encoding.
-    Thanks to Théophile Bastian.
-  * Fixed access to mis-aligned data structure.  Thanks to Antonin Décimo.
-
--- Juliusz Chroboczek
-
-_______________________________________________
-Babel-users mailing list
-Babel-users@alioth-lists.debian.net
-https://alioth-lists.debian.net/cgi-bin/mailman/listinfo/babel-users
----
- pkgs/tools/networking/babeld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/babeld/default.nix b/pkgs/tools/networking/babeld/default.nix
-index a2f486717da7..debd918eb39d 100644
---- a/pkgs/tools/networking/babeld/default.nix
-+++ b/pkgs/tools/networking/babeld/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "babeld";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchurl {
-     url = "http://www.pps.univ-paris-diderot.fr/~jch/software/files/${pname}-${version}.tar.gz";
--    sha256 = "1d503igqv9s5pgrhvxp1czjy2xfsjhagyyh2iny7g4cjvl0kq6qy";
-+    sha256 = "01vzhrspnm4sy9ggaz9n3bfl5hy3qlynr218j3mdcddzm3h00kqm";
-   };
- 
-   preBuild = ''
+@iblech @cdepillabout At least in 10b4ab669e6afd991f538e6bd939f4b2909734b9 there is no such line in `configuration-hackage2nix.yaml`.
