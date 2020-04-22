@@ -1,21 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: onionshare
-Date: Wed, 22 Apr 2020 11:20:44 +0000
-Message-ID: <83029.c617716424@nixpkgs.nixlore.dev>
-In-Reply-To: <83029@nixpkgs.nixlore.dev>
-References: <83029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Wed, 22 Apr 2020 12:15:46 +0000
+Message-ID: <82694.c617743093@nixpkgs.nixlore.dev>
+In-Reply-To: <82694@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83029#issuecomment-617716424
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#issuecomment-617743093
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running it as
-```
-nix run nixpkgs.nur.repos.lourkeur.onionshare --command onionshare-gui
-```
-on stable-19.09 also works as advertised (tested: Download with Tor Browser on Ubuntu)
-
-@lourkeur The `.nix` also LGTM, so feel free to open the PR against `nixpkgs`.
+To avoid breakage on master I reverted the merge of the ldc update https://github.com/NixOS/nixpkgs/pull/85768. Can we revert that revert here? Ref https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-617425578
