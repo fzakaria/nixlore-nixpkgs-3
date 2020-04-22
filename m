@@ -1,30 +1,17 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pulumi-bin: fix darwin build
-Date: Wed, 22 Apr 2020 18:17:55 +0000
-Message-ID: <85801.patch.712d1596ef89@nixpkgs.nixlore.dev>
-In-Reply-To: <85801@nixpkgs.nixlore.dev>
-References: <85801@nixpkgs.nixlore.dev>
+Subject: Re: Networkd doesn't restart anymore on unit changes in 20.03
+Date: Wed, 22 Apr 2020 18:21:36 +0000
+Message-ID: <85800.c617948577@nixpkgs.nixlore.dev>
+In-Reply-To: <85800@nixpkgs.nixlore.dev>
+References: <85800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85801/commits/712d1596ef899e728d27dcd2b766f6bb3242a356
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85800#issuecomment-617948577
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pulumi/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+The only other affected service seems to be `datadog` https://github.com/NixOS/nixpkgs/pull/63103/files?file-filters%5B%5D=.nix#diff-05b73b65b3562a8474e78df934f044c2R228
 
-diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-index 199789dbaa67..c0547f0c0c89 100644
---- a/pkgs/tools/admin/pulumi/default.nix
-+++ b/pkgs/tools/admin/pulumi/default.nix
-@@ -17,6 +17,7 @@ in stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p $out/bin
-     cp * $out/bin/
-+  '' + optionalString stdenv.isLinux ''
-     wrapProgram $out/bin/pulumi --set LD_LIBRARY_PATH "${stdenv.cc.cc.lib}/lib"
-   '';
- 
+I'll prepare a PR and a backport PR
