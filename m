@@ -1,69 +1,66 @@
 From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.pyevmasm: init at 0.2.3
-Date: Wed, 22 Apr 2020 20:51:28 +0000
-Message-ID: <85810.patch.ca9a626d5424@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.wasm init at 1.2
+Date: Wed, 22 Apr 2020 20:51:29 +0000
+Message-ID: <85810.patch.0618565e6ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <85810@nixpkgs.nixlore.dev>
 References: <85810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810/commits/ca9a626d5424e7883c9fafefceacea1e020be7d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810/commits/0618565e6ff161d7d7b8d4ad40695694882dc3b4
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyevmasm/default.nix       | 30 +++++++++++++++++++
+ .../python-modules/wasm/default.nix           | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyevmasm/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wasm/default.nix
 
-diff --git a/pkgs/development/python-modules/pyevmasm/default.nix b/pkgs/development/python-modules/pyevmasm/default.nix
+diff --git a/pkgs/development/python-modules/wasm/default.nix b/pkgs/development/python-modules/wasm/default.nix
 new file mode 100644
-index 000000000000..d2923f1ad44a
+index 000000000000..f6c2cc42e387
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyevmasm/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, future
-+, pytestCheckHook
++++ b/pkgs/development/python-modules/wasm/default.nix
+@@ -0,0 +1,27 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyevmasm";
-+  version = "0.2.3";
++  pname = "wasm";
++  version = "1.2";
 +
-+  src = fetchFromGitHub {
-+    owner = "crytic";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "134q0z0dqzxzr0jw5jr98kp90kx2dl0qw9smykwxdgq555q1l6qa";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "179xcinfc35xgk0bf9y58kwxzymzk7c1p58w6khmqfiqvb91j3r8";
 +  };
 +
-+  propagatedBuildInputs = [ future ];
++  # there are no tests
++  doCheck = false;
 +
-+  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "wasm" ];
 +
 +  meta = with lib; {
-+    description = "Ethereum Virtual Machine (EVM) assembler and disassembler";
-+    homepage = "https://github.com/crytic/pyevmasm";
-+    changelog = "https://github.com/crytic/pyevmasm/releases/tag/${version}";
-+    license = licenses.asl20;
++    description = "WebAssembly decoder and disassembler";
++    homepage = "https://github.com/athre0z/wasm";
++    changelog = "https://github.com/athre0z/wasm/blob/master/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ arturcygan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ae237047c96..5267e955dbf0 100644
+index 5267e955dbf0..c706c5f05d3a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5201,6 +5201,8 @@ in {
+@@ -7903,6 +7903,8 @@ in {
  
-   pyerfa = callPackage ../development/python-modules/pyerfa { };
+   wasabi = callPackage ../development/python-modules/wasabi { };
  
-+  pyevmasm = callPackage ../development/python-modules/pyevmasm { };
++  wasm = callPackage ../development/python-modules/wasm { };
 +
-   pyexcel = callPackage ../development/python-modules/pyexcel { };
+   wasmer = callPackage ../development/python-modules/wasmer { };
  
-   pyexcelerator = callPackage ../development/python-modules/pyexcelerator { };
+   watchdog = callPackage ../development/python-modules/watchdog { };
