@@ -1,15 +1,15 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: 0.78 -> 0.85
-Date: Wed, 22 Apr 2020 07:36:00 +0000
-Message-ID: <85393.closed.1587540960@nixpkgs.nixlore.dev>
-In-Reply-To: <85393@nixpkgs.nixlore.dev>
-References: <85393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ephemeralpg: 2.9 -> 3.0
+Date: Wed, 22 Apr 2020 08:32:28 +0000
+Message-ID: <85383.merged.1587544348@nixpkgs.nixlore.dev>
+In-Reply-To: <85383@nixpkgs.nixlore.dev>
+References: <85383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85393
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85383
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1137e7165773a7193ab36e7e74ef77fc4d851c0e.
