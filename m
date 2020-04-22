@@ -1,46 +1,35 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] p7zip: Make unfree features (rar support) optional
-Date: Wed, 22 Apr 2020 15:47:47 +0000
-Message-ID: <85786.patch.72c633224a96@nixpkgs.nixlore.dev>
-In-Reply-To: <85786@nixpkgs.nixlore.dev>
-References: <85786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.09] git: 2.23.2 -> 2.23.3 (security, CVE-2020-11008)
+Date: Wed, 22 Apr 2020 15:52:18 +0000
+Message-ID: <85787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85786/commits/72c633224a96aeef530313361be0ca1726c83f24
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85787
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 955e235da3fb9f503c19effc4e44ff223d05e37f)
----
- pkgs/tools/archivers/p7zip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+See: https://raw.githubusercontent.com/git/git/master/Documentation/RelNotes/2.17.5.txt
 
-diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-index cd805bf0cb20..2ffc20781cbe 100644
---- a/pkgs/tools/archivers/p7zip/default.nix
-+++ b/pkgs/tools/archivers/p7zip/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, lib, enableUnfree ? false }:
- 
- stdenv.mkDerivation rec {
-   pname = "p7zip";
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace makefile.machine \
-       --replace 'CC=gcc'  'CC=${stdenv.cc.targetPrefix}gcc' \
-       --replace 'CXX=g++' 'CXX=${stdenv.cc.targetPrefix}g++'
--  '' + ''
-+  '' + lib.optionalString (!enableUnfree) ''
-     # Remove non-free RAR source code
-     # (see DOC/License.txt, https://fedoraproject.org/wiki/Licensing:Unrar)
-     rm -r CPP/7zip/Compress/Rar*
-@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
-     platforms = stdenv.lib.platforms.unix;
-     maintainers = [ stdenv.lib.maintainers.raskin ];
-     # RAR code is under non-free UnRAR license, but we remove it
--    license = stdenv.lib.licenses.lgpl2Plus;
-+    license = if enableUnfree then lib.licenses.unfree else lib.licenses.lgpl2Plus;
-   };
- }
+###### Motivation for this change
+
+Basically #85666 for 19.09. Should this go into `staging-19.09` (currently 90 commits behind `release-19.09`) or is it fine as a minor bump for a security fix?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85787
+base-commit: 5a3490df07c45541ef93b2a896e69fe399fc0895
