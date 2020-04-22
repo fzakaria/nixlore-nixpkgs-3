@@ -1,21 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[20.03]_babeld:_1.9.1_=E2=86=92_1.9.2?=
-Date: Wed, 22 Apr 2020 10:02:52 +0000
-Message-ID: <85757@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_babeld:_1.9.1_=E2=86=92_1.9.2?=
+Date: Wed, 22 Apr 2020 10:02:53 +0000
+Message-ID: <85757.patch.22be0dac7b18@nixpkgs.nixlore.dev>
+In-Reply-To: <85757@nixpkgs.nixlore.dev>
+References: <85757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85757/commits/22be0dac7b18128f6ab68c5973c011d970f3d946
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #85756
-
----
-```
 Dear all,
 
 Babeld-1.9.2 is available from
@@ -49,23 +45,25 @@ Babel-users@alioth-lists.debian.net
 https://alioth-lists.debian.net/cgi-bin/mailman/listinfo/babel-users
 
 (cherry picked from commit 34c230ad12ef4542c088964e2a450fba6a87ad65)
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@fpletz
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85757
-base-commit: b6c7259c4d0379dc2a6a2790faf7206b5c73cc84
+ pkgs/tools/networking/babeld/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/babeld/default.nix b/pkgs/tools/networking/babeld/default.nix
+index 5fccd9c0ebcb..cc5551350f23 100644
+--- a/pkgs/tools/networking/babeld/default.nix
++++ b/pkgs/tools/networking/babeld/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "babeld";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchurl {
+     url = "http://www.pps.univ-paris-diderot.fr/~jch/software/files/${pname}-${version}.tar.gz";
+-    sha256 = "1d503igqv9s5pgrhvxp1czjy2xfsjhagyyh2iny7g4cjvl0kq6qy";
++    sha256 = "01vzhrspnm4sy9ggaz9n3bfl5hy3qlynr218j3mdcddzm3h00kqm";
+   };
+ 
+   preBuild = ''
