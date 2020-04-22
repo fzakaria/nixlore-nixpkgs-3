@@ -1,20 +1,19 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway: Make it possible to use exec in extraSessionCommands
-Date: Wed, 22 Apr 2020 17:58:44 +0000
-Message-ID: <85783.r398441212@nixpkgs.nixlore.dev>
-In-Reply-To: <85783@nixpkgs.nixlore.dev>
-References: <85783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/texlive: Fix texlive pstricks
+Date: Wed, 22 Apr 2020 18:06:16 +0000
+Message-ID: <85736.r398447055@nixpkgs.nixlore.dev>
+In-Reply-To: <85736@nixpkgs.nixlore.dev>
+References: <85736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85783#pullrequestreview-398441212
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#pullrequestreview-398447055
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Interesting use case, thank you :)
-LGTM
+Tested to resolve the issue with xetex + MRE from https://tug.org/pipermail/dvipdfmx/2019-November/000035.html
 
-Reviewed-by: calbrecht <calbrecht@users.noreply.github.com>
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
