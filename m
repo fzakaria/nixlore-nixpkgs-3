@@ -1,22 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyroma: init at 2.6
-Date: Wed, 22 Apr 2020 00:17:12 +0000
-Message-ID: <84932.r397760695@nixpkgs.nixlore.dev>
-In-Reply-To: <84932@nixpkgs.nixlore.dev>
-References: <84932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
+Date: Wed, 22 Apr 2020 00:42:13 +0000
+Message-ID: <85043.c617482517@nixpkgs.nixlore.dev>
+In-Reply-To: <85043@nixpkgs.nixlore.dev>
+References: <85043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84932#pullrequestreview-397760695
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043#issuecomment-617482517
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Originally I was planning on leaving this unmerged for some time to allow for testing, but upon further contemplation I am thinking to merge this in the next couple days. The major change is as simple as `systemd.services.httpd.serviceConfig.User = lib.mkForce "root";` to undo and being in `master` will force more testing than might occur otherwise. We're early enough in the `20.09` release cycle that I feel confident this will be thoroughly tested in time.
 
-LGTM
+If anyone has any major objections please speak up or in a few days time I'll be merging.
 
-Result of nixpkgs-review pr 84932 [1](https://github.com/Mic92/nixpkgs-review)  3 package built:
-- python27Packages.pyroma  - python37Packages.pyroma  - python38Packages.pyroma
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@Izorkin I'm still looking to reproduce your error (which is `NUR` related, presumably) so please get back to me when you can.
