@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "ldc: 1.17.0 -> 1.20.1"
-Date: Wed, 22 Apr 2020 12:15:24 +0000
-Message-ID: <85768.merged.1587557724@nixpkgs.nixlore.dev>
-In-Reply-To: <85768@nixpkgs.nixlore.dev>
-References: <85768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 1.10.0 -> 2.0.0
+Date: Wed, 22 Apr 2020 12:16:31 +0000
+Message-ID: <85700.c617743503@nixpkgs.nixlore.dev>
+In-Reply-To: <85700@nixpkgs.nixlore.dev>
+References: <85700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85768
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85700#issuecomment-617743503
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9ef9244a9433f41c6e1eb7f07f4d107ab1430d6.
+@MetaDark I agree with @veprbl and @symphorien on this - Texlab is just a language server, it's not like we ship software that is built with it. Users only expect it to give them completion to their code - nothing more fancy then that.
