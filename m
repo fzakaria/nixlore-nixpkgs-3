@@ -1,33 +1,33 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME renewals fail due to DNS being unavailable during switch
-Date: Wed, 22 Apr 2020 17:40:59 +0000
-Message-ID: <85794.c617927435@nixpkgs.nixlore.dev>
-In-Reply-To: <85794@nixpkgs.nixlore.dev>
-References: <85794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] BLAS/LAPACK fixup and expand docs
+Date: Wed, 22 Apr 2020 17:46:04 +0000
+Message-ID: <85799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85794#issuecomment-617927435
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85799
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relatedly it tried to restart `sshd.service` whilst I was connected and It printed:
+Addresses comments left in https://github.com/NixOS/nixpkgs/pull/85636.
 
-```
-Apr 22 19:04:13 arianvp.me systemd[1]: Stopping SSH Daemon...
-Apr 22 19:04:13 arianvp.me systemd[1]: Stopping Flush Journal to Persistent Storage...
-Apr 22 19:04:13 arianvp.me systemd[1]: sshd.service: Succeeded.
-Apr 22 19:04:13 arianvp.me systemd[1]: Stopped SSH Daemon.
-Apr 22 19:04:13 arianvp.me systemd[1]: sshd.service: Consumed 57min 50.309s CPU time, received 2.8G IP traffic, sent 782.9M IP traffic.
-Apr 22 19:04:13 arianvp.me systemd[1]: sshd.service: Found left-over process 23396 (sshd) in control group while starting unit. Ignoring.
-Apr 22 19:04:13 arianvp.me systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
-Apr 22 19:04:13 arianvp.me systemd[1]: sshd.service: Found left-over process 23397 (sshd) in control group while starting unit. Ignoring.
-Apr 22 19:04:13 arianvp.me systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
-Apr 22 19:04:13 arianvp.me systemd[1]: sshd.service: Found left-over process 23398 (sshd) in control group while starting unit. Ignoring.
-Apr 22 19:04:13 arianvp.me systemd[1]: This usually indicates unclean termination of a previous run, or service implementation deficiencies.
-Apr 22 19:04:13 arianvp.me systemd[1]: Starting SSH Daemon...
+/cc @drewrisinger @bhipple
 
-```
+###### Things done
 
-Which is useful because it didn't disconnect me whilst remotely applying; but also sounds like a bug in our service file?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85799
+base-commit: b4d5dd861ba760dc35aab0a070bd6b747773565e
