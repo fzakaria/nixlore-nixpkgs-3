@@ -1,32 +1,32 @@
 From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/29] glogg: use qt5's mkDerivation
-Date: Wed, 22 Apr 2020 19:40:32 +0000
-Message-ID: <85805.patch.7d215ac96830@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/29] firebird-emu: use qt5's mkDerivation
+Date: Wed, 22 Apr 2020 19:40:33 +0000
+Message-ID: <85805.patch.8c7b0820e65d@nixpkgs.nixlore.dev>
 In-Reply-To: <85805@nixpkgs.nixlore.dev>
 References: <85805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85805/commits/7d215ac96830b39c49970bfb884fdd3b973bb17b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85805/commits/8c7b0820e65d15464e7b38bb25877a6b0572d5bc
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7dce1c520287dd9d6e4470a5def8e600f85356cf)
+(cherry picked from commit 65050cd7e5b9cb680aaf71e5d4cd3bcd469632e8)
 ---
- pkgs/tools/text/glogg/default.nix | 4 ++--
+ pkgs/misc/emulators/firebird-emu/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/glogg/default.nix b/pkgs/tools/text/glogg/default.nix
-index 6e9ff5170f2b..ba75adf88b8e 100644
---- a/pkgs/tools/text/glogg/default.nix
-+++ b/pkgs/tools/text/glogg/default.nix
+diff --git a/pkgs/misc/emulators/firebird-emu/default.nix b/pkgs/misc/emulators/firebird-emu/default.nix
+index 079af05e794d..3d87a9fa026a 100644
+--- a/pkgs/misc/emulators/firebird-emu/default.nix
++++ b/pkgs/misc/emulators/firebird-emu/default.nix
 @@ -1,6 +1,6 @@
--{ stdenv, fetchurl, qmake, boost }:
-+{ mkDerivation, stdenv, fetchurl, qmake, boost }:
+-{ stdenv, fetchFromGitHub, qmake, qtbase, qtdeclarative }:
++{ mkDerivation, stdenv, fetchFromGitHub, qmake, qtbase, qtdeclarative }:
  
 -stdenv.mkDerivation rec {
 +mkDerivation rec {
+   pname = "firebird-emu";
+   version = "1.4";
  
-   pname = "glogg";
-   version = "1.1.4";
