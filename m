@@ -1,20 +1,36 @@
-From: "pedrovelho" <pedrovelho@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rebuild causes sudo to be required to adjust screen brightness
-Date: Wed, 22 Apr 2020 12:23:13 +0000
-Message-ID: <14168.c617746483@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 12:23:33 +0000
+Message-ID: <14168.c617746656@nixpkgs.nixlore.dev>
 In-Reply-To: <14168@nixpkgs.nixlore.dev>
 References: <14168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14168#issuecomment-617746483
-X-GitHub-Login: pedrovelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14168#issuecomment-617746656
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just found some stuff into journactl
+> Hi all I get this problem on 20.03, the backlight worked on 19.09 and after `nixos-rebuild upgrade` it stopped working.
+> 
+> ```shell
+> > sudo light -v 3 -A 10                                                                                                         
+> helpers.c:21: Error: could not open '/etc/light/targets/sysfs/backlight/auto/minimum' for reading
+> helpers.c:21: Error: Verify it exists with the right permissions
+> ```
+> 
+> OR
+> 
+> ```shell
+> > echo "200" | sudo tee /sys/class/backlight/intel_backlight/brightness
+> ```
 
-```sh
-Apr 22 14:17:52 fox .gsd-power-wrap[1821]: Error executing backlight helper: Child process stopped by signal 0
-Apr 22 14:17:52 fox pkexec[14137]: myusername: The value for the SHELL variable was not found the /etc/shells file [USER=root] [TTY=unknown] [CWD=/home/myusername] [COMMAND=/run/current-system/sw/bin/gnome-settings-daemon/gsd-backlight-helper /sys/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight 713]
-```
+So you mean when you rebuild-ed on that one occasion adjusting screen brightness wouldn't work, and after a reboot it went away? Was this a rebuild from 19.09 -> 20.03?
+What was the nixos-version of the system generation before the rebuild?
+Lastly, this was in GNOME (it's not mentioned in your comment) and you mentioned a `light` command, I'm not sure how that has anything to do with GNOME. Was adjusting the brightness not working in the brightness slider in the shell?
+
+> It is strange that I also noticed my username not showing up on gdm, instead I have a username box. I wonder if this might be just a group missing for my user. Any thoughts? Is this related?
+
+There must be some sort of issue with accountsservice and GDM.
+Perhaps you could open a separate bug for this?
