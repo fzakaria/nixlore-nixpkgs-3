@@ -1,19 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] BLAS/LAPACK fixup and expand docs
-Date: Wed, 22 Apr 2020 18:26:03 +0000
-Message-ID: <85799.r398462636@nixpkgs.nixlore.dev>
-In-Reply-To: <85799@nixpkgs.nixlore.dev>
-References: <85799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/texlive: Fix texlive pstricks
+Date: Wed, 22 Apr 2020 18:29:46 +0000
+Message-ID: <85736.c617953089@nixpkgs.nixlore.dev>
+In-Reply-To: <85736@nixpkgs.nixlore.dev>
+References: <85736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85799#pullrequestreview-398462636
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85736#issuecomment-617953089
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+@immae No need, I'll take care of it.
