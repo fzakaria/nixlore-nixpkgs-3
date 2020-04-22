@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] pythonPackages.{namedlist, ludios_wpull}: mark broken only on Python 3.8
-Date: Wed, 22 Apr 2020 11:55:38 +0000
-Message-ID: <85533.merged.1587556538@nixpkgs.nixlore.dev>
-In-Reply-To: <85533@nixpkgs.nixlore.dev>
-References: <85533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
+Date: Wed, 22 Apr 2020 12:38:45 +0000
+Message-ID: <85225.rc412944580@nixpkgs.nixlore.dev>
+In-Reply-To: <85225.rc412519255@nixpkgs.nixlore.dev>
+References: <85225@nixpkgs.nixlore.dev> <85225.rc412519255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85533
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r412944580
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 95b9c99f6d091273572ff1ec62b97b6ad3f68bdf.
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -89,43 +89,49 @@ in {
+>  
+>      systemd.services.unit = {
+>        description = "Unit App Server";
+> -      after = [ "network.target" ];
+> +      after = [ "network-online.target" ];
+
+`network.target` should be fine in most cases, and if services are misbehaving, I'd rather see them fixed instead of using `network-online.target` here - See https://bugzilla.redhat.com/show_bug.cgi?id=1119787#c0 for an explanation.
