@@ -1,56 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "immae" <immae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_openssl:_1.1.1f_=E2=86=92_1.1.1g?=
-Date: Tue, 21 Apr 2020 23:57:06 +0000
-Message-ID: <85732.patch.bb4f46855f59@nixpkgs.nixlore.dev>
-In-Reply-To: <85732@nixpkgs.nixlore.dev>
-References: <85732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/texlive: Fix texlive for ghostscript 9.50
+Date: Wed, 22 Apr 2020 00:07:59 +0000
+Message-ID: <85733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85732/commits/bb4f46855f596f8ba5814459d5d36c9c94ecb259
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85733
+X-GitHub-Login: immae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-1967
+###### Motivation for this change
 
-Segmentation fault in SSL_check_chain (CVE-2020-1967)
-=====================================================
+The upgrade of ghostscript to 9.50 produced some issues with texlive 2019. This patch adds an additional fix necessary for the upgrade preventing pstricks from working correctly:
 
-Severity: High
+https://tug.org/pipermail/dvipdfmx/2019-November/000036.html
 
-Server or client applications that call the SSL_check_chain() function during or
-after a TLS 1.3 handshake may crash due to a NULL pointer dereference as a
-result of incorrect handling of the "signature_algorithms_cert" TLS extension.
-The crash occurs if an invalid or unrecognised signature algorithm is received
-from the peer. This could be exploited by a malicious peer in a Denial of
-Service attack.
+###### Things done
 
-OpenSSL version 1.1.1d, 1.1.1e, and 1.1.1f are affected by this issue.  This
-issue did not affect OpenSSL versions prior to 1.1.1d.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Affected OpenSSL 1.1.1 users should upgrade to 1.1.1g
-
-This issue was found by Bernd Edlinger and reported to OpenSSL on 7th April
-2020. It was found using the new static analysis pass being implemented in GCC,
-- -fanalyzer. Additional analysis was performed by Matt Caswell and Benjamin
-Kaduk.
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index d821a6c8f512..43170f25d38b 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -155,8 +155,8 @@ in {
-   };
- 
-   openssl_1_1 = common {
--    version = "1.1.1f";
--    sha256 = "186c6bfe6ecfba7a5b48c47f8a1673d0f3b0e5ba2e25602dd23b629975da3f35";
-+    version = "1.1.1g";
-+    sha256 = "0ikdcc038i7jk8h7asq5xcn8b1xc2rrbc88yfm4hqbz3y5s4gc6x";
-     patches = [
-       ./1.1/nix-ssl-cert-file.patch
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/85733
+base-commit: 379f7595d29d38017f6dc99e30e92696e197b52f
