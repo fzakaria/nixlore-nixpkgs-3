@@ -1,15 +1,36 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hakyll package on 20.03 has preview server disabled
-Date: Wed, 22 Apr 2020 09:17:47 +0000
-Message-ID: <85670.c617658745@nixpkgs.nixlore.dev>
-In-Reply-To: <85670@nixpkgs.nixlore.dev>
-References: <85670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.asn1-types: backport 0.3.3 -> 0.3.4
+Date: Wed, 22 Apr 2020 09:19:06 +0000
+Message-ID: <85754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85670#issuecomment-617658745
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85754
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my suggested fix: https://github.com/NixOS/nixpkgs/pull/85753
+###### Motivation for this change
+
+asn1-types fixes a runtime crash when parsing Unicode text
+
+###### Things done
+
+- add a version override to configuration-stack2hackage.yaml
+- edited the hackage-packages.nix file by hand as regenerating it from the previously-used all-cabal-hashes revision did not include the new asn1-types revision yet.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85754
+base-commit: b6c7259c4d0379dc2a6a2790faf7206b5c73cc84
