@@ -1,16 +1,15 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
-Date: Wed, 22 Apr 2020 15:13:58 +0000
-Message-ID: <84943.c617841044@nixpkgs.nixlore.dev>
-In-Reply-To: <84943@nixpkgs.nixlore.dev>
-References: <84943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heatseeker: fix finding stty
+Date: Wed, 22 Apr 2020 15:42:55 +0000
+Message-ID: <84662.c617858857@nixpkgs.nixlore.dev>
+In-Reply-To: <84662@nixpkgs.nixlore.dev>
+References: <84662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-617841044
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84662#issuecomment-617858857
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed a minor reference issue (from comments only) & updated to latest master version.
-@GrahamcOfBorg build python37Packages.qiskit python38Packages.qiskit-ignis
+ping @bhipple
