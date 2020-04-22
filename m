@@ -1,28 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Digitalocean metadata doesn't work anymore after switching to 20.03
-Date: Wed, 22 Apr 2020 17:23:19 +0000
-Message-ID: <85796.c617917792@nixpkgs.nixlore.dev>
-In-Reply-To: <85796@nixpkgs.nixlore.dev>
-References: <85796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 1.10.0 -> 2.0.0
+Date: Wed, 22 Apr 2020 17:24:56 +0000
+Message-ID: <85700.c617918683@nixpkgs.nixlore.dev>
+In-Reply-To: <85700@nixpkgs.nixlore.dev>
+References: <85700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85796#issuecomment-617917792
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85700#issuecomment-617918683
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be an issue with `networkd` + `systemd-nspawn`. It seems to think `169.254.*.*` is free and allocates the network range to a container I started up.
-
-```
-[root@localhost:~]# route -n
-Kernel IP routing table
-Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
-0.0.0.0         174.138.0.1     0.0.0.0         UG    1024   0        0 ens3
-0.0.0.0         0.0.0.0         0.0.0.0         U     2048   0        0 vz-nixos
-169.254.0.0     0.0.0.0         255.255.0.0     U     0      0        0 vz-nixos
-174.138.0.0     0.0.0.0         255.255.240.0   U     0      0        0 ens3
-174.138.0.1     0.0.0.0         255.255.255.255 UH    1024   0        0 ens3
-192.168.29.0    0.0.0.0         255.255.255.0   U     0      0        0 vz-nixo
-
-```
+@veprbl Sounds good to me, in general I think it's better to explicitly encode runtime dependencies, but for this specific case I've been convinced that it's OK to rely on the system installed dependency.
