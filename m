@@ -1,13 +1,13 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.systemd-confinement: Port to Python
-Date: Wed, 22 Apr 2020 21:32:17 +0000
-Message-ID: <80103.rc413347992@nixpkgs.nixlore.dev>
+Date: Wed, 22 Apr 2020 22:56:48 +0000
+Message-ID: <80103.rc413388236@nixpkgs.nixlore.dev>
 In-Reply-To: <80103.rc380801499@nixpkgs.nixlore.dev>
 References: <80103@nixpkgs.nixlore.dev> <80103.rc380801499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80103#discussion_r413347992
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/80103#discussion_r413388236
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      '';
 > +      __testSteps = lib.mkOrder num (''
 
-Just tried to, but it doesn't get any prettier.
+Alright - let's keep it that way for now, better than having it in perl ;-)
