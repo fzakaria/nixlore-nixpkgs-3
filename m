@@ -1,17 +1,15 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "CloudArtAdmins" <CloudArtAdmins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.12.0 -> 0.13.0
-Date: Wed, 22 Apr 2020 01:55:14 +0000
-Message-ID: <85737.r397789510@nixpkgs.nixlore.dev>
-In-Reply-To: <85737@nixpkgs.nixlore.dev>
-References: <85737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-chat: init at 1.9
+Date: Wed, 22 Apr 2020 02:01:30 +0000
+Message-ID: <85701.c617502438@nixpkgs.nixlore.dev>
+In-Reply-To: <85701@nixpkgs.nixlore.dev>
+References: <85701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85737#pullrequestreview-397789510
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85701#issuecomment-617502438
+X-GitHub-Login: CloudArtAdmins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cust0dian-old <cust0dian-old@users.noreply.github.com>
+This seems to work for me.
