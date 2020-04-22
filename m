@@ -1,16 +1,23 @@
-From: "ThomasMader" <ThomasMader@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ldc: 1.17.0 -> 1.20.1
-Date: Wed, 22 Apr 2020 04:24:22 +0000
-Message-ID: <85488.c617541044@nixpkgs.nixlore.dev>
-In-Reply-To: <85488@nixpkgs.nixlore.dev>
-References: <85488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
+Date: Wed, 22 Apr 2020 04:54:24 +0000
+Message-ID: <85225.rc412668896@nixpkgs.nixlore.dev>
+In-Reply-To: <85225.rc412519255@nixpkgs.nixlore.dev>
+References: <85225@nixpkgs.nixlore.dev> <85225.rc412519255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85488#issuecomment-617541044
-X-GitHub-Login: ThomasMader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#discussion_r412668896
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes merging https://github.com/NixOS/nixpkgs/pull/82694 should fix those problems.
-Nobody knew in advance, the version difference was just too big.
+> diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+> @@ -89,43 +89,49 @@ in {
+>  
+>      systemd.services.unit = {
+>        description = "Unit App Server";
+> -      after = [ "network.target" ];
+> +      after = [ "network-online.target" ];
+
+There were cases when the service did not strated after a reboot.
