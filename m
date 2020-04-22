@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] Use qt5's mkDerivation in packages that otherwise crash
-Date: Wed, 22 Apr 2020 17:42:19 +0000
-Message-ID: <84673.c617928163@nixpkgs.nixlore.dev>
-In-Reply-To: <84673@nixpkgs.nixlore.dev>
-References: <84673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tixati: 2.67 -> 2.72
+Date: Wed, 22 Apr 2020 18:19:09 +0000
+Message-ID: <84756.c617947291@nixpkgs.nixlore.dev>
+In-Reply-To: <84756@nixpkgs.nixlore.dev>
+References: <84756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84673#issuecomment-617928163
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84756#issuecomment-617947291
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've backported this to 20.03, but I've yet to do it for 19.09 because there's conflicts.
+@bcc32 did you mean to close this PR?
