@@ -1,17 +1,27 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svgwrite: update to 1.4
-Date: Wed, 22 Apr 2020 12:22:45 +0000
-Message-ID: <85763.c617746282@nixpkgs.nixlore.dev>
-In-Reply-To: <85763@nixpkgs.nixlore.dev>
-References: <85763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Wed, 22 Apr 2020 12:31:19 +0000
+Message-ID: <85690.rc412939440@nixpkgs.nixlore.dev>
+In-Reply-To: <85690.rc412693801@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev> <85690.rc412693801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85763#issuecomment-617746282
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#discussion_r412939440
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> changes should go through master when possible.
+> diff --git a/pkgs/applications/video/obs-studio/v4l2sink.nix b/pkgs/applications/video/obs-studio/v4l2sink.nix
+> @@ -1,42 +1,49 @@
+> [...]
+> +, qt5
+> +, obs-studio
+> +}:
+>  
+> -stdenv.mkDerivation {
+> -  pname = "obs-v4l2sink-unstable";
+> -  version = "20181012";
+> +stdenv.mkDerivation rec {
 
-I also don't understand the attitude of nixpkgs maintainers to have contributors open multiple pull requests for each branch, including for simple changes like this. With commit access it takes 10s to run git cherry-pick + git push; whereas opening pull requests is a lot more work.
+I'll keep it as-is then.
