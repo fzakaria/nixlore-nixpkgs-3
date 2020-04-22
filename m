@@ -1,21 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cpython: Use optimizations, for a 25% speedup.
-Date: Wed, 22 Apr 2020 03:14:04 +0000
-Message-ID: <84072.rc412637286@nixpkgs.nixlore.dev>
-In-Reply-To: <84072@nixpkgs.nixlore.dev>
-References: <84072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xonsh: source NixOS environment
+Date: Wed, 22 Apr 2020 08:02:56 +0000
+Message-ID: <84330.r397939543@nixpkgs.nixlore.dev>
+In-Reply-To: <84330@nixpkgs.nixlore.dev>
+References: <84330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84072#discussion_r412637286
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84330#pullrequestreview-397939543
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch b/pkgs/development/interpreters/python/cpython/2.7/link-opt.patch
-> @@ -0,0 +1,30 @@
-> +Call the linker with -O1 -Bsymbolic-functions.
-> +
-> +Based on debian/patches/link-opt.diff in the Debian package `python3`.
+Approved.
 
-Can we get a link to salsa and list the changes from the Debian patch?
+It sounds like a good idea. The only problem is that if new aliases were to be addded to NixOS the list will have to be update manually, however `environment.shellAliases` doesn't change often so I guess it's all right.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
