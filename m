@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide GHC builds with dwarf support enabled
-Date: Fri, 10 Apr 2020 21:51:37 +0000
-Message-ID: <51202.c612233812@nixpkgs.nixlore.dev>
-In-Reply-To: <51202@nixpkgs.nixlore.dev>
-References: <51202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test/ipv6: Specify port in curl
+Date: Wed, 22 Apr 2020 11:15:38 +0000
+Message-ID: <51274.c617714163@nixpkgs.nixlore.dev>
+In-Reply-To: <51274@nixpkgs.nixlore.dev>
+References: <51274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51202#issuecomment-612233812
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51274#issuecomment-617714163
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/ghc-with-libdw-support/6654/2
+Given that the test passes in https://hydra.nixos.org/eval/1583095?filter=ipv6&compare=1582978&full= I'm closing this
