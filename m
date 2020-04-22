@@ -1,42 +1,35 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwt-cli: 3.0.1 -> 3.1.0
-Date: Wed, 22 Apr 2020 20:15:34 +0000
-Message-ID: <85807.patch.cb288b1ca6bb@nixpkgs.nixlore.dev>
-In-Reply-To: <85807@nixpkgs.nixlore.dev>
-References: <85807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tixati: 2.67 -> 2.72
+Date: Wed, 22 Apr 2020 20:29:11 +0000
+Message-ID: <85808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85807/commits/cb288b1ca6bbd2538e395e3fd6428d4f2f169fd9
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85808
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jwt-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/jwt-cli/default.nix b/pkgs/tools/security/jwt-cli/default.nix
-index f2314d7a0e87..2161aa5f1cd8 100644
---- a/pkgs/tools/security/jwt-cli/default.nix
-+++ b/pkgs/tools/security/jwt-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jwt-cli";
--  version = "3.0.1";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mike-engel";
-     repo = pname;
-     rev = version;
--    sha256 = "108pwk0h6zcbfmp0k8rhjxaa9yk8rhb78aaql22x48n11fnjl27i";
-+    sha256 = "0pmxis3m3madwnmswz9hn0i8fz6a9bg11slgrrwql7mx23ijqf6y";
-   };
- 
--  cargoSha256 = "1xh2ylx5fqblhlrs8yhl3zf8kvgrqnwdwmix6yzch9bi5mv5c11w";
-+  cargoSha256 = "165g1v0c8jxs8ddm8ld0hh7k8mvk3566ig43pf99hnw009fg1yc2";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+Upgrading tixati to version 2.72.  This replaces PR #84756, which I closed by mistake.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Package closure size increased from 166689224 to 167160088 (+0.28%).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85808
+base-commit: ccb580fa4d7791b4074fe077a665497366bbd85e
