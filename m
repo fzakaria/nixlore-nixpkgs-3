@@ -1,26 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zrythm: init at 0.8.252
-Date: Thu, 23 Apr 2020 02:40:45 +0000
-Message-ID: <85553.rc413466756@nixpkgs.nixlore.dev>
-In-Reply-To: <85553.patch.e0e6bae04711@nixpkgs.nixlore.dev>
-References: <85553@nixpkgs.nixlore.dev> <85553.patch.e0e6bae04711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tigervnc: unbreak the build (and add tests)
+Date: Thu, 23 Apr 2020 03:45:59 +0000
+Message-ID: <85124.rc413486951@nixpkgs.nixlore.dev>
+In-Reply-To: <85124.rc407659275@nixpkgs.nixlore.dev>
+References: <85124@nixpkgs.nixlore.dev> <85124.rc407659275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85553#discussion_r413466756
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85124#discussion_r413486951
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audec/default.nix b/pkgs/development/libraries/audec/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchurl, libsndfile, libsamplerate, meson, ninja, pkgconfig }:
+> diff --git a/nixos/tests/tigervnc.nix b/nixos/tests/tigervnc.nix
+> @@ -0,0 +1,50 @@
+> [...]
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "audec";
-> +  version = "0.2";
+> +      server.succeed("vncserver -kill :1")
+> +    '';
+> +  }) { inherit system; });
 > +
-> +  src = fetchurl {
-> +    url =  "https://git.zrythm.org/cgit/libaudec/snapshot/libaudec-${version}.tar.gz";
+> +in with pkgs; {
+> +  testTigerVNC = makeVNCTest "tigervnc" tigervnc;
+> +  testTightVNC = makeVNCTest "tightvnc" tightvnc;
 
-This sounds like generated tarball. `fetchgit` will likely be more reliable since it hashes the directory tree instead of the tarball.
+Yes, the idea was to have one test file for both packages, as they are very similar in their functionality.
+
+What's the best way to proceed? If I'm honest then I'm not completely sure why we use `passthru.tests.tigervnc = nixosTests.tigervnc` which I believe to cause the infinite recursion. I loosely based the test on the test for Mumble, and the Mumble package also does not contain an analogue of this declaration.
+
+Thank you for tending to this pull request! :-)
