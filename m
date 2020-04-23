@@ -1,33 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apostrophe: add alias from uberwriter
-Date: Thu, 23 Apr 2020 18:02:37 +0000
-Message-ID: <85881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apostrophe: add alias from uberwriter
+Date: Thu, 23 Apr 2020 18:02:38 +0000
+Message-ID: <85881.patch.9f56d3509c77@nixpkgs.nixlore.dev>
+In-Reply-To: <85881@nixpkgs.nixlore.dev>
+References: <85881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85881/commits/9f56d3509c779572fb9546b4757f414ce0578ebd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The package is part of NixOS 20.03 as `pkgs.uberwriter`, so the rename to Apostrophe might be confusing for some users, when the change is incorporated into a NixOS release. This alias eases future transition.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The pkg is part of NixOS 20.03 as pkgs.uberwriter, so the rename
+to apostrophe might be confusing for some users.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85881
-base-commit: 9e58c8363b08aa3533b4e7316e25f6da254cf678
+ pkgs/top-level/aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9ad282149aa6..4247f30b01e0 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -567,6 +567,7 @@ mapAliases ({
+   transporter = throw "transporter has been removed. It was archived upstream, so it's considered abandoned.";
+   truecrypt = veracrypt; # added 2018-10-24
+   tshark = wireshark-cli; # added 2018-04-25
++  uberwriter = apostrophe; # added 2020-04-23
+   ubootBeagleboneBlack = ubootAmx335xEVM; # added 2020-01-21
+   ucsFonts = ucs-fonts; # added 2016-07-15
+   ultrastardx-beta = ultrastardx; # added 2017-08-12
