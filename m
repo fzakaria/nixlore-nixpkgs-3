@@ -1,15 +1,21 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] grub: Add `boot.loader.grub.extraGrubInstallArgs` option
-Date: Thu, 23 Apr 2020 22:57:59 +0000
-Message-ID: <85895.c618713287@nixpkgs.nixlore.dev>
-In-Reply-To: <85895@nixpkgs.nixlore.dev>
-References: <85895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: Add meta.homepage
+Date: Thu, 23 Apr 2020 23:05:35 +0000
+Message-ID: <85702.r399536563@nixpkgs.nixlore.dev>
+In-Reply-To: <85702@nixpkgs.nixlore.dev>
+References: <85702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-618713287
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85702#pullrequestreview-399536563
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+Approved.
+
+Looks good to me, thank you :)
+
+I'll give @evanjs a chance to review. Feel free to ping me if nobody has merged this by the end of the week.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
