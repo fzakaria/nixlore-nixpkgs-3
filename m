@@ -1,38 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] python3Packages.azure-mgmt-network: 10.0.0 -> 10.1.0
-Date: Thu, 23 Apr 2020 00:03:46 +0000
-Message-ID: <85826.patch.23f300ac1603@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] python3Packages.azure-mgmt-recoveryservices: 0.4.0 -> 0.5.0
+Date: Thu, 23 Apr 2020 00:03:47 +0000
+Message-ID: <85826.patch.b1cd8d9ac57d@nixpkgs.nixlore.dev>
 In-Reply-To: <85826@nixpkgs.nixlore.dev>
 References: <85826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/23f300ac1603615a97ff4521f712cd66acee8abd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/b1cd8d9ac57daf87b6e4b2a47c6843afd84d3fe0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-network/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-recoveryservices/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-network/default.nix b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-index 00480ac38bc2..82aa1d6fa014 100644
---- a/pkgs/development/python-modules/azure-mgmt-network/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-network/default.nix
-@@ -7,13 +7,13 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
+index 5747881fd4ee..224f7971b352 100644
+--- a/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-recoveryservices/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
--  version = "10.0.0";
-+  version = "10.1.0";
-   pname = "azure-mgmt-network";
+   pname = "azure-mgmt-recoveryservices";
+-  version = "0.4.0";
++  version = "0.5.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "3978da4641b3396d4a00c7ddd53d87ece7e7d45b5bc41a157639bdd2f2c5b9b3";
-+    sha256 = "e5ac0ee14b71ab57035c45bef15d3698b0b6026ecafb8320a7c704eb3f6fba3a";
+-    sha256 = "e1e794760232239f8a9328d5de1740565ff70d1612a2921c9609746ba5671e6c";
++    sha256 = "3c90e6b2e358dbe6d5c6d7204955bdf52c3e977c6f8b727cbbb8811427d7fd52";
    };
  
-   postInstall = if isPy3k then "" else ''
+   propagatedBuildInputs = [
