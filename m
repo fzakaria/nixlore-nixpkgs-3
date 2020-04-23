@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] python3Packages.azure-mgmt-applicationinsights: 0.2.0 -> 0.3.0
-Date: Thu, 23 Apr 2020 00:03:40 +0000
-Message-ID: <85826.patch.053bb4dbdd26@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] python3Packages.azure-mgmt-cognitiveservices: 6.0.0 -> 6.1.0
+Date: Thu, 23 Apr 2020 00:03:41 +0000
+Message-ID: <85826.patch.af6354587400@nixpkgs.nixlore.dev>
 In-Reply-To: <85826@nixpkgs.nixlore.dev>
 References: <85826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/053bb4dbdd262faa45a45a0c04f2786e62ba0ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/af6354587400edfea19c67f11d08dd292f8860a5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-applicationinsights/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-cognitiveservices/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-index 76a0d71b1517..0208d082284d 100644
---- a/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-applicationinsights/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+index 2dadb1d2cb81..c16814760985 100644
+--- a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-applicationinsights";
--  version = "0.2.0";
-+  version = "0.3.0";
+   pname = "azure-mgmt-cognitiveservices";
+-  version = "6.0.0";
++  version = "6.1.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "1hm6s7vym1y072jqypjgbhps8lza1d5kb8qcpyxnw4zsmsvshdp5";
-+    sha256 = "3c788a54db4fbca1a8850151462ec1471ff59c86b3a10d6082952bbdaa7e6651";
+-    sha256 = "d03641336f4b2ec561112655c93ee80bc28d8e8daa45a57abc36169bd19c07a0";
++    sha256 = "e0c4bbe656ababb942d708ee04f3f3305a2023e322a8b3fb1d8503aa682f59c4";
    };
  
    propagatedBuildInputs = [
