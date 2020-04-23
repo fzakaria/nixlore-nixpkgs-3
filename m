@@ -1,15 +1,17 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] nvidia-docker: failure to find libnvidia-ml.so on LD_LIBRARY_PATH
-Date: Wed, 22 Apr 2020 16:34:35 +0000
-Message-ID: <83713.c617890418@nixpkgs.nixlore.dev>
-In-Reply-To: <83713@nixpkgs.nixlore.dev>
-References: <83713@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.30 libraries link to glibc-2.27
+Date: Thu, 23 Apr 2020 06:37:50 +0000
+Message-ID: <84043.c618209150@nixpkgs.nixlore.dev>
+In-Reply-To: <84043@nixpkgs.nixlore.dev>
+References: <84043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83713#issuecomment-617890418
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84043#issuecomment-618209150
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet, I've tried directly starting the daemon with LD_LIBRARY_PATH and LD_PRELOAD pointing to libnvidia-ml.so; I'm wondering if this would be fix by bumping the version of nvidia-container-toolkit/runc. I haven't had time yet to try updating/patching the packages.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/xorgserver-upgrade-and-startx/6834/6
