@@ -1,83 +1,31 @@
-From: "Ingo Blechschmidt" <iblech@web.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/whitebophir: init
-Date: Thu, 23 Apr 2020 03:41:55 +0000
-Message-ID: <85842.patch.46292d7f861b@nixpkgs.nixlore.dev>
-In-Reply-To: <85842@nixpkgs.nixlore.dev>
-References: <85842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gjo: 1.0.2 -> 1.0.3
+Date: Thu, 23 Apr 2020 04:41:16 +0000
+Message-ID: <85843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85842/commits/46292d7f861bd81b4a9181ecdeb2080eed924fc5
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85843
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/web-apps/whitebophir.nix | 45 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/whitebophir.nix
+###### Motivation for this change
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 84e7c10ff64b..953aeda568f1 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -900,6 +900,7 @@
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/shiori.nix
-   ./services/web-apps/virtlyst.nix
-+  ./services/web-apps/whitebophir.nix
-   ./services/web-apps/wordpress.nix
-   ./services/web-apps/youtrack.nix
-   ./services/web-apps/zabbix.nix
-diff --git a/nixos/modules/services/web-apps/whitebophir.nix b/nixos/modules/services/web-apps/whitebophir.nix
-new file mode 100644
-index 000000000000..a19812547c44
---- /dev/null
-+++ b/nixos/modules/services/web-apps/whitebophir.nix
-@@ -0,0 +1,45 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.whitebophir;
-+in {
-+  options = {
-+    services.whitebophir = {
-+      enable = mkEnableOption "whitebophir, an online collaborative whiteboard server (persistent state will be maintained under <filename>/var/lib/whitebophir</filename>)";
-+
-+      package = mkOption {
-+        default = pkgs.whitebophir;
-+        defaultText = "pkgs.whitebophir";
-+        type = types.package;
-+        description = "Whitebophir package to use.";
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 5001;
-+        description = "Port to bind to.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.whitebophir = {
-+      description = "Whitebophir Service";
-+      wantedBy    = [ "multi-user.target" ];
-+      after       = [ "network.target" ];
-+      environment = {
-+        PORT            = "${toString cfg.port}";
-+        WBO_HISTORY_DIR = "/var/lib/whitebophir";
-+      };
-+
-+      serviceConfig = {
-+        DynamicUser    = true;
-+        ExecStart      = "${cfg.package}/bin/whitebophir";
-+        Restart        = "always";
-+        StateDirectory = "whitebophir";
-+      };
-+    };
-+  };
-+}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85843
+base-commit: 994e4b8d2dce61f7370fcdbf2e669bb3dee28db5
