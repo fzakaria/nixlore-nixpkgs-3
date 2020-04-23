@@ -1,33 +1,30 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/cri-o: update maintainers
-Date: Thu, 23 Apr 2020 22:24:22 +0000
-Message-ID: <85894.patch.4484e7981ea3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] cni-plugins: update maintainers
+Date: Thu, 23 Apr 2020 22:24:23 +0000
+Message-ID: <85894.patch.b1138cc38685@nixpkgs.nixlore.dev>
 In-Reply-To: <85894@nixpkgs.nixlore.dev>
 References: <85894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85894/commits/4484e7981ea393203ea587c8e5bcb82ed470ffe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85894/commits/b1138cc38685e7a2294f45967036fcf501ade039
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/cri-o.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/networking/cluster/cni/plugins.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/cri-o.nix b/nixos/modules/virtualisation/cri-o.nix
-index 9bedb6be54a4..e3ae1f0d854c 100644
---- a/nixos/modules/virtualisation/cri-o.nix
-+++ b/nixos/modules/virtualisation/cri-o.nix
-@@ -6,6 +6,10 @@ let
-   cfg = config.virtualisation.cri-o;
- in
- {
-+  meta = {
-+    maintainers = lib.teams.podman.members;
-+  };
-+
-   options.virtualisation.cri-o = {
-     enable = mkEnableOption "Container Runtime Interface for OCI (CRI-O)";
- 
+diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
+index 9c6eec1a3363..d457ddd98bfe 100644
+--- a/pkgs/applications/networking/cluster/cni/plugins.nix
++++ b/pkgs/applications/networking/cluster/cni/plugins.nix
+@@ -37,6 +37,6 @@ buildGoPackage rec {
+     homepage = "https://github.com/containernetworking/plugins";
+     license = licenses.asl20;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan saschagrunert ];
++    maintainers = with maintainers; [ cstrahan ] ++ teams.podman.members;
+   };
+ }
