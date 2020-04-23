@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 19.09 + lightdm + home-manager cannot log in
-Date: Tue, 21 Apr 2020 22:07:44 +0000
-Message-ID: <70142.c617438978@nixpkgs.nixlore.dev>
-In-Reply-To: <70142@nixpkgs.nixlore.dev>
-References: <70142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode-extensions.python-language-server: init
+Date: Thu, 23 Apr 2020 13:51:28 +0000
+Message-ID: <70058.c618405542@nixpkgs.nixlore.dev>
+In-Reply-To: <70058@nixpkgs.nixlore.dev>
+References: <70058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/70142#issuecomment-617438978
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058#issuecomment-618405542
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ralith An alternative might be to do something like the suggestion here: https://discourse.nixos.org/t/opening-i3-from-home-manager-automatically/4849/8
+@jonringer I feel like there are different ways to complete this and I am not confident enough to modify the dotnet packages I know you are already doing a lot but as a dotnet and python expert, I wonder if you could complete/help with this :) ?
