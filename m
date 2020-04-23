@@ -1,75 +1,80 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] python3Packages.azure-mgmt-core: init at 1.0.0
-Date: Thu, 23 Apr 2020 00:03:51 +0000
-Message-ID: <85826.patch.0ce2ffa82e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] python3Packages.azure-mgmt-redhatopenshift: init at 0.1.0
+Date: Thu, 23 Apr 2020 00:03:52 +0000
+Message-ID: <85826.patch.7fb29d3c92ae@nixpkgs.nixlore.dev>
 In-Reply-To: <85826@nixpkgs.nixlore.dev>
 References: <85826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/0ce2ffa82e5346e3c721ea835a20e234a42899b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826/commits/7fb29d3c92aee3496f84c8415241bf88e01f509d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-core/default.nix               | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-core/default.nix
+ .../azure-mgmt-redhatopenshift/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-mgmt-redhatopenshift/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-core/default.nix b/pkgs/development/python-modules/azure-mgmt-core/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-redhatopenshift/default.nix b/pkgs/development/python-modules/azure-mgmt-redhatopenshift/default.nix
 new file mode 100644
-index 000000000000..54b48427475c
+index 000000000000..323aa26472ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-core/default.nix
-@@ -0,0 +1,36 @@
-+{ pkgs
++++ b/pkgs/development/python-modules/azure-mgmt-redhatopenshift/default.nix
+@@ -0,0 +1,41 @@
++{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, python
-+, azure-core
-+, isPy3k
++, msrest
++, msrestazure
++, azure-common
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.0";
-+  pname = "azure-mgmt-core";
++  version = "0.1.0";
++  pname = "azure-mgmt-redhatopenshift";
++  disabled = isPy27; # don't feel like fixing namespace issues on python2
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "0pm565v05480f672l0n8z2sg6zk6iqyi91n0dhscibhdl54sy3si";
++    sha256 = "1g65lbia1i1jw6qkyjz2ldyl3p90rbr78l8kfryg70sj7z3gnnjn";
 +  };
 +
 +  propagatedBuildInputs = [
-+    azure-core
++    msrest
++    msrestazure
++    azure-common
 +  ];
 +
 +  pythonNamespaces = "azure.mgmt";
 +
-+  # not included
++  # no included
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "azure.mgmt.core" "azure.core" ];
++  pythonImportsCheck = [ "azure.mgmt.redhatopenshift" ];
 +
-+  meta = with pkgs.lib; {
-+    description = "Microsoft Azure Management Core Library for Python";
++  meta = with lib; {
++    description = "Microsoft Azure Red Hat Openshift Management Client Library for Python";
 +    homepage = "https://github.com/Azure/azure-sdk-for-python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jonringer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf2f5b901b66..d15c8cb7f10b 100644
+index d15c8cb7f10b..c5a759e3696e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -378,6 +378,8 @@ in {
+@@ -460,6 +460,8 @@ in {
  
-   azure-mgmt-containerservice = callPackage ../development/python-modules/azure-mgmt-containerservice { };
+   azure-mgmt-recoveryservicesbackup = callPackage ../development/python-modules/azure-mgmt-recoveryservicesbackup { };
  
-+  azure-mgmt-core = callPackage ../development/python-modules/azure-mgmt-core { };
++  azure-mgmt-redhatopenshift = callPackage ../development/python-modules/azure-mgmt-redhatopenshift { };
 +
-   azure-mgmt-cosmosdb = callPackage ../development/python-modules/azure-mgmt-cosmosdb { };
+   azure-mgmt-redis = callPackage ../development/python-modules/azure-mgmt-redis { };
  
-   azure-mgmt-datafactory = callPackage ../development/python-modules/azure-mgmt-datafactory { };
+   azure-mgmt-relay = callPackage ../development/python-modules/azure-mgmt-relay { };
