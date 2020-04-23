@@ -1,37 +1,37 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] installer test: Fix grub extraConfig syntax
-Date: Thu, 23 Apr 2020 00:42:51 +0000
-Message-ID: <85832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] installer test: Fix grub extraConfig syntax
+Date: Thu, 23 Apr 2020 00:42:52 +0000
+Message-ID: <85832.patch.f09b8be73dbf@nixpkgs.nixlore.dev>
+In-Reply-To: <85832@nixpkgs.nixlore.dev>
+References: <85832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85832/commits/f09b8be73dbfd6d25cc7fe8ee2352dfc4751b231
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+It looks like `terminal_output.serial` is incorrect, according to the
+grub documentation:
 
-It looks like `terminal_output.serial` is incorrect, according to the grub documentation:
 https://www.gnu.org/software/grub/manual/grub/html_node/Serial-terminal.html
 
 Related PR: #79406
-
-cc @nh2 
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85832
-base-commit: 9409f5ba2d4d5350de161aedebd5ba0c6d3bf9f7
+ nixos/tests/installer.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index c5abd458ec9a..8d1bfa96d03d 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -29,7 +29,7 @@ let
+             boot.loader.grub.splashImage = null;
+           ''}
+ 
+-          boot.loader.grub.extraConfig = "serial; terminal_output.serial";
++          boot.loader.grub.extraConfig = "serial; terminal_output serial";
+           ${if grubUseEfi then ''
+             boot.loader.grub.device = "nodev";
+             boot.loader.grub.efiSupport = true;
