@@ -1,49 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libva: iris_drv_video.so not found
-Date: Thu, 23 Apr 2020 07:01:43 +0000
-Message-ID: <85850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golangci-lint: 1.24.0 -> 1.25.0
+Date: Thu, 23 Apr 2020 07:36:57 +0000
+Message-ID: <85851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85850
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85851
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-libva tries to find and use iris_drv_video.so instead of i965_drv_video.so like before
+###### Motivation for this change
+Update golangci-lint to its latest release.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Use nixos-unstable channel
-2. Open vlc on console to see log
-3. Open any video in vlc
+###### Things done
 
-**Expected behavior**
-i965_drv_video.so is used and no vlc crash happens
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.33, NixOS, 20.09.git.22a3bf9fb9e (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.4`
- - channels(gnidorah): `""`
- - channels(root): `"nixos-20.09pre222138.b3c3a0bd183"`
- - nixpkgs: `/home/gnidorah/tmp/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85850
+GitHub: https://github.com/NixOS/nixpkgs/pull/85851
+base-commit: d0b9212338b18b3c70b30b8cef8ae7736eafa6c5
