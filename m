@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.4.7 -> 2.4.9
-Date: Thu, 23 Apr 2020 14:55:33 +0000
-Message-ID: <85858.c618443409@nixpkgs.nixlore.dev>
-In-Reply-To: <85858@nixpkgs.nixlore.dev>
-References: <85858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: update to 1.18.0
+Date: Thu, 23 Apr 2020 14:57:04 +0000
+Message-ID: <85856.c618444383@nixpkgs.nixlore.dev>
+In-Reply-To: <85856@nixpkgs.nixlore.dev>
+References: <85856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85858#issuecomment-618443409
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85856#issuecomment-618444383
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @GrahamcOfBorg eval
+cc @flokli @aanderse @Mic92 @delroth @jtojnar @danbst
