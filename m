@@ -1,37 +1,53 @@
-From: "Martin Milata" <martin@martinmilata.cz>
+From: "rkoe" <rkoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.file-roller: 3.36.1 -> 3.36.2
-Date: Thu, 23 Apr 2020 13:53:46 +0000
-Message-ID: <85865.patch.2108f1aa34aa@nixpkgs.nixlore.dev>
-In-Reply-To: <85865@nixpkgs.nixlore.dev>
-References: <85865@nixpkgs.nixlore.dev>
+Subject: NixOS: qt + glx broken / segfault / "Could not initialize GLX"
+Date: Thu, 23 Apr 2020 13:56:58 +0000
+Message-ID: <85866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85865/commits/2108f1aa34aa219bd6a75a1faef59988b2f4ead1
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85866
+X-GitHub-Login: rkoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-11736.
----
- pkgs/desktops/gnome-3/apps/file-roller/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+It seems that all Qt-programs, using GLX are currently broken and cause a segfault:
+```
+$ designer 
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (8 8 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 8 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 1 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 1 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (8 8 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 8 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 8 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 1 0)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig (1 1 1 0)
+Could not initialize GLX
+Aborted (core dumped)
+```
 
-diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-index 1243d5fa5cb6..a735d9f446d2 100644
---- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "file-roller";
--  version = "3.36.1";
-+  version = "3.36.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0p22jxcagamvp08xfglz4cz1sp8w4p101npw0ggrkhh7vm8yb9bh";
-+    sha256 = "1lkb0m8ys13sy3b6c1kj3cqrqf5d1dqvhbp8spz8v9yjv3d7z3r6";
-   };
- 
-   LANG = "en_US.UTF-8"; # postinstall.py
+(I guess this occurs since 20.03 since some programs worked before, but I'm not completely sure.)
+
+This *may* be related to #82959 but I'm not sure and since GL with Nix-packages on non-NixOS is quite different, I'm opening a new, NixOS-related bug.
+
+**To Reproduce**
+1. use NixOS 20.03
+2. install any Qt-program which uses GLX, e.g. openscad or qt-designer (qt5.qttools)
+3. try to start the program, e.g. `openscad` or `designer`
+
+**Expected behavior**
+Working program without segfault.
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.33, NixOS, 20.03.1445.95b9c99f6d0 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `"nixos-20.03.1445.95b9c99f6d0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85866
