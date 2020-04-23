@@ -1,32 +1,32 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] reason-language-server: init at 1.7.8
-Date: Thu, 23 Apr 2020 18:04:35 +0000
-Message-ID: <85841.rc414011300@nixpkgs.nixlore.dev>
-In-Reply-To: <85841.rc413475331@nixpkgs.nixlore.dev>
-References: <85841@nixpkgs.nixlore.dev> <85841.rc413475331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxformbuilder: init at unstable-2020-08-18
+Date: Thu, 23 Apr 2020 18:14:23 +0000
+Message-ID: <85882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85841#discussion_r414011300
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85882
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1354,6 +1354,11 @@ in
->  
->    bs-platform = callPackage ../development/compilers/bs-platform {};
->  
-> +  reason-language-server = callPackage ../development/tools/reason-language-server {
-> +    ocamlPackages = ocaml-ng.ocamlPackages_4_08;
-> +    inherit (ocaml-ng.ocamlPackages_4_08) buildDunePackage;
-> +  };
-> +
+###### Motivation for this change
+Adds [wxFormBuilder](https://github.com/wxFormBuilder/wxFormBuilder).
 
-> Something else I remembered: given that Reason is a build time only dependency, does it even need to be on the same OCaml version than RLS? AFAIK there just needs to be a `refmt` binary in `$PATH` for Dune to compile a Reason project.
+###### Things done
 
-While I was packaging it seemed to break unless Reason used the same OCaml version.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> What about changing the expression so that instead of `buildDunePackage` and `ocamlPackages` it takes `ocaml-ng` and then picking these two things within the `pkgs/development/tools/reason-language-server/default.nix` ?
-
-I don't have strong feelings either way, but I feel like someone who uses OCaml a lot more than me should make the decision.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85882
+base-commit: f2d0a68c21abc608997f4270ee1ae9a85a3496ab
