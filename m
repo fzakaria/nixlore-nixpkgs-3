@@ -1,33 +1,49 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msmtp: hotfix for broken queueing in 1.8.8
-Date: Thu, 23 Apr 2020 06:02:51 +0000
-Message-ID: <85846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: fix for broken queueing
+Date: Thu, 23 Apr 2020 06:02:52 +0000
+Message-ID: <85846.patch.dd80359e7f6d@nixpkgs.nixlore.dev>
+In-Reply-To: <85846@nixpkgs.nixlore.dev>
+References: <85846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85846/commits/dd80359e7f6d9ceef7b6289901dc2002c8df88d2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.8.8 breaks msmtp-queue causing mails to be continuously resent as they are not removed from the queue.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85846
-base-commit: 04e308a49653dc07978c2bfbc050766d17a1c1ab
+ pkgs/applications/networking/msmtp/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index f78b085b6c64..5a2f45df8bdd 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, texinfo
++{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, pkgconfig, texinfo
+ , netcat-gnu, gnutls, gsasl, libidn2, Security
+ , withKeyring ? true, libsecret ? null
+ , systemd ? null }:
+@@ -16,8 +16,13 @@ in stdenv.mkDerivation rec {
+     sha256 = "1rarck61mz3mwg0l30vjj6j9fq6gc7gic0r1c1ppwpq2izj57jzc";
+   };
+ 
++  # the 2nd patch should go when 1.8.9 is released
+   patches = [
+     ./paths.patch
++    (fetchpatch {
++      url = "https://github.com/marlam/msmtp-mirror/commit/c78f24347ec996c7a3830b48403bf3736afca071.patch";
++      sha256 = "0d4sc2f5838jriv65wahpgvwckkzqhdk3hs660fyg80si2i0l1bx";
++    })
+   ];
+ 
+   buildInputs = [ gnutls gsasl libidn2 ]
+@@ -56,4 +61,6 @@ in stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.unix;
+   };
++
++
+ }
