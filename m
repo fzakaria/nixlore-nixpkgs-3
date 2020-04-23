@@ -1,16 +1,32 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Thu, 23 Apr 2020 13:48:19 +0000
-Message-ID: <85862.c618404105@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerline-go: 1.15.0 -> 1.17.0
+Date: Thu, 23 Apr 2020 13:49:01 +0000
+Message-ID: <85864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#issuecomment-618404105
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85864
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/85752#issuecomment-618080240
-https://github.com/NixOS/nixpkgs/issues/34378
+###### Motivation for this change
+Update `powerline-go` to the latest release.
+- https://github.com/justjanne/powerline-go/releases/tag/v1.17.0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85864
+base-commit: e5be8d2d06aab04992ef59e35581a3ee8e6a71ed
