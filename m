@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/nginx: use sandboxing mode
-Date: Thu, 23 Apr 2020 10:54:21 +0000
-Message-ID: <85567.rc413716149@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2020 10:54:45 +0000
+Message-ID: <85567.rc413716358@nixpkgs.nixlore.dev>
 In-Reply-To: <85567.rc411473994@nixpkgs.nixlore.dev>
 References: <85567@nixpkgs.nixlore.dev> <85567.rc411473994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r413716149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85567#discussion_r413716358
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +       Now nginx web server started in sandbox mode. By default, recording is
 > +       allowed in <literal>/var/spool/nginx</literal>. To allow writing to other folders,
 
-We might want to do a separate PR in nixpkgs changing paths to more standard locations before starting with sandboxing.
+Also, when doing so, pleas see if we can fix the underlying issue `nix-skip-check-logs-path.patch` is trying to workaround.
