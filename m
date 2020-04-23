@@ -1,74 +1,64 @@
 From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.screeninfo: init at 0.6.5
-Date: Thu, 23 Apr 2020 23:31:44 +0000
-Message-ID: <85899.patch.92570e6b4c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.pynput: init at 1.6.8
+Date: Thu, 23 Apr 2020 23:31:45 +0000
+Message-ID: <85899.patch.b3499b7b40dc@nixpkgs.nixlore.dev>
 In-Reply-To: <85899@nixpkgs.nixlore.dev>
 References: <85899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899/commits/92570e6b4c25c2d3889191c6d8cac7dc39af3d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899/commits/b3499b7b40dcb47e5a980d4c8f633862ace7e176
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/screeninfo/default.nix     | 35 +++++++++++++++++++
+ .../python-modules/pynput/default.nix         | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/screeninfo/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynput/default.nix
 
-diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+diff --git a/pkgs/development/python-modules/pynput/default.nix b/pkgs/development/python-modules/pynput/default.nix
 new file mode 100644
-index 000000000000..9ee04cb50a82
+index 000000000000..2b83f4c1223b
 --- /dev/null
-+++ b/pkgs/development/python-modules/screeninfo/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, buildPythonApplication, fetchPypi, isPy36, dataclasses, libX11, libXinerama, libXrandr }:
++++ b/pkgs/development/python-modules/pynput/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchPypi, sphinx, setuptools-lint, xlib }:
 +
-+buildPythonApplication rec {
-+  pname = "screeninfo";
-+  version = "0.6.5";
++buildPythonPackage rec {
++  pname = "pynput";
++  version = "1.6.8";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0vcw54crdgmbzwlrfg80kd1a8p9i10yks8k0szzi0k5q80zhp8xz";
++    sha256 = "16h4wn7f54rw30jrya7rmqkx3f51pxn8cplid95v880md8yqdhb8";
 +  };
 +
-+  # dataclasses is a compatibility shim for python 3.6 ONLY
-+  patchPhase = if isPy36 then "" else ''
-+    substituteInPlace setup.py \
-+      --replace "\"dataclasses\"," ""
-+  '' + ''
-+    substituteInPlace screeninfo/enumerators/xinerama.py \
-+      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
-+      --replace "load_library(\"Xinerama\")" "ctypes.cdll.LoadLibrary(\"${libXinerama}/lib/libXinerama.so\")"
-+    substituteInPlace screeninfo/enumerators/xrandr.py \
-+      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
-+      --replace "load_library(\"Xrandr\")" "ctypes.cdll.LoadLibrary(\"${libXrandr}/lib/libXrandr.so\")"
-+  '';
++  nativeBuildInputs = [ sphinx ];
 +
-+  propagatedBuildInputs = stdenv.lib.optional isPy36 dataclasses;
++  propagatedBuildInputs = [ setuptools-lint xlib ];
 +
-+  buildInputs = [ libX11 libXinerama libXrandr];
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Fetch location and size of physical screens";
-+    homepage = "https://github.com/rr-/screeninfo";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.nickhu ];
++    description = "A library to control and monitor input devices";
++    homepage = "https://github.com/moses-palmer/pynput";
++    license = licenses.lgpl3;
++    maintainers = with maintainers; [ nickhu ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 513b5876bf0f..0ad5e324f6bd 100644
+index 0ad5e324f6bd..6cb9f040e9fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3413,6 +3413,8 @@ in {
+@@ -1250,6 +1250,8 @@ in {
  
-   samplerate = callPackage ../development/python-modules/samplerate { };
+   pynisher = callPackage ../development/python-modules/pynisher { };
  
-+  screeninfo = callPackage ../development/python-modules/screeninfo { };
++  pynput = callPackage ../development/python-modules/pynput { };
 +
-   ssdeep = callPackage ../development/python-modules/ssdeep { };
+   pyparser = callPackage ../development/python-modules/pyparser { };
  
-   ssdp = callPackage ../development/python-modules/ssdp { };
+   pyres = callPackage ../development/python-modules/pyres { };
