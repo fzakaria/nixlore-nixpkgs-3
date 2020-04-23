@@ -1,357 +1,376 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] esy: init at 0.5.8
-Date: Thu, 23 Apr 2020 01:09:50 +0000
-Message-ID: <85835.patch.644f8ac77015@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esy: init at 0.6.2 WIP
+Date: Thu, 23 Apr 2020 01:09:51 +0000
+Message-ID: <85835.patch.f97c70ba9cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <85835@nixpkgs.nixlore.dev>
 References: <85835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85835/commits/644f8ac77015c1150ac5a88dcbfb48b661bef2ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85835/commits/f97c70ba9cfc3020a6fb4b36c7a17a06e810e9ec
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aborted attempt to add the esy package manager to nixpkgs.  I think I
-was almost there to get its dependencies, but I have no idea if
-building it like a dune package would have been enough to make it
-work.  The last hurdle has been with cudf and dose3.  The first
-problem when building dose3 was a string-byte problem, fixed by
-importing patches from the opam repository.  I don't know how to fix the
-next one: dose3 attempts to find a cudf.cmxa in a folder that contains
-a cudf.cma but no cmxa.
+Following on from PR #65098, this commit makes dose3 compile (all that
+was missing was to compile the native version of cudf), and also esy.
+Various packages have been updated too, and esy's node dependency
+esy-solve-cudf has been packaged. A new overlay is added for
+esyOcamlPackages, as mainline cmdliner doesn't successfully compile esy.
+It's anticipated that more esy-specific deviations might occur.
 
-This submission is in the hope that this PR can be partially salvaged
-and my work was not totally useless.
+Most of these changes were taken and adapted from
+https://github.com/esy/esy/pull/994.
 ---
- .../ocaml-modules/cudf/default.nix            | 34 +++++++++++
- .../ocaml-modules/dose3/default.nix           | 60 +++++++++++++++++++
- .../ocaml-modules/opam-core/default.nix       | 31 ++++++++++
- .../ocaml-modules/opam-format/default.nix     | 15 +++++
- .../ocaml-modules/opam-repository/default.nix | 15 +++++
- .../ocaml-modules/opam-state/default.nix      | 15 +++++
- pkgs/development/tools/ocaml/esy/default.nix  | 49 +++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/ocaml-packages.nix             | 12 ++++
- 9 files changed, 233 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cudf/default.nix
- create mode 100644 pkgs/development/ocaml-modules/dose3/default.nix
- create mode 100644 pkgs/development/ocaml-modules/opam-core/default.nix
- create mode 100644 pkgs/development/ocaml-modules/opam-format/default.nix
- create mode 100644 pkgs/development/ocaml-modules/opam-repository/default.nix
- create mode 100644 pkgs/development/ocaml-modules/opam-state/default.nix
- create mode 100644 pkgs/development/tools/ocaml/esy/default.nix
+ .../ocaml-modules/cudf/default.nix            |  14 ++-
+ .../ocaml-modules/dose3/default.nix           |  10 +-
+ .../ocaml-modules/opam-core/default.nix       |   4 +-
+ .../ocaml-modules/opam-state/default.nix      |   2 +-
+ pkgs/development/tools/ocaml/esy/default.nix  | 103 ++++++++++++++++--
+ .../tools/ocaml/esy/solve-cudf.nix            |  53 +++++++++
+ pkgs/top-level/all-packages.nix               |   9 +-
+ pkgs/top-level/ocaml-packages.nix             |  11 ++
+ 8 files changed, 185 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/tools/ocaml/esy/solve-cudf.nix
 
 diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
-new file mode 100644
-index 000000000000..0a7b9485c1d6
---- /dev/null
+index 0a7b9485c1d6..a6daf4f3a26e 100644
+--- a/pkgs/development/ocaml-modules/cudf/default.nix
 +++ b/pkgs/development/ocaml-modules/cudf/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, ocaml, ocamlbuild, findlib, ocaml_extlib, perl }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, ocaml, ocamlbuild, findlib, ocaml_extlib, perl }:
++{ stdenv, fetchurl, ocaml, ocamlbuild, findlib, ocaml_extlib, perl, ncurses }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "cudf";
+@@ -9,21 +9,29 @@ stdenv.mkDerivation rec {
+     sha256 = "0771lwljqwwn3cryl0plny5a5dyyrj4z6bw66ha5n8yfbpcy8clr";
+   };
+ 
++  dontConfigure = true;
 +
-+stdenv.mkDerivation rec {
-+  pname = "cudf";
-+  version = "0.9";
++  nativeBuildInputs = [ ncurses ];
 +
-+  src = fetchurl {
-+    url = "https://gforge.inria.fr/frs/download.php/36602/cudf-0.9.tar.gz";
-+    sha256 = "0771lwljqwwn3cryl0plny5a5dyyrj4z6bw66ha5n8yfbpcy8clr";
-+  };
+   buildInputs = [
+     ocaml
+     ocamlbuild
+     findlib
+-    ocaml_extlib
+     perl
+   ];
+ 
++  propagatedBuildInputs = [ ocaml_extlib ];
 +
-+  buildInputs = [
-+    ocaml
-+    ocamlbuild
-+    findlib
-+    ocaml_extlib
-+    perl
-+  ];
+   makeFlags = [
+     "OCAMLLIBDIR=$(out)/lib"
+     "BINDIR=$(out)/bin"
+     "LIBDIR=$(out)/lib"
+-    "INCDIR=$(out)/include"
+   ];
+ 
++  buildPhase = ''
++    make all opt
++  '';
 +
-+  makeFlags = [
-+    "OCAMLLIBDIR=$(out)/lib"
-+    "BINDIR=$(out)/bin"
-+    "LIBDIR=$(out)/lib"
-+    "INCDIR=$(out)/include"
-+  ];
-+
-+  createFindlibDestdir = true;
-+
-+  meta = {
-+    description = "CUDF (for Common Upgradeability Description Format) is a format for describing upgrade scenarios in package-based Free and Open Source Software distribution.";
-+    license = stdenv.lib.licenses.lgpl3;
-+    homepage = "http://www.mancoosi.org/cudf/";
-+  };
-+}
+   createFindlibDestdir = true;
+ 
+   meta = {
 diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
-new file mode 100644
-index 000000000000..c5cd1df4709d
---- /dev/null
+index c5cd1df4709d..9a3bec2074bf 100644
+--- a/pkgs/development/ocaml-modules/dose3/default.nix
 +++ b/pkgs/development/ocaml-modules/dose3/default.nix
-@@ -0,0 +1,60 @@
-+{ stdenv, fetchurl, ocaml, ocamlbuild, findlib
-+, cppo, cudf, ocamlgraph, ocaml_extlib, re, perl }:
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, ocaml, ocamlbuild, findlib
+-, cppo, cudf, ocamlgraph, ocaml_extlib, re, perl }:
++, cppo, cudf, ocamlgraph, ocaml_extlib, re, perl, ncurses }:
+ 
+ let base_patch_url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/dose3/dose3.5.0.1/files";
+ in
+@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  nativeBuildInputs = [ ncurses ]; # for tput
 +
-+let base_patch_url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/dose3/dose3.5.0.1/files";
-+in
+   buildInputs = [
+     ocaml
+     ocamlbuild
+@@ -47,9 +49,13 @@ stdenv.mkDerivation rec {
+   makeFlags = [
+     "BINDIR=$(out)/bin"
+     "LIBDIR=$(out)/lib"
+-    "INCDIR=$(out)/include"
+   ];
+ 
++  preInstall = ''
++    substituteInPlace Makefile.config \
++      --replace "-destdir \$(LIBDIR)" ""
++  '';
 +
-+stdenv.mkDerivation rec {
-+  pname = "dose3";
-+  version = "5.0.1";
+   createFindlibDestdir = true;
+ 
+   meta = {
+diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
+index 881d897f58e9..71f9408a5918 100644
+--- a/pkgs/development/ocaml-modules/opam-core/default.nix
++++ b/pkgs/development/ocaml-modules/opam-core/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildDunePackage rec {
+   pname = "opam-core";
+-  version = "2.0.5";
++  version = "2.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ocaml";
+     repo = "opam";
+     rev = version;
+-    sha256 = "0pf2smq2sdcxryq5i87hz3dv05pb3zasb1is3kxq1pi1s4cn55mx";
++    sha256 = "1p719ccn9wnzk6impsnwr809yh507h8f37dx9nn64b1hsyb5z8ax";
+   };
+ 
+   buildInputs = [
+diff --git a/pkgs/development/ocaml-modules/opam-state/default.nix b/pkgs/development/ocaml-modules/opam-state/default.nix
+index 65ab95bcce92..100d153b60e2 100644
+--- a/pkgs/development/ocaml-modules/opam-state/default.nix
++++ b/pkgs/development/ocaml-modules/opam-state/default.nix
+@@ -4,7 +4,7 @@ buildDunePackage rec {
+   pname = "opam-state";
+   inherit (opam-repository) version src enable_checks;
+ 
+-  buildInputs = [
++  propagatedBuildInputs = [
+     opam-repository
+   ];
+ 
+diff --git a/pkgs/development/tools/ocaml/esy/default.nix b/pkgs/development/tools/ocaml/esy/default.nix
+index 31153d52dbf6..032e27131dac 100644
+--- a/pkgs/development/tools/ocaml/esy/default.nix
++++ b/pkgs/development/tools/ocaml/esy/default.nix
+@@ -1,25 +1,62 @@
+-{ stdenv, fetchFromGitHub, ocamlPackages, reason }:
+-
+-with ocamlPackages;
++{ stdenv, fetchFromGitHub, fetchurl, buildDunePackage, ocamlPackages, esy-solve-cudf, reason }:
+ 
+ buildDunePackage rec {
+   pname = "esy";
+-  version = "0.5.8";
++  version = "0.6.2";
+ 
+-  src = fetchFromGitHub {
+-    owner = "esy";
+-    repo = "esy";
+-    rev = "v${version}";
+-    sha256 = "0n2606ci86vqs7sm8icf6077h5k6638909rxyj43lh55ah33l382";
+-  };
++  srcs = [
++    (fetchFromGitHub {
++      owner = "esy";
++      repo = "esy";
++      rev = "v${version}";
++      sha256 = "1k2mlykgldm17akk9f7g8na68w7kshffnkpnhbawpk6bczh6xjmx";
++    })
++    (fetchurl {
++      url = "https://registry.npmjs.org/esy/${version}";
++      sha256 = "0byqaby0x54cmrhgsk4p8p4nz2f6cqdxkk2zdz10aja89rp0pj0l";
++    })
++  ];
 +
-+  src = fetchurl {
-+    url = "https://gforge.inria.fr/frs/download.php/file/36063/dose3-5.0.1.tar.gz";
-+    sha256 = "00yvyfm4j423zqndvgc1ycnmiffaa2l9ab40cyg23pf51qmzk2jm";
-+  };
-+
++  # causes https://github.com/kamilchm/nix-esy/issues/1
 +  patches = [
 +    (fetchurl {
-+      url = "${base_patch_url}/0001-Install-mli-cmx-etc.patch";
-+      sha256 = "1cp2sjkv5psl7lpy6bziv6vihig1z09pp4xq1fdj7yz6lgz1z7xi";
++      url = "https://patch-diff.githubusercontent.com/raw/esy/esy/pull/988.patch";
++      sha256 = "1cx1f806g8mzhv183cxj7cl8cxfq967ls8pafgdilssg4aj26mj4";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace esy-build/Scope.re \
++      --replace "/bin/bash" "/usr/bin/env bash"
++    substituteInPlace esy-install/Fetch.re \
++      --replace "/bin/bash" "/usr/bin/env bash"
++    substituteInPlace bin/Project.re \
++      --replace "/bin/bash" "/usr/bin/env bash"
++    substituteInPlace bin/esy.re \
++      --replace "/bin/bash" "/usr/bin/env bash"
++  '';
++
++  outputs = [ "out" "npm" ];
+ 
+-  buildInputs = [
++  unpackPhase = '' # basically the default unpackPhase, just only on first source
++    runHook preUnpack
++    set -- $srcs
++    unpackFile $1
++    sourceRoot="source"
++    chmod -R u+w -- $sourceRoot
++    runHook postUnpack
++  '';
++
++  useDune2 = true;
++
++  buildInputs = with ocamlPackages; [
+     angstrom
+     astring
+     bos
+     cmdliner
+     cudf
+     dose3
++    dune-configurator
+     fmt
+     logs
+     lwt_ppx
+@@ -40,10 +77,52 @@ buildDunePackage rec {
+     yojson
+   ];
+ 
++  buildPhase = ''
++    runHook preBuild
++    dune build -p ${pname},${pname}-build-package
++    runHook postBuild
++  '';
++
++  # |- bin
++  #   |- esy
++  # |- lib
++  #   |- default
++  #     |- bin
++  #       |- esy.exe
++  #       |- esyInstallRelease.js
++  #     |- esy-build-package
++  #       |- bin
++  #       |- esyBuildPackageCommand.exe
++  #       |- esyRewritePrefixCommand.exe
++  #   |- node_modules
++  #     |- esy-solve-cudf
++  #       |- package.json
++  #       |- esySolveCudfCommand.exe
++  # |- package.json
++
++  postInstall = ''
++    mkdir -p $out/lib/default/bin
++    mkdir -p $out/lib/default/esy-build-package/bin
++    mkdir -p $out/lib/node_modules/esy-solve-cudf
++    mv $out/bin/esy $out/lib/default/bin/esy.exe
++    mv $out/bin/esyInstallRelease.js $out/lib/default/bin/
++    mv $out/bin/esy-build-package $out/lib/default/esy-build-package/bin/esyBuildPackageCommand.exe
++    mv $out/bin/esy-rewrite-prefix $out/lib/default/esy-build-package/bin/esyRewritePrefixCommand.exe
++    ln -s $out/lib/default/bin/esy.exe $out/bin/esy
++    set -- $srcs
++    cp $2 $out/package.json
++
++    # install esy-solve-cudf dependency
++    cp ${esy-solve-cudf}/bin/esy-solve-cudf $out/lib/node_modules/esy-solve-cudf/esySolveCudfCommand.exe
++    cp ${esy-solve-cudf.npm}/package.json $out/lib/node_modules/esy-solve-cudf/package.json
++
++    mkdir $npm
++    cp $2 $npm/package.json
++  '';
++
+   meta = {
+     description = "package.json workflow for native development with Reason/OCaml";
+     license = stdenv.lib.licenses.bsd2;
+-    maintainers = [ stdenv.lib.maintainers.Zimmi48 ];
+     homepage = "https://esy.sh";
+   };
+ }
+diff --git a/pkgs/development/tools/ocaml/esy/solve-cudf.nix b/pkgs/development/tools/ocaml/esy/solve-cudf.nix
+new file mode 100644
+index 000000000000..5f48ec56be25
+--- /dev/null
++++ b/pkgs/development/tools/ocaml/esy/solve-cudf.nix
+@@ -0,0 +1,53 @@
++{ stdenv, fetchurl, fetchFromGitHub, buildDunePackage, ocamlPackages }:
++
++buildDunePackage rec {
++  pname = "esy-solve-cudf";
++  version = "0.1.10";
++
++  srcs = [
++    (fetchFromGitHub {
++      owner = "andreypopp";
++      repo = "esy-solve-cudf";
++      rev = "d293f2116def0b0b02eef487158ae440d21cc8db";
++      sha256 = "174q1wkr31dn8vsvnlj4hzfgvbamqq74n7wxhbccriqmv8lz5a3g";
++      fetchSubmodules = true;
 +    })
 +    (fetchurl {
-+      url = "${base_patch_url}/0002-dont-make-printconf.patch";
-+      sha256 = "0gzqm4p9p2gnn1cgl2r8m4lvzp5ap2lcdzsvi77i4p8pyzrybjnl";
-+    })
-+    (fetchurl {
-+      url = "${base_patch_url}/0003-Fix-for-ocaml-4.06.patch";
-+      sha256 = "02zxwn2hh861inc0r5707dymwh2aj9z3maqcan1cnhwfwshp59bv";
-+    })
-+    (fetchurl {
-+      url = "${base_patch_url}/0004-Add-unix-as-dependency-to-dose3.common-in-META.in.patch";
-+      sha256 = "0zdfh47bcx66b5lch5mn6lwdc67pvlwsnhvfwjrg7kiqssvgn0l1";
++      url = "https://registry.npmjs.org/esy-solve-cudf/${version}";
++      sha256 = "19m793mydd8gcgw1mbn7pd8fw2rhnd00k5wpa4qkx8a3zn6crjjf";
 +    })
 +  ];
 +
-+  buildInputs = [
-+    ocaml
-+    ocamlbuild
-+    findlib
-+    cppo
-+    cudf
-+    ocamlgraph
-+    ocaml_extlib
-+    re
-+    perl
-+  ];
++  outputs = [ "out" "npm" ];
 +
-+  makeFlags = [
-+    "BINDIR=$(out)/bin"
-+    "LIBDIR=$(out)/lib"
-+    "INCDIR=$(out)/include"
-+  ];
++  buildInputs = with ocamlPackages; [ ocaml findlib ];
++  propagatedBuildInputs = with ocamlPackages; [ cmdliner cudf ocaml_extlib ];
 +
-+  createFindlibDestdir = true;
++  unpackPhase = '' # basically the default unpackPhase, just only on first source
++    runHook preUnpack
++    set -- $srcs
++    unpackFile $1
++    sourceRoot="source"
++    chmod -R u+w -- $sourceRoot
++    runHook postUnpack
++  '';
 +
-+  meta = {
-+    description = "Dose library (part of Mancoosi tools).";
-+    license = stdenv.lib.licenses.lgpl3;
-+    homepage = "http://www.mancoosi.org/software/";
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/opam-core/default.nix b/pkgs/development/ocaml-modules/opam-core/default.nix
-new file mode 100644
-index 000000000000..881d897f58e9
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-core/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, buildDunePackage
-+, cppo, ocamlgraph, opam-file-format, re }:
++  buildPhase = ''
++    runHook preBuild
++    dune build -p ${pname},mccs
++    runHook postBuild
++  '';
 +
-+buildDunePackage rec {
-+  pname = "opam-core";
-+  version = "2.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ocaml";
-+    repo = "opam";
-+    rev = version;
-+    sha256 = "0pf2smq2sdcxryq5i87hz3dv05pb3zasb1is3kxq1pi1s4cn55mx";
-+  };
-+
-+  buildInputs = [
-+    cppo
-+  ];
-+
-+  propagatedBuildInputs = [
-+    ocamlgraph
-+    opam-file-format
-+    re
-+  ];
-+
-+  enable_checks = "no";
++  postInstall = ''
++    mkdir $npm
++    set -- $srcs
++    cp $2 $npm/package.json
++  '';
 +
 +  meta = {
-+    description = "Small standard library extensions, and generic system interaction modules used by opam.";
-+    license = stdenv.lib.licenses.lgpl2;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/opam-format/default.nix b/pkgs/development/ocaml-modules/opam-format/default.nix
-new file mode 100644
-index 000000000000..cb6a9a0d9a0d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-format/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, fetchFromGitHub, buildDunePackage, opam-core }:
-+
-+buildDunePackage rec {
-+  pname = "opam-format";
-+  inherit (opam-core) version src enable_checks;
-+
-+  propagatedBuildInputs = [
-+    opam-core
-+  ];
-+
-+  meta = {
-+    description = "Definition of opam datastructures and its file interface.";
-+    license = stdenv.lib.licenses.lgpl2;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/opam-repository/default.nix b/pkgs/development/ocaml-modules/opam-repository/default.nix
-new file mode 100644
-index 000000000000..04ebc6b869b1
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-repository/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, fetchFromGitHub, buildDunePackage, opam-format }:
-+
-+buildDunePackage rec {
-+  pname = "opam-repository";
-+  inherit (opam-format) version src enable_checks;
-+
-+  propagatedBuildInputs = [
-+    opam-format
-+  ];
-+
-+  meta = {
-+    description = "This library includes repository and remote sources handling, including curl/wget, rsync, git, mercurial, darcs backends.";
-+    license = stdenv.lib.licenses.lgpl2;
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/opam-state/default.nix b/pkgs/development/ocaml-modules/opam-state/default.nix
-new file mode 100644
-index 000000000000..65ab95bcce92
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/opam-state/default.nix
-@@ -0,0 +1,15 @@
-+{ stdenv, fetchFromGitHub, buildDunePackage, opam-repository }:
-+
-+buildDunePackage rec {
-+  pname = "opam-state";
-+  inherit (opam-repository) version src enable_checks;
-+
-+  buildInputs = [
-+    opam-repository
-+  ];
-+
-+  meta = {
-+    description = "Handling of the ~/.opam hierarchy, repository and switch states.";
-+    license = stdenv.lib.licenses.lgpl2;
-+  };
-+}
-diff --git a/pkgs/development/tools/ocaml/esy/default.nix b/pkgs/development/tools/ocaml/esy/default.nix
-new file mode 100644
-index 000000000000..31153d52dbf6
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/esy/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, fetchFromGitHub, ocamlPackages, reason }:
-+
-+with ocamlPackages;
-+
-+buildDunePackage rec {
-+  pname = "esy";
-+  version = "0.5.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "esy";
-+    repo = "esy";
-+    rev = "v${version}";
-+    sha256 = "0n2606ci86vqs7sm8icf6077h5k6638909rxyj43lh55ah33l382";
-+  };
-+
-+  buildInputs = [
-+    angstrom
-+    astring
-+    bos
-+    cmdliner
-+    cudf
-+    dose3
-+    fmt
-+    logs
-+    lwt_ppx
-+    opam-file-format
-+    opam-format
-+    opam-state
-+    ppx_deriving
-+    ppx_deriving_yojson
-+    ppx_expect
-+    ppx_here
-+    ppx_inline_test
-+    ppx_let
-+    ppx_sexp_conv
-+    ppxlib
-+    re
-+    reason
-+    rresult
-+    yojson
-+  ];
-+
-+  meta = {
++    homepage = https://github.com/andreypopp/esy-solve-cudf;
 +    description = "package.json workflow for native development with Reason/OCaml";
-+    license = stdenv.lib.licenses.bsd2;
-+    maintainers = [ stdenv.lib.maintainers.Zimmi48 ];
-+    homepage = "https://esy.sh";
++    license = stdenv.lib.licenses.gpl3;
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61d537441a94..458bdfdb83c8 100644
+index 458bdfdb83c8..7eaa84447b3f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -255,6 +255,8 @@ in
+@@ -255,7 +255,14 @@ in
  
    etBook = callPackage ../data/fonts/et-book { };
  
-+  esy = callPackage ../development/tools/ocaml/esy { };
-+
+-  esy = callPackage ../development/tools/ocaml/esy { };
++  esy = callPackage ../development/tools/ocaml/esy {
++    ocamlPackages = ocaml-ng.esyOcamlPackages;
++    buildDunePackage = ocamlPackages.buildDunePackage;
++    esy-solve-cudf = callPackage ../development/tools/ocaml/esy/solve-cudf.nix {
++      inherit ocamlPackages;
++      inherit (ocamlPackages) buildDunePackage;
++    };
++  };
+ 
    fetchbower = callPackage ../build-support/fetchbower {
      inherit (nodePackages) bower2nix;
-   };
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3cbb0a7df33f..fb335aaa2f44 100644
+index fb335aaa2f44..8bcb6378840f 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -202,6 +202,8 @@ let
+@@ -1292,4 +1292,15 @@ in let inherit (pkgs) callPackage; in rec
+   ocamlPackages_latest = ocamlPackages_4_10;
  
-     csv-lwt = callPackage ../development/ocaml-modules/csv/lwt.nix { };
- 
-+    cudf = callPackage ../development/ocaml-modules/cudf/default.nix { };
+   ocamlPackages = ocamlPackages_4_09;
 +
-     curses = callPackage ../development/ocaml-modules/curses { };
- 
-     custom_printf = callPackage ../development/ocaml-modules/custom_printf { };
-@@ -224,6 +226,8 @@ let
- 
-     domain-name = callPackage ../development/ocaml-modules/domain-name { };
- 
-+    dose3 = callPackage ../development/ocaml-modules/dose3 { };
-+
-     dtoa = callPackage ../development/ocaml-modules/dtoa { };
- 
-     duff = callPackage ../development/ocaml-modules/duff { };
-@@ -699,8 +703,16 @@ let
- 
-     omd = callPackage ../development/ocaml-modules/omd { };
- 
-+    opam-core = callPackage ../development/ocaml-modules/opam-core { };
-+
-     opam-file-format = callPackage ../development/ocaml-modules/opam-file-format { };
- 
-+    opam-format = callPackage ../development/ocaml-modules/opam-format { };
-+
-+    opam-repository = callPackage ../development/ocaml-modules/opam-repository { };
-+
-+    opam-state = callPackage ../development/ocaml-modules/opam-state { };
-+
-     opium = callPackage ../development/ocaml-modules/opium { };
- 
-     opium_kernel = callPackage ../development/ocaml-modules/opium_kernel { };
++  esyOcamlPackages = ocamlPackages.overrideScope' (self: super: {
++    cmdliner = super.cmdliner.overrideAttrs (oldAttrs : {
++      src = pkgs.fetchFromGitHub {
++        owner = "esy-ocaml";
++        repo = "cmdliner";
++        rev = "e9316bc34e4781ffdd51ffe6f2de7c59b36c741e";
++        sha256 = "0dly2gskcfh2cari5s87bfqahkf8jsxrzp2wb0madl3v9dgmil3b";
++      };
++    });
++  });
+ }
