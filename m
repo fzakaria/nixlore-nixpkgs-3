@@ -1,37 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.12.1 -> 1.12.4
-Date: Thu, 23 Apr 2020 18:42:52 +0000
-Message-ID: <85884.patch.72cdc6d365d6@nixpkgs.nixlore.dev>
-In-Reply-To: <85884@nixpkgs.nixlore.dev>
-References: <85884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] linux: really remove 5.5
+Date: Thu, 23 Apr 2020 18:46:36 +0000
+Message-ID: <85845.c618585740@nixpkgs.nixlore.dev>
+In-Reply-To: <85845@nixpkgs.nixlore.dev>
+References: <85845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85884/commits/72cdc6d365d634f219ced3c28d4d37e5b03ec793
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85845#issuecomment-618585740
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.12.4
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NeQuissimus can I propose you add running the (quick) ofborg evaluator as part of your release process?
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 87c6b6a6cc96..3962f7b2da8c 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -23,11 +23,11 @@ let
- 
- in buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.12.1";
-+  version = "1.12.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0l3a5dvnahrzwqh8p0cnfr019bxxgd769jk2wprfvfd65h7p0g1r";
-+    sha256 = "0psr17ai42ma9923g9bj3q9fd8kph9rx7jpxsxwbfzr2y6lwr306";
-   };
- 
-   patches = [
+I'm assuming it's somewhat automated.
+
+This nix expression:
+
+ * https://github.com/NixOS/ofborg/blob/released/ofborg/src/outpaths.nix
+
+Can be run like a script (wild!)
+
+Assuming you end up running some tests at the end of your changes, you could run `.../ofborg/src/outpaths.nix` at the end. It would have failed in this instance.
+
+No one would end up knowing if you don't or can't, though now you know it's a possibility :slightly_smiling_face: .
