@@ -1,42 +1,40 @@
-From: "geistesk" <github.jyf300hj@0x21.biz>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 1.24.0 -> 1.25.0
-Date: Thu, 23 Apr 2020 07:36:58 +0000
-Message-ID: <85851.patch.a682c44e65c0@nixpkgs.nixlore.dev>
-In-Reply-To: <85851@nixpkgs.nixlore.dev>
-References: <85851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
+Date: Thu, 23 Apr 2020 07:47:14 +0000
+Message-ID: <85820.c618239511@nixpkgs.nixlore.dev>
+In-Reply-To: <85820@nixpkgs.nixlore.dev>
+References: <85820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85851/commits/a682c44e65c07e6e80836df54138e6091f14172e
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-618239511
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 14311b0c7a51..3b82eea10490 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.24.0";
-+  version = "1.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    sha256 = "0m7mcppbgpx2kyl5f9nk61x521v49h18az5l4ads1f3jkkyiya6s";
-+    sha256 = "0xf9chk6f1ydg2wyi6wzj2fxl641z7iyk6spp5gb1chq7plsi8sm";
-   };
- 
--  modSha256 = "0ab1s8pqkpss15rd9brin39lzx2fqkvq2v3nhk8kfrgpari2addk";
-+  modSha256 = "15lb8y4kj2h514nl5517ah3ml9d2i71zv6ah08lpycz1b4v9hlwv";
-   subPackages = [ "cmd/golangci-lint" ];
- 
-   meta = with lib; {
+Error reload:
+```
+systemd[1]: Starting nginx-config-reload.service...
+sb398bf2mimvcnxn629wsc92v9a9h41v-unit-script-nginx-config-reload-start[5737]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+sb398bf2mimvcnxn629wsc92v9a9h41v-unit-script-nginx-config-reload-start[5737]: 2020/04/23 10:40:39 [emerg] 5745#5745: bind() to 0.0.0.0:80 failed (13: Permission denied)
+sb398bf2mimvcnxn629wsc92v9a9h41v-unit-script-nginx-config-reload-start[5737]: nginx: configuration file /etc/nginx/nginx.conf test failed
+systemd[1]: nginx-config-reload.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: nginx-config-reload.service: Failed with result 'exit-code'.
+systemd[1]: Failed to start nginx-config-reload.service.
+```
+If add:
+```
+        # Capabilities
+        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+```
+Error:
+```
+systemd[1]: Starting nginx-config-reload.service...
+kfxsv78ji9cjjkjn0kflbhf5hlz336kq-unit-script-nginx-config-reload-start[6831]: nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+kfxsv78ji9cjjkjn0kflbhf5hlz336kq-unit-script-nginx-config-reload-start[6831]: nginx: configuration file /etc/nginx/nginx.conf test is successful
+kfxsv78ji9cjjkjn0kflbhf5hlz336kq-unit-script-nginx-config-reload-start[6831]: Failed to reload nginx.service: Interactive authentication required.
+kfxsv78ji9cjjkjn0kflbhf5hlz336kq-unit-script-nginx-config-reload-start[6831]: See system logs and 'systemctl status nginx.service' for details.
+systemd[1]: nginx-config-reload.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: nginx-config-reload.service: Failed with result 'exit-code'.
+systemd[1]: Failed to start nginx-config-reload.service.
+```
