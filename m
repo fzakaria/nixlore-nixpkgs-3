@@ -1,32 +1,40 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.17.2 -> 0.17.3
-Date: Thu, 23 Apr 2020 13:42:36 +0000
-Message-ID: <85863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.17.2 -> 0.17.3
+Date: Thu, 23 Apr 2020 13:42:37 +0000
+Message-ID: <85863.patch.5abb13d3e0b9@nixpkgs.nixlore.dev>
+In-Reply-To: <85863@nixpkgs.nixlore.dev>
+References: <85863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85863/commits/5abb13d3e0b97910ea8ee6011b35866a9dc83e70
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/kovidgoyal/kitty/releases/tag/v0.17.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85863
-base-commit: f02a1293138a01fb5cda53336389aa79f1268c19
+ pkgs/applications/misc/kitty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index d16822279206..90dd04c9d680 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -20,14 +20,14 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.17.2";
++  version = "0.17.3";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "v${version}";
+-    sha256 = "0xiwz89ynhh8aj0c9jbqfsxf129hnzs0gz4bzcparnjisq2sh3cq";
++    sha256 = "1nx8gjavq8kc656ayh3wign1f68b46jbnmy8zyks25wg0p9gid8l";
+   };
+ 
+   buildInputs = [
