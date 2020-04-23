@@ -1,29 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerline-go: 1.15.0 -> 1.17.0
-Date: Thu, 23 Apr 2020 15:55:14 +0000
-Message-ID: <85864.rc413917957@nixpkgs.nixlore.dev>
-In-Reply-To: <85864.patch.de6ebdff2f25@nixpkgs.nixlore.dev>
-References: <85864@nixpkgs.nixlore.dev> <85864.patch.de6ebdff2f25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdagent: fixing 90s timeout on shutdown
+Date: Thu, 23 Apr 2020 15:59:21 +0000
+Message-ID: <85853.rc413921408@nixpkgs.nixlore.dev>
+In-Reply-To: <85853.patch.facbf402ac3e@nixpkgs.nixlore.dev>
+References: <85853@nixpkgs.nixlore.dev> <85853.patch.facbf402ac3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85864#discussion_r413917957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85853#discussion_r413921408
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/powerline-go/default.nix b/pkgs/tools/misc/powerline-go/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      owner = "justjanne";
->      repo = pname;
->      rev = "v${version}";
-> -    sha256 = "06i07m68l24v29j01qp2y91rwsfqh4x1nc8sxkjzrc7q1c7fsc1r";
-> +    sha256 = "0x6jfmrl7gp9zbvvkdyk23x3q7za50zmbnkjjbqf84n43cjgrcmd";
+> diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
+> @@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
+>      sha256 = "0n9k2kna2gd1zi6jv45zsp2jlv439nz5l5jjijirxqaycwi74srf";
 >    };
->  
->    modSha256 = "0mz1qrwar9cgrhrgw4z3gwhjj62bnfnn59ji31zkyvwlc1mqh9an";
+>    NIX_CFLAGS_COMPILE = [ "-Wno-error=address-of-packed-member" ];
+> +  patchFlags = [ "-uNp1" ];
+> +  patches = [ ./timeout.diff ];
 
 ```suggestion
-  modSha256 = "02lrjhygr5hxnjb0ahl3vq06kywx35hh7p4xdzm780ymd655h9cl";
+  patches = [
+    # included in the next release
+    (fetchpatch { url = "https://gitlab.freedesktop.org/spice/linux/vd_agent/-/commit/7b0435ef66af088c1a1be20b6bc6b0fcb76e4e1a.patch"; sha256 = "<FIXME>";}) 
+    (fetchpatch { url = "https://gitlab.freedesktop.org/spice/linux/vd_agent/-/commit/9b8c0ebb9fb573e6ce3c5416371509f416503d0c.patch"; sha256 = "<FIXME>";}) 
+  ];
 ```
