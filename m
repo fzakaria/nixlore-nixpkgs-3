@@ -1,36 +1,32 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/nginx: add release notes
-Date: Thu, 23 Apr 2020 13:42:26 +0000
-Message-ID: <85862.patch.2d8d8415c0c7@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.17.2 -> 0.17.3
+Date: Thu, 23 Apr 2020 13:42:36 +0000
+Message-ID: <85863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862/commits/2d8d8415c0c780307bcff62d1ba63f7ada46d1cb
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85863
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2009.xml | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+https://github.com/kovidgoyal/kitty/releases/tag/v0.17.3
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index c6a766cc045a..d9f26f668f8c 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -277,6 +277,13 @@ php.override {
- </programlisting>
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The Nginx log directory has been moved to <literal>/var/log/nginx</literal>, the cache directory
-+      to <literal>/var/cache/nginx</literal>. The option <literal>services.nginx.stateDir</literal> has
-+      been removed.
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-      The httpd web server previously started its main process as root
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85863
+base-commit: f02a1293138a01fb5cda53336389aa79f1268c19
