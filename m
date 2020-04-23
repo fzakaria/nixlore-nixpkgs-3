@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/unit: update service configuration and update unit to 1.17
-Date: Thu, 23 Apr 2020 15:23:37 +0000
-Message-ID: <85225.c618461461@nixpkgs.nixlore.dev>
-In-Reply-To: <85225@nixpkgs.nixlore.dev>
-References: <85225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-analyzer: 2020-04-06 -> 2020-04-20
+Date: Thu, 23 Apr 2020 15:36:55 +0000
+Message-ID: <85243.merged.1587656215@nixpkgs.nixlore.dev>
+In-Reply-To: <85243@nixpkgs.nixlore.dev>
+References: <85243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85225#issuecomment-618461461
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85243
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Merged into master as 11019ea58fc502b96d99b741ddcf1c8cd6811630.
