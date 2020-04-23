@@ -1,17 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mypaint fails on start
-Date: Thu, 23 Apr 2020 13:42:10 +0000
-Message-ID: <85860.c618401321@nixpkgs.nixlore.dev>
-In-Reply-To: <85860@nixpkgs.nixlore.dev>
-References: <85860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nginx: change log and cache directories
+Date: Thu, 23 Apr 2020 13:42:19 +0000
+Message-ID: <85862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85860#issuecomment-618401321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you running Wayland? This looks like https://github.com/mypaint/mypaint/issues/791 and it is supposed to be fixed in 2.0.0.
+###### Motivation for this change
+Change locations log and cache folders
 
-2.0 did not make it into 20.03, though, so you might want to apply `https://github.com/mypaint/mypaint/commit/1e2867e0e5eed650fc76aca9bdd57d95a5100080.patch` and report back if it fixes the issue. We might backport the patch if it is the case.
+cc @flokli @aanderse @Mic92 @delroth @jtojnar @danbst
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85862
+base-commit: 24c87b0b1aa9b34d249d84a7cc24f027533605df
