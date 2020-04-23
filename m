@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "101100" <101100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graalvm8: upgrade to 20.0.0
-Date: Thu, 23 Apr 2020 17:43:07 +0000
-Message-ID: <83080.c618543287@nixpkgs.nixlore.dev>
-In-Reply-To: <83080@nixpkgs.nixlore.dev>
-References: <83080@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer leaves dangling gcroot pointers
+Date: Thu, 23 Apr 2020 22:06:55 +0000
+Message-ID: <83207.c618696444@nixpkgs.nixlore.dev>
+In-Reply-To: <83207@nixpkgs.nixlore.dev>
+References: <83207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83080#issuecomment-618543287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83207#issuecomment-618696444
+X-GitHub-Login: 101100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/graalvm-compile-from-source-after-upgrading-to-20-03/6848/2
+@arianvp Can that dangling link be removed or should it be updated to a different target?
