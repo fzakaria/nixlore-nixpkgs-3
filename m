@@ -1,17 +1,21 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change the order of locale archive search path
-Date: Thu, 23 Apr 2020 10:19:20 +0000
-Message-ID: <85823.c618316957@nixpkgs.nixlore.dev>
-In-Reply-To: <85823@nixpkgs.nixlore.dev>
-References: <85823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
+Date: Thu, 23 Apr 2020 10:23:13 +0000
+Message-ID: <85820.c618318976@nixpkgs.nixlore.dev>
+In-Reply-To: <85820@nixpkgs.nixlore.dev>
+References: <85820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85823#issuecomment-618316957
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-618318976
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you talking about the use of locale archive _during_ the build? I don’t think it will behave differently, because during the build `LOCALE_ARCHIVE` is normally set, I believe. But if it can happen that it is not set, the only reasonable choice is to default it to `${pkgs.glibc}/lib/locale/locale-archive` (i.e. item 3 in the list).
+apparently, it seems like `nginx -t` also tries to bind to ports, which is a questionable thing to do while running as a separate user, and validating configuration before reloading the real server with the new configuration:
 
-I think the current version of the patch achieves this, but what I’m proposing is to default it during the build by the way of setting `LOCALE_ARCHIVE` rather than in the patch. This way the behaviour during the build will be the same (as far, as I can tell) and the behaviour in runtime will be better.
+```
+webserver # Apr 23 10:20:33 webserver nginx[1094]: 2020/04/23 10:20:33 [emerg] 1094#1094: bind() to 0.0.0.0:80 failed (13: Permission denied)
+```
+
+I don't really think it should do this, especially not while "the previous" nginx is still running. @Izorkin agreed to open a bugreport upstream.
