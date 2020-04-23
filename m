@@ -1,21 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
-Date: Thu, 23 Apr 2020 10:23:13 +0000
-Message-ID: <85820.c618318976@nixpkgs.nixlore.dev>
-In-Reply-To: <85820@nixpkgs.nixlore.dev>
-References: <85820@nixpkgs.nixlore.dev>
+Subject: Re: libva: iris_drv_video.so not found
+Date: Thu, 23 Apr 2020 10:26:12 +0000
+Message-ID: <85850.c618320541@nixpkgs.nixlore.dev>
+In-Reply-To: <85850@nixpkgs.nixlore.dev>
+References: <85850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-618318976
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85850#issuecomment-618320541
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apparently, it seems like `nginx -t` also tries to bind to ports, which is a questionable thing to do while running as a separate user, and validating configuration before reloading the real server with the new configuration:
+Seems to be an upstream issue that affects only X11 (DRI 2): https://github.com/intel/libva/pull/406
+After we update `libva` to [2.7.1](https://github.com/intel/libva/releases/tag/2.7.1) this should be fixed.
 
-```
-webserver # Apr 23 10:20:33 webserver nginx[1094]: 2020/04/23 10:20:33 [emerg] 1094#1094: bind() to 0.0.0.0:80 failed (13: Permission denied)
-```
-
-I don't really think it should do this, especially not while "the previous" nginx is still running. @Izorkin agreed to open a bugreport upstream.
+As a temporary workaround it should work via `export LIBVA_DRIVER_NAME=i965` (or `iHD`, depending on which driver you prefer).
