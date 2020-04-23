@@ -1,17 +1,34 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme/lego causes account rate limits
-Date: Thu, 23 Apr 2020 13:52:56 +0000
-Message-ID: <85861.c618406212@nixpkgs.nixlore.dev>
-In-Reply-To: <85861@nixpkgs.nixlore.dev>
-References: <85861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.file-roller: 3.36.1 -> 3.36.2
+Date: Thu, 23 Apr 2020 13:53:45 +0000
+Message-ID: <85865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85861#issuecomment-618406212
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85865
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`extraDomains` does have the issue at the moment that once you set it; it isn't updated anymore. https://github.com/NixOS/nixpkgs/issues/84633 (see last bullet point)
+###### Motivation for this change
 
-The fix for this I will probably try to get backported
+* https://nvd.nist.gov/vuln/detail/CVE-2020-11736
+* https://gitlab.gnome.org/GNOME/file-roller/-/blob/3.36.2/NEWS
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85865
+base-commit: f02a1293138a01fb5cda53336389aa79f1268c19
