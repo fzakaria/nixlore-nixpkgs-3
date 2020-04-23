@@ -1,60 +1,60 @@
 From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.setuptools-lint: init at 0.6.0
-Date: Thu, 23 Apr 2020 23:31:46 +0000
-Message-ID: <85899.patch.b772cd3a0ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.libevdev: init at 0.7
+Date: Thu, 23 Apr 2020 23:31:47 +0000
+Message-ID: <85899.patch.e729bd808db2@nixpkgs.nixlore.dev>
 In-Reply-To: <85899@nixpkgs.nixlore.dev>
 References: <85899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899/commits/b772cd3a0ca54928be3faaa9be37769b00db4678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899/commits/e729bd808db20052a94b1da66324002c57da3a5e
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setuptools-lint/default.nix               | 21 +++++++++++++++++++
+ .../python-modules/libevdev/default.nix       | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/setuptools-lint/default.nix
+ create mode 100644 pkgs/development/python-modules/libevdev/default.nix
 
-diff --git a/pkgs/development/python-modules/setuptools-lint/default.nix b/pkgs/development/python-modules/setuptools-lint/default.nix
+diff --git a/pkgs/development/python-modules/libevdev/default.nix b/pkgs/development/python-modules/libevdev/default.nix
 new file mode 100644
-index 000000000000..fbe1528c4c3b
+index 000000000000..ab00340cfe19
 --- /dev/null
-+++ b/pkgs/development/python-modules/setuptools-lint/default.nix
++++ b/pkgs/development/python-modules/libevdev/default.nix
 @@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pylint }:
++{ stdenv, buildPythonPackage, isPy27, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "setuptools-lint";
-+  version = "0.6.0";
++  pname = "libevdev";
++  version = "0.7";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "16a1ac5n7k7sx15cnk03gw3fmslab3a7m74dc45rgpldgiff3577";
++    sha256 = "10gwj08kn2rs4waq7807mq34cbavgkpg8fpir8mvnba601b8q4r4";
 +  };
 +
-+  propagatedBuildInputs = [ pylint ];
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Package to expose pylint as a lint command into setup.py";
-+    homepage = "https://github.com/johnnoone/setuptools-pylint";
-+    license = licenses.bsdOriginal;
++    description = "Python wrapper around the libevdev C library";
++    homepage = "https://gitlab.freedesktop.org/libevdev/python-libevdev";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ nickhu ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6cb9f040e9fe..8cb9c67aa141 100644
+index 8cb9c67aa141..a6bbb492694c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3439,6 +3439,8 @@ in {
+@@ -2597,6 +2597,8 @@ in {
  
-   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
+   libais = callPackage ../development/python-modules/libais { };
  
-+  setuptools-lint = callPackage ../development/python-modules/setuptools-lint { };
++  libevdev = callPackage ../development/python-modules/libevdev { };
 +
-   sievelib = callPackage ../development/python-modules/sievelib { };
- 
-   watchdog = callPackage ../development/python-modules/watchdog { };
+   libfdt = toPythonModule (pkgs.dtc.override {
+     inherit python;
+     pythonSupport = true;
