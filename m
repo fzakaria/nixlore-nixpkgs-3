@@ -1,21 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mosh fails to build when installing bash completions
-Date: Thu, 23 Apr 2020 22:30:34 +0000
-Message-ID: <85893.c618704888@nixpkgs.nixlore.dev>
-In-Reply-To: <85893@nixpkgs.nixlore.dev>
-References: <85893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grub: Add `boot.loader.grub.extraGrubInstallArgs` option
+Date: Thu, 23 Apr 2020 22:45:35 +0000
+Message-ID: <85895.c618709535@nixpkgs.nixlore.dev>
+In-Reply-To: <85895@nixpkgs.nixlore.dev>
+References: <85895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85893#issuecomment-618704888
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85895#issuecomment-618709535
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you meant to link 0d120b1f2514c8f9698edc0a7680a2d4fd77b37c.
+Side note: I think the line-based `/boot/grub/state` format in that perl script is suboptimal, as it has no real backwards compatibility, and cannot cleanly encode arbitrary data types (e.g. I had to use JSON to encode a list of strings). The `devices` list is encoded as comma-separated paths, which works in practice but is not fully technically correct because paths can have commas in them.
 
-Seems to be a regression from #84485 incorrectly dropping `0001-Revert-build-Do-cmake-pc-and-profile-variable-replac.patch` by @FRidh  (added in 061c6b80240e1ff4157e8964154e45c7258cf057).
-
-The "wrong" prefix comes from `${bash-completion}/share/pkgconfig/bash-completion.pc`.
-
-A possible alternative would be to drop the dependency on `bash-completion` for `mosh` (if there's a correct fallback - since we don't actually the prefix from `bash-completion` anyway).
+I think it would be better to switch the state file fully to a proper serialisation format, like JSON; that would also make the code cleaner and adding more fields easier. But that is for a another PR.
