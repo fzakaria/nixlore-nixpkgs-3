@@ -1,17 +1,40 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libva: iris_drv_video.so not found
-Date: Thu, 23 Apr 2020 19:34:24 +0000
-Message-ID: <85850.c618616960@nixpkgs.nixlore.dev>
-In-Reply-To: <85850@nixpkgs.nixlore.dev>
-References: <85850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] openvpn: 2.4.7 -> 2.4.9
+Date: Thu, 23 Apr 2020 19:35:01 +0000
+Message-ID: <85888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85850#issuecomment-618616960
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85888
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR for the update: #85886
+Backport of #85854
 
-Note: I added the regression label as `iris` is the new default since Mesa 20 (the previous default driver was `i965`). As a result NixOS `20.03` shouldn't be affected by this as we stayed on Mesa 19.
+cc @Mic92
+
+----
+
+###### Motivation for this change
+
+* https://github.com/OpenVPN/openvpn/blob/release/2.4/Changes.rst#version-249
+* https://nvd.nist.gov/vuln/detail/CVE-2020-11810
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85888
+base-commit: 89273a29d3b8062fc3200b51df278d2b80826b72
