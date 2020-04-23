@@ -1,23 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Thu, 23 Apr 2020 15:31:22 +0000
-Message-ID: <84449.rc413898873@nixpkgs.nixlore.dev>
-In-Reply-To: <84449.rc413833033@nixpkgs.nixlore.dev>
-References: <84449@nixpkgs.nixlore.dev> <84449.rc413833033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] linux_*_hardened: use linux-hardened patch set
+Date: Thu, 23 Apr 2020 16:47:18 +0000
+Message-ID: <84522.c618510950@nixpkgs.nixlore.dev>
+In-Reply-To: <84522@nixpkgs.nixlore.dev>
+References: <84522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r413898873
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84522#issuecomment-618510950
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
-> @@ -2,7 +2,7 @@
->  , gettext, pkgconfig, libgphoto2, gphoto2, v4l-utils, libv4l, pcre
->  , qwt, extra-cmake-modules }:
->  
-> -mkDerivation rec {
-> +qt5.mkDerivation rec {
+This seems to be breaking ofborg now, these patches need to be updated along with the kernel bumps 
 
-It must have got caught in the rebase. Fixed now.
+example failure: https://gist.github.com/GrahamcOfBorg/dc0c1bbb7502ad569c8bc49213949f73
+
+@NeQuissimus
