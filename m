@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.file-roller: 3.36.1 -> 3.36.2
-Date: Thu, 23 Apr 2020 19:29:48 +0000
-Message-ID: <85865.merged.1587670188@nixpkgs.nixlore.dev>
-In-Reply-To: <85865@nixpkgs.nixlore.dev>
-References: <85865@nixpkgs.nixlore.dev>
+Subject: Re: libva: iris_drv_video.so not found
+Date: Thu, 23 Apr 2020 19:34:24 +0000
+Message-ID: <85850.c618616960@nixpkgs.nixlore.dev>
+In-Reply-To: <85850@nixpkgs.nixlore.dev>
+References: <85850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85865
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85850#issuecomment-618616960
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b49b4347da61faa8f02109181e4a164587fa577.
+I opened a PR for the update: #85886
+
+Note: I added the regression label as `iris` is the new default since Mesa 20 (the previous default driver was `i965`). As a result NixOS `20.03` shouldn't be affected by this as we stayed on Mesa 19.
