@@ -1,33 +1,63 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmapi: init at 0.0.11
-Date: Thu, 23 Apr 2020 23:27:39 +0000
-Message-ID: <85898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmapi: init at 0.0.11
+Date: Thu, 23 Apr 2020 23:27:40 +0000
+Message-ID: <85898.patch.d5c52dbcce4f@nixpkgs.nixlore.dev>
+In-Reply-To: <85898@nixpkgs.nixlore.dev>
+References: <85898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85898/commits/d5c52dbcce4f49a63eefba548a47b0e4722775ec
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the [rMAPI](https://github.com/juruen/rmapi) tool.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85898
-base-commit: 8208f85cb4064bb674c1beb0d930ff41e61434f9
+ .../misc/remarkable/rmapi/default.nix         | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/misc/remarkable/rmapi/default.nix
+
+diff --git a/pkgs/applications/misc/remarkable/rmapi/default.nix b/pkgs/applications/misc/remarkable/rmapi/default.nix
+new file mode 100644
+index 000000000000..0fe0e03060a8
+--- /dev/null
++++ b/pkgs/applications/misc/remarkable/rmapi/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "rmapi";
++  version = "0.0.11";
++
++  src = fetchFromGitHub {
++    owner = "juruen";
++    repo = "rmapi";
++    rev = "v${version}";
++    sha256 = "0zks1pcj2s2pqkmw0hhm41vgdhfgj2r6dmvpsagbmf64578ww349";
++  };
++
++  vendorSha256 = "077s13pcql5w2m6wzls1q06r7p501kazbwzxgfh6akwza15kb4is";
++
++  meta = with stdenv.lib; {
++    description = "A Go app that allows access to the ReMarkable Cloud API programmatically";
++    homepage = "https://github.com/juruen/rmapi";
++    changelog = "https://github.com/juruen/rmapi/blob/v${version}/CHANGELOG.md";
++    license = licenses.agpl3;
++    maintainers = [ maintainers.nickhu ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a2e3a2cf4c9..8e4e5a66382a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2146,6 +2146,8 @@ in
+ 
+   psrecord = python3Packages.callPackage ../tools/misc/psrecord {};
+ 
++  rmapi = callPackage ../applications/misc/remarkable/rmapi { };
++
+   scour = with python3Packages; toPythonApplication scour;
+ 
+   s2png = callPackage ../tools/graphics/s2png { };
