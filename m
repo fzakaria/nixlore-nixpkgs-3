@@ -1,19 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme/lego causes account rate limits
-Date: Thu, 23 Apr 2020 13:12:15 +0000
-Message-ID: <85861.c618395181@nixpkgs.nixlore.dev>
-In-Reply-To: <85861@nixpkgs.nixlore.dev>
-References: <85861@nixpkgs.nixlore.dev>
+Subject: Re: mypaint fails on start
+Date: Thu, 23 Apr 2020 13:42:10 +0000
+Message-ID: <85860.c618401321@nixpkgs.nixlore.dev>
+In-Reply-To: <85860@nixpkgs.nixlore.dev>
+References: <85860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85861#issuecomment-618395181
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85860#issuecomment-618401321
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> all certificates to be re-created (which is not nice, since the old certificates would still work)
+Are you running Wayland? This looks like https://github.com/mypaint/mypaint/issues/791 and it is supposed to be fixed in 2.0.0.
 
-Point one is not a bug. It's explicitly mentioned in the release notes as an unavoidable tradeoff.
-
->  Certificates will be regenerated on activation, no account or certificate will be migrated from simp-le. In particular private keys will not be preserved. However, the credentials for simp-le are preserved and thus it is possible to roll back to previous versions without breaking certificate generation. Note also that in contrary to simp-le a new private key is recreated at each renewal by default, which can have consequences if you embed your public key in apps.
+2.0 did not make it into 20.03, though, so you might want to apply `https://github.com/mypaint/mypaint/commit/1e2867e0e5eed650fc76aca9bdd57d95a5100080.patch` and report back if it fixes the issue. We might backport the patch if it is the case.
