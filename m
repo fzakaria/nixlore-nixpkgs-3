@@ -1,26 +1,34 @@
-From: "DzmitrySudnik" <DzmitrySudnik@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AWS AMI for 20.03
-Date: Thu, 23 Apr 2020 12:01:07 +0000
-Message-ID: <85857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvpn: 2.4.7 -> 2.4.9
+Date: Thu, 23 Apr 2020 12:19:48 +0000
+Message-ID: <85858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85857
-X-GitHub-Login: DzmitrySudnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85858
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Describe the bug
-There is no AWS AMI for NixOS 20.03
+###### Motivation for this change
 
-To Reproduce
-Steps to reproduce the behavior:
+* https://github.com/OpenVPN/openvpn/blob/release/2.4/Changes.rst#version-249
+* https://nvd.nist.gov/vuln/detail/CVE-2020-11810
 
-Check https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix
-or
-Try find it in AWS AMI console
-Expected behavior
-20.03 is created and uploaded to AWS
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85857
+GitHub: https://github.com/NixOS/nixpkgs/pull/85858
+base-commit: 45c22565f60293b2343b1881826683e00316cb69
