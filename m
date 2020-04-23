@@ -1,31 +1,49 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/tests/service-runner: change paths to nginx logs and cache
-Date: Thu, 23 Apr 2020 13:42:25 +0000
-Message-ID: <85862.patch.7b368b30727d@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: Re: acme/lego causes account rate limits
+Date: Thu, 23 Apr 2020 13:42:26 +0000
+Message-ID: <85861.c618401446@nixpkgs.nixlore.dev>
+In-Reply-To: <85861@nixpkgs.nixlore.dev>
+References: <85861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862/commits/7b368b30727d3970bc26f1d598eda8261f962d83
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85861#issuecomment-618401446
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/service-runner.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@rkoe could you show `/var/lib/acme/.lego` on your server? I cant reproduce what you're describing. I only have one account for all the certificates I manage:
+```
 
-diff --git a/nixos/tests/service-runner.nix b/nixos/tests/service-runner.nix
-index adb3fcd36d7a..39ae66fe1116 100644
---- a/nixos/tests/service-runner.nix
-+++ b/nixos/tests/service-runner.nix
-@@ -23,7 +23,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         machine.fail(f"curl {url}")
-         machine.succeed(
-             """
--            mkdir -p /run/nginx /var/spool/nginx/logs
-+            mkdir -p /run/nginx /var/log/nginx /var/cache/nginx
-             ${nodes.machine.config.systemd.services.nginx.runner} &
-             echo $!>my-nginx.pid
-             """
+[root@arianvp:~]# tree /var/lib/acme/.lego/
+/var/lib/acme/.lego/
+├── accounts
+│   └── acme-v02.api.letsencrypt.org
+│       └── arian.vanputten@gmail.com
+│           ├── account.json
+│           └── keys
+│               └── arian.vanputten@gmail.com.key
+├── arianvp.me
+│   ├── accounts -> ../accounts
+│   └── certificates
+│       ├── arianvp.me.crt
+│       ├── arianvp.me.issuer.crt
+│       ├── arianvp.me.json
+│       └── arianvp.me.key
+└── techstock.photos
+    ├── accounts -> ../accounts
+    └── certificates
+        ├── techstock.photos.crt
+        ├── techstock.photos.issuer.crt
+        ├── techstock.photos.json
+        └── techstock.photos.key
+
+10 directories, 10 files
+
+```
+You might be running into a certificate rate limiting issue instead.  The `19.09` version of the module was vulnerable to this too and is not specific to the changes we  made.
+
+ It is probably proliferating though because we are re-generating all your 10 certificates at the same time. However this is the nature of how NixOS's `switch-to-configuration` script works and I am not sure how to work around this issue.    If you had a nixos configuration with 20 certs in 19.09 and you tried to apply it at once it would cause rate-limits too.
+
+To work around these issues, you could perhaps employ SANs. You can add extra SAN domains to a certificate through the
+`security.acme.certs.<name>.extraDomains` option.
