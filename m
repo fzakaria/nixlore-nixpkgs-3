@@ -1,40 +1,62 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ibus: fix dconf db installation
-Date: Thu, 23 Apr 2020 21:14:32 +0000
-Message-ID: <85892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ibus: fix generation of 00-upstream-settings
+Date: Thu, 23 Apr 2020 21:14:33 +0000
+Message-ID: <85892.patch.bd6c12ba32b1@nixpkgs.nixlore.dev>
+In-Reply-To: <85892@nixpkgs.nixlore.dev>
+References: <85892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892/commits/bd6c12ba32b1b076baee6cfc0f1fc80b22e04987
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix a warning when running ibus-daemon:
-```
-(ibus-dconf:15691): dconf-WARNING **: 21:49:24.018: unable to open file '/etc/dconf/db/ibus': Failed to open file ?/etc/dconf/db/ibus?: open() failed: No such file or directory; expect degraded performance
-```
-cc @jtojnar @worldofpeace about dconf.
-
-###### Things done
-
-* Tested that ibus still works and that the warning is gone in a vm
-* ran the gnome and gnome-xorg tests to ensure the dconf.profiles options has not regressed
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85892
-base-commit: 2c9c0ff04de670b2c7e4658aeba5b7609830ed1e
+ pkgs/tools/inputmethods/ibus/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 644fd5eef3b2..238e133495c9 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -16,6 +16,7 @@
+ , gtk2
+ , gtk3
+ , gtk-doc
++, runCommand
+ , isocodes
+ , cldr-emoji-annotation
+ , unicode-character-database
+@@ -47,6 +48,14 @@ let
+       makeWrapper ${glib.dev}/bin/glib-mkenums $out/bin/glib-mkenums --unset PYTHONPATH
+     '';
+   };
++  # make-dconf-override-db.sh needs to execute dbus-launch in the sandbox,
++  # it will fail to read /etc/dbus-1/session.conf unless we add this flag
++  dbus-launch = runCommand "sandbox-dbus-launch" {
++    nativeBuildInputs = [ makeWrapper ];
++  } ''
++      makeWrapper ${dbus}/bin/dbus-launch $out/bin/dbus-launch \
++        --add-flags --config-file=${dbus.daemon}/share/dbus-1/session.conf
++  '';
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -71,7 +80,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "installedTests" ];
+ 
+   postPatch = ''
+-    echo \#!${runtimeShell} > data/dconf/make-dconf-override-db.sh
++    patchShebangs --build data/dconf/make-dconf-override-db.sh
+     cp ${buildPackages.gtk-doc}/share/gtk-doc/data/gtk-doc.make .
+   '';
+ 
+@@ -105,6 +114,7 @@ stdenv.mkDerivation rec {
+     python3BuildEnv
+     vala
+     wrapGAppsHook
++    dbus-launch
+   ];
+ 
+   propagatedBuildInputs = [
