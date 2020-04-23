@@ -1,22 +1,23 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: missing for writeScriptBin etc.
-Date: Thu, 23 Apr 2020 18:47:13 +0000
-Message-ID: <85885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Thu, 23 Apr 2020 18:47:14 +0000
+Message-ID: <85810.rc414039334@nixpkgs.nixlore.dev>
+In-Reply-To: <85810@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85885
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r414039334
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Many more commands wrap writeTextFile including writeText, writeTextDir, writeScript, and writeScriptBin. These are convenience functions over writeTextFile.
+> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+> @@ -0,0 +1,28 @@
+> +{ buildPythonPackage
+> +, fetchPypi
 
-But what do they do? Please document!
-
-writeShellScriptBin is not even in that list
-
-Source: https://nixos.org/nixpkgs/manual/#chap-trivial-builders
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/85885
+```suggestion
+, fetchPypi
+, isPy27
+```
