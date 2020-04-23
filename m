@@ -1,12 +1,12 @@
 From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] brevity is the soul of wit
-Date: Thu, 23 Apr 2020 00:09:17 +0000
-Message-ID: <85827.patch.0228da3cf57d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] de-materialize resolveTimeDeps
+Date: Thu, 23 Apr 2020 00:09:18 +0000
+Message-ID: <85827.patch.cb37f5be6808@nixpkgs.nixlore.dev>
 In-Reply-To: <85827@nixpkgs.nixlore.dev>
 References: <85827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827/commits/0228da3cf57df364ef02519abb1a189d8a328cd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85827/commits/cb37f5be68085bc1457c764757f2c46a4b418631
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,23 @@ Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/misc/resholve/resholve.nix b/pkgs/development/misc/resholve/resholve.nix
-index 0f51820cc102..cf2fada1535d 100644
+index cf2fada1535d..20286947d51d 100644
 --- a/pkgs/development/misc/resholve/resholve.nix
 +++ b/pkgs/development/misc/resholve/resholve.nix
-@@ -50,8 +50,7 @@ python27Packages.buildPythonApplication {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    install resholve $out/bin/
-+    install -Dm755 resholve $out/bin/
-     installManPage resholve.1
+@@ -31,7 +31,6 @@ let
+       "${rSrc}/0004-disable-internal-py-yajl-for-nix-built.patch"
+     ];
+   };
+-  resolveTimeDeps = [ file findutils gettext ];
+ in
+ python27Packages.buildPythonApplication {
+   pname = "resholve";
+@@ -55,7 +54,7 @@ python27Packages.buildPythonApplication {
    '';
    inherit doCheck;
+   checkInputs = [ bats ];
+-  RESHOLVE_PATH = "${stdenv.lib.makeBinPath resolveTimeDeps}";
++  RESHOLVE_PATH = "${stdenv.lib.makeBinPath [ file findutils gettext ]}";
+ 
+   
+   checkPhase = ''
