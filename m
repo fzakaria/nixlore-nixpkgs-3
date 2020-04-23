@@ -1,19 +1,15 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
-Date: Thu, 23 Apr 2020 15:45:07 +0000
-Message-ID: <85810.rc413909901@nixpkgs.nixlore.dev>
-In-Reply-To: <85810.rc413337041@nixpkgs.nixlore.dev>
-References: <85810@nixpkgs.nixlore.dev> <85810.rc413337041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Update go tools/linters/language servers
+Date: Thu, 23 Apr 2020 15:49:43 +0000
+Message-ID: <85868.c618477985@nixpkgs.nixlore.dev>
+In-Reply-To: <85868@nixpkgs.nixlore.dev>
+References: <85868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r413909901
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85868#issuecomment-618477985
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -0,0 +1,22 @@
-> +{ stdenv, buildPythonPackage, fetchPypi, python3Packages }:
-
-Done
+@GrahamcOfBorg eval
