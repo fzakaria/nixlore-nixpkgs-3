@@ -1,33 +1,85 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] nginx: change log and cache directories
-Date: Thu, 23 Apr 2020 13:42:19 +0000
-Message-ID: <85862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] nixos/nginx: change log and cache directories
+Date: Thu, 23 Apr 2020 13:42:20 +0000
+Message-ID: <85862.patch.4d988ff0d0fa@nixpkgs.nixlore.dev>
+In-Reply-To: <85862@nixpkgs.nixlore.dev>
+References: <85862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862/commits/4d988ff0d0fa772f0297b5227c343a62391cbe1c
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Change locations log and cache folders
-
-cc @flokli @aanderse @Mic92 @delroth @jtojnar @danbst
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85862
-base-commit: 24c87b0b1aa9b34d249d84a7cc24f027533605df
+ .../services/web-servers/nginx/default.nix    | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 8d49dc66eb1a..1e9cda7e4785 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -187,7 +187,7 @@ let
+     then "/etc/nginx/nginx.conf"
+     else configFile;
+ 
+-  execCommand = "${cfg.package}/bin/nginx -c '${configPath}' -p '${cfg.stateDir}'";
++  execCommand = "${cfg.package}/bin/nginx -c '${configPath}'";
+ 
+   vhosts = concatStringsSep "\n" (mapAttrsToList (vhostName: vhost:
+     let
+@@ -463,13 +463,6 @@ in
+         '';
+       };
+ 
+-      stateDir = mkOption {
+-        default = "/var/spool/nginx";
+-        description = "
+-          Directory holding all state for nginx to run.
+-        ";
+-      };
+-
+       user = mkOption {
+         type = types.str;
+         default = "nginx";
+@@ -636,6 +629,13 @@ in
+     };
+   };
+ 
++  imports = [
++    (mkRemovedOptionModule [ "services" "nginx" "stateDir" ] ''
++      The Nginx log directory has been moved to /var/log/nginx, the cache directory
++      to /var/cache/nginx. The option services.nginx.stateDir has been removed.
++    '')
++  ];
++
+   config = mkIf cfg.enable {
+     # TODO: test user supplied config file pases syntax test
+ 
+@@ -680,12 +680,6 @@ in
+       }
+     ];
+ 
+-    systemd.tmpfiles.rules = [
+-      "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
+-      "d '${cfg.stateDir}/logs' 0750 ${cfg.user} ${cfg.group} - -"
+-      "Z '${cfg.stateDir}' - ${cfg.user} ${cfg.group} - -"
+-    ];
+-
+     systemd.services.nginx = {
+       description = "Nginx Web Server";
+       wantedBy = [ "multi-user.target" ];
+@@ -708,6 +702,12 @@ in
+         # Runtime directory and mode
+         RuntimeDirectory = "nginx";
+         RuntimeDirectoryMode = "0750";
++        # Cache directory and mode
++        CacheDirectory = "nginx";
++        CacheDirectoryMode = "0750";
++        # Logs directory and mode
++        LogsDirectory = "nginx";
++        LogsDirectoryMode = "0750";
+         # Capabilities
+         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" "CAP_SYS_RESOURCE" ];
+       };
