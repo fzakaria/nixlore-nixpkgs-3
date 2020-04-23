@@ -1,29 +1,19 @@
-From: "paumr" <paum@bdisk.eu>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.stem: unmarked as broken
-Date: Thu, 23 Apr 2020 23:09:51 +0000
-Message-ID: <85896.patch.8a2e53aa29e5@nixpkgs.nixlore.dev>
-In-Reply-To: <85896@nixpkgs.nixlore.dev>
-References: <85896@nixpkgs.nixlore.dev>
+Subject: Re: Khronos Vulkan Samples not running
+Date: Thu, 23 Apr 2020 23:25:05 +0000
+Message-ID: <85817.c618721104@nixpkgs.nixlore.dev>
+In-Reply-To: <85817@nixpkgs.nixlore.dev>
+References: <85817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85896/commits/8a2e53aa29e5059da60da254d8b63b0186e2a180
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85817#issuecomment-618721104
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stem/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+I was able to get the `hello triangle` to run from [vulkan-tutorial](https://vulkan-tutorial.com/).
+So I am assuming this is a problem with either `volk` or the `Khronos Vulkan Samples` themselves.
+I will take this issue over there.
 
-diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
-index fbecbf58875e..69931a46007f 100644
---- a/pkgs/development/python-modules/stem/default.nix
-+++ b/pkgs/development/python-modules/stem/default.nix
-@@ -26,6 +26,5 @@ buildPythonPackage rec {
-     homepage = https://stem.torproject.org/;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ phreedom ];
--    broken = true;
-   };
- }
+![Screenshot from 2020-04-24 01-20-46](https://user-images.githubusercontent.com/5932804/80158987-3195a480-85ca-11ea-81b9-3e384383889c.png)
