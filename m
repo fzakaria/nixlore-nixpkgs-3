@@ -1,19 +1,30 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aflplusplus: init at 2.59c
-Date: Thu, 23 Apr 2020 20:13:00 +0000
-Message-ID: <76645.c618640082@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2020 20:25:16 +0000
+Message-ID: <76645.c618647527@nixpkgs.nixlore.dev>
 In-Reply-To: <76645@nixpkgs.nixlore.dev>
 References: <76645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76645#issuecomment-618640082
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76645#issuecomment-618647527
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine on my machine. Just started a testrun, but I'm not expecting much issues.
+Oh - that's exactly the issue which my "copy, don't link" change was supposed to fix. What's happening is the nix cc wrapper isn't detecting that it should run in c++ mode and so isn't including the cpp stdlib (I never experienced the crash you mentioned in https://github.com/AFLplusplus/AFLplusplus/issues/316). I _have_ found that c++ projects are harder to build with afl than c ones, especially ones that use a mix of c/c++. What method of setting the compiler were you using when you tried this?
 
-One issue though, it seems like afl-clang++ is not wrapped correctly (try compiling a C++ binary, it will error with missing headers). Not sure about afl-clang, but it probably falls back (as shown earlier in the PR I made against aflplusplus) to the C compiler. Just started a run and aflplusplus seems to run stable with a binary compiled with afl-clang-fast++.
+An example of how I successfully afl-compiled a nix c++ package was adding the lines
 
-So if that wrapping issue is fixed, I think this can be merged.
+```
+   AFL_INST_RATIO="10";
+   AFL_HARDEN="1";
+   AFL_LLVM_LAF_SPLIT_SWITCHES="1";
+   AFL_LLVM_LAF_TRANSFORM_COMPARES="1";
+   AFL_LLVM_LAF_SPLIT_COMPARES="1";
+   preConfigure = ''
+     export CC=${aflplusplus}/bin/afl-clang-fast CXX=${aflplusplus}/bin/afl-clang-fast++
+   '';
+```
+
+to the `qpdf` package. Worked a treat for me. Does it work for you?
