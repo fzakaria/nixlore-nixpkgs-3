@@ -1,47 +1,43 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rstudio's wrapper breaks loading of .Rprofile and use of R_USER_PROFILE
-Date: Thu, 23 Apr 2020 03:04:55 +0000
-Message-ID: <85840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] reason-language-server: init at 1.7.8
+Date: Thu, 23 Apr 2020 03:04:58 +0000
+Message-ID: <85841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85840
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85841
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A common mechanism to configure R is to create a `.Rprofile` file in the current directory, globally in `~/.Rprofile` or setting the environment variable `R_USER_PROFILE`.
-The current rstudio wrapper makes use of the `R_USER_PROFILE` environment variable to inject additional paths via R's `.libPaths()`.
-However, once `R_USER_PROFILE` is defined in the environment, R no longer checks for either of the two `.Rprofile` locations mentioned (as can be read [here](https://cran.r-project.org/web/packages/startup/vignettes/startup-intro.html)).
-The fact that the wrapper uses `R_USER_PROFILE` also prevents the user from relying on it to customize the session.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-env -iA rstudio`
-2. create `~/.Rprofile` containing `cat("Hello from .Rprofile")`.
-3. If the file is sourced, the message should be printed in the R console
+Language Server for Reason.
 
-**Expected behavior**
-The file specified by the user in `R_USER_PROFILE` should be read or alternatively, `.Rprofile` files should be read in the above mentioned locations. 
+###### Things done
 
-**Additional context**
-1. If the user has `R_USER_PROFILE` set in their environment, the wrapper should detect this and concatenate file specified by the user with the content of the `fix_libs.R` file (into a temporary file?) and set `R_USER_PROFILE` to this new location.
-2. If the user doesn't have `R_USER_PROFILE` set, the wrapper should replicate R's behaviour and source `.Rprofile` as described [here](https://cran.r-project.org/web/packages/startup/vignettes/startup-intro.html).
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
-@ehmry @changlinli @ciil
+# How to test
 
-**Metadata**
+Configure your editor by telling it where the binary lives: `${pkgs.reason-language-server}/bin/reason-language-server`, then
 ```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.28, NixOS, 19.09.git.4284573 (Loris)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.3`
- - channels(root): `"nixos-20.09pre217261.a2e06fc3423"`
- - nixpkgs: `/var/nixpkgs-channels/nixos`
+nix-shell -p bs-platform
+bsb -init my-reason-project -theme basic-reason
+cd my-reason project
+$EDITOR src/Demo.re
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85840
+GitHub: https://github.com/NixOS/nixpkgs/pull/85841
+base-commit: c039152ba8619ecbddf743d182200f19a2514476
