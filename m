@@ -1,22 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "chrbauer" <chrbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] python3Packages.azure*: bump, azure-cli: 2.2.0 -> 2.4.0
-Date: Thu, 23 Apr 2020 06:23:52 +0000
-Message-ID: <85826.rc413540998@nixpkgs.nixlore.dev>
-In-Reply-To: <85826.patch.ff1da0ed319c@nixpkgs.nixlore.dev>
-References: <85826@nixpkgs.nixlore.dev> <85826.patch.ff1da0ed319c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix haskellPackages.headed-megaparsec
+Date: Thu, 23 Apr 2020 06:25:11 +0000
+Message-ID: <85847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85826#discussion_r413540998
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85847
+X-GitHub-Login: chrbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -297,6 +311,16 @@ let
->          '';
->        });
->  
-> +      knack = super.knack.overrideAttrs(oldAttrs: rec {
+###### Motivation for this change
 
-overridePythonAttrs
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85847
+base-commit: b1f76545f57eba675cfb5b2074a822643271d20c
