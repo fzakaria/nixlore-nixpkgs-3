@@ -1,15 +1,26 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitter-color-emoji: 12.1.2 -> 12.1.5
-Date: Thu, 23 Apr 2020 20:39:41 +0000
-Message-ID: <85889.c618655962@nixpkgs.nixlore.dev>
-In-Reply-To: <85889@nixpkgs.nixlore.dev>
-References: <85889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] reason-language-server: init at 1.7.8
+Date: Thu, 23 Apr 2020 20:53:09 +0000
+Message-ID: <85841.rc414116217@nixpkgs.nixlore.dev>
+In-Reply-To: <85841.rc413475331@nixpkgs.nixlore.dev>
+References: <85841@nixpkgs.nixlore.dev> <85841.rc413475331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85889#issuecomment-618655962
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85841#discussion_r414116217
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'm not wholly confident either (maybe that `-extent` is doing something?) so I've kept it.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1354,6 +1354,11 @@ in
+>  
+>    bs-platform = callPackage ../development/compilers/bs-platform {};
+>  
+> +  reason-language-server = callPackage ../development/tools/reason-language-server {
+> +    ocamlPackages = ocaml-ng.ocamlPackages_4_08;
+> +    inherit (ocaml-ng.ocamlPackages_4_08) buildDunePackage;
+> +  };
+> +
+
+yup exactly my thoughts @vbgl :+1:
