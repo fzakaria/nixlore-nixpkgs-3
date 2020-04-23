@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grub: Update extraConfig example text
-Date: Thu, 23 Apr 2020 11:40:10 +0000
-Message-ID: <79406.rc413742965@nixpkgs.nixlore.dev>
-In-Reply-To: <79406.patch.929195f2c132@nixpkgs.nixlore.dev>
-References: <79406@nixpkgs.nixlore.dev> <79406.patch.929195f2c132@nixpkgs.nixlore.dev>
+Date: Thu, 23 Apr 2020 14:17:32 +0000
+Message-ID: <79406.rc413834682@nixpkgs.nixlore.dev>
+In-Reply-To: <79406.rc413742965@nixpkgs.nixlore.dev>
+References: <79406@nixpkgs.nixlore.dev> <79406.rc413742965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79406#discussion_r413742965
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/79406#discussion_r413834682
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,10 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +          terminal_input --append serial
 > +          terminal_output --append serial
 
-Is `terminal_input console` `terminal_output console` the default?
+I was looking at that as well; my understanding from https://www.gnu.org/software/grub/manual/grub/html_node/terminal_005finput.html is that it is good because with `--append` you can say "also expose it to serial, no matter whether `gfxterm` or `console` is the main output".
 
-I usually have 
-```
-terminal_input serial console; terminal_output serial console
-```
-so I wonder abotu the `--append` here…
+I haven't actually tried that yet though, that is, I haven't checked whether the combination of `gfxterm serial` actually works as expected.
