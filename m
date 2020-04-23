@@ -1,34 +1,37 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "Martin Milata" <martin@martinmilata.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.file-roller: 3.36.1 -> 3.36.2
-Date: Thu, 23 Apr 2020 13:53:45 +0000
-Message-ID: <85865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.file-roller: 3.36.1 -> 3.36.2
+Date: Thu, 23 Apr 2020 13:53:46 +0000
+Message-ID: <85865.patch.2108f1aa34aa@nixpkgs.nixlore.dev>
+In-Reply-To: <85865@nixpkgs.nixlore.dev>
+References: <85865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85865/commits/2108f1aa34aa219bd6a75a1faef59988b2f4ead1
 X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* https://nvd.nist.gov/vuln/detail/CVE-2020-11736
-* https://gitlab.gnome.org/GNOME/file-roller/-/blob/3.36.2/NEWS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes CVE-2020-11736.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85865
-base-commit: f02a1293138a01fb5cda53336389aa79f1268c19
+ pkgs/desktops/gnome-3/apps/file-roller/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/apps/file-roller/default.nix b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+index 1243d5fa5cb6..a735d9f446d2 100644
+--- a/pkgs/desktops/gnome-3/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome-3/apps/file-roller/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "file-roller";
+-  version = "3.36.1";
++  version = "3.36.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/file-roller/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0p22jxcagamvp08xfglz4cz1sp8w4p101npw0ggrkhh7vm8yb9bh";
++    sha256 = "1lkb0m8ys13sy3b6c1kj3cqrqf5d1dqvhbp8spz8v9yjv3d7z3r6";
+   };
+ 
+   LANG = "en_US.UTF-8"; # postinstall.py
