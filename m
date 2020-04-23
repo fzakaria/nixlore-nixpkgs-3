@@ -1,44 +1,31 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytop: 0.5.1 -> 0.6.0
-Date: Thu, 23 Apr 2020 00:33:00 +0000
-Message-ID: <85829.patch.95903d864cea@nixpkgs.nixlore.dev>
-In-Reply-To: <85829@nixpkgs.nixlore.dev>
-References: <85829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify-tui: 0.17.1 -> 0.18.0
+Date: Thu, 23 Apr 2020 00:34:52 +0000
+Message-ID: <85830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85829/commits/95903d864cea2765c9cfca5e761317aadb77e62e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85830
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/ytop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/ytop/default.nix b/pkgs/tools/system/ytop/default.nix
-index de1678958dbb..562886ad57eb 100644
---- a/pkgs/tools/system/ytop/default.nix
-+++ b/pkgs/tools/system/ytop/default.nix
-@@ -4,18 +4,18 @@ assert stdenv.isDarwin -> IOKit != null;
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ytop";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "cjbassi";
-     repo = pname;
-     rev = version;
--    sha256 = "1wpxn8i5112pzs8b03shl627r2yz70lvzjhd6f5crwhsnir06h5x";
-+    sha256 = "1zajgzhhxigga5wc94bmbk8iwx7yc2jq3f0hqadfsa4f0wmpi0nf";
-   };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
- 
--  cargoSha256 = "0wmlmkq4y2923i5kjhprw2hd2v5qls49ncs6h8g9rdlmwd7qdl86";
-+  cargoSha256 = "1ka9d81ddzz52w75xdiwd2xkv1rlamyvvdax09wanb61zxxwm0i7";
- 
-   meta = with stdenv.lib; {
-     description = "A TUI system monitor written in Rust";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85830
+base-commit: ffc0e67742b5ecb9116b1fb4689445d5dccf7f40
