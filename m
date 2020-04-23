@@ -1,17 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onionshare: init at 2.2
-Date: Thu, 23 Apr 2020 18:31:07 +0000
-Message-ID: <85765.r399368766@nixpkgs.nixlore.dev>
-In-Reply-To: <85765@nixpkgs.nixlore.dev>
-References: <85765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_*_hardened: index patches by major kernel version
+Date: Thu, 23 Apr 2020 18:31:25 +0000
+Message-ID: <85880.c618575056@nixpkgs.nixlore.dev>
+In-Reply-To: <85880@nixpkgs.nixlore.dev>
+References: <85880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85765#pullrequestreview-399368766
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85880#issuecomment-618575056
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure why the tests didn't run...
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+@GrahamcOfBorg test hardened latestKernel.hardened
