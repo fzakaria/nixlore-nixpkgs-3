@@ -1,53 +1,53 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] brickd: request libusb1 directly
-Date: Fri, 24 Apr 2020 22:01:36 +0000
-Message-ID: <85965.patch.88048e3213e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] yubikey-personalization: request libusb1 directly
+Date: Fri, 24 Apr 2020 22:01:37 +0000
+Message-ID: <85965.patch.f3a5fd548a76@nixpkgs.nixlore.dev>
 In-Reply-To: <85965@nixpkgs.nixlore.dev>
 References: <85965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965/commits/88048e3213e45b586abb9deae4c696cf6b8f1d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965/commits/f3a5fd548a76282b0fd808e118b09baa680105e3
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/brickd/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 4 +---
+ pkgs/tools/misc/yubikey-personalization/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                     | 4 +---
  2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/brickd/default.nix b/pkgs/servers/brickd/default.nix
-index b6c5b2a60af3..4b18e73284f9 100644
---- a/pkgs/servers/brickd/default.nix
-+++ b/pkgs/servers/brickd/default.nix
+diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
+index 41cb53d9d3ba..5ef828762f64 100644
+--- a/pkgs/tools/misc/yubikey-personalization/default.nix
++++ b/pkgs/tools/misc/yubikey-personalization/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchgit, libusb, pkgconfig, pmutils, udev} :
-+{ stdenv, fetchgit, libusb1, pkgconfig, pmutils, udev} :
+-{ stdenv, fetchurl, pkgconfig, libusb, libyubikey, json_c }:
++{ stdenv, fetchurl, pkgconfig, libusb1, libyubikey, json_c }:
  
- let
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   pname = "yubikey-personalization";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
    };
  
    nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libusb pmutils udev ];
-+  buildInputs = [ libusb1 pmutils udev ];
+-  buildInputs = [ libusb libyubikey json_c ];
++  buildInputs = [ libusb1 libyubikey json_c ];
  
-   # shell thing didn't work so i replaced it using nix
-   prePatch = ''
+   configureFlags = [
+     "--with-backend=libusb-1.0"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1fe75fa63915..0dc77f5165fd 100644
+index 0dc77f5165fd..c14ba92ce5ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5874,9 +5874,7 @@ in
+@@ -15062,9 +15062,7 @@ in
  
-   briss = callPackage ../tools/graphics/briss { };
+   yubikey-neo-manager = callPackage ../tools/misc/yubikey-neo-manager { };
  
--  brickd = callPackage ../servers/brickd {
+-  yubikey-personalization = callPackage ../tools/misc/yubikey-personalization {
 -    libusb = libusb1;
 -  };
-+  brickd = callPackage ../servers/brickd { };
++  yubikey-personalization = callPackage ../tools/misc/yubikey-personalization { };
  
-   bully = callPackage ../tools/networking/bully {
-     openssl = openssl_1_0_2;
+   yubikey-personalization-gui = libsForQt5.callPackage ../tools/misc/yubikey-personalization-gui { };
+ 
