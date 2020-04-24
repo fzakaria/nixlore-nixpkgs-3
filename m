@@ -1,32 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] stlink: cmake is a nativeBuildInput
-Date: Fri, 24 Apr 2020 22:01:42 +0000
-Message-ID: <85965.patch.4f27b45bb588@nixpkgs.nixlore.dev>
-In-Reply-To: <85965@nixpkgs.nixlore.dev>
-References: <85965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] 20.03 mutter backports
+Date: Fri, 24 Apr 2020 22:02:04 +0000
+Message-ID: <85966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965/commits/4f27b45bb5884c4943ad1f9d9e62b2e64d2bb74d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85966
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/stlink/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+```
+jtojnar: should we backport a fix for GNOME Shell freezing after 50 days of idle to 19.09? https://mail.gnome.org/archives/distributor-list/2020-April/msg00001.html
+```
+This will do the above ^ plus other stuff that's fine for the stable channel.
 
-diff --git a/pkgs/development/tools/misc/stlink/default.nix b/pkgs/development/tools/misc/stlink/default.nix
-index 0aa8d07f765f..7793d9185e75 100644
---- a/pkgs/development/tools/misc/stlink/default.nix
-+++ b/pkgs/development/tools/misc/stlink/default.nix
-@@ -18,7 +18,8 @@ in stdenv.mkDerivation rec {
-     sha256 = "1mlkrxjxg538335g59hjb0zc739dx4mhbspb26z5gz3lf7d4xv6x";
-   };
- 
--  buildInputs = [ cmake libusb1' ];
-+  buildInputs = [ libusb1' ];
-+  nativeBuildInputs = [ cmake ];
-   patchPhase = ''
-     sed -i 's@/etc/udev/rules.d@$ENV{out}/etc/udev/rules.d@' CMakeLists.txt
-     sed -i 's@/etc/modprobe.d@$ENV{out}/etc/modprobe.d@' CMakeLists.txt
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85966
+base-commit: 0657426ad90f0f940c5e296bd468e529cf159c6a
