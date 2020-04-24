@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Fri, 24 Apr 2020 01:31:05 +0000
-Message-ID: <84117.rc414230262@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 01:33:50 +0000
+Message-ID: <84117.rc414231069@nixpkgs.nixlore.dev>
+In-Reply-To: <84117.rc414230262@nixpkgs.nixlore.dev>
+References: <84117@nixpkgs.nixlore.dev> <84117.rc414230262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#discussion_r414230262
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#discussion_r414231069
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake libressl ];
 
-Unless libressl is required at build time, it should go to build inputs.
+This has been discussed before, this is a special case.
