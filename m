@@ -1,43 +1,35 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 1.6.0 -> 1.8.0
-Date: Fri, 24 Apr 2020 19:00:32 +0000
-Message-ID: <85954.patch.17fc9ea18d35@nixpkgs.nixlore.dev>
-In-Reply-To: <85954@nixpkgs.nixlore.dev>
-References: <85954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snakemake: 5.13.0 -> 5.15.0
+Date: Fri, 24 Apr 2020 19:01:13 +0000
+Message-ID: <85913.c619189093@nixpkgs.nixlore.dev>
+In-Reply-To: <85913@nixpkgs.nixlore.dev>
+References: <85913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85954/commits/17fc9ea18d35b557a7bce1b1a4cfdecf9461de03
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85913#issuecomment-619189093
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/snakemake/snakemake/blob/master/CHANGELOG.rst
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index d1d1200344f8..5534492cf37d 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,9 +2,9 @@
- 
- buildGoPackage rec {
-   pname = "skaffold";
--  version = "1.6.0";
-+  version = "1.8.0";
-   # rev is the ${version} commit, mainly for skaffold version command output
--  rev = "4cc0be23e41e37d8b1bca1464516538b2cc1bba0";
-+  rev = "bd280192092e28067f0f52584c8bcb4f4dc480e4";
- 
-   goPackagePath = "github.com/GoogleContainerTools/skaffold";
-   subPackages = ["cmd/skaffold"];
-@@ -20,7 +20,7 @@ buildGoPackage rec {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "0wz9x3p0hfajrkm1qrhl4kw7l7r3n6xv16chl4dxigaix8ga068h";
-+    sha256 = "0s1j1lij56idl981nq7dnvkil1ki283nfhcfqyl5g00payihlm73";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+[5.15.0] - 2020-04-21
+=====================
+Changed
+-------
+- The resource directive can now take strings, e.g. for defining a GPU model (see docs). This will e.g. be used for upcoming updates to cloud executors.
+- More extensive conda cleanup with --conda-cleanup-packages, meant for CI usage.
+- Further polish for reports.
+
+[5.14.0] - 2020-04-08
+=====================
+Changed
+-------
+- Redesigned HTML reports, with improved interface and performance.
+- For big data, HTML reports can now be stored as ZIP, where files are not anymore embedded but rather are stored in an auxilliary folder, such that they don't have to be in memory during report rendering.
+- Added subcategories to report (see docs).
+- Fixed a bug linter, leading to only one rule or snakefile to be linted.
+- Breaking change in CLI: added flags --conda-cleanup-envs and --conda-cleanup-pkgs, removed flag --cleanup-conda.
+- Fixed scheduling of pipe jobs, they are now always scheduled, fixing a hangup.
+- Corrected quoting of shell command for cluster submission.
