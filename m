@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] FIDO2 luks support
-Date: Fri, 24 Apr 2020 11:30:15 +0000
-Message-ID: <77826.c618956935@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 11:45:35 +0000
+Message-ID: <77826.c618962671@nixpkgs.nixlore.dev>
 In-Reply-To: <77826@nixpkgs.nixlore.dev>
 References: <77826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-618956935
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-618962671
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we could instead base this module on https://github.com/mjec/fido2-hmac-secret ?
+>  implementation that isn't too actively maintained
 
-It's actively used in Arch and based in the `libfido2` library that is maintained by Yubikey. I have a bit more faith in it working than an experimental rust `ctap` implementation that isn't too actively maintained
+These are pretty strong words. Last commit to that repo was 19 days ago, while the module you are suggesting has the last commit in February.
