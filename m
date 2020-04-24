@@ -1,27 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable-toolchain: init at 1.8-23.9.2019
-Date: Fri, 24 Apr 2020 22:04:31 +0000
-Message-ID: <85897.rc414889026@nixpkgs.nixlore.dev>
-In-Reply-To: <85897.rc414545063@nixpkgs.nixlore.dev>
-References: <85897@nixpkgs.nixlore.dev> <85897.rc414545063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
+Date: Fri, 24 Apr 2020 22:05:36 +0000
+Message-ID: <85922.c619258328@nixpkgs.nixlore.dev>
+In-Reply-To: <85922@nixpkgs.nixlore.dev>
+References: <85922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85897#discussion_r414889026
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619258328
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix b/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    patchShebangs install-toolchain.sh
-> +    sed -i -e '3,9d' install-toolchain.sh # breaks PATH
-> +    sed -i 's|PYTHON=.*$|PYTHON=${python3}/bin/python|' install-toolchain.sh
-> +    ./install-toolchain.sh -D -y -d $out
-
-All signs point towards the correct license being GPLv2, including the `relocate_sdk.py` script in the root of the tarball. The contents of the distribution are two Linux sysroots (one which contains the cross-compile toolchain, and the other is the arm64 build target), so I really can't imagine this being something other than GPLv2. I'm happy for this to be merged, thanks!
+[That's no good](https://github.com/bqv/nixos/blob/b13457c1a4f1a6b76ac18a8d569c3f7261f9aa61/overlays/nheko.nix#L5) - I'm pretty sure that your final derivation references both `boost.dev` and `.out` - Not good for closure size.
