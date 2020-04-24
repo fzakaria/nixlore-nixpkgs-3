@@ -1,34 +1,40 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] alacritty: backport 0.4.2
-Date: Fri, 24 Apr 2020 02:19:35 +0000
-Message-ID: <85908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add cole-h
+Date: Fri, 24 Apr 2020 02:19:36 +0000
+Message-ID: <85908.patch.7535e9a04629@nixpkgs.nixlore.dev>
+In-Reply-To: <85908@nixpkgs.nixlore.dev>
+References: <85908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85908/commits/7535e9a04629d73e8ea80e4228090874647feeaa
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-This change was initially motivated by unexpected behavior of alacritty after updating from 19.09 to 20.03.
-The application seemed to randomly close, upon further investigation it turns out that this was probably related to Alacritty not ignoring keyboard events for changing WM focus on X11.
-0.4.2 also includes other X11 related bugfixes ( https://github.com/alacritty/alacritty/releases/tag/v0.4.2 )
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ecf79a07e1cf1d895b058d33def554ae7c35283d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85908
-base-commit: 6c2e7b28e7c6243e8404452e93f492f7cf37b642
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index cbd0e64ad772..9622e8340c77 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1427,6 +1427,16 @@
+     githubId = 5684605;
+     name = "Cole Scott";
+   };
++  cole-h = {
++    name = "Cole Helbling";
++    email = "cole.e.helbling@outlook.com";
++    github = "cole-h";
++    githubId = 28582702;
++    keys = [{
++      longkeyid = "rsa4096/0xB37E0F2371016A4C";
++      fingerprint = "68B8 0D57 B2E5 4AC3 EC1F  49B0 B37E 0F23 7101 6A4C";
++    }];
++  };
+   copumpkin = {
+     email = "pumpkingod@gmail.com";
+     github = "copumpkin";
