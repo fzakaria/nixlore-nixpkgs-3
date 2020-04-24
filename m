@@ -1,21 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "AXDOOMER" <AXDOOMER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dnscrypt-wrapper: use dnscrypt-proxy1
-Date: Fri, 24 Apr 2020 06:45:08 +0000
-Message-ID: <85900.c618833761@nixpkgs.nixlore.dev>
-In-Reply-To: <85900@nixpkgs.nixlore.dev>
-References: <85900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chocolate-doom: 2.3.0 -> 3.0.0
+Date: Fri, 24 Apr 2020 06:47:34 +0000
+Message-ID: <85917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85900#issuecomment-618833761
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85917
+X-GitHub-Login: AXDOOMER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems it's only used for key rotation; would it be difficult to port this to using dnscrypt-proxy2 instead?
+###### Motivation for this change
 
-That's correct: it's only used to make a connection to localhost so I can't think of any security issue.
+I've updated Chocolate-Doom as it has not been updated for a while. Chocolate-Doom 3.0 now uses SDL2 instead of the original SDL.
 
-Unfortunately yes, It's no possibile to use dnscrypt-proxy2 because the function is simply not implemented. It was added at some [point](https://github.com/DNSCrypt/dnscrypt-proxy/issues/185) but reverted soon [after](https://github.com/DNSCrypt/dnscrypt-proxy/commit/519af2e5323d739b26555ff076f19a4b4c290a0a#diff-882438215b589ae5bb3f1b4ab0f2f512). Apparently the author doesn't care about dnscrypt that much anymore.
+Chocolate-Doom has the same build system as Crispy-Doom, so the configuration file was modified to reflect what can be seen in [crispy-doom's config file](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/crispy-doom/default.nix).
 
-If you are worried about users picking this up over v2 I guess I could move the attribute out of all-packages.nix.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85917
+base-commit: 3fe7332383518244afb5edd443ed12e1e321cdaa
