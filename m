@@ -1,23 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.haskell.compiler.ghc883 is broken (bootstrap with ghc865-binary fails)
-Date: Fri, 24 Apr 2020 13:43:22 +0000
-Message-ID: <85924.c619018889@nixpkgs.nixlore.dev>
-In-Reply-To: <85924@nixpkgs.nixlore.dev>
-References: <85924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison-ucm: 1.0.M1h-alpha -> 1.0.M1j-alpha
+Date: Fri, 24 Apr 2020 13:46:12 +0000
+Message-ID: <85940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85924#issuecomment-619018889
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85940
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add to that: I pin a nixpkgs that works well in a submodule:
+Replaces #84235
 
-![image](https://user-images.githubusercontent.com/399535/80218962-2da56900-8642-11ea-8607-d4d5599148d4.png)
+###### Motivation for this change
 
-and the same in the `nixpkgs.file`:
+###### Things done
 
-https://github.com/nh2/static-haskell-nix/blob/acaffd5fb807aa78f106eb3b4a99b05d3a1ec043/nixpkgs.nix#L27-L28
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-On the issue: We've seen build failures on latest nixpkgs `master` with musl recently, hopefulyy they will be fixed soon!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85940
+base-commit: 4239bf17ec3c9a7583162dee93b2005dab956b77
