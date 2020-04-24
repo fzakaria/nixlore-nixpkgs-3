@@ -1,15 +1,25 @@
-From: "akirakyle" <akirakyle@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion: add an aarch64 channel
-Date: Fri, 24 Apr 2020 05:51:14 +0000
-Message-ID: <83049.reopened.1587707474@nixpkgs.nixlore.dev>
-In-Reply-To: <83049@nixpkgs.nixlore.dev>
-References: <83049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Fri, 24 Apr 2020 12:48:50 +0000
+Message-ID: <82694.rc414549632@nixpkgs.nixlore.dev>
+In-Reply-To: <82694.rc411447647@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev> <82694.rc411447647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83049
-X-GitHub-Login: akirakyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#discussion_r414549632
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/development/compilers/dmd/default.nix b/pkgs/development/compilers/dmd/default.nix
+> @@ -64,10 +64,13 @@ stdenv.mkDerivation rec {
+>        patchShebangs .
+>    '';
+>  
+> -  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isLinux ''
+> +  postPatch = ''
+> +    # Fix runnable/extra-files/cpp11.cpp:2:10: fatal error: 'cstddef' file not found
+> +    substituteInPlace dmd/test/runnable/cpp11.d --replace " -std=c++11" " -std=c++11 -x c++"
+
+Done
