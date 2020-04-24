@@ -1,35 +1,60 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
-Date: Fri, 24 Apr 2020 08:15:52 +0000
-Message-ID: <85922@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] mtxclient: format inputs and arguments
+Date: Fri, 24 Apr 2020 08:15:53 +0000
+Message-ID: <85922.patch.59b5e9211767@nixpkgs.nixlore.dev>
+In-Reply-To: <85922@nixpkgs.nixlore.dev>
+References: <85922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922/commits/59b5e9211767cd1cbd6bfd3d5ed90c3a72d32e2e
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~DONT MERGE, this PR should work once https://github.com/NixOS/nixpkgs/pull/73940 is merged.~~
-
-###### Motivation for this change
-
-https://github.com/Nheko-Reborn/nheko/releases/tag/v0.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85922
-base-commit: 7772563231144d7ec59893933f045d482d7264aa
+ .../libraries/mtxclient/default.nix           | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/mtxclient/default.nix b/pkgs/development/libraries/mtxclient/default.nix
+index c4d862200814..0c6134e204f4 100644
+--- a/pkgs/development/libraries/mtxclient/default.nix
++++ b/pkgs/development/libraries/mtxclient/default.nix
+@@ -1,5 +1,15 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, pkgconfig
+-, boost, openssl, zlib, libsodium, olm, nlohmann_json }:
++{ stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, pkgconfig
++, boost
++, openssl
++, zlib
++, libsodium
++, olm
++, nlohmann_json
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtxclient";
+@@ -18,8 +28,17 @@ stdenv.mkDerivation rec {
+     "-Dnlohmann_json_DIR=${nlohmann_json}/lib/cmake/nlohmann_json"
+   ];
+ 
+-  nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ boost openssl zlib libsodium olm ];
++  nativeBuildInputs = [
++    cmake
++    pkgconfig
++  ];
++  buildInputs = [
++    boost
++    openssl
++    zlib
++    libsodium
++    olm
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "Client API library for Matrix, built on top of Boost.Asio";
