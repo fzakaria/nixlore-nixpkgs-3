@@ -1,17 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] FIDO2 luks support
-Date: Fri, 24 Apr 2020 11:45:35 +0000
-Message-ID: <77826.c618962671@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 11:54:19 +0000
+Message-ID: <77826.c618965797@nixpkgs.nixlore.dev>
 In-Reply-To: <77826@nixpkgs.nixlore.dev>
 References: <77826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-618962671
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-618965797
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  implementation that isn't too actively maintained
+Sorry my wording could've been clearer and less strong. Thanks for calling me out on that.
 
-These are pretty strong words. Last commit to that repo was 19 days ago, while the module you are suggesting has the last commit in February.
+I wasn't talking about `fido2luks` vs `fido2-hmac-secret` but about the dependencies they depend on that implement the interesting bits.
+I was comparing https://github.com/Yubico/libfido2 and  https://github.com/shimunn/ctap here .
+
+where `libfido2` seems more actively maintained and battle-tested (and also already used by the `openssh` that we package). 
+
+Anyhow lets hope I can help debug with the `fido2luks` author to see if we can get it working on Yubikey 5. 
+
+Thanks for helping debugging
