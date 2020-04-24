@@ -1,16 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lapack: fix darwin library identifiers
-Date: Fri, 24 Apr 2020 18:45:10 +0000
-Message-ID: <85952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lapack: fix darwin library identifiers
+Date: Fri, 24 Apr 2020 18:45:11 +0000
+Message-ID: <85952.patch.5ae928e18fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <85952@nixpkgs.nixlore.dev>
+References: <85952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85952/commits/5ae928e18fe5b4093d96c6c4bf006ff2eb05109e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The build system already sets these properly to the absolute path so no
 need to patch the libraries on darwin.
@@ -20,22 +20,33 @@ need to patch the libraries on darwin.
     /nix/store/k88gy5s765yn3dc5ws3jbykyvklm7z96-openblas-0.3.8/lib/libopenblasp-r0.3.8.dylib
 
 Fixes #85713
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-  - [x] Tested inkscape
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85952
-base-commit: d0b1de54915f35a3392389768d1c514a3d2779b8
+ pkgs/build-support/alternatives/lapack/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/pkgs/build-support/alternatives/lapack/default.nix b/pkgs/build-support/alternatives/lapack/default.nix
+index 5a19916f83e4..98b458b778a7 100644
+--- a/pkgs/build-support/alternatives/lapack/default.nix
++++ b/pkgs/build-support/alternatives/lapack/default.nix
+@@ -54,10 +54,6 @@ stdenv.mkDerivation {
+ '' + (if stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf" then ''
+   patchelf --set-soname liblapack${canonicalExtension} $out/lib/liblapack${canonicalExtension}
+   patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapack${canonicalExtension}):${lapackProvider}/lib" $out/lib/liblapack${canonicalExtension}
+-'' else if stdenv.hostPlatform.isDarwin then ''
+-  install_name_tool -id liblapack${canonicalExtension} \
+-                    -add_rpath ${lib.getLib lapackProvider}/lib \
+-                    $out/lib/liblapack${canonicalExtension}
+ '' else "") + ''
+ 
+   if [ "$out/lib/liblapack${canonicalExtension}" != "$out/lib/liblapack${stdenv.hostPlatform.extensions.sharedLibrary}" ]; then
+@@ -87,10 +83,6 @@ EOF
+ '' + (if stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf" then ''
+   patchelf --set-soname liblapacke${canonicalExtension} $out/lib/liblapacke${canonicalExtension}
+   patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapacke${canonicalExtension}):${lib.getLib lapackProvider}/lib" $out/lib/liblapacke${canonicalExtension}
+-'' else if stdenv.hostPlatform.isDarwin then ''
+-  install_name_tool -id liblapacke${canonicalExtension} \
+-                    -add_rpath ${lib.getLib lapackProvider}/lib \
+-                    $out/lib/liblapacke${canonicalExtension}
+ '' else "") + ''
+ 
+   if [ -f "$out/lib/liblapacke.so.3" ]; then
