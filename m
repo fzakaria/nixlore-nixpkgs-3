@@ -1,35 +1,30 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] Update pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-Date: Fri, 24 Apr 2020 10:32:14 +0000
-Message-ID: <85926.patch.5b3104acd43a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] haskell-microlens-th: drop obsolete override
+Date: Fri, 24 Apr 2020 10:32:15 +0000
+Message-ID: <85926.patch.da45fd982f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <85926@nixpkgs.nixlore.dev>
 References: <85926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85926/commits/5b3104acd43a14f647f00350e64a0c9cc81dca97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85926/commits/da45fd982f6ec352e2adbd183c59a58139f5f769
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix.yaml          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 83b4b388cd83..e4472e400c1c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2358,9 +2358,9 @@ extra-packages:
-   - ansi-terminal == 0.10.3             # required by cabal-plan, and policeman in ghc-8.8.x
-   - aeson-pretty < 0.8                  # required by elm compiler
-   - apply-refact < 0.4                  # newer versions don't work with GHC 8.0.x
--  - apply-refact == 0.6.0.0             # works with GHC 8.6.x
--  - apply-refact == 0.7.0.0             # works with GHC 8.8.x
--  - apply-refact == 0.8.0.0             # works with GHC 8.10.x
-+  - apply-refact == 0.6.0.0             # works with GHC 8.6.x https://hackage.haskell.org/package/apply-refact/changelog
-+  - apply-refact == 0.7.0.0             # works with GHC 8.8.x https://hackage.haskell.org/package/apply-refact/changelog
-+  - apply-refact == 0.8.0.0             # works with GHC 8.10.x https://hackage.haskell.org/package/apply-refact/changelog
-   - binary > 0.7 && < 0.8               # keep a 7.x major release around for older compilers
-   - binary > 0.8 && < 0.9               # keep a 8.x major release around for older compilers
-   - blank-canvas < 0.6.3                # more recent versions depend on base-compat-batteries == 0.10.* but we're on base-compat-0.9.*
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+index b6595f67fee7..4b5a73603356 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
+@@ -60,7 +60,6 @@ self: super: {
+   zlib = doJailbreak super.zlib;
+ 
+   # Use the latest version to fix the build.
+-  microlens-th = self.microlens-th_0_4_3_5;
+   optics-core = self.optics-core_0_3;
+   repline = self.repline_0_3_0_0;
+   ghc-lib-parser-ex = self.ghc-lib-parser-ex_8_10_0_4;
