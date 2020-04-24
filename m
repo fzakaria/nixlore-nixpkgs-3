@@ -1,32 +1,55 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snes9x-gtk: 1.57 -> 1.60
-Date: Fri, 24 Apr 2020 02:51:36 +0000
-Message-ID: <85910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snes9x-gtk: 1.57 -> 1.60
+Date: Fri, 24 Apr 2020 02:51:37 +0000
+Message-ID: <85910.patch.b1f1ccaef113@nixpkgs.nixlore.dev>
+In-Reply-To: <85910@nixpkgs.nixlore.dev>
+References: <85910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85910/commits/b1f1ccaef113778c090a247227e3a7a3d88f6104
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump. Release notes: https://github.com/snes9xgit/snes9x/releases/tag/1.60
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85910
-base-commit: 8d1a524c22fe3301d52cc0eb0d592a0bc5a736f9
+ pkgs/misc/emulators/snes9x-gtk/default.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/misc/emulators/snes9x-gtk/default.nix b/pkgs/misc/emulators/snes9x-gtk/default.nix
+index 0ae92121cab1..6560024b19e0 100644
+--- a/pkgs/misc/emulators/snes9x-gtk/default.nix
++++ b/pkgs/misc/emulators/snes9x-gtk/default.nix
+@@ -1,25 +1,22 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook, wrapGAppsHook, intltool, pkgconfig
+-, SDL2, zlib, gtk3, libxml2, libXv, epoxy, minizip, portaudio }:
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig
++, SDL2, zlib, gtk3, libxml2, libXv, epoxy, minizip, pulseaudio, portaudio }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "snes9x-gtk";
+-  version = "1.57";
++  version = "1.60";
+ 
+   src = fetchFromGitHub {
+     owner = "snes9xgit";
+     repo = "snes9x";
+     rev = version;
+-    sha256 = "1jcvj2l03b98iz6aq4x747vfz7i6h6j339z4brj4vz71s11vn31a";
++    sha256 = "12hpn7zcdvp30ldpw2zf115yjqv55n1ldjbids7vx0lvbpr06dm1";
+   };
+ 
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ autoreconfHook wrapGAppsHook intltool pkgconfig ];
+-  buildInputs = [ SDL2 zlib gtk3 libxml2 libXv epoxy minizip portaudio ];
++  nativeBuildInputs = [ meson ninja pkgconfig ];
++  buildInputs = [ SDL2 zlib gtk3 libxml2 libXv epoxy minizip pulseaudio portaudio ];
+ 
+-  preAutoreconf = ''
+-    cd gtk
+-    intltoolize
+-  '';
++  preConfigure = "cd gtk";
+ 
+   meta = with stdenv.lib; {
+     homepage = "http://www.snes9x.com";
