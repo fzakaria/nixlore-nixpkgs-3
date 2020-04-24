@@ -1,35 +1,62 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Use zstd for ISO and SD images
-Date: Fri, 24 Apr 2020 16:39:15 +0000
-Message-ID: <85947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sd-image: use zstd for compression
+Date: Fri, 24 Apr 2020 16:39:16 +0000
+Message-ID: <85947.patch.c09ffc7a5584@nixpkgs.nixlore.dev>
+In-Reply-To: <85947@nixpkgs.nixlore.dev>
+References: <85947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85947/commits/c09ffc7a5584ac3f9fbf0cee3e0e6f6596a6ed37
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-While experimenting with sd-image builds I found out, that zstd is much superior to bzip2 when compressing SD/ISO images (95% reduction of time needed).
-
-Because compression used to compress the distribution images is considered a public interface, I'd like to discuss this in the PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85947
-base-commit: 6695fdc961496648a1ddc38bac7b2c9e710df166
+ nixos/modules/installer/cd-dvd/sd-image.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index 901c60befb6c..732319b654d4 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -105,7 +105,7 @@ in
+       default = true;
+       description = ''
+         Whether the SD image should be compressed using
+-        <command>bzip2</command>.
++        <command>zstd</command>.
+       '';
+     };
+ 
+@@ -130,10 +130,10 @@ in
+     sdImage.storePaths = [ config.system.build.toplevel ];
+ 
+     system.build.sdImage = pkgs.callPackage ({ stdenv, dosfstools, e2fsprogs,
+-    mtools, libfaketime, utillinux, bzip2, zstd }: stdenv.mkDerivation {
++    mtools, libfaketime, utillinux, zstd }: stdenv.mkDerivation {
+       name = config.sdImage.imageName;
+ 
+-      nativeBuildInputs = [ dosfstools e2fsprogs mtools libfaketime utillinux bzip2 zstd ];
++      nativeBuildInputs = [ dosfstools e2fsprogs mtools libfaketime utillinux zstd ];
+ 
+       inherit (config.sdImage) compressImage;
+ 
+@@ -143,7 +143,7 @@ in
+ 
+         echo "${pkgs.stdenv.buildPlatform.system}" > $out/nix-support/system
+         if test -n "$compressImage"; then
+-          echo "file sd-image $img.bz2" >> $out/nix-support/hydra-build-products
++          echo "file sd-image $img.zst" >> $out/nix-support/hydra-build-products
+         else
+           echo "file sd-image $img" >> $out/nix-support/hydra-build-products
+         fi
+@@ -190,7 +190,7 @@ in
+         fsck.vfat -vn firmware_part.img
+         dd conv=notrunc if=firmware_part.img of=$img seek=$START count=$SECTORS
+         if test -n "$compressImage"; then
+-            bzip2 $img
++            zstd -T$NIX_BUILD_CORES $img
+         fi
+       '';
+     }) {};
