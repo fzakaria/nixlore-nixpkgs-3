@@ -1,35 +1,31 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: haskell.compiler.ghcjs fails: Expected a type, but Hyperlink has kind * -> *
-Date: Fri, 24 Apr 2020 12:44:29 +0000
-Message-ID: <84563.c618986293@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 12:50:12 +0000
+Message-ID: <84563.c618988960@nixpkgs.nixlore.dev>
 In-Reply-To: <84563@nixpkgs.nixlore.dev>
 References: <84563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84563#issuecomment-618986293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84563#issuecomment-618988960
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nomeata 
+Oh, the Hydra search results just loaded.
 
-> Is there some form of CI that would check whether it is compilable and maybe help identifying what broke it?
+I *think* this is the GHCJS build on nixpkgs `master`:
 
-Not really.
+https://hydra.nixos.org/job/nixpkgs/trunk/haskell.compiler.ghcjs.x86_64-linux
 
-There is @GrahamcOfBorg, which will compile `haskell.compiler.ghcjs` whenever someone sends a PR specifically for it.
+It looks like this was the last successful build:
 
-There is also [hydra](https://hydra.nixos.org/), which runs builds for the various derivations in nixpkgs, but unfortunately it doesn't run all builds on all PRs (which would be too expensive).  So most people don't have a good idea when different builds break.
+https://hydra.nixos.org/build/113124707
 
-(I was planning on linking you to the GHCJS derivations on Hydra, but it is so slow, I'm not actually able to find a good link for you.  If you go to https://hydra.nixos.org/ and type in `ghcjs` to the search box, you might get lucky and it will load for you.  I believe you should be able to use this to go back in time and figure out when the GHCJS builds broke.  Although Hydra's interface doesn't necessarily make this easy.)
+This was the first failure build after this success:
 
-There are a few people who watch/review Haskell-related PRs here on nixpkgs, but we're often not too careful about the GHCJS builds.  I don't think any of us use it.
+https://hydra.nixos.org/build/113640150
 
-There are also a few other people who often send PRs to the Haskell infrastructure (@Infinisil, @Ericson2314, @matthewbauer, etc), but I am not sure if any of them rely on the GHCJS builds.
+You might have to first look to see if that failure is the same one you're seeing locally.  If it is, then you could try `git bisect` to figure out what commit caused it.
 
-I don't have a good solution for how to keep the GHCJS builds healthy, other than someone specifically keeping an eye on it.
-
-------------------------------------------------------
-
-Although if all you're interested in is fixing the immediate build problem, you could try `git bisect`ing your way to the commit responsible for the breakage.  I imagine the GHCJS builds have been working at least in the last couple months or so?
+If that failure is not the same one you're seeing locally, then I'm not sure the best way to go about figuring out what broke it.
