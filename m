@@ -1,10 +1,12 @@
-From: "falsifian" <falsifian@users.noreply.github.com>
+From: "James Cook" <jcook@cs.berkeley.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dump: init at 0.4b46
-Date: Fri, 24 Apr 2020 12:03:08 +0000
-Message-ID: <85934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dump: init at 0.4b46
+Date: Fri, 24 Apr 2020 12:03:09 +0000
+Message-ID: <85934.patch.df686d37aad3@nixpkgs.nixlore.dev>
+In-Reply-To: <85934@nixpkgs.nixlore.dev>
+References: <85934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85934/commits/df686d37aad35bb228b89661750adcd9005b9bc2
 X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,29 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Tested by dumping a small filesystem and extracting files from the dump using
 restore -i. It worked, but complained:
-
-    DUMP: WARNING: no file `/nix/store/y7r0q9l7663vii0j0lqlrwyi073z81n8-dump-0.4b46/etc/dumpdates'
-
-Still, it is enough for my purposes; and I think it would be a useful addition to nixpkgs.
-
-###### Motivation for this change
-
-I'm trying out this classic dump/restore utility for simple backups.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  DUMP: WARNING: no file `/nix/store/y7r0q9l7663vii0j0lqlrwyi073z81n8-dump-0.4b46/etc/dumpdates'
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85934
-base-commit: 16e4b9ca6969358ceb461fa9b5f9caca5fa8b32e
+ pkgs/tools/backup/dump/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/backup/dump/default.nix
+
+diff --git a/pkgs/tools/backup/dump/default.nix b/pkgs/tools/backup/dump/default.nix
+new file mode 100644
+index 000000000000..38564e109d1c
+--- /dev/null
++++ b/pkgs/tools/backup/dump/default.nix
+@@ -0,0 +1,24 @@
++# Tested with simple dump and restore -i, but complains that
++# /nix/store/.../etc/dumpdates doesn't exist.
++
++{ stdenv, fetchurl, pkgconfig,
++  e2fsprogs, ncurses, readline }:
++
++stdenv.mkDerivation rec {
++  pname = "dump";
++  version = "0.4b46";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/dump/dump-${version}.tar.gz";
++    sha256 = "15rg5y15ak0ppqlhcih78layvg7cwp6hc16p3c58xs8svlkxjqc0";
++  };
++
++  buildInputs = [ e2fsprogs pkgconfig ncurses readline ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://dump.sourceforge.io/";
++    description = "Linux Ext2 filesystem dump/restore utilities";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ falsifian ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78f07dc3c166..ec55a25e153e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25284,6 +25284,8 @@ in
+ 
+   dumb = callPackage ../misc/dumb { };
+ 
++  dump = callPackage ../tools/backup/dump { };
++
+   ecdsatool = callPackage ../tools/security/ecdsatool { };
+ 
+   emulationstation = callPackage ../misc/emulators/emulationstation { };
