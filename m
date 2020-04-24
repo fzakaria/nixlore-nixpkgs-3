@@ -1,33 +1,45 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "Cody Allen" <ceedubs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unison-ucm: 1.0.M1h-alpha -> 1.0.M1j-alpha
-Date: Fri, 24 Apr 2020 13:46:12 +0000
-Message-ID: <85940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unison-ucm: 1.0.M1h-alpha -> 1.0.M1j-alpha
+Date: Fri, 24 Apr 2020 13:46:13 +0000
+Message-ID: <85940.patch.982c6fc68f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <85940@nixpkgs.nixlore.dev>
+References: <85940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85940/commits/982c6fc68f6eb8b456c55b2b028bdf52522ead91
 X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Replaces #84235
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85940
-base-commit: 4239bf17ec3c9a7583162dee93b2005dab956b77
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index a8867d314656..c2cbc03ca0fb 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -4,18 +4,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unison-code-manager";
+-  milestone_id = "M1h";
++  milestone_id = "M1j";
+   version = "1.0.${milestone_id}-alpha";
+ 
+   src = if (stdenv.isDarwin) then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-osx.tar.gz";
+-      sha256 = "0iivm5gmbk0fq0zr3lvck6p1c2i7i54l3rf70z677529w9irzchp";
++      sha256 = "1pvdjmasgl22inbr8nlizsg8s5zagn8bzwhaxqmwafkpsskz0hsg";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
+-      sha256 = "0fb84c1yn8pidflh7kq696j3v4blkvbk1fsqp36h30p7vv676yci";
++      sha256 = "1xpblx405cp3mv0vrhcqwjlxvrhgmc77mxbvcy93srxja3qai1af";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.
