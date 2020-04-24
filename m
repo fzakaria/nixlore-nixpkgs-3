@@ -1,40 +1,80 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [20.03] installing tensorflow-gpu fails
-Date: Fri, 24 Apr 2020 11:40:10 +0000
-Message-ID: <85931@nixpkgs.nixlore.dev>
+Subject: libcbor doesn't install their `pkgconfig` files correctly
+Date: Fri, 24 Apr 2020 11:53:35 +0000
+Message-ID: <85932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85931
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85932
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
+Packages depending on libcbor can not be built  as `pkgconfig` files seem installed in the wrong place. So things depending on it don't work properly.
 
-Tried to install `tensorflowWithCuda` from the `nixos-20.03` stable channel. Ended up with the following:
+ We need to patch the `make install` step I think?  it seems to be installing it in `$out/$out` instead of in `$out`
 
+**To Reproduce**
 ```
-hash mismatch in fixed-output derivation '/nix/store/cpqk2vhw0glf4vrlj2b0828aa4barjfy-tensorflow-gpu-1.15.2-deps':
-  wanted: sha256:1qygfcvvn9vysap9nk6xccxi9mgmzyxiywz6k456f811l1v70p2c
-  got:    sha256:1hc0hd48znzwhwcnf23kl2i82hnpl12c7vkyjx7ji7zk9ldmpxsk
-cannot build derivation '/nix/store/rbnw39v7fc28dqxk8in3awz4ii0y54i2-tensorflow-gpu-1.15.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bbnw7k1db2cj80pvni0n2mllpb2kk4lq-python3.7-tensorflow-gpu-1.15.2.drv': 1 dependencies couldn't be built
+$ nix-build  '<nixpkgs>' -A libcbor && find result/
+/nix/store/7hm6jjs84za1sjaxyvyb6gfr4pscy6zd-libcbor-unstable-2019-07-25
+result/
+result/include
+result/include/cbor
+result/include/cbor/arrays.h
+result/include/cbor/bytestrings.h
+result/include/cbor/callbacks.h
+result/include/cbor/common.h
+result/include/cbor/configuration.h
+result/include/cbor/data.h
+result/include/cbor/encoding.h
+result/include/cbor/floats_ctrls.h
+result/include/cbor/internal
+result/include/cbor/internal/builder_callbacks.h
+result/include/cbor/internal/encoders.h
+result/include/cbor/internal/loaders.h
+result/include/cbor/internal/memory_utils.h
+result/include/cbor/internal/stack.h
+result/include/cbor/internal/unicode.h
+result/include/cbor/ints.h
+result/include/cbor/maps.h
+result/include/cbor/serialization.h
+result/include/cbor/streaming.h
+result/include/cbor/strings.h
+result/include/cbor/tags.h
+result/include/cbor.h
+result/lib
+result/lib/libcbor.so
+result/lib/libcbor.so.0.5.0
+result/nix
+result/nix/store
+result/nix/store/7hm6jjs84za1sjaxyvyb6gfr4pscy6zd-libcbor-unstable-2019-07-25
+result/nix/store/7hm6jjs84za1sjaxyvyb6gfr4pscy6zd-libcbor-unstable-2019-07-25/lib
+result/nix/store/7hm6jjs84za1sjaxyvyb6gfr4pscy6zd-libcbor-unstable-2019-07-25/lib/pkgconfig
+result/nix/store/7hm6jjs84za1sjaxyvyb6gfr4pscy6zd-libcbor-unstable-2019-07-25/lib/pkgconfig/libcbor.pc
 ```
+**Expected behavior**
+`pkg-config` should be able to understand `libcbor` and it currently can't as it can't find the `libcbor.pc` file
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
 
 **Notify maintainers**
 
-@jyp @abbradar 
-
 **Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.97, NixOS, 20.03pre210300.05626cc86b8 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.2`
- - channels(root): `"nixos-20.03.1445.95b9c99f6d0"`
- - channels(stick): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/85931
+GitHub: https://github.com/NixOS/nixpkgs/issues/85932
