@@ -1,33 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome3.updateScript: Add freeze functionality
-Date: Fri, 24 Apr 2020 23:03:13 +0000
-Message-ID: <85968.rc414909366@nixpkgs.nixlore.dev>
-In-Reply-To: <85968.patch.974f11cb2972@nixpkgs.nixlore.dev>
-References: <85968@nixpkgs.nixlore.dev> <85968.patch.974f11cb2972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] make libusb1 dependencies explicit
+Date: Fri, 24 Apr 2020 23:05:00 +0000
+Message-ID: <85965.rc414909943@nixpkgs.nixlore.dev>
+In-Reply-To: <85965.rc414902403@nixpkgs.nixlore.dev>
+References: <85965@nixpkgs.nixlore.dev> <85965.rc414902403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85968#discussion_r414909366
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965#discussion_r414909943
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/update.nix b/pkgs/desktops/gnome-3/update.nix
-> @@ -1,16 +1,24 @@
-> [...]
-> +{ packageName, attrPath ? packageName, versionPolicy ? "odd-unstable", freeze ? true }:
+> diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
+> @@ -12,14 +12,13 @@ stdenv.mkDerivation rec {
+>    NIX_CFLAGS_COMPILE = "-Wno-error";
 >  
->  let
->    python = python3.withPackages (p: [ p.requests ]);
-> +  upperBoundFlag =
-> +    let
-> +      package = lib.getAttrFromPath (lib.splitString "." attrPath) pkgs;
-> +      minorVersion = lib.versions.minor package.version;
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ libusb ];
+> -  propagatedBuildInputs = [ libusb ];
 
-If I ran update.nix just on `gnome3` attribute I got
-```
-error: attribute 'version' missing
-```
-
-I guess it's possible some packages may not have a `version` attribute?
-Maybe use `builtins.parseDrvName` to get `version` from `name`?
+but shouldn't we still explicitly configure these dependencies where required? With `propagatedBuildInputs` being set, we didn't notice we were missing it from `spice-gtk`…
