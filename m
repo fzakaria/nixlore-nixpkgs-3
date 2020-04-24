@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.MojoliciousPluginTextExceptions: init at 0.01
-Date: Fri, 24 Apr 2020 10:57:43 +0000
-Message-ID: <85614.merged.1587725863@nixpkgs.nixlore.dev>
-In-Reply-To: <85614@nixpkgs.nixlore.dev>
-References: <85614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: 1.17.3 -> 1.18.0
+Date: Fri, 24 Apr 2020 10:59:32 +0000
+Message-ID: <85869.r399846083@nixpkgs.nixlore.dev>
+In-Reply-To: <85869@nixpkgs.nixlore.dev>
+References: <85869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85614
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85869#pullrequestreview-399846083
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c89243a03e432625cff14fbcc148041cf9508681.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
