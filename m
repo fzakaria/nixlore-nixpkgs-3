@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
-Date: Fri, 24 Apr 2020 20:01:31 +0000
-Message-ID: <85953.rc414829838@nixpkgs.nixlore.dev>
-In-Reply-To: <85953.patch.5dcc50488a6a@nixpkgs.nixlore.dev>
-References: <85953@nixpkgs.nixlore.dev> <85953.patch.5dcc50488a6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] pythonPackages.stem: unbroken at 1.8.0
+Date: Fri, 24 Apr 2020 20:02:20 +0000
+Message-ID: <85642.c619214321@nixpkgs.nixlore.dev>
+In-Reply-To: <85642@nixpkgs.nixlore.dev>
+References: <85642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#discussion_r414829838
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85642#issuecomment-619214321
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -17,21 +17,14 @@ with lib;
-> [...]
-> -         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
-> -         # To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
-> -         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
-> -         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
-> -         ++ [ ./coreutils-8.31-android-cross.patch ];
-> +  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
-
-Did you check that these don't apply anymore or just removed based on the comment?
+@drewrisinger Ah, I now see the ambiguity and edited the header to clarify it.
