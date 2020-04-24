@@ -1,15 +1,21 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/onedrive: init
-Date: Wed, 22 Apr 2020 23:17:33 +0000
-Message-ID: <77734.r398652281@nixpkgs.nixlore.dev>
-In-Reply-To: <77734@nixpkgs.nixlore.dev>
-References: <77734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] FIDO2 luks support
+Date: Fri, 24 Apr 2020 11:16:04 +0000
+Message-ID: <77826.c618951081@nixpkgs.nixlore.dev>
+In-Reply-To: <77826@nixpkgs.nixlore.dev>
+References: <77826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77734#pullrequestreview-398652281
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/77826#issuecomment-618951081
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I've tried this but it doesn't work with any of the Yubikeys in the office.
+
+For yubikey 5 it prints:
+```
+fido2luks credential  "HELLO"
+authenticator error: Error while decoding CBOR from device.
+```
