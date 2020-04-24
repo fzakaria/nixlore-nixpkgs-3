@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: fix gog integration
-Date: Fri, 24 Apr 2020 13:07:38 +0000
-Message-ID: <78439.c618997495@nixpkgs.nixlore.dev>
-In-Reply-To: <78439@nixpkgs.nixlore.dev>
-References: <78439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.31.1 -> 2.33.1
+Date: Fri, 24 Apr 2020 20:41:07 +0000
+Message-ID: <78204.c619229288@nixpkgs.nixlore.dev>
+In-Reply-To: <78204@nixpkgs.nixlore.dev>
+References: <78204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78439#issuecomment-618997495
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78204#issuecomment-619229288
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace correct, I tried this recently and had the same error as reported in https://github.com/NixOS/nixpkgs/issues/65416.
+closing in favor of https://github.com/NixOS/nixpkgs/pull/85951.
