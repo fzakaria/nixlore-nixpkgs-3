@@ -1,17 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Replace ftp with https for ftp.gnu.org
-Date: Fri, 24 Apr 2020 16:52:54 +0000
-Message-ID: <85942.r400113673@nixpkgs.nixlore.dev>
-In-Reply-To: <85942@nixpkgs.nixlore.dev>
-References: <85942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use zstd for ISO and SD images
+Date: Fri, 24 Apr 2020 16:55:34 +0000
+Message-ID: <85947.r400115581@nixpkgs.nixlore.dev>
+In-Reply-To: <85947@nixpkgs.nixlore.dev>
+References: <85947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85942#pullrequestreview-400113673
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85947#pullrequestreview-400115581
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+I'll add this to further drive the point of `zstd` being the future:
+https://www.archlinux.org/news/now-using-zstandard-instead-of-xz-for-package-compression/
+
+The future is now!
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
