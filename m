@@ -1,17 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOps libvirtd fails since username can't be detected
-Date: Fri, 24 Apr 2020 04:32:43 +0000
-Message-ID: <71157.c618795968@nixpkgs.nixlore.dev>
-In-Reply-To: <71157@nixpkgs.nixlore.dev>
-References: <71157@nixpkgs.nixlore.dev>
+Subject: Re: rustc with musl target
+Date: Fri, 24 Apr 2020 14:09:07 +0000
+Message-ID: <71195.c619033254@nixpkgs.nixlore.dev>
+In-Reply-To: <71195@nixpkgs.nixlore.dev>
+References: <71195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71157#issuecomment-618795968
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/71195#issuecomment-619033254
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the time the issue was created, the bug was in `runInLinuxVM` [1]. But the new title probably makes more sense, since that was how I found it.
+> I have commented upstream: [rust-lang/rust#58575 (comment)](https://github.com/rust-lang/rust/pull/58575#issuecomment-568098210)
 
-[1] https://github.com/nix-community/nixops-libvirtd/commit/1c29f6c716dad9ad58aa863ebc9575422459bf95#diff-379b2f3643afdd2d648411d50c054080L9
+Apparently this is fixed in 1.44.0-beta: https://github.com/rust-lang/rust/issues/40174#issuecomment-619007306
