@@ -1,34 +1,46 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: =?utf-8?q?G=C3=BCrkan_G=C3=BCr?= <gurkan.gur@innogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] physlock: add optional lock message
-Date: Fri, 24 Apr 2020 21:29:25 +0000
-Message-ID: <85963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] physlock: add optional lock message
+Date: Fri, 24 Apr 2020 21:29:26 +0000
+Message-ID: <85963.patch.e140dc9e4cab@nixpkgs.nixlore.dev>
+In-Reply-To: <85963@nixpkgs.nixlore.dev>
+References: <85963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85963/commits/e140dc9e4cab5c81f266e967d526a7984ec75850
 X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds an option to the physlock service to be able to show a lock message.
-
-Tested and working but this is my first modules/ section PR so please ping if I did something wrong.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85963
-base-commit: 0dfdfc263d183e584afb70a9fc03df8e01f5f561
+ nixos/modules/services/security/physlock.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
+index 61bcd84f2e64..8e2c182b61e1 100644
+--- a/nixos/modules/services/security/physlock.nix
++++ b/nixos/modules/services/security/physlock.nix
+@@ -52,6 +52,14 @@ in
+         '';
+       };
+ 
++      lockMessage = mkOption {
++        type = types.str;
++        default = "";
++        description = ''
++          Message to show on physlock login terminal.
++        '';
++      };
++
+       lockOn = {
+ 
+         suspend = mkOption {
+@@ -110,7 +118,7 @@ in
+                 ++ cfg.lockOn.extraTargets;
+         serviceConfig = {
+           Type = "forking";
+-          ExecStart = "${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}";
++          ExecStart = "${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}${optionalString (cfg.lockMessage != "") " -p \"${cfg.lockMessage}\""}";
+         };
+       };
+ 
