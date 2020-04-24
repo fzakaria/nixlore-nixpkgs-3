@@ -1,26 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosh: fix build with bash-completion 2.10
-Date: Fri, 24 Apr 2020 10:11:14 +0000
-Message-ID: <85919.rc414459190@nixpkgs.nixlore.dev>
-In-Reply-To: <85919.rc414443643@nixpkgs.nixlore.dev>
-References: <85919@nixpkgs.nixlore.dev> <85919.rc414443643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] reason-language-server: init at 1.7.8
+Date: Fri, 24 Apr 2020 10:20:14 +0000
+Message-ID: <85841.rc414464580@nixpkgs.nixlore.dev>
+In-Reply-To: <85841.rc413475331@nixpkgs.nixlore.dev>
+References: <85841@nixpkgs.nixlore.dev> <85841.rc413475331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85919#discussion_r414459190
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85841#discussion_r414464580
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-> @@ -25,6 +25,12 @@ stdenv.mkDerivation rec {
->        url = "https://github.com/mobile-shell/mosh/commit/e5f8a826ef9ff5da4cfce3bb8151f9526ec19db0.patch";
->        sha256 = "15518rb0r5w1zn4s6981bf1sz6ins6gpn2saizfzhmr13hw4gmhm";
->      })
-> +    # Fix build with bash-completion 2.10
-> +    # https://github.com/mobile-shell/mosh/pull/1095
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/mobile-shell/mosh/pull/1095.patch";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1354,6 +1354,11 @@ in
+>  
+>    bs-platform = callPackage ../development/compilers/bs-platform {};
+>  
+> +  reason-language-server = callPackage ../development/tools/reason-language-server {
+> +    ocamlPackages = ocaml-ng.ocamlPackages_4_08;
+> +    inherit (ocaml-ng.ocamlPackages_4_08) buildDunePackage;
+> +  };
+> +
 
-This url should be safe to use: https://github.com/mobile-shell/mosh/commit/ebad195db0e8763ebb7ef70aad906c826644abf6.patch
-It will also work if the PR is changed.
+I think there's an argument that `reason` shouldn't be a part of `ocamlPackages` to be made - seems like the use case of compiling `reason` against different sets of `ocamlPackages` is going to be a lot more common than overriding specific dependencies, and it is supposed to be its own whole ecosystem.
+
+> Does the user of reason-language-server care about the version of OCaml that is used to build it? (i.e., does RLS behave differently depending on the version of OCaml used to build it?) Programs that use native OCaml serialization often do (for instance: unison, Coq, merlin).
+
+I'm not sure of the answer to this question. Someone who has used reason more should weigh in.
