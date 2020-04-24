@@ -1,38 +1,43 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binutils: 2.31.1 -> 2.34
-Date: Fri, 24 Apr 2020 18:29:07 +0000
-Message-ID: <85951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coreutils: set ac_cv_func_lchmod=no
+Date: Fri, 24 Apr 2020 18:29:08 +0000
+Message-ID: <85951.patch.c5e3472e2072@nixpkgs.nixlore.dev>
+In-Reply-To: <85951@nixpkgs.nixlore.dev>
+References: <85951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85951/commits/c5e3472e2072ed0998571ce3961b8df65e2862cc
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was out of date and that #78204 was out of date.
+Bumping binutils to 2.32 broke coreutils for unknown reasons[1]. Upon
+further investigation we found that there was some issue with mknod
+inside a chroot[2][3], which setting ac_cv_func_lchmod to "no" _somehow_
+fixes.
 
-cc. @guibou who did the original PR
-cc. @flokli for review
-c.f. https://sourceware.org/pipermail/binutils/2020-April/110818.html for discussion on the coreutils test failures reported in #78204 in the binutils ML.
+We apply this fix and hope to never have to debug this again.
 
-Closes #78204
+Thanks to @flokli and @lnl7 who helped me chase after this and @pbogdan
+who found the fix in the fedora build.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1]: https://github.com/NixOS/nixpkgs/pull/85951
+[2]: https://github.com/NixOS/nixpkgs/pull/85951#issuecomment-619601978
+[3]: https://bugzilla.redhat.com/show_bug.cgi?id=1811038
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85951
-base-commit: 7280b5eef94ace2cdac0fb152505e888a48920df
+ pkgs/tools/misc/coreutils/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index 49edc002bec7..b39bef7cb2dc 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -79,6 +79,7 @@ stdenv.mkDerivation (rec {
+     ++ optional (singleBinary != false)
+       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
+     ++ optional withOpenssl "--with-openssl"
++    ++ optional stdenv.hostPlatform.isLinux "ac_cv_func_lchmod=no"
+     ++ optional stdenv.hostPlatform.isSunOS "ac_cv_func_inotify_init=no"
+     ++ optional withPrefix "--program-prefix=g"
+     ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform && stdenv.hostPlatform.libc == "glibc") [
