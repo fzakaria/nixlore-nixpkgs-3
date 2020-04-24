@@ -1,33 +1,39 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] easysnap: changing format for samba shadow_copy2 to work
-Date: Fri, 24 Apr 2020 13:33:43 +0000
-Message-ID: <85939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easysnap: changing format to allow samba shadow_copy2 to work with snapshots
+Date: Fri, 24 Apr 2020 13:33:44 +0000
+Message-ID: <85939.patch.aa2ecc8488a7@nixpkgs.nixlore.dev>
+In-Reply-To: <85939@nixpkgs.nixlore.dev>
+References: <85939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85939/commits/aa2ecc8488a786ec0f44c0dbd5bcf6b7dfccd9cc
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Samba's Shadow Copy2 allows to easily show the modifications of a file in Windows based on snapshots made. A format change of the easysnap snapshots was required to accomplish that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85939
-base-commit: 03399906ecd2e5db78fc4d2c72c70150ed21bd07
+ pkgs/tools/backup/easysnap/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
+index 9b5450ba7a3b..1c7dc451a69a 100644
+--- a/pkgs/tools/backup/easysnap/default.nix
++++ b/pkgs/tools/backup/easysnap/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "easysnap";
+-  version = "unstable-2020-04-04";
++  version = "unstable-2020-04-24";
+ 
+   src = fetchFromGitHub {
+     owner = "sjau";
+     repo = "easysnap";
+-    rev = "26f89c0c3cda01e2595ee19ae5fb8518da25b4ef";
+-    sha256 = "sha256:1k49k1m7y8s099wyiiz8411i77j1156ncirynmjfyvdhmhcyp5rw";
++    rev = "95cfd1fdda5bc8c111eee171289d29b9f66081cd";
++    sha256 = "1hchqqj0k54f1174fvb6c6r19lrfq0ldfasm05qh6mbfjm6x390v";
+   };
+ 
+   installPhase = ''
