@@ -1,33 +1,33 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome3.mutter328: backports from gnome-3-28
-Date: Fri, 24 Apr 2020 22:02:06 +0000
-Message-ID: <85966.patch.d0419f9c2562@nixpkgs.nixlore.dev>
-In-Reply-To: <85966@nixpkgs.nixlore.dev>
-References: <85966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome3.mutter334: 3.34.4 -> 3.34.5, backports
+Date: Fri, 24 Apr 2020 22:02:31 +0000
+Message-ID: <85967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85966/commits/d0419f9c25625a6c8a8916351077146c764b0e6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85967
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/mutter/3.28.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backports gnome-3-34 patches as well
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/3.28.nix b/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-index 85208163415b..9fcf23ef9bf2 100644
---- a/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/3.28.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = pname;
--    rev = "74e3126b77eb5f27c0ae3f53b0aff2d2eebc15af"; # patches of tip from gnome-3-28 branch
--    sha256 = "0gw1n1w3i040w5mv30kkg7g8a59ymjlc5yaklip0ngg8xv76g0zi";
-+    rev = "88e855bf0a5646fdd85a838bfb433451c42513d7"; # patches of tip from gnome-3-28 branch
-+    sha256 = "19k99qkjhk3r8rwa1v6wl0frm1wd95iasqmrb9sadyri0mkwxvg4";
-   };
- 
-   patches = [
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85967
+base-commit: 0dfdfc263d183e584afb70a9fc03df8e01f5f561
