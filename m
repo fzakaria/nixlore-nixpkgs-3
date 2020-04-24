@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zrythm: init at 0.8.252
-Date: Fri, 24 Apr 2020 08:34:23 +0000
-Message-ID: <85553.rc414396575@nixpkgs.nixlore.dev>
-In-Reply-To: <85553.patch.a2789a253697@nixpkgs.nixlore.dev>
-References: <85553@nixpkgs.nixlore.dev> <85553.patch.a2789a253697@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 08:34:32 +0000
+Message-ID: <85553.rc414396677@nixpkgs.nixlore.dev>
+In-Reply-To: <85553.rc414396575@nixpkgs.nixlore.dev>
+References: <85553@nixpkgs.nixlore.dev> <85553.rc414396575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85553#discussion_r414396575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85553#discussion_r414396677
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ audec gtk3 wrapGAppsHook meson ninja cmake pkgconfig python3Packages.sphinx help2man python3 libxml2 ];
 
-Could you make this into multiple lines as well?
+In new expressions, `pkg-config` should be used instead of the `pkgconfig` alias.
