@@ -1,33 +1,29 @@
-From: "worldofpeace" <worldofpeace@protonmail.ch>
+From: "falsifian" <falsifian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: don't set -vga std
-Date: Fri, 24 Apr 2020 21:08:31 +0000
-Message-ID: <85961.patch.d17485c03bc1@nixpkgs.nixlore.dev>
-In-Reply-To: <85961@nixpkgs.nixlore.dev>
-References: <85961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remarkable-toolchain: init at 1.8-23.9.2019
+Date: Fri, 24 Apr 2020 21:09:02 +0000
+Message-ID: <85897.rc414864459@nixpkgs.nixlore.dev>
+In-Reply-To: <85897.rc414545063@nixpkgs.nixlore.dev>
+References: <85897@nixpkgs.nixlore.dev> <85897.rc414545063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85961/commits/d17485c03bc1c284fcefb1524d470c45a7c24cdc
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85897#discussion_r414864459
+X-GitHub-Login: falsifian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been default since QEMU 2.2, it also prevents using a different
--vga
----
- nixos/modules/virtualisation/qemu-vm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix b/pkgs/development/tools/misc/remarkable/remarkable-toolchain/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    patchShebangs install-toolchain.sh
+> +    sed -i -e '3,9d' install-toolchain.sh # breaks PATH
+> +    sed -i 's|PYTHON=.*$|PYTHON=${python3}/bin/python|' install-toolchain.sh
+> +    ./install-toolchain.sh -D -y -d $out
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 31d332e9f07a..85b75ba6804b 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -499,7 +499,7 @@ in
-     # FIXME: Consolidate this one day.
-     virtualisation.qemu.options = mkMerge [
-       (mkIf (pkgs.stdenv.isi686 || pkgs.stdenv.isx86_64) [
--        "-vga std" "-usb" "-device usb-tablet,bus=usb-bus.0"
-+        "-usb" "-device usb-tablet,bus=usb-bus.0"
-       ])
-       (mkIf (pkgs.stdenv.isAarch32 || pkgs.stdenv.isAarch64) [
-         "-device virtio-gpu-pci" "-device usb-ehci,id=usb0" "-device usb-kbd" "-device usb-tablet"
+Oh, I saw `dontBuild = true` but thought maybe that was a hack because everything's actually getting done in `installPhase` (wasn't sure what the `install.sh` script actually does).
+
+Okay, please just confirm you're satisfied with it and I'm happy to click the merge button.
