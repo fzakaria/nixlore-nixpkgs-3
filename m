@@ -1,34 +1,2636 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <meurerbernardo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
-Date: Fri, 24 Apr 2020 18:45:41 +0000
-Message-ID: <85953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: 8.31 -> 8.32
+Date: Fri, 24 Apr 2020 18:45:42 +0000
+Message-ID: <85953.patch.5dcc50488a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <85953@nixpkgs.nixlore.dev>
+References: <85953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953/commits/5dcc50488a6a480c72ef9d6947ff04d39ec9b6f7
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While working on #85951 I noticed this was out-of-date.
-
-cc. @FRidh for inclusion in staging.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85953
-base-commit: 7679b8edae18c8bf98b95ce2ca7d6413369f143a
+ ...id-false-positive-in-date-debug-test.patch |   52 -
+ .../coreutils/coreutils-8.23-4.cygwin.patch   | 1259 -----------------
+ .../coreutils-8.31-android-cross.patch        |   51 -
+ .../coreutils/coreutils-8.31-musl-cross.patch | 1153 ---------------
+ pkgs/tools/misc/coreutils/default.nix         |   29 +-
+ 5 files changed, 11 insertions(+), 2533 deletions(-)
+ delete mode 100644 pkgs/tools/misc/coreutils/avoid-false-positive-in-date-debug-test.patch
+ delete mode 100644 pkgs/tools/misc/coreutils/coreutils-8.23-4.cygwin.patch
+ delete mode 100644 pkgs/tools/misc/coreutils/coreutils-8.31-android-cross.patch
+ delete mode 100644 pkgs/tools/misc/coreutils/coreutils-8.31-musl-cross.patch
+
+diff --git a/pkgs/tools/misc/coreutils/avoid-false-positive-in-date-debug-test.patch b/pkgs/tools/misc/coreutils/avoid-false-positive-in-date-debug-test.patch
+deleted file mode 100644
+index ae1a02d4d202..000000000000
+--- a/pkgs/tools/misc/coreutils/avoid-false-positive-in-date-debug-test.patch
++++ /dev/null
+@@ -1,52 +0,0 @@
+-From 0251229bfd9617e8a35cf9dd7d338d63fff74a0c Mon Sep 17 00:00:00 2001
+-From: Assaf Gordon <assafgordon@gmail.com>
+-Date: Mon, 13 May 2019 16:37:40 -0600
+-Subject: [PATCH] tests: avoid false-positive in date-debug test
+-MIME-Version: 1.0
+-Content-Type: text/plain; charset=UTF-8
+-Content-Transfer-Encoding: 8bit
+-
+-When debugging an invalid date due to DST switching, the intermediate
+-'normalized time' should not be checked - its value can differ between
+-systems (e.g. glibc vs musl).
+-
+-Reported by Niklas Hambüchen in
+-https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
+-Analyzed by Rich Felker in
+-https://lists.gnu.org/r/coreutils/2019-05/msg00039.html
+-
+-* tests/misc/date-debug.sh: Replace the exact normalized time
+-with 'XX:XX:XX' so different values would not trigger test failure.
+----
+- tests/misc/date-debug.sh | 11 +++++++++--
+- 1 file changed, 9 insertions(+), 2 deletions(-)
+-
+-diff --git a/tests/misc/date-debug.sh b/tests/misc/date-debug.sh
+-index aa47f1abb..2ce6f4ce8 100755
+---- a/tests/misc/date-debug.sh
+-+++ b/tests/misc/date-debug.sh
+-@@ -71,7 +71,7 @@ date: input timezone: TZ="America/Edmonton" in date string
+- date: using specified time as starting value: '02:30:00'
+- date: error: invalid date/time value:
+- date:     user provided time: '(Y-M-D) 2006-04-02 02:30:00'
+--date:        normalized time: '(Y-M-D) 2006-04-02 03:30:00'
+-+date:        normalized time: '(Y-M-D) 2006-04-02 XX:XX:XX'
+- date:                                             --
+- date:      possible reasons:
+- date:        non-existing due to daylight-saving time;
+-@@ -81,7 +81,14 @@ date: invalid date 'TZ="America/Edmonton" 2006-04-02 02:30:00'
+- EOF
+- 
+- # date should return 1 (error) for invalid date
+--returns_ 1 date --debug -d "$in2" >out2 2>&1 || fail=1
+-+returns_ 1 date --debug -d "$in2" >out2-t 2>&1 || fail=1
+-+
+-+# The output line of "normalized time" can differ between systems
+-+# (e.g. glibc vs musl) and should not be checked.
+-+# See: https://lists.gnu.org/archive/html/coreutils/2019-05/msg00039.html
+-+sed '/normalized time:/s/ [0-9][0-9]:[0-9][0-9]:[0-9][0-9]/ XX:XX:XX/' \
+-+    out2-t > out2 || framework_failure_
+-+
+- compare exp2 out2 || fail=1
+- 
+- ##
+diff --git a/pkgs/tools/misc/coreutils/coreutils-8.23-4.cygwin.patch b/pkgs/tools/misc/coreutils/coreutils-8.23-4.cygwin.patch
+deleted file mode 100644
+index 2f69347ffabd..000000000000
+--- a/pkgs/tools/misc/coreutils/coreutils-8.23-4.cygwin.patch
++++ /dev/null
+@@ -1,1259 +0,0 @@
+---- coreutils-8.23/ChangeLog	2014-07-18 15:22:24.000000000 -0700
+-+++ coreutils-8.23/ChangeLog	2014-10-13 08:56:50.775188900 -0700
+-@@ -1,3 +1,220 @@
+-+2014-10-13  U-WIN-RSJ0SJPBR3E\Administrator  <Administrator@WIN-KQ1OCEBI2E8>
+-+
+-+	Cygwin release 8.23-4
+-+	* copy.c (copy_internal): Fix typo that broke recursive copy
+-+	when dealing with directories.
+-+
+-+2014-09-24  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.23-3
+-+	* lib/cygwin.c (cygwin_spelling): Skip .exe magic if .exe is
+-+	already present.  Also honor .exe magic on symlinks.
+-+	* lib/same.c (same_name): Treat files as same if only difference
+-+	is .exe magic.
+-+	* copy.c (copy): Move symlink special casing here.
+-+	* install.c (strip): Update caller.
+-+	* ls.c (gobble_file): Likewise.
+-+	* stat.c (do_statfs, do_stat): Likewise.
+-+
+-+2014-08-12  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.23-2.
+-+	Drop hostname.
+-+
+-+2014-08-01  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.23-1.
+-+	* configure.ac: Disable stdbuf.
+-+	* lib/local.mk: Upstream switched to flat make, impacting how
+-+	we build local cygwin.c code.
+-+	* lib/canonicalize.c: Accepted upstream.
+-+	* lib/file-has-acl.c: Likewise.
+-+	* realpath.c: Likewise.
+-+	* su.c: Upstream dropped su.
+-+	* Makefile.am: Drop su changes.
+-+	* chroot.c: Adapt to new upstream code.
+-+
+-+2012-02-04  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.15-1.
+-+	* lib/fts.c: Early gnulib fix is now upstream.
+-+	* lib/canonicalize.c: Backport gnulib fix for /// -> /.
+-+	* realpath.c: Backport gnulib fix for --relative-to.
+-+
+-+2011-10-27  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.14-1.
+-+	* lib/ftc.c: Backport gnulib fix to make rm close before rmdir.
+-+	* lib/cygwin.c (cygwin_spelling): Fix logic when 'f' and 'f.exe'
+-+	exist but are different files.
+-+	* stat.c: Fix --append-exe.
+-+
+-+2011-02-04  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.10-1.
+-+
+-+2010-12-24  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.8-1.
+-+	* lib/mountlist.c (ME_REMOTE): Restore previous cygwin hack to
+-+	determine remote drives, lost since 6.11-1.
+-+
+-+2010-04-29  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.5-1.
+-+
+-+2010-03-11  Eric Blake  <eblake@redhat.com>
+-+
+-+	Cygwin release 8.4-1.
+-+	* lib/xfreopen.c (xfreopen): Consolidate workaround for broken
+-+	freopen usage into one place.
+-+	* copy.c (copy): Reinstate .exe magic handling when copying
+-+	files with implicit .exe.
+-+
+-+2008-12-13  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 7.0-1.
+-+
+-+2008-06-02  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.12-1.
+-+
+-+2008-05-12  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.11-1, requires cygwin 1.7.0.
+-+	* lib/cygwin.h (CYGWIN_APPEND_EXE): Accomodate new PATH_MAX.
+-+	* lib/cygwin.c (cygwin_spelling): Accomodate new trailing
+-+	`.' semantics.
+-+	* lib/same.c (same_name): Accomodate new PATH_MAX.
+-+
+-+2008-01-24  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.10-1.
+-+	* lib/hash-triple.c (triple_hash): Hash case-insensitively.
+-+	* lib/hash-pjw.h (hash_pjw_case): New interface.
+-+	* lib/hash-pjw.c (hash_pjw_case): New function.
+-+	* chcon.c (main): Support my root_dev_ino tweaks.
+-+
+-+2007-08-21  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.9-5.
+-+	* same.c (same_name): Detect same file differing only by case.
+-+	* copy.c (same_file_ok): Add parameter to detect when case
+-+	change is being attempted.
+-+	(triple_hash): Hash names case-insensitively.
+-+	(copy_internal): Accommodate case-change attempts.
+-+	* mv.c (do_move): Allow 'mv foo/ Foo/' as shorthand for
+-+	'mv -T foo/ Foo/'.
+-+
+-+2007-07-23  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.9-4.
+-+	* dd.c (main): Fix typo in earlier cygwin patch.
+-+
+-+2007-05-29  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.9-3.
+-+	* cksum.c (main): Don't lose append mode.
+-+	* md5sum.c (main): Likewise.
+-+	* cat.c (main): Likewise.
+-+	* head.c (main): Likewise.
+-+	* tac.c (main): Likewise.
+-+	* tail.c (main): Likewise.
+-+	* tee.c (main): Likewise.
+-+	* tr.c (main): Likewise.
+-+
+-+2006-11-24  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 6.6-2.
+-+	* lib/cygwin.c (cygwin_spelling): Work even with old-style
+-+	symlinks, which lacked .lnk suffix.
+-+
+-+2006-04-14  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 5.94-5. Experimental only, depends on cygwin
+-+	snapshot 20060329 or later.
+-+	* dd.c (main): Default to binary mode.
+-+	* system.h (rpl_freopen): Remove this hack, now that cygwin
+-+	freopen(NULL) works.
+-+	* lib/quotearg.c (quote_eight_bit): New variable, so I can...
+-+	(quotearg_buffer_restyled): treat 8-bit	characters as printable
+-+	when outputting to a terminal.
+-+	* lib/quote.c (quote_n): Use it.
+-+
+-+2006-02-28  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 5.94-4. Experimental only, depends on cygwin
+-+	snapshot 20060227 or later.
+-+	* lib/root-dev-ino.h (struct root_dev_ino): New struct.
+-+	(ROOT_DEV_INO_CHECK, ROOT_DEV_INO_WARN): Also track //.
+-+	* lib/root-dev-ino.c (get_root_dev_ino): Also track //.
+-+	* chmod.c (root_dev_ino): Use new type.
+-+	(main): Ditto.
+-+	* chown-core.h (struct Chown_option): Ditto.
+-+	* chown.c (main): Ditto.
+-+	* remove.h (struct rm_options): Ditto.
+-+	* rm.c (main): Ditto.
+-+	* pwd.c (robust_getcwd): Ditto.  Also fix bug when in / or //.
+-+
+-+2006-01-24  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 5.93-3, depends on cygwin-1.5.19-1 or later.
+-+	* cksum.c (main): Always output binary files.
+-+	* md5sum.c (main): Likewise.
+-+	* su.c (correct_password): On NT machines, attempt
+-+	passwordless login first, and give better error message if
+-+	password check fails.  I still don't know how to distinguish
+-+	between insufficient privileges vs. incorrect password.
+-+	* dircolors.c (main): Silence warning from tcsh 6.14.00.
+-+
+-+2005-10-15  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 5.90-3, depends on snapshot 20051003 or later (will
+-+	become cygwin 1.5.19).
+-+	* doc/coreutils.texi (ls invocation, stat invocation): Document
+-+	--append-exe.
+-+	* ls.c (usage): Ditto.
+-+	(gobble_file): Append .exe as needed when requested.
+-+	* stat.c (usage): Document --append-exe.
+-+	(do_stat, do_statfs): Append .exe as needed when requested.
+-+
+-+2005-10-08  Eric Blake  <ebb9@byu.net>
+-+
+-+	Cygwin release 5.90-2, depends on snapshot 20051003 or later (will
+-+	become cygwin 1.5.19).
+-+	* lib/mkdir-p.c (make_dir_parents): Fix bug in last patch.
+-+	* lib/cygwin.h (CYGWIN_APPEND_EXE): Factor into common macro.
+-+	* copy.c (copy): Use new macro.
+-+	* install.c (strip): Ditto.
+-+	* ln.c (do_link): Ditto.
+-+
+-+2005-07-13  Eric Blake  <ebb9@byu.net>
+-+
+-+	* doc/coreutils.texi (ln invocation): Document --disable-exe-magic.
+-+	* ln.c (usage): Likewise.
+-+	(do_link): Skip .exe magic when requested.
+-+
+-+2005-07-12  Eric Blake  <ebb9@byu.net>
+-+
+-+	* lib/cygwin.c (cygwin_spelling): Don't append .exe to directories.
+-+	Make sure .exe exists before returning 1, because otherwise
+-+	virtual directories such as /cygdrive have problems.
+-+
+-+2005-07-07  Eric Blake  <ebb9@byu.net>
+-+
+-+	* lib/cygwin.h: New file, defining cygwin_spelling.
+-+	* lib/cygwin.c: New file.
+-+	* lib/Makefile.am: Compile it.
+-+	* copy.c (copy_internal, copy): Use new cygwin_spelling() to
+-+	undo .exe magic.
+-+	* link.c (do_link): Likewise.
+-+	* install.c (strip): Likewise.
+-+
+-+2005-01-03  Corinna Vinschen  <corinna@vinschen.de>
+-+
+-+	* install.c (strip): Check for .exe here since strip doesn't.
+-+
+-+
+- 2014-07-18  Pádraig Brady  <P@draigBrady.com>
+- 
+- 	version 8.23
+---- coreutils-8.23/configure.ac	2014-07-17 18:40:57.000000000 -0700
+-+++ coreutils-8.23/configure.ac	2014-10-13 08:30:37.165262300 -0700
+-@@ -473,7 +473,7 @@ AC_COMPILE_IFELSE(
+-   [stdbuf_supported=yes],
+-   [stdbuf_supported=no])
+- AC_MSG_RESULT([$stdbuf_supported])
+--if test "$stdbuf_supported" = "yes"; then
+-+if test "$stdbuf_supported" = "yes" && test -z "$EXEEXT"; then
+-   gl_ADD_PROG([optional_bin_progs], [stdbuf])
+- fi
+- 
+---- coreutils-8.23/doc/coreutils.texi	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/doc/coreutils.texi	2014-10-13 08:30:37.180881200 -0700
+-@@ -7838,6 +7838,14 @@ These options change how file names them
+- 
+- @table @samp
+- 
+-+@item --append-exe
+-+@opindex --append-exe
+-+@cindex appending exe on cygwin
+-+Cygwin only: Cygwin normally performs @samp{.exe} magic, where a
+-+command line argument typed without an .exe extension transparently
+-+refers to the existing file with an extension.  Specifying this option
+-+will make the .exe show if cygwin magic was involved.
+-+
+- @item -b
+- @itemx --escape
+- @itemx --quoting-style=escape
+-@@ -11799,6 +11807,14 @@ With this option, @command{stat} acts on
+- by each symbolic link argument.
+- Without it, @command{stat} acts on any symbolic link argument directly.
+- 
+-+@item --append-exe
+-+@opindex --append-exe
+-+@cindex appending exe on cygwin
+-+Cygwin only: Cygwin normally performs .exe magic, where a command line
+-+argument typed without an .exe extension transparently refers to the
+-+existing file with an extension.  Specifying this option will make
+-+the .exe show if cygwin magic was involved.
+-+
+- @item -f
+- @itemx --file-system
+- @opindex -f
+---- coreutils-8.23/lib/cygwin.c	1969-12-31 16:00:00.000000000 -0800
+-+++ coreutils-8.23/lib/cygwin.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -0,0 +1,67 @@
+-+/* cygwin.c - helper functions unique to Cygwin
+-+
+-+   Copyright (C) 2005, 2006, 2008, 2011 Free Software Foundation, Inc.
+-+
+-+   This program is free software; you can redistribute it and/or modify
+-+   it under the terms of the GNU General Public License as published by
+-+   the Free Software Foundation; either version 3, or (at your option)
+-+   any later version.
+-+
+-+   This program is distributed in the hope that it will be useful,
+-+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+-+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-+   GNU General Public License for more details.
+-+
+-+   You should have received a copy of the GNU General Public License
+-+   along with this program; if not, write to the Free Software Foundation,
+-+   Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+-+
+-+   Written by Eric Blake.  */
+-+
+-+#include <config.h>
+-+
+-+#include "cygwin.h"
+-+
+-+#include <errno.h>
+-+#include <limits.h>
+-+#include <string.h>
+-+#include <unistd.h>
+-+
+-+/* Return -1 if PATH is not found, 0 if PATH will not have .exe
+-+   appended (it is possible that a PATH that does not exist still
+-+   returns 0 instead of -1, or fails for a PATH that exists but cannot
+-+   be stat'ed), and positive if PATH has ".exe" automatically appended
+-+   by cygwin (1 if PATH is a symlink, 2 otherwise).  Won't change errno.  */
+-+
+-+int
+-+cygwin_spelling (char const *path)
+-+{
+-+  int saved_errno = errno;
+-+  int result = 0; /* Start with assumption that PATH is okay.  */
+-+  int len;
+-+  struct stat st1;
+-+  struct stat st2;
+-+  char *path_exe;
+-+
+-+  if (! path || ! *path || len > PATH_MAX)
+-+    /* PATH will cause EINVAL or ENAMETOOLONG, treat it as non-existing.  */
+-+    return -1;
+-+  len = strlen (path);
+-+  if (path[len - 1] == '/'
+-+      || (len > 4 && !strcasecmp (&path[len - 4], ".exe")))
+-+    /* Don't change spelling if there is a trailing `/' or '.exe'.  */
+-+    return 0;
+-+  if (lstat (path, &st1) < 0 || S_ISDIR(st1.st_mode))
+-+    {
+-+      errno = saved_errno;
+-+      return -1;
+-+    }
+-+  path_exe = malloca (len + 5); /* adding ".exe" and NUL.  */
+-+  strcat (stpcpy (path_exe, path), ".exe");
+-+  if (lstat (path_exe, &st2) == 0 && st1.st_ino == st2.st_ino)
+-+    result = 1 + !S_ISLNK(st1.st_mode);
+-+  freea (path_exe);
+-+
+-+  errno = saved_errno;
+-+  return result;
+-+}
+---- coreutils-8.23/lib/cygwin.h	1969-12-31 16:00:00.000000000 -0800
+-+++ coreutils-8.23/lib/cygwin.h	2014-10-13 08:30:37.180881200 -0700
+-@@ -0,0 +1,38 @@
+-+/* cygwin.h - helper functions unique to Cygwin
+-+
+-+   Copyright (C) 2005, 2006, 2008, 2010, 2011 Free Software Foundation, Inc.
+-+
+-+   This program is free software; you can redistribute it and/or modify
+-+   it under the terms of the GNU General Public License as published by
+-+   the Free Software Foundation; either version 3, or (at your option)
+-+   any later version.
+-+
+-+   This program is distributed in the hope that it will be useful,
+-+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+-+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-+   GNU General Public License for more details.
+-+
+-+   You should have received a copy of the GNU General Public License
+-+   along with this program; if not, write to the Free Software Foundation,
+-+   Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
+-+
+-+   Written by Eric Blake.  */
+-+
+-+#ifndef CYGWIN_H
+-+# define CYGWIN_H 1
+-+
+-+#include "malloca.h"
+-+
+-+int cygwin_spelling (char const *);
+-+
+-+/* Append ".exe" to char *__NAME_ORIG, where __NAME is either NULL or
+-+   between __NAME_ORIG and the nul terminator.  Both params will be
+-+   evaluated more than once and assigned the new value.  The user must
+-+   later call freea(__NAME).  */
+-+#define CYGWIN_APPEND_EXE(__name, __name_orig)                          \
+-+  __name_orig = __name =                                                \
+-+    strcat (strcpy (malloca (strchr (__name ? __name : __name_orig, '\0') \
+-+                             - (__name_orig) + 5),                      \
+-+                    __name_orig), ".exe")
+-+
+-+#endif /* CYGWIN_H */
+---- coreutils-8.23/lib/hash-pjw.c	2014-05-29 05:05:50.000000000 -0700
+-+++ coreutils-8.23/lib/hash-pjw.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -19,6 +19,7 @@
+- 
+- #include "hash-pjw.h"
+- 
+-+#include <ctype.h>
+- #include <limits.h>
+- 
+- #define SIZE_BITS (sizeof (size_t) * CHAR_BIT)
+-@@ -38,3 +39,16 @@ hash_pjw (const void *x, size_t tablesiz
+- 
+-   return h % tablesize;
+- }
+-+
+-+/* Likewise, but case-insensitive.  */
+-+size_t
+-+hash_pjw_case (const void *x, size_t tablesize)
+-+{
+-+  const unsigned char *s;
+-+  size_t h = 0;
+-+
+-+  for (s = x; *s; s++)
+-+    h = tolower (*s) + ((h << 9) | (h >> (SIZE_BITS - 9)));
+-+
+-+  return h % tablesize;
+-+}
+---- coreutils-8.23/lib/hash-pjw.h	2014-05-29 05:05:50.000000000 -0700
+-+++ coreutils-8.23/lib/hash-pjw.h	2014-10-13 08:30:37.180881200 -0700
+-@@ -21,3 +21,4 @@
+-    The result is platform dependent: it depends on the size of the 'size_t'
+-    type and on the signedness of the 'char' type.  */
+- extern size_t hash_pjw (void const *x, size_t tablesize) _GL_ATTRIBUTE_PURE;
+-+extern size_t hash_pjw_case (void const *x, size_t tablesize) _GL_ATTRIBUTE_PURE;
+---- coreutils-8.23/lib/hash-triple.c	2014-05-29 05:05:50.000000000 -0700
+-+++ coreutils-8.23/lib/hash-triple.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -34,7 +34,13 @@ size_t
+- triple_hash (void const *x, size_t table_size)
+- {
+-   struct F_triple const *p = x;
+-+#if !__CYGWIN__
+-   size_t tmp = hash_pjw (p->name, table_size);
+-+#else // cygwin
+-+  /* Hash case-insensitively, to force collisions on names that differ by
+-+     case; copy.c can then account for case-insensitive renames. */
+-+  size_t tmp = hash_pjw_case (p->name, table_size);
+-+#endif
+- 
+-   /* Ignoring the device number here should be fine.  */
+-   return (tmp ^ p->st_ino) % table_size;
+---- coreutils-8.23/lib/local.mk	2013-12-04 06:48:30.000000000 -0800
+-+++ coreutils-8.23/lib/local.mk	2014-10-13 08:30:37.180881200 -0700
+-@@ -3,3 +3,6 @@ include lib/gnulib.mk
+- # Allow "make distdir" to succeed before "make all" has run.
+- dist-hook: $(noinst_LIBRARIES)
+- .PHONY: dist-hook
+-+
+-+# Hook in cygwin helper
+-+lib_libcoreutils_a_SOURCES += lib/cygwin.c lib/cygwin.h
+---- coreutils-8.23/lib/root-dev-ino.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/lib/root-dev-ino.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -25,13 +25,17 @@
+- /* Call lstat to get the device and inode numbers for '/'.
+-    Upon failure, return NULL.  Otherwise, set the members of
+-    *ROOT_D_I accordingly and return ROOT_D_I.  */
+--struct dev_ino *
+--get_root_dev_ino (struct dev_ino *root_d_i)
+-+struct root_dev_ino *
+-+get_root_dev_ino (struct root_dev_ino *root_d_i)
+- {
+-   struct stat statbuf;
+-   if (lstat ("/", &statbuf))
+-     return NULL;
+--  root_d_i->st_ino = statbuf.st_ino;
+--  root_d_i->st_dev = statbuf.st_dev;
+-+  root_d_i->single_slash.st_ino = statbuf.st_ino;
+-+  root_d_i->single_slash.st_dev = statbuf.st_dev;
+-+  if (lstat ("//", &statbuf))
+-+    return NULL;
+-+  root_d_i->double_slash.st_ino = statbuf.st_ino;
+-+  root_d_i->double_slash.st_dev = statbuf.st_dev;
+-   return root_d_i;
+- }
+---- coreutils-8.23/lib/root-dev-ino.h	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/lib/root-dev-ino.h	2014-10-13 08:30:37.180881200 -0700
+-@@ -21,19 +21,26 @@
+- # include "dev-ino.h"
+- # include "same-inode.h"
+- 
+--struct dev_ino *
+--get_root_dev_ino (struct dev_ino *root_d_i);
+-+struct root_dev_ino
+-+{
+-+  struct dev_ino single_slash;
+-+  struct dev_ino double_slash;
+-+};
+-+
+-+struct root_dev_ino *
+-+get_root_dev_ino (struct root_dev_ino *root_d_i);
+- 
+- /* These macros are common to the programs that support the
+-    --preserve-root and --no-preserve-root options.  */
+- 
+- # define ROOT_DEV_INO_CHECK(Root_dev_ino, Dir_statbuf) \
+--    (Root_dev_ino && SAME_INODE (*Dir_statbuf, *Root_dev_ino))
+-+  (Root_dev_ino && (SAME_INODE (*Dir_statbuf, (Root_dev_ino)->single_slash) \
+-+                    || SAME_INODE (*Dir_statbuf, (Root_dev_ino)->double_slash)))
+- 
+- # define ROOT_DEV_INO_WARN(Dirname)					\
+-   do									\
+-     {									\
+--      if (STREQ (Dirname, "/"))						\
+-+      if (STREQ (Dirname, "/") || STREQ (Dirname, "//"))                \
+-         error (0, 0, _("it is dangerous to operate recursively on %s"),	\
+-                quote (Dirname));					\
+-       else								\
+---- coreutils-8.23/lib/same.c	2014-05-29 05:05:50.000000000 -0700
+-+++ coreutils-8.23/lib/same.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -40,6 +40,13 @@
+- #include "error.h"
+- #include "same-inode.h"
+- 
+-+#if __CYGWIN__
+-+# include <sys/cygwin.h>
+-+# include "cygwin.h"
+-+# include "malloca.h"
+-+# include "memcasecmp.h"
+-+#endif
+-+
+- #ifndef MIN
+- # define MIN(a, b) ((a) < (b) ? (a) : (b))
+- #endif
+-@@ -59,6 +66,45 @@ same_name (const char *source, const cha
+-     (source_baselen == dest_baselen
+-      && memcmp (source_basename, dest_basename, dest_baselen) == 0);
+-   bool compare_dirs = identical_basenames;
+-+#if __CYGWIN__
+-+  /* If two names differ case-insensitively by only an '.exe' suffix,
+-+     do some sleuthing to see if .exe magic matters on the shorter
+-+     name.  Swapping the longer name to dest avoids duplication.  */
+-+  if (source_baselen == dest_baselen + 4)
+-+    {
+-+      char const *tmp_basename = source_basename;
+-+      size_t tmp_baselen = source_baselen;
+-+      source_basename = dest_basename;
+-+      source_baselen = dest_baselen;
+-+      dest_basename = tmp_basename;
+-+      dest_baselen = tmp_baselen;
+-+    }
+-+  if (source_baselen + 4 == dest_baselen
+-+      && !memcasecmp (dest_basename - 4, ".exe", 4)
+-+      && !memcasecmp (source_basename, dest_basename, source_baselen)
+-+      && 0 < cygwin_spelling(source))
+-+    dest_baselen -= 4;
+-+  /* Some, but not all, files are case-insensitive (depending on mount
+-+     options, CYGWIN=case settings, and virtual file systems).  Do
+-+     some sleuthing to decide whether case-insensitivity matters.  */
+-+  if (! compare_dirs && source_baselen == dest_baselen)
+-+    {
+-+      ssize_t wsrclen = cygwin_conv_path (CCP_POSIX_TO_WIN_W,
+-+                                          source, NULL, 0);
+-+      ssize_t wdstlen = cygwin_conv_path (CCP_POSIX_TO_WIN_W,
+-+                                          dest, NULL, 0);
+-+      char *wsrc = malloca (wsrclen);
+-+      char *wdst = malloca (wdstlen);
+-+      if (cygwin_conv_path (CCP_POSIX_TO_WIN_W, source, wsrc, wsrclen))
+-+        error (EXIT_FAILURE, errno, "unable to convert path name %s", source);
+-+      if (cygwin_conv_path (CCP_POSIX_TO_WIN_W, dest, wdst, wdstlen))
+-+        error (EXIT_FAILURE, errno, "unable to convert path name %s", dest);
+-+      if (wsrclen == wdstlen && memcasecmp (wsrc, wdst, wsrclen) == 0)
+-+        compare_dirs = true;
+-+      freea (wsrc);
+-+      freea (wdst);
+-+    }
+-+#endif /* __CYGWIN__ */
+-   bool same = false;
+- 
+- #if ! _POSIX_NO_TRUNC && HAVE_PATHCONF && defined _PC_NAME_MAX
+---- coreutils-8.23/lib/xfreopen.c	2014-05-29 05:05:50.000000000 -0700
+-+++ coreutils-8.23/lib/xfreopen.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -18,6 +18,7 @@
+- #include "xfreopen.h"
+- 
+- #include <errno.h>
+-+#include <fcntl.h>
+- #include "error.h"
+- #include "exitfail.h"
+- #include "quote.h"
+-@@ -26,9 +27,17 @@
+- #include "gettext.h"
+- #define _(msgid) gettext (msgid)
+- 
+-+#define STREQ(s1, s2) (strcmp (s1, s2) == 0)
+-+
+- void
+- xfreopen (char const *filename, char const *mode, FILE *fp)
+- {
+-+  if (!filename && STREQ (mode, "wb"))
+-+    {
+-+      int flag = fcntl (fileno (fp), F_GETFL);
+-+      if (0 <= flag && (flag & O_APPEND))
+-+        mode = "ab";
+-+    }
+-   if (!freopen (filename, mode, fp))
+-     {
+-       char const *f = (filename ? filename
+---- coreutils-8.23/chcon.c	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/src/chcon.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -48,7 +48,7 @@ static bool verbose;
+- 
+- /* Pointer to the device and inode numbers of '/', when --recursive.
+-    Otherwise NULL.  */
+--static struct dev_ino *root_dev_ino;
+-+static struct root_dev_ino *root_dev_ino;
+- 
+- /* The name of the context file is being given. */
+- static char const *specified_context;
+-@@ -569,7 +569,7 @@ main (int argc, char **argv)
+- 
+-   if (recurse && preserve_root)
+-     {
+--      static struct dev_ino dev_ino_buf;
+-+      static struct root_dev_ino dev_ino_buf;
+-       root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-       if (root_dev_ino == NULL)
+-         error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+---- coreutils-8.23/chgrp.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/chgrp.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -299,7 +299,7 @@ main (int argc, char **argv)
+- 
+-   if (chopt.recurse && preserve_root)
+-     {
+--      static struct dev_ino dev_ino_buf;
+-+      static struct root_dev_ino dev_ino_buf;
+-       chopt.root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-       if (chopt.root_dev_ino == NULL)
+-         error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+---- coreutils-8.23/chmod.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/chmod.c	2014-10-13 08:30:37.180881200 -0700
+-@@ -81,7 +81,7 @@ static enum Verbosity verbosity = V_off;
+- 
+- /* Pointer to the device and inode numbers of '/', when --recursive.
+-    Otherwise NULL.  */
+--static struct dev_ino *root_dev_ino;
+-+static struct root_dev_ino *root_dev_ino;
+- 
+- /* For long options that have no equivalent short option, use a
+-    non-character as a pseudo short option, starting with CHAR_MAX + 1.  */
+-@@ -552,7 +552,7 @@ main (int argc, char **argv)
+- 
+-   if (recurse && preserve_root)
+-     {
+--      static struct dev_ino dev_ino_buf;
+-+      static struct root_dev_ino dev_ino_buf;
+-       root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-       if (root_dev_ino == NULL)
+-         error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+---- coreutils-8.23/chown-core.h	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/chown-core.h	2014-10-13 08:30:37.196451900 -0700
+-@@ -50,7 +50,7 @@ struct Chown_option
+- 
+-   /* Pointer to the device and inode numbers of '/', when --recursive.
+-      Need not be freed.  Otherwise NULL.  */
+--  struct dev_ino *root_dev_ino;
+-+  struct root_dev_ino *root_dev_ino;
+- 
+-   /* This corresponds to the --dereference (opposite of -h) option.  */
+-   bool affect_symlink_referent;
+---- coreutils-8.23/chown.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/chown.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -312,7 +312,7 @@ main (int argc, char **argv)
+- 
+-   if (chopt.recurse && preserve_root)
+-     {
+--      static struct dev_ino dev_ino_buf;
+-+      static struct root_dev_ino dev_ino_buf;
+-       chopt.root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-       if (chopt.root_dev_ino == NULL)
+-         error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+---- coreutils-8.23/chroot.c	2014-07-13 16:59:20.000000000 -0700
+-+++ coreutils-8.23/src/chroot.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -163,7 +163,7 @@ parse_additional_groups (char const *gro
+- static bool
+- is_root (const char* dir)
+- {
+--  struct dev_ino root_ino;
+-+  struct root_dev_ino root_ino;
+-   if (! get_root_dev_ino (&root_ino))
+-     error (EXIT_CANCELED, errno, _("failed to get attributes of %s"),
+-            quote ("/"));
+-@@ -173,7 +173,7 @@ is_root (const char* dir)
+-     error (EXIT_CANCELED, errno, _("failed to get attributes of %s"),
+-            quote (dir));
+- 
+--  return SAME_INODE (root_ino, arg_st);
+-+  return ROOT_DEV_INO_CHECK (&root_ino, &arg_st);
+- }
+- 
+- void
+---- coreutils-8.23/cksum.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/cksum.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -301,6 +301,9 @@ main (int argc, char **argv)
+- 
+-   have_read_stdin = false;
+- 
+-+  if (O_BINARY)
+-+    xfreopen (NULL, "wb", stdout);
+-+
+-   if (optind == argc)
+-     ok = cksum ("-", false);
+-   else
+---- coreutils-8.23/copy.c	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/src/copy.c	2014-10-13 08:49:30.450181800 -0700
+-@@ -70,6 +70,10 @@
+- # include "verror.h"
+- #endif
+- 
+-+#if __CYGWIN__
+-+# include "cygwin.h"
+-+#endif
+-+
+- #ifndef HAVE_FCHOWN
+- # define HAVE_FCHOWN false
+- # define fchown(fd, uid, gid) (-1)
+-@@ -1313,7 +1317,11 @@ close_src_desc:
+- static bool
+- same_file_ok (char const *src_name, struct stat const *src_sb,
+-               char const *dst_name, struct stat const *dst_sb,
+--              const struct cp_options *x, bool *return_now, bool *unlink_src)
+-+              const struct cp_options *x, bool *return_now, bool *unlink_src
+-+#if __CYGWIN__
+-+	      , bool *case_change
+-+#endif
+-+	      )
+- {
+-   const struct stat *src_sb_link;
+-   const struct stat *dst_sb_link;
+-@@ -1461,6 +1469,18 @@ same_file_ok (char const *src_name, stru
+-       if (S_ISLNK (dst_sb_link->st_mode))
+-         return true;
+- 
+-+#if __CYGWIN__
+-+      /* If the files have the same name, but differ in case, then let
+-+        rename() change the case.  */
+-+      if (same_link && x->move_mode && same_name (src_name, dst_name)
+-+         && memcmp (last_component (src_name), last_component (dst_name),
+-+                    base_len (src_name)) != 0)
+-+       {
+-+         *case_change = true;
+-+         return true;
+-+       }
+-+#endif /* __CYGWIN__ */
+-+
+-       if (same_link
+-           && 1 < dst_sb_link->st_nlink
+-           && ! same_name (src_name, dst_name))
+-@@ -1813,10 +1833,20 @@ copy_internal (char const *src_name, cha
+-          && ! (x->move_mode || x->symbolic_link || x->hard_link
+-                || x->backup_type != no_backups
+-                || x->unlink_dest_before_opening));
+--      if ((use_stat
+--           ? stat (dst_name, &dst_sb)
+--           : lstat (dst_name, &dst_sb))
+--          != 0)
+-+      int res = (use_stat
+-+                 ? stat (dst_name, &dst_sb)
+-+                 : lstat (dst_name, &dst_sb));
+-+#if __CYGWIN__
+-+      /* stat("a") succeeds even if it was really "a.exe".  */
+-+      if (! res && 0 < cygwin_spelling (dst_name))
+-+        {
+-+          /* Only DST_NAME.exe exists, but we want the non-existant
+-+             DST_NAME.  */
+-+          res = -1;
+-+          errno = ENOENT;
+-+        }
+-+#endif /* __CYGWIN__ */
+-+      if (res != 0)
+-         {
+-           if (errno != ENOENT)
+-             {
+-@@ -1833,10 +1863,17 @@ copy_internal (char const *src_name, cha
+-              that it is stat'able or lstat'able.  */
+-           bool return_now;
+-           bool unlink_src;
+-+#if __CYGWIN__
+-+          bool case_change = false;
+-+#endif /* __CYGWIN__ */
+- 
+-           have_dst_lstat = !use_stat;
+-           if (! same_file_ok (src_name, &src_sb, dst_name, &dst_sb,
+--                              x, &return_now, &unlink_src))
+-+                              x, &return_now, &unlink_src
+-+#if __CYGWIN__
+-+                              , &case_change
+-+#endif
+-+))
+-             {
+-               error (0, 0, _("%s and %s are the same file"),
+-                      quote_n (0, src_name), quote_n (1, dst_name));
+-@@ -1895,6 +1932,9 @@ copy_internal (char const *src_name, cha
+-              cp and mv treat -i and -f differently.  */
+-           if (x->move_mode)
+-             {
+-+#if __CYGWIN__
+-+              if (!case_change)
+-+#endif /* __CYGWIN__ */
+-               if (abandon_move (x, dst_name, &dst_sb)
+-                   || (unlink_src && unlink (src_name) == 0))
+-                 {
+-@@ -2058,7 +2098,11 @@ copy_internal (char const *src_name, cha
+-                    /* Never unlink dst_name when in move mode.  */
+-                    && ! x->move_mode
+-                    && (x->unlink_dest_before_opening
+--                       || (x->preserve_links && 1 < dst_sb.st_nlink)
+-+                       || (x->preserve_links && 1 < dst_sb.st_nlink
+-+#if __CYGWIN__
+-+                           && !case_change
+-+#endif /* __CYGWIN__ */
+-+			   )
+-                        || (x->dereference == DEREF_NEVER
+-                            && ! S_ISREG (src_sb.st_mode))
+-                        ))
+-@@ -2816,6 +2860,21 @@ copy (char const *src_name, char const *
+- {
+-   assert (valid_options (options));
+- 
+-+#if __CYGWIN__
+-+  /* .exe magic - if src exists with an implicit .exe suffix and is
+-+     not a symlink, but dst does not exist and was also specified
+-+     without a suffix, then append .exe to dst.  */
+-+  int cygwin = cygwin_spelling (src_name);
+-+  char *p;
+-+  if (cygwin == 2
+-+      && ((p = strchr (dst_name, '\0') - 4) <= dst_name
+-+          || strcasecmp (p, ".exe") != 0))
+-+    {
+-+      cygwin = 3;
+-+      CYGWIN_APPEND_EXE (p, dst_name);
+-+    }
+-+#endif /* __CYGWIN__ */
+-+
+-   /* Record the file names: they're used in case of error, when copying
+-      a directory into itself.  I don't like to make these tools do *any*
+-      extra work in the common case when that work is solely to handle
+-@@ -2827,10 +2886,15 @@ copy (char const *src_name, char const *
+-   top_level_dst_name = dst_name;
+- 
+-   bool first_dir_created_per_command_line_arg = false;
+--  return copy_internal (src_name, dst_name, nonexistent_dst, NULL, NULL,
+-+  bool result = copy_internal (src_name, dst_name, nonexistent_dst, NULL, NULL,
+-                         options, true,
+-                         &first_dir_created_per_command_line_arg,
+-                         copy_into_self, rename_succeeded);
+-+#if __CYGWIN__
+-+  if (cygwin == 3)
+-+    freea ((char *) dst_name);
+-+#endif /* __CYGWIN__ */
+-+  return result;
+- }
+- 
+- /* Set *X to the default options for a value of type struct cp_options.  */
+---- coreutils-8.23/dd.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/dd.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -37,6 +37,10 @@
+- #include "xstrtol.h"
+- #include "xtime.h"
+- 
+-+#if __CYGWIN__
+-+# include <io.h>
+-+#endif
+-+
+- /* The official name of this program (e.g., no 'g' prefix).  */
+- #define PROGRAM_NAME "dd"
+- 
+-@@ -1862,6 +1866,13 @@ copy_with_unblock (char const *buf, size
+- static void
+- set_fd_flags (int fd, int add_flags, char const *name)
+- {
+-+#if __CYGWIN__
+-+  /* Cygwin does not allow fcntl to set the mode.  */
+-+  int mode_flags = add_flags & (O_BINARY | O_TEXT);
+-+  add_flags &= ~(O_BINARY | O_TEXT);
+-+  if (mode_flags && setmode (fd, mode_flags) == -1)
+-+    error (EXIT_FAILURE, errno, _("setting flags for %s"), quote (name));
+-+#endif /* __CYGWIN__ */
+-   /* Ignore file creation flags that are no-ops on file descriptors.  */
+-   add_flags &= ~ (O_NOCTTY | O_NOFOLLOW);
+- 
+-@@ -2242,6 +2253,8 @@ main (int argc, char **argv)
+-     }
+-   else
+-     {
+-+      if ((input_flags & (O_BINARY | O_TEXT)) == 0)
+-+	input_flags |= O_BINARY;
+-       if (fd_reopen (STDIN_FILENO, input_file, O_RDONLY | input_flags, 0) < 0)
+-         error (EXIT_FAILURE, errno, _("failed to open %s"), quote (input_file));
+-     }
+-@@ -2264,6 +2277,8 @@ main (int argc, char **argv)
+-            | (conversions_mask & C_NOCREAT ? 0 : O_CREAT)
+-            | (conversions_mask & C_EXCL ? O_EXCL : 0)
+-            | (seek_records || (conversions_mask & C_NOTRUNC) ? 0 : O_TRUNC));
+-+      if ((opts & (O_BINARY | O_TEXT)) == 0)
+-+        opts |= O_BINARY;
+- 
+-       /* Open the output file with *read* access only if we might
+-          need to read to satisfy a 'seek=' request.  If we can't read
+---- coreutils-8.23/dircolors.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/dircolors.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -494,8 +494,12 @@ main (int argc, char **argv)
+-             }
+-           else
+-             {
+-+              /* tcsh treats LS_COLORS as a magic shell variable for its
+-+                 builtin ls-F, but does not recognize all the categories
+-+                 that coreutils ls does.  Therefore, silence stderr to
+-+                 avoid messages like "Unknown colorls variable `su'.".  */
+-               prefix = "setenv LS_COLORS '";
+--              suffix = "'\n";
+-+              suffix = "' >&/dev/null\n";
+-             }
+-           fputs (prefix, stdout);
+-           fwrite (s, 1, len, stdout);
+---- coreutils-8.23/install.c	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/src/install.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -44,6 +44,10 @@
+- #include "utimens.h"
+- #include "xstrtol.h"
+- 
+-+#if __CYGWIN__
+-+# include "cygwin.h"
+-+#endif
+-+
+- /* The official name of this program (e.g., no 'g' prefix).  */
+- #define PROGRAM_NAME "install"
+- 
+-@@ -531,6 +535,16 @@ strip (char const *name)
+-       error (0, errno, _("fork system call failed"));
+-       break;
+-     case 0:			/* Child. */
+-+#if __CYGWIN__
+-+      {
+-+	/* Check for .exe here, since strip doesn't.  */
+-+	char *p;
+-+	if (((p = strchr (name, '\0') - 4) <= name
+-+	     || strcasecmp (p, ".exe") != 0)
+-+	    && 0 < cygwin_spelling (name))
+-+          CYGWIN_APPEND_EXE (p, name);
+-+      }
+-+#endif /* __CYGWIN__ */
+-       execlp (strip_program, strip_program, name, NULL);
+-       error (EXIT_FAILURE, errno, _("cannot run %s"), strip_program);
+-       break;
+---- coreutils-8.23/ls.c	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/src/ls.c	2014-10-13 08:30:37.196451900 -0700
+-@@ -117,6 +117,10 @@
+- # include <sys/capability.h>
+- #endif
+- 
+-+#if __CYGWIN__
+-+# include "cygwin.h"
+-+#endif
+-+
+- #define PROGRAM_NAME (ls_mode == LS_LS ? "ls" \
+-                       : (ls_mode == LS_MULTI_COL \
+-                          ? "dir" : "vdir"))
+-@@ -747,6 +751,11 @@ static char const *long_time_format[2] =
+-     N_("%b %e %H:%M")
+-   };
+- 
+-+#if __CYGWIN__
+-+/* Whether .exe should be appended to command-line args as needed.  */
+-+static bool append_exe;
+-+#endif /* __CYGWIN__ */
+-+
+- /* The set of signals that are caught.  */
+- 
+- static sigset_t caught_signals;
+-@@ -782,6 +791,9 @@ enum
+- enum
+- {
+-   AUTHOR_OPTION = CHAR_MAX + 1,
+-+#if __CYGWIN__
+-+  APPEND_EXE_OPTION,
+-+#endif /* __CYGWIN__ */
+-   BLOCK_SIZE_OPTION,
+-   COLOR_OPTION,
+-   DEREFERENCE_COMMAND_LINE_SYMLINK_TO_DIR_OPTION,
+-@@ -843,6 +855,9 @@ static struct option const long_options[
+-   {"block-size", required_argument, NULL, BLOCK_SIZE_OPTION},
+-   {"context", no_argument, 0, 'Z'},
+-   {"author", no_argument, NULL, AUTHOR_OPTION},
+-+#if __CYGWIN__
+-+  {"append-exe", no_argument, NULL, APPEND_EXE_OPTION},
+-+#endif /* __CYGWIN__ */
+-   {GETOPT_HELP_OPTION_DECL},
+-   {GETOPT_VERSION_OPTION_DECL},
+-   {NULL, 0, NULL, 0}
+-@@ -1954,6 +1969,12 @@ decode_switches (int argc, char **argv)
+-           print_scontext = true;
+-           break;
+- 
+-+#if __CYGWIN__
+-+        case APPEND_EXE_OPTION:
+-+          append_exe = true;
+-+          break;
+-+#endif /* __CYGWIN__ */
+-+
+-         case_GETOPT_HELP_CHAR;
+- 
+-         case_GETOPT_VERSION_CHAR (PROGRAM_NAME, AUTHORS);
+-@@ -2924,6 +2945,12 @@ gobble_file (char const *name, enum file
+-   uintmax_t blocks = 0;
+-   struct fileinfo *f;
+- 
+-+#if __CYGWIN__
+-+  char *name_alt = NULL;
+-+  if (command_line_arg && append_exe && 0 < cygwin_spelling (name))
+-+    CYGWIN_APPEND_EXE (name_alt, name);
+-+#endif /* __CYGWIN__ */
+-+
+-   /* An inode value prior to gobble_file necessarily came from readdir,
+-      which is not used for command line arguments.  */
+-   assert (! command_line_arg || inode == NOT_AN_INODE_NUMBER);
+-@@ -3035,11 +3062,19 @@ gobble_file (char const *name, enum file
+-           file_failure (command_line_arg,
+-                         _("cannot access %s"), absolute_name);
+-           if (command_line_arg)
+--            return 0;
+-+            {
+-+#if __CYGWIN__
+-+              freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-+              return 0;
+-+            }
+- 
+-           f->name = xstrdup (name);
+-           cwd_n_used++;
+- 
+-+#if __CYGWIN__
+-+          freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-           return 0;
+-         }
+- 
+-@@ -3223,6 +3258,9 @@ gobble_file (char const *name, enum file
+-   f->name = xstrdup (name);
+-   cwd_n_used++;
+- 
+-+#if __CYGWIN__
+-+  freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-   return blocks;
+- }
+- 
+-@@ -4923,6 +4961,11 @@ Sort entries alphabetically if none of -
+-   -Z, --context              print any security context of each file\n\
+-   -1                         list one file per line\n\
+- "), stdout);
+-+#if __CYGWIN__
+-+      fputs (_("\
+-+      --append-exe           append .exe if cygwin magic was needed\n\
+-+"), stdout);
+-+#endif /* __CYGWIN__ */
+-       fputs (HELP_OPTION_DESCRIPTION, stdout);
+-       fputs (VERSION_OPTION_DESCRIPTION, stdout);
+-       emit_size_note ();
+---- coreutils-8.23/md5sum.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/md5sum.c	2014-10-13 08:30:37.212072800 -0700
+-@@ -813,6 +813,9 @@ main (int argc, char **argv)
+-   if (optind == argc)
+-     argv[argc++] = bad_cast ("-");
+- 
+-+  if (O_BINARY)
+-+    xfreopen (NULL, "wb", stdout);
+-+
+-   for (; optind < argc; ++optind)
+-     {
+-       char *file = argv[optind];
+---- coreutils-8.23/mv.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/mv.c	2014-10-13 08:30:37.212072800 -0700
+-@@ -92,7 +92,7 @@ rm_option_init (struct rm_options *x)
+-   x->require_restore_cwd = true;
+- 
+-   {
+--    static struct dev_ino dev_ino_buf;
+-+    static struct root_dev_ino dev_ino_buf;
+-     x->root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-     if (x->root_dev_ino == NULL)
+-       error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+-@@ -467,6 +467,16 @@ main (int argc, char **argv)
+-   else if (!target_directory)
+-     {
+-       assert (2 <= n_files);
+-+#if __CYGWIN__
+-+      struct stat s1, s2;
+-+      if (2 == n_files
+-+	  && lstat (file[0], &s1) == 0 && lstat (file[1], &s2) == 0
+-+	  && s1.st_ino == s2.st_ino)
+-+	{
+-+	  /* Allow 'mv foo Foo' to change case of the directory foo.  */
+-+	}
+-+      else
+-+#endif /* __CYGWIN__ */
+-       if (target_directory_operand (file[n_files - 1]))
+-         target_directory = file[--n_files];
+-       else if (2 < n_files)
+---- coreutils-8.23/pwd.c	2014-07-13 15:09:52.000000000 -0700
+-+++ coreutils-8.23/src/pwd.c	2014-10-13 08:30:37.212072800 -0700
+-@@ -268,8 +268,8 @@ static void
+- robust_getcwd (struct file_name *file_name)
+- {
+-   size_t height = 1;
+--  struct dev_ino dev_ino_buf;
+--  struct dev_ino *root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-+  struct root_dev_ino dev_ino_buf;
+-+  struct root_dev_ino *root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-   struct stat dot_sb;
+- 
+-   if (root_dev_ino == NULL)
+-@@ -282,7 +282,7 @@ robust_getcwd (struct file_name *file_na
+-   while (1)
+-     {
+-       /* If we've reached the root, we're done.  */
+--      if (SAME_INODE (dot_sb, *root_dev_ino))
+-+      if (ROOT_DEV_INO_CHECK (root_dev_ino, &dot_sb))
+-         break;
+- 
+-       find_dir_entry (&dot_sb, file_name, height++);
+-@@ -291,6 +291,9 @@ robust_getcwd (struct file_name *file_na
+-   /* See if a leading slash is needed; file_name_prepend adds one.  */
+-   if (file_name->start[0] == '\0')
+-     file_name_prepend (file_name, "", 0);
+-+  /* If we aren't in `/', we must be in `//'.  */
+-+  if (! SAME_INODE (root_dev_ino->single_slash, dot_sb))
+-+    file_name_prepend (file_name, "", 0);
+- }
+- 
+- 
+---- coreutils-8.23/remove.h	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/remove.h	2014-10-13 08:30:37.212072800 -0700
+-@@ -54,7 +54,7 @@ struct rm_options
+- 
+-   /* Pointer to the device and inode numbers of '/', when --recursive
+-      and preserving '/'.  Otherwise NULL.  */
+--  struct dev_ino *root_dev_ino;
+-+  struct root_dev_ino *root_dev_ino;
+- 
+-   /* If nonzero, stdin is a tty.  */
+-   bool stdin_tty;
+---- coreutils-8.23/rm.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/rm.c	2014-10-13 08:30:37.212072800 -0700
+-@@ -325,7 +325,7 @@ main (int argc, char **argv)
+- 
+-   if (x.recursive && preserve_root)
+-     {
+--      static struct dev_ino dev_ino_buf;
+-+      static struct root_dev_ino dev_ino_buf;
+-       x.root_dev_ino = get_root_dev_ino (&dev_ino_buf);
+-       if (x.root_dev_ino == NULL)
+-         error (EXIT_FAILURE, errno, _("failed to get attributes of %s"),
+---- coreutils-8.23/stat.c	2014-07-11 04:00:07.000000000 -0700
+-+++ coreutils-8.23/src/stat.c	2014-10-13 08:30:37.212072800 -0700
+-@@ -73,6 +73,13 @@
+- #include "find-mount-point.h"
+- #include "xvasprintf.h"
+- 
+-+#if __CYGWIN__
+-+# include "cygwin.h"
+-+/* Whether .exe should be appended to command-line args as needed.  */
+-+static bool append_exe;
+-+# define APPEND_EXE_OPTION 10000
+-+#endif
+-+
+- #if USE_STATVFS
+- # define STRUCT_STATVFS struct statvfs
+- # define STRUCT_STATXFS_F_FSID_IS_INTEGER STRUCT_STATVFS_F_FSID_IS_INTEGER
+-@@ -189,6 +196,9 @@ static struct option const long_options[
+-   {"format", required_argument, NULL, 'c'},
+-   {"printf", required_argument, NULL, PRINTF_OPTION},
+-   {"terse", no_argument, NULL, 't'},
+-+#if __CYGWIN__
+-+  {"append-exe", no_argument, NULL, APPEND_EXE_OPTION},
+-+#endif /* __CYGWIN__ */
+-   {GETOPT_HELP_OPTION_DECL},
+-   {GETOPT_VERSION_OPTION_DECL},
+-   {NULL, 0, NULL, 0}
+-@@ -1264,14 +1274,26 @@ do_statfs (char const *filename, char co
+-       return false;
+-     }
+- 
+-+#if __CYGWIN__
+-+  char *name_alt = NULL;
+-+  if (append_exe && 0 < cygwin_spelling (filename))
+-+    CYGWIN_APPEND_EXE (name_alt, filename);
+-+#endif /* __CYGWIN__ */
+-+
+-   if (STATFS (filename, &statfsbuf) != 0)
+-     {
+-       error (0, errno, _("cannot read file system information for %s"),
+-              quote (filename));
+-+#if __CYGWIN__
+-+      freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-       return false;
+-     }
+- 
+-   bool fail = print_it (format, -1, filename, print_statfs, &statfsbuf);
+-+#if __CYGWIN__
+-+  freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-   return ! fail;
+- }
+- 
+-@@ -1282,6 +1304,7 @@ do_stat (char const *filename, char cons
+- {
+-   int fd = STREQ (filename, "-") ? 0 : -1;
+-   struct stat statbuf;
+-+  char *name_alt = NULL;
+- 
+-   if (0 <= fd)
+-     {
+-@@ -1294,18 +1317,29 @@ do_stat (char const *filename, char cons
+-   /* We can't use the shorter
+-      (follow_links?stat:lstat) (filename, &statbug)
+-      since stat might be a function-like macro.  */
+--  else if ((follow_links
+--            ? stat (filename, &statbuf)
+--            : lstat (filename, &statbuf)) != 0)
+-+  else
+-     {
+--      error (0, errno, _("cannot stat %s"), quote (filename));
+--      return false;
+-+      if ((follow_links
+-+	   ? stat (filename, &statbuf)
+-+	   : lstat (filename, &statbuf)) != 0)
+-+	{
+-+	  error (0, errno, _("cannot stat %s"), quote (filename));
+-+	  return false;
+-+	}
+-+
+-+#if __CYGWIN__
+-+      if (append_exe && 0 < cygwin_spelling (filename))
+-+        CYGWIN_APPEND_EXE (name_alt, filename);
+-+#endif /* __CYGWIN__ */
+-     }
+- 
+-   if (S_ISBLK (statbuf.st_mode) || S_ISCHR (statbuf.st_mode))
+-     format = format2;
+- 
+-   bool fail = print_it (format, fd, filename, print_stat, &statbuf);
+-+#if __CYGWIN__
+-+  freea (name_alt);
+-+#endif /* __CYGWIN__ */
+-   return ! fail;
+- }
+- 
+-@@ -1427,6 +1461,11 @@ Display file or file system status.\n\
+-                           if you want a newline, include \\n in FORMAT\n\
+-   -t, --terse           print the information in terse form\n\
+- "), stdout);
+-+#if __CYGWIN__
+-+      fputs (_("\
+-+      --append-exe      append .exe if cygwin magic was needed\n\
+-+"), stdout);
+-+#endif /* __CYGWIN__ */
+-       fputs (HELP_OPTION_DESCRIPTION, stdout);
+-       fputs (VERSION_OPTION_DESCRIPTION, stdout);
+- 
+-@@ -1547,6 +1586,12 @@ main (int argc, char *argv[])
+-           terse = true;
+-           break;
+- 
+-+#if __CYGWIN__
+-+        case APPEND_EXE_OPTION:
+-+          append_exe = true;
+-+          break;
+-+#endif /* __CYGWIN__ */
+-+
+-         case_GETOPT_HELP_CHAR;
+- 
+-         case_GETOPT_VERSION_CHAR (PROGRAM_NAME, AUTHORS);
+diff --git a/pkgs/tools/misc/coreutils/coreutils-8.31-android-cross.patch b/pkgs/tools/misc/coreutils/coreutils-8.31-android-cross.patch
+deleted file mode 100644
+index 97d95d1c5b19..000000000000
+--- a/pkgs/tools/misc/coreutils/coreutils-8.31-android-cross.patch
++++ /dev/null
+@@ -1,51 +0,0 @@
+-From 3bd82a82cf4ba693d2c31c7b95aaec4e56dc92a4 Mon Sep 17 00:00:00 2001
+-From: Paul Eggert <eggert@cs.ucla.edu>
+-Date: Mon, 11 Mar 2019 16:40:29 -0700
+-Subject: [PATCH 1/1] strtod: fix clash with strtold
+-
+-Problem reported for RHEL 5 by Jesse Caldwell (Bug#34817).
+-* lib/strtod.c (compute_minus_zero, minus_zero):
+-Simplify by remving the macro / external variable,
+-and having just a function.  User changed.  This avoids
+-the need for an external variable that might clash.
+----
+- ChangeLog    |  9 +++++++++
+- lib/strtod.c | 11 +++++------
+- 2 files changed, 14 insertions(+), 6 deletions(-)
+-
+-diff --git a/lib/strtod.c b/lib/strtod.c
+-index b9eaa51..69b1564 100644
+---- a/lib/strtod.c
+-+++ b/lib/strtod.c
+-@@ -294,16 +294,15 @@ parse_number (const char *nptr,
+-    ICC 10.0 has a bug when optimizing the expression -zero.
+-    The expression -MIN * MIN does not work when cross-compiling
+-    to PowerPC on Mac OS X 10.5.  */
+--#if defined __hpux || defined __sgi || defined __ICC
+- static DOUBLE
+--compute_minus_zero (void)
+-+minus_zero (void)
+- {
+-+#if defined __hpux || defined __sgi || defined __ICC
+-   return -MIN * MIN;
+--}
+--# define minus_zero compute_minus_zero ()
+- #else
+--DOUBLE minus_zero = -0.0;
+-+  return -0.0;
+- #endif
+-+}
+- 
+- /* Convert NPTR to a DOUBLE.  If ENDPTR is not NULL, a pointer to the
+-    character after the last one used in the number is put in *ENDPTR.  */
+-@@ -479,6 +478,6 @@ STRTOD (const char *nptr, char **endptr)
+-   /* Special case -0.0, since at least ICC miscompiles negation.  We
+-      can't use copysign(), as that drags in -lm on some platforms.  */
+-   if (!num && negative)
+--    return minus_zero;
+-+    return minus_zero ();
+-   return negative ? -num : num;
+- }
+--- 
+-1.9.1
+-
+diff --git a/pkgs/tools/misc/coreutils/coreutils-8.31-musl-cross.patch b/pkgs/tools/misc/coreutils/coreutils-8.31-musl-cross.patch
+deleted file mode 100644
+index 02b0b85db312..000000000000
+--- a/pkgs/tools/misc/coreutils/coreutils-8.31-musl-cross.patch
++++ /dev/null
+@@ -1,1153 +0,0 @@
+-From 453ff940449bbbde9ec00f0bbf82a359c5598fc7 Mon Sep 17 00:00:00 2001
+-From: Bruno Haible <bruno@clisp.org>
+-Date: Sat, 23 Mar 2019 23:00:52 +0100
+-Subject: [PATCH 1/1] Support cross-compilation to musl libc.
+-
+-Reported by Necktwi Ozfguah <necktwi@ferryfair.com>.
+-
+-* m4/calloc.m4 (_AC_FUNC_CALLOC_IF): Add cross-compilation guesses for
+-musl libc.
+-* m4/canonicalize.m4 (gl_FUNC_REALPATH_WORKS): Likewise.
+-* m4/chown.m4 (gl_FUNC_CHOWN): Likewise.
+-* m4/d-ino.m4 (gl_CHECK_TYPE_STRUCT_DIRENT_D_INO): Likewise.
+-* m4/fdopendir.m4 (gl_FUNC_FDOPENDIR): Likewise.
+-* m4/fnmatch.m4 (gl_FUNC_FNMATCH_POSIX): Likewise.
+-* m4/fpurge.m4 (gl_FUNC_FPURGE): Likewise.
+-* m4/getcwd.m4 (gl_FUNC_GETCWD_NULL): Likewise.
+-* m4/getcwd-abort-bug.m4 (gl_FUNC_GETCWD_ABORT_BUG): Likewise.
+-* m4/getdelim.m4 (gl_FUNC_GETDELIM): Likewise.
+-* m4/getgroups.m4 (AC_FUNC_GETGROUPS, gl_FUNC_GETGROUPS): Likewise.
+-* m4/getline.m4 (gl_FUNC_GETLINE): Likewise.
+-* m4/gettimeofday.m4 (gl_FUNC_GETTIMEOFDAY_CLOBBER): Likewise.
+-* m4/hypot.m4 (gl_FUNC_HYPOT): Likewise.  // removed
+-* m4/hypotf.m4 (gl_FUNC_HYPOTF): Likewise.  // removed
+-* m4/hypotl.m4 (gl_FUNC_HYPOTL): Likewise.  // removed
+-* m4/iconv_open-utf.m4 (gl_FUNC_ICONV_OPEN_UTF_SUPPORT): Likewise.  // removed
+-* m4/link-follow.m4 (gl_FUNC_LINK_FOLLOWS_SYMLINK): Likewise.
+-* m4/log.m4 (gl_FUNC_LOG): Likewise.  // removed
+-* m4/logf.m4 (gl_FUNC_LOGF): Likewise.  // removed
+-* m4/logl.m4 (gl_FUNC_LOGL_WORKS): Likewise.  // removed
+-* m4/log10.m4 (gl_FUNC_LOG10): Likewise.  // removed
+-* m4/log10f.m4 (gl_FUNC_LOG10F): Likewise.  // removed
+-* m4/log10l.m4 (gl_FUNC_LOG10L): Likewise.  // removed
+-* m4/log1p.m4 (gl_FUNC_LOG1P): Likewise.  // removed
+-* m4/log1pf.m4 (gl_FUNC_LOG1PF): Likewise.  // removed
+-* m4/log1pl.m4 (gl_FUNC_LOG1PL): Likewise.  // removed
+-* m4/log2.m4 (gl_FUNC_LOG2): Likewise.  // removed
+-* m4/log2f.m4 (gl_FUNC_LOG2F): Likewise.  // removed
+-* m4/malloc.m4 (_AC_FUNC_MALLOC_IF): Likewise.
+-* m4/mkdir.m4 (gl_FUNC_MKDIR): Likewise.
+-* m4/mkstemp.m4 (gl_FUNC_MKSTEMP): Likewise.
+-* m4/modf.m4 (gl_FUNC_MODF): Likewise.  // removed
+-* m4/modff.m4 (gl_FUNC_MODFF): Likewise.  // removed
+-* m4/modfl.m4 (gl_FUNC_MODFL): Likewise.  // removed
+-* m4/perror.m4 (gl_FUNC_PERROR): Likewise.
+-* m4/printf.m4 (gl_PRINTF_SIZES_C99, gl_PRINTF_INFINITE,
+-gl_PRINTF_INFINITE_LONG_DOUBLE, gl_PRINTF_DIRECTIVE_A,
+-gl_PRINTF_DIRECTIVE_F, gl_PRINTF_FLAG_ZERO, gl_SNPRINTF_TRUNCATION_C99,
+-gl_SNPRINTF_RETVAL_C99, gl_SNPRINTF_DIRECTIVE_N,
+-gl_VSNPRINTF_ZEROSIZE_C99): Likewise.
+-* m4/ptsname.m4 (gl_FUNC_PTSNAME): Likewise.  // removed
+-* m4/putenv.m4 (gl_FUNC_PUTENV): Likewise.
+-* m4/realloc.m4 (_AC_FUNC_REALLOC_IF): Likewise.
+-* m4/remainder.m4 (gl_FUNC_REMAINDER): Likewise.  // removed
+-* m4/remainderf.m4 (gl_FUNC_REMAINDERF): Likewise.  // removed
+-* m4/remainderl.m4 (gl_FUNC_REMAINDERL): Likewise.  // removed
+-* m4/rintl.m4 (gl_FUNC_RINTL): Likewise.  // removed
+-* m4/round.m4 (gl_FUNC_ROUND): Likewise.  // removed
+-* m4/roundf.m4 (gl_FUNC_ROUNDF): Likewise.  // removed
+-* m4/roundl.m4 (gl_FUNC_ROUNDL): Likewise.  // removed
+-* m4/setenv.m4 (gl_FUNC_SETENV): Likewise.
+-* m4/signbit.m4 (gl_SIGNBIT): Likewise.
+-* m4/sleep.m4 (gl_FUNC_SLEEP): Likewise.
+-* m4/stpncpy.m4 (gl_FUNC_STPNCPY): Likewise.
+-* m4/strerror.m4 (gl_FUNC_STRERROR, gl_FUNC_STRERROR_0): Likewise.
+-* m4/strtod.m4 (gl_FUNC_STRTOD): Likewise.
+-* m4/strtold.m4 (gl_FUNC_STRTOLD): Likewise.
+-* m4/trunc.m4 (gl_FUNC_TRUNC): Likewise.    // removed
+-* m4/truncf.m4 (gl_FUNC_TRUNCF): Likewise.  // removed
+-* m4/truncl.m4 (gl_FUNC_TRUNCL): Likewise.  // removed
+-* m4/tzset.m4 (gl_FUNC_TZSET_CLOBBER): Likewise.
+-* m4/ungetc.m4 (gl_FUNC_UNGETC_WORKS): Likewise.
+-* m4/usleep.m4 (gl_FUNC_USLEEP): Likewise.
+-* m4/utimes.m4 (gl_FUNC_UTIMES): Likewise.
+-* m4/wcwidth.m4 (gl_FUNC_WCWIDTH): Likewise.
+----
+- m4/calloc.m4           |  4 ++-
+- m4/canonicalize.m4     |  4 ++-
+- m4/chown.m4            | 22 +++++++------
+- m4/d-ino.m4            | 16 +++++-----
+- m4/fdopendir.m4        | 12 ++++---
+- m4/fnmatch.m4          | 18 ++++++++---
+- m4/fpurge.m4           | 24 +++++++++-----
+- m4/getcwd-abort-bug.m4 | 11 +++++--
+- m4/getcwd.m4           |  4 ++-
+- m4/getdelim.m4         | 40 ++++++++++++++----------
+- m4/getgroups.m4        |  6 +++-
+- m4/getline.m4          | 38 +++++++++++++---------
+- m4/gettimeofday.m4     |  4 ++-
+- m4/link-follow.m4      |  4 ++-
+- m4/malloc.m4           |  4 +--
+- m4/mkdir.m4            |  4 ++-
+- m4/mkstemp.m4          |  4 ++-
+- m4/perror.m4           | 12 ++++---
+- m4/printf.m4           | 22 ++++++++++++-
+- m4/putenv.m4           |  4 ++-
+- m4/realloc.m4          |  4 +--
+- m4/setenv.m4           |  4 ++-
+- m4/signbit.m4          |  6 +++-
+- m4/sleep.m4            |  4 ++-
+- m4/stpncpy.m4          | 14 +++++++--
+- m4/strerror.m4         |  6 +++-
+- m4/strtod.m4           | 10 +++---
+- m4/strtold.m4          |  9 ++++--
+- m4/tzset.m4            |  4 ++-
+- m4/ungetc.m4           | 18 ++++++-----
+- m4/usleep.m4           |  4 ++-
+- m4/utimes.m4           | 10 +++---
+- m4/wcwidth.m4          | 12 ++++---
+- 76 files changed, 461 insertions(+), 157 deletions(-)
+-
+-diff --git a/m4/calloc.m4 b/m4/calloc.m4
+-index 012a5bf..d76535d 100644
+---- a/m4/calloc.m4
+-+++ b/m4/calloc.m4
+-@@ -1,4 +1,4 @@
+--# calloc.m4 serial 18
+-+# calloc.m4 serial 19
+-
+- # Copyright (C) 2004-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -40,6 +40,8 @@ AC_DEFUN([_AC_FUNC_CALLOC_IF],
+-        [case "$host_os" in
+-                          # Guess yes on glibc systems.
+-           *-gnu* | gnu*) ac_cv_func_calloc_0_nonnull="guessing yes" ;;
+-+                         # Guess yes on musl systems.
+-+          *-musl*)       ac_cv_func_calloc_0_nonnull="guessing yes" ;;
+-                          # Guess yes on native Windows.
+-           mingw*)        ac_cv_func_calloc_0_nonnull="guessing yes" ;;
+-                          # If we don't know, assume the worst.
+-diff --git a/m4/canonicalize.m4 b/m4/canonicalize.m4
+-index 5b6e25d..b61747b 100644
+---- a/m4/canonicalize.m4
+-+++ b/m4/canonicalize.m4
+-@@ -1,4 +1,4 @@
+--# canonicalize.m4 serial 29
+-+# canonicalize.m4 serial 30
+-
+- dnl Copyright (C) 2003-2007, 2009-2019 Free Software Foundation, Inc.
+-
+-@@ -113,6 +113,8 @@ AC_DEFUN([gl_FUNC_REALPATH_WORKS],
+-      [case "$host_os" in
+-                        # Guess yes on glibc systems.
+-         *-gnu* | gnu*) gl_cv_func_realpath_works="guessing yes" ;;
+-+                       # Guess yes on musl systems.
+-+        *-musl*)       gl_cv_func_realpath_works="guessing yes" ;;
+-                        # Guess no on native Windows.
+-         mingw*)        gl_cv_func_realpath_works="guessing no" ;;
+-                        # If we don't know, assume the worst.
+-diff --git a/m4/chown.m4 b/m4/chown.m4
+-index ecfc0c0..b798325 100644
+---- a/m4/chown.m4
+-+++ b/m4/chown.m4
+-@@ -1,4 +1,4 @@
+--# serial 30
+-+# serial 32
+- # Determine whether we need the chown wrapper.
+-
+- dnl Copyright (C) 1997-2001, 2003-2005, 2007, 2009-2019 Free Software
+-@@ -109,10 +109,12 @@ AC_DEFUN_ONCE([gl_FUNC_CHOWN],
+-         [gl_cv_func_chown_slash_works=yes],
+-         [gl_cv_func_chown_slash_works=no],
+-         [case "$host_os" in
+--                   # Guess yes on glibc systems.
+--           *-gnu*) gl_cv_func_chown_slash_works="guessing yes" ;;
+--                   # If we don't know, assume the worst.
+--           *)      gl_cv_func_chown_slash_works="guessing no" ;;
+-+                    # Guess yes on glibc systems.
+-+           *-gnu*)  gl_cv_func_chown_slash_works="guessing yes" ;;
+-+                    # Guess yes on musl systems.
+-+           *-musl*) gl_cv_func_chown_slash_works="guessing yes" ;;
+-+                    # If we don't know, assume the worst.
+-+           *)       gl_cv_func_chown_slash_works="guessing no" ;;
+-          esac
+-         ])
+-       rm -f conftest.link conftest.file])
+-@@ -145,10 +147,12 @@ AC_DEFUN_ONCE([gl_FUNC_CHOWN],
+-         [gl_cv_func_chown_ctime_works=yes],
+-         [gl_cv_func_chown_ctime_works=no],
+-         [case "$host_os" in
+--                   # Guess yes on glibc systems.
+--           *-gnu*) gl_cv_func_chown_ctime_works="guessing yes" ;;
+--                   # If we don't know, assume the worst.
+--           *)      gl_cv_func_chown_ctime_works="guessing no" ;;
+-+                    # Guess yes on glibc systems.
+-+           *-gnu*)  gl_cv_func_chown_ctime_works="guessing yes" ;;
+-+                    # Guess yes on musl systems.
+-+           *-musl*) gl_cv_func_chown_ctime_works="guessing yes" ;;
+-+                    # If we don't know, assume the worst.
+-+           *)       gl_cv_func_chown_ctime_works="guessing no" ;;
+-          esac
+-         ])
+-       rm -f conftest.file])
+-diff --git a/m4/d-ino.m4 b/m4/d-ino.m4
+-index f1420cc..87dcacc 100644
+---- a/m4/d-ino.m4
+-+++ b/m4/d-ino.m4
+-@@ -1,4 +1,4 @@
+--# serial 18
+-+# serial 19
+-
+- dnl From Jim Meyering.
+- dnl
+-@@ -40,12 +40,14 @@ AC_DEFUN([gl_CHECK_TYPE_STRUCT_DIRENT_D_INO],
+-            [gl_cv_struct_dirent_d_ino=yes],
+-            [gl_cv_struct_dirent_d_ino=no],
+-            [case "$host_os" in
+--                           # Guess yes on glibc systems with Linux kernel.
+--              linux*-gnu*) gl_cv_struct_dirent_d_ino="guessing yes" ;;
+--                           # Guess no on native Windows.
+--              mingw*)      gl_cv_struct_dirent_d_ino="guessing no" ;;
+--                           # If we don't know, assume the worst.
+--              *)           gl_cv_struct_dirent_d_ino="guessing no" ;;
+-+                            # Guess yes on glibc systems with Linux kernel.
+-+              linux*-gnu*)  gl_cv_struct_dirent_d_ino="guessing yes" ;;
+-+                            # Guess yes on musl systems with Linux kernel.
+-+              linux*-musl*) gl_cv_struct_dirent_d_ino="guessing yes" ;;
+-+                            # Guess no on native Windows.
+-+              mingw*)       gl_cv_struct_dirent_d_ino="guessing no" ;;
+-+                            # If we don't know, assume the worst.
+-+              *)            gl_cv_struct_dirent_d_ino="guessing no" ;;
+-             esac
+-            ])])
+-    case "$gl_cv_struct_dirent_d_ino" in
+-diff --git a/m4/fdopendir.m4 b/m4/fdopendir.m4
+-index 0490551..b2b3b03 100644
+---- a/m4/fdopendir.m4
+-+++ b/m4/fdopendir.m4
+-@@ -1,4 +1,4 @@
+--# serial 10
+-+# serial 11
+- # See if we need to provide fdopendir.
+-
+- dnl Copyright (C) 2009-2019 Free Software Foundation, Inc.
+-@@ -45,10 +45,12 @@ DIR *fdopendir (int);
+-          [gl_cv_func_fdopendir_works=yes],
+-          [gl_cv_func_fdopendir_works=no],
+-          [case "$host_os" in
+--                    # Guess yes on glibc systems.
+--            *-gnu*) gl_cv_func_fdopendir_works="guessing yes" ;;
+--                    # If we don't know, assume the worst.
+--            *)      gl_cv_func_fdopendir_works="guessing no" ;;
+-+                     # Guess yes on glibc systems.
+-+            *-gnu*)  gl_cv_func_fdopendir_works="guessing yes" ;;
+-+                     # Guess yes on musl systems.
+-+            *-musl*) gl_cv_func_fdopendir_works="guessing yes" ;;
+-+                     # If we don't know, assume the worst.
+-+            *)       gl_cv_func_fdopendir_works="guessing no" ;;
+-           esac
+-          ])])
+-     case "$gl_cv_func_fdopendir_works" in
+-diff --git a/m4/fnmatch.m4 b/m4/fnmatch.m4
+-index c264ca7..75ba55b 100644
+---- a/m4/fnmatch.m4
+-+++ b/m4/fnmatch.m4
+-@@ -1,4 +1,4 @@
+--# Check for fnmatch - serial 13.  -*- coding: utf-8 -*-
+-+# Check for fnmatch - serial 14.  -*- coding: utf-8 -*-
+-
+- # Copyright (C) 2000-2007, 2009-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -14,6 +14,7 @@ AC_DEFUN([gl_FUNC_FNMATCH_POSIX],
+-   m4_divert_text([DEFAULTS], [gl_fnmatch_required=POSIX])
+-
+-   AC_REQUIRE([gl_FNMATCH_H])
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-   gl_fnmatch_required_lowercase=`
+-     echo $gl_fnmatch_required | LC_ALL=C tr '[[A-Z]]' '[[a-z]]'
+-   `
+-@@ -117,12 +118,19 @@ AC_DEFUN([gl_FUNC_FNMATCH_POSIX],
+-             ]])],
+-          [eval "$gl_fnmatch_cache_var=yes"],
+-          [eval "$gl_fnmatch_cache_var=no"],
+--         [eval "$gl_fnmatch_cache_var=\"guessing no\""])
+-+         [case "$host_os" in
+-+                     # Guess yes on musl systems.
+-+            *-musl*) eval "$gl_fnmatch_cache_var=\"guessing yes\"" ;;
+-+                     # Guess no otherwise, even on glibc systems.
+-+            *)       eval "$gl_fnmatch_cache_var=\"guessing no\"" ;;
+-+          esac
+-+         ])
+-       ])
+-     eval "gl_fnmatch_result=\"\$$gl_fnmatch_cache_var\""
+--    if test "$gl_fnmatch_result" != yes; then
+--      REPLACE_FNMATCH=1
+--    fi
+-+    case "$gl_fnmatch_result" in
+-+      *yes) ;;
+-+      *) REPLACE_FNMATCH=1 ;;
+-+    esac
+-   fi
+-   if test $HAVE_FNMATCH = 0 || test $REPLACE_FNMATCH = 1; then
+-     gl_REPLACE_FNMATCH_H
+-diff --git a/m4/fpurge.m4 b/m4/fpurge.m4
+-index cb21f56..6c5b3e9 100644
+---- a/m4/fpurge.m4
+-+++ b/m4/fpurge.m4
+-@@ -1,4 +1,4 @@
+--# fpurge.m4 serial 8
+-+# fpurge.m4 serial 9
+- dnl Copyright (C) 2007, 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -7,12 +7,13 @@ dnl with or without modifications, as long as this notice is preserved.
+- AC_DEFUN([gl_FUNC_FPURGE],
+- [
+-   AC_REQUIRE([gl_STDIO_H_DEFAULTS])
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-   AC_CHECK_FUNCS_ONCE([fpurge])
+-   AC_CHECK_FUNCS_ONCE([__fpurge])
+-   AC_CHECK_DECLS([fpurge], , , [[#include <stdio.h>]])
+-   if test "x$ac_cv_func_fpurge" = xyes; then
+-     HAVE_FPURGE=1
+--    # Detect BSD bug.  Only cygwin 1.7 is known to be immune.
+-+    # Detect BSD bug.  Only cygwin 1.7 and musl are known to be immune.
+-     AC_CACHE_CHECK([whether fpurge works], [gl_cv_func_fpurge_works],
+-       [AC_RUN_IFELSE(
+-          [AC_LANG_PROGRAM(
+-@@ -48,11 +49,20 @@ AC_DEFUN([gl_FUNC_FPURGE],
+-                return 13;
+-              return 0;
+-             ])],
+--      [gl_cv_func_fpurge_works=yes], [gl_cv_func_fpurge_works=no],
+--      [gl_cv_func_fpurge_works='guessing no'])])
+--    if test "x$gl_cv_func_fpurge_works" != xyes; then
+--      REPLACE_FPURGE=1
+--    fi
+-+         [gl_cv_func_fpurge_works=yes],
+-+         [gl_cv_func_fpurge_works=no],
+-+         [case "$host_os" in
+-+                     # Guess yes on musl systems.
+-+            *-musl*) gl_cv_func_fpurge_works="guessing yes" ;;
+-+                     # Guess no otherwise.
+-+            *)       gl_cv_func_fpurge_works="guessing no" ;;
+-+          esac
+-+         ])
+-+      ])
+-+    case "$gl_cv_func_fpurge_works" in
+-+      *yes) ;;
+-+      *) REPLACE_FPURGE=1 ;;
+-+    esac
+-   else
+-     HAVE_FPURGE=0
+-   fi
+-diff --git a/m4/getcwd-abort-bug.m4 b/m4/getcwd-abort-bug.m4
+-index f0f24a5..7227f08 100644
+---- a/m4/getcwd-abort-bug.m4
+-+++ b/m4/getcwd-abort-bug.m4
+-@@ -1,4 +1,4 @@
+--# serial 9
+-+# serial 11
+- # Determine whether getcwd aborts when the length of the working directory
+- # name is unusually large.  Any length between 4k and 16k trigger the bug
+- # when using glibc-2.4.90-9 or older.
+-@@ -13,6 +13,7 @@
+- # gl_FUNC_GETCWD_ABORT_BUG([ACTION-IF-FOUND[, ACTION-IF-NOT-FOUND]])
+- AC_DEFUN([gl_FUNC_GETCWD_ABORT_BUG],
+- [
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-   AC_CHECK_DECLS_ONCE([getcwd])
+-   AC_CHECK_HEADERS_ONCE([unistd.h])
+-   AC_REQUIRE([gl_PATHMAX_SNIPPET_PREREQ])
+-@@ -142,7 +143,13 @@ main ()
+-         else
+-           gl_cv_func_getcwd_abort_bug=no
+-         fi],
+--       [gl_cv_func_getcwd_abort_bug=yes])
+-+       [case "$host_os" in
+-+                   # Guess no on musl systems.
+-+          *-musl*) gl_cv_func_getcwd_abort_bug="guessing no" ;;
+-+                   # Guess yes otherwise, even on glibc systems.
+-+          *)       gl_cv_func_getcwd_abort_bug="guessing yes"
+-+        esac
+-+       ])
+-     ])
+-   AS_IF([test $gl_cv_func_getcwd_abort_bug = yes], [$1], [$2])
+- ])
+-diff --git a/m4/getcwd.m4 b/m4/getcwd.m4
+-index 4929b51..625171a 100644
+---- a/m4/getcwd.m4
+-+++ b/m4/getcwd.m4
+-@@ -6,7 +6,7 @@
+- # with or without modifications, as long as this notice is preserved.
+-
+- # Written by Paul Eggert.
+--# serial 16
+-+# serial 17
+-
+- AC_DEFUN([gl_FUNC_GETCWD_NULL],
+-   [
+-@@ -50,6 +50,8 @@ AC_DEFUN([gl_FUNC_GETCWD_NULL],
+-         [[case "$host_os" in
+-                            # Guess yes on glibc systems.
+-             *-gnu* | gnu*) gl_cv_func_getcwd_null="guessing yes";;
+-+                           # Guess yes on musl systems.
+-+            *-musl*)       gl_cv_func_getcwd_null="guessing yes";;
+-                            # Guess yes on Cygwin.
+-             cygwin*)       gl_cv_func_getcwd_null="guessing yes";;
+-                            # If we don't know, assume the worst.
+-diff --git a/m4/getdelim.m4 b/m4/getdelim.m4
+-index bf17c57..e77c379 100644
+---- a/m4/getdelim.m4
+-+++ b/m4/getdelim.m4
+-@@ -1,4 +1,4 @@
+--# getdelim.m4 serial 12
+-+# getdelim.m4 serial 13
+-
+- dnl Copyright (C) 2005-2007, 2009-2019 Free Software Foundation, Inc.
+- dnl
+-@@ -11,6 +11,7 @@ AC_PREREQ([2.59])
+- AC_DEFUN([gl_FUNC_GETDELIM],
+- [
+-   AC_REQUIRE([gl_STDIO_H_DEFAULTS])
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-
+-   dnl Persuade glibc <stdio.h> to declare getdelim().
+-   AC_REQUIRE([AC_USE_SYSTEM_EXTENSIONS])
+-@@ -21,9 +22,10 @@ AC_DEFUN([gl_FUNC_GETDELIM],
+-   if test $ac_cv_func_getdelim = yes; then
+-     HAVE_GETDELIM=1
+-     dnl Found it in some library.  Verify that it works.
+--    AC_CACHE_CHECK([for working getdelim function], [gl_cv_func_working_getdelim],
+--    [echo fooNbarN | tr -d '\012' | tr N '\012' > conftest.data
+--    AC_RUN_IFELSE([AC_LANG_SOURCE([[
+-+    AC_CACHE_CHECK([for working getdelim function],
+-+      [gl_cv_func_working_getdelim],
+-+      [echo fooNbarN | tr -d '\012' | tr N '\012' > conftest.data
+-+       AC_RUN_IFELSE([AC_LANG_SOURCE([[
+- #    include <stdio.h>
+- #    include <stdlib.h>
+- #    include <string.h>
+-@@ -53,25 +55,31 @@ AC_DEFUN([gl_FUNC_GETDELIM],
+-       fclose (in);
+-       return 0;
+-     }
+--    ]])], [gl_cv_func_working_getdelim=yes] dnl The library version works.
+--    , [gl_cv_func_working_getdelim=no] dnl The library version does NOT work.
+--    , dnl We're cross compiling. Assume it works on glibc2 systems.
+--      [AC_EGREP_CPP([Lucky GNU user],
+--         [
+-+    ]])],
+-+         [gl_cv_func_working_getdelim=yes],
+-+         [gl_cv_func_working_getdelim=no],
+-+         [dnl We're cross compiling.
+-+          dnl Guess it works on glibc2 systems and musl systems.
+-+          AC_EGREP_CPP([Lucky GNU user],
+-+            [
+- #include <features.h>
+- #ifdef __GNU_LIBRARY__
+-  #if (__GLIBC__ >= 2) && !defined __UCLIBC__
+-   Lucky GNU user
+-  #endif
+- #endif
+--         ],
+--         [gl_cv_func_working_getdelim="guessing yes"],
+--         [gl_cv_func_working_getdelim="guessing no"])]
+--    )])
+-+            ],
+-+            [gl_cv_func_working_getdelim="guessing yes"],
+-+            [case "$host_os" in
+-+               *-musl*) gl_cv_func_working_getdelim="guessing yes" ;;
+-+               *)       gl_cv_func_working_getdelim="guessing no" ;;
+-+             esac
+-+            ])
+-+         ])
+-+      ])
+-     case "$gl_cv_func_working_getdelim" in
+--      *no)
+--        REPLACE_GETDELIM=1
+--        ;;
+-+      *yes) ;;
+-+      *) REPLACE_GETDELIM=1 ;;
+-     esac
+-   else
+-     HAVE_GETDELIM=0
+-diff --git a/m4/getgroups.m4 b/m4/getgroups.m4
+-index 2ce986e..c93447b 100644
+---- a/m4/getgroups.m4
+-+++ b/m4/getgroups.m4
+-@@ -1,4 +1,4 @@
+--# serial 21
+-+# serial 22
+-
+- dnl From Jim Meyering.
+- dnl A wrapper around AC_FUNC_GETGROUPS.
+-@@ -42,6 +42,8 @@ AC_DEFUN([AC_FUNC_GETGROUPS],
+-          [case "$host_os" in # ((
+-                            # Guess yes on glibc systems.
+-             *-gnu* | gnu*) ac_cv_func_getgroups_works="guessing yes" ;;
+-+                           # Guess yes on musl systems.
+-+            *-musl*)       ac_cv_func_getgroups_works="guessing yes" ;;
+-                            # If we don't know, assume the worst.
+-             *)             ac_cv_func_getgroups_works="guessing no" ;;
+-           esac
+-@@ -95,6 +97,8 @@ AC_DEFUN([gl_FUNC_GETGROUPS],
+-           [case "$host_os" in
+-                             # Guess yes on glibc systems.
+-              *-gnu* | gnu*) gl_cv_func_getgroups_works="guessing yes" ;;
+-+                            # Guess yes on musl systems.
+-+             *-musl*)       gl_cv_func_getgroups_works="guessing yes" ;;
+-                             # If we don't know, assume the worst.
+-              *)             gl_cv_func_getgroups_works="guessing no" ;;
+-            esac
+-diff --git a/m4/getline.m4 b/m4/getline.m4
+-index 5b2ead2..32f771c 100644
+---- a/m4/getline.m4
+-+++ b/m4/getline.m4
+-@@ -1,4 +1,4 @@
+--# getline.m4 serial 28
+-+# getline.m4 serial 29
+-
+- dnl Copyright (C) 1998-2003, 2005-2007, 2009-2019 Free Software Foundation,
+- dnl Inc.
+-@@ -16,6 +16,7 @@ dnl to do with the function we need.
+- AC_DEFUN([gl_FUNC_GETLINE],
+- [
+-   AC_REQUIRE([gl_STDIO_H_DEFAULTS])
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-
+-   dnl Persuade glibc <stdio.h> to declare getline().
+-   AC_REQUIRE([AC_USE_SYSTEM_EXTENSIONS])
+-@@ -28,9 +29,10 @@ AC_DEFUN([gl_FUNC_GETLINE],
+-                  gl_getline_needs_run_time_check=yes],
+-                 [am_cv_func_working_getline=no])
+-   if test $gl_getline_needs_run_time_check = yes; then
+--    AC_CACHE_CHECK([for working getline function], [am_cv_func_working_getline],
+--    [echo fooNbarN | tr -d '\012' | tr N '\012' > conftest.data
+--    AC_RUN_IFELSE([AC_LANG_SOURCE([[
+-+    AC_CACHE_CHECK([for working getline function],
+-+      [am_cv_func_working_getline],
+-+      [echo fooNbarN | tr -d '\012' | tr N '\012' > conftest.data
+-+       AC_RUN_IFELSE([AC_LANG_SOURCE([[
+- #    include <stdio.h>
+- #    include <stdlib.h>
+- #    include <string.h>
+-@@ -61,21 +63,28 @@ AC_DEFUN([gl_FUNC_GETLINE],
+-       fclose (in);
+-       return 0;
+-     }
+--    ]])], [am_cv_func_working_getline=yes] dnl The library version works.
+--    , [am_cv_func_working_getline=no] dnl The library version does NOT work.
+--    , dnl We're cross compiling. Assume it works on glibc2 systems.
+--      [AC_EGREP_CPP([Lucky GNU user],
+--         [
+-+    ]])],
+-+         [am_cv_func_working_getline=yes],
+-+         [am_cv_func_working_getline=no],
+-+         [dnl We're cross compiling.
+-+          dnl Guess it works on glibc2 systems and musl systems.
+-+          AC_EGREP_CPP([Lucky GNU user],
+-+            [
+- #include <features.h>
+- #ifdef __GNU_LIBRARY__
+-  #if (__GLIBC__ >= 2) && !defined __UCLIBC__
+-   Lucky GNU user
+-  #endif
+- #endif
+--         ],
+--         [am_cv_func_working_getline="guessing yes"],
+--         [am_cv_func_working_getline="guessing no"])]
+--    )])
+-+            ],
+-+            [am_cv_func_working_getline="guessing yes"],
+-+            [case "$host_os" in
+-+               *-musl*) am_cv_func_working_getline="guessing yes" ;;
+-+               *)       am_cv_func_working_getline="guessing no" ;;
+-+             esac
+-+            ])
+-+         ])
+-+      ])
+-   fi
+-
+-   if test $ac_cv_have_decl_getline = no; then
+-@@ -83,7 +92,8 @@ AC_DEFUN([gl_FUNC_GETLINE],
+-   fi
+-
+-   case "$am_cv_func_working_getline" in
+--    *no)
+-+    *yes) ;;
+-+    *)
+-       dnl Set REPLACE_GETLINE always: Even if we have not found the broken
+-       dnl getline function among $LIBS, it may exist in libinet and the
+-       dnl executable may be linked with -linet.
+-diff --git a/m4/gettimeofday.m4 b/m4/gettimeofday.m4
+-index d29b4bf..5e2ef6f 100644
+---- a/m4/gettimeofday.m4
+-+++ b/m4/gettimeofday.m4
+-@@ -1,4 +1,4 @@
+--# serial 25
+-+# serial 26
+-
+- # Copyright (C) 2001-2003, 2005, 2007, 2009-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -105,6 +105,8 @@ AC_DEFUN([gl_FUNC_GETTIMEOFDAY_CLOBBER],
+-       case "$host_os" in
+-                        # Guess all is fine on glibc systems.
+-         *-gnu* | gnu*) gl_cv_func_gettimeofday_clobber="guessing no" ;;
+-+                       # Guess all is fine on musl systems.
+-+        *-musl*)       gl_cv_func_gettimeofday_clobber="guessing no" ;;
+-                        # Guess no on native Windows.
+-         mingw*)        gl_cv_func_gettimeofday_clobber="guessing no" ;;
+-                        # If we don't know, assume the worst.
+-diff --git a/m4/link-follow.m4 b/m4/link-follow.m4
+-index cbd2dca..8ac7301 100644
+---- a/m4/link-follow.m4
+-+++ b/m4/link-follow.m4
+-@@ -1,4 +1,4 @@
+--# serial 20
+-+# serial 21
+- dnl Run a program to determine whether link(2) follows symlinks.
+- dnl Set LINK_FOLLOWS_SYMLINKS accordingly.
+-
+-@@ -88,6 +88,8 @@ AC_DEFUN([gl_FUNC_LINK_FOLLOWS_SYMLINK],
+-             case "$host_os" in
+-                                   # On glibc/Linux we know the result.
+-               linux*-gnu* | gnu*) gl_cv_func_link_follows_symlink="guessing no" ;;
+-+                                  # On musl/Linux we know the result.
+-+              linux*-musl*)       gl_cv_func_link_follows_symlink="guessing no" ;;
+-                                   # Otherwise, we don't know.
+-               *)                  gl_cv_func_link_follows_symlink=unknown ;;
+-             esac
+-diff --git a/m4/malloc.m4 b/m4/malloc.m4
+-index b9b8d4b..c469c45 100644
+---- a/m4/malloc.m4
+-+++ b/m4/malloc.m4
+-@@ -1,4 +1,4 @@
+--# malloc.m4 serial 17
+-+# malloc.m4 serial 19
+- dnl Copyright (C) 2007, 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -32,7 +32,7 @@ AC_DEFUN([_AC_FUNC_MALLOC_IF],
+-        [ac_cv_func_malloc_0_nonnull=no],
+-        [case "$host_os" in
+-           # Guess yes on platforms where we know the result.
+--          *-gnu* | gnu* | freebsd* | netbsd* | openbsd* \
+-+          *-gnu* | gnu* | *-musl* | freebsd* | netbsd* | openbsd* \
+-           | hpux* | solaris* | cygwin* | mingw*)
+-             ac_cv_func_malloc_0_nonnull="guessing yes" ;;
+-           # If we don't know, assume the worst.
+-diff --git a/m4/mkdir.m4 b/m4/mkdir.m4
+-index 4cd9590..366a3cd 100644
+---- a/m4/mkdir.m4
+-+++ b/m4/mkdir.m4
+-@@ -1,4 +1,4 @@
+--# serial 14
+-+# serial 15
+-
+- # Copyright (C) 2001, 2003-2004, 2006, 2008-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -62,6 +62,8 @@ AC_DEFUN([gl_FUNC_MKDIR],
+-       [case "$host_os" in
+-                         # Guess yes on glibc systems.
+-          *-gnu* | gnu*) gl_cv_func_mkdir_trailing_dot_works="guessing yes" ;;
+-+                        # Guess yes on musl systems.
+-+         *-musl*)       gl_cv_func_mkdir_trailing_dot_works="guessing yes" ;;
+-                         # Guess no on native Windows.
+-          mingw*)        gl_cv_func_mkdir_trailing_dot_works="guessing no" ;;
+-                         # If we don't know, assume the worst.
+-diff --git a/m4/mkstemp.m4 b/m4/mkstemp.m4
+-index ae24c3b..1b15c2e 100644
+---- a/m4/mkstemp.m4
+-+++ b/m4/mkstemp.m4
+-@@ -1,4 +1,4 @@
+--#serial 25
+-+#serial 26
+-
+- # Copyright (C) 2001, 2003-2007, 2009-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -59,6 +59,8 @@ AC_DEFUN([gl_FUNC_MKSTEMP],
+-           [case "$host_os" in
+-                             # Guess yes on glibc systems.
+-              *-gnu* | gnu*) gl_cv_func_working_mkstemp="guessing yes" ;;
+-+                            # Guess yes on musl systems.
+-+             *-musl*)       gl_cv_func_working_mkstemp="guessing yes" ;;
+-                             # Guess no on native Windows.
+-              mingw*)        gl_cv_func_working_mkstemp="guessing no" ;;
+-                             # If we don't know, assume the worst.
+-diff --git a/m4/perror.m4 b/m4/perror.m4
+-index 335be72..08e2db1 100644
+---- a/m4/perror.m4
+-+++ b/m4/perror.m4
+-@@ -1,4 +1,4 @@
+--# perror.m4 serial 7
+-+# perror.m4 serial 8
+- dnl Copyright (C) 2008-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -48,10 +48,12 @@ AC_DEFUN([gl_FUNC_PERROR],
+-             rm -rf conftest.txt1 conftest.txt2],
+-            [gl_cv_func_perror_works=no],
+-            [case "$host_os" in
+--                      # Guess yes on native Windows.
+--              mingw*) gl_cv_func_perror_works="guessing yes" ;;
+--                      # Otherwise guess no.
+--              *)      gl_cv_func_perror_works="guessing no" ;;
+-+                       # Guess yes on musl systems.
+-+              *-musl*) gl_cv_func_perror_works="guessing yes" ;;
+-+                       # Guess yes on native Windows.
+-+              mingw*)  gl_cv_func_perror_works="guessing yes" ;;
+-+                       # Otherwise guess no.
+-+              *)       gl_cv_func_perror_works="guessing no" ;;
+-             esac
+-            ])
+-         ])
+-diff --git a/m4/printf.m4 b/m4/printf.m4
+-index cbf6ae4..6d2280e 100644
+---- a/m4/printf.m4
+-+++ b/m4/printf.m4
+-@@ -1,4 +1,4 @@
+--# printf.m4 serial 60
+-+# printf.m4 serial 61
+- dnl Copyright (C) 2003, 2007-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -62,6 +62,8 @@ int main ()
+- changequote(,)dnl
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_printf_sizes_c99="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_printf_sizes_c99="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 5.
+-            freebsd[1-4].*)       gl_cv_func_printf_sizes_c99="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_printf_sizes_c99="guessing yes";;
+-@@ -240,6 +242,8 @@ int main ()
+- changequote(,)dnl
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_printf_infinite="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_printf_infinite="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 6.
+-            freebsd[1-5].*)       gl_cv_func_printf_infinite="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_printf_infinite="guessing yes";;
+-@@ -457,6 +461,8 @@ int main ()
+- changequote(,)dnl
+-                                          # Guess yes on glibc systems.
+-                    *-gnu* | gnu*)        gl_cv_func_printf_infinite_long_double="guessing yes";;
+-+                                         # Guess yes on musl systems.
+-+                   *-musl*)              gl_cv_func_printf_infinite_long_double="guessing yes";;
+-                                          # Guess yes on FreeBSD >= 6.
+-                    freebsd[1-5].*)       gl_cv_func_printf_infinite_long_double="guessing no";;
+-                    freebsd* | kfreebsd*) gl_cv_func_printf_infinite_long_double="guessing yes";;
+-@@ -575,6 +581,8 @@ int main ()
+-                [gl_cv_func_printf_directive_a="guessing yes"],
+-                [gl_cv_func_printf_directive_a="guessing no"])
+-              ;;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_printf_directive_a="guessing yes";;
+-                                  # Guess no on Android.
+-            linux*-android*)      gl_cv_func_printf_directive_a="guessing no";;
+-                                  # Guess no on native Windows.
+-@@ -625,6 +633,8 @@ int main ()
+- changequote(,)dnl
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_printf_directive_f="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_printf_directive_f="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 6.
+-            freebsd[1-5].*)       gl_cv_func_printf_directive_f="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_printf_directive_f="guessing yes";;
+-@@ -960,6 +970,8 @@ changequote(,)dnl
+-          case "$host_os" in
+-                             # Guess yes on glibc systems.
+-            *-gnu* | gnu*)   gl_cv_func_printf_flag_zero="guessing yes";;
+-+                            # Guess yes on musl systems.
+-+           *-musl*)         gl_cv_func_printf_flag_zero="guessing yes";;
+-                             # Guess yes on BeOS.
+-            beos*)           gl_cv_func_printf_flag_zero="guessing yes";;
+-                             # Guess no on Android.
+-@@ -1206,6 +1218,8 @@ changequote(,)dnl
+-          case "$host_os" in
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_snprintf_truncation_c99="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_snprintf_truncation_c99="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 5.
+-            freebsd[1-4].*)       gl_cv_func_snprintf_truncation_c99="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_snprintf_truncation_c99="guessing yes";;
+-@@ -1308,6 +1322,8 @@ int main ()
+- changequote(,)dnl
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_snprintf_retval_c99="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_snprintf_retval_c99="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 5.
+-            freebsd[1-4].*)       gl_cv_func_snprintf_retval_c99="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_snprintf_retval_c99="guessing yes";;
+-@@ -1400,6 +1416,8 @@ changequote(,)dnl
+-          case "$host_os" in
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_snprintf_directive_n="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_snprintf_directive_n="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 5.
+-            freebsd[1-4].*)       gl_cv_func_snprintf_directive_n="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_snprintf_directive_n="guessing yes";;
+-@@ -1554,6 +1572,8 @@ changequote(,)dnl
+-          case "$host_os" in
+-                                  # Guess yes on glibc systems.
+-            *-gnu* | gnu*)        gl_cv_func_vsnprintf_zerosize_c99="guessing yes";;
+-+                                 # Guess yes on musl systems.
+-+           *-musl*)              gl_cv_func_vsnprintf_zerosize_c99="guessing yes";;
+-                                  # Guess yes on FreeBSD >= 5.
+-            freebsd[1-4].*)       gl_cv_func_vsnprintf_zerosize_c99="guessing no";;
+-            freebsd* | kfreebsd*) gl_cv_func_vsnprintf_zerosize_c99="guessing yes";;
+-diff --git a/m4/putenv.m4 b/m4/putenv.m4
+-index f8960f6..342ba26 100644
+---- a/m4/putenv.m4
+-+++ b/m4/putenv.m4
+-@@ -1,4 +1,4 @@
+--# putenv.m4 serial 22
+-+# putenv.m4 serial 23
+- dnl Copyright (C) 2002-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -36,6 +36,8 @@ AC_DEFUN([gl_FUNC_PUTENV],
+-              [case "$host_os" in
+-                                # Guess yes on glibc systems.
+-                 *-gnu* | gnu*) gl_cv_func_svid_putenv="guessing yes" ;;
+-+                               # Guess yes on musl systems.
+-+                *-musl*)       gl_cv_func_svid_putenv="guessing yes" ;;
+-                                # Guess no on native Windows.
+-                 mingw*)        gl_cv_func_svid_putenv="guessing no" ;;
+-                                # If we don't know, assume the worst.
+-diff --git a/m4/realloc.m4 b/m4/realloc.m4
+-index f9f15ad..93066e8 100644
+---- a/m4/realloc.m4
+-+++ b/m4/realloc.m4
+-@@ -1,4 +1,4 @@
+--# realloc.m4 serial 15
+-+# realloc.m4 serial 17
+- dnl Copyright (C) 2007, 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -32,7 +32,7 @@ AC_DEFUN([_AC_FUNC_REALLOC_IF],
+-        [ac_cv_func_realloc_0_nonnull=no],
+-        [case "$host_os" in
+-           # Guess yes on platforms where we know the result.
+--          *-gnu* | gnu* | freebsd* | netbsd* | openbsd* \
+-+          *-gnu* | gnu* | *-musl* | freebsd* | netbsd* | openbsd* \
+-           | hpux* | solaris* | cygwin* | mingw*)
+-             ac_cv_func_realloc_0_nonnull="guessing yes" ;;
+-           # If we don't know, assume the worst.
+-diff --git a/m4/setenv.m4 b/m4/setenv.m4
+-index 6101274..a8f83d6 100644
+---- a/m4/setenv.m4
+-+++ b/m4/setenv.m4
+-@@ -1,4 +1,4 @@
+--# setenv.m4 serial 27
+-+# setenv.m4 serial 28
+- dnl Copyright (C) 2001-2004, 2006-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -37,6 +37,8 @@ AC_DEFUN([gl_FUNC_SETENV],
+-       [case "$host_os" in
+-                         # Guess yes on glibc systems.
+-          *-gnu* | gnu*) gl_cv_func_setenv_works="guessing yes" ;;
+-+                        # Guess yes on musl systems.
+-+         *-musl*)       gl_cv_func_setenv_works="guessing yes" ;;
+-                         # If we don't know, assume the worst.
+-          *)             gl_cv_func_setenv_works="guessing no" ;;
+-        esac
+-diff --git a/m4/signbit.m4 b/m4/signbit.m4
+-index bf5bce5..f7f2f3d 100644
+---- a/m4/signbit.m4
+-+++ b/m4/signbit.m4
+-@@ -1,4 +1,4 @@
+--# signbit.m4 serial 16
+-+# signbit.m4 serial 17
+- dnl Copyright (C) 2007-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -31,6 +31,8 @@ AC_DEFUN([gl_SIGNBIT],
+-         [case "$host_os" in
+-                           # Guess yes on glibc systems.
+-            *-gnu* | gnu*) gl_cv_func_signbit="guessing yes" ;;
+-+                          # Guess yes on musl systems.
+-+           *-musl*)       gl_cv_func_signbit="guessing yes" ;;
+-                           # Guess yes on native Windows.
+-            mingw*)        gl_cv_func_signbit="guessing yes" ;;
+-                           # If we don't know, assume the worst.
+-@@ -62,6 +64,8 @@ AC_DEFUN([gl_SIGNBIT],
+-         [case "$host_os" in
+-                           # Guess yes on glibc systems.
+-            *-gnu* | gnu*) gl_cv_func_signbit_gcc="guessing yes" ;;
+-+                          # Guess yes on musl systems.
+-+           *-musl*)       gl_cv_func_signbit_gcc="guessing yes" ;;
+-                           # Guess yes on mingw, no on MSVC.
+-            mingw*)        if test -n "$GCC"; then
+-                             gl_cv_func_signbit_gcc="guessing yes"
+-diff --git a/m4/sleep.m4 b/m4/sleep.m4
+-index 5f71cc7..7bab467 100644
+---- a/m4/sleep.m4
+-+++ b/m4/sleep.m4
+-@@ -1,4 +1,4 @@
+--# sleep.m4 serial 9
+-+# sleep.m4 serial 10
+- dnl Copyright (C) 2007-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -48,6 +48,8 @@ handle_alarm (int sig)
+-       [case "$host_os" in
+-                         # Guess yes on glibc systems.
+-          *-gnu* | gnu*) gl_cv_func_sleep_works="guessing yes" ;;
+-+                        # Guess yes on musl systems.
+-+         *-musl*)       gl_cv_func_sleep_works="guessing yes" ;;
+-                         # Guess no on native Windows.
+-          mingw*)        gl_cv_func_sleep_works="guessing no" ;;
+-                         # If we don't know, assume the worst.
+-diff --git a/m4/stpncpy.m4 b/m4/stpncpy.m4
+-index 83425dd..f8e1a7c 100644
+---- a/m4/stpncpy.m4
+-+++ b/m4/stpncpy.m4
+-@@ -1,4 +1,4 @@
+--# stpncpy.m4 serial 16
+-+# stpncpy.m4 serial 17
+- dnl Copyright (C) 2002-2003, 2005-2007, 2009-2019 Free Software Foundation,
+- dnl Inc.
+- dnl This file is free software; the Free Software Foundation
+-@@ -7,6 +7,8 @@ dnl with or without modifications, as long as this notice is preserved.
+-
+- AC_DEFUN([gl_FUNC_STPNCPY],
+- [
+-+  AC_REQUIRE([AC_CANONICAL_HOST]) dnl for cross-compiles
+-+
+-   dnl Persuade glibc <string.h> to declare stpncpy().
+-   AC_REQUIRE([AC_USE_SYSTEM_EXTENSIONS])
+-
+-@@ -69,12 +71,18 @@ int main ()
+- ]])],
+-         [gl_cv_func_stpncpy=yes],
+-         [gl_cv_func_stpncpy=no],
+--        [AC_EGREP_CPP([Thanks for using GNU], [
+-+        [dnl Guess yes on glibc systems and musl systems.
+-+         AC_EGREP_CPP([Thanks for using GNU], [
+- #include <features.h>
+- #ifdef __GNU_LIBRARY__
+-   Thanks for using GNU
+- #endif
+--], [gl_cv_func_stpncpy="guessing yes"], [gl_cv_func_stpncpy="guessing no"])
+-+],         [gl_cv_func_stpncpy="guessing yes"],
+-+           [case "$host_os" in
+-+              *-musl*) gl_cv_func_stpncpy="guessing yes" ;;
+-+              *)       gl_cv_func_stpncpy="guessing no" ;;
+-+            esac
+-+           ])
+-         ])
+-     ])
+-     case "$gl_cv_func_stpncpy" in
+-diff --git a/m4/strerror.m4 b/m4/strerror.m4
+-index b452f7f..2c90f31 100644
+---- a/m4/strerror.m4
+-+++ b/m4/strerror.m4
+-@@ -1,4 +1,4 @@
+--# strerror.m4 serial 19
+-+# strerror.m4 serial 20
+- dnl Copyright (C) 2002, 2007-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -26,6 +26,8 @@ AC_DEFUN([gl_FUNC_STRERROR],
+-         [case "$host_os" in
+-                           # Guess yes on glibc systems.
+-            *-gnu* | gnu*) gl_cv_func_working_strerror="guessing yes" ;;
+-+                          # Guess yes on musl systems.
+-+           *-musl*)       gl_cv_func_working_strerror="guessing yes" ;;
+-                           # If we don't know, assume the worst.
+-            *)             gl_cv_func_working_strerror="guessing no" ;;
+-          esac
+-@@ -80,6 +82,8 @@ AC_DEFUN([gl_FUNC_STRERROR_0],
+-       [case "$host_os" in
+-                         # Guess yes on glibc systems.
+-          *-gnu* | gnu*) gl_cv_func_strerror_0_works="guessing yes" ;;
+-+                        # Guess yes on musl systems.
+-+         *-musl*)       gl_cv_func_strerror_0_works="guessing yes" ;;
+-                         # Guess yes on native Windows.
+-          mingw*)        gl_cv_func_strerror_0_works="guessing yes" ;;
+-                         # If we don't know, assume the worst.
+-diff --git a/m4/strtod.m4 b/m4/strtod.m4
+-index 9912217..d68ab75 100644
+---- a/m4/strtod.m4
+-+++ b/m4/strtod.m4
+-@@ -1,4 +1,4 @@
+--# strtod.m4 serial 24
+-+# strtod.m4 serial 25
+- dnl Copyright (C) 2002-2003, 2006-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -115,9 +115,11 @@ numeric_equal (double x, double y)
+-            ],
+-            [gl_cv_func_strtod_works="guessing yes"],
+-            [case "$host_os" in
+--                      # Guess yes on native Windows.
+--              mingw*) gl_cv_func_strtod_works="guessing yes" ;;
+--              *)      gl_cv_func_strtod_works="guessing no" ;;
+-+                       # Guess yes on musl systems.
+-+              *-musl*) gl_cv_func_strtod_works="guessing yes" ;;
+-+                       # Guess yes on native Windows.
+-+              mingw*)  gl_cv_func_strtod_works="guessing yes" ;;
+-+              *)       gl_cv_func_strtod_works="guessing no" ;;
+-             esac
+-            ])
+-         ])
+-diff --git a/m4/strtold.m4 b/m4/strtold.m4
+-index 16b4eda..17125fe 100644
+---- a/m4/strtold.m4
+-+++ b/m4/strtold.m4
+-@@ -1,4 +1,4 @@
+--# strtold.m4 serial 2
+-+# strtold.m4 serial 4
+- dnl Copyright (C) 2002-2003, 2006-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -98,7 +98,12 @@ numeric_equal (long double x, long double y)
+- #endif
+-            ],
+-            [gl_cv_func_strtold_works="guessing yes"],
+--           [gl_cv_func_strtod_works="guessing no"])
+-+           [case "$host_os" in
+-+                       # Guess yes on musl systems.
+-+              *-musl*) gl_cv_func_strtold_works="guessing yes" ;;
+-+              *)       gl_cv_func_strtold_works="guessing no" ;;
+-+            esac
+-+           ])
+-         ])
+-       ])
+-     case "$gl_cv_func_strtold_works" in
+-diff --git a/m4/tzset.m4 b/m4/tzset.m4
+-index 1278801..afdfa8e 100644
+---- a/m4/tzset.m4
+-+++ b/m4/tzset.m4
+-@@ -1,4 +1,4 @@
+--# serial 11
+-+# serial 12
+-
+- # Copyright (C) 2003, 2007, 2009-2019 Free Software Foundation, Inc.
+- # This file is free software; the Free Software Foundation
+-@@ -70,6 +70,8 @@ main ()
+-        [case "$host_os" in
+-                          # Guess all is fine on glibc systems.
+-           *-gnu* | gnu*) gl_cv_func_tzset_clobber="guessing no" ;;
+-+                         # Guess all is fine on musl systems.
+-+          *-musl*)       gl_cv_func_tzset_clobber="guessing no" ;;
+-                          # Guess no on native Windows.
+-           mingw*)        gl_cv_func_tzset_clobber="guessing no" ;;
+-                          # If we don't know, assume the worst.
+-diff --git a/m4/ungetc.m4 b/m4/ungetc.m4
+-index ab8757b..08baf33 100644
+---- a/m4/ungetc.m4
+-+++ b/m4/ungetc.m4
+-@@ -1,4 +1,4 @@
+--# ungetc.m4 serial 6
+-+# ungetc.m4 serial 7
+- dnl Copyright (C) 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -41,12 +41,16 @@ AC_DEFUN_ONCE([gl_FUNC_UNGETC_WORKS],
+-            remove ("conftest.tmp");])],
+-         [gl_cv_func_ungetc_works=yes], [gl_cv_func_ungetc_works=no],
+-         [case "$host_os" in
+--                                       # Guess yes on glibc and bionic systems.
+--           *-gnu* | gnu* | *-android*) gl_cv_func_ungetc_works="guessing yes" ;;
+--                                       # Guess yes on native Windows.
+--           mingw*)                     gl_cv_func_ungetc_works="guessing yes" ;;
+--                                       # If we don't know, assume the worst.
+--           *)                          gl_cv_func_ungetc_works="guessing no" ;;
+-+                          # Guess yes on glibc systems.
+-+           *-gnu* | gnu*) gl_cv_func_ungetc_works="guessing yes" ;;
+-+                          # Guess yes on musl systems.
+-+           *-musl*)       gl_cv_func_ungetc_works="guessing yes" ;;
+-+                          # Guess yes on bionic systems.
+-+           *-android*)    gl_cv_func_ungetc_works="guessing yes" ;;
+-+                          # Guess yes on native Windows.
+-+           mingw*)        gl_cv_func_ungetc_works="guessing yes" ;;
+-+                          # If we don't know, assume the worst.
+-+           *)             gl_cv_func_ungetc_works="guessing no" ;;
+-          esac
+-         ])
+-     ])
+-diff --git a/m4/usleep.m4 b/m4/usleep.m4
+-index 59605a8..4a6bff0 100644
+---- a/m4/usleep.m4
+-+++ b/m4/usleep.m4
+-@@ -1,4 +1,4 @@
+--# usleep.m4 serial 5
+-+# usleep.m4 serial 6
+- dnl Copyright (C) 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -31,6 +31,8 @@ AC_DEFUN([gl_FUNC_USLEEP],
+-         [case "$host_os" in
+-                           # Guess yes on glibc systems.
+-            *-gnu* | gnu*) gl_cv_func_usleep_works="guessing yes" ;;
+-+                          # Guess yes on musl systems.
+-+           *-musl*)       gl_cv_func_usleep_works="guessing yes" ;;
+-                           # Guess no on native Windows.
+-            mingw*)        gl_cv_func_usleep_works="guessing no" ;;
+-                           # If we don't know, assume the worst.
+-diff --git a/m4/utimes.m4 b/m4/utimes.m4
+-index 7209b6d..5806d8f 100644
+---- a/m4/utimes.m4
+-+++ b/m4/utimes.m4
+-@@ -1,5 +1,5 @@
+- # Detect some bugs in glibc's implementation of utimes.
+--# serial 5
+-+# serial 6
+-
+- dnl Copyright (C) 2003-2005, 2009-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+-@@ -143,9 +143,11 @@ main ()
+-        [gl_cv_func_working_utimes=yes],
+-        [gl_cv_func_working_utimes=no],
+-        [case "$host_os" in
+--                  # Guess no on native Windows.
+--          mingw*) gl_cv_func_working_utimes="guessing no" ;;
+--          *)      gl_cv_func_working_utimes="guessing no" ;;
+-+                   # Guess yes on musl systems.
+-+          *-musl*) gl_cv_func_working_utimes="guessing yes" ;;
+-+                   # Guess no on native Windows.
+-+          mingw*)  gl_cv_func_working_utimes="guessing no" ;;
+-+          *)       gl_cv_func_working_utimes="guessing no" ;;
+-         esac
+-        ])
+-     ])
+-diff --git a/m4/wcwidth.m4 b/m4/wcwidth.m4
+-index baa2002..3952fd2 100644
+---- a/m4/wcwidth.m4
+-+++ b/m4/wcwidth.m4
+-@@ -1,4 +1,4 @@
+--# wcwidth.m4 serial 27
+-+# wcwidth.m4 serial 28
+- dnl Copyright (C) 2006-2019 Free Software Foundation, Inc.
+- dnl This file is free software; the Free Software Foundation
+- dnl gives unlimited permission to copy and/or distribute it,
+-@@ -98,9 +98,13 @@ int main ()
+-           [
+- changequote(,)dnl
+-            case "$host_os" in
+--                                        # Guess yes on glibc and AIX 7 systems.
+--             *-gnu* | gnu* | aix[7-9]*) gl_cv_func_wcwidth_works="guessing yes";;
+--             *)                         gl_cv_func_wcwidth_works="guessing no";;
+-+                            # Guess yes on glibc systems.
+-+             *-gnu* | gnu*) gl_cv_func_wcwidth_works="guessing yes";;
+-+                            # Guess yes on musl systems.
+-+             *-musl*)       gl_cv_func_wcwidth_works="guessing yes";;
+-+                            # Guess yes on AIX 7 systems.
+-+             aix[7-9]*)     gl_cv_func_wcwidth_works="guessing yes";;
+-+             *)             gl_cv_func_wcwidth_works="guessing no";;
+-            esac
+- changequote([,])dnl
+-           ])
+---
+-1.9.1
+-
+-
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index b39bef7cb2dc..7ab9df772752 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, buildPackages
+-, autoreconfHook, bison, texinfo, fetchurl, perl, xz, libiconv, gmp ? null
++, autoreconfHook, texinfo, fetchpatch, fetchurl, perl, xz, libiconv, gmp ? null
+ , aclSupport ? stdenv.isLinux, acl ? null
+ , attrSupport ? stdenv.isLinux, attr ? null
+ , selinuxSupport? false, libselinux ? null, libsepol ? null
+@@ -17,21 +17,19 @@ with lib;
+ 
+ stdenv.mkDerivation (rec {
+   pname = "coreutils";
+-  version = "8.31";
++  version = "8.32";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1zg9m79x1i2nifj4kb0waf9x3i5h6ydkypkjnbsb9rnwis8rqypz";
++    sha256 = "1yjcrh5hw70c0yn8zw55pd6j51dj90anpq8mmg649ps9g3gdhn24";
+   };
+ 
+-  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch
+-         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
+-         # To be removed in coreutils-8.32.
+-         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
+-         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
+-         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
+-         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
+-         ++ [ ./coreutils-8.31-android-cross.patch ];
++  patches = [(fetchpatch {
++    # remove me on 8.33
++    name = "coreutils-fix-ls-behavior";
++    url = "https://github.com/coreutils/coreutils/commit/10fcb97bd728f09d4a027eddf8ad2900f0819b0a.patch";
++    sha256 = "10zyc18611a427md65y3z14k3ks5w4vcgp12c2x8k46q0i7dp3gf";
++  })];
+ 
+   postPatch = ''
+     # The test tends to fail on btrfs,f2fs and maybe other unusual filesystems.
+@@ -72,9 +70,7 @@ stdenv.mkDerivation (rec {
+ 
+   outputs = [ "out" "info" ];
+ 
+-  nativeBuildInputs = [ perl xz.bin ]
+-    ++ optionals stdenv.hostPlatform.isCygwin [ autoreconfHook texinfo ]   # due to patch
+-    ++ optionals stdenv.hostPlatform.isMusl [ autoreconfHook bison ];   # due to patch
++  nativeBuildInputs = [ perl xz.bin ];
+   configureFlags = [ "--with-packager=https://NixOS.org" ]
+     ++ optional (singleBinary != false)
+       ("--enable-single-binary" + optionalString (isString singleBinary) "=${singleBinary}")
+@@ -88,7 +84,6 @@ stdenv.mkDerivation (rec {
+       "fu_cv_sys_stat_statfs2_bsize=yes"
+     ];
+ 
+-
+   buildInputs = [ gmp ]
+     ++ optional aclSupport acl
+     ++ optional attrSupport attr
+@@ -109,9 +104,7 @@ stdenv.mkDerivation (rec {
+   # Prevents attempts of running 'help2man' on cross-built binaries.
+   PERL = if stdenv.hostPlatform == stdenv.buildPlatform then null else "missing";
+ 
+-  # Saw random failures like ‘help2man: can't get '--help' info from
+-  # man/sha512sum.td/sha512sum’.
+-  enableParallelBuilding = false;
++  enableParallelBuilding = true;
+ 
+   NIX_LDFLAGS = optionalString selinuxSupport "-lsepol";
+   FORCE_UNSAFE_CONFIGURE = optionalString stdenv.hostPlatform.isSunOS "1";
