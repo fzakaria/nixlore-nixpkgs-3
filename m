@@ -1,66 +1,27 @@
-From: "James Cook" <jcook@cs.berkeley.edu>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dump: init at 0.4b46
-Date: Fri, 24 Apr 2020 12:03:09 +0000
-Message-ID: <85934.patch.df686d37aad3@nixpkgs.nixlore.dev>
-In-Reply-To: <85934@nixpkgs.nixlore.dev>
-References: <85934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
+Date: Fri, 24 Apr 2020 12:03:23 +0000
+Message-ID: <85899.rc414522282@nixpkgs.nixlore.dev>
+In-Reply-To: <85899.patch.92570e6b4c25@nixpkgs.nixlore.dev>
+References: <85899@nixpkgs.nixlore.dev> <85899.patch.92570e6b4c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85934/commits/df686d37aad35bb228b89661750adcd9005b9bc2
-X-GitHub-Login: falsifian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r414522282
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by dumping a small filesystem and extracting files from the dump using
-restore -i. It worked, but complained:
-  DUMP: WARNING: no file `/nix/store/y7r0q9l7663vii0j0lqlrwyi073z81n8-dump-0.4b46/etc/dumpdates'
----
- pkgs/tools/backup/dump/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/backup/dump/default.nix
+> diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      --replace "load_library(\"Xinerama\")" "ctypes.cdll.LoadLibrary(\"${libXinerama}/lib/libXinerama.so\")"
+> +    substituteInPlace screeninfo/enumerators/xrandr.py \
+> +      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
+> +      --replace "load_library(\"Xrandr\")" "ctypes.cdll.LoadLibrary(\"${libXrandr}/lib/libXrandr.so\")"
+> +  '';
+> +
+> +  propagatedBuildInputs = if isPy36 then [ dataclasses ] else [] ;
+> +  buildInputs = [ libX11 libXinerama libXrandr];
 
-diff --git a/pkgs/tools/backup/dump/default.nix b/pkgs/tools/backup/dump/default.nix
-new file mode 100644
-index 000000000000..38564e109d1c
---- /dev/null
-+++ b/pkgs/tools/backup/dump/default.nix
-@@ -0,0 +1,24 @@
-+# Tested with simple dump and restore -i, but complains that
-+# /nix/store/.../etc/dumpdates doesn't exist.
-+
-+{ stdenv, fetchurl, pkgconfig,
-+  e2fsprogs, ncurses, readline }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dump";
-+  version = "0.4b46";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/dump/dump-${version}.tar.gz";
-+    sha256 = "15rg5y15ak0ppqlhcih78layvg7cwp6hc16p3c58xs8svlkxjqc0";
-+  };
-+
-+  buildInputs = [ e2fsprogs pkgconfig ncurses readline ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://dump.sourceforge.io/";
-+    description = "Linux Ext2 filesystem dump/restore utilities";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ falsifian ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78f07dc3c166..ec55a25e153e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25284,6 +25284,8 @@ in
- 
-   dumb = callPackage ../misc/dumb { };
- 
-+  dump = callPackage ../tools/backup/dump { };
-+
-   ecdsatool = callPackage ../tools/security/ecdsatool { };
- 
-   emulationstation = callPackage ../misc/emulators/emulationstation { };
+This needs a `meta` attribute, and might not work on non-linux - or at least, packaging on MacOS would look different.
