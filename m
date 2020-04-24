@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyd: 1.5.2 -> 1.6.0
-Date: Fri, 24 Apr 2020 16:12:22 +0000
-Message-ID: <84966.merged.1587744742@nixpkgs.nixlore.dev>
-In-Reply-To: <84966@nixpkgs.nixlore.dev>
-References: <84966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
+Date: Fri, 24 Apr 2020 16:58:45 +0000
+Message-ID: <84943.c619131116@nixpkgs.nixlore.dev>
+In-Reply-To: <84943@nixpkgs.nixlore.dev>
+References: <84943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84966
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#issuecomment-619131116
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6695fdc961496648a1ddc38bac7b2c9e710df166.
+Thanks for the feedback @bhipple!
