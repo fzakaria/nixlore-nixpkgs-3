@@ -1,53 +1,65 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] yubikey-personalization: request libusb1 directly
-Date: Fri, 24 Apr 2020 22:01:37 +0000
-Message-ID: <85965.patch.f3a5fd548a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] cups: request libusb1 directly
+Date: Fri, 24 Apr 2020 22:01:38 +0000
+Message-ID: <85965.patch.2c621ff4f4ad@nixpkgs.nixlore.dev>
 In-Reply-To: <85965@nixpkgs.nixlore.dev>
 References: <85965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965/commits/f3a5fd548a76282b0fd808e118b09baa680105e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965/commits/2c621ff4f4ad4eb2467fc9f98bab327a25f2e3ac
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-personalization/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                     | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/misc/cups/default.nix      | 6 +++---
+ pkgs/top-level/all-packages.nix | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-personalization/default.nix b/pkgs/tools/misc/yubikey-personalization/default.nix
-index 41cb53d9d3ba..5ef828762f64 100644
---- a/pkgs/tools/misc/yubikey-personalization/default.nix
-+++ b/pkgs/tools/misc/yubikey-personalization/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, libusb, libyubikey, json_c }:
-+{ stdenv, fetchurl, pkgconfig, libusb1, libyubikey, json_c }:
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index f229ced8936d..b16c0645cda8 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -13,7 +13,7 @@
+ , acl
+ , gmp
+ , darwin
+-, libusb ? null
++, libusb1 ? null
+ , gnutls ? null
+ , avahi ? null
+ , libpaper ? null
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "yubikey-personalization";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
+   nativeBuildInputs = [ pkgconfig removeReferencesTo ];
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libusb libyubikey json_c ];
-+  buildInputs = [ libusb1 libyubikey json_c ];
- 
-   configureFlags = [
-     "--with-backend=libusb-1.0"
+-  buildInputs = [ zlib libjpeg libpng libtiff libusb gnutls libpaper ]
++  buildInputs = [ zlib libjpeg libpng libtiff libusb1 gnutls libpaper ]
+     ++ optionals stdenv.isLinux [ avahi pam dbus ]
+     ++ optional enableSystemd systemd
+     # Separate from above only to not modify order, to avoid mass rebuilds; merge this with the above at next big change.
+@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
+     "--enable-dbus"
+     "--enable-pam"
+     "--with-dbusdir=${placeholder "out"}/share/dbus-1"
+-  ] ++ optional (libusb != null) "--enable-libusb"
++  ] ++ optional (libusb1 != null) "--enable-libusb"
+     ++ optional (gnutls != null) "--enable-ssl"
+     ++ optional (avahi != null) "--enable-avahi"
+     ++ optional (libpaper != null) "--enable-libpaper"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0dc77f5165fd..c14ba92ce5ef 100644
+index c14ba92ce5ef..d2b58e1323d6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15062,9 +15062,7 @@ in
+@@ -25191,9 +25191,7 @@ in
  
-   yubikey-neo-manager = callPackage ../tools/misc/yubikey-neo-manager { };
+   clinfo = callPackage ../tools/system/clinfo { };
  
--  yubikey-personalization = callPackage ../tools/misc/yubikey-personalization {
+-  cups = callPackage ../misc/cups {
 -    libusb = libusb1;
 -  };
-+  yubikey-personalization = callPackage ../tools/misc/yubikey-personalization { };
++  cups = callPackage ../misc/cups { };
  
-   yubikey-personalization-gui = libsForQt5.callPackage ../tools/misc/yubikey-personalization-gui { };
+   cups-filters = callPackage ../misc/cups/filters.nix { };
  
