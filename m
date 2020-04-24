@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3d: Fix build: Use the same GCC version for boost dependency
-Date: Fri, 24 Apr 2020 15:13:31 +0000
-Message-ID: <85460.merged.1587741211@nixpkgs.nixlore.dev>
-In-Reply-To: <85460@nixpkgs.nixlore.dev>
-References: <85460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
+Date: Fri, 24 Apr 2020 15:27:36 +0000
+Message-ID: <85208.c619080285@nixpkgs.nixlore.dev>
+In-Reply-To: <85208@nixpkgs.nixlore.dev>
+References: <85208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85460
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619080285
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9e02db236a396f31c26efc03e6d0c6ee2edaacb.
+`irmin` packages build with this version of angstrom (tested using `nixpkgs-review`).
