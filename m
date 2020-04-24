@@ -1,33 +1,103 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm/compiler-rt.nix: add i{4,5,6}86 to X86 architecture
-Date: Fri, 24 Apr 2020 15:39:45 +0000
-Message-ID: <85945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm/compiler-rt.nix: add i{4,5,6}86 to X86 architecture
+Date: Fri, 24 Apr 2020 15:39:46 +0000
+Message-ID: <85945.patch.ff642c569488@nixpkgs.nixlore.dev>
+In-Reply-To: <85945@nixpkgs.nixlore.dev>
+References: <85945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85945/commits/ff642c5694881f5009232f85e956edeeb89e0f97
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #85622
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85945
-base-commit: d0818e2253f660f32c4f254801c881964efc895c
+ pkgs/development/compilers/llvm/10/compiler-rt.nix | 5 ++++-
+ pkgs/development/compilers/llvm/6/compiler-rt.nix  | 5 ++++-
+ pkgs/development/compilers/llvm/7/compiler-rt.nix  | 5 ++++-
+ pkgs/development/compilers/llvm/8/compiler-rt.nix  | 5 ++++-
+ pkgs/development/compilers/llvm/9/compiler-rt.nix  | 5 ++++-
+ 5 files changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt.nix b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+index 4d31229d64c4..c0ea436ae275 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt.nix
+@@ -55,7 +55,10 @@ stdenv.mkDerivation rec {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
+diff --git a/pkgs/development/compilers/llvm/6/compiler-rt.nix b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+index 1bdba107d7dd..abb6796e3c78 100644
+--- a/pkgs/development/compilers/llvm/6/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/6/compiler-rt.nix
+@@ -54,7 +54,10 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
+diff --git a/pkgs/development/compilers/llvm/7/compiler-rt.nix b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+index 055fb01215f0..e83a4a3c26f8 100644
+--- a/pkgs/development/compilers/llvm/7/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/7/compiler-rt.nix
+@@ -55,7 +55,10 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
+diff --git a/pkgs/development/compilers/llvm/8/compiler-rt.nix b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+index 573c198d6dac..b11659a78cc5 100644
+--- a/pkgs/development/compilers/llvm/8/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/8/compiler-rt.nix
+@@ -55,7 +55,10 @@ stdenv.mkDerivation {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
+diff --git a/pkgs/development/compilers/llvm/9/compiler-rt.nix b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+index c7723a982914..7d712017eae9 100644
+--- a/pkgs/development/compilers/llvm/9/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/9/compiler-rt.nix
+@@ -54,7 +54,10 @@ stdenv.mkDerivation rec {
+   # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
+   # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
+   # a flag and turn the flag off during the stdenv build.
+-  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
++  postPatch = ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
