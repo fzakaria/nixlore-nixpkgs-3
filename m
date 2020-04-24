@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdesktop: 2.0.1 -> 2.1.0
-Date: Fri, 24 Apr 2020 13:51:24 +0000
-Message-ID: <85938.merged.1587736284@nixpkgs.nixlore.dev>
-In-Reply-To: <85938@nixpkgs.nixlore.dev>
-References: <85938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: fix dconf db installation
+Date: Fri, 24 Apr 2020 13:55:30 +0000
+Message-ID: <85892.rc414595130@nixpkgs.nixlore.dev>
+In-Reply-To: <85892.rc414236182@nixpkgs.nixlore.dev>
+References: <85892@nixpkgs.nixlore.dev> <85892.rc414236182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85938
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892#discussion_r414595130
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a38f9ad220405ec7b90fdbf8583de556ee5bd9.
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -47,6 +48,14 @@ let
+>        makeWrapper ${glib.dev}/bin/glib-mkenums $out/bin/glib-mkenums --unset PYTHONPATH
+>      '';
+>    };
+> +  # make-dconf-override-db.sh needs to execute dbus-launch in the sandbox,
+
+Can confirm this works to copy the default value from GSettings schemas to the dconf database. Though I do not understand why would they do it, unless they do not use GSettings and access dconf database directly.
