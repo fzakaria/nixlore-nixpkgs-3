@@ -1,17 +1,17 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd-udev-settle.service is overused
-Date: Thu, 23 Apr 2020 00:41:53 +0000
-Message-ID: <73095.c618111380@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 05:06:06 +0000
+Message-ID: <73095.c618803862@nixpkgs.nixlore.dev>
 In-Reply-To: <73095@nixpkgs.nixlore.dev>
 References: <73095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-618111380
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/73095#issuecomment-618803862
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible to remove it from `dhcpdc.service`? Arch just relies on `network.target` (https://git.archlinux.org/svntogit/packages.git/tree/trunk/dhcpcd.service?h=packages/dhcpcd)
+Hi @asbachb . Sorry, I can't remember that far back, but there's some notes in the PR which brought in the commit, maybe it's helpful. It looks like I wasn't strictly happy with it even back then. :)
 
-Looking at the commit does not explain why it was added (https://github.com/NixOS/nixpkgs/commit/4c6171c173ef5e50ecbbc1157c035147462ee721) @srhb
+https://github.com/NixOS/nixpkgs/pull/45421
