@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions.python-language-server: init
-Date: Thu, 23 Apr 2020 13:51:28 +0000
-Message-ID: <70058.c618405542@nixpkgs.nixlore.dev>
-In-Reply-To: <70058@nixpkgs.nixlore.dev>
-References: <70058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quast: init at 5.0.2
+Date: Fri, 24 Apr 2020 08:17:01 +0000
+Message-ID: <70401.c618873374@nixpkgs.nixlore.dev>
+In-Reply-To: <70401@nixpkgs.nixlore.dev>
+References: <70401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70058#issuecomment-618405542
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/70401#issuecomment-618873374
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I feel like there are different ways to complete this and I am not confident enough to modify the dotnet packages I know you are already doing a lot but as a dotnet and python expert, I wonder if you could complete/help with this :) ?
+Sorry for the delay... I just added a link `quast` to the main executable `quast.py`. I did not rename it, because there's too many references to <script>.py into the Quast documentation and scripts.
