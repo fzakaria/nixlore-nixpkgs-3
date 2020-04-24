@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_*_hardened: index patches by major kernel version
-Date: Fri, 24 Apr 2020 11:24:24 +0000
-Message-ID: <85880.merged.1587727464@nixpkgs.nixlore.dev>
-In-Reply-To: <85880@nixpkgs.nixlore.dev>
-References: <85880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: fix dconf db installation
+Date: Fri, 24 Apr 2020 11:26:25 +0000
+Message-ID: <85892.c618955360@nixpkgs.nixlore.dev>
+In-Reply-To: <85892@nixpkgs.nixlore.dev>
+References: <85892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85880
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892#issuecomment-618955360
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16e4b9ca6969358ceb461fa9b5f9caca5fa8b32e.
+The ibus aspect of this looks okay to me, but I don't know enough about the dconf aspect to say.
