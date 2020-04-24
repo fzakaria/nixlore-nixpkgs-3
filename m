@@ -1,24 +1,23 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
-Date: Fri, 24 Apr 2020 12:50:56 +0000
-Message-ID: <85933.rc414550937@nixpkgs.nixlore.dev>
-In-Reply-To: <85933.rc414544302@nixpkgs.nixlore.dev>
-References: <85933@nixpkgs.nixlore.dev> <85933.rc414544302@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.haskell.compiler.ghc883 is broken (bootstrap with ghc865-binary fails)
+Date: Fri, 24 Apr 2020 12:53:33 +0000
+Message-ID: <85924.c618990530@nixpkgs.nixlore.dev>
+In-Reply-To: <85924@nixpkgs.nixlore.dev>
+References: <85924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#discussion_r414550937
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85924#issuecomment-618990530
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/docker-containers.nix b/nixos/modules/virtualisation/docker-containers.nix
-> @@ -208,21 +208,22 @@ let
->      mkAfter = map (x: "docker-${x}.service") container.dependsOn;
->    in rec {
->      wantedBy = [] ++ optional (container.autoStart) "multi-user.target";
-> -    after = [ "docker.service" "docker.socket" ] ++ mkAfter;
-> +    after = mkAfter;
->      requires = after;
+@monacoremo Thanks for creating this issue.
 
-Yeah, `mkAfter` name is confusing.
+Unfortunately, we don't always check to make sure the musl builds succeed before merging stuff in.
+
+If you wanted to fix this issue, we'd happily accept a PR.
+
+----------------------------------
+
+Also, @nh2 is doing a lot with the musl builds, especially in https://github.com/nh2/static-haskell-nix.  If you absolutely need a musl'd GHC, I'd suggest to use https://github.com/nh2/static-haskell-nix.
