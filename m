@@ -1,15 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
-Date: Fri, 24 Apr 2020 20:40:51 +0000
-Message-ID: <85933.c619229189@nixpkgs.nixlore.dev>
-In-Reply-To: <85933@nixpkgs.nixlore.dev>
-References: <85933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20200417 -> 20200424
+Date: Fri, 24 Apr 2020 20:41:20 +0000
+Message-ID: <85959.c619229395@nixpkgs.nixlore.dev>
+In-Reply-To: <85959@nixpkgs.nixlore.dev>
+References: <85959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#issuecomment-619229189
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85959#issuecomment-619229395
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For cgroupsv2 we have to wait for a new runc release or switch to crun.
+As there's a simple workaround, I'd be fine with merging, however we shouldn't backport this since this release seems to "break" existing configurations.
