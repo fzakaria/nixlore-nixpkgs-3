@@ -1,49 +1,51 @@
 From: "ingenieroariel" <ingenieroariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: python3Packages.apache-airflow: Webserver fails to start with "No module named 'airflow'"
-Date: Fri, 24 Apr 2020 15:53:05 +0000
-Message-ID: <84512.c619095195@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 15:55:12 +0000
+Message-ID: <84512.c619096362@nixpkgs.nixlore.dev>
 In-Reply-To: <84512@nixpkgs.nixlore.dev>
 References: <84512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84512#issuecomment-619095195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84512#issuecomment-619096362
 X-GitHub-Login: ingenieroariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are interested in helping debug, on a recent git checkout, you can do:
+airflow-wrapped is:
 
-```
-nix-build -A apache-airflow
-./result/bin/airflow initdb
-./result/bin/airflow webserver
-```
+```python
+#!/nix/store/syqcp8zb9c0vxj2sx6jbv5f9q7yki4jz-python3-3.7.7/bin/python3.7
+# -*- coding: utf-8 -*-
+#
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+import sys;import site;import functools;sys.argv[0] = '/nix/store/l8b7wpwwswfnx8fn86lk3biliqak8yqq-python3.7-apache-airflow-1.10.5/bin/airflow';functools.reduce(lambda k, p: site.addsitedir(p, k), ['/nix/store/l8b7wpwwswfnx8fn86lk3biliqak8yqq-python3.7-apache-airflow-1.10.5/lib/python3.7/site-packages','/nix/store/as7ys868sp1sraw25v8n9qyg69m91ay7-python3.7-alembic-1.3.2/lib/python3.7/site-packages','/nix/store/fm5dpmrk6764m3izdl461hi9hsg2babw-python3.7-Mako-1.1.1/lib/python3.7/site-packages','/nix/store/hadnldv7ckm66dz37mkifpvxsa7xzgaf-python3.7-MarkupSafe-1.1.1/lib/python3.7/site-packages','/nix/store/j9icidxvz5f7a7lbvk84wyll91lm9fv9-python3.7-SQLAlchemy-1.3.13/lib/python3.7/site-packages','/nix/store/m0d8j69qqpp0bd1w88sh2mnmcyxi46p9-python3.7-python-editor-1.0.4/lib/python3.7/site-packages','/nix/store/g741pd3n2v2zjqwswxv4x0qxr34hrmhd-python3.7-python-dateutil-2.8.1/lib/python3.7/site-packages','/nix/store/8wq3hfsck3k1qfjrib79jv96xp00raxq-python3.7-six-1.14.0/lib/python3.7/site-packages','/nix/store/rqx6b8vm3vixxim2p2a34cyja4d5ck83-python3.7-setuptools_scm-3.4.3/lib/python3.7/site-packages','/nix/store/qfi1h97flkdax6ag0n0aj7545xcivr5g-python3.7-setuptools-45.2.0/lib/python3.7/site-packages','/nix/store/sbiwbcvr6v8rg6m64mn27hp7dj8h5bnq-python3.7-cached-property-1.5.1/lib/python3.7/site-packages','/nix/store/7fab4pp4np2v11jbcaf5n4kfxmdrpiih-python3.7-colorlog-4.1.0/lib/python3.7/site-packages','/nix/store/iwkwaykzygpiif2d533lbx9ycj4prj10-python3.7-configparser-4.0.2/lib/python3.7/site-packages','/nix/store/a19s7kr0p8dyyz0sw5dqwvrz768gzsp8-python3.7-croniter-0.3.31/lib/python3.7/site-packages','/nix/store/0lh7lhyj4j81s8vj4d36xqww78naa17c-python3.7-dill-0.3.1.1/lib/python3.7/site-packages','/nix/store/6wpjcjrv1w535by8zb7ryhzwzwq532dh-python3.7-Flask-1.1.1/lib/python3.7/site-packages','/nix/store/jvlv78jmhccapbrfx0rmmd8vcb5l07ij-python3.7-itsdangerous-1.1.0/lib/python3.7/site-packages','/nix/store/l66s2rxh9k7m5bhh3nqy2l66gcwyzv66-python3.7-click-7.1.1/lib/python3.7/site-packages','/nix/store/l0x5q8lqvxj5zknnll8cdihh1axw9hmg-python3.7-Werkzeug-0.16.1/lib/python3.7/site-packages','/nix/store/f3nlwjf4y4qascnjjbvm51smfdnjs1a9-python3.7-Jinja2-2.11.1/lib/python3.7/site-packages','/nix/store/8sbm2kh4yxqgd97wp7p5jpww8kb8v5sy-python3.7-flask-admin-1.5.3/lib/python3.7/site-packages','/nix/store/dyp6klkrza12njhck8shc8al2qq4hndz-python3.7-wtforms-2.1/lib/python3.7/site-packages','/nix/store/rlw9fvi7wkx9vssb5gn9wyra189phb6s-python3.7-Babel-2.7.0/lib/python3.7/site-packages','/nix/store/65d9zbq73anghacjfr3zj8i4cnmgi356-python3.7-pytz-2019.3/lib/python3.7/site-packages','/nix/store/rg7xn0k8j4m3anprpgd5cy3miniyjxsi-python3.7-flask-appbuilder-2.3.0/lib/python3.7/site-packages','/nix/store/52rzp54ihhx40lj0qfz3nbaii4h2859f-python3.7-apispec-3.1.1/lib/python3.7/site-packages','/nix/store/z19qczyi5r6xbn0awpa6z8igc944qn4f-python3.7-colorama-0.4.3/lib/python3.7/site-packages','/nix/store/0mzpg09j8jin4zqicrxq548ja5fbki7m-python3.7-Flask-Babel-1.0.0/lib/python3.7/site-packages','/nix/store/6in41is3gm22in0hn3v9iqzy8pf1ap9l-python3.7-speaklater-1.3/lib/python3.7/site-packages','/nix/store/llpvrmdn81w6fbpnq96dl5852ibyyijm-python3.7-Flask-Login-0.4.1/lib/python3.7/site-packages','/nix/store/hx8g9brz0k1j95wa0p45l9ma8z76jl8h-python3.7-blinker-1.4/lib/python3.7/site-packages','/nix/store/92xhx8isx7w1qis89zxsp9w8xmvz2wj0-python3.7-flask-openid-1.2.5/lib/python3.7/site-packages','/nix/store/b6kygg7by37bjln19s7v63lzwvnydrbk-python3.7-python3-openid-3.1.0/lib/python3.7/site-packages','/nix/store/vjxww11cq2cxs8iiccb94pk8qi6s9ysa-python3.7-defusedxml-0.6.0/lib/python3.7/site-packages','/nix/store/nfnqlk5s6fzfjmnvs58aqggf93lqj3ja-python3.7-Flask-SQLAlchemy-2.4.1/lib/python3.7/site-packages','/nix/store/r9svnrrmhkkj48s4pwykpg897p9393rg-python3.7-Flask-WTF-0.14.2/lib/python3.7/site-packages','/nix/store/dp3xjjlnch72jx2kir24dh25fwl8c5y7-python3.7-nose-1.3.7/lib/python3.7/site-packages','/nix/store/1vkwlq2808a47dl6j5pw5vz1yvd48dmx-python3.7-coverage-4.5.4/lib/python3.7/site-packages','/nix/store/dnm31j1vli76wqkg8f3br9g1nqwxlgrx-python3.7-Flask-JWT-Extended-3.24.1/lib/python3.7/site-packages','/nix/store/yy5fw2a8jsh1c4kh1klhq7ng783nq6is-python3.7-PyJWT-1.7.1/lib/python3.7/site-packages','/nix/store/8b4myxbaib4bma3h7pwm323xhc0h4fyh-python3.7-packaging-20.1/lib/python3.7/site-packages','/nix/store/h7hdgmqpqvs1mfjg8vsg1wvdr7fanm5w-python3.7-pyparsing-2.4.6/lib/python3.7/site-packages','/nix/store/nyfxvr4js0ln8l6la0q5aq5w1a9adzfj-python3.7-pycparser-2.19/lib/python3.7/site-packages','/nix/store/rlpw0h2s9rj2kjfq3n5ykjyyqxryb13k-python3.7-cffi-1.14.0/lib/python3.7/site-packages','/nix/store/xq5isqx6syvdxvc6vc8fpv2yryzzf5zv-python3.7-cryptography-2.9/lib/python3.7/site-packages','/nix/store/a914g5ldn70k92j62w46rh0j0qr2q00d-python3.7-ecdsa-0.14.1/lib/python3.7/site-packages','/nix/store/hscnbb4cfqs3mcf2sczh0glyzzmmzryx-python3.7-jsonschema-3.2.0/lib/python3.7/site-packages','/nix/store/7906iy6a5630nxcphs4kpl8nj5vkb3f6-python3.7-attrs-19.3.0/lib/python3.7/site-packages','/nix/store/3mzlm8822rk9gm4w0r6v1pxhmkd6x1w3-python3.7-importlib-metadata-1.5.0/lib/python3.7/site-packages','/nix/store/cgi7bqrgymccrij9rab0jww7rb3s00nl-python3.7-zipp-0.6.0/lib/python3.7/site-packages','/nix/store/76iskzl0qzkg4r6kg7nfc9j31xl3z0mi-python3.7-more-itertools-8.0.2/lib/python3.7/site-packages','/nix/store/ik85nagk24cdml143160zipccnhdkby2-python3.7-pyrsistent-0.15.6/lib/python3.7/site-packages','/nix/store/74xcj81dj67njqak1xzsk22qqf8h0wah-python3.7-marshmallow-3.3.0/lib/python3.7/site-packages','/nix/store/dv983vml5gnpd77dzdaf7i2wpxli1iyc-python3.7-simplejson-3.17.0/lib/python3.7/site-packages','/nix/store/g2lg5hyqhv7ir3bdkphzn06195w98kgj-python3.7-marshmallow-enum-1.5.1/lib/python3.7/site-packages','/nix/store/qdgskpkxykw79w8agj95jmn045lf6jpp-python3.7-marshmallow-sqlalchemy-0.21.0/lib/python3.7/site-packages','/nix/store/wzcrgjw4chwclicmh2v8mrgk48yfjjqf-python3.7-prison-0.1.2/lib/python3.7/site-packages','/nix/store/3ch26ypzx5jqak3r1yparpapc8jiw9c7-python3.7-sqlalchemy-utils-0.36.0/lib/python3.7/site-packages','/nix/store/f90g6z6r5pfg9zqzv9nya2k1mazh5khx-python3.7-PyYAML-5.2/lib/python3.7/site-packages','/nix/store/0gcj6qijjyn2cl79nf3hgvb9370dpz5f-python3.7-flask-bcrypt-0.7.1/lib/python3.7/site-packages','/nix/store/1fyk9f52ri7vbx9rh4gs12rk4zb9f4ai-python3.7-bcrypt-3.1.7/lib/python3.7/site-packages','/nix/store/s7j7b6bfflak3gvbb0zz0l4mcd1lrrlg-python3.7-Flask-Caching-1.8.0/lib/python3.7/site-packages','/nix/store/gvk9kdxbc0x8l1g4pz73f4nfcch2vky4-python3.7-flask-swagger-0.2.14/lib/python3.7/site-packages','/nix/store/mwhjgx4wac7zk0l277k10h15gs6ly8jr-python3.7-funcsigs-1.0.2/lib/python3.7/site-packages','/nix/store/8bfwj384ppfbl55q8m0xc3abn9l1v82x-python3.7-future-0.18.2/lib/python3.7/site-packages','/nix/store/gydk8my4vpggrbccv6sq7y0l5drb7vy8-python3.7-GitPython-3.1.0/lib/python3.7/site-packages','/nix/store/02qp8an6hsr8fw229j5ig7gwjgfh76iq-python3.7-gitdb-4.0.2/lib/python3.7/site-packages','/nix/store/bgsh622mk28992mis9ypiv82lqcc5w4y-python3.7-smmap-3.0.1/lib/python3.7/site-packages','/nix/store/2jd36ff7yhlwh25dwf2dbcrj9xdm2fzc-python3.7-ddt-1.2.2/lib/python3.7/site-packages','/nix/store/xi2bbrnksf0gnzgrx1r7nx9hpbkrb9sj-python3.7-gunicorn-20.0.4/lib/python3.7/site-packages','/nix/store/vj3vavra1bn3vbadkn5jznfqazwcnc3k-python3.7-iso8601-0.1.12/lib/python3.7/site-packages','/nix/store/h6gaivxalq87ad9j9qfaivwawwzn91a2-python3.7-json-merge-patch-0.2/lib/python3.7/site-packages','/nix/store/nsqz3h2dksilni81z72myh8wgk8a4rdk-python3.7-ldap3-2.6.1/lib/python3.7/site-packages','/nix/store/a1b26mhkp9327c7li9i3sj8ngm6vn2k6-python3.7-pyasn1-0.4.8/lib/python3.7/site-packages','/nix/store/9i413lncpk9r0m67vn73myz76c40w0xk-python3.7-lxml-4.5.0/lib/python3.7/site-packages','/nix/store/8d1g09c8j399ji33lidrfq9qm2l76lkw-python3.7-lazy-object-proxy-1.4.3/lib/python3.7/site-packages','/nix/store/qfd6iq4y6xfqf40w2z0513qy1v28maby-python3.7-Markdown-3.1.1/lib/python3.7/site-packages','/nix/store/667sskqrzh71rw92ghcw66s5gbjx2v3h-python3.7-pandas-1.0.3/lib/python3.7/site-packages','/nix/store/q04vqj110zdf4cp2cg3445k52wv2yhp0-python3.7-scipy-1.4.1/lib/python3.7/site-packages','/nix/store/5nrzmkl70n8xsms2xwb25yzn1mhwvyhk-python3.7-numpy-1.18.1/lib/python3.7/site-packages','/nix/store/hdzn80dpwxh1lg4gnghwncgqhh4hmdjg-python3.7-numexpr-2.7.1/lib/python3.7/site-packages','/nix/store/n98q8sa05crlxad8bhqsrn7ckzi3kcfl-python3.7-xlrd-1.2.0/lib/python3.7/site-packages','/nix/store/9f03rc8r63sqqk2rx3v65m8jhxlvdd9a-python3.7-Bottleneck-1.3.1/lib/python3.7/site-packages','/nix/store/jwdappdrfbmmywcjbjljjz1dz4n2zv4q-python3.7-html5lib-1.0.1/lib/python3.7/site-packages','/nix/store/1qxbcdzrgk5i9v6skiwg26sa99v73p3h-python3.7-webencodings-0.5.1/lib/python3.7/site-packages','/nix/store/8njw6wchnrkzfil8752hxdrzmh8zklfa-python3.7-beautifulsoup4-4.8.2/lib/python3.7/site-packages','/nix/store/g04wmc427x01afybw7b6ni95czpakqxc-python3.7-soupsieve-1.9.5/lib/python3.7/site-packages','/nix/store/0bqn6z18h42r9ai35458dx2zdw598vvj-python3.7-openpyxl-3.0.2/lib/python3.7/site-packages','/nix/store/g2h6v8nkm0187zaa94jndphazyr96qvi-python3.7-jdcal-1.4.1/lib/python3.7/site-packages','/nix/store/zp02cxhsbkaxjvh32vxkvwxq350q8mig-python3.7-et_xmlfile-1.0.1/lib/python3.7/site-packages','/nix/store/ra2nmj9l26j4nn5cwizca99r88pi1dmx-python3.7-tables-3.6.1/lib/python3.7/site-packages','/nix/store/hy0mjvgf0pz1fvkxc5vbbpfxsy7h9416-python3.7-mock-3.0.5/lib/python3.7/site-packages','/nix/store/s9kfxlgqf98k6ycw2qvid1637jdcl21a-python3.7-pbr-5.4.4/lib/python3.7/site-packages','/nix/store/329f8rlsvkgi8yipngys1zmzjfkb6g33-python3.7-xlwt-1.3.0/lib/python3.7/site-packages','/nix/store/pyd4j6qp384dccra0gf10lq48xnzj515-python3.7-pendulum-2.0.5/lib/python3.7/site-packages','/nix/store/n69h7nlgv06b0rbyz6yid79162mdngqq-python3.7-pytzdata-2019.3/lib/python3.7/site-packages','/nix/store/7n22ay1an3xzvmcdspfdbkgk6z815hv6-python3.7-psutil-5.7.0/lib/python3.7/site-packages','/nix/store/j29xzrayzxmm4ifs3vw5qgd922s26v0d-python3.7-Pygments-2.5.2/lib/python3.7/site-packages','/nix/store/78mhx6klcqxkipqaa2hd2nkvhwkh1xch-python3.7-docutils-0.16/lib/python3.7/site-packages','/nix/store/hgixccigabr60pdv720p1nsr95a9ly7v-python3.7-python-daemon-2.2.4/lib/python3.7/site-packages','/nix/store/cin2k2zv3wim0fc7kjifwrhmc68wy9h2-python3.7-lockfile-0.12.2/lib/python3.7/site-packages','/nix/store/kmhb70nif21xfg7434rgb82855z9qqjy-python3.7-requests-2.22.0/lib/python3.7/site-packages','/nix/store/n45v09q4wbqwhmlpc2zbqc14a47flbqm-python3.7-urllib3-1.25.8/lib/python3.7/site-packages','/nix/store/l2p2cihvqijiqlhf9v0m8vn3dz9d4js0-python3.7-idna-2.8/lib/python3.7/site-packages','/nix/store/7favzsnm58x787mkdjvsvgdh6plxciys-python3.7-pyOpenSSL-19.1.0/lib/python3.7/site-packages','/nix/store/mrj2g3k2izkbrmdfs8hph3yp59zqbf10-python3.7-certifi-2019.11.28/lib/python3.7/site-packages','/nix/store/617zihgsdbanw4xqcq5hbg6alx7q6mci-python3.7-pysocks-1.7.1/lib/python3.7/site-packages','/nix/store/wyvzykym54601iry33v05hzp864cbqzi-python3.7-chardet-3.0.4/lib/python3.7/site-packages','/nix/store/3ql73q3r2qf0yk80k371s3j8fc835csk-python3.7-setproctitle-1.1.10/lib/python3.7/site-packages','/nix/store/nqhiqcvayd6lvfhrflq3zaj81h2j5f30-python3.7-tabulate-0.8.6/lib/python3.7/site-packages','/nix/store/yvzpw3m5qyy2l93nncf4xs2dg9fcyh2k-python3.7-tenacity-6.0.0/lib/python3.7/site-packages','/nix/store/d4i6cj0p4w89xjjp4378766jb9bzzmsa-python3.7-termcolor-1.1.0/lib/python3.7/site-packages','/nix/store/7va6jz36jkl9mqg3iqq1wqrimm106w1c-python3.7-text-unidecode-1.3/lib/python3.7/site-packages','/nix/store/dg7wzk6k1h1k4sz0v7420nyd62r4chgk-python3.7-thrift-0.13.0/lib/python3.7/site-packages','/nix/store/04a4c3dq5isv7n0xlwjqbj2dr8wvgkrl-python3.7-tzlocal-2.0.0/lib/python3.7/site-packages','/nix/store/1gcbyrwigqy2lidxc414w3rhlgw30952-python3.7-unicodecsv-0.14.1/lib/python3.7/site-packages','/nix/store/zpxark0dsfgxrvvfnb311mp9l48ww64g-python3.7-zope.deprecation-4.4.0/lib/python3.7/site-packages'], site._init_pathinfo());
+import os
+from airflow import configuration
+from airflow.bin.cli import CLIFactory
 
-For others following, this is what the airflow command being run expands to:
+if __name__ == '__main__':
 
-```
-#! /nix/store/kgp3vq8l9yb8mzghbw83kyr3f26yqvsz-bash-4.4-p23/bin/bash -e
-export PATH='/nix/store/syqcp8zb9c0vxj2sx6jbv5f9q7yki4jz-python3-3.7.7/bin:/nix/store/l8b7wpwwswfnx8fn86lk
-3biliqak8yqq-python3.7-apache-airflow-1.10.5/bin:/nix/store/as7ys868sp1sraw25v8n9qyg69m91ay7-python3.7-ale
-mbic-1.3.2/bin:/nix/store/fm5dpmrk6764m3izdl461hi9hsg2babw-python3.7-Mako-1.1.1/bin:/nix/store/qfi1h97flkd
-ax6ag0n0aj7545xcivr5g-python3.7-setuptools-45.2.0/bin:/nix/store/0lh7lhyj4j81s8vj4d36xqww78naa17c-python3.
-7-dill-0.3.1.1/bin:/nix/store/6wpjcjrv1w535by8zb7ryhzwzwq532dh-python3.7-Flask-1.1.1/bin:/nix/store/rlw9fv
-i7wkx9vssb5gn9wyra189phb6s-python3.7-Babel-2.7.0/bin:/nix/store/rg7xn0k8j4m3anprpgd5cy3miniyjxsi-python3.7
--flask-appbuilder-2.3.0/bin:/nix/store/dp3xjjlnch72jx2kir24dh25fwl8c5y7-python3.7-nose-1.3.7/bin:/nix/stor
-e/1vkwlq2808a47dl6j5pw5vz1yvd48dmx-python3.7-coverage-4.5.4/bin:/nix/store/yy5fw2a8jsh1c4kh1klhq7ng783nq6i
-s-python3.7-PyJWT-1.7.1/bin:/nix/store/hscnbb4cfqs3mcf2sczh0glyzzmmzryx-python3.7-jsonschema-3.2.0/bin:/ni
-x/store/gvk9kdxbc0x8l1g4pz73f4nfcch2vky4-python3.7-flask-swagger-0.2.14/bin:/nix/store/8bfwj384ppfbl55q8m0
-xc3abn9l1v82x-python3.7-future-0.18.2/bin:/nix/store/xi2bbrnksf0gnzgrx1r7nx9hpbkrb9sj-python3.7-gunicorn-2
-0.0.4/bin:/nix/store/h6gaivxalq87ad9j9qfaivwawwzn91a2-python3.7-json-merge-patch-0.2/bin:/nix/store/qfd6iq
-4y6xfqf40w2z0513qy1v28maby-python3.7-Markdown-3.1.1/bin:/nix/store/5nrzmkl70n8xsms2xwb25yzn1mhwvyhk-python
-3.7-numpy-1.18.1/bin:/nix/store/n98q8sa05crlxad8bhqsrn7ckzi3kcfl-python3.7-xlrd-1.2.0/bin:/nix/store/ra2nm
-j9l26j4nn5cwizca99r88pi1dmx-python3.7-tables-3.6.1/bin:/nix/store/s9kfxlgqf98k6ycw2qvid1637jdcl21a-python3
-.7-pbr-5.4.4/bin:/nix/store/j29xzrayzxmm4ifs3vw5qgd922s26v0d-python3.7-Pygments-2.5.2/bin:/nix/store/78mhx
-6klcqxkipqaa2hd2nkvhwkh1xch-python3.7-docutils-0.16/bin:/nix/store/wyvzykym54601iry33v05hzp864cbqzi-python
-3.7-chardet-3.0.4/bin:/nix/store/nqhiqcvayd6lvfhrflq3zaj81h2j5f30-python3.7-tabulate-0.8.6/bin'${PATH:+':'
-}$PATH
-export PYTHONNOUSERSITE='true'
-exec -a "$0" "/nix/store/l8b7wpwwswfnx8fn86lk3biliqak8yqq-python3.7-apache-airflow-1.10.5/bin/.airflow-wra
-pped"  "$@"
+    if configuration.conf.get("core", "security") == 'kerberos':
+        os.environ['KRB5CCNAME'] = configuration.conf.get('kerberos', 'ccache')
+        os.environ['KRB5_KTNAME'] = configuration.conf.get('kerberos', 'keytab')
+
+    parser = CLIFactory.get_parser()
+    args = parser.parse_args()
+    args.func(args)
 ```
