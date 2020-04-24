@@ -1,15 +1,15 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] pythonPackages.stem: unbroken at 1.8.0
-Date: Fri, 24 Apr 2020 20:02:20 +0000
-Message-ID: <85642.c619214321@nixpkgs.nixlore.dev>
-In-Reply-To: <85642@nixpkgs.nixlore.dev>
-References: <85642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: update to 1.18.0
+Date: Fri, 24 Apr 2020 20:02:43 +0000
+Message-ID: <85856.c619214494@nixpkgs.nixlore.dev>
+In-Reply-To: <85856@nixpkgs.nixlore.dev>
+References: <85856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85642#issuecomment-619214321
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85856#issuecomment-619214494
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drewrisinger Ah, I now see the ambiguity and edited the header to clarify it.
+Ran some tests locally as well. Let's merge this in - thanks!
