@@ -1,17 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.qiskit: 0.17.0 -> 0.18.2
-Date: Fri, 24 Apr 2020 02:18:52 +0000
-Message-ID: <84943.r399595914@nixpkgs.nixlore.dev>
-In-Reply-To: <84943@nixpkgs.nixlore.dev>
-References: <84943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
+Date: Fri, 24 Apr 2020 08:43:14 +0000
+Message-ID: <85026.c618885385@nixpkgs.nixlore.dev>
+In-Reply-To: <85026@nixpkgs.nixlore.dev>
+References: <85026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84943#pullrequestreview-399595914
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026#issuecomment-618885385
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+I've updated the description to reflect all the changes I've made since the start.
