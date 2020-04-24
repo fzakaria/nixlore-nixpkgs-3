@@ -1,40 +1,38 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.scrapy: 2.0.1 -> 2.1.0
-Date: Fri, 24 Apr 2020 11:28:59 +0000
-Message-ID: <85929.patch.191dc0fb06a1@nixpkgs.nixlore.dev>
-In-Reply-To: <85929@nixpkgs.nixlore.dev>
-References: <85929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python-language-server: init at 2020-04-24
+Date: Fri, 24 Apr 2020 11:29:38 +0000
+Message-ID: <85930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85929/commits/191dc0fb06a1fe9f463a741158afaa29803839a3
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index 05c0c43c15c7..2827f7151f4d 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -26,7 +26,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.0.1";
-+  version = "2.1.0";
-   pname = "Scrapy";
- 
-   disabled = isPy27;
-@@ -78,7 +78,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "85581a01f4160a103ca9906ffa4e44474f4ecd1685f0934728892c58ebf111f6";
-+    sha256 = "640aea0f9be9b055f5cfec5ab78ee88bb37a5be3809b138329bd2af51392ec7f";
-   };
- 
-   postInstall = ''
+###### Motivation for this change
+
+This is the Microsoft implementation of the Language Server Protocol server for Python, used to support IDE features in compatible development environments.
+
+Nixpkgs already includes this, sort of--it's already bundled as part of [vscode-extensions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/misc/vscode-extensions/python/default.nix#L31). However, the way it is bundled isn't ideal--it's simply downloaded from an API under `https://pvsc.azureedge.net`. I read that this is not recommended, since this URL is more of an internal API for VSCode. Downloading binaries also doesn't let us use the most recent code on the master branch of Github.
+
+Instead, this PR a) builds the language server from source and b) exposes it as a top-level application, so it can be installed/used independently of VSCode.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Ubuntu
+- [N/A] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85930
+base-commit: ee032804f859c45817d971046607765121b38ab5
