@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.17.3 -> 1.18.0
-Date: Fri, 24 Apr 2020 07:35:15 +0000
-Message-ID: <85869.c618854888@nixpkgs.nixlore.dev>
-In-Reply-To: <85869@nixpkgs.nixlore.dev>
-References: <85869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websocat: fix wrapping
+Date: Fri, 24 Apr 2020 07:38:17 +0000
+Message-ID: <85909.r399709253@nixpkgs.nixlore.dev>
+In-Reply-To: <85909@nixpkgs.nixlore.dev>
+References: <85909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85869#issuecomment-618854888
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85909#pullrequestreview-399709253
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think `buildGoModule` is needed as the go deps are already vendored?
+Approved.
+
+LGTM, thank you!
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
