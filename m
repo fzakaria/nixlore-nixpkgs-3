@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: fix dconf db installation
-Date: Fri, 24 Apr 2020 13:40:55 +0000
-Message-ID: <85892.rc414584530@nixpkgs.nixlore.dev>
-In-Reply-To: <85892.rc414236182@nixpkgs.nixlore.dev>
-References: <85892@nixpkgs.nixlore.dev> <85892.rc414236182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] signal-desktop: 1.33.1 -> 1.33.3 (backport)
+Date: Fri, 24 Apr 2020 13:43:02 +0000
+Message-ID: <85937.merged.1587735782@nixpkgs.nixlore.dev>
+In-Reply-To: <85937@nixpkgs.nixlore.dev>
+References: <85937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892#discussion_r414584530
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85937
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-> @@ -47,6 +48,14 @@ let
->        makeWrapper ${glib.dev}/bin/glib-mkenums $out/bin/glib-mkenums --unset PYTHONPATH
->      '';
->    };
-> +  # make-dconf-override-db.sh needs to execute dbus-launch in the sandbox,
-
-Oh, right. I did not notice we were previously replacing the file with a blank script.
+Merged into release-20.03 as b18d66f5d588f077e66b250602bfe4c70c441b8d.
