@@ -1,12 +1,12 @@
 From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
-Date: Fri, 24 Apr 2020 13:35:50 +0000
-Message-ID: <85933.rc414580964@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 13:36:07 +0000
+Message-ID: <85933.rc414581185@nixpkgs.nixlore.dev>
 In-Reply-To: <85933.rc414545641@nixpkgs.nixlore.dev>
 References: <85933@nixpkgs.nixlore.dev> <85933.rc414545641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#discussion_r414580964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#discussion_r414581185
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          default = "none";
 > +          default = "journald";
 
-`podman` will also write to stderr/stdout. 
-I've updated the service definition with:
-```
-StandardOutput = "null";
-StandardError = "null";
-```
-
-We'll leave logging entirely to `podman`.
+Note: I'd kept the default "none" but podman doesn't have that one.
