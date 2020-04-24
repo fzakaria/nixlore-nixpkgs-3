@@ -1,27 +1,32 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
-Date: Fri, 24 Apr 2020 19:40:12 +0000
-Message-ID: <85899.rc414818263@nixpkgs.nixlore.dev>
-In-Reply-To: <85899.rc414523078@nixpkgs.nixlore.dev>
-References: <85899@nixpkgs.nixlore.dev> <85899.rc414523078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
+Date: Fri, 24 Apr 2020 19:43:17 +0000
+Message-ID: <85955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r414818263
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  propagatedBuildInputs = with pythonPackages; [ screeninfo paramiko pynput libevdev ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A program to use a reMarkable as a graphics tablet";
-> +    homepage = "https://github.com/evidlo/remarkable_mouse";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.nickhu ];
-> +    platforms = platforms.all;
+###### Motivation for this change
+Add mate-tweak, because it's missing.
 
-It's advertised to work on Mac, but I have no means of testing.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85955
+base-commit: 7e4d5a836012282634ba33c5fa6579a9ac803f1a
