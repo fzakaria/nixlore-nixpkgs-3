@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Fri, 24 Apr 2020 01:45:49 +0000
-Message-ID: <84117.c618756106@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 01:57:50 +0000
+Message-ID: <84117.rc414237837@nixpkgs.nixlore.dev>
+In-Reply-To: <84117.rc413308533@nixpkgs.nixlore.dev>
+References: <84117@nixpkgs.nixlore.dev> <84117.rc413308533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-618756106
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#discussion_r414237837
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merged the fmt update. Do you have an expression for master I could test?
+> diff --git a/pkgs/misc/emulators/yuzu-mainline/default.nix b/pkgs/misc/emulators/yuzu-mainline/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # Trick the configure system
+> +  preConfigure = ''
+> +    sed -n 's,^ *path = \(.*\),\1,p' .gitmodules | while read path; do
+> +      mkdir "$path/.git"
+> +    done
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake libressl ];
 
-There is no explicit yuzu-master expression, it's rarely in a buildable state from my experience. That's why yuzu-mainline is preferred.
+This is very suspicious.
