@@ -1,17 +1,30 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "olynch" <olynch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Thu, 23 Apr 2020 19:46:44 +0000
-Message-ID: <81917.c618624363@nixpkgs.nixlore.dev>
-In-Reply-To: <81917@nixpkgs.nixlore.dev>
-References: <81917@nixpkgs.nixlore.dev>
+Subject: Re: julia_13 doesn't build
+Date: Fri, 24 Apr 2020 14:07:37 +0000
+Message-ID: <82008.c619032359@nixpkgs.nixlore.dev>
+In-Reply-To: <82008@nixpkgs.nixlore.dev>
+References: <82008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#issuecomment-618624363
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82008#issuecomment-619032359
+X-GitHub-Login: olynch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens since Firefox 75 is released now and 76 should already be in the beta channel you might want to give this another shot, if you have time. If not feel free to simply ignore this comment ;)
-
-It would also be also nice if we had VA-API support for the `firefox` package that we build from source, but that seems outside the scope of this PR (and Firefox rebuilds most likely take a very long time).
+For those who are frustrated by this, dropping in
+```
+      (stdenv.mkDerivation {
+            name = "julia";
+            src = pkgs.fetchurl {
+                  url = "https://julialang-s3.julialang.org/bin/linux/x64/1.4/julia-1.4.1-linux-x86_64.tar.gz";
+                  sha256 = "02k1a17lw7jdzc1ngbr6z6lqs3ivg8h95yxf7i61fy6nmsnqqvgx";
+            };
+            installPhase = ''
+              mkdir $out
+              cp -R * $out/
+            '';
+            dontStrip = true;
+      })
+```
+into the packages list of a fully-loaded FHS works. I run julia in a FHS anyways, because libraries need it, so it's not a big drawback.
