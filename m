@@ -1,33 +1,47 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] websocat: fix wrapping
-Date: Fri, 24 Apr 2020 02:41:25 +0000
-Message-ID: <85909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] websocat: fix wrapping
+Date: Fri, 24 Apr 2020 02:41:26 +0000
+Message-ID: <85909.patch.42fbcb7d9ba7@nixpkgs.nixlore.dev>
+In-Reply-To: <85909@nixpkgs.nixlore.dev>
+References: <85909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85909/commits/42fbcb7d9ba75f21e7c9e926999fca3b6f86cbf9
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When called with the option `sh-c:...`, websocat looks for `sh` in `$PATH`. However, there are situations where `$PATH` doesn't contain `sh`, such as when called as a systemd unit. This pull request adds the necessary wrapping.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85909
-base-commit: 5e6adf78e9644e24ca494c3ba64400e5eea5bd1d
+ pkgs/tools/misc/websocat/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/websocat/default.nix b/pkgs/tools/misc/websocat/default.nix
+index 14617f207dbe..7870974531ee 100644
+--- a/pkgs/tools/misc/websocat/default.nix
++++ b/pkgs/tools/misc/websocat/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, openssl, rustPlatform, Security }:
++{ stdenv, fetchFromGitHub, pkgconfig, openssl, rustPlatform, Security, makeWrapper, bash }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "websocat";
+@@ -14,9 +14,17 @@ rustPlatform.buildRustPackage rec {
+   cargoBuildFlags = [ "--features=ssl" ];
+   cargoSha256 = "09chj0bgf4r8v5cjq0hvb84zvh98nrzrh1m0wdqjy5gi7zc30cis";
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig makeWrapper ];
+   buildInputs = [ openssl ] ++ stdenv.lib.optional stdenv.isDarwin Security;
+ 
++  # The wrapping is required so that the "sh-c" option of websocat works even
++  # if sh is not in the PATH (as can happen, for instance, when websocat is
++  # started as a systemd service).
++  postInstall = ''
++    wrapProgram $out/bin/websocat \
++      --prefix PATH : ${stdenv.lib.makeBinPath [ bash ]}
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Command-line client for WebSockets (like netcat/socat)";
+     homepage = "https://github.com/vi/websocat";
