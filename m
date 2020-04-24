@@ -1,337 +1,249 @@
-From: "Gabor Greif" <ggreif@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] ghc: drop 8.8.1
-Date: Fri, 24 Apr 2020 10:32:03 +0000
-Message-ID: <85926.patch.a634bd0fd72a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] LTS Haskell 15.9
+Date: Fri, 24 Apr 2020 10:32:04 +0000
+Message-ID: <85926.patch.3186054a269e@nixpkgs.nixlore.dev>
 In-Reply-To: <85926@nixpkgs.nixlore.dev>
 References: <85926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85926/commits/a634bd0fd72ac4d3e41c278a6c76b0f83a0a924c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85926/commits/3186054a269e2608e09991e691be73b5d3cdd67f
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/haskell.section.md |   2 -
- pkgs/development/compilers/elm/default.nix  |   6 +-
- pkgs/development/compilers/ghc/8.8.1.nix    | 236 --------------------
- pkgs/top-level/haskell-packages.nix         |  11 -
- 4 files changed, 3 insertions(+), 252 deletions(-)
- delete mode 100644 pkgs/development/compilers/ghc/8.8.1.nix
+ .../configuration-hackage2nix.yaml            | 96 +++++++++----------
+ 1 file changed, 48 insertions(+), 48 deletions(-)
 
-diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-index 733e75c16a79..b727f2fb634b 100644
---- a/doc/languages-frameworks/haskell.section.md
-+++ b/doc/languages-frameworks/haskell.section.md
-@@ -110,8 +110,6 @@ haskell.compiler.ghc844                  ghc-8.4.4
- haskell.compiler.ghc863Binary            ghc-8.6.3-binary
- haskell.compiler.ghc865                  ghc-8.6.5
- haskell.compiler.integer-simple.ghc865   ghc-8.6.5
--haskell.compiler.ghc881                  ghc-8.8.1
--haskell.compiler.integer-simple.ghc881   ghc-8.8.1
- haskell.compiler.ghc882                  ghc-8.8.2
- haskell.compiler.integer-simple.ghc882   ghc-8.8.2
- haskell.compiler.ghc883                  ghc-8.8.3
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index a1b3d736b995..069769dbd5ea 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -4,7 +4,7 @@
- let
-   fetchElmDeps = import ./fetchElmDeps.nix { inherit stdenv lib fetchurl; };
- 
--  hsPkgs = haskell.packages.ghc881.override {
-+  hsPkgs = haskell.packages.ghc883.override {
-     overrides = self: super: with haskell.lib;
-       let elmPkgs = rec {
-             elm = overrideCabal (self.callPackage ./packages/elm.nix { }) (drv: {
-@@ -28,7 +28,7 @@ let
-             `package/nix/build.sh`
-             */
-             elm-format = justStaticExecutables (overrideCabal (self.callPackage ./packages/elm-format.nix {}) (drv: {
--              # GHC 8.8.1 support
-+              # GHC 8.8.3 support
-               # https://github.com/avh4/elm-format/pull/640
-               patches = [(
-                 fetchpatch {
-@@ -39,7 +39,7 @@ let
-               # Tests are failing after upgrade to ghc881.
-               # Cause is probably just a minor change in stdout output
-               # see https://github.com/avh4/elm-format/pull/640
--              doCheck = false;
-+              # doCheck = false;
-               jailbreak = true;
-             }));
- 
-diff --git a/pkgs/development/compilers/ghc/8.8.1.nix b/pkgs/development/compilers/ghc/8.8.1.nix
-deleted file mode 100644
-index ce0a7eb332b4..000000000000
---- a/pkgs/development/compilers/ghc/8.8.1.nix
-+++ /dev/null
-@@ -1,236 +0,0 @@
--{ stdenv, pkgsBuildTarget, targetPackages
--
--# build-tools
--, bootPkgs
--, autoconf, automake, coreutils, fetchurl, perl, python3, m4, sphinx
--, bash
--
--, libiconv ? null, ncurses
--
--, # GHC can be built with system libffi or a bundled one.
--  libffi ? null
--
--, useLLVM ? !stdenv.targetPlatform.isx86 || stdenv.targetPlatform.isiOS
--, # LLVM is conceptually a run-time-only depedendency, but for
--  # non-x86, we need LLVM to bootstrap later stages, so it becomes a
--  # build-time dependency too.
--  buildLlvmPackages, llvmPackages
--
--, # If enabled, GHC will be built with the GPL-free but slower integer-simple
--  # library instead of the faster but GPLed integer-gmp library.
--  enableIntegerSimple ? !(stdenv.lib.any (stdenv.lib.meta.platformMatch stdenv.hostPlatform) gmp.meta.platforms), gmp
--
--, # If enabled, use -fPIC when compiling static libs.
--  enableRelocatedStaticLibs ? stdenv.targetPlatform != stdenv.hostPlatform
--
--, # Whether to build dynamic libs for the standard library (on the target
--  # platform). Static libs are always built.
--  enableShared ? !stdenv.targetPlatform.isWindows && !stdenv.targetPlatform.useiOSPrebuilt
--
--, # Whetherto build terminfo.
--  enableTerminfo ? !stdenv.targetPlatform.isWindows
--
--, # What flavour to build. An empty string indicates no
--  # specific flavour and falls back to ghc default values.
--  ghcFlavour ? stdenv.lib.optionalString (stdenv.targetPlatform != stdenv.hostPlatform)
--    (if useLLVM then "perf-cross" else "perf-cross-ncg")
--
--, # Whether to disable the large address space allocator
--  # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
--  disableLargeAddressSpace ? stdenv.targetPlatform.isDarwin && stdenv.targetPlatform.isAarch64
--}:
--
--assert !enableIntegerSimple -> gmp != null;
--
--let
--  inherit (stdenv) buildPlatform hostPlatform targetPlatform;
--
--  inherit (bootPkgs) ghc;
--
--  # TODO(@Ericson2314) Make unconditional
--  targetPrefix = stdenv.lib.optionalString
--    (targetPlatform != hostPlatform)
--    "${targetPlatform.config}-";
--
--  buildMK = ''
--    BuildFlavour = ${ghcFlavour}
--    ifneq \"\$(BuildFlavour)\" \"\"
--    include mk/flavours/\$(BuildFlavour).mk
--    endif
--    DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
--    INTEGER_LIBRARY = ${if enableIntegerSimple then "integer-simple" else "integer-gmp"}
--  '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
--    Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
--    CrossCompilePrefix = ${targetPrefix}
--    HADDOCK_DOCS = NO
--    BUILD_SPHINX_HTML = NO
--    BUILD_SPHINX_PDF = NO
--  '' + stdenv.lib.optionalString enableRelocatedStaticLibs ''
--    GhcLibHcOpts += -fPIC
--    GhcRtsHcOpts += -fPIC
--  '' + stdenv.lib.optionalString targetPlatform.useAndroidPrebuilt ''
--    EXTRA_CC_OPTS += -std=gnu99
--  '';
--
--  # Splicer will pull out correct variations
--  libDeps = platform: stdenv.lib.optional enableTerminfo ncurses
--    ++ [libffi]
--    ++ stdenv.lib.optional (!enableIntegerSimple) gmp
--    ++ stdenv.lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
--
--  toolsForTarget = [
--    pkgsBuildTarget.targetPackages.stdenv.cc
--  ] ++ stdenv.lib.optional useLLVM buildLlvmPackages.llvm;
--
--  targetCC = builtins.head toolsForTarget;
--
--  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
--  # see #84670 and #49071 for more background.
--  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
--
--in
--stdenv.mkDerivation (rec {
--  version = "8.8.1";
--  name = "${targetPrefix}ghc-${version}";
--
--  src = fetchurl {
--    url = "https://downloads.haskell.org/ghc/${version}/ghc-${version}-src.tar.xz";
--    sha256 = "06kj4fhvijinjafiy4s873n60qly323rdlz9bmc79nhlp3cq72lh";
--  };
--
--  enableParallelBuilding = true;
--
--  outputs = [ "out" "doc" ];
--
--  postPatch = "patchShebangs .";
--
--  # GHC is a bit confused on its cross terminology.
--  preConfigure = ''
--    for env in $(env | grep '^TARGET_' | sed -E 's|\+?=.*||'); do
--      export "''${env#TARGET_}=''${!env}"
--    done
--    # GHC is a bit confused on its cross terminology, as these would normally be
--    # the *host* tools.
--    export CC="${targetCC}/bin/${targetCC.targetPrefix}cc"
--    export CXX="${targetCC}/bin/${targetCC.targetPrefix}cxx"
--    # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
--    export LD="${targetCC.bintools}/bin/${targetCC.bintools.targetPrefix}ld${stdenv.lib.optionalString useLdGold ".gold"}"
--    export AS="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}as"
--    export AR="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ar"
--    export NM="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}nm"
--    export RANLIB="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}ranlib"
--    export READELF="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}readelf"
--    export STRIP="${targetCC.bintools.bintools}/bin/${targetCC.bintools.targetPrefix}strip"
--
--    echo -n "${buildMK}" > mk/build.mk
--    sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
--  '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
--    export NIX_LDFLAGS+=" -rpath $out/lib/ghc-${version}"
--  '' + stdenv.lib.optionalString stdenv.isDarwin ''
--    export NIX_LDFLAGS+=" -no_dtrace_dof"
--  '' + stdenv.lib.optionalString targetPlatform.useAndroidPrebuilt ''
--    sed -i -e '5i ,("armv7a-unknown-linux-androideabi", ("e-m:e-p:32:32-i64:64-v128:64:128-a:0:32-n32-S64", "cortex-a8", ""))' llvm-targets
--  '' + stdenv.lib.optionalString targetPlatform.isMusl ''
--      echo "patching llvm-targets for musl targets..."
--      echo "Cloning these existing '*-linux-gnu*' targets:"
--      grep linux-gnu llvm-targets | sed 's/^/  /'
--      echo "(go go gadget sed)"
--      sed -i 's,\(^.*linux-\)gnu\(.*\)$,\0\n\1musl\2,' llvm-targets
--      echo "llvm-targets now contains these '*-linux-musl*' targets:"
--      grep linux-musl llvm-targets | sed 's/^/  /'
--
--      echo "And now patching to preserve '-musleabi' as done with '-gnueabi'"
--      # (aclocal.m4 is actual source, but patch configure as well since we don't re-gen)
--      for x in configure aclocal.m4; do
--        substituteInPlace $x \
--          --replace '*-android*|*-gnueabi*)' \
--                    '*-android*|*-gnueabi*|*-musleabi*)'
--      done
--  '';
--
--  # TODO(@Ericson2314): Always pass "--target" and always prefix.
--  configurePlatforms = [ "build" "host" ]
--    ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
--  # `--with` flags for libraries needed for RTS linker
--  configureFlags = [
--    "--datadir=$doc/share/doc/ghc"
--    "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
--  ] ++ stdenv.lib.optionals (libffi != null) ["--with-system-libffi" "--with-ffi-includes=${targetPackages.libffi.dev}/include" "--with-ffi-libraries=${targetPackages.libffi.out}/lib"
--  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && !enableIntegerSimple) [
--    "--with-gmp-includes=${targetPackages.gmp.dev}/include" "--with-gmp-libraries=${targetPackages.gmp.out}/lib"
--  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && hostPlatform.libc != "glibc" && !targetPlatform.isWindows) [
--    "--with-iconv-includes=${libiconv}/include" "--with-iconv-libraries=${libiconv}/lib"
--  ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
--    "--enable-bootstrap-with-devel-snapshot"
--  ] ++ stdenv.lib.optionals useLdGold [
--    "CFLAGS=-fuse-ld=gold"
--    "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
--    "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
--  ] ++ stdenv.lib.optionals (disableLargeAddressSpace) [
--    "--disable-large-address-space"
--  ];
--
--  # Make sure we never relax`$PATH` and hooks support for compatibility.
--  strictDeps = true;
--
--  # Don’t add -liconv to LDFLAGS automatically so that GHC will add it itself.
--	dontAddExtraLibs = true;
--
--  nativeBuildInputs = [
--    perl autoconf automake m4 python3 sphinx
--    ghc bootPkgs.alex bootPkgs.happy bootPkgs.hscolour
--  ];
--
--  # For building runtime libs
--  depsBuildTarget = toolsForTarget;
--
--  buildInputs = [ perl bash ] ++ (libDeps hostPlatform);
--
--  propagatedBuildInputs = [ targetPackages.stdenv.cc ]
--    ++ stdenv.lib.optional useLLVM llvmPackages.llvm;
--
--  depsTargetTarget = map stdenv.lib.getDev (libDeps targetPlatform);
--  depsTargetTargetPropagated = map (stdenv.lib.getOutput "out") (libDeps targetPlatform);
--
--  # required, because otherwise all symbols from HSffi.o are stripped, and
--  # that in turn causes GHCi to abort
--  stripDebugFlags = [ "-S" ] ++ stdenv.lib.optional (!targetPlatform.isDarwin) "--keep-file-symbols";
--
--  checkTarget = "test";
--
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
--
--  postInstall = ''
--    # Install the bash completion file.
--    install -D -m 444 utils/completion/ghc.bash $out/share/bash-completion/completions/${targetPrefix}ghc
--
--    # Patch scripts to include "readelf" and "cat" in $PATH.
--    for i in "$out/bin/"*; do
--      test ! -h $i || continue
--      egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${stdenv.lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
--    done
--  '';
--
--  passthru = {
--    inherit bootPkgs targetPrefix;
--
--    inherit llvmPackages;
--    inherit enableShared;
--
--    # Our Cabal compiler name
--    haskellCompilerName = "ghc-${version}";
--  };
--
--  meta = {
--    homepage = "http://haskell.org/ghc";
--    description = "The Glasgow Haskell Compiler";
--    maintainers = with stdenv.lib.maintainers; [ marcweber andres peti ];
--    inherit (ghc.meta) license platforms;
--  };
--
--} // stdenv.lib.optionalAttrs targetPlatform.useAndroidPrebuilt {
--  dontStrip = true;
--  dontPatchELF = true;
--  noAuditTmpdir = true;
--})
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index aa7ef02a3886..ae985f8b75d9 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -56,12 +56,6 @@ in {
-       buildLlvmPackages = buildPackages.llvmPackages_6;
-       llvmPackages = pkgs.llvmPackages_6;
-     };
--    ghc881 = callPackage ../development/compilers/ghc/8.8.1.nix {
--      bootPkgs = packages.ghc865Binary;
--      inherit (buildPackages.python3Packages) sphinx;
--      buildLlvmPackages = buildPackages.llvmPackages_7;
--      llvmPackages = pkgs.llvmPackages_7;
--    };
-     ghc882 = callPackage ../development/compilers/ghc/8.8.2.nix {
-       bootPkgs = packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-@@ -134,11 +128,6 @@ in {
-       ghc = bh.compiler.ghc865;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.6.x.nix { };
-     };
--    ghc881 = callPackage ../development/haskell-modules {
--      buildHaskellPackages = bh.packages.ghc881;
--      ghc = bh.compiler.ghc881;
--      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.8.x.nix { };
--    };
-     ghc882 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc882;
-       ghc = bh.compiler.ghc882;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index ad59a764ebd5..9409e00af2a3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -72,7 +72,7 @@ default-package-overrides:
+   # gi-gdkx11-4.x requires gtk-4.x, which is still under development and
+   # not yet available in Nixpkgs
+   - gi-gdkx11 < 4
+-  # LTS Haskell 15.8
++  # LTS Haskell 15.9
+   - abstract-deque ==0.3
+   - abstract-par ==0.3.3
+   - AC-Angle ==1.0
+@@ -309,7 +309,7 @@ default-package-overrides:
+   - bitarray ==0.0.1.1
+   - bits ==0.5.2
+   - bitset-word8 ==0.1.1.1
+-  - bits-extra ==0.0.1.5
++  - bits-extra ==0.0.2.0
+   - bitvec ==1.0.3.0
+   - blake2 ==0.3.0
+   - blanks ==0.3.0
+@@ -346,7 +346,7 @@ default-package-overrides:
+   - buffer-builder ==0.2.4.7
+   - buffer-pipe ==0.0
+   - bugsnag-hs ==0.1.0.0
+-  - butcher ==1.3.3.0
++  - butcher ==1.3.3.1
+   - bv ==0.5
+   - bv-little ==1.1.1
+   - byteable ==0.1.1
+@@ -408,7 +408,7 @@ default-package-overrides:
+   - chimera ==0.3.1.0
+   - choice ==0.2.2
+   - chronologique ==0.3.1.1
+-  - chronos ==1.1
++  - chronos ==1.1.1
+   - chronos-bench ==0.2.0.2
+   - chunked-data ==0.3.1
+   - cipher-aes ==0.2.11
+@@ -823,20 +823,20 @@ default-package-overrides:
+   - genvalidity-scientific ==0.2.1.1
+   - genvalidity-text ==0.7.0.2
+   - genvalidity-time ==0.3.0.0
+-  - genvalidity-typed-uuid ==0.0.0.1
++  - genvalidity-typed-uuid ==0.0.0.2
+   - genvalidity-unordered-containers ==0.3.0.1
+-  - genvalidity-uuid ==0.1.0.3
++  - genvalidity-uuid ==0.1.0.4
+   - genvalidity-vector ==0.3.0.1
+   - geojson ==4.0.2
+   - getopt-generics ==0.13.0.4
+   - ghc-compact ==0.1.0.0
+   - ghc-core ==0.5.6
+   - ghc-exactprint ==0.6.2
+-  - ghcid ==0.8.5
++  - ghcid ==0.8.6
+   - ghci-hexcalc ==0.1.1.0
+   - ghcjs-codemirror ==0.0.0.2
+-  - ghc-lib ==8.8.3.20200224
+-  - ghc-lib-parser ==8.8.3.20200224
++  - ghc-lib ==8.8.3.20200412.1
++  - ghc-lib-parser ==8.8.3.20200412.1
+   - ghc-lib-parser-ex ==8.8.5.8
+   - ghc-paths ==0.1.0.12
+   - ghc-prof ==1.4.1.7
+@@ -987,7 +987,7 @@ default-package-overrides:
+   - hsc2hs ==0.68.7
+   - hscolour ==1.24.4
+   - hsdns ==1.8
+-  - hsebaysdk ==0.4.0.0
++  - hsebaysdk ==0.4.1.0
+   - hsemail ==2.2.0
+   - hset ==2.2.0
+   - hs-functors ==0.1.6.0
+@@ -1058,36 +1058,36 @@ default-package-overrides:
+   - hunit-dejafu ==2.0.0.1
+   - hvect ==0.4.0.0
+   - hvega ==0.5.0.0
+-  - hw-balancedparens ==0.3.0.5
+-  - hw-bits ==0.7.1.5
+-  - hw-conduit ==0.2.0.6
+-  - hw-conduit-merges ==0.2.0.0
+-  - hw-diagnostics ==0.0.0.7
+-  - hw-dsv ==0.4.0
++  - hw-balancedparens ==0.3.1.0
++  - hw-bits ==0.7.2.0
++  - hw-conduit ==0.2.1.0
++  - hw-conduit-merges ==0.2.1.0
++  - hw-diagnostics ==0.0.1.0
++  - hw-dsv ==0.4.1.0
+   - hweblib ==0.6.3
+-  - hw-eliasfano ==0.1.1.1
+-  - hw-excess ==0.2.2.3
+-  - hw-fingertree ==0.1.1.1
+-  - hw-fingertree-strict ==0.1.1.3
+-  - hw-hedgehog ==0.1.0.5
+-  - hw-hspec-hedgehog ==0.1.0.9
+-  - hw-int ==0.0.0.4
+-  - hw-ip ==2.4.1.0
+-  - hw-json ==1.3.1.1
+-  - hw-json-simd ==0.1.0.4
+-  - hw-json-simple-cursor ==0.1.0.2
+-  - hw-json-standard-cursor ==0.2.1.3
+-  - hw-mquery ==0.2.0.2
+-  - hw-packed-vector ==0.2.0.1
+-  - hw-parser ==0.1.0.2
+-  - hw-prim ==0.6.2.40
+-  - hw-rankselect ==0.13.3.2
+-  - hw-rankselect-base ==0.3.3.0
+-  - hw-simd ==0.1.1.5
+-  - hw-streams ==0.0.0.12
++  - hw-eliasfano ==0.1.2.0
++  - hw-excess ==0.2.3.0
++  - hw-fingertree ==0.1.2.0
++  - hw-fingertree-strict ==0.1.2.0
++  - hw-hedgehog ==0.1.1.0
++  - hw-hspec-hedgehog ==0.1.1.0
++  - hw-int ==0.0.1.0
++  - hw-ip ==2.4.2.0
++  - hw-json ==1.3.2.0
++  - hw-json-simd ==0.1.1.0
++  - hw-json-simple-cursor ==0.1.1.0
++  - hw-json-standard-cursor ==0.2.2.0
++  - hw-mquery ==0.2.1.0
++  - hw-packed-vector ==0.2.1.0
++  - hw-parser ==0.1.1.0
++  - hw-prim ==0.6.3.0
++  - hw-rankselect ==0.13.4.0
++  - hw-rankselect-base ==0.3.4.0
++  - hw-simd ==0.1.2.0
++  - hw-streams ==0.0.1.0
+   - hw-string-parse ==0.0.0.4
+   - hw-succinct ==0.1.0.1
+-  - hw-xml ==0.5.0.0
++  - hw-xml ==0.5.1.0
+   - hxt ==9.3.1.18
+   - hxt-charproperties ==9.4.0.0
+   - hxt-css ==0.1.0.3
+@@ -1123,7 +1123,7 @@ default-package-overrides:
+   - inj ==1.0
+   - inline-c ==0.9.1.0
+   - inline-c-cpp ==0.4.0.2
+-  - insert-ordered-containers ==0.2.3
++  - insert-ordered-containers ==0.2.3.1
+   - inspection-testing ==0.4.2.4
+   - instance-control ==0.1.2.0
+   - int-cast ==0.2.0.0
+@@ -1318,7 +1318,7 @@ default-package-overrides:
+   - microlens-mtl ==0.2.0.1
+   - microlens-platform ==0.4.1
+   - microlens-process ==0.2.0.1
+-  - microlens-th ==0.4.3.4
++  - microlens-th ==0.4.3.5
+   - microspec ==0.2.1.3
+   - microstache ==1.0.1.1
+   - midair ==0.2.0.1
+@@ -1658,7 +1658,7 @@ default-package-overrides:
+   - qm-interpolated-string ==0.3.0.0
+   - qrcode-core ==0.9.2
+   - qrcode-juicypixels ==0.8.0
+-  - quadratic-irrational ==0.1.0
++  - quadratic-irrational ==0.1.1
+   - QuasiText ==0.1.2.6
+   - QuickCheck ==2.13.2
+   - quickcheck-arbitrary-adt ==0.3.1.0
+@@ -1719,7 +1719,7 @@ default-package-overrides:
+   - regex-compat ==0.95.2.0
+   - regex-compat-tdfa ==0.95.1.4
+   - regex-pcre ==0.95.0.0
+-  - regex-pcre-builtin ==0.95.1.1.8.43
++  - regex-pcre-builtin ==0.95.1.2.8.43
+   - regex-posix ==0.96.0.0
+   - regex-tdfa ==1.3.1.0
+   - regex-with-pcre ==1.1.0.0
+@@ -1761,7 +1761,7 @@ default-package-overrides:
+   - runmemo ==1.0.0.1
+   - run-st ==0.1.1.0
+   - safe ==0.3.18
+-  - safecopy ==0.10.2
++  - safecopy ==0.10.3
+   - safe-decimal ==0.2.0.0
+   - safe-exceptions ==0.1.7.0
+   - safe-exceptions-checked ==0.1.0
+@@ -1787,7 +1787,7 @@ default-package-overrides:
+   - scientific ==0.3.6.2
+   - scotty ==0.11.5
+   - scrypt ==0.5.0
+-  - sdl2 ==2.5.1.0
++  - sdl2 ==2.5.2.0
+   - sdl2-gfx ==0.2
+   - sdl2-image ==2.0.0
+   - sdl2-mixer ==1.1.0
+@@ -1825,7 +1825,7 @@ default-package-overrides:
+   - servant-client-core ==0.16
+   - servant-conduit ==0.15
+   - servant-docs ==0.11.4
+-  - servant-elm ==0.7.1
++  - servant-elm ==0.7.2
+   - servant-foreign ==0.15
+   - servant-js ==0.9.4.1
+   - servant-JuicyPixels ==0.3.0.5
+@@ -2001,7 +2001,7 @@ default-package-overrides:
+   - tasty-dejafu ==2.0.0.1
+   - tasty-discover ==4.2.1
+   - tasty-expected-failure ==0.11.1.2
+-  - tasty-golden ==2.3.3
++  - tasty-golden ==2.3.3.1
+   - tasty-hedgehog ==1.0.0.2
+   - tasty-hspec ==1.1.5.1
+   - tasty-hunit ==0.10.0.2
+@@ -2063,8 +2063,8 @@ default-package-overrides:
+   - th-expand-syns ==0.4.6.0
+   - th-extras ==0.0.0.4
+   - th-lift ==0.8.1
+-  - th-lift-instances ==0.1.15
+-  - th-orphans ==0.13.9
++  - th-lift-instances ==0.1.16
++  - th-orphans ==0.13.10
+   - th-printf ==0.7
+   - thread-hierarchy ==0.3.0.1
+   - thread-local-storage ==0.2
+@@ -2078,7 +2078,7 @@ default-package-overrides:
+   - th-strict-compat ==0.1.0.1
+   - th-test-utils ==1.0.1
+   - thyme ==0.3.5.5
+-  - tidal ==1.4.8
++  - tidal ==1.4.9
+   - tile ==0.3.0.0
+   - time-compat ==1.9.3
+   - timeit ==2.0
