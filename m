@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
-Date: Fri, 24 Apr 2020 23:10:25 +0000
-Message-ID: <85922.c619275204@nixpkgs.nixlore.dev>
-In-Reply-To: <85922@nixpkgs.nixlore.dev>
-References: <85922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome3.updateScript: Add freeze functionality
+Date: Fri, 24 Apr 2020 23:15:03 +0000
+Message-ID: <85968.c619276252@nixpkgs.nixlore.dev>
+In-Reply-To: <85968@nixpkgs.nixlore.dev>
+References: <85968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619275204
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85968#issuecomment-619276252
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm testing the darwin build with:
+Cool. 
 
-@GrahamcOfBorg build nheko
+So now we get an `error: list index 1 is out of bounds` out of bounds error at `lib.versions.minor`
