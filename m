@@ -1,27 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
-Date: Fri, 24 Apr 2020 12:04:26 +0000
-Message-ID: <85899.rc414522881@nixpkgs.nixlore.dev>
-In-Reply-To: <85899.patch.e729bd808db2@nixpkgs.nixlore.dev>
-References: <85899@nixpkgs.nixlore.dev> <85899.patch.e729bd808db2@nixpkgs.nixlore.dev>
+Date: Fri, 24 Apr 2020 12:04:48 +0000
+Message-ID: <85899.rc414523078@nixpkgs.nixlore.dev>
+In-Reply-To: <85899.patch.a3c6bf8c9514@nixpkgs.nixlore.dev>
+References: <85899@nixpkgs.nixlore.dev> <85899.patch.a3c6bf8c9514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r414522881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r414523078
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libevdev/default.nix b/pkgs/development/python-modules/libevdev/default.nix
+> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
 > @@ -0,0 +1,21 @@
 > [...]
-> +  version = "0.7";
+> +  propagatedBuildInputs = with pythonPackages; [ screeninfo paramiko pynput libevdev ];
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "10gwj08kn2rs4waq7807mq34cbavgkpg8fpir8mvnba601b8q4r4";
-> +  };
-> +
-> +  doCheck = false;
+> +  meta = with stdenv.lib; {
+> +    description = "A program to use a reMarkable as a graphics tablet";
+> +    homepage = "https://github.com/evidlo/remarkable_mouse";
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.nickhu ];
+> +    platforms = platforms.all;
 
-Why were the tests disabled?
+You're sure about that? did you test it on Darwin?
