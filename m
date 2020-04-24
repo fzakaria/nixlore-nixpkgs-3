@@ -1,42 +1,30 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 0.5.0 -> 0.6.0
-Date: Fri, 24 Apr 2020 01:42:43 +0000
-Message-ID: <85906.patch.94579ce01b99@nixpkgs.nixlore.dev>
-In-Reply-To: <85906@nixpkgs.nixlore.dev>
-References: <85906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ibus: fix dconf db installation
+Date: Fri, 24 Apr 2020 01:49:17 +0000
+Message-ID: <85892.rc414235398@nixpkgs.nixlore.dev>
+In-Reply-To: <85892.patch.a71dc0b27e82@nixpkgs.nixlore.dev>
+References: <85892@nixpkgs.nixlore.dev> <85892.patch.a71dc0b27e82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85906/commits/94579ce01b99e84fde080f1b1acdc764ff778b82
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892#discussion_r414235398
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-expand/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
+> @@ -22,18 +33,22 @@ in
+> [...]
+> +        description = "Set of dconf profile files, installed at <literal>/etc/dconf/profiles/name<literal>.";
+>          internal = true;
+>        };
+> 
+> +      packages = mkOption {
+> +        type = types.listOf types.package;
+> +        default = [];
+> +        description = "A list of packages which provide dconf profiles and databases in <literal>$out/etc/dconf</literal>.";
 
-diff --git a/pkgs/development/tools/rust/cargo-expand/default.nix b/pkgs/development/tools/rust/cargo-expand/default.nix
-index 8274c50f582d..ebe23e19737f 100644
---- a/pkgs/development/tools/rust/cargo-expand/default.nix
-+++ b/pkgs/development/tools/rust/cargo-expand/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    sha256 = "1zpnhigsa0cyr3lj0h7z2xhi01zjrnakvvrgmqz4lyf5gabh9vcg";
-+    sha256 = "1xinaxxdsyhy8jl6albw8q9nl12iq11xny6a6a55niqzhvy1sdmp";
-   };
- 
--  cargoSha256 = "1rdh1b240gcjbk3wc384x459lbp8dy9a9mgrampqjk1n115zgbzp";
-+  cargoSha256 = "0i326vny4gygalsimsgkqsvlq09av8pv9a7a0yxcbk170a7zyxb0";
- 
-   meta = with lib; {
-     description =
+Not always the out output.
+```suggestion
+        description = "A list of packages which provide dconf profiles and databases in <filename>/etc/dconf</filename>.";
+```
