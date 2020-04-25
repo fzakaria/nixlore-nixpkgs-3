@@ -1,19 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dreamer" <dreamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
-Date: Sat, 25 Apr 2020 19:46:13 +0000
-Message-ID: <85950.c619431446@nixpkgs.nixlore.dev>
-In-Reply-To: <85950@nixpkgs.nixlore.dev>
-References: <85950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
+Date: Sat, 25 Apr 2020 19:47:37 +0000
+Message-ID: <85744.rc415130939@nixpkgs.nixlore.dev>
+In-Reply-To: <85744.rc415126721@nixpkgs.nixlore.dev>
+References: <85744@nixpkgs.nixlore.dev> <85744.rc415126721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-619431446
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#discussion_r415130939
+X-GitHub-Login: dreamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok and I've got the tests working again in 5fee991c8dbb059c55165f1a26647ae2667e98c8
+> diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A modernized DOS emulator";
+> +    homepage = "https://github.com/dreamer/dosbox-staging";
+> +    license = licenses.gpl2;
+> +    maintainers = with maintainers; [ joshuafern ];
+> +    platforms = platforms.unix;
 
-I also added `cmocka` to get the "unit tests" working, and they do work - not sure of the value though...?
+(dosbox-staging maintainer here, I'm not NixOS user but want to make the packaging experience better and care about end-user experience)
 
-I also haven't _used_ it yet.
+@lourkeur After this change, is it going to be clear to the end users, that dosbox-staging is supposed to be invoked via `dosbox` command?
+
+We have technical reasons for keeping `dosbox` program name, that's why we don't generate `dosbox-staging` binary by default. Program is supposed to be drop-in replacement for upstream DOSBox. This affects also:
+
+- man page (also named `dosbox` to match program name)
+- XDG config location (`$XDG_CONFIG_HOME/dosbox/`)
+
+It does not affect icons (`dosbox-staging.{png,svg}`).
