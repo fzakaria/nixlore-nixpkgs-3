@@ -1,15 +1,16 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibus: fix dconf db installation
-Date: Sat, 25 Apr 2020 10:12:57 +0000
-Message-ID: <85892.c619355679@nixpkgs.nixlore.dev>
-In-Reply-To: <85892@nixpkgs.nixlore.dev>
-References: <85892@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.brittany is broken
+Date: Sat, 25 Apr 2020 10:16:04 +0000
+Message-ID: <85923.c619355976@nixpkgs.nixlore.dev>
+In-Reply-To: <85923@nixpkgs.nixlore.dev>
+References: <85923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85892#issuecomment-619355679
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85923#issuecomment-619355976
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reopened and fixed in #85992
+It needs butcher_1_3_3_1
+(`brittany.override { butcher = butcher_1_3_3_1; }` builds fine)
