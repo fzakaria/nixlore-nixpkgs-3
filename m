@@ -1,35 +1,64 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/printing: make access to web-interface configurable
-Date: Sat, 25 Apr 2020 17:57:24 +0000
-Message-ID: <86013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/printing: make access to web-interface configurable
+Date: Sat, 25 Apr 2020 17:57:25 +0000
+Message-ID: <86013.patch.4062592f3a17@nixpkgs.nixlore.dev>
+In-Reply-To: <86013@nixpkgs.nixlore.dev>
+References: <86013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86013/commits/4062592f3a17d814812ca696604ea22ad615ca12
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Otherwise you'd always get a 403 when hosting the web-interface of cups
 at a different location than `localhost`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86013
-base-commit: 6a627c416fe663ac16064f7a155afba9522910e4
+ nixos/modules/services/printing/cupsd.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index 59306d625e6b..e67badfcd29e 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -153,6 +153,16 @@ in
+         '';
+       };
+ 
++      allowFrom = mkOption {
++        type = types.listOf types.str;
++        default = [ "localhost" ];
++        example = [ "all" ];
++        apply = concatMapStringsSep "\n" (x: "Allow ${x}");
++        description = ''
++          From which hosts to allow unconditional access.
++        '';
++      };
++
+       bindirCmds = mkOption {
+         type = types.lines;
+         internal = true;
+@@ -403,19 +413,19 @@ in
+ 
+         <Location />
+           Order allow,deny
+-          Allow localhost
++          ${cfg.allowFrom}
+         </Location>
+ 
+         <Location /admin>
+           Order allow,deny
+-          Allow localhost
++          ${cfg.allowFrom}
+         </Location>
+ 
+         <Location /admin/conf>
+           AuthType Basic
+           Require user @SYSTEM
+           Order allow,deny
+-          Allow localhost
++          ${cfg.allowFrom}
+         </Location>
+ 
+         <Policy default>
