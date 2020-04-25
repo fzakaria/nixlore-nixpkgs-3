@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 17:48:28 +0000
-Message-ID: <84449.rc415109934@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 17:50:35 +0000
+Message-ID: <84449.rc415110253@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415109934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415110253
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-> Oh I think I get you now, we'll use libsForQt5.callPackage although not necessarily even a single qt5. dependency is even added to the inputs... 
+>  If it'll work I don't mind but I don't see how making these changes will make such a big difference.
 
-I don't understand that, the diff I marked here adds `qtbase` to buildInputs incorrectly by referencing `qt5.*`.
+The difference is in the nixpkgs manual
 
-> BUT, won't that add wrapQtAppsHook unconditionally? 
+> Add a Qt application to all-packages.nix using libsForQt5.callPackage instead of the usual callPackage. The former ensures that all dependencies are built with the same version of Qt. 
 
-Nope, as mentioned the `mkDerivaiton` does this, not the `callPackage` function. I haven't suggested to use qt5's mkDerivation here.
+Unfortunately we're intersecting things here, so it applies even though it's not strictly a Qt App.
