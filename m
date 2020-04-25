@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msmtp: 1.8.8 -> 1.8.10
-Date: Sat, 25 Apr 2020 22:55:53 +0000
-Message-ID: <86027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msmtp: 1.8.8 -> 1.8.10
+Date: Sat, 25 Apr 2020 22:55:54 +0000
+Message-ID: <86027.patch.6d7acffd91a7@nixpkgs.nixlore.dev>
+In-Reply-To: <86027@nixpkgs.nixlore.dev>
+References: <86027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86027/commits/6d7acffd91a72ce271ab338c530756f261894681
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,40 @@ Relevant patches:
 - https://github.com/marlam/msmtp-mirror/commit/dfb39595a5cdf048db4dfc438333a2b8948c5296
 
 [0]: https://marlam.de/msmtp/news/
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86027
-base-commit: a2e9965d747ae46f1027505d17d94be5291bec68
+ pkgs/applications/networking/msmtp/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 0117ab978cc0..9e990dcdf33d 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, pkgconfig, texinfo
++{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, texinfo
+ , netcat-gnu, gnutls, gsasl, libidn2, Security
+ , withKeyring ? true, libsecret ? null
+ , systemd ? null }:
+@@ -9,20 +9,15 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "msmtp";
+-  version = "1.8.8";
++  version = "1.8.10";
+ 
+   src = fetchurl {
+     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
+-    sha256 = "1rarck61mz3mwg0l30vjj6j9fq6gc7gic0r1c1ppwpq2izj57jzc";
++    sha256 = "041g921rdjiv8bapp61gp4rylq8cckfkcwzyh8bs7xwxs4wpzfna";
+   };
+ 
+-  # the 2nd patch should go when 1.8.9 is released
+   patches = [
+     ./paths.patch
+-    (fetchpatch {
+-      url = "https://github.com/marlam/msmtp-mirror/commit/c78f24347ec996c7a3830b48403bf3736afca071.patch";
+-      sha256 = "0d4sc2f5838jriv65wahpgvwckkzqhdk3hs660fyg80si2i0l1bx";
+-    })
+   ];
+ 
+   buildInputs = [ gnutls gsasl libidn2 ]
