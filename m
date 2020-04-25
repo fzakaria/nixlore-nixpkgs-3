@@ -1,17 +1,29 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: init at 482
-Date: Sat, 25 Apr 2020 15:40:39 +0000
-Message-ID: <84117.c619398001@nixpkgs.nixlore.dev>
-In-Reply-To: <84117@nixpkgs.nixlore.dev>
-References: <84117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
+Date: Sat, 25 Apr 2020 16:33:47 +0000
+Message-ID: <84449.rc415096376@nixpkgs.nixlore.dev>
+In-Reply-To: <84449.patch.59588b68cd18@nixpkgs.nixlore.dev>
+References: <84449@nixpkgs.nixlore.dev> <84449.patch.59588b68cd18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84117#issuecomment-619398001
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415096376
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the package and switched to using system provided libraries when possible, according to logs and compile time this is working well. Tested Mario Odyssey and some homebrew games with this updated version, seems to be working flawlessly.
+> diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+> @@ -13,19 +35,38 @@ stdenv.mkDerivation rec {
+> [...]
+> +    gsl
+> +    libpng
+> +    sfml
+> +  ] 
+> +    ++ stdenv.lib.optionals (pulseaudioSupport) [ libpulseaudio ]
+> +    ++ stdenv.lib.optionals (useGtk) [ gtk3 ]
+> +    ++ stdenv.lib.optionals (useQt) [
+> +      qt5.qtbase
 
-It still clones the system provided libraries as externals, but I'm not sure of a good way around that.
+```suggestion
+      qtbase
+```
