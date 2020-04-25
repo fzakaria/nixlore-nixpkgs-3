@@ -1,36 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] totem-pl-parser: 3.26.4 -> 2.26.5
-Date: Sat, 25 Apr 2020 00:09:16 +0000
-Message-ID: <85974.patch.009bc0778750@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] libsoup: 2.68.3 -> 2.68.4
+Date: Sat, 25 Apr 2020 00:09:17 +0000
+Message-ID: <85974.patch.e32aa23d4090@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/009bc07787509c3c83a30c38593b178ca5dbe97c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/e32aa23d4090ac6c5a08bfe36f519d18b4f7354e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/totem-pl-parser/default.nix | 4 ++--
+ pkgs/development/libraries/libsoup/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
-index 08a2df3c02de..dd2e43f9bf0d 100644
---- a/pkgs/development/libraries/totem-pl-parser/default.nix
-+++ b/pkgs/development/libraries/totem-pl-parser/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index 2d2f2da6a399..9454e032dd56 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "totem-pl-parser";
--  version = "3.26.4";
-+  version = "3.26.5";
+   pname = "libsoup";
+-  version = "2.68.3";
++  version = "2.68.4";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1w34hdr09v3wy1cfvzhcmxc6b5p9ngcabgix59iv7hk739anymy1";
-+    sha256 = "132jihnf51zs98yjkc6jxyqib4f3dawpjm17g4bj4j78y93dww2k";
+-    sha256 = "1yxs0ax4rq3g0lgkbv7mz497rqj16iyyizddyc13gzxh6n7b0jsk";
++    sha256 = "151j5dc84gbl6a917pxvd0b372lw5za48n63lyv6llfc48lv2l1d";
    };
  
-   passthru = {
+   postPatch = ''
