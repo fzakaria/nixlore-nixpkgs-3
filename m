@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 16:56:42 +0000
-Message-ID: <84449.rc415100557@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 17:12:50 +0000
+Message-ID: <84449.rc415103547@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415100557
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415103547
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-`guvcview` doesn't use qt5 as it's `mkDerivation` so that doesn't work. `qstopmotion` uses and there `qt5.` is not used.
+@doronbehar qt5's mkDerivation doesn't put those attributes in scope. You'll just need to call `guvcview` with `libsForQt5.callPackage`.
