@@ -1,27 +1,26 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Sat, 25 Apr 2020 12:57:03 +0000
-Message-ID: <85955.rc415057878@nixpkgs.nixlore.dev>
-In-Reply-To: <85955.r400388620@nixpkgs.nixlore.dev>
-References: <85955@nixpkgs.nixlore.dev> <85955.r400388620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: 1.0.20200401 -> 1.0.20200413
+Date: Sat, 25 Apr 2020 12:58:35 +0000
+Message-ID: <85984.rc415058103@nixpkgs.nixlore.dev>
+In-Reply-To: <85984.patch.a4347f2b9248@nixpkgs.nixlore.dev>
+References: <85984@nixpkgs.nixlore.dev> <85984.patch.a4347f2b9248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415057878
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85984#discussion_r415058103
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/mate-tweak/default.nix b/pkgs/tools/misc/mate-tweak/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  dontWrapGApps = true;
-> +
-> +  # Arguments to be passed to `makeWrapper`, only used by buildPython*
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  prePatch = ''
+> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+> @@ -47,7 +47,12 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> -  passthru.updateScript = ./update.sh;
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    tests = {
+> +      inherit (nixosTests) wg-quick wireguard-generated wireguard-namespaces;
 
-Change to `postPatch`, to avoid potential conflicts if someone adds a patch later.
+I think we should also have plain `wireguard` here (the file at `nixos/tests/wireguard/default.nix` is also a test).
