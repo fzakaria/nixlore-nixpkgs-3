@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/displayManager: make autoLogin options independent of DM type
-Date: Sat, 25 Apr 2020 02:10:08 +0000
-Message-ID: <85065.c619303623@nixpkgs.nixlore.dev>
-In-Reply-To: <85065@nixpkgs.nixlore.dev>
-References: <85065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cow: 2.2.0 -> 2.4.0
+Date: Sat, 25 Apr 2020 07:39:36 +0000
+Message-ID: <85207.c619336588@nixpkgs.nixlore.dev>
+In-Reply-To: <85207@nixpkgs.nixlore.dev>
+References: <85207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85065#issuecomment-619303623
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85207#issuecomment-619336588
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test sddm
+@GrahamcOfBorg build ocamlPackages.cow
