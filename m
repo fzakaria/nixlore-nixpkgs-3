@@ -1,18 +1,15 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R arrow package
-Date: Sat, 25 Apr 2020 12:13:58 +0000
-Message-ID: <81761.c619370313@nixpkgs.nixlore.dev>
-In-Reply-To: <81761@nixpkgs.nixlore.dev>
-References: <81761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: Allow specifying extraSources
+Date: Sat, 25 Apr 2020 22:22:29 +0000
+Message-ID: <81557.c619448408@nixpkgs.nixlore.dev>
+In-Reply-To: <81557@nixpkgs.nixlore.dev>
+References: <81557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/81761#issuecomment-619370313
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81557#issuecomment-619448408
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reading https://arrow.apache.org/docs/r/articles/install.html#how-dependencies-are-resolved, I don't think it is possible to build `rPackages.arrow` in such a way that it always finds the `arrow-cpp` installation. 
-
-I have a workaround now. https://gist.github.com/Zhen-hao/8bdc7b2afe10f270f3f7e280a89c5ef0
-if the arrow library is not working in the shell, just manually install the same version one more time.
+Backported to 20.03 in 6df8f27c3915ede2101c05e1d4fbfd1828ff37a1 :)
