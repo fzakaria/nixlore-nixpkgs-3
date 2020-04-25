@@ -1,37 +1,37 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [20.03] pythonPackages.stem: unbroken
-Date: Sat, 25 Apr 2020 15:19:38 +0000
-Message-ID: <86008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.stem: 1.7.1 -> 1.8.0
+Date: Sat, 25 Apr 2020 15:19:39 +0000
+Message-ID: <86008.patch.7bb0ca24b812@nixpkgs.nixlore.dev>
+In-Reply-To: <86008@nixpkgs.nixlore.dev>
+References: <86008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86008/commits/7bb0ca24b8121261a478c9bd86bc8ce8ff455f6e
 X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A third attempt after #85642 which I hadn't recognized as a backport
-of #81679. Same diff, brand new history.
-
-The bug is just with the test suite on python 3.8 which was fixed in 1.8.0.
-See bug report: https://trac.torproject.org/projects/tor/ticket/30847.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f539a47dabe6fd614179ee7df12d596bdab1dff9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86008
-base-commit: 1cdb903086f8f6ac15e1f25af8cb7f7f52ac4d58
+ pkgs/development/python-modules/stem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
+index fbecbf58875e..c5402616a709 100644
+--- a/pkgs/development/python-modules/stem/default.nix
++++ b/pkgs/development/python-modules/stem/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "stem";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "18lc95pmc7i089nlsb06dsxyjl5wbhxfqgdxbjcia35ndh8z7sn9";
++    sha256 = "1hk8alc0r4m669ggngdfvryndd0fbx0w62sclcmg55af4ak8xd50";
+   };
+ 
+   postPatch = ''
