@@ -1,15 +1,19 @@
-From: "Geod24" <Geod24@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
-Date: Sat, 25 Apr 2020 04:33:15 +0000
-Message-ID: <82694.c619318959@nixpkgs.nixlore.dev>
-In-Reply-To: <82694@nixpkgs.nixlore.dev>
-References: <82694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spring-boot-cli: 2.1.9->2.2.6
+Date: Sat, 25 Apr 2020 06:41:34 +0000
+Message-ID: <82628.r400365806@nixpkgs.nixlore.dev>
+In-Reply-To: <82628@nixpkgs.nixlore.dev>
+References: <82628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#issuecomment-619318959
-X-GitHub-Login: Geod24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82628#pullrequestreview-400365806
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try to add https://github.com/dlang/dmd/commit/4157298cf04f7aae9f701432afd1de7b7e05c30f before the patch.
+Approved.
+
+Thank you.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
