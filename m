@@ -1,23 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lapack: fix darwin library identifiers
-Date: Sat, 25 Apr 2020 06:36:57 +0000
-Message-ID: <85952.rc414996348@nixpkgs.nixlore.dev>
-In-Reply-To: <85952.rc414792572@nixpkgs.nixlore.dev>
-References: <85952@nixpkgs.nixlore.dev> <85952.rc414792572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ciao: init at 1.19.0
+Date: Sat, 25 Apr 2020 06:43:21 +0000
+Message-ID: <85986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85952#discussion_r414996348
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85986
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/alternatives/lapack/default.nix b/pkgs/build-support/alternatives/lapack/default.nix
-> @@ -54,10 +54,6 @@ stdenv.mkDerivation {
->  '' + (if stdenv.hostPlatform.parsed.kernel.execFormat.name == "elf" then ''
->    patchelf --set-soname liblapack${canonicalExtension} $out/lib/liblapack${canonicalExtension}
->    patchelf --set-rpath "$(patchelf --print-rpath $out/lib/liblapack${canonicalExtension}):${lapackProvider}/lib" $out/lib/liblapack${canonicalExtension}
-> -'' else if stdenv.hostPlatform.isDarwin then ''
-> -  install_name_tool -id liblapack${canonicalExtension} \
+###### Motivation for this change
 
-I have no idea how rpath on a dylib behaves, but I'm not sure that dlopen needs or uses the library identifier.
+Fixes https://github.com/NixOS/nixpkgs/issues/85081.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85986
+base-commit: 37cdb3c5c96ed5b9b0c539e064466d379456889f
