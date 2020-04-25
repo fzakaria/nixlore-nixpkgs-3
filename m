@@ -1,37 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] linux_5_5: throw a meaningful error instead of just removing the attribute
-Date: Sat, 25 Apr 2020 09:46:44 +0000
-Message-ID: <85990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_5_5: throw a meaningful error instead of just removing the attribute
+Date: Sat, 25 Apr 2020 09:46:45 +0000
+Message-ID: <85990.patch.b938618b5a25@nixpkgs.nixlore.dev>
+In-Reply-To: <85990@nixpkgs.nixlore.dev>
+References: <85990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85990/commits/b938618b5a25849496b95febce50fc94eff7121d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 I was using a 5.5 kernel on NixOS 20.03 and got an "attribute not found"
 error yesterday when trying to update my system.
 
 In order to understand why, I had to look up what happened in the `git
 log` which is IMHO not a good experience for e.g. a beginner.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85990
-base-commit: 94e39623a4939b25da8360cae5f7bcb286df6e3e
+ pkgs/top-level/all-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d08455db4bec..261491beeeae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16726,6 +16726,13 @@ in
+   linuxPackages_5_4 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_4);
+   linuxPackages_5_6 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_5_6);
+ 
++  # Kernels removed on release-20.03
++  linuxPackages_5_5 = throw ''
++    The 5.5 tree of Linux has been removed from 20.03. As per our stable
++    release policy, only LTS kernels and the latest one are available.
++  '';
++  linux_5_5 = linuxPackages_5_5;
++
+   # When adding to this list:
+   # - Update linuxPackages_latest to the latest version
+   # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
