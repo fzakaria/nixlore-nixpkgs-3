@@ -1,31 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wireguard: reference missing `nixosTests.wireguard`
-Date: Sat, 25 Apr 2020 06:21:22 +0000
-Message-ID: <85984.patch.a4347f2b9248@nixpkgs.nixlore.dev>
-In-Reply-To: <85984@nixpkgs.nixlore.dev>
-References: <85984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: patch for SIGILL in fmt-ops
+Date: Sat, 25 Apr 2020 06:28:33 +0000
+Message-ID: <85985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85984/commits/a4347f2b9248b28880e3d724b4a4301116f3e22a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85985
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wireguard-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Hydra run tests are failing with SIGILL, see [1] , import the upstream
+patch to fix the issue. Presumably not all hydra runners have the same
+instruction extensions, this should fix the tests on those without AVX2.
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index 82e74f1a4fdc..4fac72f7d035 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     updateScript = ./update.sh;
-     tests = {
--      inherit (nixosTests) wg-quick wireguard-generated wireguard-namespaces;
-+      inherit (nixosTests) wireguard wg-quick wireguard-generated wireguard-namespaces;
-     };
-   };
- 
+[1]: https://hydra.nixos.org/build/117012754
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85985
+base-commit: 93a9ac696bad1b3afe072af85ae595686a5b7408
