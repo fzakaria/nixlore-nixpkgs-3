@@ -1,8 +1,8 @@
 From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] elmerfem: init at release-8.4
-Date: Sat, 25 Apr 2020 20:21:37 +0000
-Message-ID: <85962.closed.1587846097@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 20:23:35 +0000
+Message-ID: <85962.reopened.1587846215@nixpkgs.nixlore.dev>
 In-Reply-To: <85962@nixpkgs.nixlore.dev>
 References: <85962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
