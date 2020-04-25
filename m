@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva: 2.6.1 -> 2.7.1
-Date: Sat, 25 Apr 2020 16:36:51 +0000
-Message-ID: <85886.rc415096954@nixpkgs.nixlore.dev>
-In-Reply-To: <85886.rc415089680@nixpkgs.nixlore.dev>
-References: <85886@nixpkgs.nixlore.dev> <85886.rc415089680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nscd: be more specific in the nscd.enable description on what breaks
+Date: Sat, 25 Apr 2020 16:37:27 +0000
+Message-ID: <86010.c619406442@nixpkgs.nixlore.dev>
+In-Reply-To: <86010@nixpkgs.nixlore.dev>
+References: <86010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85886#discussion_r415096954
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86010#issuecomment-619406442
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-> @@ -7,22 +7,22 @@
-> [...]
->  
->    outputs = [ "dev" "out" ];
->  
->    nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
->  
->    buildInputs = [ libdrm ]
-> -    ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
-> +    ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes libffi libGL ];
+I see the description mostly as a way to further discourage people to disable this. The default is to enable this, people disabling it will eventually read the description and don't disable it ;-)
 
-It links against it here https://github.com/intel/libva/blob/7eb84e41658944ab0713c5aa6b8eddbcb50a114d/va/meson.build#L239 (and below), so that makes it always a run-time dependency.
+@dasJ if I understood the NSS NixOS module properly, there also should assertions failing when any NSS module except the systemd one is enabled, but nscd disabled, right?
