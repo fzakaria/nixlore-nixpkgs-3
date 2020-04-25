@@ -1,31 +1,65 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azpainter: 2.1.5 -> 2.1.6
-Date: Sat, 25 Apr 2020 23:05:19 +0000
-Message-ID: <86028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azpainter: 2.1.5 -> 2.1.6
+Date: Sat, 25 Apr 2020 23:05:20 +0000
+Message-ID: <86028.patch.c2f9ceeb4467@nixpkgs.nixlore.dev>
+In-Reply-To: <86028@nixpkgs.nixlore.dev>
+References: <86028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86028/commits/c2f9ceeb446797e410be9d3f8367652a783651ca
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/Symbian9/azpainter/releases/tag/v2.1.6)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86028
-base-commit: 4f17832abfdd15cd05fab04b3eec607896fe1e18
+ pkgs/applications/graphics/azpainter/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/graphics/azpainter/default.nix b/pkgs/applications/graphics/azpainter/default.nix
+index 2f636764e1fc..67f1f47dccd0 100644
+--- a/pkgs/applications/graphics/azpainter/default.nix
++++ b/pkgs/applications/graphics/azpainter/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook
++{ stdenv, fetchFromGitHub
+ , libX11, libXext, libXi
+ , freetype, fontconfig
+ , libpng, libjpeg
+@@ -7,17 +7,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "azpainter";
+-  version = "2.1.5";
++  version = "2.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Symbian9";
+     repo = pname;
+-    rev = "refs/tags/v${version}";
+-    sha256 = "0x5jmsprjissqcvwq75pqq9wgv4k9b7cy507hai8xk6xs3vxwgba";
++    rev = "v${version}";
++    sha256 = "sha256-al87Rnf4HkKdmtN3EqxC0zEHgVWwnVi7WttqT/Qxr0Q=";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
+-
+   buildInputs = [
+     libX11 libXext libXi
+     freetype fontconfig
+@@ -25,14 +23,11 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
+-  configureFlags = [
+-    "--with-freetype-dir=${stdenv.lib.getDev freetype}/include/freetype2"
+-  ];
+-
+   meta = with stdenv.lib; {
+     description = "Full color painting software for illustration drawing";
+     homepage = "https://osdn.net/projects/azpainter";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ dtzWill ];
++    platforms = with platforms; linux ++ darwin;
+   };
+ }
