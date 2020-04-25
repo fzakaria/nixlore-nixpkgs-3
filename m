@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add settings option
-Date: Sat, 25 Apr 2020 21:56:18 +0000
-Message-ID: <85904.c619446021@nixpkgs.nixlore.dev>
-In-Reply-To: <85904@nixpkgs.nixlore.dev>
-References: <85904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: 2.31.1 -> 2.34
+Date: Sat, 25 Apr 2020 21:58:20 +0000
+Message-ID: <85951.c619446243@nixpkgs.nixlore.dev>
+In-Reply-To: <85951@nixpkgs.nixlore.dev>
+References: <85951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85904#issuecomment-619446021
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85951#issuecomment-619446243
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @pvgoran
+See above two PR's which should fix the eval problem for ofborg
