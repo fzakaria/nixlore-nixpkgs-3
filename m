@@ -1,26 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AWS AMI for 20.03
-Date: Sat, 25 Apr 2020 21:07:43 +0000
-Message-ID: <85857.c619440872@nixpkgs.nixlore.dev>
-In-Reply-To: <85857@nixpkgs.nixlore.dev>
-References: <85857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.03] alacritty: backport 0.4.2
+Date: Sat, 25 Apr 2020 21:41:03 +0000
+Message-ID: <85908.r400433778@nixpkgs.nixlore.dev>
+In-Reply-To: <85908@nixpkgs.nixlore.dev>
+References: <85908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85857#issuecomment-619440872
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85908#pullrequestreview-400433778
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know how to build the release AMI and put it on a personal AWS S3 bucket (I'm using one now for my NixOps AWS cluster), but do not have the permissions to upload it on the official account.
+Approved.
 
-@DzmitrySudnik about 2 months ago I followed this process, which you can use if you're looking to unblock yourself:
+Diff looks beautiful! I wonder who wrote it originally?
+Binary runs just fine for me.
 
-```console
-# Create the actual AMI
-$ nix-build nixos/release.nix -vA amazonImage.x86_64-linux
 ```
-then follow these instructions to upload using `aws s3 cp`:
-https://github.com/NixOS/nixpkgs/blob/master/nixos/maintainers/scripts/ec2/create-amis.sh
+[3 built, 85 copied (1294.9 MiB), 349.8 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/85908
+1 package built:
+alacritty
+```
 
-Then on NixOps you set `deployment.ec2.ami` to your custom AMI.  You can also use this to bake in pkgs to the AMI so there's less startup time if you know you'll be downloading specific things on provisioning startup otherwise.
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
