@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hnix doesn't build on nixos-unstable
-Date: Sat, 25 Apr 2020 16:57:43 +0000
-Message-ID: <82233.c619409632@nixpkgs.nixlore.dev>
-In-Reply-To: <82233@nixpkgs.nixlore.dev>
-References: <82233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ec2 amis: update 19.09 AMIs
+Date: Sat, 25 Apr 2020 22:15:42 +0000
+Message-ID: <82414.merged.1587852942@nixpkgs.nixlore.dev>
+In-Reply-To: <82414@nixpkgs.nixlore.dev>
+References: <82414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82233#issuecomment-619409632
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82414
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to use https://github.com/sorki/hnix-overlay meanwhile
+Merged into master as a2e9965d747ae46f1027505d17d94be5291bec68.
