@@ -1,38 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/53] [20.03] Gnome 3.34 updates
-Date: Sat, 25 Apr 2020 00:09:00 +0000
-Message-ID: <85974@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/53] shotwell: 0.31.0 -> 0.31.1
+Date: Sat, 25 Apr 2020 00:09:01 +0000
+Message-ID: <85974.patch.1d53fa3d436f@nixpkgs.nixlore.dev>
+In-Reply-To: <85974@nixpkgs.nixlore.dev>
+References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/1d53fa3d436f70019aabc9a2482407e235442eed
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I have:
-* ran `update.nix`
-* excluded updates that didn't make sense
-* did one's outside the version bound that did make sense (folks for example)
-* did backports from master where possible
-
-I haven't built anything, not sure if I should split this into a `staging-20.03` PR and a `release-20.03` PR.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85974
-base-commit: d2ee0247ce50086c38c0c7e55bb6eead8c323a95
+ pkgs/applications/graphics/shotwell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 79bc743fbf01..f84986cb598c 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -39,11 +39,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shotwell";
+-  version = "0.31.0";
++  version = "0.31.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1pwq953wl7h9cvw7rvlr6pcbq9w28kkr7ddb8x2si81ngp0imwyx";
++    sha256 = "0mbgrad4d4snffw2z3rkhwqq1bkxdgy52pblx99vjadvpgspb034";
+   };
+ 
+   nativeBuildInputs = [
