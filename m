@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 18:17:15 +0000
-Message-ID: <84449.rc415114960@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 18:18:57 +0000
+Message-ID: <84449.rc415115258@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415114960
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415115258
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-Yep, that's right @doronbehar :+1:
+Now both of them should line up to your request.
