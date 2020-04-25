@@ -1,36 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/53] gnome3.gnome-shell: 3.34.4 -> 3.34.5
-Date: Sat, 25 Apr 2020 00:09:10 +0000
-Message-ID: <85974.patch.9cdf4ed2284a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/53] gnome3.nautilus: 3.34.2 -> 3.34.3
+Date: Sat, 25 Apr 2020 00:09:11 +0000
+Message-ID: <85974.patch.402f1e92bf5f@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/9cdf4ed2284ab255facd0786dd24f009359e043b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/402f1e92bf5fcb7a1bc25e8a42bf710cd0b4e176
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/nautilus/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-index 71d47a338a78..5bcacc38f214 100644
---- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
-@@ -15,11 +15,11 @@ let
+diff --git a/pkgs/desktops/gnome-3/core/nautilus/default.nix b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+index e55bf19f5288..075f5762a8a5 100644
+--- a/pkgs/desktops/gnome-3/core/nautilus/default.nix
++++ b/pkgs/desktops/gnome-3/core/nautilus/default.nix
+@@ -32,11 +32,11 @@
  
- in stdenv.mkDerivation rec {
-   pname = "gnome-shell";
--  version = "3.34.4";
-+  version = "3.34.5";
+ stdenv.mkDerivation rec {
+   pname = "nautilus";
+-  version = "3.34.2";
++  version = "3.34.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0rm32h7lv4vyadi9x32sb6fwxslarwk70yzmvzjxbq872cazp779";
-+    sha256 = "0l3mdn7g2c22mdhrqkxvvc1pk2w0v32f2v4a6n1phvaalwcg75nj";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "19zqwq4qyyncc5wq3xls0f7rsavnw741k336p2h7kx35p4kf41mv";
++    sha256 = "0vdk3mw32j81n57m006rbgjhsy57q86cgxbblrx4m8zkjjvq9n82";
    };
  
-   LANG = "en_US.UTF-8";
+   nativeBuildInputs = [
