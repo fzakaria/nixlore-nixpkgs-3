@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 17:50:35 +0000
-Message-ID: <84449.rc415110253@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 18:12:52 +0000
+Message-ID: <84449.rc415114173@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415110253
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415114173
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
->  If it'll work I don't mind but I don't see how making these changes will make such a big difference.
+Oh right, I definitely got confused between the differences of `stdenv.mkderivation` and qt's `mkDerivation` vs the differences between `libsForQt5.callPackage` and the regular `callPackage`. So to sum up:
 
-The difference is in the nixpkgs manual
-
-> Add a Qt application to all-packages.nix using libsForQt5.callPackage instead of the usual callPackage. The former ensures that all dependencies are built with the same version of Qt. 
-
-Unfortunately we're intersecting things here, so it applies even though it's not strictly a Qt App.
+We'll use `stdenv.mkDerivation` while the wrap hooks will be chosen as before but `libsForQt5.callPacakge` will be used unconditionally so when `useQt` is set, mixed qt5 versions won't be used. The later change has no influence on wrapping.
