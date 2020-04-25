@@ -1,33 +1,30 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: =?utf-8?q?Josef_Kemetm=C3=BCller?= <josef.kemetmueller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncview: Unmark as broken on 20.03
-Date: Sat, 25 Apr 2020 20:51:30 +0000
-Message-ID: <86023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncview: Unmark as broken
+Date: Sat, 25 Apr 2020 20:51:31 +0000
+Message-ID: <86023.patch.1489d61a4dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <86023@nixpkgs.nixlore.dev>
+References: <86023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86023/commits/1489d61a4dd629c6ca79794056fb9367395dc2ee
 X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unmark `ncview` as broken. Did test it using the following netCDF file: https://www.unidata.ucar.edu/software/netcdf/examples/sresa1b_ncar_ccsm3-example.nc and it worked just fine.
-
-###### Things done
-
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tested that the GUI works using an example netCDF file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86023
-base-commit: 6c2e7b28e7c6243e8404452e93f492f7cf37b642
+ pkgs/tools/X11/ncview/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/ncview/default.nix b/pkgs/tools/X11/ncview/default.nix
+index eb084f24392e..1f793aa6c4c9 100644
+--- a/pkgs/tools/X11/ncview/default.nix
++++ b/pkgs/tools/X11/ncview/default.nix
+@@ -21,6 +21,5 @@ in stdenv.mkDerivation {
+     homepage    = "http://meteora.ucsd.edu/~pierce/ncview_home_page.html";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ jmettes ];
+-    broken = true;
+   };
+ }
