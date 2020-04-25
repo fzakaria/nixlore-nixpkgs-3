@@ -1,27 +1,34 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 1.0.20200401 -> 1.0.20200413
-Date: Sat, 25 Apr 2020 07:56:39 +0000
-Message-ID: <85984.rc415008855@nixpkgs.nixlore.dev>
-In-Reply-To: <85984.rc415001076@nixpkgs.nixlore.dev>
-References: <85984@nixpkgs.nixlore.dev> <85984.rc415001076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplz: 1.8.0 -> 1.9.2
+Date: Sat, 25 Apr 2020 08:16:16 +0000
+Message-ID: <85988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85984#discussion_r415008855
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85988
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-> @@ -7,29 +7,25 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
-> [...]
->  
-> +  preBuild = "cd src";
->    buildFlags = [ "module" ];
-> -  installTargets = [ "module-install" ];
-> +
-> +  installFlags = [ "-C" KERNELDIR "M=$(PWD)" "WIREGUARD_VERSION=${version}"];
-> +  installTargets = [ "modules_install" ];
-> +  INSTALL_MOD_PATH = placeholder "out";
+###### Motivation for this change
 
-Nix will replace it by the actual store path of the "out" output (in this case there is only one output anyway which is "out" by default, so it just means the store path of the package). Its somewhat documented in the [nix manual](https://nixos.org/nix/manual/) (search for placeholder there).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/spb8i4r5cms0hs87pz0mwvhj2p97z762-httplz-1.8.0	  42.8M
+/nix/store/7474b16c3cr0gcwszs4wd2qh4bca8hy6-httplz-1.9.2	  42.9M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85988
+base-commit: fcf547d0e23b4be19fdd877a1e31dff0d0b0498d
