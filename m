@@ -1,15 +1,27 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmerfem: init at release-8.4
-Date: Sat, 25 Apr 2020 20:25:24 +0000
-Message-ID: <85962.c619435964@nixpkgs.nixlore.dev>
-In-Reply-To: <85962@nixpkgs.nixlore.dev>
-References: <85962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
+Date: Sat, 25 Apr 2020 20:41:30 +0000
+Message-ID: <85744.rc415139961@nixpkgs.nixlore.dev>
+In-Reply-To: <85744.rc415131629@nixpkgs.nixlore.dev>
+References: <85744@nixpkgs.nixlore.dev> <85744.rc415131629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85962#issuecomment-619435964
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#discussion_r415139961
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split commit and added changes, probably not in the ideal way.
+> diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    cp $src/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
+> +    mkdir -p $out/share/icons/hicolor/scalable/apps
+> +    cp $src/contrib/icons/dosbox-staging.svg $out/share/icons/hicolor/scalable/apps/dosbox-staging.svg
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A modernized DOS emulator";
+> +    homepage = "https://github.com/dreamer/dosbox-staging";
+
+@dreamer Yes that would be better.
