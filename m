@@ -1,15 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
-Date: Sat, 25 Apr 2020 09:47:02 +0000
-Message-ID: <85922.c619352572@nixpkgs.nixlore.dev>
-In-Reply-To: <85922@nixpkgs.nixlore.dev>
-References: <85922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez-alsa: fix installation of D-Bus policy and alsa config
+Date: Sat, 25 Apr 2020 09:47:46 +0000
+Message-ID: <85991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#issuecomment-619352572
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+###### Motivation for this change
+Allow bluez-alsa to run again. The `$out`s weren't expanded correctly, resulting in installation to a directory named "ut" in the build dir.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Will backport once merged since it's a bugfix.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85991
+base-commit: 3f472552c4b23c5a62c557ac238227ec23fd0d56
