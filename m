@@ -1,34 +1,43 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p11-kit: add trust paths
-Date: Sat, 25 Apr 2020 16:31:34 +0000
-Message-ID: <86011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p11-kit: add trust paths
+Date: Sat, 25 Apr 2020 16:31:35 +0000
+Message-ID: <86011.patch.4c40b43a7c88@nixpkgs.nixlore.dev>
+In-Reply-To: <86011@nixpkgs.nixlore.dev>
+References: <86011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86011/commits/4c40b43a7c88a652bfdb6ca01836ec5ed34f4915
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes  #82422
-
-###### Motivation for this change
-I haven't actually tested this fixed flatpak, but it's highly likely.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86011
-base-commit: bb10352242dceb863069797bb92131944b0ac62f
+ pkgs/development/libraries/p11-kit/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
+index a13e67464696..204de957f3df 100644
+--- a/pkgs/development/libraries/p11-kit/default.nix
++++ b/pkgs/development/libraries/p11-kit/default.nix
+@@ -26,14 +26,16 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    "--without-trust-paths"
+-  ]; # TODO: store trust anchors in a directory common to Nix and NixOS
++    "--with-trust-paths=/etc/ssl/certs/ca-certificates.crt"
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+   doCheck = !stdenv.isDarwin;
+ 
+-  installFlags = [ "exampledir=\${out}/etc/pkcs11" ];
++  installFlags = [
++    "exampledir=${placeholder "out"}/etc/pkcs11"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "Library for loading and sharing PKCS#11 modules";
