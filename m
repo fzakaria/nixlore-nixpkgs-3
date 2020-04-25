@@ -1,29 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libva: 2.6.1 -> 2.7.1
-Date: Sat, 25 Apr 2020 19:14:09 +0000
-Message-ID: <85886.rc415125079@nixpkgs.nixlore.dev>
-In-Reply-To: <85886.rc415089680@nixpkgs.nixlore.dev>
-References: <85886@nixpkgs.nixlore.dev> <85886.rc415089680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rock64: kernel for Rock64 and RockPro64 systems
+Date: Sat, 25 Apr 2020 19:14:31 +0000
+Message-ID: <86007.c619427574@nixpkgs.nixlore.dev>
+In-Reply-To: <86007@nixpkgs.nixlore.dev>
+References: <86007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85886#discussion_r415125079
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86007#issuecomment-619427574
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-> @@ -7,22 +7,22 @@
-> [...]
->  
->    outputs = [ "dev" "out" ];
->  
->    nativeBuildInputs = [ autoreconfHook pkgconfig wayland ];
->  
->    buildInputs = [ libdrm ]
-> -    ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes wayland libffi libGL ];
-> +    ++ lib.optionals (!minimal) [ libva-minimal libX11 libXext libXfixes libffi libGL ];
-
-> This is what I meant with
-
-Ok, sorry, I did interpret it a bit differently. Thanks for your insights :)
+I just tried `5.6.0-1137-ayufan` tag from `ayufan-rock64/linux-mainline-kernel` repo and it shows the same error. So you have not missed any of the patches there. :-)
