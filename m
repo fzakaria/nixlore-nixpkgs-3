@@ -1,41 +1,37 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/53] libgdata: disable liboauth
-Date: Sat, 25 Apr 2020 00:09:23 +0000
-Message-ID: <85974.patch.21708a2a143b@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/53] grilo-plugins: 0.3.10 -> 0.3.11
+Date: Sat, 25 Apr 2020 00:09:24 +0000
+Message-ID: <85974.patch.05fd3ac8f2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/21708a2a143bc460b7d771f3e6a2d2bb66011c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/05fd3ac8f2b248227c4271dcc75e8ba4d6cfb34a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://gitlab.gnome.org/GNOME/libgdata/issues/1
-
-(cherry picked from commit b6b8a9ded28a5b8a2b4c4e9a0876031e04c22340)
+(cherry picked from commit 1e234806e12d5e9ab0646246c53a133a7a62c62a)
 ---
- pkgs/development/libraries/libgdata/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/grilo-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
-index 7f820aae4ec3..91bb9869f3c6 100644
---- a/pkgs/development/libraries/libgdata/default.nix
-+++ b/pkgs/development/libraries/libgdata/default.nix
-@@ -12,7 +12,6 @@
- , gcr
- , gnome-online-accounts
- , gobject-introspection
--, liboauth
- , gnome3
- , p11-kit
- , openssl
-@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gcr
-     glib
--    liboauth
-     libsoup
-     libxml2
-     openssl
+diff --git a/pkgs/development/libraries/grilo-plugins/default.nix b/pkgs/development/libraries/grilo-plugins/default.nix
+index ddf29c2dcd8c..21530c000dae 100644
+--- a/pkgs/development/libraries/grilo-plugins/default.nix
++++ b/pkgs/development/libraries/grilo-plugins/default.nix
+@@ -31,11 +31,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grilo-plugins";
+-  version = "0.3.10";
++  version = "0.3.11";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0jldaixc4kzycn5v8ixkjld1n0z3dp0l1p3vchgdwpvdvc7kcfw0";
++    sha256 = "0wyd3n5mn7b77hxylkc3f62v01mlavh96901pz342hwrn42ydqnx";
+   };
+ 
+   patches = [
