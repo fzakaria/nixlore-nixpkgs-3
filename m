@@ -1,36 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/53] gnome3.gnome-weather: 3.34.0 -> 3.34.2
-Date: Sat, 25 Apr 2020 00:09:05 +0000
-Message-ID: <85974.patch.97e1cacdb8c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/53] gnome3.gnome-bluetooth: 3.34.0 -> 3.34.1
+Date: Sat, 25 Apr 2020 00:09:06 +0000
+Message-ID: <85974.patch.3857deb6074d@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/97e1cacdb8c13728b775c317576abc11cfb3029d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/3857deb6074d489e9cc209f466499ed7e88dc39e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/apps/gnome-weather/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-index c71baa146d1a..62e7253a8aed 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-weather/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-weather";
+diff --git a/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
+index b52161f90ae1..5dd952550773 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-bluetooth/default.nix
+@@ -6,14 +6,14 @@ let
+   pname = "gnome-bluetooth";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
 -  version = "3.34.0";
-+  version = "3.34.2";
++  version = "3.34.1";
+ 
+   # TODO: split out "lib"
+   outputs = [ "out" "dev" "devdoc" "man" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-weather/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1g63xzs17i36if923b36k9fwbk0nqa5vz6zh1k6q2axrzhhpx1i4";
-+    sha256 = "1n7kz5ac77gpp3f2h7062nkb760srybfyrvsn8qbzcxhghbl7bgh";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1bvbxcsjkyl0givy8nfm7112bq3c0vn1v89fdk2pip714dsfcrz8";
++    sha256 = "11nk8nvz5yrbx7wp75vsiaf4rniv7ik2g3nwmgwx2b42q9v11j9y";
    };
  
-   nativeBuildInputs = [ pkgconfig meson ninja wrapGAppsHook python3 ];
+   nativeBuildInputs = [
