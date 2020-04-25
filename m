@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 17:12:50 +0000
-Message-ID: <84449.rc415103547@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 17:13:56 +0000
+Message-ID: <84449.rc415103728@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415103547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415103728
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-@doronbehar qt5's mkDerivation doesn't put those attributes in scope. You'll just need to call `guvcview` with `libsForQt5.callPackage`.
+it also seems qstopmotion is bugged on master https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/qstopmotion/default.nix#L14
