@@ -1,99 +1,90 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ibus: fix installation of dconf database
-Date: Sat, 25 Apr 2020 10:12:27 +0000
-Message-ID: <85992.patch.3dbd629fa4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "Revert "ibus: fix dconf db installation""
+Date: Sat, 25 Apr 2020 10:12:28 +0000
+Message-ID: <85992.patch.11d6318a0136@nixpkgs.nixlore.dev>
 In-Reply-To: <85992@nixpkgs.nixlore.dev>
 References: <85992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85992/commits/3dbd629fa4fa6bb36eb96c8b7f2d675c30981ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85992/commits/11d6318a0136536734f48e49b4f4f6b5e08f9b57
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes this warning at ibus-daemon startup:
-
-(ibus-dconf:15691): dconf-WARNING **: 21:49:24.018: unable to open file '/etc/dconf/db/ibus': Failed to open file ?/etc/dconf/db/ibus?: open() failed: No such file or directory; expect degraded performance
+This reverts commit ee5cba24c31896b6aeb0af4e21b93b878e54f747.
 ---
- nixos/modules/i18n/input-method/ibus.nix |  2 +-
- nixos/modules/programs/dconf.nix         | 37 +++++++++++++++++-------
- 2 files changed, 28 insertions(+), 11 deletions(-)
+ nixos/tests/installed-tests/ibus.nix     | 14 +++++---------
+ pkgs/tools/inputmethods/ibus/default.nix | 12 +++++++++++-
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index b4746b21b653..cf24ecf58631 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -64,7 +64,7 @@ in
-     # Without dconf enabled it is impossible to use IBus
-     programs.dconf.enable = true;
+diff --git a/nixos/tests/installed-tests/ibus.nix b/nixos/tests/installed-tests/ibus.nix
+index af54b612b507..a4bc2a7d7de0 100644
+--- a/nixos/tests/installed-tests/ibus.nix
++++ b/nixos/tests/installed-tests/ibus.nix
+@@ -5,16 +5,12 @@ makeInstalledTest {
  
--    programs.dconf.profiles.ibus = "${ibusPackage}/etc/dconf/profile/ibus";
-+    programs.dconf.packages = [ ibusPackage ];
- 
-     services.dbus.packages = [
-       ibusAutostart
-diff --git a/nixos/modules/programs/dconf.nix b/nixos/modules/programs/dconf.nix
-index 6702e8efd1cb..ec85cb9d18c9 100644
---- a/nixos/modules/programs/dconf.nix
-+++ b/nixos/modules/programs/dconf.nix
-@@ -4,13 +4,24 @@ with lib;
- 
- let
-   cfg = config.programs.dconf;
--
--  mkDconfProfile = name: path:
--    {
--      name = "dconf/profile/${name}";
--      value.source = path; 
--    };
--
-+  cfgDir = pkgs.symlinkJoin {
-+    name = "dconf-system-config";
-+    paths = map (x: "${x}/etc/dconf") cfg.packages;
-+    postBuild = ''
-+      mkdir -p $out/profile
-+      mkdir -p $out/db
-+    '' + (
-+      concatStringsSep "\n" (
-+        mapAttrsToList (
-+          name: path: ''
-+            ln -s ${path} $out/profile/${name}
-+          ''
-+        ) cfg.profiles
-+      )
-+    ) + ''
-+      ${pkgs.dconf}/bin/dconf update $out/db
-+    '';
-+  };
- in
- {
-   ###### interface
-@@ -22,18 +33,24 @@ in
-       profiles = mkOption {
-         type = types.attrsOf types.path;
-         default = {};
--        description = "Set of dconf profile files.";
-+        description = "Set of dconf profile files, installed at <filename>/etc/dconf/profiles/<replaceable>name</replaceable></filename>.";
-         internal = true;
-       };
- 
-+      packages = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        description = "A list of packages which provide dconf profiles and databases in <filename>/etc/dconf</filename>.";
-+      };
-     };
+   testConfig = {
+     i18n.inputMethod.enabled = "ibus";
++    systemd.user.services.ibus-daemon = {
++      serviceConfig.ExecStart = "${pkgs.ibus}/bin/ibus-daemon --xim --verbose";
++      wantedBy = [ "graphical-session.target" ];
++      partOf = [ "graphical-session.target" ];
++    };
    };
  
-   ###### implementation
+-  preTestScript = ''
+-    # ibus has ibus-desktop-testing-runner but it tries to manage desktop session so we just spawn ibus-daemon ourselves
+-    machine.succeed("ibus-daemon --daemonize --verbose")
+-  '';
+-
+   withX11 = true;
+-
+-  # TODO: ibus-daemon is currently crashing or something
+-  # maybe make ibus systemd service that auto-restarts?
+-  meta.broken = true;
+ }
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 644fd5eef3b2..238e133495c9 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -16,6 +16,7 @@
+ , gtk2
+ , gtk3
+ , gtk-doc
++, runCommand
+ , isocodes
+ , cldr-emoji-annotation
+ , unicode-character-database
+@@ -47,6 +48,14 @@ let
+       makeWrapper ${glib.dev}/bin/glib-mkenums $out/bin/glib-mkenums --unset PYTHONPATH
+     '';
+   };
++  # make-dconf-override-db.sh needs to execute dbus-launch in the sandbox,
++  # it will fail to read /etc/dbus-1/session.conf unless we add this flag
++  dbus-launch = runCommand "sandbox-dbus-launch" {
++    nativeBuildInputs = [ makeWrapper ];
++  } ''
++      makeWrapper ${dbus}/bin/dbus-launch $out/bin/dbus-launch \
++        --add-flags --config-file=${dbus.daemon}/share/dbus-1/session.conf
++  '';
+ in
  
-   config = mkIf (cfg.profiles != {} || cfg.enable) {
--    environment.etc = optionalAttrs (cfg.profiles != {})
--      (mapAttrs' mkDconfProfile cfg.profiles);
-+    environment.etc.dconf = mkIf (cfg.profiles != {} || cfg.packages != []) {
-+      source = cfgDir;
-+    };
+ stdenv.mkDerivation rec {
+@@ -71,7 +80,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "installedTests" ];
  
-     services.dbus.packages = [ pkgs.dconf ];
+   postPatch = ''
+-    echo \#!${runtimeShell} > data/dconf/make-dconf-override-db.sh
++    patchShebangs --build data/dconf/make-dconf-override-db.sh
+     cp ${buildPackages.gtk-doc}/share/gtk-doc/data/gtk-doc.make .
+   '';
  
+@@ -105,6 +114,7 @@ stdenv.mkDerivation rec {
+     python3BuildEnv
+     vala
+     wrapGAppsHook
++    dbus-launch
+   ];
+ 
+   propagatedBuildInputs = [
