@@ -1,81 +1,55 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "pirboazo" <pirboazo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pycoin: init at 0.90.20200322
-Date: Sat, 25 Apr 2020 11:00:15 +0000
-Message-ID: <85994.patch.059344c99f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <85994@nixpkgs.nixlore.dev>
-References: <85994@nixpkgs.nixlore.dev>
+Subject: synergy-1-8.8 : broken after upgrade 2003
+Date: Sat, 25 Apr 2020 11:10:16 +0000
+Message-ID: <85995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85994/commits/059344c99f6f2e7b536d80abcb50e11cb79be645
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85995
+X-GitHub-Login: pirboazo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pycoin/default.nix         | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycoin/default.nix
+**Describe the bug**
+**issue desrcription**
+synergy no longer works after upgrade to 20.03.
+Work with Nixos 19.09
 
-diff --git a/pkgs/development/python-modules/pycoin/default.nix b/pkgs/development/python-modules/pycoin/default.nix
-new file mode 100644
-index 000000000000..a0b743bb8b57
---- /dev/null
-+++ b/pkgs/development/python-modules/pycoin/default.nix
-@@ -0,0 +1,42 @@
-+{ stdenv
-+, fetchPypi
-+, buildPythonPackage
-+, gnupg
-+, setuptools
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pycoin";
-+  version = "0.90.20200322";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c8af579e86c118deb64d39e0d844d53a065cdd8227ddd632112e5667370b53a3";
-+  };
-+
-+  propagatedBuildInputs = [ setuptools ];
-+
-+  postPatch = ''
-+    substituteInPlace ./pycoin/cmds/tx.py --replace '"gpg"' '"${gnupg}/bin/gpg"'
-+  '';
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  dontUseSetuptoolsCheck = true;
-+
-+  # Disable tests depending on online services
-+  disabledTests = [
-+    "ServicesTest"
-+    "test_tx_pay_to_opcode_list_txt"
-+    "test_tx_fetch_unspent"
-+    "test_tx_with_gpg"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Utilities for Bitcoin and altcoin addresses and transaction manipulation";
-+    homepage = "https://github.com/richardkiss/pycoin";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ nyanloutre ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb5cbb5375a7..b4e7dbcb8874 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5057,6 +5057,8 @@ in {
- 
-   pyaudio = callPackage ../development/python-modules/pyaudio { };
- 
-+  pycoin = callPackage ../development/python-modules/pycoin { };
-+
-   pysam = callPackage ../development/python-modules/pysam { };
- 
-   pysaml2 = callPackage ../development/python-modules/pysaml2 {
+
+**Notify maintainers**
+@aszlig , @Enzime 
+
+**Metadata**
+After rollback it's work.
+19.09
+> nix-shell -p nix-info --run "nix-info -m"
+> these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
+>   /nix/store/0rbnlnd1pvlpii8p72ybvvg672j2wc2f-bash-interactive-4.4-p23-dev
+> copying path '/nix/store/0rbnlnd1pvlpii8p72ybvvg672j2wc2f-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
+>  - system: `"x86_64-linux"`
+>  - host os: `Linux 4.19.115, NixOS, 19.09.2407.b67bc34d4e3 (Loris)`
+>  - multi-user?: `yes`
+>  - sandbox: `yes`
+>  - version: `nix-env (Nix) 2.3.3`
+>  - channels(pboizot): `""`
+>  - channels(pierre): `"nixpkgs-20.03pre204216.cc6cf0a96a6"`
+>  - channels(root): `"nixos-20.03.1422.1e90c46c2d9"`
+>  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+> 
+
+20.03
+>nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.33, NixOS, 20.03.1422.1e90c46c2d9 (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(pboizot): `""`
+ - channels(pierre): `"nixpkgs-20.03pre204216.cc6cf0a96a6"`
+ - channels(root): `"nixos-20.03.1422.1e90c46c2d9"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+How cani help to find issue?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/85995
