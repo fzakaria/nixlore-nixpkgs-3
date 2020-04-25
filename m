@@ -1,22 +1,32 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-anything: fix building with linux kernel 5.6
-Date: Sat, 25 Apr 2020 18:39:39 +0000
-Message-ID: <85883.rc415118815@nixpkgs.nixlore.dev>
-In-Reply-To: <85883.rc415088754@nixpkgs.nixlore.dev>
-References: <85883@nixpkgs.nixlore.dev> <85883.rc415088754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaru-theme: 20.04.1 -> 20.04.6
+Date: Sat, 25 Apr 2020 18:39:49 +0000
+Message-ID: <86019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85883#discussion_r415118815
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86019
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-anything/default.nix b/pkgs/desktops/deepin/deepin-anything/default.nix
-> @@ -12,6 +12,13 @@ mkDerivation rec {
->      sha256 = "1kvyffrii4b012f6ld1ih14qrn7gg5cxbdpbkac0wxb22hnz0azm";
->    };
->  
-> +  patches = [
+###### Motivation for this change
+Unbroke package. Issue was fixed in https://github.com/ubuntu/yaru/pull/2135
 
-Done.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86019
+base-commit: 6a627c416fe663ac16064f7a155afba9522910e4
