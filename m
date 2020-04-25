@@ -1,32 +1,35 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nscd: be more specific in the nscd.enable description on what breaks
-Date: Sat, 25 Apr 2020 16:14:57 +0000
-Message-ID: <86010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nscd: be more specific in the nscd.enable description on what breaks
+Date: Sat, 25 Apr 2020 16:14:58 +0000
+Message-ID: <86010.patch.2ececf1ed9b9@nixpkgs.nixlore.dev>
+In-Reply-To: <86010@nixpkgs.nixlore.dev>
+References: <86010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86010/commits/2ececf1ed9b90d228593fccf58aaf2a014a98352
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#43607
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86010
-base-commit: 6a6d0174ed1c87703e90cbc1702566a8b8e5e9d6
+ nixos/modules/services/system/nscd.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index af26dd847073..d720f254b813 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -24,7 +24,11 @@ in
+       enable = mkOption {
+         type = types.bool;
+         default = true;
+-        description = "Whether to enable the Name Service Cache Daemon.";
++        description = ''
++          Whether to enable the Name Service Cache Daemon.
++          Disabling this is strongly discouraged, as this effectively disables NSS Lookups
++          from all non-glibc NSS modules, including the ones provided by systemd.
++        '';
+       };
+ 
+       config = mkOption {
