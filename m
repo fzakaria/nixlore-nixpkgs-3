@@ -1,34 +1,27 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez-alsa: fix installation of D-Bus policy and alsa config
-Date: Sat, 25 Apr 2020 09:47:47 +0000
-Message-ID: <85991.patch.3605fc7a7902@nixpkgs.nixlore.dev>
-In-Reply-To: <85991@nixpkgs.nixlore.dev>
-References: <85991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
+Date: Sat, 25 Apr 2020 09:47:57 +0000
+Message-ID: <85922.rc415026826@nixpkgs.nixlore.dev>
+In-Reply-To: <85922.rc415021678@nixpkgs.nixlore.dev>
+References: <85922@nixpkgs.nixlore.dev> <85922.rc415021678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991/commits/3605fc7a7902f191592979b232b63f0cec2aa043
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#discussion_r415026826
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows granting bluez-alsa access to the systemwide D-bus name
----
- pkgs/tools/bluetooth/bluez-alsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+> @@ -1,70 +1,72 @@
+> [...]
+> +    qtbase
+> +    qtmultimedia
+> +    qttools
+> +    qtquickcontrols2
+> +    qtgraphicaleffects
+>    ] ++ lib.optional stdenv.isDarwin qtmacextras;
+>  
+>    enableParallelBuilding = true;
 
-diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-index 326366f4f0d3..09f5471de483 100644
---- a/pkgs/tools/bluetooth/bluez-alsa/default.nix
-+++ b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
-   ++ optional aacSupport fdk_aac;
- 
-   configureFlags = [
--    "--with-alsaplugindir=\$out/lib/alsa-lib"
--    "--with-dbusconfdir=\$out/etc/dbus-1"
-+    "--with-alsaplugindir=${placeholder "out"}/lib/alsa-lib"
-+    "--with-dbusconfdir=${placeholder "out"}/share/dbus-1/system.d"
-     "--enable-rfcomm"
-     "--enable-hcitop"
-   ]
+It should be already `true`, at least for Qt applications.
