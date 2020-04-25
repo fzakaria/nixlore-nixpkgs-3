@@ -1,19 +1,27 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wireguard: 1.0.20200401 -> 1.0.20200413
-Date: Sat, 25 Apr 2020 09:23:21 +0000
-Message-ID: <85984.r400376141@nixpkgs.nixlore.dev>
-In-Reply-To: <85984@nixpkgs.nixlore.dev>
-References: <85984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
+Date: Sat, 25 Apr 2020 09:42:40 +0000
+Message-ID: <85922.rc415025951@nixpkgs.nixlore.dev>
+In-Reply-To: <85922.rc415021678@nixpkgs.nixlore.dev>
+References: <85922@nixpkgs.nixlore.dev> <85922.rc415021678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85984#pullrequestreview-400376141
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#discussion_r415025951
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+> @@ -1,70 +1,72 @@
+> [...]
+> +    qtbase
+> +    qtmultimedia
+> +    qttools
+> +    qtquickcontrols2
+> +    qtgraphicaleffects
+>    ] ++ lib.optional stdenv.isDarwin qtmacextras;
+>  
+>    enableParallelBuilding = true;
 
-Tests are failing on this branch for me with `babmn015k8ymmnb4v973bmv3shpd20zd-unit-script-wireguard-wg0-start[678]: modprobe: FATAL: Module wireguard not found in directory /run/current-system/kernel-modules/lib/modules/5.4.35`.
-
-Tests are passing on `master`.
+Why?
