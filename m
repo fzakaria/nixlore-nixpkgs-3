@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
-Date: Sat, 25 Apr 2020 07:55:17 +0000
-Message-ID: <85922.rc415008592@nixpkgs.nixlore.dev>
-In-Reply-To: <85922.rc415006164@nixpkgs.nixlore.dev>
-References: <85922@nixpkgs.nixlore.dev> <85922.rc415006164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wireguard: 1.0.20200401 -> 1.0.20200413
+Date: Sat, 25 Apr 2020 07:56:39 +0000
+Message-ID: <85984.rc415008855@nixpkgs.nixlore.dev>
+In-Reply-To: <85984.rc415001076@nixpkgs.nixlore.dev>
+References: <85984@nixpkgs.nixlore.dev> <85984.rc415001076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#discussion_r415008592
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85984#discussion_r415008855
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-> @@ -1,70 +1,72 @@
+> diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+> @@ -7,29 +7,25 @@ assert stdenv.lib.versionOlder kernel.version "5.6";
 > [...]
-> +, qtbase
-> +, qtmacextras
-> +, qtmultimedia
-> +, qttools
-> +, qtquickcontrols2
-> +, qtgraphicaleffects
-> +, mtxclient
-> +, boost17x
+>  
+> +  preBuild = "cd src";
+>    buildFlags = [ "module" ];
+> -  installTargets = [ "module-install" ];
+> +
+> +  installFlags = [ "-C" KERNELDIR "M=$(PWD)" "WIREGUARD_VERSION=${version}"];
+> +  installTargets = [ "modules_install" ];
+> +  INSTALL_MOD_PATH = placeholder "out";
 
-Some people like it this way, and some people like it as I did :/ whenever I do either I'm commented... I don't have a strong opinion on this repetitive dilemma but there's no convention that I'm aware of. Maybe @rnhmjoj you could spare me please another cycle of Git checkout -> edit -> ... Git commit -> Git push -f ?
+Nix will replace it by the actual store path of the "out" output (in this case there is only one output anyway which is "out" by default, so it just means the store path of the package). Its somewhat documented in the [nix manual](https://nixos.org/nix/manual/) (search for placeholder there).
