@@ -1,36 +1,48 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: patch for SIGILL in fmt-ops
-Date: Sat, 25 Apr 2020 06:28:33 +0000
-Message-ID: <85985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: patch for SIGILL in fmt-ops
+Date: Sat, 25 Apr 2020 06:28:34 +0000
+Message-ID: <85985.patch.bc8e1f3ad5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <85985@nixpkgs.nixlore.dev>
+References: <85985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85985/commits/bc8e1f3ad5fe633a3ca33550a35d99806db1e8d3
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Hydra run tests are failing with SIGILL, see [1] , import the upstream
 patch to fix the issue. Presumably not all hydra runners have the same
 instruction extensions, this should fix the tests on those without AVX2.
 
 [1]: https://hydra.nixos.org/build/117012754
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85985
-base-commit: 93a9ac696bad1b3afe072af85ae595686a5b7408
+ pkgs/development/libraries/pipewire/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 197282c5ac11..d873555c0fa4 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , fetchFromGitLab
++, fetchpatch
+ , meson
+ , ninja
+ , pkgconfig
+@@ -72,6 +73,13 @@ stdenv.mkDerivation rec {
+     vulkan-loader
+     xorg.libX11
+   ];
++  patches = [
++      # fix SIGILL in fmt-ops: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/227
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/1b3aaba206f48e75bb34ff0cd00321bd3d6db2b4.patch";
++        sha256 = "08bmr9k2r0q4r7vhhm28k558nk3mz3jfnqswvq9mcj7p0srmfb4x";
++      })
++  ];
+ 
+   mesonFlags = [
+     "-Ddocs=true"
