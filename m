@@ -1,17 +1,17 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QT version mismatch error
-Date: Mon, 30 Mar 2020 21:47:41 +0000
-Message-ID: <37864.c606269168@nixpkgs.nixlore.dev>
-In-Reply-To: <37864@nixpkgs.nixlore.dev>
-References: <37864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a derefPath function that copies a path to the store
+Date: Sat, 25 Apr 2020 09:57:09 +0000
+Message-ID: <37730.c619353839@nixpkgs.nixlore.dev>
+In-Reply-To: <37730@nixpkgs.nixlore.dev>
+References: <37730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37864#issuecomment-606269168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37730#issuecomment-619353839
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/please-fix-all-packages-which-were-broken-by-the-qt-wrapping-changes/6444/22
+https://discourse.nixos.org/t/how-to-stop-nix-from-unpacking-a-directory/6866/4
