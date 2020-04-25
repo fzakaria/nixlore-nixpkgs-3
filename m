@@ -1,61 +1,31 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msmtp: 1.8.8 -> 1.8.10
-Date: Sat, 25 Apr 2020 22:55:54 +0000
-Message-ID: <86027.patch.6d7acffd91a7@nixpkgs.nixlore.dev>
-In-Reply-To: <86027@nixpkgs.nixlore.dev>
-References: <86027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azpainter: 2.1.5 -> 2.1.6
+Date: Sat, 25 Apr 2020 23:05:19 +0000
+Message-ID: <86028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86027/commits/6d7acffd91a72ce271ab338c530756f261894681
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86028
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update contains the full fix for the unfortunate and very annoying
-msmtpq regression [0]. #YAY
-This successfully reduces the amount of spam my setup generates :)
-(Note: SCNR)
+###### Motivation for this change
+[Changelog](https://github.com/Symbian9/azpainter/releases/tag/v2.1.6)
 
-Relevant patches:
-- https://github.com/marlam/msmtp-mirror/commit/c78f24347ec996c7a3830b48403bf3736afca071
-- https://github.com/marlam/msmtp-mirror/commit/dfb39595a5cdf048db4dfc438333a2b8948c5296
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[0]: https://marlam.de/msmtp/news/
 ---
- pkgs/applications/networking/msmtp/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 0117ab978cc0..9e990dcdf33d 100644
---- a/pkgs/applications/networking/msmtp/default.nix
-+++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, pkgconfig, texinfo
-+{ stdenv, lib, fetchurl, autoreconfHook, pkgconfig, texinfo
- , netcat-gnu, gnutls, gsasl, libidn2, Security
- , withKeyring ? true, libsecret ? null
- , systemd ? null }:
-@@ -9,20 +9,15 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "msmtp";
--  version = "1.8.8";
-+  version = "1.8.10";
- 
-   src = fetchurl {
-     url = "https://marlam.de/${pname}/releases/${pname}-${version}.tar.xz";
--    sha256 = "1rarck61mz3mwg0l30vjj6j9fq6gc7gic0r1c1ppwpq2izj57jzc";
-+    sha256 = "041g921rdjiv8bapp61gp4rylq8cckfkcwzyh8bs7xwxs4wpzfna";
-   };
- 
--  # the 2nd patch should go when 1.8.9 is released
-   patches = [
-     ./paths.patch
--    (fetchpatch {
--      url = "https://github.com/marlam/msmtp-mirror/commit/c78f24347ec996c7a3830b48403bf3736afca071.patch";
--      sha256 = "0d4sc2f5838jriv65wahpgvwckkzqhdk3hs660fyg80si2i0l1bx";
--    })
-   ];
- 
-   buildInputs = [ gnutls gsasl libidn2 ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/86028
+base-commit: 4f17832abfdd15cd05fab04b3eec607896fe1e18
