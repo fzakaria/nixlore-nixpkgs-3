@@ -1,15 +1,23 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Servant fails to build with doHaddock = false
-Date: Fri, 10 Apr 2020 07:23:14 +0000
-Message-ID: <41783.closed.1586503394@nixpkgs.nixlore.dev>
-In-Reply-To: <41783@nixpkgs.nixlore.dev>
-References: <41783@nixpkgs.nixlore.dev>
+Subject: Re: GNOME keeps suspending on unstable
+Date: Sat, 25 Apr 2020 19:12:11 +0000
+Message-ID: <42053.c619427299@nixpkgs.nixlore.dev>
+In-Reply-To: <42053@nixpkgs.nixlore.dev>
+References: <42053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41783
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42053#issuecomment-619427299
+X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Setting
+> 
+> ```nix
+> services.xserver.displayManager.gdm.autoSuspend = false;
+> ```
+> 
+> should fix this until upstream sorts this out with a proper interface.
+
+And for lightdm?
