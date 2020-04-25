@@ -1,17 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: apply patch for CVE-2019-16275
-Date: Sat, 25 Apr 2020 12:44:35 +0000
-Message-ID: <85999.patch.3e9f3a3ebd8c@nixpkgs.nixlore.dev>
-In-Reply-To: <85999@nixpkgs.nixlore.dev>
-References: <85999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] hostapd: apply patch for CVE-2019-16275
+Date: Sat, 25 Apr 2020 12:44:54 +0000
+Message-ID: <86000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85999/commits/3e9f3a3ebd8c2925f28efa91cafa56948ecab021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86000
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+Backport of #85999
+
+Unfortunately this CVE was only partially adressed for wpa_supplicant in 559687498b4d0777802067a6929cfdb758b8fabb. This adds the patch to the hostapd package as well.
+```
 AP mode PMF disconnection protection bypass
 
 Published: September 11, 2019
@@ -56,26 +60,23 @@ Possible mitigation steps
   This patch is available from https://w1.fi/security/2019-7/
 
 - Update to wpa_supplicant/hostapd v2.10 or newer, once available
----
- pkgs/os-specific/linux/hostapd/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+```
+###### Things done
 
-diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
-index 869a394cefb4..8152655d457d 100644
---- a/pkgs/os-specific/linux/hostapd/default.nix
-+++ b/pkgs/os-specific/linux/hostapd/default.nix
-@@ -17,7 +17,13 @@ stdenv.mkDerivation rec {
-       # Note: fetchurl seems to be unhappy with openwrt git
-       # server's URLs containing semicolons. Using the github mirror instead.
-       url = "https://raw.githubusercontent.com/openwrt/openwrt/master/package/network/services/hostapd/patches/300-noscan.patch";
--      sha256 = "04wg4yjc19wmwk6gia067z99gzzk9jacnwxh5wyia7k5wg71yj5k";})
-+      sha256 = "04wg4yjc19wmwk6gia067z99gzzk9jacnwxh5wyia7k5wg71yj5k";
-+    })
-+    (fetchurl {
-+      name = "CVE-2019-16275.patch";
-+      url = "https://w1.fi/security/2019-7/0001-AP-Silently-ignore-management-frame-from-unexpected-.patch";
-+      sha256 = "15xjyy7crb557wxpx898b5lnyblxghlij0xby5lmj9hpwwss34dz";
-+    })
-   ];
- 
-   outputs = [ "out" "man" ];
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@NinjaTrappeur @Phreedom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86000
+base-commit: 346317b9fae0313d5c44ab90408a1a948983d75e
