@@ -1,259 +1,255 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wrapGAppsHook: move to a separate file
-Date: Sat, 25 Apr 2020 00:15:33 +0000
-Message-ID: <85976.patch.69b89979ba52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wrapGAppsHook: add tests
+Date: Sat, 25 Apr 2020 00:15:34 +0000
+Message-ID: <85976.patch.49b89afcc22b@nixpkgs.nixlore.dev>
 In-Reply-To: <85976@nixpkgs.nixlore.dev>
 References: <85976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85976/commits/69b89979ba52709d5df17a6b728d796bd366aa2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85976/commits/49b89afcc22ba91265beddcbfd4b1fd5393c3512
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/wrap-gapps-hook.sh            | 93 -------------------
- .../setup-hooks/wrap-gapps-hook/default.nix   | 16 ++++
- .../wrap-gapps-hook/wrap-gapps-hook.sh        | 93 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +-
- 4 files changed, 110 insertions(+), 96 deletions(-)
- delete mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
- create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
- create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+ .../setup-hooks/wrap-gapps-hook/default.nix   | 142 ++++++++++++++++++
+ .../setup-hooks/wrap-gapps-hook/tests/lib.nix |  30 ++++
+ .../tests/sample-project/Makefile             |  30 ++++
+ 3 files changed, 202 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+ create mode 100644 pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-deleted file mode 100644
-index 1a46e075dbe7..000000000000
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
-+++ /dev/null
-@@ -1,93 +0,0 @@
--# shellcheck shell=bash
--gappsWrapperArgs=()
--
--find_gio_modules() {
--    if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
--        gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$1/lib/gio/modules")
--    fi
--}
--
--addEnvHooks "${targetOffset:?}" find_gio_modules
--
--gappsWrapperArgsHook() {
--    if [ -n "$GDK_PIXBUF_MODULE_FILE" ]; then
--        gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
--    fi
--
--    if [ -n "$XDG_ICON_DIRS" ]; then
--        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
--    fi
--
--    if [ -n "$GSETTINGS_SCHEMAS_PATH" ]; then
--        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH")
--    fi
--
--    # Check for prefix as well
--    if [ -d "${prefix:?}/share" ]; then
--        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$prefix/share")
--    fi
--
--    if [ -d "$prefix/lib/gio/modules" ] && [ -n "$(ls -A "$prefix/lib/gio/modules")" ]; then
--        gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$prefix/lib/gio/modules")
--    fi
--
--    for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
--        if [ -n "${!v}" ]; then
--            gappsWrapperArgs+=(--prefix "$v" : "${!v}")
--        fi
--    done
--}
--
--preFixupPhases+=" gappsWrapperArgsHook"
--
--wrapGApp() {
--    local program="$1"
--    shift 1
--    wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
--}
--
--# Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
--wrapGAppsHook() {
--    # guard against running multiple times (e.g. due to propagation)
--    [ -z "$wrapGAppsHookHasRun" ] || return 0
--    wrapGAppsHookHasRun=1
--
--    if [[ -z "${dontWrapGApps:-}" ]]; then
--        targetDirsThatExist=()
--        targetDirsRealPath=()
--
--        # wrap binaries
--        targetDirs=("${prefix}/bin" "${prefix}/libexec")
--        for targetDir in "${targetDirs[@]}"; do
--            if [[ -d "${targetDir}" ]]; then
--                targetDirsThatExist+=("${targetDir}")
--                targetDirsRealPath+=("$(realpath "${targetDir}")/")
--                find "${targetDir}" -type f -executable -print0 |
--                    while IFS= read -r -d '' file; do
--                        echo "Wrapping program '${file}'"
--                        wrapGApp "${file}"
--                    done
--            fi
--        done
--
--        # wrap links to binaries that point outside targetDirs
--        # Note: links to binaries within targetDirs do not need
--        #       to be wrapped as the binaries have already been wrapped
--        if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
--            find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
--                while IFS= read -r -d '' linkPath; do
--                    linkPathReal=$(realpath "${linkPath}")
--                    for targetPath in "${targetDirsRealPath[@]}"; do
--                        if [[ "$linkPathReal" == "$targetPath"* ]]; then
--                            echo "Not wrapping link: '$linkPath' (already wrapped)"
--                            continue 2
--                        fi
--                    done
--                    echo "Wrapping link: '$linkPath'"
--                    wrapGApp "${linkPath}"
--                done
--        fi
--    fi
--}
--
--fixupOutputHooks+=(wrapGAppsHook)
 diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-new file mode 100644
-index 000000000000..83e4cd93c197
---- /dev/null
+index 83e4cd93c197..50ef9b0f70d0 100644
+--- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
 +++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -0,0 +1,16 @@
-+{ stdenv
-+, lib
-+, makeSetupHook
-+, makeWrapper
-+, gtk3
-+, librsvg
-+, dconf
+@@ -2,9 +2,13 @@
+ , lib
+ , makeSetupHook
+ , makeWrapper
++, gobject-introspection
+ , gtk3
+ , librsvg
+ , dconf
++, callPackage
++, wrapGAppsHook
++, writeTextFile
+ }:
+ 
+ makeSetupHook {
+@@ -13,4 +17,142 @@ makeSetupHook {
+     librsvg
+     makeWrapper
+   ];
++  substitutions = {
++    passthru.tests = let
++      sample-project = ./tests/sample-project;
++
++      testLib = callPackage ./tests/lib.nix { };
++      inherit (testLib) expectSomeLineContainingYInFileXToMentionZ;
++    in rec {
++      # Simple derivation containing a program and a daemon.
++      basic = stdenv.mkDerivation {
++        name = "basic";
++
++        src = sample-project;
++
++        nativeBuildInputs = [ wrapGAppsHook ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # The wrapper for executable files should add path to dconf GIO module.
++      basic-contains-dconf = let
++        tested = basic;
++      in testLib.runTest "basic-contains-dconf" (
++        testLib.skip stdenv.isDarwin ''
++          ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES=" "${dconf.lib}/lib/gio/modules"}
++          ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GIO_EXTRA_MODULES=" "${dconf.lib}/lib/gio/modules"}
++        ''
++      );
++
++      # Simple derivation containing a gobject-introspection typelib.
++      typelib-Mahjong = stdenv.mkDerivation {
++        name = "typelib-Mahjong";
++
++        src = sample-project;
++
++        installFlags = [ "typelib-Mahjong" ];
++      };
++
++      # Simple derivation using a typelib.
++      typelib-user = stdenv.mkDerivation {
++        name = "typelib-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        buildInputs = [
++          typelib-Mahjong
++        ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should populate GI_TYPELIB_PATH variable with paths
++      # to typelibs among the derivation’s dependencies.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      typelib-user-has-gi-typelib-path = let
++        tested = typelib-user;
++      in testLib.runTest "typelib-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-Mahjong}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-Mahjong}/lib/girepository-1.0"}
++      '';
++
++      # Simple derivation containing a gobject-introspection typelib in lib output.
++      typelib-Bechamel = stdenv.mkDerivation {
++        name = "typelib-Bechamel";
++
++        outputs = [ "out" "lib" ];
++
++        src = sample-project;
++
++        makeFlags = [
++          "LIBDIR=${placeholder "lib"}/lib"
++        ];
++
++        installFlags = [ "typelib-Bechamel" ];
++      };
++
++      # Simple derivation using a typelib from non-default output.
++      typelib-multiout-user = stdenv.mkDerivation {
++        name = "typelib-multiout-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        buildInputs = [
++          typelib-Bechamel
++        ];
++
++        installFlags = [ "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should populate GI_TYPELIB_PATH variable with paths
++      # to typelibs among the derivation’s dependencies,
++      # even when they are not in default output.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      typelib-multiout-user-has-gi-typelib-path = let
++        tested = typelib-multiout-user;
++      in testLib.runTest "typelib-multiout-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-Bechamel.lib}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-Bechamel.lib}/lib/girepository-1.0"}
++      '';
++
++      # Simple derivation that contains a typelib as well as a program using it.
++      typelib-self-user = stdenv.mkDerivation {
++        name = "typelib-self-user";
++
++        src = sample-project;
++
++        nativeBuildInputs = [
++          gobject-introspection
++          wrapGAppsHook
++        ];
++
++        installFlags = [ "typelib-Cow" "bin-foo" "libexec-bar" ];
++      };
++
++      # Testing cooperation with gobject-introspection setup hook,
++      # which should add the path to derivation’s own typelibs
++      # to GI_TYPELIB_PATH variable.
++      # The resulting GI_TYPELIB_PATH should be picked up by the wrapper.
++      # https://github.com/NixOS/nixpkgs/issues/85515
++      typelib-self-user-has-gi-typelib-path = let
++        tested = typelib-self-user;
++      in testLib.runTest "typelib-self-user-has-gi-typelib-path" ''
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GI_TYPELIB_PATH=" "${typelib-self-user}/lib/girepository-1.0"}
++        ${expectSomeLineContainingYInFileXToMentionZ "${tested}/libexec/bar" "GI_TYPELIB_PATH=" "${typelib-self-user}/lib/girepository-1.0"}
++      '';
++    };
++  };
+ } ./wrap-gapps-hook.sh
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+new file mode 100644
+index 000000000000..1757bdbbe250
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/lib.nix
+@@ -0,0 +1,30 @@
++{ runCommand
 +}:
 +
-+makeSetupHook {
-+  deps = lib.optional (!stdenv.isDarwin) dconf.lib ++ [
-+    gtk3
-+    librsvg
-+    makeWrapper
-+  ];
-+} ./wrap-gapps-hook.sh
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
++rec {
++  runTest = name: body: runCommand name { } ''
++    set -o errexit
++    ${body}
++    touch $out
++  '';
++
++  skip = cond: text:
++    if cond then ''
++      echo "Skipping test $name" > /dev/stderr
++    '' else text;
++
++  fail = text: ''
++    echo "FAIL: $name: ${text}" > /dev/stderr
++    exit 1
++  '';
++
++  expectSomeLineContainingYInFileXToMentionZ = file: filter: expected: ''
++    if ! cat "${file}" | grep "${filter}"; then
++        ${fail "The file “${file}” should include a line containing “${filter}”."}
++    fi
++
++    if ! cat "${file}" | grep "${filter}" | grep ${expected}; then
++        ${fail "The file “${file}” should include a line containing “${filter}” that also contains “${expected}”."}
++    fi
++  '';
++}
+diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
 new file mode 100644
-index 000000000000..1a46e075dbe7
+index 000000000000..5d234db11a0b
 --- /dev/null
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-@@ -0,0 +1,93 @@
-+# shellcheck shell=bash
-+gappsWrapperArgs=()
++++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/tests/sample-project/Makefile
+@@ -0,0 +1,30 @@
++PREFIX = $(out)
++BINDIR = $(PREFIX)/bin
++LIBEXECDIR = $(PREFIX)/libexec
++LIBDIR = $(PREFIX)/lib
++TYPELIBDIR = $(LIBDIR)/girepository-1.0
 +
-+find_gio_modules() {
-+    if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
-+        gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$1/lib/gio/modules")
-+    fi
-+}
++all:
++	echo "Compiling…"
++install:
++	echo "Installing…"
 +
-+addEnvHooks "${targetOffset:?}" find_gio_modules
++bin:
++	mkdir -p $(BINDIR)
++# Adds `bin-${foo}` targets, that install `${foo}` executable to `$(BINDIR)`.
++bin-%: bin
++	touch $(BINDIR)/$(@:bin-%=%)
++	chmod +x $(BINDIR)/$(@:bin-%=%)
 +
-+gappsWrapperArgsHook() {
-+    if [ -n "$GDK_PIXBUF_MODULE_FILE" ]; then
-+        gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE "$GDK_PIXBUF_MODULE_FILE")
-+    fi
++libexec:
++	mkdir -p $(LIBEXECDIR)
++# Adds `libexec-${foo}` targets, that install `${foo}` executable to `$(LIBEXECDIR)`.
++libexec-%: libexec
++	touch $(LIBEXECDIR)/$(@:libexec-%=%)
++	chmod +x $(LIBEXECDIR)/$(@:libexec-%=%)
 +
-+    if [ -n "$XDG_ICON_DIRS" ]; then
-+        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS")
-+    fi
-+
-+    if [ -n "$GSETTINGS_SCHEMAS_PATH" ]; then
-+        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH")
-+    fi
-+
-+    # Check for prefix as well
-+    if [ -d "${prefix:?}/share" ]; then
-+        gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "$prefix/share")
-+    fi
-+
-+    if [ -d "$prefix/lib/gio/modules" ] && [ -n "$(ls -A "$prefix/lib/gio/modules")" ]; then
-+        gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$prefix/lib/gio/modules")
-+    fi
-+
-+    for v in ${wrapPrefixVariables:-} GST_PLUGIN_SYSTEM_PATH_1_0 GI_TYPELIB_PATH GRL_PLUGIN_PATH; do
-+        if [ -n "${!v}" ]; then
-+            gappsWrapperArgs+=(--prefix "$v" : "${!v}")
-+        fi
-+    done
-+}
-+
-+preFixupPhases+=" gappsWrapperArgsHook"
-+
-+wrapGApp() {
-+    local program="$1"
-+    shift 1
-+    wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
-+}
-+
-+# Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
-+wrapGAppsHook() {
-+    # guard against running multiple times (e.g. due to propagation)
-+    [ -z "$wrapGAppsHookHasRun" ] || return 0
-+    wrapGAppsHookHasRun=1
-+
-+    if [[ -z "${dontWrapGApps:-}" ]]; then
-+        targetDirsThatExist=()
-+        targetDirsRealPath=()
-+
-+        # wrap binaries
-+        targetDirs=("${prefix}/bin" "${prefix}/libexec")
-+        for targetDir in "${targetDirs[@]}"; do
-+            if [[ -d "${targetDir}" ]]; then
-+                targetDirsThatExist+=("${targetDir}")
-+                targetDirsRealPath+=("$(realpath "${targetDir}")/")
-+                find "${targetDir}" -type f -executable -print0 |
-+                    while IFS= read -r -d '' file; do
-+                        echo "Wrapping program '${file}'"
-+                        wrapGApp "${file}"
-+                    done
-+            fi
-+        done
-+
-+        # wrap links to binaries that point outside targetDirs
-+        # Note: links to binaries within targetDirs do not need
-+        #       to be wrapped as the binaries have already been wrapped
-+        if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
-+            find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
-+                while IFS= read -r -d '' linkPath; do
-+                    linkPathReal=$(realpath "${linkPath}")
-+                    for targetPath in "${targetDirsRealPath[@]}"; do
-+                        if [[ "$linkPathReal" == "$targetPath"* ]]; then
-+                            echo "Not wrapping link: '$linkPath' (already wrapped)"
-+                            continue 2
-+                        fi
-+                    done
-+                    echo "Wrapping link: '$linkPath'"
-+                    wrapGApp "${linkPath}"
-+                done
-+        fi
-+    fi
-+}
-+
-+fixupOutputHooks+=(wrapGAppsHook)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5e397bf15562..7204ec17c553 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -502,9 +502,7 @@ in
- 
-   findXMLCatalogs = makeSetupHook { } ../build-support/setup-hooks/find-xml-catalogs.sh;
- 
--  wrapGAppsHook = makeSetupHook {
--    deps = lib.optional (!stdenv.isDarwin) dconf.lib ++ [ gtk3 librsvg makeWrapper ];
--  } ../build-support/setup-hooks/wrap-gapps-hook.sh;
-+  wrapGAppsHook = callPackage ../build-support/setup-hooks/wrap-gapps-hook { };
- 
-   separateDebugInfo = makeSetupHook { } ../build-support/setup-hooks/separate-debug-info.sh;
- 
++typelib:
++	mkdir -p $(TYPELIBDIR)
++# Adds `typelib-${foo}` targets, that install `${foo}-1.0.typelib` file to `$(TYPELIBDIR)`.
++typelib-%: typelib
++	touch $(TYPELIBDIR)/$(@:typelib-%=%)-1.0.typelib
