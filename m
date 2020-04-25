@@ -1,34 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez-alsa: fix installation of D-Bus policy and alsa config
-Date: Sat, 25 Apr 2020 09:47:46 +0000
-Message-ID: <85991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez-alsa: fix installation of D-Bus policy and alsa config
+Date: Sat, 25 Apr 2020 09:47:47 +0000
+Message-ID: <85991.patch.3605fc7a7902@nixpkgs.nixlore.dev>
+In-Reply-To: <85991@nixpkgs.nixlore.dev>
+References: <85991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991/commits/3605fc7a7902f191592979b232b63f0cec2aa043
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow bluez-alsa to run again. The `$out`s weren't expanded correctly, resulting in installation to a directory named "ut" in the build dir.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Will backport once merged since it's a bugfix.
-
+This allows granting bluez-alsa access to the systemwide D-bus name
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85991
-base-commit: 3f472552c4b23c5a62c557ac238227ec23fd0d56
+ pkgs/tools/bluetooth/bluez-alsa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
+index 326366f4f0d3..09f5471de483 100644
+--- a/pkgs/tools/bluetooth/bluez-alsa/default.nix
++++ b/pkgs/tools/bluetooth/bluez-alsa/default.nix
+@@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
+   ++ optional aacSupport fdk_aac;
+ 
+   configureFlags = [
+-    "--with-alsaplugindir=\$out/lib/alsa-lib"
+-    "--with-dbusconfdir=\$out/etc/dbus-1"
++    "--with-alsaplugindir=${placeholder "out"}/lib/alsa-lib"
++    "--with-dbusconfdir=${placeholder "out"}/share/dbus-1/system.d"
+     "--enable-rfcomm"
+     "--enable-hcitop"
+   ]
