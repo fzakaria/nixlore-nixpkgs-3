@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add settings option
-Date: Sat, 25 Apr 2020 22:10:25 +0000
-Message-ID: <85904.rc415154787@nixpkgs.nixlore.dev>
-In-Reply-To: <85904.rc415153005@nixpkgs.nixlore.dev>
-References: <85904@nixpkgs.nixlore.dev> <85904.rc415153005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
+Date: Sat, 25 Apr 2020 22:12:17 +0000
+Message-ID: <85744.rc415155128@nixpkgs.nixlore.dev>
+In-Reply-To: <85744.rc415142819@nixpkgs.nixlore.dev>
+References: <85744@nixpkgs.nixlore.dev> <85744.rc415142819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85904#discussion_r415154787
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#discussion_r415155128
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-> @@ -435,9 +474,12 @@ in
+> diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> -    warnings = optional (cfg.database.password != "")
-> -      ''config.services.gitea.database.password will be stored as plaintext
-> -        in the Nix store. Use database.passwordFile instead.'';
-> +    warnings =
-> +      optional (cfg.database.password != "") ''
-> +        config.services.gitea.database.password will be stored as plaintext in the Nix store. Use database.passwordFile instead.'' ++
-> +      optional (cfg.extraConfig != null) ''
-> +        services.gitea.`extraConfig` is deprecated, please use services.gitea.`settings`.
+> +    cp $src/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
+> +    mkdir -p $out/share/icons/hicolor/scalable/apps
+> +    cp $src/contrib/icons/dosbox-staging.svg $out/share/icons/hicolor/scalable/apps/dosbox-staging.svg
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A modernized DOS emulator";
+> +    homepage = "https://github.com/dreamer/dosbox-staging";
 
-I was planning to remove the `password` option as part of https://github.com/NixOS/nixpkgs/issues/24288 shortly after this PR.
+Thanks!
