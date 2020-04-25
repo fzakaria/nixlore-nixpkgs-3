@@ -1,38 +1,39 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/53] gnome3.mutter: 3.34.5 -> 3.34.6
-Date: Sat, 25 Apr 2020 00:09:41 +0000
-Message-ID: <85974.patch.14f3956852d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/53] gnome3.rygel: 0.38.3 -> 0.38.4
+Date: Sat, 25 Apr 2020 00:09:42 +0000
+Message-ID: <85974.patch.0b0be98d6c59@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/14f3956852d0702f60ffbdf1f2f28690e2351606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/0b0be98d6c593f6164b9b8409a7fd1ded3b39742
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/mutter/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/rygel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
-index 5b9b0824fa0e..202c83713872 100644
---- a/pkgs/desktops/gnome-3/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/desktops/gnome-3/core/rygel/default.nix b/pkgs/desktops/gnome-3/core/rygel/default.nix
+index 415974d0c2b7..487ca577fd34 100644
+--- a/pkgs/desktops/gnome-3/core/rygel/default.nix
++++ b/pkgs/desktops/gnome-3/core/rygel/default.nix
+@@ -28,14 +28,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "3.34.5";
-+  version = "3.34.6";
+   pname = "rygel";
+-  version = "0.38.3";
++  version = "0.38.4";
  
-   outputs = [ "out" "dev" "man" ];
+   # TODO: split out lib
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1i3r51ghfld1rf1rczzi3jhybz3mhywqcj2jyiqhfcyp1svlklfi";
-+    sha256 = "09imi2ain2v6s46cjx6yq7wymwazpcaqkv0whdc1765q6dyyig93";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "003xficqb08r1dgid20i7cn889lbfwrglpx78rjd5nkvgxbimhh8";
++    sha256 = "0rm1m1z8rcvyj9873wqcz5i3qdg8j6gv6k1p01xifk0y9phg7rzc";
    };
  
-   mesonFlags = [
+   nativeBuildInputs = [
