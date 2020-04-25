@@ -1,17 +1,22 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsweeper: 0.6.0 -> 0.7.0
-Date: Sat, 25 Apr 2020 18:38:47 +0000
-Message-ID: <86014.c619423000@nixpkgs.nixlore.dev>
-In-Reply-To: <86014@nixpkgs.nixlore.dev>
-References: <86014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-anything: fix building with linux kernel 5.6
+Date: Sat, 25 Apr 2020 18:39:39 +0000
+Message-ID: <85883.rc415118815@nixpkgs.nixlore.dev>
+In-Reply-To: <85883.rc415088754@nixpkgs.nixlore.dev>
+References: <85883@nixpkgs.nixlore.dev> <85883.rc415088754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86014#issuecomment-619423000
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85883#discussion_r415118815
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/desktops/deepin/deepin-anything/default.nix b/pkgs/desktops/deepin/deepin-anything/default.nix
+> @@ -12,6 +12,13 @@ mkDerivation rec {
+>      sha256 = "1kvyffrii4b012f6ld1ih14qrn7gg5cxbdpbkac0wxb22hnz0azm";
+>    };
+>  
+> +  patches = [
 
-Maybe if I ask GitHub really nicely, they'll stop breaking things.
+Done.
