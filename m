@@ -1,27 +1,18 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Sat, 25 Apr 2020 17:51:48 +0000
-Message-ID: <85930.rc415110519@nixpkgs.nixlore.dev>
-In-Reply-To: <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
-References: <85930@nixpkgs.nixlore.dev> <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: add trust paths
+Date: Sat, 25 Apr 2020 17:51:49 +0000
+Message-ID: <86011.c619416860@nixpkgs.nixlore.dev>
+In-Reply-To: <86011@nixpkgs.nixlore.dev>
+References: <86011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415110519
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86011#issuecomment-619416860
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/dotnet-modules/python-language-server/default.nix b/pkgs/development/dotnet-modules/python-language-server/default.nix
-> @@ -59,11 +59,11 @@ stdenv.mkDerivation {
-> [...]
->      description = "Microsoft Language Server for Python";
->      homepage = "https://github.com/microsoft/python-language-server";
-> -    license = stdenv.lib.licenses.asl20;
-> -    maintainers = with stdenv.lib.maintainers; [ thomasjm ];
-> -    platforms = with stdenv.lib.platforms; linux;
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ thomasjm ];
-> +    platforms = platforms.linux;
+> I would worry about what this causes outside of NixOS. But perhaps `/etc` is read-only everywhere so if the path does not exist, it would be the same as before.
 
-Just curious, is there a reason why this is restricted to Linux only? Would it not work on aarch64 (ARM) or darwin (Mac)?
+I see that the flag is `trust-paths`, so perhaps it recurses them. 
+So we could add a path to support non-nixos.
