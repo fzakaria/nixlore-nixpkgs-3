@@ -1,27 +1,33 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dosbox-staging: init at v0.75.0
-Date: Sat, 25 Apr 2020 20:41:30 +0000
-Message-ID: <85744.rc415139961@nixpkgs.nixlore.dev>
-In-Reply-To: <85744.rc415131629@nixpkgs.nixlore.dev>
-References: <85744@nixpkgs.nixlore.dev> <85744.rc415131629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncview: Unmark as broken on 20.03
+Date: Sat, 25 Apr 2020 20:51:30 +0000
+Message-ID: <86023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85744#discussion_r415139961
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86023
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosbox-staging/default.nix b/pkgs/misc/emulators/dosbox-staging/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    cp $src/contrib/linux/dosbox-staging.desktop $out/share/applications/dosbox-staging.desktop
-> +    mkdir -p $out/share/icons/hicolor/scalable/apps
-> +    cp $src/contrib/icons/dosbox-staging.svg $out/share/icons/hicolor/scalable/apps/dosbox-staging.svg
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A modernized DOS emulator";
-> +    homepage = "https://github.com/dreamer/dosbox-staging";
+###### Motivation for this change
+Unmark `ncview` as broken. Did test it using the following netCDF file: https://www.unidata.ucar.edu/software/netcdf/examples/sresa1b_ncar_ccsm3-example.nc and it worked just fine.
 
-@dreamer Yes that would be better.
+###### Things done
+
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86023
+base-commit: 6c2e7b28e7c6243e8404452e93f492f7cf37b642
