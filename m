@@ -1,38 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/53] networkmanager-openvpn: 1.8.10 -> 1.8.12
-Date: Sat, 25 Apr 2020 00:09:13 +0000
-Message-ID: <85974.patch.504e9a01622c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/53] gnome3.tracker-miners: 2.3.1 -> 2.3.3
+Date: Sat, 25 Apr 2020 00:09:14 +0000
+Message-ID: <85974.patch.84647a536d4c@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/504e9a01622cc1a671dd59cb2ee69db029c78147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/84647a536d4c7394804331f56fc47b9af04ce942
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/network-manager/openvpn/default.nix | 4 ++--
+ pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/network-manager/openvpn/default.nix b/pkgs/tools/networking/network-manager/openvpn/default.nix
-index 2762b12a364a..01d3fa6eb623 100644
---- a/pkgs/tools/networking/network-manager/openvpn/default.nix
-+++ b/pkgs/tools/networking/network-manager/openvpn/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
+index 3f171f47e79c..c1c5012f35d7 100644
+--- a/pkgs/development/libraries/tracker-miners/default.nix
++++ b/pkgs/development/libraries/tracker-miners/default.nix
+@@ -45,11 +45,11 @@
  
- let
-   pname = "NetworkManager-openvpn";
--  version = "1.8.10";
-+  version = "1.8.12";
- in stdenv.mkDerivation {
-   name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+ stdenv.mkDerivation rec {
+   pname = "tracker-miners";
+-  version = "2.3.1";
++  version = "2.3.3";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1vri49yff4lj13dnzkpq9nx3a4z1bmbrv807r151plj8m1mwhg5g";
-+    sha256 = "062kh4zj7jfbwy4zzcwpq2m457bzbpm3l18s0ysnw3mgia3siz8f";
+-    sha256 = "1q4hlpl3nkr0y13rzkwryyajnpy5s661z8n82dw1rskrg9mf07bv";
++    sha256 = "06abxrnrz7xayykrabn135rpsm6z0fqw7gibrb9j09l6swlalwkl";
    };
  
-   patches = [
+   nativeBuildInputs = [
