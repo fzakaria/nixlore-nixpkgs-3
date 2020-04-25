@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03 Upgrade - qutebrowser and beets packages are broken
-Date: Sat, 25 Apr 2020 10:40:12 +0000
-Message-ID: <85980.c619358773@nixpkgs.nixlore.dev>
-In-Reply-To: <85980@nixpkgs.nixlore.dev>
-References: <85980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] binutils: 2.31.1 -> 2.34
+Date: Sat, 25 Apr 2020 10:40:44 +0000
+Message-ID: <85951.c619358840@nixpkgs.nixlore.dev>
+In-Reply-To: <85951@nixpkgs.nixlore.dev>
+References: <85951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85980#issuecomment-619358773
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85951#issuecomment-619358840
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not related to the actual issue: you should not change system.stateVersion. See the comment in the default configuration.nix:
-https://github.com/NixOS/nixpkgs/blob/d19089e1e7ef569399cd010bffed739ba6ffb1fc/nixos/modules/installer/tools/tools.nix#L174-L180
-and the manual section about upgrading: https://nixos.org/nixos/manual/index.html#sec-upgrading
+nixpkgs-review is evaluating fine here. Is it possible that ofborg is running out of memory since the updated graph is so large?
