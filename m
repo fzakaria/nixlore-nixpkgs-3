@@ -1,15 +1,17 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell.packages.ghcjs.doctest build failure
-Date: Tue, 07 Apr 2020 07:52:28 +0000
-Message-ID: <47437.c610234783@nixpkgs.nixlore.dev>
-In-Reply-To: <47437@nixpkgs.nixlore.dev>
-References: <47437@nixpkgs.nixlore.dev>
+Subject: Re: vala generates bad gir files (eg. without absolute paths)
+Date: Sat, 25 Apr 2020 17:18:22 +0000
+Message-ID: <47226.c619412400@nixpkgs.nixlore.dev>
+In-Reply-To: <47226@nixpkgs.nixlore.dev>
+References: <47226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47437#issuecomment-610234783
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47226#issuecomment-619412400
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was about to report this (`release-20.03`, 29eddfc36d720dcc4822581175217543b387b1e8), seeing no open issue about this, but then I found this. Does this mean that reporting these issues is not useful?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modulenotfounderror-no-module-named-gi/6874/9
