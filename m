@@ -1,59 +1,59 @@
 From: "Cyril Cohen" <cohen@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] update multinomials + package set for 8.11+1.10
-Date: Sat, 25 Apr 2020 14:37:46 +0000
-Message-ID: <86006.patch.ff82727ddeb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] adding an intermediate finmap version to compite with 8.11 + 1.10
+Date: Sat, 25 Apr 2020 14:37:47 +0000
+Message-ID: <86006.patch.87ceea580dad@nixpkgs.nixlore.dev>
 In-Reply-To: <86006@nixpkgs.nixlore.dev>
 References: <86006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86006/commits/ff82727ddeb88dd6b133945b9d3dc41e7a47ac38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86006/commits/87ceea580dadc739afffe23d648568a594ca2f03
 X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/mathcomp/extra.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../coq-modules/mathcomp/extra.nix            | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/coq-modules/mathcomp/extra.nix b/pkgs/development/coq-modules/mathcomp/extra.nix
-index ef549c69e09f..5d192e65db56 100644
+index 5d192e65db56..86ba763c5ec5 100644
 --- a/pkgs/development/coq-modules/mathcomp/extra.nix
 +++ b/pkgs/development/coq-modules/mathcomp/extra.nix
-@@ -155,12 +155,13 @@ let
-         "0.1.0" = "0hwkr2wzy710pcyh274fcarzdx8sv8myp16pv0vq5978nmih46al";
+@@ -134,16 +134,17 @@ let
+     ###############################
+     sha256 = {
+       finmap = {
+-        "1.5.0" = "0vx9n1fi23592b3hv5p5ycy7mxc8qh1y5q05aksfwbzkk5zjkwnq";
+-        "1.4.1" = "0kx4nx24dml1igk0w0qijmw221r5bgxhwhl5qicnxp7ab3c35s8p";
+-        "1.4.0" = "0mp82mcmrs424ff1vj3cvd8353r9vcap027h3p0iprr1vkkwjbzd";
+-        "1.3.4" = "0f5a62ljhixy5d7gsnwd66gf054l26k3m79fb8nz40i2mgp6l9ii";
+-        "1.3.3" = "1n844zjhv354kp4g4pfbajix0plqh7yxv6471sgyb46885298am5";
+-        "1.3.1" = "14rvm0rm5hd3pd0srgak3jqmddzfv6n7gdpjwhady5xcgrc7gsx7";
+-        "1.2.1" = "0jryb5dq8js3imbmwrxignlk5zh8gwfb1wr4b1s7jbwz410vp7zf";
+-        "1.2.0" = "0b6wrdr0d7rcnv86s37zm80540jl2wmiyf39ih7mw3dlwli2cyj4";
+-        "1.1.0" = "05df59v3na8jhpsfp7hq3niam6asgcaipg2wngnzxzqnl86srp2a";
+-        "1.0.0" = "0sah7k9qm8sw17cgd02f0x84hki8vj8kdz7h15i7rmz08rj0whpa";
++        "1.5.0"          = "0vx9n1fi23592b3hv5p5ycy7mxc8qh1y5q05aksfwbzkk5zjkwnq";
++        "1.4.1"          = "0kx4nx24dml1igk0w0qijmw221r5bgxhwhl5qicnxp7ab3c35s8p";
++        "1.4.0+coq-8.11" = "1fd00ihyx0kzq5fblh9vr8s5mr1kg7p6pk11c4gr8svl1n69ppmb";
++        "1.4.0"          = "0mp82mcmrs424ff1vj3cvd8353r9vcap027h3p0iprr1vkkwjbzd";
++        "1.3.4"          = "0f5a62ljhixy5d7gsnwd66gf054l26k3m79fb8nz40i2mgp6l9ii";
++        "1.3.3"          = "1n844zjhv354kp4g4pfbajix0plqh7yxv6471sgyb46885298am5";
++        "1.3.1"          = "14rvm0rm5hd3pd0srgak3jqmddzfv6n7gdpjwhady5xcgrc7gsx7";
++        "1.2.1"          = "0jryb5dq8js3imbmwrxignlk5zh8gwfb1wr4b1s7jbwz410vp7zf";
++        "1.2.0"          = "0b6wrdr0d7rcnv86s37zm80540jl2wmiyf39ih7mw3dlwli2cyj4";
++        "1.1.0"          = "05df59v3na8jhpsfp7hq3niam6asgcaipg2wngnzxzqnl86srp2a";
++        "1.0.0"          = "0sah7k9qm8sw17cgd02f0x84hki8vj8kdz7h15i7rmz08rj0whpa";
        };
-       multinomials = {
--        "1.5" = "064rvc0x5g7y1a0nip6ic91vzmq52alf6in2bc2dmss6dmzv90hw";
--        "1.4" = "0vnkirs8iqsv8s59yx1fvg1nkwnzydl42z3scya1xp1b48qkgn0p";
--        "1.3" = "0l3vi5n094nx3qmy66hsv867fnqm196r8v605kpk24gl0aa57wh4";
--        "1.2" = "1mh1w339dslgv4f810xr1b8v2w7rpx6fgk9pz96q0fyq49fw2xcq";
--        "1.1" = "1q8alsm89wkc0lhcvxlyn0pd8rbl2nnxg81zyrabpz610qqjqc3s";
--        "1.0" = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
-+        "1.5.1" = "13nlfm2wqripaq671gakz5mn4r0xwm0646araxv0nh455p9ndjs3";
-+        "1.5"   = "064rvc0x5g7y1a0nip6ic91vzmq52alf6in2bc2dmss6dmzv90hw";
-+        "1.4"   = "0vnkirs8iqsv8s59yx1fvg1nkwnzydl42z3scya1xp1b48qkgn0p";
-+        "1.3"   = "0l3vi5n094nx3qmy66hsv867fnqm196r8v605kpk24gl0aa57wh4";
-+        "1.2"   = "1mh1w339dslgv4f810xr1b8v2w7rpx6fgk9pz96q0fyq49fw2xcq";
-+        "1.1"   = "1q8alsm89wkc0lhcvxlyn0pd8rbl2nnxg81zyrabpz610qqjqc3s";
-+        "1.0"   = "1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
-       };
-       real-closed = {
-         "1.0.5" = "0q8nkxr9fba4naylr5xk7hfxsqzq2pvwlg1j0xxlhlgr3fmlavg2";
-@@ -185,7 +186,7 @@ let
-         finmap.version       = "1.5.0";
-         bigenough.version    = "1.0.0";
-         analysis.version     = "678d3cc37f5f3c71b1bd550836eb44e3ba2a5459";
--        multinomials.version = "b4b148692e971eb46343d5648f8ea3055e010bf2";
-+        multinomials.version = "1.5.1";
-         real-closed.version  = "1.0.5";
-         coqeal.version       = "CohenCyril/bdfc96771644b082e41268edc43d61dc5fda2358";
-       };
-@@ -217,6 +218,7 @@ let
+       bigenough = {
+         "1.0.0" = "10g0gp3hk7wri7lijkrqna263346wwf6a3hbd4qr9gn8hmsx70wg";
+@@ -218,7 +219,7 @@ let
        {
          "8.11.1" = {
            "1.11.0+beta1" = v5;
-+          "1.10.0"       = v4;
+-          "1.10.0"       = v4;
++          "1.10.0"       = v4 // {finmap.version = "1.4.0+coq-8.11";};
          };
          "8.10.2" = {
            "1.11.0+beta1" = v5;
