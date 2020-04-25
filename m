@@ -1,17 +1,27 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] nvidia-docker: failure to find libnvidia-ml.so on LD_LIBRARY_PATH
-Date: Sat, 25 Apr 2020 01:56:05 +0000
-Message-ID: <83713.c619301741@nixpkgs.nixlore.dev>
-In-Reply-To: <83713@nixpkgs.nixlore.dev>
-References: <83713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
+Date: Sat, 25 Apr 2020 14:33:42 +0000
+Message-ID: <83904.rc415074577@nixpkgs.nixlore.dev>
+In-Reply-To: <83904.rc414762859@nixpkgs.nixlore.dev>
+References: <83904@nixpkgs.nixlore.dev> <83904.rc414762859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83713#issuecomment-619301741
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#discussion_r415074577
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try this libnvc-container upgrade as a workaround: https://github.com/averelld/nixpkgs/commit/f295c707f04002b066a92a02ac46af2b75ab8c64
-I believe this is an upstream bug/incompatibility also in other distros, which was fixed in the meantime, but I can't find the proper issue at the moment.
-The real fix (moving to the new container toolkit) would be a bit more work, especially if we have to keep the actual "nvidia-docker" binary for backwards compatibility.
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -176,9 +157,13 @@ in {
+> [...]
+> -      services.sanoid.settings = mkMerge [
+> -        (mapAttrs' (d: v: nameValuePair ("template_" + d) v.settings) cfg.templates)
+> -        (mapAttrs (d: v: v.settings) cfg.datasets)
+> +      services.sanoid.settings =
+> +        let mergeSettings = v: mkMerge [
+> +          (lib.mapAttrs (n: lib.mkDefault) (lib.filterAttrs (n: v: n!="settings") v))
+> +          v.settings
+> +        ]; in mkMerge [
+
+Indeed, you're right, sorry. Is it better know?
