@@ -1,19 +1,29 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
-Date: Sat, 25 Apr 2020 15:38:14 +0000
-Message-ID: <85933.c619397651@nixpkgs.nixlore.dev>
-In-Reply-To: <85933@nixpkgs.nixlore.dev>
-References: <85933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez-alsa: fix installation of D-Bus policy and alsa config
+Date: Sat, 25 Apr 2020 15:41:58 +0000
+Message-ID: <85991.rc415087178@nixpkgs.nixlore.dev>
+In-Reply-To: <85991.patch.3605fc7a7902@nixpkgs.nixlore.dev>
+References: <85991@nixpkgs.nixlore.dev> <85991.patch.3605fc7a7902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#issuecomment-619397651
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85991#discussion_r415087178
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any actual arguments for not using Podman & associated tooling or is this just FUD?
-> 
-> >
+> diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
+> @@ -31,8 +31,8 @@ stdenv.mkDerivation rec {
+>    ++ optional aacSupport fdk_aac;
+>  
+>    configureFlags = [
+> -    "--with-alsaplugindir=\$out/lib/alsa-lib"
+> -    "--with-dbusconfdir=\$out/etc/dbus-1"
+> +    "--with-alsaplugindir=${placeholder "out"}/lib/alsa-lib"
+> +    "--with-dbusconfdir=${placeholder "out"}/etc/dbus-1/system.d"
 
-My company uses docker and I want to be isofunctional with her for the dev.
+```suggestion
+    "--with-dbusconfdir=${placeholder "out"}/share/dbus-1/system.d"
+```
+
+that's a deprecated directory https://github.com/openSUSE/snapper/pull/492
