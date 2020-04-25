@@ -1,15 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.03] alacritty: backport 0.4.2
-Date: Sat, 25 Apr 2020 21:47:36 +0000
-Message-ID: <85908.merged.1587851256@nixpkgs.nixlore.dev>
-In-Reply-To: <85908@nixpkgs.nixlore.dev>
-References: <85908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nscd: be more specific in the nscd.enable description on what breaks
+Date: Sat, 25 Apr 2020 21:48:45 +0000
+Message-ID: <86010.r400434282@nixpkgs.nixlore.dev>
+In-Reply-To: <86010@nixpkgs.nixlore.dev>
+References: <86010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85908
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86010#pullrequestreview-400434282
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 4b6bfecc0bd30c7740b9e9fa849de9e5df8d6e26.
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
