@@ -1,15 +1,27 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] pythonPackages.stem: unbroken at 1.8.0
-Date: Sat, 25 Apr 2020 17:49:38 +0000
-Message-ID: <85642.c619416563@nixpkgs.nixlore.dev>
-In-Reply-To: <85642@nixpkgs.nixlore.dev>
-References: <85642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
+Date: Sat, 25 Apr 2020 17:51:48 +0000
+Message-ID: <85930.rc415110519@nixpkgs.nixlore.dev>
+In-Reply-To: <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
+References: <85930@nixpkgs.nixlore.dev> <85930.patch.5db5f2fc4e5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85642#issuecomment-619416563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415110519
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't have to keep closing your pull requests every time you want to change them. You can still push to the branch that this PR was based on. If you want to re-do your commits, you can e.g. amend them and then force-push ``git push -f``, and that will update what's in this PR.
+> diff --git a/pkgs/development/dotnet-modules/python-language-server/default.nix b/pkgs/development/dotnet-modules/python-language-server/default.nix
+> @@ -59,11 +59,11 @@ stdenv.mkDerivation {
+> [...]
+>      description = "Microsoft Language Server for Python";
+>      homepage = "https://github.com/microsoft/python-language-server";
+> -    license = stdenv.lib.licenses.asl20;
+> -    maintainers = with stdenv.lib.maintainers; [ thomasjm ];
+> -    platforms = with stdenv.lib.platforms; linux;
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ thomasjm ];
+> +    platforms = platforms.linux;
+
+Just curious, is there a reason why this is restricted to Linux only? Would it not work on aarch64 (ARM) or darwin (Mac)?
