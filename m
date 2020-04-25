@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 17:23:04 +0000
-Message-ID: <84449.rc415105350@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 17:29:06 +0000
+Message-ID: <84449.rc415106408@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415105350
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415106408
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-> > @doronbehar qt5's mkDerivation doesn't put those attributes in scope. You'll just need to call guvcview with libsForQt5.callPackage.
-> 
-> But `guvcview` is not necessarily a qt5 application, it can be compiled as a GTK program so how could I incorporate that choice with this approach?
+> The callPackage function doesn't actually bring any extra dependencies. It just brings those attributes into scope. (and ensures correct versions)
 
-The callPackage function doesn't actually bring any extra dependencies. It just brings those attributes into scope. (and ensures correct versions)
+I understand but I don't understand how would you expect (in guvcview) that `stdenv.mkDerivation` will be used if `useGtk == true` vs `libsForQt5.mkDerivation` if `useQt == true`. I guess that's possible using a `let ... in` where the `stdenv` will be chosen but I don't understand what would be the benefit considering the price of readability and that only 1 `qt5` package is used there.
