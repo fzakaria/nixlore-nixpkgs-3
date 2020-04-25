@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-anything: fix building with linux kernel 5.6
-Date: Sat, 25 Apr 2020 15:51:12 +0000
-Message-ID: <85883.rc415088754@nixpkgs.nixlore.dev>
-In-Reply-To: <85883.patch.65527129079f@nixpkgs.nixlore.dev>
-References: <85883@nixpkgs.nixlore.dev> <85883.patch.65527129079f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] linux_5_5: throw a meaningful error instead of just removing the attribute
+Date: Sat, 25 Apr 2020 15:51:20 +0000
+Message-ID: <85990.c619399602@nixpkgs.nixlore.dev>
+In-Reply-To: <85990@nixpkgs.nixlore.dev>
+References: <85990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85883#discussion_r415088754
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85990#issuecomment-619399602
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-anything/default.nix b/pkgs/desktops/deepin/deepin-anything/default.nix
-> @@ -12,6 +12,13 @@ mkDerivation rec {
->      sha256 = "1kvyffrii4b012f6ld1ih14qrn7gg5cxbdpbkac0wxb22hnz0azm";
->    };
->  
-> +  patches = [
-
-a comment for what the patch does?
+Good idea, thanks :) I was in a rush to get borg evaluating again, so I did the quick and dirty change... I'll keep this in mind for the next time something like this happens (if there is one).
