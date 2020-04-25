@@ -1,48 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/53] libgdata: 0.17.11 -> 0.17.12
-Date: Sat, 25 Apr 2020 00:09:22 +0000
-Message-ID: <85974.patch.f7b94b662601@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/53] libgdata: disable liboauth
+Date: Sat, 25 Apr 2020 00:09:23 +0000
+Message-ID: <85974.patch.21708a2a143b@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/f7b94b662601db8047e34b9b923963250ed1d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/21708a2a143bc460b7d771f3e6a2d2bb66011c1e
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b001273b59f9bf6156f27ff09b63d9bb5a189091)
+See https://gitlab.gnome.org/GNOME/libgdata/issues/1
+
+(cherry picked from commit b6b8a9ded28a5b8a2b4c4e9a0876031e04c22340)
 ---
- pkgs/development/libraries/libgdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libgdata/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libgdata/default.nix b/pkgs/development/libraries/libgdata/default.nix
-index 6830d47df74b..7f820aae4ec3 100644
+index 7f820aae4ec3..91bb9869f3c6 100644
 --- a/pkgs/development/libraries/libgdata/default.nix
 +++ b/pkgs/development/libraries/libgdata/default.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgdata";
--  version = "0.17.11";
-+  version = "0.17.12";
- 
-   outputs = [ "out" "dev" "installedTests" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "11m99sh2k679rnsvqsi95s1l0r8lkvj61dmwg1pnxvsd5q91g6bb";
-+    sha256 = "0613nihsvwvdnmlbjnwi8zqxgmpwyxdapzznq4cy1fp84246zzd0";
-   };
- 
-   patches = [
-@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "GData API library";
--    homepage = https://wiki.gnome.org/Projects/libgdata;
-+    homepage = "https://wiki.gnome.org/Projects/libgdata";
-     maintainers = with maintainers; [ raskin lethalman ] ++ gnome3.maintainers;
-     platforms = platforms.linux;
-     license = licenses.lgpl21Plus;
+@@ -12,7 +12,6 @@
+ , gcr
+ , gnome-online-accounts
+ , gobject-introspection
+-, liboauth
+ , gnome3
+ , p11-kit
+ , openssl
+@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     gcr
+     glib
+-    liboauth
+     libsoup
+     libxml2
+     openssl
