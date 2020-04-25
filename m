@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "johnae" <johnae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
-Date: Sat, 25 Apr 2020 12:47:33 +0000
-Message-ID: <85208.c619374585@nixpkgs.nixlore.dev>
-In-Reply-To: <85208@nixpkgs.nixlore.dev>
-References: <85208@nixpkgs.nixlore.dev>
+Subject: Re: gpg fails to use yubikey
+Date: Sat, 25 Apr 2020 13:31:28 +0000
+Message-ID: <85127.c619380172@nixpkgs.nixlore.dev>
+In-Reply-To: <85127@nixpkgs.nixlore.dev>
+References: <85127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619374585
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-619380172
+X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  ocamlPackages.irmin-unix
+Latest unstable is still broken but now it seems the fix here doesn't help anymore.
+
+-- Update
+Seems something is wrong with pinentry-gnome3 rather. Switched to gtk2-version for now.
