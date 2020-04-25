@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tartube
-Date: Sat, 25 Apr 2020 15:52:30 +0000
-Message-ID: <84655.closed.1587829950@nixpkgs.nixlore.dev>
-In-Reply-To: <84655@nixpkgs.nixlore.dev>
-References: <84655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3Packages.ihatemoney: 4.1 -> 4.2
+Date: Sat, 25 Apr 2020 16:51:28 +0000
+Message-ID: <85023.c619408812@nixpkgs.nixlore.dev>
+In-Reply-To: <85023@nixpkgs.nixlore.dev>
+References: <85023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84655
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85023#issuecomment-619408812
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build python3.pkgs.ihatemoney.tests
