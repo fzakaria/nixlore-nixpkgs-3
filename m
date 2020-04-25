@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual TOC lacks language-specific subsections
-Date: Sat, 25 Apr 2020 15:34:00 +0000
-Message-ID: <85956.c619397042@nixpkgs.nixlore.dev>
-In-Reply-To: <85956@nixpkgs.nixlore.dev>
-References: <85956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
+Date: Sat, 25 Apr 2020 15:38:14 +0000
+Message-ID: <85933.c619397651@nixpkgs.nixlore.dev>
+In-Reply-To: <85933@nixpkgs.nixlore.dev>
+References: <85933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85956#issuecomment-619397042
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#issuecomment-619397651
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it is difficult to make sub-table-of-contents, what is your judgement on making the main table of contents collapsible at that subsection level, similar to Github's ?
+> Do you have any actual arguments for not using Podman & associated tooling or is this just FUD?
+> 
+> >
 
-Honestly I have no idea. IMO both are fine to have although I would prefer sub TOC's.
+My company uses docker and I want to be isofunctional with her for the dev.
