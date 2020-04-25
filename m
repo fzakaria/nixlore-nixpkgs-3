@@ -1,15 +1,42 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nsswitch: Make databases more configurable
-Date: Sat, 25 Apr 2020 22:41:35 +0000
-Message-ID: <85998.r400437630@nixpkgs.nixlore.dev>
-In-Reply-To: <85998@nixpkgs.nixlore.dev>
-References: <85998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msmtp: 1.8.8 -> 1.8.10
+Date: Sat, 25 Apr 2020 22:55:53 +0000
+Message-ID: <86027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85998#pullrequestreview-400437630
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86027
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This update contains the full fix for the unfortunate and very annoying
+msmtpq regression [0]. #YAY
+This successfully reduces the amount of spam my setup generates :)
+(Note: SCNR)
+
+Relevant patches:
+- https://github.com/marlam/msmtp-mirror/commit/c78f24347ec996c7a3830b48403bf3736afca071
+- https://github.com/marlam/msmtp-mirror/commit/dfb39595a5cdf048db4dfc438333a2b8948c5296
+
+[0]: https://marlam.de/msmtp/news/
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86027
+base-commit: a2e9965d747ae46f1027505d17d94be5291bec68
