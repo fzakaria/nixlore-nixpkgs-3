@@ -1,50 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wrapGAppsHook: add comments
-Date: Sat, 25 Apr 2020 00:15:35 +0000
-Message-ID: <85976.patch.0be3b18d3e17@nixpkgs.nixlore.dev>
-In-Reply-To: <85976@nixpkgs.nixlore.dev>
-References: <85976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aspell, tla: use pname
+Date: Sat, 25 Apr 2020 00:17:00 +0000
+Message-ID: <85977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85976/commits/0be3b18d3e172549b25acf504d31daea541acc84
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85977
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../setup-hooks/wrap-gapps-hook/default.nix   | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+###### Motivation for this change
+General cleanups
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 50ef9b0f70d0..5a87893d9726 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -12,9 +12,26 @@
- }:
- 
- makeSetupHook {
--  deps = lib.optional (!stdenv.isDarwin) dconf.lib ++ [
-+  deps = lib.optionals (!stdenv.isDarwin) [
-+    # It is highly probable that a program will use GSettings,
-+    # at minimum through GTK file chooser dialogue.
-+    # Let’s add a GIO module for “dconf” GSettings backend
-+    # to avoid falling back to “memory” backend. This is
-+    # required for GSettings-based settings to be persisted.
-+    # Unfortunately, it also requires the user to have dconf
-+    # D-Bus service enabled globally (e.g. through a NixOS module).
-+    dconf.lib
-+  ] ++ [
-+    # TODO: remove this, packages should depend on GTK explicitly.
-     gtk3
-+
-+    # librsvg provides a module for gdk-pixbuf to allow rendering
-+    # SVG icons. Most icon themes are SVG-based and so are some
-+    # graphics in GTK (e.g. cross for closing window in window title bar)
-+    # so it is pretty much required for applications using GTK.
-     librsvg
-+
-+    # We use the wrapProgram function.
-     makeWrapper
-   ];
-   substitutions = {
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85977
+base-commit: d17a13029027b03bb5f5572099e05985e7e20ef2
