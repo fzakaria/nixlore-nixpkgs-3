@@ -1,27 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nheko: 0.6.4 -> 0.7.1
-Date: Sat, 25 Apr 2020 09:42:40 +0000
-Message-ID: <85922.rc415025951@nixpkgs.nixlore.dev>
-In-Reply-To: <85922.rc415021678@nixpkgs.nixlore.dev>
-References: <85922@nixpkgs.nixlore.dev> <85922.rc415021678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] linux_5_5: throw a meaningful error instead of just removing the attribute
+Date: Sat, 25 Apr 2020 09:46:44 +0000
+Message-ID: <85990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85922#discussion_r415025951
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85990
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-> @@ -1,70 +1,72 @@
-> [...]
-> +    qtbase
-> +    qtmultimedia
-> +    qttools
-> +    qtquickcontrols2
-> +    qtgraphicaleffects
->    ] ++ lib.optional stdenv.isDarwin qtmacextras;
->  
->    enableParallelBuilding = true;
+###### Motivation for this change
 
-Why?
+I was using a 5.5 kernel on NixOS 20.03 and got an "attribute not found"
+error yesterday when trying to update my system.
+
+In order to understand why, I had to look up what happened in the `git
+log` which is IMHO not a good experience for e.g. a beginner.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/85990
+base-commit: 94e39623a4939b25da8360cae5f7bcb286df6e3e
