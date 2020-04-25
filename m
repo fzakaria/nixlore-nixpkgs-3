@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] guvcview: fix gsettings filechooser errors
-Date: Sat, 25 Apr 2020 17:29:20 +0000
-Message-ID: <84449.rc415106486@nixpkgs.nixlore.dev>
+Date: Sat, 25 Apr 2020 17:32:51 +0000
+Message-ID: <84449.rc415107094@nixpkgs.nixlore.dev>
 In-Reply-To: <84449.rc415096376@nixpkgs.nixlore.dev>
 References: <84449@nixpkgs.nixlore.dev> <84449.rc415096376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415106486
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84449#discussion_r415107094
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,17 @@ Content-Transfer-Encoding: 8bit
 > +    ++ stdenv.lib.optionals (useQt) [
 > +      qt5.qtbase
 
-> @doronbehar It's already called with it so you just have to remove with qt5 and add those all as args.
+> > The callPackage function doesn't actually bring any extra dependencies. It just brings those attributes into scope. (and ensures correct versions)
+> 
+> I understand but I don't understand how would you expect (in guvcview) that `stdenv.mkDerivation` will be used if `useGtk == true` vs `libsForQt5.mkDerivation` if `useQt == true`. I guess that's possible using a `let ... in` where the `stdenv` will be chosen but I don't understand what would be the benefit considering the price of readability and that only 1 `qt5` package is used there.
 
-OK I'll update `qstopmotion`.
+
+@doronbehar I believe you've misread libsForQt5.**callPackage** for libsForQt5.**mkDerivation**, which doesn't exist.
+You simply need to:
+
+```diff
+- guvcview = callPackage
++ guvcview = libsForQt5.callPackage
+```
+
+to do the first change suggested here.
