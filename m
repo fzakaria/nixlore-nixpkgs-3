@@ -1,36 +1,25 @@
-From: "ryneeverett" <ryneeverett@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.stem: remove marked as broken
-Date: Sat, 25 Apr 2020 15:19:40 +0000
-Message-ID: <86008.patch.e349f5ccbaaa@nixpkgs.nixlore.dev>
-In-Reply-To: <86008@nixpkgs.nixlore.dev>
-References: <86008@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual TOC lacks language-specific subsections
+Date: Sat, 25 Apr 2020 15:29:44 +0000
+Message-ID: <85956.c619396468@nixpkgs.nixlore.dev>
+In-Reply-To: <85956@nixpkgs.nixlore.dev>
+References: <85956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86008/commits/e349f5ccbaaa28ccd907164d6d44cae48a3f3d73
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85956#issuecomment-619396468
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A third attempt after #85642 which I hadn't recognized as a backport
-of #81679.
+I understand it is handy to have an overview on the different programming languages like this
 
-The bug is just with the test suite on python 3.8 which was fixed in 1.8.0.
-See bug report: https://trac.torproject.org/projects/tor/ticket/30847.
+![image](https://user-images.githubusercontent.com/399535/80283698-f5715980-8719-11ea-8e8e-04b7dd107e0a.png)
 
-(cherry picked from commit 618cdd24731c49ef62d2d4f4de46162eb5f3e5bb)
----
- pkgs/development/python-modules/stem/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+so that you can quickly find the one you are interested in.
 
-diff --git a/pkgs/development/python-modules/stem/default.nix b/pkgs/development/python-modules/stem/default.nix
-index c5402616a709..4d4e75d5326d 100644
---- a/pkgs/development/python-modules/stem/default.nix
-+++ b/pkgs/development/python-modules/stem/default.nix
-@@ -26,6 +26,5 @@ buildPythonPackage rec {
-     homepage = https://stem.torproject.org/;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ phreedom ];
--    broken = true;
-   };
- }
+But it is not handy that after you've found your language, you lose all ability find the right section.
+
+> Those sections should have their own TOC's but good luck fixing that.
+
+If it is difficult to make sub-table-of-contents, what is your judgement on making the main table of contents collapsible at that subsection level, similar to Github's ``?
