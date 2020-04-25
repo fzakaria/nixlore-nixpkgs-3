@@ -1,16 +1,15 @@
-From: "mehlon" <mehlon@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github: add title 'Package request' to issue template
-Date: Sat, 25 Apr 2020 15:31:07 +0000
-Message-ID: <85887.c619396678@nixpkgs.nixlore.dev>
-In-Reply-To: <85887@nixpkgs.nixlore.dev>
-References: <85887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] pythonPackages.stem: unbroken at 1.8.0
+Date: Sat, 25 Apr 2020 15:32:51 +0000
+Message-ID: <85642.c619396882@nixpkgs.nixlore.dev>
+In-Reply-To: <85642@nixpkgs.nixlore.dev>
+References: <85642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85887#issuecomment-619396678
-X-GitHub-Login: mehlon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85642#issuecomment-619396882
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course this is not strictly necessary. But it makes the "issues" tab more visually consistent: if it starts with "Package request", it's a package request, and vice versa. Sure, there's already a label, but the label is the same blue as "bug", and is shown to the right of the issue title. Since one would read the issue title from left to right, you'd have to first read the title and then look at the label before figuring out what kind of issue it is.
-Also, most people already tend to add "Package request" to their issue title anyway, so adding this would save a bit of time for them.
+I hadn't recognized this as a backport because I wasn't sure if upgrading would be the accepted solution (over patching or test-skipping). There don't seem to be any objections so I'll assume upgrading is fine. Closing in favor of #86008.
