@@ -1,38 +1,36 @@
 From: "worldofpeace" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/53] gnome3.tracker: 2.3.1 -> 2.3.4
-Date: Sat, 25 Apr 2020 00:09:15 +0000
-Message-ID: <85974.patch.d2a5fdf92a13@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/53] totem-pl-parser: 3.26.4 -> 2.26.5
+Date: Sat, 25 Apr 2020 00:09:16 +0000
+Message-ID: <85974.patch.009bc0778750@nixpkgs.nixlore.dev>
 In-Reply-To: <85974@nixpkgs.nixlore.dev>
 References: <85974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/d2a5fdf92a139a3885655633b598deb987f28b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85974/commits/009bc07787509c3c83a30c38593b178ca5dbe97c
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tracker/default.nix | 4 ++--
+ pkgs/development/libraries/totem-pl-parser/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index 79b0b2e92031..cd6f234cfc36 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/libraries/totem-pl-parser/default.nix b/pkgs/development/libraries/totem-pl-parser/default.nix
+index 08a2df3c02de..dd2e43f9bf0d 100644
+--- a/pkgs/development/libraries/totem-pl-parser/default.nix
++++ b/pkgs/development/libraries/totem-pl-parser/default.nix
+@@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "tracker";
--  version = "2.3.1";
-+  version = "2.3.4";
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   pname = "totem-pl-parser";
+-  version = "3.26.4";
++  version = "3.26.5";
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1888vyz2l5n46ywb70fryd0qipyh3x5n6q0mk56jzbb5whk8fx5n";
-+    sha256 = "0vai0qz9jn3z5dlzysynwhbbmslp84ygdql81f5wfxxr98j54yap";
+-    sha256 = "1w34hdr09v3wy1cfvzhcmxc6b5p9ngcabgix59iv7hk739anymy1";
++    sha256 = "132jihnf51zs98yjkc6jxyqib4f3dawpjm17g4bj4j78y93dww2k";
    };
  
-   nativeBuildInputs = [
+   passthru = {
