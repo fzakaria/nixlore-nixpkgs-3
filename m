@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ibus-setup fails to start
-Date: Sat, 25 Apr 2020 01:39:47 +0000
-Message-ID: <85515.c619299871@nixpkgs.nixlore.dev>
-In-Reply-To: <85515@nixpkgs.nixlore.dev>
-References: <85515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/displayManager: make autoLogin options independent of DM type
+Date: Sat, 25 Apr 2020 02:08:55 +0000
+Message-ID: <85065.c619303491@nixpkgs.nixlore.dev>
+In-Reply-To: <85065@nixpkgs.nixlore.dev>
+References: <85065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85515#issuecomment-619299871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85065#issuecomment-619303491
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the issue is that [`giDiscoverSelf`](https://github.com/NixOS/nixpkgs/blob/9d73d285802b08b0c0082d8b9a91ad27613547aa/pkgs/development/libraries/gobject-introspection/setup-hook.sh#L21) that sets the `GI_TYPELIB_PATH` runs as `preFixup` hook so it runs after [`gappsWrapperArgsHook`](https://github.com/NixOS/nixpkgs/blob/9d73d285802b08b0c0082d8b9a91ad27613547aa/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh#L41) that needs it.
+Ok, I've updated the manual (before it didn't build) and added a release note.
+As a result of needing to fix the manual, I had to change `autoLogin` to a submodule.
