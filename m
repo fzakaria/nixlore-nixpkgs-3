@@ -1,23 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] khal: standardize derivation
-Date: Sat, 25 Apr 2020 13:13:34 +0000
-Message-ID: <85993.rc415060710@nixpkgs.nixlore.dev>
-In-Reply-To: <85993.patch.119372f34beb@nixpkgs.nixlore.dev>
-References: <85993@nixpkgs.nixlore.dev> <85993.patch.119372f34beb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nginx: change log and cache directories
+Date: Sat, 25 Apr 2020 13:13:51 +0000
+Message-ID: <85862.c619377962@nixpkgs.nixlore.dev>
+In-Reply-To: <85862@nixpkgs.nixlore.dev>
+References: <85862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85993#discussion_r415060710
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#issuecomment-619377962
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20288,7 +20288,7 @@ in
->  
->    kgraphviewer = libsForQt5.callPackage ../applications/graphics/kgraphviewer { };
->  
-> -  khal = callPackage ../applications/misc/khal { };
-> +  khal = python3.pkgs.callPackage ../applications/misc/khal { };
+Why was 6d046e1079601c38540d5eb67ce913632898605b reverted? OpenResty is a distribution of nginx with additional patches and modules; keeping the derivations wholly separate will lead to code duplication and drift between the two, making maintenance harder.
 
-How can I override this with python38?
+If they're going to be separate then the third-party module functionality should at least be ported over to the OpenResty derivation; with the revert, there's no way to e.g. use OpenResty with the brotli module. But I don't see the benefit at all currently.
