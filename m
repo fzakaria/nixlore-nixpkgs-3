@@ -1,34 +1,42 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.03] common-updater-scripts: Handle errors in src hashing
-Date: Sat, 25 Apr 2020 00:11:52 +0000
-Message-ID: <85975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/scripts/update.nix: allow updating overlays
+Date: Sat, 25 Apr 2020 00:11:53 +0000
+Message-ID: <85975.patch.2cd74ace7484@nixpkgs.nixlore.dev>
+In-Reply-To: <85975@nixpkgs.nixlore.dev>
+References: <85975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85975/commits/2cd74ace7484bf14282846bd66b9fb43d0569365
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backports https://github.com/NixOS/nixpkgs/pull/80562
-
-@jtojnar suggested we backport this, and it's a good idea if we run this script on the release branch (ref https://github.com/NixOS/nixpkgs/pull/85968)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bacb0969f215faf1ef51ee68bad35b273bc0b418)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/85975
-base-commit: ace9deb7b26bebb6ec7324e52c3e94822201ea91
+ maintainers/scripts/update.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+index bbc3004b1c4e..7c45e148e822 100755
+--- a/maintainers/scripts/update.nix
++++ b/maintainers/scripts/update.nix
+@@ -2,6 +2,7 @@
+ , maintainer ? null
+ , path ? null
+ , max-workers ? null
++, include-overlays ? false
+ , keep-going ? null
+ }:
+ 
+@@ -20,9 +21,7 @@ let
+       in
+         [x] ++ nubOn f xs;
+ 
+-  pkgs = import ./../../default.nix {
+-    overlays = [];
+-  };
++  pkgs = import ./../../default.nix (if include-overlays then { } else { overlays = []; });
+ 
+   packagesWith = cond: return: set:
+     nubOn (pkg: pkg.updateScript)
