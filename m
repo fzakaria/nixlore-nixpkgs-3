@@ -1,22 +1,47 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Sat, 25 Apr 2020 14:13:09 +0000
-Message-ID: <85862.c619385854@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: virtualisation.azureImage does not exist
+Date: Sat, 25 Apr 2020 14:19:09 +0000
+Message-ID: <86005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#issuecomment-619385854
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86005
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As a general comment, I think it would be better to remove the directories in a `postInstall` phase than to patch the nginx build system to not create them at all; the latter is more brittle for updates, forks and variants, and should be handled upstream if possible, as @flokli suggested.
+**Describe the bug**
+```
+sundials@sundials:~/nixpkgs/nixos/maintainers/scripts/azure-new$ ./upload-image.sh ./examples/basic/image.nix
++ image_nix=./examples/basic/image.nix
++ nix-build ./examples/basic/image.nix --out-link azure
+error: The option `virtualisation.azureImage' defined in `/home/sundials/nixpkgs/nixos/maintainers/scripts/azure-new/examples/basic/system.nix' does not exist.
+(use '--show-trace' to show detailed location information)
+```
+**To Reproduce**
+See above
 
-Deleting directories will not help. Script
+**Expected behavior**
+I think I expected to have a azure host provisioned.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+I was using an azure vanilla ubuntu machine on which to run the script.
+
+**Notify maintainers**
+
+**Metadata**
+Ah sorry too late - I have torn down the machine
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-	test -d '\$(DESTDIR)`dirname "$NGX_HTTP_LOG_PATH"`' \\
-		|| mkdir -p '\$(DESTDIR)`dirname "$NGX_HTTP_LOG_PATH"`'
-```
-automatically creates folders.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86005
