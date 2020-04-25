@@ -1,19 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.grpcio: use system openssl, zlib, and c-ares
-Date: Sat, 25 Apr 2020 17:50:42 +0000
-Message-ID: <85246.r400416118@nixpkgs.nixlore.dev>
-In-Reply-To: <85246@nixpkgs.nixlore.dev>
-References: <85246@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qttools binaries are not wrapped
+Date: Sat, 25 Apr 2020 19:45:51 +0000
+Message-ID: <85306.c619431396@nixpkgs.nixlore.dev>
+In-Reply-To: <85306@nixpkgs.nixlore.dev>
+References: <85306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85246#pullrequestreview-400416118
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85306#issuecomment-619431396
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works for me.
-
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+Likely needs a wrapping for https://github.com/NixOS/nixpkgs/issues/65399
