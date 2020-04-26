@@ -1,35 +1,27 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Duplicates in androidenv generated/addons.nix
-Date: Sun, 26 Apr 2020 08:18:37 +0000
-Message-ID: <86043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] khal: standardize derivation
+Date: Sun, 26 Apr 2020 08:25:52 +0000
+Message-ID: <85993.rc415252382@nixpkgs.nixlore.dev>
+In-Reply-To: <85993.patch.00ebca708f39@nixpkgs.nixlore.dev>
+References: <85993@nixpkgs.nixlore.dev> <85993.patch.00ebca708f39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86043
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85993#discussion_r415252382
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-There are duplicate entries in `pkgs/development/mobile/androidenv/generated/addons.nix` which cause errors.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1585,6 +1585,13 @@ in {
+> [...]
+>    vdf = callPackage ../development/python-modules/vdf { };
+>  
+> +  vdirsyncer = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer {
+> +    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices Security;
+> +    inherit (pkgs) pkg-config openssl rustPlatform;
+> +  };
+> +
+> +  vdirsyncerStable = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer/stable.nix { };
 
-**Links**
-There are three sections:
-https://github.com/NixOS/nixpkgs/blob/7c399a4ee080f33cc500a3fda33af6fccfd617bd/pkgs/development/mobile/androidenv/generated/addons.nix#L659-L720
-and
-https://github.com/NixOS/nixpkgs/blob/7c399a4ee080f33cc500a3fda33af6fccfd617bd/pkgs/development/mobile/androidenv/generated/addons.nix#L723-L752
-and
-https://github.com/NixOS/nixpkgs/blob/7c399a4ee080f33cc500a3fda33af6fccfd617bd/pkgs/development/mobile/androidenv/generated/addons.nix#L883-L944
-
-**Additional context**
-I had to fix this in my own fork with https://github.com/status-im/nixpkgs/commit/9897bd27ddf192960e8f3ca2479835e408507318.
-
-I assume there needs to be a proper fix that will prevent this in the future in either of these files:
-* [`pkgs/development/mobile/androidenv/generate.sh`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/generate.sh)
-* [`pkgs/development/mobile/androidenv/convertaddons.xsl`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/convertaddons.xsl)
-
-**Notify maintainers**
-@OmnipotentEntity @lucafavatella @svanderburg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86043
+only *libraries* should be imported, not applications. Either move `vdirsyncer` under `python-modules` and make it use `buildPythonPackage`, or use `toPythonModule`. But please avoid that with pure Python packages because it would not make much sense. Here I argue moving `vdirsyncer` is the preferred solution.
