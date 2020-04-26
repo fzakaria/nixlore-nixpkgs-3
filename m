@@ -1,27 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
-Date: Sat, 25 Apr 2020 14:33:42 +0000
-Message-ID: <83904.rc415074577@nixpkgs.nixlore.dev>
-In-Reply-To: <83904.rc414762859@nixpkgs.nixlore.dev>
-References: <83904@nixpkgs.nixlore.dev> <83904.rc414762859@nixpkgs.nixlore.dev>
+Subject: Re: dvtm doesn't build for aarch64
+Date: Sun, 26 Apr 2020 11:37:23 +0000
+Message-ID: <83575.c619535137@nixpkgs.nixlore.dev>
+In-Reply-To: <83575@nixpkgs.nixlore.dev>
+References: <83575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#discussion_r415074577
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83575#issuecomment-619535137
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -176,9 +157,13 @@ in {
-> [...]
-> -      services.sanoid.settings = mkMerge [
-> -        (mapAttrs' (d: v: nameValuePair ("template_" + d) v.settings) cfg.templates)
-> -        (mapAttrs (d: v: v.settings) cfg.datasets)
-> +      services.sanoid.settings =
-> +        let mergeSettings = v: mkMerge [
-> +          (lib.mapAttrs (n: lib.mkDefault) (lib.filterAttrs (n: v: n!="settings") v))
-> +          v.settings
-> +        ]; in mkMerge [
-
-Indeed, you're right, sorry. Is it better know?
+@petersjt014 your issue I believe is fixed in #84415, could you please recheck and close the issue if it's fixed.
