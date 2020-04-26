@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.31.1 -> 2.33.1
-Date: Fri, 24 Apr 2020 20:41:07 +0000
-Message-ID: <78204.closed.1587760867@nixpkgs.nixlore.dev>
-In-Reply-To: <78204@nixpkgs.nixlore.dev>
-References: <78204@nixpkgs.nixlore.dev>
+Subject: Re: Imapfilter is broken
+Date: Sun, 26 Apr 2020 10:10:27 +0000
+Message-ID: <78304.c619522772@nixpkgs.nixlore.dev>
+In-Reply-To: <78304@nixpkgs.nixlore.dev>
+References: <78304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78204
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78304#issuecomment-619522772
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+for anyone who is affected by the issue but has not yet updated, i currently run 
+`imapfilter -t /etc/ssl/certs/ca-bundle.crt`
