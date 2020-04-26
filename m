@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
-Date: Sun, 26 Apr 2020 19:00:16 +0000
-Message-ID: <85950.c619606024@nixpkgs.nixlore.dev>
-In-Reply-To: <85950@nixpkgs.nixlore.dev>
-References: <85950@nixpkgs.nixlore.dev>
+Subject: Re: package request: hastebin client (`haste-client`)
+Date: Sun, 26 Apr 2020 19:01:38 +0000
+Message-ID: <86041.c619606236@nixpkgs.nixlore.dev>
+In-Reply-To: <86041@nixpkgs.nixlore.dev>
+References: <86041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-619606024
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86041#issuecomment-619606236
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I can't get ~`qemu_mode/libcompcov`~ `qemu_mode/unsigaction` to build on i686. Which is annoying because the wine mode only works in 32bit qemu mode.
+This one looks really not maintained for something that depends on a web service (no activity since 2017).
