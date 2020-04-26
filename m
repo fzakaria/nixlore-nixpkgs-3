@@ -1,18 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkg-config needs prefixes and wrappper like cc and binutils
-Date: Sun, 26 Apr 2020 20:21:13 +0000
-Message-ID: <86077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cinnamon.cinnamon-screensaver: init at 4.4.0
+Date: Sun, 26 Apr 2020 20:37:53 +0000
+Message-ID: <86069.rc415395671@nixpkgs.nixlore.dev>
+In-Reply-To: <86069.patch.e5b0918395cc@nixpkgs.nixlore.dev>
+References: <86069@nixpkgs.nixlore.dev> <86069.patch.e5b0918395cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86077
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86069#discussion_r415395671
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pkg-config needs a wrapper, so we we have `${target-prefix}` pkg-config and `BUILD_PKG_CONFIG_PATH` environment variables.
+> diff --git a/pkgs/data/icons/iso-flags/default.nix b/pkgs/data/icons/iso-flags/default.nix
+> @@ -0,0 +1,43 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, perl
+> +, perlPackages
+> +, inkscape
+> +, pngcrush
+> +, librsvg
+> +, targets ? [ "aöö" ]
 
-CC @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86077
+lol, messed up typing xD
