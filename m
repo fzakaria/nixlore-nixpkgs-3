@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
-Date: Sun, 26 Apr 2020 13:45:06 +0000
-Message-ID: <85208.c619551998@nixpkgs.nixlore.dev>
-In-Reply-To: <85208@nixpkgs.nixlore.dev>
-References: <85208@nixpkgs.nixlore.dev>
+Subject: Re: iwlwifi fails to load firmware on stable kernel (5.4) and latest (5.6)
+Date: Sun, 26 Apr 2020 17:12:22 +0000
+Message-ID: <85377.c619587694@nixpkgs.nixlore.dev>
+In-Reply-To: <85377@nixpkgs.nixlore.dev>
+References: <85377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619551998
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85377#issuecomment-619587694
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea. Thanks.
+Indeed, just removing this line fixed the issue.
+Thanks :)
