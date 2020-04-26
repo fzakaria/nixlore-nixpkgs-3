@@ -1,27 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Sun, 26 Apr 2020 20:12:12 +0000
-Message-ID: <85930.rc415390776@nixpkgs.nixlore.dev>
-In-Reply-To: <85930.rc415110519@nixpkgs.nixlore.dev>
-References: <85930@nixpkgs.nixlore.dev> <85930.rc415110519@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2020 20:15:46 +0000
+Message-ID: <85930.c619618573@nixpkgs.nixlore.dev>
+In-Reply-To: <85930@nixpkgs.nixlore.dev>
+References: <85930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415390776
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#issuecomment-619618573
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/dotnet-modules/python-language-server/default.nix b/pkgs/development/dotnet-modules/python-language-server/default.nix
-> @@ -59,11 +59,11 @@ stdenv.mkDerivation {
-> [...]
->      description = "Microsoft Language Server for Python";
->      homepage = "https://github.com/microsoft/python-language-server";
-> -    license = stdenv.lib.licenses.asl20;
-> -    maintainers = with stdenv.lib.maintainers; [ thomasjm ];
-> -    platforms = with stdenv.lib.platforms; linux;
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ thomasjm ];
-> +    platforms = platforms.linux;
-
-Oh and Linux and Darwin are the platforms that VS Code supports FWIW
+@ofborg build python-language-server
