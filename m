@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/httpd: modernize module standards
-Date: Sun, 26 Apr 2020 00:04:06 +0000
-Message-ID: <85043.merged.1587859446@nixpkgs.nixlore.dev>
-In-Reply-To: <85043@nixpkgs.nixlore.dev>
-References: <85043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] php.buildEnv: Make the exported php package overridable, improve handling of currently enabled extensions, etc
+Date: Sun, 26 Apr 2020 07:40:02 +0000
+Message-ID: <85026.c619502626@nixpkgs.nixlore.dev>
+In-Reply-To: <85026@nixpkgs.nixlore.dev>
+References: <85026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85043
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85026#issuecomment-619502626
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16ab83760f3a69d15322a2adf6c9335abd550904.
+If build php74.all not found dev package
