@@ -1,15 +1,15 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: init at 20200408
-Date: Sun, 26 Apr 2020 00:18:41 +0000
-Message-ID: <85982.c619458699@nixpkgs.nixlore.dev>
-In-Reply-To: <85982@nixpkgs.nixlore.dev>
-References: <85982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] improve obs-v4l2sink
+Date: Sun, 26 Apr 2020 00:20:52 +0000
+Message-ID: <85690.c619458884@nixpkgs.nixlore.dev>
+In-Reply-To: <85690@nixpkgs.nixlore.dev>
+References: <85690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85982#issuecomment-619458699
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85690#issuecomment-619458884
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS, Linux, or macOS?
+Pulled latest commits as of right now - still works in my HM-managed setup. LGTM thanks!
