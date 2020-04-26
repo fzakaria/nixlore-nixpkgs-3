@@ -1,33 +1,41 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "Kimat Boven" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helm: 3.1.3 -> 3.2.0
-Date: Sun, 26 Apr 2020 22:35:43 +0000
-Message-ID: <86086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helm: 3.1.3 -> 3.2.0
+Date: Sun, 26 Apr 2020 22:35:44 +0000
+Message-ID: <86086.patch.ebdf027f101c@nixpkgs.nixlore.dev>
+In-Reply-To: <86086@nixpkgs.nixlore.dev>
+References: <86086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86086/commits/ebdf027f101c6734625c434c0a948d633581ac87
 X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update kubernetes-helm to the latest release: [3.2.0](https://github.com/helm/helm/releases/tag/v3.2.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86086
-base-commit: e726e341c607e4bd47b7c79303af43395d272ac1
+ pkgs/applications/networking/cluster/helm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 0eac175a1707..deb6d75f12c5 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "helm";
+-  version = "3.1.3";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "helm";
+     repo = "helm";
+     rev = "v${version}";
+-    sha256 = "1j6pr1a9ff32bnjq9rncllmfpraip5r2fj3zsljw5jq68x5wamdc";
++    sha256 = "1x05xnc3czk7vpn9qnfdavdjy5agv800nh7jyqczpiw125l9jfyd";
+   };
+-  modSha256 = "0618zzi4x37ahsrazsr82anghhfva8yaryzb3p5d737p3ixbiyv8";
++  modSha256 = "000knqwsajlqika4abp3fh721mn1vykcsnv3c1qw0mzffkmzwsqd";
+ 
+   subPackages = [ "cmd/helm" ];
+   buildFlagsArray = [ "-ldflags=-w -s -X helm.sh/helm/v3/internal/version.version=v${version}" ];
