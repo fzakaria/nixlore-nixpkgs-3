@@ -1,25 +1,55 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-env -iA nixos.pinentry_qt5` installs `pinentry` instead of pinentry_qt5
-Date: Sun, 26 Apr 2020 13:28:20 +0000
-Message-ID: <85712.c619549778@nixpkgs.nixlore.dev>
-In-Reply-To: <85712@nixpkgs.nixlore.dev>
-References: <85712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireguard: test against multiple kernel versions
+Date: Sun, 26 Apr 2020 13:29:04 +0000
+Message-ID: <86055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85712#issuecomment-619549778
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We shouldn't use `nix-env` for this purpose.
 
-> expected behaviour: installing of pinentry_qt5 should install pinentry_qt5 and not pinentry
+###### Motivation for this change
 
-The derivation name doesn't change with what flavor is used, that could be an enhancement.
+When testing WireGuard updates, I usually run the VM-tests with
+different kernels to make sure we're not introducing accidental
+regressions for e.g. older kernels.
 
-Here's the note in 20.03:
+I figured that we should automate this process to ensure continuously
+that WireGuard works fine on several kernels.
 
-> GnuPG is now built without support for a graphical passphrase entry by default. Please enable the gpg-agent user service via the NixOS option programs.gnupg.agent.enable. Note that upstream recommends using gpg-agent and will spawn a gpg-agent on the first invocation of GnuPG anyway.
+For now I decided to test the latest two LTS versions (5.4 and 4.19) and
+the latest kernel (currently 5.6). We can add more kernels in the
+future, however this seems to significantly slow down evaluation and
+test-time.
 
-What wasn't mentioned was the pinentry flavors were renamed. (pinentryFlavor was also introduced in 20.03). I think documentation on how to use gnupg-agent in nixos is needed.
+The `kernelPackages` argument in the tests is null by default to make
+sure that it's still possible to invoke the test-files directly. In that
+case the default kernel of NixOS (currently 5.4) is used.
+
+-----
+
+Things to consider before merging:
+
+* Just run a subset of those tests by default to speed up evaluation and build-time.
+* I'm not 100% sure if passing the `kernelPackages` argument like this has implications for cross-builds.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86055
+base-commit: 1330dcff094bd6ec40ee1d5fa0c400a09555490b
