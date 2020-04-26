@@ -1,17 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS system: non-ZFS filesystems not mounting
-Date: Sun, 26 Apr 2020 09:26:58 +0000
-Message-ID: <85875.c619516959@nixpkgs.nixlore.dev>
-In-Reply-To: <85875@nixpkgs.nixlore.dev>
-References: <85875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] khal: standardize derivation
+Date: Sun, 26 Apr 2020 09:38:30 +0000
+Message-ID: <85993.rc415266596@nixpkgs.nixlore.dev>
+In-Reply-To: <85993.rc415252382@nixpkgs.nixlore.dev>
+References: <85993@nixpkgs.nixlore.dev> <85993.rc415252382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85875#issuecomment-619516959
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85993#discussion_r415266596
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does `/data2` exist? If not, try creating it and see if that fixes the issue.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1585,6 +1585,13 @@ in {
+> [...]
+>    vdf = callPackage ../development/python-modules/vdf { };
+>  
+> +  vdirsyncer = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer {
+> +    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices Security;
+> +    inherit (pkgs) pkg-config openssl rustPlatform;
+> +  };
+> +
+> +  vdirsyncerStable = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer/stable.nix { };
 
-Otherwise, maybe have a look at `systemctl status data2.mount` and `journalctl -eu data2.mount` to see if there are any relevant errors.
+I see, done.
