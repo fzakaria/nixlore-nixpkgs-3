@@ -1,19 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20200417 -> 20200424
-Date: Sun, 26 Apr 2020 10:47:57 +0000
-Message-ID: <85959.c619527966@nixpkgs.nixlore.dev>
-In-Reply-To: <85959@nixpkgs.nixlore.dev>
-References: <85959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-anything: fix building with linux kernel 5.6
+Date: Sun, 26 Apr 2020 10:49:04 +0000
+Message-ID: <85883.c619528113@nixpkgs.nixlore.dev>
+In-Reply-To: <85883@nixpkgs.nixlore.dev>
+References: <85883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85959#issuecomment-619527966
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85883#issuecomment-619528113
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 15:43 24.04.20, Florian Klink wrote:
-> I need to admit, I only use virtual folders. Let's ask @andir ;-)
+> @romildo I'm betting stable will be broken?
 
-Including the question in the message would help with receiving an
-answer.
+It compiles with the default kernel, but fails with `boot.kernelPackages = pkgs.linuxPackages_latest`.
