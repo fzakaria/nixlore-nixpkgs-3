@@ -1,36 +1,33 @@
-From: "tim put" <timput@gmail.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/science/astronomy/kstars/default.nix
-Date: Sun, 26 Apr 2020 01:39:33 +0000
-Message-ID: <86032.patch.ad9496fb40d7@nixpkgs.nixlore.dev>
-In-Reply-To: <86032@nixpkgs.nixlore.dev>
-References: <86032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-fmt: 0.7.0 -> 0.8.0
+Date: Sun, 26 Apr 2020 01:45:29 +0000
+Message-ID: <86033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86032/commits/ad9496fb40d7e201495fd8ad1ac80135dbe8ad74
-X-GitHub-Login: TimPut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86033
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Manuel Bärenz <programming@manuelbaerenz.de>
----
- pkgs/applications/science/astronomy/kstars/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update nixpkgs-fmt version
 
-diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-index 64a20b4b7fc6..0b53e3e85ac3 100644
---- a/pkgs/applications/science/astronomy/kstars/default.nix
-+++ b/pkgs/applications/science/astronomy/kstars/default.nix
-@@ -36,7 +36,11 @@ mkDerivation {
-   meta = with lib; {
-     description = "Virtual planetarium astronomy software";
-     homepage = "https://kde.org/applications/education/org.kde.kstars";
--    longDescription = "It provides an accurate graphical simulation of the night sky, from any location on Earth, at any date and time. The display includes up to 100 million stars, 13,000 deep-sky objects,all 8 planets, the Sun and Moon, and thousands of comets, asteroids, supernovae, and satellites. For students and teachers, it supports adjustable simulation speeds in order to view phenomena that happen over long timescales, the KStars Astrocalculator to predict conjunctions, and many common astronomical calculations";
-+    longDescription = ''
-+      It provides an accurate graphical simulation of the night sky, from any location on Earth, at any date and time.
-+      The display includes up to 100 million stars, 13.000 deep-sky objects, all 8 planets, the Sun and Moon, and thousands of comets, asteroids, supernovae, and satellites.
-+      For students and teachers, it supports adjustable simulation speeds in order to view phenomena that happen over long timescales, the KStars Astrocalculator to predict conjunctions, and many common astronomical calculations.
-+    '';
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ timput ];
+###### Things done
+Changed version from `0.7.0` to `0.8.0`
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86033
+base-commit: 16ab83760f3a69d15322a2adf6c9335abd550904
