@@ -1,17 +1,27 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Sun, 26 Apr 2020 18:40:02 +0000
-Message-ID: <85955.c619603044@nixpkgs.nixlore.dev>
-In-Reply-To: <85955@nixpkgs.nixlore.dev>
-References: <85955@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2020 18:42:09 +0000
+Message-ID: <85955.rc415373417@nixpkgs.nixlore.dev>
+In-Reply-To: <85955.rc415369510@nixpkgs.nixlore.dev>
+References: <85955@nixpkgs.nixlore.dev> <85955.rc415369510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#issuecomment-619603044
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415373417
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it on a VM, and most of the settings work, except the panel layout.
-Also, when it asks for the user's password, it asks it 5 to 10 times.
-There are optional dependencies, but as I'm still not great at packaging, I decided to not bother with them.
+> diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +      {} +
+> +  '';
+> +
+> +  postInstall = ''
+> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/lib/* $out/lib
+> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/share/* $out/share
+> +    rm -r $out/${python3Packages.python.sitePackages}/nix
+> +  '';
+
+they seem to have `{prefix}` https://github.com/ubuntu-mate/mate-tweak/blob/master/setup.py#L56
