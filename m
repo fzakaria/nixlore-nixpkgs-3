@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Nos-" <Nos-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20200417 -> 20200424
-Date: Sun, 26 Apr 2020 12:17:18 +0000
-Message-ID: <85959.c619540527@nixpkgs.nixlore.dev>
-In-Reply-To: <85959@nixpkgs.nixlore.dev>
-References: <85959@nixpkgs.nixlore.dev>
+Subject: Re: `nix-env -iA nixos.pinentry_qt5` installs `pinentry` instead of pinentry_qt5
+Date: Sun, 26 Apr 2020 12:18:06 +0000
+Message-ID: <85712.c619540640@nixpkgs.nixlore.dev>
+In-Reply-To: <85712@nixpkgs.nixlore.dev>
+References: <85712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85959#issuecomment-619540527
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85712#issuecomment-619540640
+X-GitHub-Login: Nos-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's in the PR description and previous comments.
+After an reboot ´$ gpg --clear-sign test.txt´ worked as it should.
