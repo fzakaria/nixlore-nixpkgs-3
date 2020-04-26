@@ -1,27 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Sun, 26 Apr 2020 19:13:07 +0000
-Message-ID: <85955.rc415379582@nixpkgs.nixlore.dev>
-In-Reply-To: <85955.rc415369510@nixpkgs.nixlore.dev>
-References: <85955@nixpkgs.nixlore.dev> <85955.rc415369510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
+Date: Sun, 26 Apr 2020 19:15:42 +0000
+Message-ID: <85950.c619609077@nixpkgs.nixlore.dev>
+In-Reply-To: <85950@nixpkgs.nixlore.dev>
+References: <85950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415379582
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-619609077
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +      {} +
-> +  '';
-> +
-> +  postInstall = ''
-> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/lib/* $out/lib
-> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/share/* $out/share
-> +    rm -r $out/${python3Packages.python.sitePackages}/nix
-> +  '';
-
-It does solve it!
+Seems to be possible to use an older llvm/clang version, but I don't think that's too useful for most people. Let's just leave them out of the configurable options.
