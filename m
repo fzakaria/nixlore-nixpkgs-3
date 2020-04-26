@@ -1,39 +1,68 @@
 From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add vincentbernat
-Date: Sun, 26 Apr 2020 18:43:44 +0000
-Message-ID: <86072.patch.019c72c12e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bgpq4: init at 0.0.6
+Date: Sun, 26 Apr 2020 18:43:45 +0000
+Message-ID: <86072.patch.c463b54051f2@nixpkgs.nixlore.dev>
 In-Reply-To: <86072@nixpkgs.nixlore.dev>
 References: <86072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86072/commits/019c72c12e0b1917ba7432b2530914c23832b5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86072/commits/c463b54051f2bdb8c4d90451c0f8886180c9c684
 X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is a fork of bgpq3. It is still unclear if it will superseed
+bgpq3. It is mostly compatible with additional features, like support
+for Mikrotik devices. It also defaults to NTT IRR server instead of
+RADB.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/networking/bgpq4/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/bgpq4/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2507b7f20baf..41a39e3d6997 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8798,6 +8798,16 @@
-       fingerprint = "B3C0 DA1A C18B 82E8 CA8B  B1D1 4F62 CD07 CE64 796A";
-     }];
-   };
-+  vincentbernat = {
-+    email = "vincent@bernat.ch";
-+    github = "vincentbernat";
-+    githubId = 631446;
-+    name = "Vincent Bernat";
-+    keys = [{
-+      longkeyid = "rsa4096/0x95A42FE8353525F9";
-+      fingerprint = "AEF2 3487 66F3 71C6 89A7  3600 95A4 2FE8 3535 25F9";
-+    }];
+diff --git a/pkgs/tools/networking/bgpq4/default.nix b/pkgs/tools/networking/bgpq4/default.nix
+new file mode 100644
+index 000000000000..2caeb437f7a2
+--- /dev/null
++++ b/pkgs/tools/networking/bgpq4/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "bgpq4";
++  version = "0.0.6";
++
++  src = fetchFromGitHub {
++    owner = "bgp";
++    repo = pname;
++    rev = version;
++    sha256 = "1n6d6xq7vafx1la0fckqv0yjr245ka9dgbcqaz9m6dcdk0fdlkks";
 +  };
-   vinymeuh = {
-     email = "vinymeuh@gmail.com";
-     github = "vinymeuh";
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  meta = with stdenv.lib; {
++    description = "BGP filtering automation tool";
++    homepage = "https://github.com/bgp/bgpq4";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ vincentbernat ];
++    platforms = with platforms; unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b6c765377c0..8994a69e3c90 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19551,6 +19551,8 @@ in
+ 
+   bgpq3 = callPackage ../tools/networking/bgpq3 { };
+ 
++  bgpq4 = callPackage ../tools/networking/bgpq4 { };
++
+   blackbox = callPackage ../applications/version-management/blackbox { };
+ 
+   bleachbit = callPackage ../applications/misc/bleachbit { };
