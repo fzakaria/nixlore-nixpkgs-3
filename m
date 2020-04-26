@@ -1,31 +1,62 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: use subPackages, installShellFiles
-Date: Sun, 26 Apr 2020 08:47:11 +0000
-Message-ID: <86045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: use subPackages, installShellFiles
+Date: Sun, 26 Apr 2020 08:47:12 +0000
+Message-ID: <86045.patch.3e4f1e5b675a@nixpkgs.nixlore.dev>
+In-Reply-To: <86045@nixpkgs.nixlore.dev>
+References: <86045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86045/commits/3e4f1e5b675a7be4be76196ba483a204cd926b9c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86045
-base-commit: a8340a301aabf2162a38de197a061ca3f56f46c5
+ pkgs/tools/backup/restic/default.nix | 26 +++++++++++---------------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index f8dbeadff095..df9d613ee446 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub, nixosTests}:
++{ stdenv, lib, buildGoPackage, fetchFromGitHub, installShellFiles, nixosTests}:
+ 
+ buildGoPackage rec {
+   pname = "restic";
+@@ -13,23 +13,19 @@ buildGoPackage rec {
+     sha256 = "0lydll93n1lcn1fl669b9cikmzz9d6vfpc8ky3ng5fi8kj3v1dz7";
+   };
+ 
++  subPackages = [ "cmd/restic" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
+   passthru.tests.restic = nixosTests.restic;
+ 
+-  # Use a custom install phase here as by default the
+-  # build-release-binaries and prepare-releases binaries are
+-  # installed.
+-  installPhase = ''
+-    mkdir -p "$bin/bin"
+-    cp go/bin/restic "$bin/bin"
+-  '' + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+-    mkdir -p \
+-      $bin/etc/bash_completion.d \
+-      $bin/share/zsh/vendor-completions \
+-      $bin/share/man/man1
++  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+     $bin/bin/restic generate \
+-      --bash-completion $bin/etc/bash_completion.d/restic.sh \
+-      --zsh-completion $bin/share/zsh/vendor-completions/_restic \
+-      --man $bin/share/man/man1
++      --bash-completion restic.bash \
++      --zsh-completion restic.zsh \
++      --man .
++    installShellCompletion restic.{bash,zsh}
++    installManPage *.1
+   '';
+ 
+   meta = with lib; {
