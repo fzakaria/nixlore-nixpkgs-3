@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Sun, 26 Apr 2020 18:46:02 +0000
-Message-ID: <85955.rc415374142@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2020 18:46:09 +0000
+Message-ID: <85955.rc415374179@nixpkgs.nixlore.dev>
 In-Reply-To: <85955.rc415369510@nixpkgs.nixlore.dev>
 References: <85955@nixpkgs.nixlore.dev> <85955.rc415369510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415374142
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415374179
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -r $out/${python3Packages.python.sitePackages}/nix
 > +  '';
 
-I guess we can just do a sed operation. @luc65r can you replace the `{prefix}/` with nothing?
+(relevant issue: https://github.com/NixOS/nixpkgs/issues/23438)
