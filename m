@@ -1,33 +1,40 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tom@rebelliondefense.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] torque: substitute /bin/cp
-Date: Sun, 26 Apr 2020 21:35:00 +0000
-Message-ID: <86083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] torque: substitute /bin/cp
+Date: Sun, 26 Apr 2020 21:35:01 +0000
+Message-ID: <86083.patch.bba6c109fe96@nixpkgs.nixlore.dev>
+In-Reply-To: <86083@nixpkgs.nixlore.dev>
+References: <86083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86083/commits/bba6c109fe963464c2260483ffdaea76f33fa414
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Copying STDOUT/STDERR results fails due to hard-coded /bin/cp
-
-###### Things done
-Replace /bin/cp with ${coreutils}/bin/cp
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86083
-base-commit: e726e341c607e4bd47b7c79303af43395d272ac1
+ pkgs/servers/computing/torque/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
+index 37c8d32ab6a1..0941ca969223 100644
+--- a/pkgs/servers/computing/torque/default.nix
++++ b/pkgs/servers/computing/torque/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, openssl, flex, bison, pkgconfig, groff, libxml2, utillinux
+-, file, libtool, which, boost, autoreconfHook
++, coreutils, file, libtool, which, boost, autoreconfHook
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -32,6 +32,10 @@ stdenv.mkDerivation rec {
+       --replace "contrib/init.d contrib/systemd" ""
+     substituteInPlace src/cmds/Makefile.am \
+       --replace "/etc/" "$out/etc/"
++    substituteInPlace src/mom_rcp/pathnames.h \
++      --replace /bin/cp ${coreutils}/bin/cp
++    substituteInPlace src/resmom/requests.c \
++      --replace /bin/cp ${coreutils}/bin/cp
+   '';
+ 
+   preConfigure = ''
