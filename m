@@ -1,24 +1,28 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: init at 20200408
-Date: Sun, 26 Apr 2020 23:28:48 +0000
-Message-ID: <85982.c619641640@nixpkgs.nixlore.dev>
-In-Reply-To: <85982@nixpkgs.nixlore.dev>
-References: <85982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
+Date: Sun, 26 Apr 2020 23:43:38 +0000
+Message-ID: <85953.rc415429498@nixpkgs.nixlore.dev>
+In-Reply-To: <85953.rc414829838@nixpkgs.nixlore.dev>
+References: <85953@nixpkgs.nixlore.dev> <85953.rc414829838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85982#issuecomment-619641640
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#discussion_r415429498
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 85982` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -17,21 +17,14 @@ with lib;
+> [...]
+> -         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
+> -         # To be removed in coreutils-8.32.
+> -         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
+> -         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
+> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
+> -         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
+> -         ++ [ ./coreutils-8.31-android-cross.patch ];
+> +  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
 
-  4 packages built:
-- bat-extras.batgrep
-
-- bat-extras.batman
-
-- bat-extras.batwatch
-
-- bat-extras.prettybat
+The remaining patch doesn't apply
+cc @tobim
