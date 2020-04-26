@@ -1,17 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwlwifi fails to load firmware on stable kernel (5.4) and latest (5.6)
-Date: Sun, 26 Apr 2020 09:43:30 +0000
-Message-ID: <85377.c619519213@nixpkgs.nixlore.dev>
-In-Reply-To: <85377@nixpkgs.nixlore.dev>
-References: <85377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
+Date: Sun, 26 Apr 2020 10:12:14 +0000
+Message-ID: <85208.c619522999@nixpkgs.nixlore.dev>
+In-Reply-To: <85208@nixpkgs.nixlore.dev>
+References: <85208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85377#issuecomment-619519213
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619522999
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Philipp-M I suspect this is because the kernel module is already loaded in the initramfs, where the firmware is not yet available. Try removing the `boot.initrd.kernelModules` line, so that the module will be detected automatically in stage-2. Or do you need WiFi before boot is completed for arcane reasons? :)
-
-EDIT: you can test this in your booted system by running `sudo rmmod iwlwifi && sudo modprobe iwlwifi` and seeing if it finds the firmware then
+Might adjust this PR to update directly to [0.14.0](https://github.com/inhabitedtype/angstrom/releases/tag/0.14.0) which just came out, if it breaks nothing. Sounds good?
