@@ -1,20 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prosody: make module defaults comply with XEP-0423
-Date: Sun, 26 Apr 2020 22:54:29 +0000
-Message-ID: <86067.c619637605@nixpkgs.nixlore.dev>
-In-Reply-To: <86067@nixpkgs.nixlore.dev>
-References: <86067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] p4v: 2017.3.1601999 -> 2020.1.1946989
+Date: Sun, 26 Apr 2020 23:07:50 +0000
+Message-ID: <86078.c619639130@nixpkgs.nixlore.dev>
+In-Reply-To: <86078@nixpkgs.nixlore.dev>
+References: <86078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86067#issuecomment-619637605
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078#issuecomment-619639130
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for doing this! I really like how this also makes the prosody module much more composable.
-
-It's now also very easy to define mucs, which can be reused by things like https://github.com/NixOS/nixpkgs/pull/82920.
-
-> Where should I put this?
-You might just want to add a `nixos/modules/services/networking/prosody.xml` containing some documentation, as well as the examples you posted in this PR.
+Another possible solution: https://stackoverflow.com/questions/20721907/ld-to-library-without-version-information-in-linux
