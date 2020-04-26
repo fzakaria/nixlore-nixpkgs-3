@@ -1,23 +1,29 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: add initial support for arm64
-Date: Sun, 26 Apr 2020 22:34:35 +0000
-Message-ID: <86037.rc415416843@nixpkgs.nixlore.dev>
-In-Reply-To: <86037.rc415332075@nixpkgs.nixlore.dev>
-References: <86037@nixpkgs.nixlore.dev> <86037.rc415332075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoPackage: use installShellFiles, update completions/manpages
+Date: Sun, 26 Apr 2020 22:42:28 +0000
+Message-ID: <86035.rc415418284@nixpkgs.nixlore.dev>
+In-Reply-To: <86035.patch.16df60734a76@nixpkgs.nixlore.dev>
+References: <86035@nixpkgs.nixlore.dev> <86035.patch.16df60734a76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86037#discussion_r415416843
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86035#discussion_r415418284
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/buildDotnet.nix b/pkgs/development/compilers/dotnet/buildDotnet.nix
-> @@ -13,10 +13,14 @@ assert builtins.elem type [ "aspnetcore" "netcore" "sdk"];
->  , curl
->  }: 
->  let pname = if type == "aspnetcore" then "aspnetcore-runtime" else if type == "netcore" then "dotnet-runtime" else "dotnet-sdk";
-> +    suffix = {
-> +      x86_64-linux  = "x86";
+> diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+> @@ -33,10 +33,10 @@ let
+> [...]
+>          postInstall = ''
+> -          mkdir -p $bin/share/bash-completion/completions
+> -          mkdir -p $bin/share/zsh/site-functions
+> -          $bin/bin/kops completion bash > $bin/share/bash-completion/completions/kops
+> -          $bin/bin/kops completion zsh > $bin/share/zsh/site-functions/_kops
+> +          for shell in bash zsh; do
+> +            $bin/bin/kops completion $shell > kops.$shell
+> +            installShellFiles kops.$shell
 
-Yes! Thanks, sorry to have missed that. I will amend and squash.
+```suggestion
+            installShellCompletion kops.$shell
+```
