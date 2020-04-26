@@ -1,31 +1,45 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpxsee: 7.28 -> 7.29
-Date: Sun, 26 Apr 2020 10:50:32 +0000
-Message-ID: <86050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpxsee: 7.28 -> 7.29
+Date: Sun, 26 Apr 2020 10:50:33 +0000
+Message-ID: <86050.patch.09adc2d6c9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <86050@nixpkgs.nixlore.dev>
+References: <86050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86050/commits/09adc2d6c9a0d683a8948ff72090b878493b8bed
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86050
-base-commit: 47cc163dfc9d88372738f408527d4853c50586e3
+ pkgs/applications/misc/gpxsee/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index 7077b855e3d0..c519bf63e093 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -2,19 +2,19 @@
+ 
+ mkDerivation rec {
+   pname = "gpxsee";
+-  version = "7.28";
++  version = "7.29";
+ 
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = version;
+-    sha256 = "0077y5az3hb46rvkqrpl4zxga5wnm85ca6rz1rdpwiwhq4ch9q8y";
++    sha256 = "sha256-OTKyxEu7RZZy3JBHTM7YoH+G4lhoRfb1INLtQEKC5p4=";
+   };
+ 
+   nativeBuildInputs = [ qmake qttools ];
+ 
+   preConfigure = ''
+-    lrelease lang/*.ts
++    lrelease gpxsee.pro
+   '';
+ 
+   postInstall = with stdenv; lib.optionalString isDarwin ''
