@@ -1,15 +1,15 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwlwifi fails to load firmware on stable kernel (5.4) and latest (5.6)
-Date: Sun, 26 Apr 2020 17:12:22 +0000
-Message-ID: <85377.closed.1587921142@nixpkgs.nixlore.dev>
-In-Reply-To: <85377@nixpkgs.nixlore.dev>
-References: <85377@nixpkgs.nixlore.dev>
+Subject: Re: Nix-installed Wine 5.0 fails to initialize OpenGL
+Date: Sun, 26 Apr 2020 17:30:13 +0000
+Message-ID: <85509.c619590857@nixpkgs.nixlore.dev>
+In-Reply-To: <85509@nixpkgs.nixlore.dev>
+References: <85509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85377
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85509#issuecomment-619590857
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dukc Could you test the latest `master` of `nixGL`, hopefully it will work for you. I did not tested it with `wine` however, just a 32bit linux executable with opengl.
