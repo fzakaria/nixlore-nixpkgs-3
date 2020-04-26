@@ -1,17 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] khal: standardize derivation
-Date: Sun, 26 Apr 2020 05:55:08 +0000
-Message-ID: <85993.r400461996@nixpkgs.nixlore.dev>
-In-Reply-To: <85993@nixpkgs.nixlore.dev>
-References: <85993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-fmt: 0.7.0 -> 0.8.0
+Date: Sun, 26 Apr 2020 05:56:56 +0000
+Message-ID: <86033.r400462108@nixpkgs.nixlore.dev>
+In-Reply-To: <86033@nixpkgs.nixlore.dev>
+References: <86033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85993#pullrequestreview-400461996
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86033#pullrequestreview-400462108
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-If they need to be used as libraries, add them there. If they're also used as applications, use `toPythonApplication` in `all-packages.nix`.
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/86033
+1 package built:
+nixpkgs-fmt
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
