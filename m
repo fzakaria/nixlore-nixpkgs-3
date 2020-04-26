@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding a host to the `serverAliases` does not cause a refetch of the let's encrypt certificate.
-Date: Sun, 26 Apr 2020 13:34:01 +0000
-Message-ID: <85437.c619550541@nixpkgs.nixlore.dev>
-In-Reply-To: <85437@nixpkgs.nixlore.dev>
-References: <85437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
+Date: Sun, 26 Apr 2020 13:45:06 +0000
+Message-ID: <85208.c619551998@nixpkgs.nixlore.dev>
+In-Reply-To: <85208@nixpkgs.nixlore.dev>
+References: <85208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85437#issuecomment-619550541
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619551998
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, can confirm this after a quick test — I added a server alias without setting appropriate DNS records and the cert service didn't fail.
+Good idea. Thanks.
