@@ -1,27 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: updates and cleanups
-Date: Sun, 26 Apr 2020 22:48:00 +0000
-Message-ID: <86053.rc415419291@nixpkgs.nixlore.dev>
-In-Reply-To: <86053.patch.018aadcfa173@nixpkgs.nixlore.dev>
-References: <86053@nixpkgs.nixlore.dev> <86053.patch.018aadcfa173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] buildGoPackage: use installShellFiles, update completions/manpages
+Date: Sun, 26 Apr 2020 22:49:37 +0000
+Message-ID: <86035.rc415419596@nixpkgs.nixlore.dev>
+In-Reply-To: <86035.rc415418284@nixpkgs.nixlore.dev>
+References: <86035@nixpkgs.nixlore.dev> <86035.rc415418284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86053#discussion_r415419291
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86035#discussion_r415419596
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
+> @@ -33,10 +33,10 @@ let
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "vpsfreecz";
-> +    repo = "terraform-provider-vpsadmin";
-> +    rev = "v${version}";
-> +    hash = "sha256-+6jRjcManQdoKh7ewOJI1UaulY5OSbkIUHmtrBI33u4=";
-> +  };
-> +
-> +  modSha256 = "sha256-gz+t50uHFj4BQnJg6kOJI/joJVE+usLpVzTqziek2wY=";
+>          postInstall = ''
+> -          mkdir -p $bin/share/bash-completion/completions
+> -          mkdir -p $bin/share/zsh/site-functions
+> -          $bin/bin/kops completion bash > $bin/share/bash-completion/completions/kops
+> -          $bin/bin/kops completion zsh > $bin/share/zsh/site-functions/_kops
+> +          for shell in bash zsh; do
+> +            $bin/bin/kops completion $shell > kops.$shell
+> +            installShellFiles kops.$shell
 
-They don't use a `vendor` folder, right?
+Thanks, fixed.
