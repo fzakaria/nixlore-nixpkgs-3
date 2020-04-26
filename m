@@ -1,22 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmerfem: init at release-8.4
-Date: Sun, 26 Apr 2020 02:18:01 +0000
-Message-ID: <85962.c619468881@nixpkgs.nixlore.dev>
-In-Reply-To: <85962@nixpkgs.nixlore.dev>
-References: <85962@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.brittany is broken
+Date: Sun, 26 Apr 2020 02:40:06 +0000
+Message-ID: <85923.c619470959@nixpkgs.nixlore.dev>
+In-Reply-To: <85923@nixpkgs.nixlore.dev>
+References: <85923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85962#issuecomment-619468881
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85923#issuecomment-619470959
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please squash the last two commits:
+@xaverdh Thanks for letting me know.
 
-```
-git reset HEAD^
-git add pkgs/
-git commit --amend --no-edit
-git push .. .. --force
-```
+I'll go ahead and close this since `brittany` is building on both `haskell-updates` and `master` currently.
