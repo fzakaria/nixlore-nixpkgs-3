@@ -1,33 +1,26 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hashi-ui: init at 1.3.8
-Date: Sun, 26 Apr 2020 19:54:17 +0000
-Message-ID: <84286.rc415387271@nixpkgs.nixlore.dev>
-In-Reply-To: <84286.patch.b987b25c7cdb@nixpkgs.nixlore.dev>
-References: <84286@nixpkgs.nixlore.dev> <84286.patch.b987b25c7cdb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 7.2.0 -> 7.3.0
+Date: Sun, 26 Apr 2020 20:16:55 +0000
+Message-ID: <84080.c619618721@nixpkgs.nixlore.dev>
+In-Reply-To: <84080@nixpkgs.nixlore.dev>
+References: <84080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84286#discussion_r415387271
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84080#issuecomment-619618721
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/hashi-ui/default.nix b/pkgs/servers/hashi-ui/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  installPhase = ''
-> +    install -m755 -D $src $out/bin/hashi-ui
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/jippi/hashi-ui";
-> +    description = "A modern user interface for hashicorp Consul & Nomad";
-> +    platforms = platforms.linux;
+>> It's not only about "what changed", but also because it makes `git
+>> revert`, `git blame` and `git bisect` less useful. So that's why
+>> usually in development it's considered as a bad practice.
+>
+> "usually" is quite the weasel word.
+>
+> I don't see how it meaningfully interferes with revert or bisect, and
+> blame takes -w to ignore whitespace.
 
-This should probably be:
-
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
-
-since upstream only ships 64 bit releases.
+I'd like to apologise for this comment.  It was unnecessarily rude.  I
+was feeling upset at the time for other reasons, and I shouldn't have
+taken it out on you.  I'm sorry.
