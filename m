@@ -1,21 +1,39 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Qt applications cannot find qt translations
-Date: Sun, 26 Apr 2020 12:20:35 +0000
-Message-ID: <86054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
+Date: Sun, 26 Apr 2020 12:21:42 +0000
+Message-ID: <85933.c619541064@nixpkgs.nixlore.dev>
+In-Reply-To: <85933@nixpkgs.nixlore.dev>
+References: <85933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86054
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#issuecomment-619541064
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-If qt application uses `QLibraryInfo::location(QLibraryInfo::TranslationsPath)` (see [docs](https://doc.qt.io/qt-5/qlibraryinfo.html)) to get location of qt translations, it will get `/nix/store/n2zczzqp7dwc2kmf3s82wymw08asdhi6-qtbase-5.12.7/translations`, while qt translations actually live in separate derivation `/nix/store/725gncv0pvf9izasn55w5mcv8f6bcx3n-qttranslations-5.12.7/translations`.
+Concretely:
 
-**Notify maintainers**
+I would suggest adding this to the module:
 
-@ttuegel
+1. add an option called `virtualisation.oci-containers.backend` which can either be `docker` or `podman`
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86054
+2. add the following `mkChangedOptionModule` (as opposed to the current `mkRenameOptionModule`) so that existing `docker-containers` modules get automatically translated to `virtualisaiton.oci-containers` whilst issueing a warning to the user, but still use docker:
+
+```nix
+    (lib.mkChangedOptionModule
+      [ "docker-containers"  ]
+      [ "virtualisation" "oci-containers" ]
+      (oldcfg: lib.mkMerge [
+        oldcfg 
+        {backend = "docker";}
+      ]))
+```
+
+
+3. in the test suite; we can test both backends to make sure there weren't any regressions between the two.
+
+4. In the future we could decide to deprecate the `docker` backend and remove it. Add assertion that docker backend doesn't work with `cgroupv2` flag in systemd etc..
+
+
+This seems to both make @adisbladis happy as we dont have to maintain two modules and @denibertovic happy as they can keep using docker and get a hint on how to migrate.
