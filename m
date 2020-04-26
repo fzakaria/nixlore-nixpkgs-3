@@ -1,74 +1,80 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.bluepy: init at 1.3.0
-Date: Sun, 26 Apr 2020 15:54:51 +0000
-Message-ID: <86064.patch.9c716aa71a69@nixpkgs.nixlore.dev>
-In-Reply-To: <86064@nixpkgs.nixlore.dev>
-References: <86064@nixpkgs.nixlore.dev>
+Subject: Cannot list man pages with apropos
+Date: Sun, 26 Apr 2020 16:25:08 +0000
+Message-ID: <86065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86064/commits/9c716aa71a694675686e560f047b35f3a51b8841
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86065
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bluepy/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/bluepy/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/bluepy/default.nix b/pkgs/development/python-modules/bluepy/default.nix
-new file mode 100644
-index 000000000000..8d247b41d277
---- /dev/null
-+++ b/pkgs/development/python-modules/bluepy/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, pkg-config
-+, glib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "bluepy";
-+  version = "1.3.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1v0wjy1rz0rbwghr1z3xhdm06lqn9iig6vr5j2wmymh3w6pysw9a";
-+  };
-+
-+  buildInputs = [ glib ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # tests try to access hardware
-+  checkPhase = ''
-+    $out/bin/blescan --help > /dev/null
-+    $out/bin/sensortag --help > /dev/null
-+    $out/bin/thingy52 --help > /dev/null
-+  '';
-+  pythonImportsCheck = [ "bluepy" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Python interface to Bluetooth LE on Linux";
-+    homepage = "https://github.com/IanHarvey/bluepy";
-+    maintainers = with maintainers; [ georgewhewell ];
-+    license = licenses.gpl2;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddb4136f3672..45cf2f3c05b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -518,6 +518,8 @@ in {
- 
-   blivet = callPackage ../development/python-modules/blivet { };
- 
-+  bluepy = callPackage ../development/python-modules/bluepy { };
-+
-   boltons = callPackage ../development/python-modules/boltons { };
- 
-   bravia-tv = callPackage ../development/python-modules/bravia-tv { };
+`apropos` is supposed to return matching man pages but it never finds any.
+
+*TLDR:* It seems that `man` expects a `/run/current-system/sw/share/man/index.bt` file which doesn't exist.
+
+**To Reproduce**
+
+```
+$ apropos --regex "^"
+^: nothing appropriate.
+```
+
+**Expected behavior**
+
+This should list all man pages. The same works fine on debian.
+
+**Additional context**
+
+Here is some debug info:
+
+```
+$ apropos --debug --regex "^"
+[...]
+final search path = /run/current-system/sw/share/man:/home/cassou/.nix-profile/share/man
+path=/run/current-system/sw/share/man
+warning: can't read the fallback whatis text database /run/current-system/sw/share/man/whatis
+path=/home/cassou/.nix-profile/share/man
+warning: can't read the fallback whatis text database /home/cassou/.nix-profile/share/man/whatis
+^: nothing appropriate.
+```
+
+There are plenty of man pages in my system though:
+
+```
+$ ls /run/current-system/sw/share/man/
+cs  da  de  fi  fr  hu  id  it  ja  ko  man1  man3  man4  man5  man7  man8  pl  pt_BR  ru  sv  tr  zh_CN  zh_TW
+
+$ ls /run/current-system/sw/share/man/man1 | wc --lines1373
+```
+
+Some debugging in the C code reveals that `man` expects a `/run/current-system/sw/share/man/index.bt` file which doesn't exist.
+
+**Notify maintainers**
+
+/cc @ryantm @matthewbauer 
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.33, NixOS, 20.09.git.87aea649013 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(cassou): `""`
+ - channels(root): `"nixos-20.09pre222244.22a3bf9fb9e"`
+ - nixpkgs: `/home/cassou/Documents/projects/nixos/system`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86065
