@@ -1,87 +1,33 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "kimat" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cinnamon.cinnamon-common.libcroco: init at 0.6.13
-Date: Sun, 26 Apr 2020 18:09:23 +0000
-Message-ID: <86069.patch.ce2895dabd46@nixpkgs.nixlore.dev>
-In-Reply-To: <86069@nixpkgs.nixlore.dev>
-References: <86069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gitAndTools.gitin: init at 0.27.8
+Date: Sun, 26 Apr 2020 18:21:37 +0000
+Message-ID: <86070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86069/commits/ce2895dabd46263a77c1b1e703629a657d23e381
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86070
+X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cinnamon/cinnamon-common/default.nix      |  6 ++--
- .../cinnamon/cinnamon-common/libcroco.nix     | 33 +++++++++++++++++++
- 2 files changed, 37 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/desktops/cinnamon/cinnamon-common/libcroco.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index b40869e6333c..a67f04473c84 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -15,7 +15,7 @@
- , gtk3
- , intltool
- , json-glib
--, libcroco
-+, callPackage
- , libsoup
- , libstartup_notification
- , libXtst
-@@ -38,11 +38,13 @@
- , accountsservice
- , gnome-online-accounts
- , glib-networking
--, callPackage
- , pciutils
- , timezonemap
- }:
- 
-+let
-+  libcroco = callPackage ./libcroco.nix { };
-+in
- stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
-   version = "4.4.1";
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/libcroco.nix b/pkgs/desktops/cinnamon/cinnamon-common/libcroco.nix
-new file mode 100644
-index 000000000000..c6f6e350c9f6
---- /dev/null
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/libcroco.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, pkgconfig, libxml2, glib, gnome3 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libcroco";
-+  version = "0.6.13";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1m110rbj5d2raxcdp4iz0qp172284945awrsbdlq99ksmqsc4zkn";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+  outputBin = "dev";
-+
-+  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-Bsymbolic";
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libxml2 glib ];
-+
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "GNOME CSS2 parsing and manipulation toolkit";
-+    homepage = https://gitlab.gnome.org/GNOME/libcroco;
-+    license = licenses.lgpl2;
-+    platforms = platforms.unix;
-+  };
-+}
-+
+Make it possible to install [gitin](https://github.com/isacikgoz/gitin) using nix.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86070
+base-commit: 37cdb3c5c96ed5b9b0c539e064466d379456889f
