@@ -1,34 +1,40 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "Kimat Boven" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux: 3.0a -> 3.1
-Date: Sun, 26 Apr 2020 20:04:42 +0000
-Message-ID: <86076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux: 3.0a -> 3.1
+Date: Sun, 26 Apr 2020 20:04:43 +0000
+Message-ID: <86076.patch.361684e97be1@nixpkgs.nixlore.dev>
+In-Reply-To: <86076@nixpkgs.nixlore.dev>
+References: <86076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86076/commits/361684e97be1e7df659d67662f8cf044b7487a09
 X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update tmux to the latest release: https://github.com/tmux/tmux/releases/tag/3.1
-- Changes: https://raw.githubusercontent.com/tmux/tmux/3.1/CHANGES
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86076
-base-commit: c351f2877ccc24e02bf46b446f01f19f1b4e34cf
+ pkgs/tools/misc/tmux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index 1aa221bd59e3..c8b7dadf44dc 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -21,7 +21,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "tmux";
+-  version = "3.0a";
++  version = "3.1";
+ 
+   outputs = [ "out" "man" ];
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "tmux";
+     repo = "tmux";
+     rev = version;
+-    sha256 = "0y9lv1yr0x50v3k70vzkc8hfr7yijlsi30p7dr7i8akp3lwmmc7h";
++    sha256 = "1jgxal6jzzannh7hb3617r6g5p9yczl6a78m4kjnf3cxxm4jdaxz";
+   };
+ 
+   nativeBuildInputs = [
