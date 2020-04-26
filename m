@@ -1,28 +1,26 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
-Date: Sun, 26 Apr 2020 23:43:38 +0000
-Message-ID: <85953.rc415429498@nixpkgs.nixlore.dev>
-In-Reply-To: <85953.rc414829838@nixpkgs.nixlore.dev>
-References: <85953@nixpkgs.nixlore.dev> <85953.rc414829838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: add initial support for arm64
+Date: Sun, 26 Apr 2020 23:43:46 +0000
+Message-ID: <86037.r400563564@nixpkgs.nixlore.dev>
+In-Reply-To: <86037@nixpkgs.nixlore.dev>
+References: <86037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#discussion_r415429498
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86037#pullrequestreview-400563564
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -17,21 +17,14 @@ with lib;
-> [...]
-> -         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
-> -         # To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
-> -         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
-> -         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
-> -         ++ [ ./coreutils-8.31-android-cross.patch ];
-> +  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+Approved.
 
-The remaining patch doesn't apply
-cc @tobim
+`nixpkgs-review` says nothing's changed, so this at least isn't detrimental. I don't have an aarch64 system to test with, though.
+
+ETA: Diff LGTM ;)
+
+```
+Nothing changed
+https://github.com/NixOS/nixpkgs/pull/86037
+```
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
