@@ -1,16 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samhug" <samhug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
-Date: Sun, 26 Apr 2020 18:53:32 +0000
-Message-ID: <85950.c619605131@nixpkgs.nixlore.dev>
-In-Reply-To: <85950@nixpkgs.nixlore.dev>
-References: <85950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.coc-rust-analyzer: init at 2020-04-24
+Date: Sun, 26 Apr 2020 18:57:51 +0000
+Message-ID: <86044.c619605688@nixpkgs.nixlore.dev>
+In-Reply-To: <86044@nixpkgs.nixlore.dev>
+References: <86044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-619605131
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86044#issuecomment-619605688
+X-GitHub-Login: samhug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Don't worry about acknowledging my commits, squash them, actually probably worth a mention to spread the blame when it all blows up ;)
-2. If there is a canonical answer to this, I don't know it. I guess it depends to what extent we find it _works_ with other llvm versions (I haven't tried others, I have to compile llvm enough as it is...). e.g. if we find it blows up with anything other than `llvm_9`, there's little point in giving users that knob to twiddle.
+@zimbatm Thanks for taking a look at this. Sorry, I should've caught that failure earlier.
+
+I'm not very familiar with nodePackages so I'm not sure how to resolve that failure.
+I've dropped the commit containing my initial run of `node-packages/generate.sh` which bumped all the versions and instead only included the commit with the subsequent run that added `nodePackages.coc-rust-analyzer`.
+
+This reduces the scope of the PR and nixpkgs-review passes now. I'm not sure what the policy or best-practice is regarding nodePackages additions and version bumps though.
