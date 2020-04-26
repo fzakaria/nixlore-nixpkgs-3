@@ -1,12 +1,12 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Sun, 26 Apr 2020 20:09:48 +0000
-Message-ID: <85930.rc415390271@nixpkgs.nixlore.dev>
+Date: Sun, 26 Apr 2020 20:12:12 +0000
+Message-ID: <85930.rc415390776@nixpkgs.nixlore.dev>
 In-Reply-To: <85930.rc415110519@nixpkgs.nixlore.dev>
 References: <85930@nixpkgs.nixlore.dev> <85930.rc415110519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415390271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415390776
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ thomasjm ];
 > +    platforms = platforms.linux;
 
-Well, I added Darwin and the CI didn't seem to mind. It doesn't look like most developer tools support aarch64 so I'm going to leave that out for now, let me know if you disagree.
+Oh and Linux and Darwin are the platforms that VS Code supports FWIW
