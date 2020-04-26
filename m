@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AdGuardHome: init at 0.101.0
-Date: Sun, 26 Apr 2020 16:37:14 +0000
-Message-ID: <84386.c619581522@nixpkgs.nixlore.dev>
-In-Reply-To: <84386@nixpkgs.nixlore.dev>
-References: <84386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashi-ui: init at 1.3.8
+Date: Sun, 26 Apr 2020 19:07:11 +0000
+Message-ID: <84286.c619607309@nixpkgs.nixlore.dev>
+In-Reply-To: <84286@nixpkgs.nixlore.dev>
+References: <84286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84386#issuecomment-619581522
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84286#issuecomment-619607309
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/138
+Your PR contains merge commits. Please get rid of them and rebase on top of latest `master`.
