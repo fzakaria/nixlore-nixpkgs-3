@@ -1,15 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2 amis: update 19.09 AMIs
-Date: Sat, 25 Apr 2020 22:15:42 +0000
-Message-ID: <82414.merged.1587852942@nixpkgs.nixlore.dev>
-In-Reply-To: <82414@nixpkgs.nixlore.dev>
-References: <82414@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak SSL Certificate problem
+Date: Sun, 26 Apr 2020 00:36:59 +0000
+Message-ID: <82422.c619460163@nixpkgs.nixlore.dev>
+In-Reply-To: <82422@nixpkgs.nixlore.dev>
+References: <82422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82414
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422#issuecomment-619460163
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2e9965d747ae46f1027505d17d94be5291bec68.
+@piotr-szegda  Try adding this to your nixos config:
+
+```
+  nixpkgs.overlays = [
+    (self: super: {
+      flatpak = super.flatpak.override {
+        p11-kit = self.p11-kit.overrideAttrs (attrs: {
+          configureFlags = [
+            "--sysconfdir=/etc"
+            "--localstatedir=/var"
+            "--with-trust-paths=/etc/ssl/certs/ca-certificates.crt"
+          ];
+        });
+      };
+    })
+  ];
+```
