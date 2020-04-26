@@ -1,33 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: 0.14.0 -> 0.15.0
-Date: Sun, 26 Apr 2020 00:17:05 +0000
-Message-ID: <86031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: 0.14.0 -> 0.15.0
+Date: Sun, 26 Apr 2020 00:17:06 +0000
+Message-ID: <86031.patch.ccfdcf16f40e@nixpkgs.nixlore.dev>
+In-Reply-To: <86031@nixpkgs.nixlore.dev>
+References: <86031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86031/commits/ccfdcf16f40e2e01a6183b591315d4da9fe8dcdd
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Changelog: https://github.com/sharkdp/bat/releases/tag/v0.15.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86031
-base-commit: 16ab83760f3a69d15322a2adf6c9335abd550904
+ pkgs/tools/misc/bat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+index 201ad5ed03ff..d08a609735f2 100644
+--- a/pkgs/tools/misc/bat/default.nix
++++ b/pkgs/tools/misc/bat/default.nix
+@@ -4,17 +4,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname   = "bat";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "sharkdp";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "0wxmn3ifrgpfq44xs747qqik2p2vazdw5zi4imxqap2krha4k2ms";
++    sha256 = "07yng5bwhin7yqj1hihmxgi8w0n45nks05a8795zwsw92k373ib4";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoSha256 = "0bs6pqrg0vdam2h2ddikmgmksqlfjljqacc52rh6p546is6jcp2s";
++  cargoSha256 = "1xqbpij6lr0bqyi0cfwgp3d4hcjhibpdc4dfm9gb39mmbgradrzf";
+ 
+   nativeBuildInputs = [ pkgconfig llvmPackages.libclang installShellFiles makeWrapper ];
+ 
