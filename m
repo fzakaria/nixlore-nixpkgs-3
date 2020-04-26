@@ -1,15 +1,29 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.14.0 -> 0.15.0
-Date: Sun, 26 Apr 2020 08:48:54 +0000
-Message-ID: <86031.merged.1587890934@nixpkgs.nixlore.dev>
-In-Reply-To: <86031@nixpkgs.nixlore.dev>
-References: <86031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] khal: standardize derivation
+Date: Sun, 26 Apr 2020 08:59:26 +0000
+Message-ID: <85993.rc415259103@nixpkgs.nixlore.dev>
+In-Reply-To: <85993.rc415252382@nixpkgs.nixlore.dev>
+References: <85993@nixpkgs.nixlore.dev> <85993.rc415252382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86031
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85993#discussion_r415259103
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cd8c35c1fdfdb773df7ec1dbe1aa7e1bc33f13d.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1585,6 +1585,13 @@ in {
+> [...]
+>    vdf = callPackage ../development/python-modules/vdf { };
+>  
+> +  vdirsyncer = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer {
+> +    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices Security;
+> +    inherit (pkgs) pkg-config openssl rustPlatform;
+> +  };
+> +
+> +  vdirsyncerStable = disabledIf (!isPy3k) callPackage ../tools/misc/vdirsyncer/stable.nix { };
+
+> Either move vdirsyncer under `python-modules`
+
+`python-modules` is the folder, so this is about the the actual expression.
