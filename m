@@ -1,15 +1,15 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nix-installed Wine 5.0 fails to initialize OpenGL
-Date: Sun, 26 Apr 2020 17:30:13 +0000
-Message-ID: <85509.c619590857@nixpkgs.nixlore.dev>
-In-Reply-To: <85509@nixpkgs.nixlore.dev>
-References: <85509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-autosync: 1.0.1 -> 1.0.2
+Date: Sun, 26 Apr 2020 18:47:55 +0000
+Message-ID: <85543.merged.1587926875@nixpkgs.nixlore.dev>
+In-Reply-To: <85543@nixpkgs.nixlore.dev>
+References: <85543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85509#issuecomment-619590857
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85543
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dukc Could you test the latest `master` of `nixGL`, hopefully it will work for you. I did not tested it with `wine` however, just a 32bit linux executable with opengl.
+Merged into master as 5fec59242153d8fe0c61725ab1db1db9620c07c3.
