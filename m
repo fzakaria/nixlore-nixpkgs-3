@@ -1,66 +1,68 @@
-From: "Nicolas Schneider" <nioncode+git@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wip: p4v: 2017.3.1601999 -> 2020.1.1946989
-Date: Sun, 26 Apr 2020 20:46:21 +0000
-Message-ID: <86078.patch.2909c091a46f@nixpkgs.nixlore.dev>
-In-Reply-To: <86078@nixpkgs.nixlore.dev>
-References: <86078@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/34] lxqt: update to version 0.15.0
+Date: Sun, 26 Apr 2020 20:46:25 +0000
+Message-ID: <86079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078/commits/2909c091a46f9fccef57c2502f0d9537d7931788
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86079
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/p4v/default.nix        | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
-index 148f122f7c8b..a525591288d0 100644
---- a/pkgs/applications/version-management/p4v/default.nix
-+++ b/pkgs/applications/version-management/p4v/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, fetchurl, lib, qtbase, qtmultimedia, qtscript, qtsensors, qtwebkit, openssl_1_0_2, xkeyboard_config, wrapQtAppsHook }:
-+{ stdenv, fetchurl, lib, qtbase, qtscript, qtwebengine, qtwebkit, openssl_1_1, xkeyboard_config, wrapQtAppsHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "p4v";
--  version = "2017.3.1601999";
-+  version = "2020.1.1946989";
- 
-   src = fetchurl {
--    url = "https://cdist2.perforce.com/perforce/r17.3/bin.linux26x86_64/p4v.tgz";
--    sha256 = "9ded42683141e1808535ec3e87d3149f890315c192d6e97212794fd54862b9a4";
-+    url = "https://www.perforce.com/downloads/perforce/r20.1/bin.linux26x86_64/p4v.tgz";
-+    sha256 = "67aa4949fb29b04b537f32b3f8fc18a24ef3ce12f81a38ffea46210a89553a89";
-   };
- 
-   dontBuild = true;
-@@ -15,21 +15,20 @@ stdenv.mkDerivation rec {
-   ldLibraryPath = lib.makeLibraryPath [
-       stdenv.cc.cc.lib
-       qtbase
--      qtmultimedia
-       qtscript
--      qtsensors
-+      qtwebengine
-       qtwebkit
--      openssl_1_0_2
-+      openssl_1_1
-   ];
- 
-   dontWrapQtApps = true;
-   installPhase = ''
-     mkdir $out
-     cp -r bin $out
--    mkdir -p $out/lib/p4v
--    cp -r lib/p4v/P4VResources $out/lib/p4v
-+    mkdir -p $out/lib
-+    cp -r lib/P4VResources $out/lib
- 
--    for f in $out/bin/*.bin ; do
-+    for f in $out/bin/{*.bin,helixmfa,QtWebEngineProcess} ; do
-       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $f
- 
-       wrapQtApp $f \
+https://github.com/lxqt/lxqt/releases/tag/0.15.0
+
+- lxqt: format nix expressions with nixpkgs-fmt
+- lxqt: add update script tailored to LXQt packages
+- lxqt: add updater script to individual packages
+- lxqt: remove old update script
+- lxqt.compton-conf: 0.14.1 -> 0.15.0
+- lxqt.libfm-qt: 2019-09-22 -> 0.15.0
+- lxqt.liblxqt: 0.14.1 -> 0.15.0
+- lxqt.libqtxdg: 3.4.0 -> 3.5.0
+- lxqt.libsysstat: 0.4.2 -> 0.4.3
+- lxqt.lximage-qt: 0.14.1 -> 0.15.0
+- lxqt.lxqt-about: 0.14.1 -> 0.15.0
+- lxqt.lxqt-admin: 0.14.1 -> 0.15.0
+- lxqt.lxqt-archiver: 2019-09-25 -> 0.1.1
+- lxqt.lxqt-build-tools: 0.6.0 -> 0.7.0
+- lxqt.lxqt-config: 0.14.1 -> 0.15.0
+- lxqt.lxqt-globalkeys: 0.14.3 -> 0.15.0
+- lxqt.lxqt-notificationd: 0.14.1 -> 0.15.0
+- lxqt.lxqt-openssh-askpass: 0.14.1 -> 0.15.0
+- lxqt.lxqt-panel: 0.14.1 -> 0.15.0
+- lxqt.lxqt-policykit: 0.14.1 -> 0.15.0
+- lxqt.lxqt-powermanagement: 0.14.1 -> 0.15.0
+- lxqt.lxqt-qtplugin: 0.14.0 -> 0.15.0
+- lxqt.lxqt-runner: 0.14.1 -> 0.15.0
+- lxqt.lxqt-session: 0.14.1 -> 0.15.0
+- lxqt.lxqt-sudo: 0.14.1 -> 0.15.0
+- lxqt.lxqt-themes: 0.14.0 -> 0.15.0
+- lxqt.obconf-qt: 0.14.1 -> 0.15.0
+- lxqt.pavucontrol-qt: 0.14.1 -> 0.15.0
+- lxqt.pcmanfm-qt: 0.14.1 -> 0.15.0
+- lxqt.qlipper: 5.1.1 -> 5.1.2
+- lxqt.qps: 2.0.0 -> 2.1.0
+- lxqt.qterminal: 0.14.1 -> 0.15.0
+- lxqt.qtermwidget: 0.14.1 -> 0.15.0
+- lxqt.screengrab: 2.0.0 -> 2.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86079
+base-commit: f2cef2aea95734c76b67f86e32b83a26cb5337ad
