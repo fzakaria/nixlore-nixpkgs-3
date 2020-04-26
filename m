@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zramSwap.enable doesn't work with nixos-rebuild build-vm
-Date: Sun, 26 Apr 2020 14:13:23 +0000
-Message-ID: <86061.c619557296@nixpkgs.nixlore.dev>
-In-Reply-To: <86061@nixpkgs.nixlore.dev>
-References: <86061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: fix parallel building
+Date: Sun, 26 Apr 2020 15:16:54 +0000
+Message-ID: <86062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86061#issuecomment-619557296
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86062
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The build process of ghostscript has missing dependencies, causing
+failures in parallel builds (see hydra build
+https://hydra.nixos.org/build/117095669/, reported as ghostscript bug
+https://bugs.ghostscript.com/show_bug.cgi?id=702364 here)
 
-https://discourse.nixos.org/t/zramswap-enable-true-does-nothing/6734/5
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86062
+base-commit: b0aa80e427cf155f79516c63aad2b941fceec456
