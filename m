@@ -1,17 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msmtp: 1.8.7 -> 1.8.8
-Date: Sat, 25 Apr 2020 21:29:09 +0000
-Message-ID: <85485.c619443162@nixpkgs.nixlore.dev>
-In-Reply-To: <85485@nixpkgs.nixlore.dev>
-References: <85485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit_2_0, luajit_2_1: bump to 2020-03-20, GC64 mode switch
+Date: Sun, 26 Apr 2020 06:35:36 +0000
+Message-ID: <85483.rc415231755@nixpkgs.nixlore.dev>
+In-Reply-To: <85483.patch.b67cbe5a2d5b@nixpkgs.nixlore.dev>
+References: <85483@nixpkgs.nixlore.dev> <85483.patch.b67cbe5a2d5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85485#issuecomment-619443162
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85483#discussion_r415231755
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee btw is there a specific reason you merge PRs manually? That's a bit confusing as GitHub shows them as closed instead of merged.
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -10,6 +11,7 @@
+>  , enableFFI ? true
+>  , enableJIT ? true
+>  , enableJITDebugModule ? enableJIT
+> +, enableGC64 ? false
 
-If you just want to avoid the extra merge commit you can use "Squash and merge" (assuming only one commit) or "Rebase and merge" (though I didn't try that one yet). Alternatively it should work if you **first** update your branch and then push to `NixOS:master`.
+```suggestion
+, enableGC64 ? stdenv.hostPlatform.isAarch64
+```
+If I read [upstream docs](https://github.com/LuaJIT/LuaJIT/commit/bd00094c3b50#diff-f49570660ffcc1927a88797c0f9778cdL212) right, we would otherwise be "downgrading" the default on aarch64.  (we can most likely just disregard mips here)
