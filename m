@@ -1,20 +1,33 @@
-From: "samhug" <samhug@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.coc-rust-analyzer: init at 2020-04-24
-Date: Sun, 26 Apr 2020 18:57:51 +0000
-Message-ID: <86044.c619605688@nixpkgs.nixlore.dev>
-In-Reply-To: <86044@nixpkgs.nixlore.dev>
-References: <86044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
+Date: Sun, 26 Apr 2020 18:58:04 +0000
+Message-ID: <85955.rc415376570@nixpkgs.nixlore.dev>
+In-Reply-To: <85955.patch.85ce8025883e@nixpkgs.nixlore.dev>
+References: <85955@nixpkgs.nixlore.dev> <85955.patch.85ce8025883e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86044#issuecomment-619605688
-X-GitHub-Login: samhug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415376570
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Thanks for taking a look at this. Sorry, I should've caught that failure earlier.
+> diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    wrapGAppsHook
+> +    intltool
+> +    python3Packages.distutils_extra
+> +    gobject-introspection
+> +  ];
+> +
+> +  buildInputs = [
 
-I'm not very familiar with nodePackages so I'm not sure how to resolve that failure.
-I've dropped the commit containing my initial run of `node-packages/generate.sh` which bumped all the versions and instead only included the commit with the subsequent run that added `nodePackages.coc-rust-analyzer`.
+This crashes on a non mate system with
+```
 
-This reduces the scope of the PR and nixpkgs-review passes now. I'm not sure what the policy or best-practice is regarding nodePackages additions and version bumps though.
+(mate-tweak:27457): GLib-GIO-ERROR **: 14:56:12.502: Settings schema 'org.mate.session.required-components' is not installed
+```
+
+we need to put `mate-session` in `buildInputs` to provide the schema
