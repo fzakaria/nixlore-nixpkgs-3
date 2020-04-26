@@ -1,27 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-tweak: init at 20.10.0
-Date: Sun, 26 Apr 2020 18:44:02 +0000
-Message-ID: <85955.rc415373807@nixpkgs.nixlore.dev>
-In-Reply-To: <85955.rc415369510@nixpkgs.nixlore.dev>
-References: <85955@nixpkgs.nixlore.dev> <85955.rc415369510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
+Date: Sun, 26 Apr 2020 18:45:31 +0000
+Message-ID: <85950.c619603984@nixpkgs.nixlore.dev>
+In-Reply-To: <85950@nixpkgs.nixlore.dev>
+References: <85950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85955#discussion_r415373807
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-619603984
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +      {} +
-> +  '';
-> +
-> +  postInstall = ''
-> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/lib/* $out/lib
-> +    mv -v $out/${python3Packages.python.sitePackages}/nix/store/*/share/* $out/share
-> +    rm -r $out/${python3Packages.python.sitePackages}/nix
-> +  '';
+Some discussion points:
 
-I meant it must not be an absolute path. The `{prefix}/` part must be stripped to avoid the setuptools bug.
+1. Not sure how to commit this while acknowledging your changes. Is mentioning you in the commit ok or how is this typically done? If I squash I'm the only author, afaik.
+2. Should the clang_9 and llvm_9 variables be defined in the `top-level/all-packages.nix` file or is it ok as-is? The advantage of doing it in the top-level could be that someone can override them once clang-10 and llvm-10 are out of RC phase, I think. At least, that's what I think the top-level file does.
