@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: updates and cleanups
-Date: Sun, 26 Apr 2020 22:53:42 +0000
-Message-ID: <86053.rc415420330@nixpkgs.nixlore.dev>
-In-Reply-To: <86053.rc415419291@nixpkgs.nixlore.dev>
-References: <86053@nixpkgs.nixlore.dev> <86053.rc415419291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: 4.1.2 -> 4.3.0
+Date: Sun, 26 Apr 2020 22:59:39 +0000
+Message-ID: <85879.c619638160@nixpkgs.nixlore.dev>
+In-Reply-To: <85879@nixpkgs.nixlore.dev>
+References: <85879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86053#discussion_r415420330
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85879#issuecomment-619638160
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "vpsfreecz";
-> +    repo = "terraform-provider-vpsadmin";
-> +    rev = "v${version}";
-> +    hash = "sha256-+6jRjcManQdoKh7ewOJI1UaulY5OSbkIUHmtrBI33u4=";
-> +  };
-> +
-> +  modSha256 = "sha256-gz+t50uHFj4BQnJg6kOJI/joJVE+usLpVzTqziek2wY=";
-
-Even if they do, `buildGoModule` does not support invocations without `modSha256` at the moment.
+Can you do a nix-review to see if this introduced any breakages in reverse dependencies?
