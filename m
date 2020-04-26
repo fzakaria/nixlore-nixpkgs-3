@@ -1,47 +1,36 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] vault: use installShellFiles
-Date: Sun, 26 Apr 2020 04:16:19 +0000
-Message-ID: <86035.patch.8193ac091a54@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] kompose: update completion
+Date: Sun, 26 Apr 2020 04:16:20 +0000
+Message-ID: <86035.patch.fb5cf24d7b21@nixpkgs.nixlore.dev>
 In-Reply-To: <86035@nixpkgs.nixlore.dev>
 References: <86035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86035/commits/8193ac091a54b55b3ada8f16085a67cf53e3c8e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86035/commits/fb5cf24d7b2154b75911137d27d8715e2f93cd0b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/kompose/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 54be477cfe2c..ae46bbae40ad 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, buildGoPackage }:
-+{ stdenv, fetchFromGitHub, buildGoPackage, installShellFiles }:
+diff --git a/pkgs/applications/networking/cluster/kompose/default.nix b/pkgs/applications/networking/cluster/kompose/default.nix
+index 09a69f4b80e2..2467ed93b32c 100644
+--- a/pkgs/applications/networking/cluster/kompose/default.nix
++++ b/pkgs/applications/networking/cluster/kompose/default.nix
+@@ -15,9 +15,10 @@ buildGoPackage rec {
  
- buildGoPackage rec {
-   pname = "vault";
-@@ -15,14 +15,16 @@ buildGoPackage rec {
- 
-   subPackages = [ "." ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   buildFlagsArray = [
-     "-tags='vault'"
-     "-ldflags=\"-X github.com/hashicorp/vault/sdk/version.GitCommit='v${version}'\""
-   ];
- 
+   nativeBuildInputs = [ installShellFiles ];
    postInstall = ''
--    mkdir -p $bin/share/bash-completion/completions
--    echo "complete -C $bin/bin/vault vault" > $bin/share/bash-completion/completions/vault
-+    echo "complete -C $bin/bin/vault vault" > vault.bash
-+    installShellCompletion vault.bash
+-    $bin/bin/kompose completion bash > kompose.bash
+-    $bin/bin/kompose completion zsh > kompose.zsh
+-    installShellCompletion kompose.{bash,zsh}
++    for shell in bash zsh; do
++      $bin/bin/kompose completion $shell > kompose.$shell
++      installShellCompletion kompose.$shell
++    done
    '';
  
-   meta = with stdenv.lib; {
+   meta = with lib; {
