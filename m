@@ -1,30 +1,36 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] haskell-tasty-rerun: jailbreak for ghc-8.10.x to fix the build
-Date: Mon, 27 Apr 2020 09:47:46 +0000
-Message-ID: <86116.patch.60f6da9ae1e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] darcs: patches integrated upstream (in 2.14.3)
+Date: Mon, 27 Apr 2020 09:47:47 +0000
+Message-ID: <86116.patch.402b437c4ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <86116@nixpkgs.nixlore.dev>
 References: <86116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86116/commits/60f6da9ae1e20ef22961fab2f5c8f5578d62ebb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86116/commits/402b437c4ad106e6e9c32d93ebe7fef79ecface7
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See http://bugs.darcs.net/issue2642.
 ---
- pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-index 34f1ee81ca23..e58ebf2a5287 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-8.10.x.nix
-@@ -62,6 +62,7 @@ self: super: {
-   system-fileio = doJailbreak super.system-fileio;
-   tar = doJailbreak super.tar;
-   tasty-expected-failure = doJailbreak super.tasty-expected-failure;
-+  tasty-rerun = doJailbreak super.tasty-rerun;  # https://github.com/ocharles/tasty-rerun/issues/18
-   unliftio-core = doJailbreak super.unliftio-core;
-   vector = doJailbreak super.vector;
-   zlib = doJailbreak super.zlib;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6bbff47b6458..4f2e5c2327ea 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -45,12 +45,6 @@ self: super: {
+   # Needs older QuickCheck version
+   attoparsec-varword = dontCheck super.attoparsec-varword;
+ 
+-  # http://bugs.darcs.net/issue2642
+-  darcs = doJailbreak (appendPatches super.darcs [
+-    ./patches/darcs-setup.patch
+-    ./patches/darcs-2.14.2-Compile-against-GHC-8.8.patch
+-  ]);
+-
+   # Tests are failing
+   # https://github.com/bos/statistics/issues/123
+   statistics = dontCheck super.statistics;
