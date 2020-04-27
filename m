@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.async_shell: remove at 109.28.03
-Date: Mon, 27 Apr 2020 16:00:55 +0000
-Message-ID: <85987.merged.1588003255@nixpkgs.nixlore.dev>
-In-Reply-To: <85987@nixpkgs.nixlore.dev>
-References: <85987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
+Date: Mon, 27 Apr 2020 16:53:10 +0000
+Message-ID: <85953.rc415981619@nixpkgs.nixlore.dev>
+In-Reply-To: <85953.rc414829838@nixpkgs.nixlore.dev>
+References: <85953@nixpkgs.nixlore.dev> <85953.rc414829838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85987
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#discussion_r415981619
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32e4d072a0d8d378d9c3a18a94541c1d320bad61.
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -17,21 +17,14 @@ with lib;
+> [...]
+> -         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
+> -         # To be removed in coreutils-8.32.
+> -         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
+> -         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
+> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
+> -         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
+> -         ++ [ ./coreutils-8.31-android-cross.patch ];
+> +  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
+
+Done! Nice catch @veprbl.
