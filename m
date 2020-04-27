@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] p4v: 2017.3.1601999 -> 2020.1.1946989
-Date: Sun, 26 Apr 2020 23:07:50 +0000
-Message-ID: <86078.c619639130@nixpkgs.nixlore.dev>
-In-Reply-To: <86078@nixpkgs.nixlore.dev>
-References: <86078@nixpkgs.nixlore.dev>
+Subject: Re: Cannot list man pages with apropos
+Date: Mon, 27 Apr 2020 00:23:16 +0000
+Message-ID: <86065.c619648832@nixpkgs.nixlore.dev>
+In-Reply-To: <86065@nixpkgs.nixlore.dev>
+References: <86065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078#issuecomment-619639130
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86065#issuecomment-619648832
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possible solution: https://stackoverflow.com/questions/20721907/ld-to-library-without-version-information-in-linux
+https://github.com/NixOS/nixpkgs/pull/76841
+Though I personally use https://github.com/eadwu/flakes/blob/custom/modules/apropos.nix which addresses some of the comments pointed in the PR, though not sure how effective they are at it.
