@@ -1,32 +1,74 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hpcg: init at 3.1
-Date: Mon, 27 Apr 2020 14:44:47 +0000
-Message-ID: <86132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hpcg: init at 3.1
+Date: Mon, 27 Apr 2020 14:44:48 +0000
+Message-ID: <86132.patch.9d5375f7c945@nixpkgs.nixlore.dev>
+In-Reply-To: <86132@nixpkgs.nixlore.dev>
+References: <86132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86132/commits/9d5375f7c9454240a016e3980c97f83c3bad79aa
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-HPCG is a benchmarking suite that aims at complementing linpack  (HPL).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86132
-base-commit: 3b1e189f409be80461427ad26031666a9e307a3c
+ pkgs/tools/misc/hpcg/default.nix | 35 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/tools/misc/hpcg/default.nix
+
+diff --git a/pkgs/tools/misc/hpcg/default.nix b/pkgs/tools/misc/hpcg/default.nix
+new file mode 100644
+index 000000000000..6274178c266a
+--- /dev/null
++++ b/pkgs/tools/misc/hpcg/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, openmpi } :
++
++stdenv.mkDerivation rec {
++  pname = "hpcg";
++  version = "3.1";
++
++  src = fetchurl {
++    url = "http://www.hpcg-benchmark.org/downloads/${pname}-${version}.tar.gz";
++    sha256 = "197lw2nwmzsmfsbvgvi8z7kj69n374kgfzzp8pkmk7mp2vkk991k";
++  };
++
++  dontConfigure = true;
++
++  enableParallelBuilding = true;
++
++  buildInputs = [ openmpi ];
++
++  makeFlags = [ "arch=Linux_MPI" ];
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/hpcg
++
++    cp bin/xhpcg $out/bin
++    cp bin/hpcg.dat $out/share/hpcg
++  '';
++
++  meta = with stdenv.lib; {
++    description = "HPC conjugate gradient benchmark";
++    homepage = "https://www.hpcg-benchmark.org";
++    platforms = platforms.linux;
++    license = licenses.bsd3;
++    maintainers = [ maintainers.markuskowa ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a5ac3065d80..ed2f70948264 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19899,6 +19899,8 @@ in
+ 
+   howl = callPackage ../applications/editors/howl { };
+ 
++  hpcg = callPackage ../tools/misc/hpcg/default.nix { };
++
+   hpl = callPackage ../tools/misc/hpl { mpi = openmpi; };
+ 
+   hpmyroom = libsForQt5.callPackage ../applications/networking/hpmyroom { };
