@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: add initial support for arm64
-Date: Mon, 27 Apr 2020 00:06:51 +0000
-Message-ID: <86037.c619646473@nixpkgs.nixlore.dev>
-In-Reply-To: <86037@nixpkgs.nixlore.dev>
-References: <86037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/docker-containers: Rename to virtualisation.oci-containers.containers
+Date: Mon, 27 Apr 2020 00:09:14 +0000
+Message-ID: <85933.c619646837@nixpkgs.nixlore.dev>
+In-Reply-To: <85933@nixpkgs.nixlore.dev>
+References: <85933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86037#issuecomment-619646473
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85933#issuecomment-619646837
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cole-h, the time you have taken to look at this is appreciated!
+@GrahamcOfBorg test oci-containers
