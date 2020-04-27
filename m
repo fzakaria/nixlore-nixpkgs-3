@@ -1,27 +1,49 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: remove old versions
-Date: Mon, 27 Apr 2020 10:54:24 +0000
-Message-ID: <86112.rc415712317@nixpkgs.nixlore.dev>
-In-Reply-To: <86112.patch.4cc520ba0fcb@nixpkgs.nixlore.dev>
-References: <86112@nixpkgs.nixlore.dev> <86112.patch.4cc520ba0fcb@nixpkgs.nixlore.dev>
+Subject: nixos-option: --help fails to open the existing man page
+Date: Mon, 27 Apr 2020 10:54:37 +0000
+Message-ID: <86120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86112#discussion_r415712317
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86120
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-> @@ -51,28 +51,8 @@ in rec {
-> [...]
-> -  };
-> -
->    kops_1_16 = mkKops {
-> -    version = "1.16.0";
-> -    sha256 = "1b2lzf6b29rs5imbpqp8gnp3b511lk7jrm2f62y32gmx0gyjws6a";
-> +    version = "1.16.1";
-> +    sha256 = "08vy57ln0qar961sf9vbrh29f04qj5siqsfim1kqwvj5xrvwa39i";
->    };
+**To Reproduce**
+Steps to reproduce the behavior:
+1. on nixos-unstable,
+2. run `nixos-option --help` and see error: `No manual entry for nixos-option`
+3. run `man nixos-option` and see the nixos-option(8) manual page
 
-We can afford to keep 2 versions I think. It makes updating scenarios a bit easier.
+**Expected behavior**
+`nixos-option --help` to yield the same result as `man nixos-option`
+
+**Notify maintainers**
+@chkno
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.6.0-rc5, NixOS, 20.09.git.733e9f90842 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(root): `""`
+ - channels(evils): `"nixos-20.09pre222244.22a3bf9fb9e, nixos-stable-19.09.2437.c4799f080ba, nixos-unstable-small-20.09pre222828.0dfdfc263d1, nixpkgs-20.09pre221814.10100a97c89"`
+ - nixpkgs: `/home/evils/.nix-defexpr/channels/nixpkgs`
+```
+that's nixos-unstable plus some patches
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+this seems slightly too integrated for me to find the attribute or module
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86120
