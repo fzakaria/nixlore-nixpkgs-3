@@ -1,31 +1,17 @@
-From: "Christoph Bauer" <mail@christoph-bauer.net>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hasql-th isn't broken
-Date: Mon, 27 Apr 2020 18:28:56 +0000
-Message-ID: <86140.patch.fc984051f5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <86140@nixpkgs.nixlore.dev>
-References: <86140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] LLVM: mark as big-parallel
+Date: Mon, 27 Apr 2020 18:29:05 +0000
+Message-ID: <86063.c620156069@nixpkgs.nixlore.dev>
+In-Reply-To: <86063@nixpkgs.nixlore.dev>
+References: <86063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86140/commits/fc984051f5f4fb6403e12007bb39e0c65e6c919a
-X-GitHub-Login: chrbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86063#issuecomment-620156069
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because headed-megaparsec was repaired
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+@FRidh on #nixos-aarch64, @grahamc said:
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f17069e8d703..1f090fd7b45d 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5631,7 +5631,6 @@ broken-packages:
-   - hasql-postgres
-   - hasql-postgres-options
-   - hasql-simple
--  - hasql-th
-   - hastache
-   - hastache-aeson
-   - haste
+> gchristensen: big-parallel jobs get 32 cores, and 2 jobs per machine, regular builds get 2 cores and 16 jobs per machine
