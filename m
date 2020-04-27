@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python: Fix creating RPMs from Python packages
-Date: Mon, 27 Apr 2020 17:43:31 +0000
-Message-ID: <85268.merged.1588009411@nixpkgs.nixlore.dev>
-In-Reply-To: <85268@nixpkgs.nixlore.dev>
-References: <85268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.grpcio: use system openssl, zlib, and c-ares
+Date: Mon, 27 Apr 2020 19:46:04 +0000
+Message-ID: <85246.merged.1588016764@nixpkgs.nixlore.dev>
+In-Reply-To: <85246@nixpkgs.nixlore.dev>
+References: <85246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85268
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85246
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-unstable as .
+Merged into master as 712026ead1fd2654a231f288260c81dea0ca80c4.
