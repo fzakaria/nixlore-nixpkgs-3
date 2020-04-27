@@ -1,31 +1,67 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] Staging next
-Date: Mon, 27 Apr 2020 17:34:45 +0000
-Message-ID: <86139@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] hicolor-icon-theme: add hook to symlink inherited icon themes
+Date: Mon, 27 Apr 2020 17:34:46 +0000
+Message-ID: <86139.patch.bbeb6ac387ad@nixpkgs.nixlore.dev>
+In-Reply-To: <86139@nixpkgs.nixlore.dev>
+References: <86139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86139/commits/bbeb6ac387ad5aa933310a7572d8de4462bc356a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86139
-base-commit: 32e4d072a0d8d378d9c3a18a94541c1d320bad61
+ .../icons/hicolor-icon-theme/setup-hook.sh    | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+
+diff --git a/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh b/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
+index f07bab4b269f..9a6b5f405cab 100644
+--- a/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
++++ b/pkgs/data/icons/hicolor-icon-theme/setup-hook.sh
+@@ -11,3 +11,44 @@ hicolorIconThemeHook() {
+ 
+ # I think this is meant to be a runtime dep
+ addEnvHooks "${hostOffset:?}" hicolorIconThemeHook
++
++
++# Make symbolic links of parent icon themes that are inherited in the
++# icon themes installed by the package.
++symlinkParentIconThemes() {
++    if [ -e $out/share/icons ]; then
++        echo Symlinking parent icon themes...
++        local theme
++        local theme_name
++        local inheritance
++        local parent
++        local parent_theme
++        local dir
++        local parent_path
++        for theme in $out/share/icons/*/index.theme; do
++            theme_name="${theme%/*}"
++            theme_name="${theme_name##*/}"
++            echo "  theme: $theme_name"
++            inheritance=$(sed -rne 's,^Inherits=(.*)$,\1,p' $theme)
++            IFS=',' read -ra parent_themes <<< "$inheritance"
++            for parent_theme in "${parent_themes[@]}"; do
++                parent_path=""
++                if [ -e "$out/share/icons/$parent_theme" ]; then
++                    parent_path="$(realpath $out/share/icons/$parent_theme)"
++                else
++                    IFS=':' read -ra dirs <<< $XDG_ICON_DIRS
++                    for parent_dir in  "${dirs[@]}"; do
++                        if [ -e "$parent_dir/icons/$parent_theme/index.theme" ]; then
++                            parent_path=$(realpath "$parent_dir/icons/$parent_theme")
++                            ln -s "$parent_path" "$out/share/icons/"
++                            break
++                        fi
++                    done
++                fi
++                echo "    parent: $parent_theme	-> $parent_path"
++            done
++        done
++    fi
++}
++
++preFixupHooks+=(symlinkParentIconThemes)
