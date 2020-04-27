@@ -1,34 +1,26 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2_proxy: Backport security fix (CVE-2017-1000070)
-Date: Mon, 27 Apr 2020 08:20:40 +0000
-Message-ID: <86108.c619815682@nixpkgs.nixlore.dev>
-In-Reply-To: <86108@nixpkgs.nixlore.dev>
-References: <86108@nixpkgs.nixlore.dev>
+Subject: services.xserver.useXFS is very confusing
+Date: Mon, 27 Apr 2020 08:27:54 +0000
+Message-ID: <86109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86108#issuecomment-619815682
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86109
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps mention the CVE in the patch filename?
-https://www.cvedetails.com/cve/CVE-2017-1000070/
+**Describe the bug**
 
-On Mon, Apr 27, 2020, 10:17 Nikola Knežević <notifications@github.com>
-wrote:
+The `useXFS` option defined in `nixos/modules/services/x11/xserver.nix` (originally introduced in b3fa4f1e4e1f168dc1fa84a98c47c22892881b0d) is very confusing.
 
-> This PR is the result of the discussion in #79840
-> <https://github.com/NixOS/nixpkgs/pull/79840>
->
-> @flokli <https://github.com/flokli> @arianvp <https://github.com/arianvp>
-> please take a look
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/86108#issuecomment-619813988>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAEZNI6VK3LFWF25OKBFWLDROU5QVANCNFSM4MRWKI6A>
-> .
->
+At first sight it seems to be a boolean option controlling use of something (the X Font Server, I guess?).
+But actually its value is used as the X11 `FontPath` when set so something different from the default value (which is `false`).
+
+`FontPath` in itself is a slightly confusing thing, because it can be composed both of actual paths as well as `catalogue directories` and font server specifications (such as the one used in the example). 
+`man xorg.conf` describes this is more detail.
+
+Maybe the setting should be renamed to `fontPath` with default `null` (meaning no `FontPath` set)?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86109
