@@ -1,19 +1,25 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.async_find: remove at 111.28.00
-Date: Mon, 27 Apr 2020 22:44:01 +0000
-Message-ID: <86133.r401379014@nixpkgs.nixlore.dev>
-In-Reply-To: <86133@nixpkgs.nixlore.dev>
-References: <86133@nixpkgs.nixlore.dev>
+Subject: calibre: No module named unrardll
+Date: Mon, 27 Apr 2020 23:01:16 +0000
+Message-ID: <86152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86133#pullrequestreview-401379014
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86152
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm unable to view cbr files (for example), I get the following Python error:
+```
+ImportError: No module named unrardll
+```
 
-LGTM, `async_find` builds fine.
+I installed the package with the flag `unrarSupport = true`, I'm using Nixos 20.03 on nixpkgs-unstable. 
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@domenkozar @pSub @AndersonTorres 
+
+Maybe I didn't install the package correctly, I'm using a custom overlay where I overrided the `super.calibre`, it seems legit to me.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86152
