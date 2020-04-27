@@ -1,23 +1,21 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "xel" <xel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] p4v: 2017.3.1601999 -> 2020.1.1946989
-Date: Mon, 27 Apr 2020 10:19:51 +0000
-Message-ID: <86078.c619884236@nixpkgs.nixlore.dev>
-In-Reply-To: <86078@nixpkgs.nixlore.dev>
-References: <86078@nixpkgs.nixlore.dev>
+Subject: Re: 20.03 Installer: Manual opens in Editor
+Date: Mon, 27 Apr 2020 10:21:41 +0000
+Message-ID: <86095.c619885162@nixpkgs.nixlore.dev>
+In-Reply-To: <86095@nixpkgs.nixlore.dev>
+References: <86095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078#issuecomment-619884236
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86095#issuecomment-619885162
+X-GitHub-Login: xel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it is properly exported:
-```
-$ nm -D /nix/store/n587ax9k9rc5cxm66aiibsss60pqk6b4-gcc-9.3.0-lib/lib/libstdc++.so.6 | grep _ZNSt20bad_array_new_lengthD1Ev
-00000000000ac730 T _ZNSt20bad_array_new_lengthD1Ev
-```
+I just came here to report the same. Can reproduce
 
-The store path is what is written in the `p4merge.bin` wrapper as `LD_LIBRARY_PATH`, so this should be the correct library.
 
-But it looks like the Qt libraries are expecting something with `version Qt_5` in the symbol and I don't know what this means or how to change the Qt libraries to not require this.
+![screenshotgit](https://user-images.githubusercontent.com/886449/80362829-d4704c00-8872-11ea-879f-55233c1c03fe.png)
+
+Tried the graphical installer to test an unrelated issue i was having. 
+Attempting to open the manual in firefox downloads a "nixos-manual.desktop" file and attempts to save to desktop
