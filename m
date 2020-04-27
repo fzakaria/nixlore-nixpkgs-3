@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
-Date: Mon, 27 Apr 2020 08:21:50 +0000
-Message-ID: <85451.c619816286@nixpkgs.nixlore.dev>
-In-Reply-To: <85451@nixpkgs.nixlore.dev>
-References: <85451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luajit_2_0, luajit_2_1: bump to 2020-03-20, GC64 mode switch
+Date: Mon, 27 Apr 2020 08:40:26 +0000
+Message-ID: <85483.rc415622918@nixpkgs.nixlore.dev>
+In-Reply-To: <85483.rc415231755@nixpkgs.nixlore.dev>
+References: <85483@nixpkgs.nixlore.dev> <85483.rc415231755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-619816286
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85483#discussion_r415622918
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything still blocking this PR ? :)
+> diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+> @@ -10,6 +11,7 @@
+>  , enableFFI ? true
+>  , enableJIT ? true
+>  , enableJITDebugModule ? enableJIT
+> +, enableGC64 ? false
+
+I didn't investigate much.  It successfully builds even with `false` :shrug:
