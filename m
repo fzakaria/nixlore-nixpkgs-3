@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: try to simplify call-for-review
-Date: Mon, 27 Apr 2020 21:07:59 +0000
-Message-ID: <86110.rc416149759@nixpkgs.nixlore.dev>
-In-Reply-To: <86110.rc415974790@nixpkgs.nixlore.dev>
-References: <86110@nixpkgs.nixlore.dev> <86110.rc415974790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish: 3.1.0 -> 3.1.1
+Date: Mon, 27 Apr 2020 21:08:53 +0000
+Message-ID: <86136.c620235892@nixpkgs.nixlore.dev>
+In-Reply-To: <86136@nixpkgs.nixlore.dev>
+References: <86136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86110#discussion_r416149759
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86136#issuecomment-620235892
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -1,4 +1,13 @@
-> [...]
-> +<!--
-> +To help with the large amounts of pull requests, we would appreciate your
-> +reviews of other pull requests, especially simple package updates. Just leave a
-> +comment describing what you have tested in the relevant package/service.
-> +Reviewing helps to reduce the average time-to-merge for everyone. Thanks a lot
-> +if you do!
-> +List of open PRs: https://github.com/NixOS/nixpkgs/pulls
-> +Contributions documentation: https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download/1/nixpkgs/manual.html#chap-reviewing-contributions
+Build fails on macOS due to https://github.com/fish-shell/fish-shell/commit/d0a67e372c492ffc7c50efa838a19f59077e1de0:
 
-I took @FRidh suggestion.
+```
+  Scanning dependencies of target fish_indent
+  [ 95%] Building CXX object CMakeFiles/fish_indent.dir/src/fish_indent.cpp.o
+  [ 96%] Building CXX object CMakeFiles/fish_indent.dir/src/print_help.cpp.o
+  [ 96%] Linking CXX executable fish_indent
+  /nix/store/i9jh1yxfinl0pa5y2c9h2z5i0sdhaf7q-bash-4.4-p23/bin/bash: codesign: command not found
+  make[2]: *** [CMakeFiles/fish_indent.dir/build.make:121: fish_indent] Error 127
+  make[2]: *** Deleting file 'fish_indent'
+  make[1]: *** [CMakeFiles/Makefile2:662: CMakeFiles/fish_indent.dir/all] Error 2
+  make: *** [Makefile:147: all] Error 2
+```
+
+Since we presumably don't want to break the sandbox just for codesigning (can you even Ad-Hoc codesign without a developer account?) we're going to have to disable it. I'll file an upstream issue about having an official way to turn it off, but until then I guess we can just patch `CMakeLists.txt`.
