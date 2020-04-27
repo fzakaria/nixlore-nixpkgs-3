@@ -1,27 +1,15 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luajit_2_0, luajit_2_1: bump to 2020-03-20, GC64 mode switch
-Date: Mon, 27 Apr 2020 07:36:07 +0000
-Message-ID: <85483.rc415579829@nixpkgs.nixlore.dev>
-In-Reply-To: <85483.rc415232393@nixpkgs.nixlore.dev>
-References: <85483@nixpkgs.nixlore.dev> <85483.rc415232393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
+Date: Mon, 27 Apr 2020 08:21:50 +0000
+Message-ID: <85451.c619816286@nixpkgs.nixlore.dev>
+In-Reply-To: <85451@nixpkgs.nixlore.dev>
+References: <85451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85483#discussion_r415579829
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-619816286
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-> @@ -1,7 +1,8 @@
-> [...]
->  callPackage ./default.nix {
->    inherit self;
-> -  version = "2.1.0-beta3";
-> +  version = "2.1.0-2020-03-20";
-> +  rev = "9143e86";
->    isStable = false;
-> -  sha256 = "1hyrhpkwjqsv54hnnx4cl8vk44h9d6c9w0fz1jfjz00w255y7lhs";
-> +  sha256 = "0j0071ziih51xvcs6ng5qcc0lv6xiscd619daq1qga84fm17jzli";
-
-me neither, will check
+Is there anything still blocking this PR ? :)
