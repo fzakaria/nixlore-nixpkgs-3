@@ -1,19 +1,49 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librespot: init a 0.1.1
-Date: Mon, 27 Apr 2020 15:21:04 +0000
-Message-ID: <86105.rc415905930@nixpkgs.nixlore.dev>
-In-Reply-To: <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
-References: <86105@nixpkgs.nixlore.dev> <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
+Subject: Re: Meson no longer able to pick up Boost
+Date: Mon, 27 Apr 2020 15:22:47 +0000
+Message-ID: <86131.c620054624@nixpkgs.nixlore.dev>
+In-Reply-To: <86131@nixpkgs.nixlore.dev>
+References: <86131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105#discussion_r415905930
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-620054624
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/librespot.nix b/nixos/modules/services/audio/librespot.nix
-> @@ -0,0 +1,205 @@
-> +{ config, pkgs, lib, ... }:
+Unfortunately, same error even with:
 
-Module must be added to [nixos/modules/module-list.nix](https://github.com/NixOS/nixpkgs/blob/43f383c46472f3284d8ebe9b61f779270ffd1f78/nixos/modules/module-list.nix) or else it won't be evaluated.
+```diff
+diff --git a/pkgs/applications/audio/pulseeffects/default.nix b/pkgs/applications/audio/pulseeffects/default.nix
+index 2972849a2d4..a93fb6c48fe 100644
+--- a/pkgs/applications/audio/pulseeffects/default.nix
++++ b/pkgs/applications/audio/pulseeffects/default.nix
+@@ -32,6 +32,7 @@
+ , rubberband
+ , mda_lv2
+ , lsp-plugins
++, python3Packages
+ }:
+ 
+ let
+@@ -56,7 +57,15 @@ in stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    meson
++    (meson.overrideAttrs (_: rec {
++      pname = "meson";
++      version = "0.54.1";
++      name = "${pname}-${version}";
++      src = python3Packages.fetchPypi {
++        inherit pname version;
++        hash = "sha256-L3b7RXJ2K+E+5HkpJhAJG0UJr1eIvM6zkf4iK80Cltw=";
++      };
++    }))
+     ninja
+     pkgconfig
+     libxml2
+```
+
+Not entirely sure this is enough to get the right version of meson used, though.
