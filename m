@@ -1,44 +1,33 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox-GuestAdditions don't match the host
-Date: Mon, 27 Apr 2020 02:39:34 +0000
-Message-ID: <86092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.vdf: 3.2 -> 3.3
+Date: Mon, 27 Apr 2020 02:40:52 +0000
+Message-ID: <86093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86092
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86093
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-"[for best results, it is recommended to keep the Guest Additions at the same version](https://www.virtualbox.org/manual/ch04.html#guestadd-intro)"
+###### Motivation for this change
+Update vdf to the latest release: https://github.com/ValvePython/vdf/releases/tag/v3.3
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. [see that we only ship the near-latest virtualbox version](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/virtualization/virtualbox/default.nix)
-2. [see that there are older maintained versions of virtualbox](https://www.virtualbox.org/wiki/Download_Old_Builds)
-2.1 [and get used](https://svnweb.freebsd.org/ports/head/emulators/virtualbox-ose/Makefile?view=markup)
+###### Things done
 
-**Expected behavior**
-either:
-* detect the host virtualbox version and install the appropriate version
-  * ship support for all maintained versions with the demo appliance?
-* offer `virtualisation.guest.variant` for manual selection
-* allow installation of the guest additions provided by the host via an `.iso` to the guest
-
-**Additional context**
-a friend tried nixos on freebsd's latest virtualbox (5.2) and ran into some compatibility issues with the 6.1.4 guest additions on 20.03
-
-**Notify maintainers**
-@svanderburg
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: linuxPackages.virtualboxGuestAdditions
-# a list of nixos modules affected by the problem
-module: virtualisation.guest
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+_`vdf` itself doesn't produce any binaries, but I tested `protontricks`, which is the only package that depends on `vdf`._
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86092
+GitHub: https://github.com/NixOS/nixpkgs/pull/86093
+base-commit: 92d9d07c61d06c044af0261ab1741340151e4d3b
