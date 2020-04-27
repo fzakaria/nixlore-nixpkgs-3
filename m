@@ -1,27 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
-Date: Mon, 27 Apr 2020 17:10:49 +0000
-Message-ID: <85953.rc415994421@nixpkgs.nixlore.dev>
-In-Reply-To: <85953.rc414829838@nixpkgs.nixlore.dev>
-References: <85953@nixpkgs.nixlore.dev> <85953.rc414829838@nixpkgs.nixlore.dev>
+Subject: Re: libva: iris_drv_video.so not found
+Date: Mon, 27 Apr 2020 17:35:21 +0000
+Message-ID: <85850.closed.1588008921@nixpkgs.nixlore.dev>
+In-Reply-To: <85850@nixpkgs.nixlore.dev>
+References: <85850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#discussion_r415994421
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85850
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -17,21 +17,14 @@ with lib;
-> [...]
-> -         # Fix failing test with musl. See https://lists.gnu.org/r/coreutils/2019-05/msg00031.html
-> -         # To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./avoid-false-positive-in-date-debug-test.patch
-> -         # Fix compilation in musl-cross environments. To be removed in coreutils-8.32.
-> -         ++ optional stdenv.hostPlatform.isMusl ./coreutils-8.31-musl-cross.patch
-> -         # Fix compilation in android-cross environments. To be removed in coreutils-8.32.
-> -         ++ [ ./coreutils-8.31-android-cross.patch ];
-> +  patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch;
-
-Done, removed the `musl` part too as that patch is now gone as well.
+Closed.
