@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "bqv" <bqv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Resilio sync configuration fix and NixOS test
-Date: Tue, 21 Apr 2020 15:26:30 +0000
-Message-ID: <62948.closed.1587482790@nixpkgs.nixlore.dev>
-In-Reply-To: <62948@nixpkgs.nixlore.dev>
-References: <62948@nixpkgs.nixlore.dev>
+Subject: Re: Package/Service: Pleroma
+Date: Mon, 27 Apr 2020 04:45:23 +0000
+Message-ID: <62820.c619714091@nixpkgs.nixlore.dev>
+In-Reply-To: <62820@nixpkgs.nixlore.dev>
+References: <62820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/62948
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/62820#issuecomment-619714091
+X-GitHub-Login: bqv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hasn't been blocked for a while now. I have a working derivation for pleroma-be, and pleroma-fe is just a node package so it'll work with enough frobnicating
