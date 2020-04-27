@@ -1,17 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nginx: change log and cache directories
-Date: Mon, 27 Apr 2020 12:16:35 +0000
-Message-ID: <85862.c619948672@nixpkgs.nixlore.dev>
-In-Reply-To: <85862@nixpkgs.nixlore.dev>
-References: <85862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] srcOnly: fix invocation and document
+Date: Mon, 27 Apr 2020 12:18:57 +0000
+Message-ID: <85750.r400895489@nixpkgs.nixlore.dev>
+In-Reply-To: <85750@nixpkgs.nixlore.dev>
+References: <85750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85862#issuecomment-619948672
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85750#pullrequestreview-400895489
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR definitely needs a changelog entry, and we need to think about how migration paths should look like.
+Approved.
 
-At least the `awstats` NixOS module, and the `service-runner` NixOS test seem to contain references to the `/var/spool/nginx`, which would need to be updated - possibly more.
+This looks good to me.
+
+Thanks for adding documentation!
+
+Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
