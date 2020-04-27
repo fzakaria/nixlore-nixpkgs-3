@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg fails to use yubikey
-Date: Mon, 27 Apr 2020 10:35:39 +0000
-Message-ID: <85127.c619892980@nixpkgs.nixlore.dev>
-In-Reply-To: <85127@nixpkgs.nixlore.dev>
-References: <85127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.angstrom: 0.12.1 -> 0.13.0
+Date: Mon, 27 Apr 2020 11:04:23 +0000
+Message-ID: <85208.c619909269@nixpkgs.nixlore.dev>
+In-Reply-To: <85208@nixpkgs.nixlore.dev>
+References: <85208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-619892980
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85208#issuecomment-619909269
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be fixed for me with 6673a4988e4a4ff25ca94a84d8e2acf92453dbf1. I'll verify later and close this.
+Angstrom 0.14.0 changed the type of `parse_string` and `parse_bigstring` which breaks pretty much every package using angstrom. I guess it's probably easy to patch them, but we could also wait for those problems to be fixed upstream.
