@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meson no longer able to pick up Boost
-Date: Mon, 27 Apr 2020 14:50:06 +0000
-Message-ID: <86131.c620035416@nixpkgs.nixlore.dev>
-In-Reply-To: <86131@nixpkgs.nixlore.dev>
-References: <86131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: Clean up build and infra
+Date: Mon, 27 Apr 2020 14:54:20 +0000
+Message-ID: <86080.rc415883149@nixpkgs.nixlore.dev>
+In-Reply-To: <86080.patch.8245230753d2@nixpkgs.nixlore.dev>
+References: <86080@nixpkgs.nixlore.dev> <86080.patch.8245230753d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-620035416
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86080#discussion_r415883149
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. Bisecting the build to see exactly what nixpkgs commit broke things; would try with a bumped meson afterwards but I guess that would need a stdenv rebootstrap?
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -252,6 +253,41 @@ in rec {
+>            ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+>            ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+>            ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
+> +
+> +          mesonFlags = if mesonFlags == null then null else let
+
+Maybe should also check if meson is in build inputs- you might not have any mesonFlags but still use meson
