@@ -1,15 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nioncode" <nioncode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-compat: 1.0.20200413 -> 1.0.20200426
-Date: Mon, 27 Apr 2020 11:11:17 +0000
-Message-ID: <86107.c619912486@nixpkgs.nixlore.dev>
-In-Reply-To: <86107@nixpkgs.nixlore.dev>
-References: <86107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] p4v: 2017.3.1601999 -> 2020.1.1946989
+Date: Mon, 27 Apr 2020 11:13:00 +0000
+Message-ID: <86078.c619913437@nixpkgs.nixlore.dev>
+In-Reply-To: <86078@nixpkgs.nixlore.dev>
+References: <86078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86107#issuecomment-619912486
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86078#issuecomment-619913437
+X-GitHub-Login: nioncode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also ported to stable as 9c44146647b7a84fb985eaeac21c9f3ad9e4e729.
+I think the p4v tools actually have this version stored in them, e.g.:
+```
+$ objdump -T ../bin/p4merge.bin | grep _ZNSt20bad_array_new_lengthD1Ev
+0000000000000000      DF *UND*	0000000000000000  Qt_5        _ZNSt20bad_array_new_lengthD1Ev
+```
+
+And their shipped copies of the Qt libraries seem to provide the symbol:
+```
+$ objdump -t libQt5Gui.so.5 | grep _ZNSt20bad_array_new_lengthD1Ev
+000000000049df60 g     F .text	0000000000000013              _ZNSt20bad_array_new_lengthD1Ev
+```
+
+However, the Qt libraries in my nix store don't provide the symbol:
+```
+$ objdump -t /nix/store/prn6sy8qlgppg3yzb16c7vng2fya1axq-qtbase-5.12.7/lib/libQt5Gui.so | grep _ZNSt20bad_array_new_lengthD1Ev
+```
+
+Can we somehow patch the p4v binaries to remove the `version Qt_5` requirement of the symbol so that it can be properly supplied by `libstdc++` instead of the Qt libraries that seem to not have it?
