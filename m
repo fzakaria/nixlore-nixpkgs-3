@@ -1,28 +1,35 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librespot: init a 0.1.1
-Date: Mon, 27 Apr 2020 10:35:40 +0000
-Message-ID: <86105.rc415700522@nixpkgs.nixlore.dev>
-In-Reply-To: <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
-References: <86105@nixpkgs.nixlore.dev> <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_zsh-powerlevel10k:_v1.5.0_=E2=86=92_v1.6.0?=
+Date: Mon, 27 Apr 2020 10:38:44 +0000
+Message-ID: <86119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105#discussion_r415700522
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86119
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/librespot.nix b/nixos/modules/services/audio/librespot.nix
-> @@ -0,0 +1,205 @@
-> [...]
-> +    environment.systemPackages = with pkgs; [ librespot ];
-> +
-> +    systemd.services.librespot = {
-> +      description = "librespot";
-> +      after    = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +      ExecStart = "${pkgs.librespot}/bin/librespot -n ${cfg.name} "
+###### Motivation
 
-This would create one long line in `systemd` unit.
-You could use [this approach](https://github.com/NixOS/nixpkgs/blob/c83cc9c364649560a7a0dafc610c09cf24e39408/nixos/modules/virtualisation/docker-containers.nix#L224) to create a more readable `systemd` units.
+Update to new upstream release.
+
+Updated gitstatus accordingly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86119
+base-commit: ce6dbccdfb0f111097b6d986f1e38dc26f78f319
