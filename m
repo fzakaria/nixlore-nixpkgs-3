@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Mon, 27 Apr 2020 15:25:17 +0000
-Message-ID: <81917.rc415909517@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 17:36:47 +0000
+Message-ID: <81917.rc416013431@nixpkgs.nixlore.dev>
 In-Reply-To: <81917.rc415771481@nixpkgs.nixlore.dev>
 References: <81917@nixpkgs.nixlore.dev> <81917.rc415771481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#discussion_r415909517
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#discussion_r416013431
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      libs =   lib.optional stdenv.isLinux udev
 > +      libs =   lib.optionals stdenv.isLinux [ udev libva ]
 
-This PR adds that support: https://github.com/NixOS/nixpkgs/pull/81917/files#diff-b39b9a678f9ecf5d0e1581832f7bf99dR26
+Oh, sorry. My bad, I didn't catch up with the third commit (also in the first change).
