@@ -1,27 +1,17 @@
-From: "mikesperber" <mikesperber@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Rudimentary documentation for Subversion-inside-Apache HTTP.
-Date: Mon, 27 Apr 2020 13:30:34 +0000
-Message-ID: <78168.rc415813969@nixpkgs.nixlore.dev>
-In-Reply-To: <78168.rc410880616@nixpkgs.nixlore.dev>
-References: <78168@nixpkgs.nixlore.dev> <78168.rc410880616@nixpkgs.nixlore.dev>
+Subject: Re: binutils 2.33.1
+Date: Mon, 27 Apr 2020 16:58:44 +0000
+Message-ID: <78197.c620109708@nixpkgs.nixlore.dev>
+In-Reply-To: <78197@nixpkgs.nixlore.dev>
+References: <78197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/78168#discussion_r415813969
-X-GitHub-Login: mikesperber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/78197#issuecomment-620109708
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/subversion.xml b/nixos/doc/manual/configuration/subversion.xml
-> @@ -0,0 +1,135 @@
-> [...]
-> +    # note that order is *super* important here
-> +    { name = "dav_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_dav_svn.so"; }
-> +    { name = "authz_svn"; path = "${pkgs.apacheHttpdPackages.subversion}/modules/mod_authz_svn.so"; }
-> +  ];
-> +  services.httpd.virtualHosts = [
-> +    { hostName = ...;
-> +      documentRoot = ...;
-> +      extraConfig = ''
+This was solved by https://github.com/NixOS/nixpkgs/pull/85951
 
-Thanks for the review - better?
+cc. @flokli @veprbl
