@@ -1,16 +1,27 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pycoin: init at 0.90.20200322
-Date: Mon, 27 Apr 2020 21:06:01 +0000
-Message-ID: <85994.c620234390@nixpkgs.nixlore.dev>
-In-Reply-To: <85994@nixpkgs.nixlore.dev>
-References: <85994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Mon, 27 Apr 2020 21:13:43 +0000
+Message-ID: <85810.rc416153085@nixpkgs.nixlore.dev>
+In-Reply-To: <85810.rc416019978@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev> <85810.rc416019978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85994#issuecomment-620234390
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r416153085
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @drewrisinger 
-Thanks for the inputs, I think everything is fixed.
+> diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  preCheck = ''export PATH=${z3}/bin:$PATH'';
+> +
+> +  meta = with lib; {
+> +    description = "Symbolic execution tool for analysis of smart contracts and binaries";
+> +    homepage = "https://github.com/trailofbits/manticore";
+> +    license = licenses.agpl3;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.arturcygan ];
+
+No style guide that I know of. Either one would honestly be fine. This just produces slightly smaller diffs in future if add a maintainer, but honestly that's like a 1% use case.
