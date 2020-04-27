@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] [WIP] plasma5: 5.17.5 -> 5.18.5
-Date: Mon, 27 Apr 2020 19:56:42 +0000
-Message-ID: <84542.c620200197@nixpkgs.nixlore.dev>
-In-Reply-To: <84542@nixpkgs.nixlore.dev>
-References: <84542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quaternion: update, libquotient: init
+Date: Mon, 27 Apr 2020 20:13:11 +0000
+Message-ID: <84160.rc416116068@nixpkgs.nixlore.dev>
+In-Reply-To: <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
+References: <84160@nixpkgs.nixlore.dev> <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84542#issuecomment-620200197
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#discussion_r416116068
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The deepin packages have stagnated on upstream. For almost an year they have not been updated. Deepin Linux is working privately on a new version of their Linux distribution with substantial changes. For this reason the packaging of the Deepin Desktop Environment is dormant on nixpkgs as well, waiting new releases from upstream.
+> diff --git a/pkgs/applications/networking/instant-messengers/quaternion/default.nix b/pkgs/applications/networking/instant-messengers/quaternion/default.nix
+> @@ -1,46 +1,47 @@
+> [...]
+> +  buildInputs = [
+> +    qtbase
+> +    qtmultimedia
+> +    qtquickcontrols
+> +    qtquickcontrols2
+> +    qtkeychain
+> +    libquotient
+> +    gnome3.libsecret
 
-Does this even mean it's open source anymore? Any sources on this?
+Seems strange that `libsecret` seems to have been replaced with `gnome3.libsecret`?
