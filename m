@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid: fix sanoid.conf generation
-Date: Mon, 27 Apr 2020 15:36:16 +0000
-Message-ID: <83904.c620062824@nixpkgs.nixlore.dev>
-In-Reply-To: <83904@nixpkgs.nixlore.dev>
-References: <83904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Python packages set updates
+Date: Mon, 27 Apr 2020 17:37:37 +0000
+Message-ID: <83676.merged.1588009057@nixpkgs.nixlore.dev>
+In-Reply-To: <83676@nixpkgs.nixlore.dev>
+References: <83676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83904#issuecomment-620062824
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83676
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've separated the changes in two commits so that the fix could be cherry-picked in 20.03.
+Merged into staging as 4ffb40bc7837a9e7d84889809e996062ca366402.
