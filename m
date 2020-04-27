@@ -1,15 +1,17 @@
-From: "MasseR" <MasseR@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg fails to use yubikey
-Date: Mon, 27 Apr 2020 05:33:57 +0000
-Message-ID: <85127.c619732449@nixpkgs.nixlore.dev>
-In-Reply-To: <85127@nixpkgs.nixlore.dev>
-References: <85127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
+Date: Mon, 27 Apr 2020 06:52:46 +0000
+Message-ID: <85136.c619768841@nixpkgs.nixlore.dev>
+In-Reply-To: <85136@nixpkgs.nixlore.dev>
+References: <85136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85127#issuecomment-619732449
-X-GitHub-Login: MasseR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136#issuecomment-619768841
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fwiw, this was a blocker for me so I had to switch the channel back to stable.
+> Agreed that `ghc` should be included as well.
+
+Done.
