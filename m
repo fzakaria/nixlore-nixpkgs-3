@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
-Date: Mon, 27 Apr 2020 08:41:13 +0000
-Message-ID: <85451.rc415623508@nixpkgs.nixlore.dev>
-In-Reply-To: <85451.patch.73e464708527@nixpkgs.nixlore.dev>
-References: <85451@nixpkgs.nixlore.dev> <85451.patch.73e464708527@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 08:42:00 +0000
+Message-ID: <85451.rc415624081@nixpkgs.nixlore.dev>
+In-Reply-To: <85451.rc415623508@nixpkgs.nixlore.dev>
+References: <85451@nixpkgs.nixlore.dev> <85451.rc415623508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#discussion_r415623508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#discussion_r415624081
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  # Include runtimeDependencies in the RPATH of the included Node modules
 
-`autoPatchelfHook` also accepts `runtimeDependencies` array as environment variable to include pulseaudio. Does this helps?
+https://github.com/NixOS/nixpkgs/blob/f3282c8d1e0ce6ba5d9f6aeddcfad51d879c7a4a/pkgs/applications/audio/bitwig-studio/bitwig-studio2.nix#L13
