@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: remove old versions
-Date: Mon, 27 Apr 2020 11:00:45 +0000
-Message-ID: <86112.rc415716081@nixpkgs.nixlore.dev>
-In-Reply-To: <86112.rc415712317@nixpkgs.nixlore.dev>
-References: <86112@nixpkgs.nixlore.dev> <86112.rc415712317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-compat: 1.0.20200413 -> 1.0.20200426
+Date: Mon, 27 Apr 2020 11:05:43 +0000
+Message-ID: <86107.r400847782@nixpkgs.nixlore.dev>
+In-Reply-To: <86107@nixpkgs.nixlore.dev>
+References: <86107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86112#discussion_r415716081
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86107#pullrequestreview-400847782
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-> @@ -51,28 +51,8 @@ in rec {
-> [...]
-> -  };
-> -
->    kops_1_16 = mkKops {
-> -    version = "1.16.0";
-> -    sha256 = "1b2lzf6b29rs5imbpqp8gnp3b511lk7jrm2f62y32gmx0gyjws6a";
-> +    version = "1.16.1";
-> +    sha256 = "08vy57ln0qar961sf9vbrh29f04qj5siqsfim1kqwvj5xrvwa39i";
->    };
+Approved.
 
-Yeah if you don't mind. :+1 for the PR in either case.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
