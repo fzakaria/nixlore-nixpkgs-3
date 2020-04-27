@@ -1,35 +1,49 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] buildGoPackage: use installShellFiles, {excluded,sub}Packages
-Date: Mon, 27 Apr 2020 11:09:45 +0000
-Message-ID: <86121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] openshift: use installShellFiles
+Date: Mon, 27 Apr 2020 11:09:46 +0000
+Message-ID: <86121.patch.7516cc722614@nixpkgs.nixlore.dev>
+In-Reply-To: <86121@nixpkgs.nixlore.dev>
+References: <86121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86121/commits/7516cc722614d24890bada6d3ada1a30c86ecfd4
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#85535
-
-cc @kalbasit @Mic92
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86121
-base-commit: 09f4fec63c5da8eb06c46fd6cc4aabd0fb8694ac
+ .../applications/networking/cluster/openshift/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index a9b0ed3fcb59..bcd259b138f7 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, buildGoPackage, which, go-bindata, rsync, utillinux
+-, coreutils, kerberos, clang
++, coreutils, kerberos, clang, installShellFiles
+ , components ? [
+   "cmd/oc"
+   "cmd/openshift"
+@@ -35,7 +35,7 @@ in buildGoPackage rec {
+ 
+   buildInputs = [ kerberos ];
+ 
+-  nativeBuildInputs = [ which rsync go-bindata clang ];
++  nativeBuildInputs = [ which rsync go-bindata clang installShellFiles ];
+ 
+   patchPhase = ''
+     patchShebangs ./hack
+@@ -74,8 +74,8 @@ in buildGoPackage rec {
+   installPhase = ''
+     mkdir -p $bin/bin
+     cp -a "_output/local/bin/$(go env GOOS)/$(go env GOARCH)/"* "$bin/bin/"
+-    install -D -t "$bin/etc/bash_completion.d" contrib/completions/bash/*
+-    install -D -t "$bin/share/zsh/site-functions" contrib/completions/zsh/*
++    installShellCompletion --bash contrib/completions/bash/*
++    installShellCompletion --zsh contrib/completions/zsh/*
+   '';
+ 
+   meta = with stdenv.lib; {
