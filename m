@@ -1,23 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Mon, 27 Apr 2020 17:36:47 +0000
-Message-ID: <81917.rc416013431@nixpkgs.nixlore.dev>
-In-Reply-To: <81917.rc415771481@nixpkgs.nixlore.dev>
-References: <81917@nixpkgs.nixlore.dev> <81917.rc415771481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/networkd: update configuration options
+Date: Mon, 27 Apr 2020 23:40:48 +0000
+Message-ID: <82026.c620291825@nixpkgs.nixlore.dev>
+In-Reply-To: <82026@nixpkgs.nixlore.dev>
+References: <82026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#discussion_r416013431
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82026#issuecomment-620291825
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-> @@ -64,7 +65,7 @@ let
->            ++ lib.optional (cfg.enableFXCastBridge or false) fx_cast_bridge
->            ++ extraNativeMessagingHosts
->          );
-> -      libs =   lib.optional stdenv.isLinux udev
-> +      libs =   lib.optionals stdenv.isLinux [ udev libva ]
-
-Oh, sorry. My bad, I didn't catch up with the third commit (also in the first change).
+@andir can you address the requested changes, and rebase on latest master?
