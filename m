@@ -1,15 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat-native: init at 1.2.23
-Date: Sun, 26 Apr 2020 23:48:22 +0000
-Message-ID: <82762.merged.1587944902@nixpkgs.nixlore.dev>
-In-Reply-To: <82762@nixpkgs.nixlore.dev>
-References: <82762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Mon, 27 Apr 2020 00:31:51 +0000
+Message-ID: <82694.rc415439195@nixpkgs.nixlore.dev>
+In-Reply-To: <82694@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82762
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#discussion_r415439195
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d9d07c61d06c044af0261ab1741340151e4d3b.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -217,6 +217,7 @@ mapAliases ({
+>    keymon = throw "keymon has been removed from nixpkgs, as it's abandoned and archived."; # 2019-12-10
+>    kvm = qemu_kvm; # added 2018-04-25
+>    latinmodern-math = lmmath;
+> +  ldc2 = ldc; # added 2020-04-18
+
+just curious why this alias is needed?
