@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kops: remove old versions
-Date: Mon, 27 Apr 2020 09:54:01 +0000
-Message-ID: <86112.c619870238@nixpkgs.nixlore.dev>
-In-Reply-To: <86112@nixpkgs.nixlore.dev>
-References: <86112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add types to boolean / enable options
+Date: Mon, 27 Apr 2020 10:03:44 +0000
+Message-ID: <86104.merged.1587981824@nixpkgs.nixlore.dev>
+In-Reply-To: <86104@nixpkgs.nixlore.dev>
+References: <86104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86112#issuecomment-619870238
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86104
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build kops_1_16
+Merged into master as e92b11d964d13991f5d62b3affec04c4fb03f110.
