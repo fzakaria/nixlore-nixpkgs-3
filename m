@@ -1,12 +1,12 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: wrapper: add libva to libs
-Date: Mon, 27 Apr 2020 12:31:01 +0000
-Message-ID: <81917.rc415771037@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 12:31:33 +0000
+Message-ID: <81917.rc415771481@nixpkgs.nixlore.dev>
 In-Reply-To: <81917.patch.552d72957193@nixpkgs.nixlore.dev>
 References: <81917@nixpkgs.nixlore.dev> <81917.patch.552d72957193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#discussion_r415771037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81917#discussion_r415771481
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 >          );
 > -      libs =   lib.optional stdenv.isLinux udev
 > +      libs =   lib.optionals stdenv.isLinux [ udev libva ]
->              ++ lib.optional ffmpegSupport ffmpeg
 
-Shouldn't that be the same ffmpeg version we are using in the build?
+Is this stil required given that we are already building firefox with that lib?
