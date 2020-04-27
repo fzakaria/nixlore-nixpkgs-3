@@ -1,31 +1,29 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "nuxeh" <nuxeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpvScripts: build on hydra
-Date: Mon, 27 Apr 2020 12:31:59 +0000
-Message-ID: <86124.patch.49f60b93bce0@nixpkgs.nixlore.dev>
-In-Reply-To: <86124@nixpkgs.nixlore.dev>
-References: <86124@nixpkgs.nixlore.dev>
+Subject: open-zwave: built version is too specific
+Date: Mon, 27 Apr 2020 12:57:08 +0000
+Message-ID: <86125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124/commits/49f60b93bce02f1bf2aeefb7a7896223517cb4e7
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86125
+X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi, i need to use open-zwave as a dependency for a build, but the version built in the Nix package is a specific fork for supporting home-assistant, which does not work for my package build due to linking errors.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1adb4e0eb27..0182d9a7a4e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20738,7 +20738,7 @@ in
- 
-   mpv-with-scripts = callPackage ../applications/video/mpv/wrapper.nix { };
- 
--  mpvScripts = {
-+  mpvScripts = recurseIntoAttrs {
-     convert = callPackage ../applications/video/mpv/scripts/convert.nix {};
-     mpris = callPackage ../applications/video/mpv/scripts/mpris.nix {};
-   };
+https://github.com/NixOS/nixpkgs/blob/98dbff9a65c4d0f67834787398021a636896f204/pkgs/development/libraries/openzwave/default.nix#L12
+
+I will happily contribute a new package, but I'm not sure how to proceed, with regards to how it would fit in with this package, or if indeed the best way would be to modify this package to use the upstream repo.
+
+Pinging people who have maintained the package, apologies for the noise!
+
+@etu 
+@volth 
+@dotlambda 
+@OmnipotentEntity 
+@matthewbauer 
+@WhittlesJr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86125
