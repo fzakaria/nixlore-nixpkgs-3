@@ -1,33 +1,45 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtk: unbreak on OS X
-Date: Mon, 27 Apr 2020 22:26:16 +0000
-Message-ID: <86151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtk: unbreak on OS X
+Date: Mon, 27 Apr 2020 22:26:17 +0000
+Message-ID: <86151.patch.8a44204678e7@nixpkgs.nixlore.dev>
+In-Reply-To: <86151@nixpkgs.nixlore.dev>
+References: <86151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86151/commits/8a44204678e7ca90a9168d1289d6dd0a1c9cd140
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will attempt backport to release once approved/merged.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86151
-base-commit: 974d11d53f4a3f5bfb654a83006bc02897e0cbf8
+ pkgs/development/libraries/vtk/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/vtk/default.nix b/pkgs/development/libraries/vtk/default.nix
+index a7e1bc432904..3c59c4df6839 100644
+--- a/pkgs/development/libraries/vtk/default.nix
++++ b/pkgs/development/libraries/vtk/default.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     ++ optional enablePython [ "-DVTK_WRAP_PYTHON:BOOL=ON" ];
+ 
+   postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
+-    sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-7.0|' ./Parallel/Core/CMakeLists.txt
++    sed -i 's|COMMAND vtkHashSource|COMMAND "DYLD_LIBRARY_PATH=''${VTK_BINARY_DIR}/lib" ''${VTK_BINARY_DIR}/bin/vtkHashSource-${majorVersion}|' ./Parallel/Core/CMakeLists.txt
+     sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/' ./ThirdParty/libxml2/vtklibxml2/xmlschemas.c
+     sed -i 's/fprintf(output, shift)/fprintf(output, "%s", shift)/g' ./ThirdParty/libxml2/vtklibxml2/xpath.c
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ed077889041..50a46704c655 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14860,7 +14860,7 @@ in
+   vte_290 = callPackage ../development/libraries/vte/2.90.nix { };
+ 
+   vtk = callPackage ../development/libraries/vtk {
+-    stdenv = gcc8Stdenv;
++    stdenv = if stdenv.isDarwin then stdenv else gcc8Stdenv;
+     inherit (darwin) libobjc;
+     inherit (darwin.apple_sdk.libs) xpc;
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreServices DiskArbitration
