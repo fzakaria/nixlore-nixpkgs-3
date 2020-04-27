@@ -1,20 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: fixing pulseaudio access
-Date: Mon, 27 Apr 2020 14:12:25 +0000
-Message-ID: <85451.c620013348@nixpkgs.nixlore.dev>
-In-Reply-To: <85451@nixpkgs.nixlore.dev>
-References: <85451@nixpkgs.nixlore.dev>
+Subject: Re: meson: Consider switching builder to backend-agnostic compile command
+Date: Mon, 27 Apr 2020 15:46:03 +0000
+Message-ID: <85441.c620068551@nixpkgs.nixlore.dev>
+In-Reply-To: <85441@nixpkgs.nixlore.dev>
+References: <85441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85451#issuecomment-620013348
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85441#issuecomment-620068551
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport:
-[detached HEAD b4f2f298e18] teams: fixing pulseaudio access
- Author: Elyhaka <57923898+Elyhaka@users.noreply.github.com>
- Date: Fri Apr 17 18:23:31 2020 +0200
- 1 file changed, 22 insertions(+)
-Press Enter to continue
+> In the past, there was some resistance to using meson/cmake’s backend-agnostic commands: #50323
+
+@jtojnar Which parts are you referring to? I can see @matthewbauer's comment
+
+> or in Meson’s case where the developers stubbornly /refuse/ to write a Make backend
+
+but that looks like a push _for_ backend-agnostic commands to me.
