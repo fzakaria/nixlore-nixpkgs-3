@@ -1,17 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] LLVM: mark as big-parallel
-Date: Mon, 27 Apr 2020 18:29:05 +0000
-Message-ID: <86063.c620156069@nixpkgs.nixlore.dev>
-In-Reply-To: <86063@nixpkgs.nixlore.dev>
-References: <86063@nixpkgs.nixlore.dev>
+Subject: Re: Meson no longer able to pick up Boost
+Date: Mon, 27 Apr 2020 18:30:26 +0000
+Message-ID: <86131.c620156757@nixpkgs.nixlore.dev>
+In-Reply-To: <86131@nixpkgs.nixlore.dev>
+References: <86131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86063#issuecomment-620156069
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-620156757
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh on #nixos-aarch64, @grahamc said:
-
-> gchristensen: big-parallel jobs get 32 cores, and 2 jobs per machine, regular builds get 2 cores and 16 jobs per machine
+The setup hook seems like a good solution to me. Weirdly, setting `BOOST_ROOT` doesn't seem to work (maybe because of the split packages setup?).
