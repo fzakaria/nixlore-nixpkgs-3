@@ -1,61 +1,65 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] ezminc: switch from itk5 to itk4 branch
-Date: Mon, 27 Apr 2020 19:07:23 +0000
-Message-ID: <86142.patch.6f1430a80212@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] elastix: update for ITK 5.1.0
+Date: Mon, 27 Apr 2020 19:07:24 +0000
+Message-ID: <86142.patch.5caa76705bd8@nixpkgs.nixlore.dev>
 In-Reply-To: <86142@nixpkgs.nixlore.dev>
 References: <86142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142/commits/6f1430a8021274aa4ec4c7b52c3457e37574c094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142/commits/5caa76705bd839fb6733f64740dec95d7b2fefc5
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- itk5 branch currently lacks support for itk 5.1
+- fetch patches to build elastix 5.0 with ITK 5.1
+- update 'platforms': builds on Darwin, fails on aarch64
 ---
- pkgs/applications/science/biology/EZminc/default.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                      |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../science/biology/elastix/default.nix       | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/EZminc/default.nix b/pkgs/applications/science/biology/EZminc/default.nix
-index 978615fa4592..7502a4ffd2ab 100644
---- a/pkgs/applications/science/biology/EZminc/default.nix
-+++ b/pkgs/applications/science/biology/EZminc/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, libminc, bicpl, itk, fftwFloat, gsl }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, libminc, bicpl, itk4, fftwFloat, gsl }:
+diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+index e5565aae29b1..4d98b12928f5 100644
+--- a/pkgs/development/libraries/science/biology/elastix/default.nix
++++ b/pkgs/development/libraries/science/biology/elastix/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, itk, python3 }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, itk, python3 }:
  
  stdenv.mkDerivation rec {
-   pname = "EZminc";
--  name  = "${pname}-unstable-2019-07-25";
-+  name  = "${pname}-unstable-2019-03-12";
- 
-   src = fetchFromGitHub {
-     owner  = "BIC-MNI";
-     repo   = pname;
--    rev    = "9591edd5389a5bda2c1f606816c7cdb35c065adf";
--    sha256 = "02k87qbpx0f48l2lbcjmlqx82py684z3sfi29va5icfg3hjd6j7b";
-+    rev    = "5e3333ee356f914d34d66d33ea8df809c7f7fa51";
-+    sha256 = "0wy8cppf5xpgfqvgb3mqs1cjh81n6qzkk6zxv29wvng8nar9wsy4";
+   pname    = "elastix";
+@@ -11,10 +11,24 @@ stdenv.mkDerivation rec {
+     sha256 = "1zrl7rz4lwsx88b2shnl985f3a97lmp4ksbd437h9y0hfjq8l0lj";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
--  buildInputs = [ itk libminc bicpl fftwFloat gsl ];
-+  buildInputs = [ itk4 libminc bicpl fftwFloat gsl ];
++  patches = [
++    (fetchpatch {
++      name = "itk-5.1-compat.patch";
++      url = "https://github.com/SuperElastix/elastix/commit/402e9a26f22f805b8f2db00c00e59f75fa1783ad.patch";
++      sha256 = "1il6gc1lgy78i0w6gkkppr61nh6g0yjspbfk19hcz20778m5jhz9";
++    })
++    (fetchpatch {
++      name = "fix-osx-build.patch";
++      url = "https://github.com/SuperElastix/elastix/commit/52e1dc3928046f9fbb85d4b2ecd0d5175fa9695d.patch";
++      sha256 = "1hf7kgx1jv497pf0x5wj79sy1wncxcvhrkix9w086lcr8zwxvn9q";
++    })
++  ];
++
++
+   nativeBuildInputs = [ cmake python3 ];
+   buildInputs = [ itk ];
  
-   cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/"
-                  "-DEZMINC_BUILD_TOOLS=TRUE"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 58f7ecf4e7a4..32c7c926b324 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24322,7 +24322,7 @@ in
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;  # usual dynamic linker issues
  
-   est-sfs = callPackage ../applications/science/biology/est-sfs { };
- 
--  ezminc = callPackage ../applications/science/biology/EZminc { };
-+  ezminc = callPackage ../applications/science/biology/EZminc { stdenv = gcc8Stdenv; };
- 
-   exonerate = callPackage ../applications/science/biology/exonerate { };
- 
+   preCheck = "
+     export LD_LIBRARY_PATH=$(pwd)/bin
+@@ -24,7 +38,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://elastix.isi.uu.nl/";
+     description = "Image registration toolkit based on ITK";
+     maintainers = with maintainers; [ bcdarwin ];
+-    platforms = platforms.linux;
++    platforms = platforms.x86_64;  # libitkpng linker issues with ITK 5.1
+     license = licenses.asl20;
+   };
+ }
