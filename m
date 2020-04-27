@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] terraform-providers: updates and cleanups
-Date: Mon, 27 Apr 2020 13:15:15 +0000
-Message-ID: <86053.rc415802185@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 13:57:24 +0000
+Message-ID: <86053.rc415835200@nixpkgs.nixlore.dev>
 In-Reply-To: <86053.rc415419291@nixpkgs.nixlore.dev>
 References: <86053@nixpkgs.nixlore.dev> <86053.rc415419291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86053#discussion_r415802185
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86053#discussion_r415835200
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  modSha256 = "sha256-gz+t50uHFj4BQnJg6kOJI/joJVE+usLpVzTqziek2wY=";
 
-I think it's good to have the discussion. I don't know if an extra issue is going to help given how much issues are open already.
+I'm not sure if people will find it if it's just here - I'd rather see it somewhere deep in the backlog, than just in our minds ;-)
