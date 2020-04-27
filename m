@@ -1,15 +1,15 @@
-From: "simonmichael" <simonmichael@users.noreply.github.com>
+From: "snglth" <snglth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not build stack projects that depend on hpack projects
-Date: Mon, 27 Apr 2020 16:07:57 +0000
-Message-ID: <84820.c620081852@nixpkgs.nixlore.dev>
-In-Reply-To: <84820@nixpkgs.nixlore.dev>
-References: <84820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremc: init at 0.9.1
+Date: Mon, 27 Apr 2020 17:59:51 +0000
+Message-ID: <84718.c620141029@nixpkgs.nixlore.dev>
+In-Reply-To: <84718@nixpkgs.nixlore.dev>
+References: <84718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84820#issuecomment-620081852
-X-GitHub-Login: simonmichael
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84718#issuecomment-620141029
+X-GitHub-Login: snglth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already mentioned by @arianvp, but https://github.com/sol/hpack/pull/381 would help this. hpack really is causing the trouble here.
+Closing in favor of #85323
