@@ -1,13 +1,13 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.numpy: consistent mklSupport attribute
-Date: Fri, 24 Apr 2020 01:52:25 +0000
-Message-ID: <74894.closed.1587693145@nixpkgs.nixlore.dev>
-In-Reply-To: <74894@nixpkgs.nixlore.dev>
-References: <74894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bigstring: init at 0.2
+Date: Mon, 27 Apr 2020 09:22:06 +0000
+Message-ID: <74819.closed.1587979326@nixpkgs.nixlore.dev>
+In-Reply-To: <74819@nixpkgs.nixlore.dev>
+References: <74819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74894
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/74819
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
