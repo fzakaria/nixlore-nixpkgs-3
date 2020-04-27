@@ -1,33 +1,36 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] puredata: 0.49-0 -> 0.50-2
-Date: Mon, 27 Apr 2020 10:06:00 +0000
-Message-ID: <86117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] puredata: 0.49-0 -> 0.50-2
+Date: Mon, 27 Apr 2020 10:06:01 +0000
+Message-ID: <86117.patch.1d23950b5f01@nixpkgs.nixlore.dev>
+In-Reply-To: <86117@nixpkgs.nixlore.dev>
+References: <86117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86117/commits/1d23950b5f019ed30f2ed4dfe8fb1f87c7ebc314
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/cc @cillianderoiste
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86117
-base-commit: e92b11d964d13991f5d62b3affec04c4fb03f110
+ pkgs/applications/audio/puredata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
+index 9880a65d0cac..4b221cd1a76b 100644
+--- a/pkgs/applications/audio/puredata/default.nix
++++ b/pkgs/applications/audio/puredata/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation  rec {
+   pname = "puredata";
+-  version = "0.49-0";
++  version = "0.50-2";
+ 
+   src = fetchurl {
+     url = "http://msp.ucsd.edu/Software/pd-${version}.src.tar.gz";
+-    sha256 = "18rzqbpgnnvyslap7k0ly87aw1bbxkb0rk5agpr423ibs9slxq6j";
++    sha256 = "0dz6r6jy0zfs1xy1xspnrxxks8kddi9c7pxz4vpg2ygwv83ghpg5";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook gettext makeWrapper ];
