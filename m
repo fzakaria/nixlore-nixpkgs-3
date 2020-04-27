@@ -1,17 +1,15 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] nixos-rebuild fails to switch system configuration
-Date: Mon, 27 Apr 2020 09:24:24 +0000
-Message-ID: <86047.c619852822@nixpkgs.nixlore.dev>
-In-Reply-To: <86047@nixpkgs.nixlore.dev>
-References: <86047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Improve backport instructions
+Date: Mon, 27 Apr 2020 09:36:13 +0000
+Message-ID: <85727.merged.1587980173@nixpkgs.nixlore.dev>
+In-Reply-To: <85727@nixpkgs.nixlore.dev>
+References: <85727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86047#issuecomment-619852822
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `if [ -n "$SUDO_USER" ]; then` bit.
-
-My guess would be that `$SUDO_USER` is not passed to the new version of nixos-rebuild or the env is lost somehow.
+Merged into master as c32c613df691fee0bd986c7cf4d8be84290d93c7.
