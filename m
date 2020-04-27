@@ -1,24 +1,18 @@
 From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pycoin: init at 0.90.20200322
-Date: Mon, 27 Apr 2020 21:20:03 +0000
-Message-ID: <85994.rc416156547@nixpkgs.nixlore.dev>
-In-Reply-To: <85994.patch.059344c99f6f@nixpkgs.nixlore.dev>
-References: <85994@nixpkgs.nixlore.dev> <85994.patch.059344c99f6f@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 21:21:01 +0000
+Message-ID: <85994.r401333045@nixpkgs.nixlore.dev>
+In-Reply-To: <85994@nixpkgs.nixlore.dev>
+References: <85994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85994#discussion_r416156547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85994#pullrequestreview-401333045
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycoin/default.nix b/pkgs/development/python-modules/pycoin/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv
-> +, fetchPypi
-> +, buildPythonPackage
-> +, setuptools
-> +, substituteAll
-> +, gnupg
+Changes requested.
 
-Move this to alphabetical order, probably before setuptools
+Diff LGTM minus comments.
+Haven't built.
