@@ -1,34 +1,31 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hcxdumptool: fix incorrect pname
-Date: Mon, 27 Apr 2020 20:24:29 +0000
-Message-ID: <86144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hcxdumptool: fix incorrect pname
+Date: Mon, 27 Apr 2020 20:24:30 +0000
+Message-ID: <86144.patch.301ede41573f@nixpkgs.nixlore.dev>
+In-Reply-To: <86144@nixpkgs.nixlore.dev>
+References: <86144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86144/commits/301ede41573ff8d1aefd14fef937721a378deee3
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I incorrectly named this `hxcdumptool` instead of `hcxdumptool`.
-
-CC @Lassulus
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86144
-base-commit: 712026ead1fd2654a231f288260c81dea0ca80c4
+ pkgs/tools/security/hcxdumptool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/hcxdumptool/default.nix b/pkgs/tools/security/hcxdumptool/default.nix
+index f1c2cee9f3a6..6a2eee471432 100644
+--- a/pkgs/tools/security/hcxdumptool/default.nix
++++ b/pkgs/tools/security/hcxdumptool/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, openssl }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "hxcdumptool";
++  pname = "hcxdumptool";
+   version = "6.0.5";
+ 
+   src = fetchFromGitHub {
