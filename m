@@ -1,23 +1,22 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] meson: Clean up build and infra
-Date: Mon, 27 Apr 2020 15:02:04 +0000
-Message-ID: <86080.rc415890088@nixpkgs.nixlore.dev>
-In-Reply-To: <86080.rc415883149@nixpkgs.nixlore.dev>
-References: <86080@nixpkgs.nixlore.dev> <86080.rc415883149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.vdf: 3.2 -> 3.3
+Date: Mon, 27 Apr 2020 15:10:00 +0000
+Message-ID: <86093.c620047047@nixpkgs.nixlore.dev>
+In-Reply-To: <86093@nixpkgs.nixlore.dev>
+References: <86093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86080#discussion_r415890088
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86093#issuecomment-620047047
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -252,6 +253,41 @@ in rec {
->            ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
->            ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
->            ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
-> +
-> +          mesonFlags = if mesonFlags == null then null else let
+@grahamc looks like Ofborg is being temperamental & not building ofborg requests right now. Is there a reason for that?
 
-Also we should just generate this file when cross-compiling.
+Result of ``nixpkgs-review pr 86093``
+
+```
+4 package built:
+protontricks python27Packages.vdf python37Packages.vdf python38Packages.vdf
+```
