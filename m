@@ -1,37 +1,31 @@
-From: "Andrew Miloradovsky" <andrew@interpretmath.pw>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq-zorns-lemma: 8.9.0 -> 8.11.0
-Date: Mon, 27 Apr 2020 02:09:06 +0000
-Message-ID: <86090.patch.dd01f06e4413@nixpkgs.nixlore.dev>
-In-Reply-To: <86090@nixpkgs.nixlore.dev>
-References: <86090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.delta: 0.0.18 -> 0.1.1
+Date: Mon, 27 Apr 2020 02:22:09 +0000
+Message-ID: <86091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86090/commits/dd01f06e4413fc23a94e68e94e6890b146108c37
-X-GitHub-Login: amiloradovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86091
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/contribs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/coq-modules/contribs/default.nix b/pkgs/development/coq-modules/contribs/default.nix
-index 8362c704d95f..d2787f0948e0 100644
---- a/pkgs/development/coq-modules/contribs/default.nix
-+++ b/pkgs/development/coq-modules/contribs/default.nix
-@@ -1031,10 +1031,10 @@ let mkContrib = repo: revs: param:
-     sha256 = "0iwkpmc22nwasrk4g7ki4s5y05zjs7kmqk3j98giwp2wiavhgapn";
-   };
- 
--  zorns-lemma = mkContrib "zorns-lemma" [ "8.6" "8.7" "8.8" "8.9" ] {
--    version = "v8.9.0";
--    rev = "6ac9bb914f6017cdd9a544ff4b0bef73fd33b44c";
--    sha256 = "1vdsl5gxpadkjjjw314s4fawzlssdmp4qkwrjz5qdmyl2dcpil4p";
-+  zorns-lemma = mkContrib "zorns-lemma" [ "8.10" "8.11" ] {
-+    version = "v8.11.0";
-+    rev = "a573b50fff994f996b8e15dec2079490a5233dc6";
-+    sha256 = "0jbp1ay6abal66glbablbqsh5hzgd5fv81dc1vzn65jw0iiznxyq";
-   };
- 
-   zsearch-trees = mkContrib "zsearch-trees" [ "8.6" "8.7" ] {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86091
+base-commit: 92d9d07c61d06c044af0261ab1741340151e4d3b
