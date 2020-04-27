@@ -1,33 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dqlite: 1.4.0 -> 1.4.1; fix build
-Date: Mon, 27 Apr 2020 07:16:39 +0000
-Message-ID: <86102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] raft-canonical: 0.9.17 -> 0.9.18
+Date: Mon, 27 Apr 2020 07:16:40 +0000
+Message-ID: <86102.patch.cf536ed5a3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <86102@nixpkgs.nixlore.dev>
+References: <86102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86102/commits/cf536ed5a3c0e90e13cefb798774752d72100b89
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fix hydra build: https://hydra.nixos.org/build/117361754
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86102
-base-commit: fa4747c38ad9d7678d2ab719d1faa9240101d752
+ pkgs/development/libraries/raft-canonical/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/raft-canonical/default.nix b/pkgs/development/libraries/raft-canonical/default.nix
+index 201c332dfdd4..ed3d7ae9e701 100644
+--- a/pkgs/development/libraries/raft-canonical/default.nix
++++ b/pkgs/development/libraries/raft-canonical/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "raft-canonical";
+-  version = "0.9.17";
++  version = "0.9.18";
+ 
+   src = fetchFromGitHub {
+     owner = "canonical";
+     repo = "raft";
+     rev = "v${version}";
+-    sha256 = "0q444wd6wz85g4zjkdsrf8z7chkjq9rxzq8l6fh37mgf7c23hv09";
++    sha256 = "0f613aiyxqskz9d10f7r37ar9ngqsf9qsyk3jjf7s5l14wh6vl5k";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook file pkgconfig ];
