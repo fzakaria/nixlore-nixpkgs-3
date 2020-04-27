@@ -1,49 +1,27 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/47] iconpack-obsidian: add missing parent icon themes
-Date: Mon, 27 Apr 2020 17:34:58 +0000
-Message-ID: <86139.patch.c280bf92fd77@nixpkgs.nixlore.dev>
-In-Reply-To: <86139@nixpkgs.nixlore.dev>
-References: <86139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-oss: init at 1.44.2
+Date: Mon, 27 Apr 2020 17:34:59 +0000
+Message-ID: <86122.rc416012003@nixpkgs.nixlore.dev>
+In-Reply-To: <86122.rc415977011@nixpkgs.nixlore.dev>
+References: <86122@nixpkgs.nixlore.dev> <86122.rc415977011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86139/commits/c280bf92fd7730d1e5c06697f153fae4f3f141a1
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86122#discussion_r416012003
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/iconpack-obsidian/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode-oss/default.nix b/pkgs/applications/editors/vscode-oss/default.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +    mimeType = "x-scheme-handler/vscode;";
+> +    extraEntries = ''
+> +      NoDisplay=true
+> +      Keywords=vscode;
+> +    '';
+> +  };
+> +
+> +  electronWrapper = writeScript "electron" ''
 
-diff --git a/pkgs/data/icons/iconpack-obsidian/default.nix b/pkgs/data/icons/iconpack-obsidian/default.nix
-index c954af9e83dc..ae8c127381b1 100644
---- a/pkgs/data/icons/iconpack-obsidian/default.nix
-+++ b/pkgs/data/icons/iconpack-obsidian/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, gtk3, hicolor-icon-theme }:
-+{ stdenv, fetchFromGitHub, gtk3, gnome-icon-theme, hicolor-icon-theme }:
- 
- stdenv.mkDerivation rec {
-   pname = "iconpack-obsidian";
-@@ -13,16 +13,15 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gtk3 ];
- 
--  propagatedBuildInputs = [ hicolor-icon-theme ];
-+  propagatedBuildInputs = [ gnome-icon-theme hicolor-icon-theme ];
-+  # still missing parent themes: Ambiant-MATE, Mint-X, Faenza-Dark, KFaenza
- 
-   dontDropIconThemeCache = true;
- 
-   installPhase = ''
--     mkdir -p $out/share/icons
--     mv Obsidian* $out/share/icons
--  '';
-+    mkdir -p $out/share/icons
-+    mv Obsidian* $out/share/icons
- 
--  postFixup = ''
-     for theme in $out/share/icons/*; do
-       gtk-update-icon-cache $theme
-     done
+I need additional `if` condition, and this cannot be done by `makeWrapper` as far as I know.
