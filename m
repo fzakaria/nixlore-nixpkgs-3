@@ -1,31 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Meson no longer able to pick up Boost
-Date: Mon, 27 Apr 2020 14:59:55 +0000
-Message-ID: <86131.c620041223@nixpkgs.nixlore.dev>
-In-Reply-To: <86131@nixpkgs.nixlore.dev>
-References: <86131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: Clean up build and infra
+Date: Mon, 27 Apr 2020 15:00:00 +0000
+Message-ID: <86080.rc415888241@nixpkgs.nixlore.dev>
+In-Reply-To: <86080.patch.8245230753d2@nixpkgs.nixlore.dev>
+References: <86080@nixpkgs.nixlore.dev> <86080.patch.8245230753d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-620041223
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86080#discussion_r415888241
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think creating a directory containing `meson.build` file with 
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -252,6 +253,41 @@ in rec {
+> [...]
+> +              armv6l   = "arm";
+> +              armv7l   = "arm";
+> +              i686     = "x86";
+> +              x86_64   = "x86_64";
+> +            };
+> +            crossFile = builtins.toFile "cross-file.conf" (''
+> +              [properties]
+> +              needs_exe_wrapper = true
 
-```meson
-project(
-	'pulseeffects',
-	'c',
-	'cpp',
-	default_options : ['cpp_std=c++17','buildtype=debugoptimized'],
-	version: '4.7.2',
-	meson_version: '>= 0.40.0'
-)
-dependency('boost', version: '>=1.65', modules:['system','filesystem'])
-```
-
-and changing the pulseeffects `src` to point to that and removing all dependencies except for `meson`, `ninja` and `boost` from the `pulseeffects` expression might avoid that.
-
-Or you can clone `meson`, update that and use it for `pulseeffects`. That should limit the fallback even more (if `boost` or `ninja` depend on `meson` transitively).
+I don’t think we should set this.
