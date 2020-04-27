@@ -1,31 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpvScripts.mpris: 0.4 -> 0.5
-Date: Mon, 27 Apr 2020 12:31:55 +0000
-Message-ID: <86124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpvScripts.mpris: 0.4 -> 0.5
+Date: Mon, 27 Apr 2020 12:31:56 +0000
+Message-ID: <86124.patch.a60552ad942f@nixpkgs.nixlore.dev>
+In-Reply-To: <86124@nixpkgs.nixlore.dev>
+References: <86124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124/commits/a60552ad942f5e8960dc043c12cc69fc1d659ba1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86124
-base-commit: d737f310ff2e7a592d9710f0e628a68630e54290
+ pkgs/applications/video/mpv/scripts/mpris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
+index e318c7afa676..318c59a1af96 100644
+--- a/pkgs/applications/video/mpv/scripts/mpris.nix
++++ b/pkgs/applications/video/mpv/scripts/mpris.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "mpv-mpris-${version}.so";
+-  version = "0.4";
++  version = "0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hoyon";
+     repo = "mpv-mpris";
+     rev = version;
+-    sha256 = "1fr3jvja8s2gdpx8qyk9r17977flms3qpm8zci62nd9r5wjdvr5i";
++    sha256 = "07p6li5z38pkfd40029ag2jqx917vyl3ng5p2i4v5a0af14slcnk";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
