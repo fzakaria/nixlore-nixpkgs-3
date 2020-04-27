@@ -1,21 +1,27 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjdk8 compile statically
-Date: Mon, 27 Apr 2020 18:26:24 +0000
-Message-ID: <85902.c620154721@nixpkgs.nixlore.dev>
-In-Reply-To: <85902@nixpkgs.nixlore.dev>
-References: <85902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.manticore: init at 0.3.5
+Date: Mon, 27 Apr 2020 18:30:11 +0000
+Message-ID: <85810.rc416051118@nixpkgs.nixlore.dev>
+In-Reply-To: <85810.rc416020967@nixpkgs.nixlore.dev>
+References: <85810@nixpkgs.nixlore.dev> <85810.rc416020967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85902#issuecomment-620154721
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85810#discussion_r416051118
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've discovered the reason: https://github.com/oracle/graal/issues/1755#issuecomment-542590772
+> diff --git a/pkgs/development/python-modules/manticore/default.nix b/pkgs/development/python-modules/manticore/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +, setuptools
+> +, unicorn
+> +, wasm
+> +, wrapt
+> +, pkgs
+> +}:
+> +
+> +let z3 = pkgs.z3;
 
-```
- a JDK built with --enable-static-build=yes should not even run. In any case, when building a labsjdk binary, we actually build the JDK twice. First with --enable-static-build=yes and then with --enable-static-build=no. The .a files from the first build are preserved and then overlayed on the result of the second built.
-```
-
-PR ready for review (description is modified above)
+I've tried `pythonPackages.z3` but couldn't get `z3` binary on the PATH.
