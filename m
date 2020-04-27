@@ -1,27 +1,36 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: try to simplify call-for-review
-Date: Mon, 27 Apr 2020 16:58:54 +0000
-Message-ID: <86110.rc415986129@nixpkgs.nixlore.dev>
-In-Reply-To: <86110.rc415974790@nixpkgs.nixlore.dev>
-References: <86110@nixpkgs.nixlore.dev> <86110.rc415974790@nixpkgs.nixlore.dev>
+Subject: Can't set default browser in Plasma 5 (possible general problem with mimetypes)
+Date: Mon, 27 Apr 2020 17:08:48 +0000
+Message-ID: <86137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86110#discussion_r415986129
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86137
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-> @@ -1,4 +1,13 @@
-> [...]
-> +<!--
-> +To help with the large amounts of pull requests, we would appreciate your
-> +reviews of other pull requests, especially simple package updates. Just leave a
-> +comment describing what you have tested in the relevant package/service.
-> +Reviewing helps to reduce the average time-to-merge for everyone. Thanks a lot
-> +if you do!
-> +List of open PRs: https://github.com/NixOS/nixpkgs/pulls
-> +Contributions documentation: https://hydra.nixos.org/job/nixpkgs/trunk/manual/latest/download/1/nixpkgs/manual.html#chap-reviewing-contributions
+**Describe the bug**
+It's been brought to me attention that in the plasma graphical iso, the nixos-manual desktop file opens in Kate by default https://github.com/NixOS/nixpkgs/issues/86095.
+Manually going to the application settings and setting Firefox as the default doesn't change this. The nixos-manual script does the following to open it in the proper application in any DE
+https://github.com/NixOS/nixpkgs/blob/98481cfdfa4259be55afbb469fea5a171cd5a083/nixos/modules/misc/documentation.nix#L54
 
-+1 (except I'd drop the "the" -> "Guidelines for reviewing contributions")
+Running `xdg-open $the_manual_html_file` on any html file default opens it in Kate.
+I examined the mimeinfo.cache in /run/current-system/sw/share/mimeinfo.cache, and it is associated to open html files in Firefox.
+
+Other issues that I believe are duplicates https://github.com/NixOS/nixpkgs/issues/66965 https://github.com/NixOS/nixpkgs/issues/85484
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Get an html and a system with firefox installed
+2. xdg-open the file
+3. Watch it open in kate
+
+**Expected behavior**
+The html file would open in Firefox, the correctly associated app.
+
+**Notify maintainers**
+cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86137
