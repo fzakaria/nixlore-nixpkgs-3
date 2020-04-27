@@ -1,25 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "idontgetoutmuch" <idontgetoutmuch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Azure version of NixOS blob
-Date: Sun, 26 Apr 2020 00:15:05 +0000
-Message-ID: <36262.c619458428@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 07:43:58 +0000
+Message-ID: <36262.c619796274@nixpkgs.nixlore.dev>
 In-Reply-To: <36262@nixpkgs.nixlore.dev>
 References: <36262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-619458428
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36262#issuecomment-619796274
+X-GitHub-Login: idontgetoutmuch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi folks. I understand official images that can be easily booted are desirable. It's what I'm working towards.
+@colemickens the thing that works for me is this: https://github.com/idontgetoutmuch/nix-config#nixos-on-azure using https://github.com/idontgetoutmuch/nixpkgs/commits/azure-bis which is a fork of your work which I can no longer find. I think the new method ought to work for me but sadly didn't: https://github.com/NixOS/nixpkgs/issues/86005. I've destroyed my ubuntu image so I can't give you any more details without creating a new one. Ideally for me this would all work on macos so I don't have to create an ubuntu image.
 
-Until we get official platform images, we had/have a few options:
+My goal was to have nixos running on a GPU machine so I could use tensorflow and https://hackage.haskell.org/package/accelerate via GPU. I don't have a requirement for either of these at the moment but that could easily change.
 
-0. Bare minimum: Make it easy to self-build/upload/boot (prerequisite for moving forward; done).
-
-1. Use Shared Image Galleries, make a little service so that people can grant permission to a NixOS Gallery to their subscription, since I don't think we can make a Gallery image public. This greatly reduces friction, but it's not quite the same as being a platform image and might have implications on image availability and storage costs.
-
-2. Someone can write the publisher script to push the managed disk blob to storage and make it public; and the consumer script to copy the VHD blob and then make a managed disk from it. I will **not** be doing this as I think Azure needs to finally finish making disk scenarios work without requiring storage accounts, and I've already written enough bash here to accommodate Azure.
-
-QUESTION: I will probably work on the Shared Image Gallery approach unless people think that's a waste of time. How important is it to you that images are available everywhere, versus maybe having to make a single HTTP request to make them show available to your tenant/subscription?
+I am very grateful for all the work you are doing on this. Let me know if I can help somehow but I should warn you I am not very skilled either at nix or azure.
