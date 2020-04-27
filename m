@@ -1,38 +1,30 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mpvScripts.mpris: 0.4 -> 0.5
-Date: Mon, 27 Apr 2020 12:31:56 +0000
-Message-ID: <86124.patch.a60552ad942f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mpvScripts.mpris: set platforms to Linux
+Date: Mon, 27 Apr 2020 12:31:57 +0000
+Message-ID: <86124.patch.f388ca8ac842@nixpkgs.nixlore.dev>
 In-Reply-To: <86124@nixpkgs.nixlore.dev>
 References: <86124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124/commits/a60552ad942f5e8960dc043c12cc69fc1d659ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86124/commits/f388ca8ac842a757fc4223aa3ef6743f84a82e41
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/mpris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/mpv/scripts/mpris.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/video/mpv/scripts/mpris.nix b/pkgs/applications/video/mpv/scripts/mpris.nix
-index e318c7afa676..318c59a1af96 100644
+index 318c59a1af96..06d8e0c22222 100644
 --- a/pkgs/applications/video/mpv/scripts/mpris.nix
 +++ b/pkgs/applications/video/mpv/scripts/mpris.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "mpv-mpris-${version}.so";
--  version = "0.4";
-+  version = "0.5";
- 
-   src = fetchFromGitHub {
-     owner = "hoyon";
-     repo = "mpv-mpris";
-     rev = version;
--    sha256 = "1fr3jvja8s2gdpx8qyk9r17977flms3qpm8zci62nd9r5wjdvr5i";
-+    sha256 = "07p6li5z38pkfd40029ag2jqx917vyl3ng5p2i4v5a0af14slcnk";
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+     description = "MPRIS plugin for mpv";
+     homepage = "https://github.com/hoyon/mpv-mpris";
+     license = licenses.mit;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ jfrankenau ];
    };
- 
-   nativeBuildInputs = [ pkgconfig ];
+ }
