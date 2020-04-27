@@ -1,23 +1,23 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] nixos-rebuild fails to switch system configuration
-Date: Mon, 27 Apr 2020 10:16:08 +0000
-Message-ID: <86047.c619882387@nixpkgs.nixlore.dev>
-In-Reply-To: <86047@nixpkgs.nixlore.dev>
-References: <86047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] make libusb1 dependencies explicit
+Date: Mon, 27 Apr 2020 10:18:49 +0000
+Message-ID: <85965.rc415689915@nixpkgs.nixlore.dev>
+In-Reply-To: <85965.rc414902403@nixpkgs.nixlore.dev>
+References: <85965@nixpkgs.nixlore.dev> <85965.rc414902403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86047#issuecomment-619882387
-X-GitHub-Login: dadada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965#discussion_r415689915
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Root account was expired. In `/etc/shadow`:
+> diff --git a/pkgs/development/libraries/usbredir/default.nix b/pkgs/development/libraries/usbredir/default.nix
+> @@ -12,14 +12,13 @@ stdenv.mkDerivation rec {
+>    NIX_CFLAGS_COMPILE = "-Wno-error";
+>  
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ libusb ];
+> -  propagatedBuildInputs = [ libusb ];
 
-```
-root:!:::::::
-```
-
-Fixed it for me. Unsure if the previous value was due to `nixos-install --no-root-passwd` or if I messed something up myself. 
-
-Anyway, `nixos-rebuild` should not require that root is able to `sudo`. Probably irrelevant though.
+I added `libusb1` back to `usbredir`'s `propagatedBuildInputs`.
