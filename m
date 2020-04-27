@@ -1,13 +1,13 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quaternion: update, libquotient: init
-Date: Mon, 27 Apr 2020 20:13:11 +0000
-Message-ID: <84160.rc416116068@nixpkgs.nixlore.dev>
-In-Reply-To: <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
-References: <84160@nixpkgs.nixlore.dev> <84160.patch.3ceefd208642@nixpkgs.nixlore.dev>
+Date: Mon, 27 Apr 2020 20:39:58 +0000
+Message-ID: <84160.rc416132268@nixpkgs.nixlore.dev>
+In-Reply-To: <84160.rc416116068@nixpkgs.nixlore.dev>
+References: <84160@nixpkgs.nixlore.dev> <84160.rc416116068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#discussion_r416116068
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84160#discussion_r416132268
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    libquotient
 > +    gnome3.libsecret
 
-Seems strange that `libsecret` seems to have been replaced with `gnome3.libsecret`?
+we should change this, since `gnome3.libsecret` is now an alias of `libsecret` (moved to all-packages.nix)
