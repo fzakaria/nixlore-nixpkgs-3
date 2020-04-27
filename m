@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: updates and cleanups
-Date: Mon, 27 Apr 2020 13:57:24 +0000
-Message-ID: <86053.rc415835200@nixpkgs.nixlore.dev>
-In-Reply-To: <86053.rc415419291@nixpkgs.nixlore.dev>
-References: <86053@nixpkgs.nixlore.dev> <86053.rc415419291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] make libusb1 dependencies explicit
+Date: Mon, 27 Apr 2020 14:37:55 +0000
+Message-ID: <85965.r401017156@nixpkgs.nixlore.dev>
+In-Reply-To: <85965@nixpkgs.nixlore.dev>
+References: <85965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86053#discussion_r415835200
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85965#pullrequestreview-401017156
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix b/pkgs/applications/networking/cluster/terraform-providers/vpsadmin/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "vpsfreecz";
-> +    repo = "terraform-provider-vpsadmin";
-> +    rev = "v${version}";
-> +    hash = "sha256-+6jRjcManQdoKh7ewOJI1UaulY5OSbkIUHmtrBI33u4=";
-> +  };
-> +
-> +  modSha256 = "sha256-gz+t50uHFj4BQnJg6kOJI/joJVE+usLpVzTqziek2wY=";
+Approved.
 
-I'm not sure if people will find it if it's just here - I'd rather see it somewhere deep in the backlog, than just in our minds ;-)
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
