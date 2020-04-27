@@ -1,15 +1,36 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: document DNS-01 challenge
-Date: Mon, 27 Apr 2020 09:36:10 +0000
-Message-ID: <86114.c619859850@nixpkgs.nixlore.dev>
-In-Reply-To: <86114@nixpkgs.nixlore.dev>
-References: <86114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-theme: change fork, unmark as broken, v20190917 -> v20200416
+Date: Mon, 27 Apr 2020 09:44:38 +0000
+Message-ID: <86115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86114#issuecomment-619859850
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86115
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try and do that tonight
+###### Motivation for this change
+
+This fixes `arc-theme` and marks it unbroken after switching to a new fork.
+
+This fork has been been discussed:
+* https://www.omgubuntu.co.uk/2020/03/arc-theme-fork
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86115
+base-commit: 7320cdf28429e0723df2ea604912c34b39c90d62
