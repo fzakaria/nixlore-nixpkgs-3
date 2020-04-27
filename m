@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wrapGAppsHook: add basic tests
-Date: Mon, 27 Apr 2020 18:06:23 +0000
-Message-ID: <85976.c620144328@nixpkgs.nixlore.dev>
-In-Reply-To: <85976@nixpkgs.nixlore.dev>
-References: <85976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] coreutils: 8.31 -> 8.32
+Date: Mon, 27 Apr 2020 18:06:30 +0000
+Message-ID: <85953.c620144392@nixpkgs.nixlore.dev>
+In-Reply-To: <85953@nixpkgs.nixlore.dev>
+References: <85953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85976#issuecomment-620144328
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85953#issuecomment-620144392
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used pytest for the Python tests but I doubt you would gain much considering the site of the test. It could on the other hand invite one to write more tests.
+> aarch64 failure
+
+Fix incoming
