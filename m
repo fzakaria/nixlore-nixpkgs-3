@@ -1,83 +1,303 @@
 From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] librespot: init a 0.1.1
-Date: Mon, 27 Apr 2020 07:54:04 +0000
-Message-ID: <86105.patch.cf2b67e78038@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/librespot: init module
+Date: Mon, 27 Apr 2020 07:54:05 +0000
+Message-ID: <86105.patch.031a1e6c8aa2@nixpkgs.nixlore.dev>
 In-Reply-To: <86105@nixpkgs.nixlore.dev>
 References: <86105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105/commits/cf2b67e7803864acdd5dc79d7db57bcd2827ed24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86105/commits/031a1e6c8aa2d2781e3c315651f57e2d61b40551
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/librespot/default.nix | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 +++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/applications/audio/librespot/default.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/audio/librespot.nix | 223 +++++++++++++++++++++
+ nixos/tests/all-tests.nix                  |   1 +
+ nixos/tests/librespot.nix                  |  21 ++
+ 4 files changed, 246 insertions(+)
+ create mode 100644 nixos/modules/services/audio/librespot.nix
+ create mode 100644 nixos/tests/librespot.nix
 
-diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d5285cfabd78..8650372ee9cb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -212,6 +212,7 @@
+   ./services/audio/jack.nix
+   ./services/audio/icecast.nix
+   ./services/audio/liquidsoap.nix
++  ./services/audio/librespot.nix
+   ./services/audio/mpd.nix
+   ./services/audio/mopidy.nix
+   ./services/audio/roon-server.nix
+diff --git a/nixos/modules/services/audio/librespot.nix b/nixos/modules/services/audio/librespot.nix
 new file mode 100644
-index 000000000000..19b97c0985c8
+index 000000000000..7449e22787ab
 --- /dev/null
-+++ b/pkgs/applications/audio/librespot/default.nix
-@@ -0,0 +1,40 @@
-+{lib, fetchFromGitHub, pkgs, alsaLib,
-+withALSA ? false,
-+withPulseAudio ? true, libpulseaudio ? null,
-+withPortAudio ? false, portaudio ? null,
-+pkgconfig, rustPlatform
-+}:
++++ b/nixos/modules/services/audio/librespot.nix
+@@ -0,0 +1,223 @@
++{ config, pkgs, lib, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "librespot";
-+  version = "0.1.1";
++with builtins;
++with lib;
++with types;
 +
-+  src = fetchFromGitHub {
-+    owner = "librespot-org";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1sdbjv8w2mfpv82rx5iy4s532l1767vmlrg9d8khnvh8vrm2lshy";
++let
++  cfg = config.services.librespot;
++in
++{
++  options = {
++    services.librespot = {
++      enable = mkEnableOption "librespot: Open Source Spotify client library";
++
++      cache = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Path to a directory where files will be cached.";
++      };
++
++      enableAudioCache = mkOption {
++        type = bool;
++        default = true;
++        description = "Enable caching of the audio data.";
++      };
++
++      name = mkOption {
++        type = str;
++        description = "Device name";
++      };
++
++      deviceType = mkOption {
++        type = enum [ "unknown" "computer" "tablet" "smarthphone" "speaker" "tv" "avr" "stb" "audiodongle" ];
++        default = "speaker";
++        description = "The displayed device type in Spotify clients. Can be unknown, computer, tablet, smartphone, speaker, tv, avr (Audio/Video Receiver), stb (Set-Top Box), and audiodongle. Defaults to speaker";
++      };
++
++      bitrate = mkOption {
++        type = nullOr int;
++        default = null;
++        description = "Bitrate (96, 160 or 320). Defaults to 160";
++      };
++
++      onevent = mkOption {
++        type = nullOr path;
++        default = null;
++        description = "The path to a script that gets run when one of librespot's events is triggered.";
++      };
++
++      verbose = mkOption {
++        type = bool;
++        default = false;
++        description = "Enable verbose output";
++      };
++
++      username = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Username to sign in with";
++      };
++
++      passwordFile = mkOption {
++        type = nullOr path;
++        default = null;
++        example = "/run/keys/spotify-password";
++        description = ''
++          A file containing the password corresponding to
++          <option>username</option>. Quote if you do not want to add the file to your nix store.
++        '';
++      };
++
++      enableDiscovery = mkOption {
++        type = bool;
++        default = true;
++        description = "Enable discovery mode";
++      };
++
++      device = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Audio device to use. (Only with the rodio/portaudio/alsa backends)";
++      };
++
++      mixer = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Mixer to use (softvol/alsa)";
++      };
++
++      mixerName = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "alsa mixer name e.g PCM or Master. Defaults to PCM";
++      };
++
++      mixerCard = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "alsa mixer card, e.g hw:0 or similar from aplay -l. Defaults to default";
++      };
++
++      mixerIndex = mkOption {
++        type = nullOr int;
++        default = null;
++        description = "alsa mixer index, Index of the cards mixer. Defaults to 0";
++      };
++
++      initalVolume = mkOption {
++        type = nullOr (ints.between 0 100);
++        default = null;
++        description = "Initial volume in %, once connected [0-100]";
++      };
++
++      enableVolumeNormalisation = mkOption {
++        type = bool;
++        default = false;
++        description = "Enables volume normalisation for librespot";
++      };
++
++      normalisationPregain = mkOption {
++        type = nullOr int;
++        default = null;
++        description = "A numeric value for pregain (dB). Only used when normalisation active.";
++      };
++
++      linearVolume = mkOption {
++        type = bool;
++        default = false;
++        description = "Enables linear volume scaling instead of logarithmic (default) scaling";
++      };
++
++      enableGapless = mkOption {
++        type = bool;
++        default = true;
++        description = "Enables gapless playback by forcing the sink to close b/w tracks";
++      };
++
++      zeroconfPort = mkOption {
++        type = nullOr port;
++        default = null;
++        description = "The port that the HTTP server advertised on zeroconf will use [1-65535]. Ports <= 1024 may require root priviledges.";
++      };
++
++      proxy = mkOption {
++        type = nullOr str;
++        default = null;
++        description = "Use a proxy for resolving the access point. Proxy should be an HTTP proxy in the form http://ip:port, and can also be passed using the all-lowercase http_proxy environment variable.";
++      };
++    };
 +  };
 +
-+  cargoSha256 = "0zi50imjvalwl6pxl35qrmbg74j5xdfaws8v69am4g9agbfjvlms";
++  config = mkIf cfg.enable {
++    environment.systemPackages = with pkgs; [ librespot ];
 +
-+  nativeBuildInputs = [ pkgconfig ];
++    systemd.services.librespot = {
++      description = "librespot";
 +
-+  buildInputs = [ alsaLib ]
-+    ++ lib.optional withPulseAudio libpulseaudio
-+    ++ lib.optional withPortAudio portaudio;
++      after    = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      script = concatStringsSep " \\\n  " ([
++          "${pkgs.librespot}/bin/librespot -n ${escapeShellArg cfg.name} " ]
++        ++ optional (cfg.cache != null) "--cache ${escapeShellArg cfg.chache} "
++        ++ optional (!cfg.enableAudioCache) "--disable-audio-cache "
++        ++ optional (cfg.deviceType != "speaker") "--device-type ${escapeShellArg cfg.device-type} "
++        ++ optional (cfg.bitrate != null) "-b ${toString cfg.bitrate} "
++        ++ optional (cfg.onevent != null) "--onevent ${escapeShellArg cfg.onevent} "
++        ++ optional (cfg.verbose) "--verbose "
++        ++ optional (cfg.username != null) "--username ${escapeShellArg cfg.username} "
++        ++ optional (cfg.passwordFile != null) "--password $(< ${cfg.passwordFile}) "
++        ++ optional (!cfg.enableDiscovery) "--disable-discovery "
++        ++ optional (cfg.device != null) "--device ${escapeShellArg cfg.device} "
++        ++ optional (cfg.mixer != null) "--mixer ${escapeShellArg cfg.mixer} "
++        ++ optional (cfg.mixerName != null) "--mixer-name ${escapeShellArg cfg.mixerName} "
++        ++ optional (cfg.mixerCard != null) "--mixer-card ${escapeShellArg cfg.mixerCard} "
++        ++ optional (cfg.mixerIndex != null) "--mixer-index ${toString cfg.mixerIndex} "
++        ++ optional (cfg.initalVolume != null) "--inital-volume ${toString cfg.initalVolume} "
++        ++ optional (cfg.enableVolumeNormalisation) "--enable-volume-normalisation "
++        ++ optional (cfg.normalisationPregain != null) "--normalisation-pregain ${escapeShellArg cfg.normalisationPregain} "
++        ++ optional (cfg.linearVolume) "--linear-volume "
++        ++ optional (!cfg.enableGapless) "--disable-gapless "
++        ++ optional (cfg.zeroconfPort != null) "--zeroconf-port ${toString cfg.zeroconfPort} "
++        ++ optional (cfg.proxy != null) "--proxy ${escapeShellArg cfg.proxy} "
++      );
++      serviceConfig = {
 +
-+  cargoBuildFlags = [
-+      "--no-default-features"
-+      "--features"
-+      "${lib.optionalString withALSA "alsa-backend,"}${lib.optionalString withPulseAudio "pulseaudio-backend,"}${lib.optionalString withPortAudio "portaudio-backend"}"
-+    ];
++        Type="simple";
++        Restart = "always";
++        RestartSec = "5s";
 +
-+  meta = with lib; {
-+    description = "Open Source Spotify client library";
-+    homepage = "https://github.com/librespot-org/librespot";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ Scriptkiddi ];
-+    platforms = platforms.all;
++        DynamicUser = true;
++        ProtectSystem = "strict"; # Prevent writing to most of /
++        ProtectHome = true; # Prevent accessing /home and /root
++        PrivateTmp = true; # Give an own directory under /tmp
++        PrivateDevices = true; # Deny access to most of /dev
++        ProtectKernelTunables = true; # Protect some parts of /sys
++        ProtectControlGroups = true; # Remount cgroups read-only
++        RestrictSUIDSGID = true; # Prevent creating SETUID/SETGID files
++        PrivateMounts = true; # Give an own mount namespace
++
++        # Capabilities
++        CapabilityBoundingSet = ""; # Allow no capabilities at all
++        NoNewPrivileges = true; # Disallow getting more capabilities. This is also implied by other options.
++
++        # Kernel stuff
++        ProtectKernelModules = true; # Prevent loading of kernel modules
++        SystemCallArchitectures = "native"; # Usually no need to disable this
++        ProtectKernelLogs = true; # Prevent access to kernel logs
++        ProtectClock = true; # Prevent setting the RTC
++
++        # Networking
++        RestrictAddressFamilies = ""; # Example: "AF_UNIX AF_INET AF_INET6"
++        PrivateNetwork = false;
++
++        # Misc
++        LockPersonality = true; # Prevent change of the personality
++        ProtectHostname = true; # Give an own UTS namespace
++        RestrictRealtime = true; # Prevent switching to RT scheduling
++        MemoryDenyWriteExecute = true; # Maybe disable this for interpreters like python
++        PrivateUsers = true; # If anything randomly breaks, it's mostly because of this
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 02a3f8ff8903..8bff02beed67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20014,6 +20014,12 @@ in
- 
-   leftwm = callPackage ../applications/window-managers/leftwm { };
- 
-+  librespot = callPackage ../applications/audio/librespot {
-+    withALSA = stdenv.isLinux;
-+    withPulseAudio = config.pulseaudio or stdenv.isLinux;
-+    withPortAudio = stdenv.isDarwin;
-+  };
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index af619ac99a32..97bdcaf7f40c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -169,6 +169,7 @@ in
+   latestKernel.hardened = handleTest ./hardened.nix { latestKernel = true; };
+   latestKernel.login = handleTest ./login.nix { latestKernel = true; };
+   leaps = handleTest ./leaps.nix {};
++  librespot = handleTest ./librespot.nix {};
+   lidarr = handleTest ./lidarr.nix {};
+   lightdm = handleTest ./lightdm.nix {};
+   limesurvey = handleTest ./limesurvey.nix {};
+diff --git a/nixos/tests/librespot.nix b/nixos/tests/librespot.nix
+new file mode 100644
+index 000000000000..2fa3fff0490d
+--- /dev/null
++++ b/nixos/tests/librespot.nix
+@@ -0,0 +1,21 @@
++import ./make-test-python.nix ({ pkgs, lib, ...} : {
++  name = "librespot";
++  meta.maintainers = with lib.maintainers; [ Scriptkiddi ];
 +
-   lwm = callPackage ../applications/window-managers/lwm { };
- 
-   musikcube = callPackage ../applications/audio/musikcube {};
++  machine =
++    { ... }:
++    {
++
++      services.librespot = {
++        enable = true;
++        name = "spotify test";
++        zeroconfPort = 15353;
++      };
++    };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("librespot.service")
++    machine.succeed("curl --insecure -L http://localhost:15353")
++  '';
++})
