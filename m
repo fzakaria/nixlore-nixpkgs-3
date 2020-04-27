@@ -1,27 +1,25 @@
-From: "samuelrivas" <samuelrivas@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.stylish-haskell: fix broken dependencies
-Date: Mon, 27 Apr 2020 06:22:32 +0000
-Message-ID: <85656.rc415541216@nixpkgs.nixlore.dev>
-In-Reply-To: <85656.rc412071482@nixpkgs.nixlore.dev>
-References: <85656@nixpkgs.nixlore.dev> <85656.rc412071482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
+Date: Mon, 27 Apr 2020 06:31:26 +0000
+Message-ID: <85930.rc415545386@nixpkgs.nixlore.dev>
+In-Reply-To: <85930.rc415479828@nixpkgs.nixlore.dev>
+References: <85930@nixpkgs.nixlore.dev> <85930.rc415479828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85656#discussion_r415541216
-X-GitHub-Login: samuelrivas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r415545386
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1421,6 +1421,16 @@ self: super: {
-> [...]
->  
-> +  # HsYAML-aeson depends on a more modern version of HsYAML than the one
-> +  # available in stackage's LTS 14.23
-> +  HsYAML-aeson = unmarkBroken (super.HsYAML-aeson.override {
-> +    HsYAML = self.HsYAML_0_2_1_0;
-> +  });
+> diff --git a/pkgs/development/dotnet-modules/python-language-server/create_deps.sh b/pkgs/development/dotnet-modules/python-language-server/create_deps.sh
+> @@ -0,0 +1,29 @@
 > +
-> +  stylish-haskell = (unmarkBroken super.stylish-haskell).override {
+> +# To use this script, clone the repo and set this variable to the checkout path:
+> +CHECKOUT_PATH=/home/tom/tools/microsoft-python-language-server/
+> +
+> +######################################################
+> +
+> +SCRIPTDIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
-Ok, done then.
+Hmm, why this change? I've been using this snippet for a long time and I don't think it can print anything.
