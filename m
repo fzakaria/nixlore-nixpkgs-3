@@ -1,27 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.cloudflare: init at 2.6.5
-Date: Tue, 28 Apr 2020 16:32:56 +0000
-Message-ID: <85773.r402013182@nixpkgs.nixlore.dev>
-In-Reply-To: <85773@nixpkgs.nixlore.dev>
-References: <85773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
+Date: Tue, 28 Apr 2020 16:34:31 +0000
+Message-ID: <85899.rc416758115@nixpkgs.nixlore.dev>
+In-Reply-To: <85899.patch.a3c6bf8c9514@nixpkgs.nixlore.dev>
+References: <85899@nixpkgs.nixlore.dev> <85899.patch.a3c6bf8c9514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85773#pullrequestreview-402013182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r416758115
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, buildPythonApplication, fetchPypi, pythonPackages }:
 
-LGTM
-
-Result of nixpkgs-review pr 85773 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-- python27Packages.auth0-python
-- python27Packages.cloudflare
-- python37Packages.auth0-python
-- python37Packages.cloudflare
-- python38Packages.auth0-python
-- python38Packages.cloudflare
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+make it more apparent that this is python3
+```suggestion
+{ stdenv, buildPythonApplication, fetchPypi, python3Packages }:
+```
