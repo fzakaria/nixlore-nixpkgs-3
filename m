@@ -1,27 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 2019.2.0 -> 3000.2
-Date: Tue, 28 Apr 2020 21:47:48 +0000
-Message-ID: <85561.r402236261@nixpkgs.nixlore.dev>
-In-Reply-To: <85561@nixpkgs.nixlore.dev>
-References: <85561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: test against multiple kernel versions
+Date: Tue, 28 Apr 2020 21:49:45 +0000
+Message-ID: <86055.rc416945153@nixpkgs.nixlore.dev>
+In-Reply-To: <86055.rc416355808@nixpkgs.nixlore.dev>
+References: <86055@nixpkgs.nixlore.dev> <86055.rc416355808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85561#pullrequestreview-402236261
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055#discussion_r416945153
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/wireguard/default.nix b/nixos/tests/wireguard/default.nix
+> @@ -1,71 +1,28 @@
+> [...]
+> +, config ? { }
+> +, pkgs ? import ../../.. { inherit system config; }
+> +}:
+> +
+> +with pkgs.lib;
+> +
+> +let
+> +  kernelVersionsToTest = [ "4.19" "5.4" "latest" ];
 
-Diff LGTM, better formatting than before. Minor note on repetition of version in ``msgpack``.
-
-Builds locally with ``nixpkgs-review``
-(note: no tests run other than build)
-```
-https://github.com/NixOS/nixpkgs/pull/85561
-1 package built:
-salt
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+so basically 5.4 (as latest LTS) and latest?
