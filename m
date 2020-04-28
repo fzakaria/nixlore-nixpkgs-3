@@ -1,601 +1,582 @@
 From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] adding sulong and patched llvm to graalvmPackages.sdk
-Date: Tue, 28 Apr 2020 18:47:04 +0000
-Message-ID: <86244.patch.176024bb89b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] graalpython added and sulong linking problems fixed
+Date: Tue, 28 Apr 2020 18:47:05 +0000
+Message-ID: <86244.patch.a75126c34287@nixpkgs.nixlore.dev>
 In-Reply-To: <86244@nixpkgs.nixlore.dev>
 References: <86244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/176024bb89b848ac5c4a79acd4c969e4441ce741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/a75126c34287cd27f1f07c641ed0c966dcffe190
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/graalvm/ce/llvm.nix |  49 +++
- .../compilers/graalvm/ce/mx.py.patch          | 345 ++++++++++++++++++
- pkgs/development/compilers/graalvm/ce/sdk.nix |  34 +-
- .../graalvm/ce/sulong_llvm_setjmp.patch       |  16 +
- .../compilers/graalvm/community-edition.nix   |   9 +-
- 5 files changed, 443 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/compilers/graalvm/ce/llvm.nix
- create mode 100644 pkgs/development/compilers/graalvm/ce/mx.py.patch
- create mode 100644 pkgs/development/compilers/graalvm/ce/sulong_llvm_setjmp.patch
+ .../compilers/graalvm/ce/jvmci8.nix           |   1 +
+ .../development/compilers/graalvm/ce/llvm.nix |   1 +
+ pkgs/development/compilers/graalvm/ce/sdk.nix | 132 +++++++++++++-----
+ .../compilers/graalvm/community-edition.nix   |  90 ++++--------
+ .../graalvm/suites/graalpython/build.xml      |  62 ++++++++
+ .../suites/graalpython/graalpython.nix        | 114 +++++++++++++++
+ .../graalvm/suites/graalpython/setup.py.patch |  13 ++
+ pkgs/top-level/all-packages.nix               |   8 +-
+ 8 files changed, 319 insertions(+), 102 deletions(-)
+ create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/build.xml
+ create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
+ create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
 
+diff --git a/pkgs/development/compilers/graalvm/ce/jvmci8.nix b/pkgs/development/compilers/graalvm/ce/jvmci8.nix
+index dd5ec37d3f05..be6f3fe4a22a 100644
+--- a/pkgs/development/compilers/graalvm/ce/jvmci8.nix
++++ b/pkgs/development/compilers/graalvm/ce/jvmci8.nix
+@@ -247,3 +247,4 @@ stdenv.mkDerivation rec {
+   dontStrip = true; # stripped javac crashes with "segmentaion fault"
+   inherit (openjdk) meta;
+ }
++
 diff --git a/pkgs/development/compilers/graalvm/ce/llvm.nix b/pkgs/development/compilers/graalvm/ce/llvm.nix
-new file mode 100644
-index 000000000000..abc80a69fc4f
---- /dev/null
+index abc80a69fc4f..869a5850616b 100644
+--- a/pkgs/development/compilers/graalvm/ce/llvm.nix
 +++ b/pkgs/development/compilers/graalvm/ce/llvm.nix
-@@ -0,0 +1,49 @@
-+# This file contains a patched and precompiled
-+# llvm suite for graal-sulong
-+{ stdenv, lib, fetchurl, glibc_multi, zlib }:
+@@ -47,3 +47,4 @@ in stdenv.mkDerivation rec {
+   '';
+   dontStrip = true;
+ }
 +
-+let llvm-compiler-rt = fetchurl {
-+  url = "https://lafo.ssw.uni-linz.ac.at/pub/llvm-org/compiler-rt-llvmorg-9.0.0-4-g9cf46c329d-bgf06552bd84-linux-amd64.tar.gz";
-+  sha256 = "1y4shcmdn8ychisgml0mshjs4rwd5pbsb179bqj73hdv1v5qsdy1";
-+};
-+
-+in stdenv.mkDerivation rec {
-+  version = "9.0.0-4";
-+  pname = "llvm-sulong";
-+  src = fetchurl {
-+    url = "https://lafo.ssw.uni-linz.ac.at/pub/llvm-org/llvm-llvmorg-9.0.0-4-g9cf46c329d-bgf06552bd84-linux-amd64.tar.gz";
-+    sha256 = "1r0xki4c17dc36iyy3v2cndbws06hn0l3mg4pphw4hajrjx0almd";
-+  };
-+  sourceRoot = ".";
-+
-+  buildPhase = ''
-+    find ./bin -type f -executable -exec patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib (placeholder "out")]} '{}' \;
-+    patchelf --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib (placeholder "out")]} lib/*.so*
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out
-+
-+    # Should contain just one lib dir
-+    tar -xf ${llvm-compiler-rt} -C $out
-+
-+    cp -r bin $out
-+    cp -r include $out
-+    cp -rf ${glibc_multi.out}/lib/* $out/lib
-+    cp -rf lib/* $out/lib
-+    cp -r ${stdenv.cc.bintools.libc.dev}/* $out
-+  '';
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    # Make sure that the binaries can run
-+    $out/bin/clang -help > /dev/null
-+    $out/bin/opt -help > /dev/null
-+
-+    # libc headers from stdenv needs to be bundled too
-+    stat $out/include/stdlib.h > /dev/null
-+    stat $out/include/stdio.h > /dev/null
-+  '';
-+  dontStrip = true;
-+}
-diff --git a/pkgs/development/compilers/graalvm/ce/mx.py.patch b/pkgs/development/compilers/graalvm/ce/mx.py.patch
-new file mode 100644
-index 000000000000..28a73ba0abff
---- /dev/null
-+++ b/pkgs/development/compilers/graalvm/ce/mx.py.patch
-@@ -0,0 +1,345 @@
-+diff --git a/mx.py b/mx.py
-+index bea1c22..3356bd6 100755
-+--- a/mx.py
-++++ b/mx.py
-+@@ -238,21 +238,7 @@ def _check_file_with_sha1(path, sha1, sha1path, mustExist=True, newFile=False, l
-+             f.write(value or sha1OfFile(path))
-+ 
-+     if exists(path):
-+-        if sha1Check and sha1:
-+-            if not _sha1CachedValid() or (newFile and sha1 != _sha1Cached()):
-+-                logv('Create/update SHA1 cache file ' + sha1path)
-+-                _writeSha1Cached()
-+-
-+-            if sha1 != _sha1Cached():
-+-                computedSha1 = sha1OfFile(path)
-+-                if sha1 == computedSha1:
-+-                    warn('Fixing corrupt SHA1 cache file ' + sha1path)
-+-                    _writeSha1Cached(computedSha1)
-+-                    return True
-+-                if logErrors:
-+-                    size = os.path.getsize(path)
-+-                    log_error('SHA1 of {} [size: {}] ({}) does not match expected value ({})'.format(TimeStampFile(path), size, computedSha1, sha1))
-+-                return False
-++        return True
-+     elif mustExist:
-+         if logErrors:
-+             log_error("'{}' does not exist".format(path))
-+@@ -1070,46 +1056,8 @@ class SuiteImport:
-+         version = import_dict.get("version")
-+         suite_dir = None
-+         version_from = import_dict.get("versionFrom")
-+-        if version_from and version:
-+-            abort("In import for '{}': 'version' and 'versionFrom' can not be both set".format(name), context=context)
-+-        if version is None and version_from is None:
-+-            if not (in_subdir and (importer.vc_dir != importer.dir or isinstance(importer, BinarySuite))):
-+-                abort("In import for '{}': No version given and not a 'subdir' suite of the same repository".format(name), context=context)
-+-            if importer.isSourceSuite():
-+-                suite_dir = join(importer.vc_dir, name)
-+-            version = importer.version()
-+-        if urls is None:
-+-            if not in_subdir:
-+-                if import_dict.get("subdir") is None and importer.vc_dir != importer.dir:
-+-                    warn("In import for '{}': No urls given but 'subdir' is not set, assuming 'subdir=True'".format(name), context)
-+-                    in_subdir = True
-+-                else:
-+-                    abort("In import for '{}': No urls given and not a 'subdir' suite".format(name), context=context)
-+-            return SuiteImport(name, version, None, None, dynamicImport=dynamicImport, in_subdir=in_subdir, version_from=version_from, suite_dir=suite_dir)
-+-        # urls a list of alternatives defined as dicts
-+-        if not isinstance(urls, list):
-+-            abort('suite import urls must be a list', context=context)
-+-        urlinfos = []
-+-        mainKind = None
-+-        for urlinfo in urls:
-+-            if isinstance(urlinfo, dict) and urlinfo.get('url') and urlinfo.get('kind'):
-+-                kind = urlinfo.get('kind')
-+-                if not VC.is_valid_kind(kind):
-+-                    abort('suite import kind ' + kind + ' illegal', context=context)
-+-            else:
-+-                abort('suite import url must be a dict with {"url", kind", attributes', context=context)
-+-            vc = vc_system(kind)
-+-            if kind != 'binary':
-+-                assert not mainKind or mainKind == kind, "Only expecting one non-binary kind"
-+-                mainKind = kind
-+-            url = mx_urlrewrites.rewriteurl(urlinfo.get('url'))
-+-            urlinfos.append(SuiteImportURLInfo(url, kind, vc))
-+-        vc_kind = None
-+-        if mainKind:
-+-            vc_kind = mainKind
-+-        elif urlinfos:
-+-            vc_kind = 'binary'
-+-        return SuiteImport(name, version, urlinfos, vc_kind, dynamicImport=dynamicImport, in_subdir=in_subdir, version_from=version_from, suite_dir=suite_dir)
-++        suite_dir = join(get_env('MX_GIT_CACHE_DIR'), name)
-++        return SuiteImport(name, version, [], None, True, in_subdir=in_subdir, version_from=version_from, suite_dir=suite_dir)
-+ 
-+     @staticmethod
-+     def get_source_urls(source, kind=None):
-+@@ -1482,8 +1430,6 @@ class Suite(object):
-+     :type dists: list[Distribution]
-+     """
-+     def __init__(self, mxDir, primary, internal, importing_suite, load, vc, vc_dir, dynamicallyImported=False):
-+-        if primary is True and vc_dir is None:
-+-            abort("The primary suite must be in a vcs repository")
-+         self.imported_by = [] if primary else [importing_suite]
-+         self.mxDir = mxDir
-+         self.dir = dirname(mxDir)
-+@@ -1511,7 +1457,7 @@ class Suite(object):
-+         self._outputRoot = None
-+         self._preloaded_suite_dict = None
-+         self.vc = vc
-+-        self.vc_dir = vc_dir
-++        self.vc_dir = get_env('MX_GIT_CACHE_DIR')
-+         self._preload_suite_dict()
-+         self._init_imports()
-+         if load:
-+@@ -1556,18 +1502,8 @@ class Suite(object):
-+         Gets the root of the directory hierarchy under which generated artifacts for this
-+         suite such as class files and annotation generated sources should be placed.
-+         """
-+-        if not self._outputRoot:
-+-            outputRoot = self._get_early_suite_dict_property('outputRoot')
-+-            if outputRoot:
-+-                self._outputRoot = realpath(_make_absolute(outputRoot.replace('/', os.sep), self.dir))
-+-            elif get_env('MX_ALT_OUTPUT_ROOT') is not None:
-+-                self._outputRoot = realpath(_make_absolute(join(get_env('MX_ALT_OUTPUT_ROOT'), self.name), self.dir))
-+-            else:
-+-                self._outputRoot = self.getMxCompatibility().getSuiteOutputRoot(self)
-+-        if platformDependent:
-+-            return os.path.join(self._outputRoot, get_os() + '-' + get_arch())
-+-        else:
-+-            return self._outputRoot
-++        self._outputRoot = get_env('MX_NIX_OUTPUT_ROOT')
-++        return self._outputRoot
-+ 
-+     def get_mx_output_dir(self):
-+         """
-+@@ -2420,7 +2356,9 @@ class Repository(SuiteConstituent):
-+ class SourceSuite(Suite):
-+     """A source suite"""
-+     def __init__(self, mxDir, primary=False, load=True, internal=False, importing_suite=None, dynamicallyImported=False):
-+-        vc, vc_dir = VC.get_vc_root(dirname(mxDir), abortOnError=False)
-++        vc, vc_dir_test = VC.get_vc_root(dirname(mxDir), abortOnError=False)
-++        vc_dir = get_env('MX_GIT_CACHE_DIR')
-++        warn("LOOKING FOR: " + mxDir)
-+         Suite.__init__(self, mxDir, primary, internal, importing_suite, load, vc, vc_dir, dynamicallyImported=dynamicallyImported)
-+         logvv("SourceSuite.__init__({}), got vc={}, vc_dir={}".format(mxDir, self.vc, self.vc_dir))
-+         self.projects = []
-+@@ -2469,17 +2407,7 @@ class SourceSuite(Suite):
-+         """
-+         Gets the release tag from VC or create a time based once if VC is unavailable
-+         """
-+-        if snapshotSuffix not in self._releaseVersion:
-+-            _version = self._get_early_suite_dict_property('version')
-+-            if _version and self.getMxCompatibility().addVersionSuffixToExplicitVersion():
-+-                if not self.is_release():
-+-                    _version = _version + '-' + snapshotSuffix
-+-            if not _version:
-+-                _version = self.vc.release_version_from_tags(self.vc_dir, self.name, snapshotSuffix=snapshotSuffix)
-+-            if not _version:
-+-                _version = 'unknown-{0}-{1}'.format(platform.node(), time.strftime('%Y-%m-%d_%H-%M-%S_%Z'))
-+-            self._releaseVersion[snapshotSuffix] = _version
-+-        return self._releaseVersion[snapshotSuffix]
-++        return get_env('version')
-+ 
-+     def scm_metadata(self, abortOnError=False):
-+         scm = self.scm
-+@@ -3008,12 +2936,8 @@ def _find_suite_import(importing_suite, suite_import, fatalIfMissing=True, load=
-+         Attempts to locate an existing suite in the local context
-+         Returns the path to the mx.name dir if found else None
-+         """
-+-        if mode == 'binary':
-+-            # binary suites are always stored relative to the importing suite in mx-private directory
-+-            return importing_suite._find_binary_suite_dir(suite_import.name)
-+-        else:
-+-            # use the SuiteModel to locate a local source copy of the suite
-+-            return _suitemodel.find_suite_dir(suite_import)
-++        warn("FAKE MX CLONE" + str(join(get_env('MX_GIT_CACHE_DIR'), suite_import.name, "mx." + suite_import.name)))
-++        return join(get_env('MX_GIT_CACHE_DIR'), suite_import.name, "mx." + suite_import.name)
-+ 
-+     def _get_import_dir(url, mode):
-+         """Return directory where the suite will be cloned to"""
-+@@ -3853,7 +3777,7 @@ def getmtime(name):
-+     """
-+     Wrapper for builtin open function that handles long path names on Windows.
-+     """
-+-    return os.path.getmtime(_safe_path(name))
-++    return 315532800
-+ 
-+ 
-+ def stat(name):
-+@@ -4099,61 +4023,8 @@ def _attempt_download(url, path, jarEntryName=None):
-+     return False
-+ 
-+ def download(path, urls, verbose=False, abortOnError=True, verifyOnly=False):
-+-    """
-+-    Attempts to downloads content for each URL in a list, stopping after the first successful download.
-+-    If the content cannot be retrieved from any URL, the program is aborted, unless abortOnError=False.
-+-    The downloaded content is written to the file indicated by `path`.
-+-    """
-+-    if not verifyOnly:
-+-        ensure_dirname_exists(path)
-+-        assert not path.endswith(os.sep)
-+-
-+-    # https://docs.oracle.com/javase/7/docs/api/java/net/JarURLConnection.html
-+-    jarURLPattern = re.compile('jar:(.*)!/(.*)')
-+-    verify_errors = {}
-+-    for url in urls:
-+-        if not verifyOnly or verbose:
-+-            log('Downloading ' + url + ' to ' + path)
-+-        m = jarURLPattern.match(url)
-+-        jarEntryName = None
-+-        if m:
-+-            url = m.group(1)
-+-            jarEntryName = m.group(2)
-+-
-+-        if not _opts.trust_http and (url.lower().startswith('http://') or url.lower().startswith('ftp://')):
-+-            warn('Downloading from non-https URL {}. Use --trust-http mx option to suppress this warning.'.format(url))
-+-
-+-        if verifyOnly:
-+-            try:
-+-                conn = _urlopen(url, timeout=5, timeout_retries=1)
-+-                conn.close()
-+-            except (IOError, socket.timeout) as e:
-+-                _suggest_tlsv1_error(e)
-+-                verify_errors[url] = e
-+-        else:
-+-            for i in range(4):
-+-                if i != 0:
-+-                    time.sleep(1)
-+-                    warn('Retry {} to download from {}'.format(i, url))
-+-                if _attempt_download(url, path, jarEntryName):
-+-                    return True # Download was successful
-+-
-+-    verify_msg = None
-+-    if verifyOnly and len(verify_errors) > 0: # verify-mode -> print error details
-+-        verify_msg = 'Could not download to ' + path + ' from any of the following URLs: ' + ', '.join(urls)
-+-        for url, e in verify_errors.items():
-+-            verify_msg += '\n  ' + url + ': ' + str(e)
-+-
-+-    if verifyOnly and len(verify_errors) < len(urls): # verify-mode at least one success -> success
-+-        if verify_msg is not None:
-+-            warn(verify_msg)
-+-        return True
-+-    else: # Either verification error or no download was successful
-+-        if abortOnError:
-+-            abort(verify_msg)
-+-        else:
-+-            warn(verify_msg)
-+-            return False
-++    print("FAKE download(path={} urls={} verbose={} abortOnError={} verifyOnly={})".format(path, urls, verbose, abortOnError, verifyOnly))
-++    return True
-+ 
-+ def update_file(path, content, showDiff=False):
-+     """
-+@@ -5502,10 +5373,12 @@ class LayoutDistribution(AbstractDistribution):
-+                 yield (destination, source_dict)
-+ 
-+     def _install_source(self, source, output, destination, archiver):
-++        warn("INSTALL SOURCE: " + str(source) + " to: " + str(join(output, destination)))
-+         clean_destination = destination
-+         if destination.startswith('./'):
-+             clean_destination = destination[2:]
-+         absolute_destination = join(output, clean_destination.replace('/', os.sep))
-++        warn("INSTALL SOURCE ABS DEST: " + str(absolute_destination))
-+         source_type = source['source_type']
-+         provenance = "{}<-{}".format(destination, source['_str_'])
-+ 
-+@@ -5562,6 +5435,7 @@ class LayoutDistribution(AbstractDistribution):
-+                     shutil.copy(src, absolute_destination)
-+ 
-+         def _install_source_files(files, include=None, excludes=None, optional=False, archive=True):
-++            source['_str_'] = source['_str_'].replace("file:", "")
-+             excludes = excludes or []
-+             if destination.endswith('/'):
-+                 ensure_dir_exists(absolute_destination)
-+@@ -5753,13 +5627,18 @@ class LayoutDistribution(AbstractDistribution):
-+             def _rel_arcname(_source_file):
-+                 return os.path.relpath(_source_file, files_root)
-+             _arcname_f = _rel_arcname
-+-            if not self.suite.vc.locate(self.suite.vc_dir, file_path, abortOnError=False):
-+-                absolute_source = isabs(source_path)
-+-                if absolute_source:
-+-                    _arcname_f = lambda a: a
-+-                warn("Adding file which is not in the repository: '{}' in '{}'".format(file_path, destination), context=self)
-++            warn("LOOKING FOR: '{}' TO BE INSTALLED TO: '{}' ABS: '{}'".format(file_path, destination, absolute_destination))
-++            if not os.path.isdir(file_path) and not os.path.isfile(file_path):
-++                warn("SKIPPING FILE WITH BROKEN PATH: '{}'".format(file_path))
-++                output_done = True
-++                return
-+             elif isabs(source_path):
-+-                abort("Source should not be absolute: '{}' in '{}'".format(source_path, destination), context=self)
-++                if os.path.isdir(file_path):
-++                    os.system("cp -r " + file_path + "/*" + " " + absolute_destination)
-++                else:
-++                    os.system("cp -f " + file_path + " " + absolute_destination)
-++                output_done = True
-++                return
-+             _install_source_files(((source_file, _arcname_f(source_file)) for source_file in glob.iglob(file_path)), include=source_path, excludes=source.get('exclude'))
-+         elif source_type == 'link':
-+             link_target = source['path']
-+@@ -7981,30 +7860,6 @@ class PackedResourceLibrary(ResourceLibrary):
-+ 
-+     def get_path(self, resolve):
-+         extract_path = _make_absolute(self.extract_path, self.suite.dir)
-+-        download_path = super(PackedResourceLibrary, self).get_path(resolve)
-+-        if resolve and self._check_extract_needed(extract_path, download_path):
-+-            extract_path_tmp = tempfile.mkdtemp(suffix=basename(extract_path), dir=dirname(extract_path))
-+-            try:
-+-                # extract archive
-+-                Extractor.create(download_path).extract(extract_path_tmp)
-+-                # ensure modification time is up to date
-+-                os.utime(extract_path_tmp, None)
-+-                logv("Moving temporary directory {} to {}".format(extract_path_tmp, extract_path))
-+-                try:
-+-                    # attempt atomic overwrite
-+-                    os.rename(extract_path_tmp, extract_path)
-+-                except OSError:
-+-                    # clean destination & re-try for cases where atomic overwrite doesn't work
-+-                    rmtree(extract_path, ignore_errors=True)
-+-                    os.rename(extract_path_tmp, extract_path)
-+-            except OSError as ose:
-+-                # Rename failed. Race with other process?
-+-                if self._check_extract_needed(extract_path, download_path):
-+-                    # ok something really went wrong
-+-                    abort("Extracting {} failed!".format(download_path), context=ose)
-+-            finally:
-+-                rmtree(extract_path_tmp, ignore_errors=True)
-+-
-+         return extract_path
-+ 
-+     def _check_download_needed(self):
-+@@ -8525,7 +8380,7 @@ class VC(_with_metaclass(ABCMeta, object)):
-+         :param bool abortOnError: if True abort on error
-+         :return: True if update performed, False otherwise
-+         """
-+-        abort(self.kind + " update_to_branch is not implemented")
-++        self.run(['hg', vcdir] + cmd)
-+ 
-+     def is_release_from_tags(self, vcdir, prefix):
-+         """
-+@@ -8926,7 +8781,7 @@ class HgConfig(VC):
-+                 return None
-+ 
-+     def parent_info(self, vcdir, abortOnError=True):
-+-        out = self.hg_command(vcdir, ["log", "-r", ".", "--template", "{author}|||{date|hgdate}"], abortOnError=abortOnError)
-++        out = "nixbld@localhost|||1586693534 0"
-+         author, date = out.split("|||")
-+         ts, _ = date.split(" ")
-+         return self._sanitize_parent_info({
-+@@ -9085,7 +8940,7 @@ class HgConfig(VC):
-+         elif not isinstance(patterns, list):
-+             patterns = [patterns]
-+         out = LinesOutputCapture()
-+-        rc = self.run(['hg', 'locate', '-R', vcdir] + patterns, out=out, nonZeroIsFatal=False)
-++        rc = self.run(['hg', 'locate', '-R', vcdir] + fixed_patterns, out=out, nonZeroIsFatal=False)
-+         if rc == 1:
-+             # hg locate returns 1 if no matches were found
-+             return []
-+@@ -14271,6 +14126,7 @@ class Archiver(SafeFileCreation):
-+ 
-+     def _add_zip(self, filename, archive_name, provenance):
-+         self._add_provenance(archive_name, provenance)
-++        os.utime(filename, (315532800, 315532800))
-+         self.zf.write(filename, archive_name)
-+ 
-+     def _add_str_zip(self, data, archive_name, provenance):
 diff --git a/pkgs/development/compilers/graalvm/ce/sdk.nix b/pkgs/development/compilers/graalvm/ce/sdk.nix
-index 915edc72dd9d..243a13cfe92c 100644
+index 243a13cfe92c..505d996b7a47 100644
 --- a/pkgs/development/compilers/graalvm/ce/sdk.nix
 +++ b/pkgs/development/compilers/graalvm/ce/sdk.nix
-@@ -1,5 +1,6 @@
+@@ -1,13 +1,13 @@
  { stdenv
  , lib
-+, llvm
+-, llvm
  , bash
++, callPackage
++, glibc
  , sdkVersion
  , graalVMSource
-@@ -11,7 +12,6 @@
+ , jvmci
+ , openjdk
+ , makeMxCache
+-, makeMxGitCache
+ , mx
  , ninja
  , python27withPackages
- , mercurial_4
--, clang
+@@ -15,14 +15,15 @@
  , zlib
  }:
  
-@@ -20,18 +20,19 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++let
++llvmHome = callPackage ./llvm.nix {};
++result = stdenv.mkDerivation rec {
+   version = sdkVersion;
    pname = "sdk";
    src = graalVMSource;
    buildInputs = [
--    mx clang ninja python27withPackages
-+    llvm mx ninja python27withPackages
+-    llvm mx ninja python27withPackages
++    mx ninja python27withPackages
      mercurial_4 jvmci zlib
-+    stdenv.cc.bintools.libc.bin
+-    stdenv.cc.bintools.libc.bin
    ];
  
--  patches = [ ./mx_truffle.py.patch ./mx_compiler.py.patch ];
-+  patches = [ ./mx_truffle.py.patch ./mx_compiler.py.patch ./sulong_llvm_setjmp.patch ];
+   patches = [ ./mx_truffle.py.patch ./mx_compiler.py.patch ./sulong_llvm_setjmp.patch ];
+@@ -48,7 +49,7 @@ stdenv.mkDerivation rec {
+     chmod +w -R $NIX_BUILD_TOP/jvmci
  
-   postUnpack = ''
--
-     export MX_CACHE_DIR=$NIX_BUILD_TOP/mxcache
-     export MX_GIT_CACHE_DIR=$NIX_BUILD_TOP/$sourceRoot
-     export MX_ALT_OUTPUT_ROOT=$NIX_BUILD_TOP
-     export MX_NIX_OUTPUT_ROOT=$MX_ALT_OUTPUT_ROOT
-+
-     ${makeMxCache { depList = (import ./graal-mxcache.nix { inherit stdenv lib; }); outputDir = "$MX_CACHE_DIR"; }}
- 
-     ( cd $MX_GIT_CACHE_DIR
-@@ -66,9 +67,29 @@ stdenv.mkDerivation rec {
-       --replace '-H:MaxRuntimeCompileMethods=1400' \
-                 '-H:MaxRuntimeCompileMethods=2800'
- 
-+    substituteInPlace sulong/mx.sulong/suite.py \
-+      --replace '<path:LLVM_TOOLCHAIN>' '${llvm}'
-+
-+    substituteInPlace sulong/mx.sulong/mx_sulong.py \
-+      --replace '#!/usr/bin/env bash' '#!${bash}/bin/bash'
-+
-+    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.native/Makefile \
-+      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+
-+    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.mock/Makefile \
-+      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+
-+    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.native/Makefile \
-+      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+
-+    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.tck.native/Makefile \
-+      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+
-     patchShebangs substratevm/mx.substratevm/rebuild-images.sh
+     # replace truffle makefile
+-    cp ${./truffle.make} /build/truffle.make
++    cp ${./truffle.make} $NIX_BUILD_TOP/truffle.make
+     rm $sourceRoot/truffle/src/libffi/patches/others/0001-Add-mx-bootstrap-Makefile.patch
    '';
  
-+  EXTRA_CFLAGS = "-I${stdenv.cc.bintools.libc.dev}/include -I${llvm}/include";
-+
+@@ -68,55 +69,120 @@ stdenv.mkDerivation rec {
+                 '-H:MaxRuntimeCompileMethods=2800'
+ 
+     substituteInPlace sulong/mx.sulong/suite.py \
+-      --replace '<path:LLVM_TOOLCHAIN>' '${llvm}'
++      --replace '<path:LLVM_TOOLCHAIN>' '${llvmHome}'
+ 
+     substituteInPlace sulong/mx.sulong/mx_sulong.py \
+       --replace '#!/usr/bin/env bash' '#!${bash}/bin/bash'
+ 
+-    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.native/Makefile \
+-      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
++    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/Makefile \
++      --replace '$(EXTRA_CXXFLAGS)' "-nostdlib -I${llvmHome}/include/c++/v1"
+ 
+-    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.mock/Makefile \
+-      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
++    substituteInPlace sulong/projects/com.oracle.truffle.llvm.toolchain.launchers/src/com/oracle/truffle/llvm/toolchain/launchers/common/Driver.java \
++      --replace 'getLLVMExecutable(exe).toString()' '"${llvmHome}/bin/" + exe'
+ 
+-    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.native/Makefile \
+-      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
+-
+-    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.tck.native/Makefile \
+-      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
++    # Always print compiler errors/warnings (this makes debugging in nix much more plesant)
++    substituteInPlace substratevm/src/com.oracle.svm.hosted/src/com/oracle/svm/hosted/c/codegen/CCompilerInvoker.java \
++      --replace '(String line : lines) {' '(String line : lines) {System.out.println(line);'
+ 
+     patchShebangs substratevm/mx.substratevm/rebuild-images.sh
+-  '';
+ 
+-  EXTRA_CFLAGS = "-I${stdenv.cc.bintools.libc.dev}/include -I${llvm}/include";
++    # The patched llvm9 seems clueless about include locations
++    for mkfile in $(find sulong -type f -name Makefile); do
++      substituteInPlace $mkfile \
++        --replace '$(CLANG)' '$(CLANG) -I${glibc.dev}/include -fuse-ld=lld -nostdlib' || true
++      substituteInPlace $mkfile \
++        --replace '$(CLANGXX)' '$(CLANGXX) -I${glibc.dev}/include -fuse-ld=lld -nostdlib' || true
++    done
++  '';
+ 
    buildPhase = ''
++    export PATH=$PATH:${llvmHome}/bin
      export MX_GIT_CACHE='refcache'
-     export JAVA_HOME=/build/openjdk
-@@ -78,20 +99,21 @@ stdenv.mkDerivation rec {
-     cd vm
-     mx-internal \
-      --max-cpus 1 \
--     --dynamicimports substratevm \
-+     --dynamicimports substratevm,sulong,vm \
-      --suite compiler \
-      --suite sdk \
-      --suite vm \
-      --suite tools \
-      --suite regex \
-      --suite truffle \
-+     --suite sulong \
-      build
+-    export JAVA_HOME=/build/openjdk
++    export JAVA_HOME=$NIX_BUILD_TOP/openjdk
+     export JVMCI_VERSION_CHECK='ignore'
+     export JAVA_HOME=$NIX_BUILD_TOP/jvmci
+ 
+-    cd vm
+-    mx-internal \
+-     --max-cpus 1 \
+-     --dynamicimports substratevm,sulong,vm \
+-     --suite compiler \
+-     --suite sdk \
+-     --suite vm \
+-     --suite tools \
+-     --suite regex \
+-     --suite truffle \
+-     --suite sulong \
+-     build
++    ( cd vm
++      mx-internal \
++       --max-cpus 1 \
++       --dynamicimports substratevm,sulong,vm,regex \
++       --suite compiler \
++       --suite sdk \
++       --suite vm \
++       --suite tools \
++       --suite regex \
++       --suite truffle \
++       --suite sulong \
++       build )
    '';
  
    installPhase = ''
      mkdir -p $out
      rm -rf $MX_NIX_OUTPUT_ROOT/GRAALVM_*STAGE1*
--    cp -rf $MX_NIX_OUTPUT_ROOT/GRAALVM*/graalvm-unknown*/{bin,include,jre,lib,share} $out
-+    cp -rf $MX_NIX_OUTPUT_ROOT/GRAALVM*/graalvm-unknown*/{bin,include,jre,lib,release,share} $out
+     cp -rf $MX_NIX_OUTPUT_ROOT/GRAALVM*/graalvm-unknown*/{bin,include,jre,lib,release,share} $out
++    cp sulong/include/truffle.h $out/include
++
++    find $out/jre/lib/llvm/bin -type f -executable -exec patchelf \
++      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib ((placeholder "out") + "/jre/lib/llvm")]} '{}' \;
++    find $out/jre/lib/llvm/lib -type f -name '*.so*' -exec patchelf \
++      --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib ((placeholder "out") + "/jre/lib/llvm")]} '{}' \;
++
++    # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
++    substituteInPlace $out/jre/lib/security/java.security \
++      --replace file:/dev/random    file:/dev/./urandom \
++      --replace NativePRNGBlocking  SHA1PRNG
++
++    # copy static and dynamic libraries needed for static compilation
++    cp -rf ${glibc}/lib/* $out/jre/lib/svm/clibraries/linux-amd64/
++    cp ${glibc.static}/lib/* $out/jre/lib/svm/clibraries/linux-amd64/
++    cp ${zlib.static}/lib/libz.a $out/jre/lib/svm/clibraries/linux-amd64/libz.a
    '';
  
-   preFixup = jvmci.preFixup;
-diff --git a/pkgs/development/compilers/graalvm/ce/sulong_llvm_setjmp.patch b/pkgs/development/compilers/graalvm/ce/sulong_llvm_setjmp.patch
-new file mode 100644
-index 000000000000..38a29fd8fbfd
---- /dev/null
-+++ b/pkgs/development/compilers/graalvm/ce/sulong_llvm_setjmp.patch
-@@ -0,0 +1,16 @@
-+diff --git a/sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/src/setjmp.c b/sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/src/setjmp.c
-+index 16b869354d8..3691739d13b 100644
-+--- a/sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/src/setjmp.c
-++++ b/sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/src/setjmp.c
-+@@ -41,11 +41,3 @@ int sigsetjmp(sigjmp_buf env, int savesigs) {
-+   WARN_UNSUPPORTED(sigsetjmp);
-+   return 0;
-+ }
-+-
-+-void longjmp(jmp_buf env, int val) {
-+-  ERR_UNSUPPORTED(longjmp);
-+-}
-+-
-+-void siglongjmp(sigjmp_buf env, int val) {
-+-  ERR_UNSUPPORTED(siglongjmp);
-+-}
+-  preFixup = jvmci.preFixup;
++  preFixup = jvmci.preFixup + ''
++    cat <<EOF >> $out/nix-support/setup-hook
++    if [ -z "\''${GRAALVM_HOME-}" ]; then export GRAALVM_HOME=$out; fi
++    EOF
++  '';
+   postFixup = openjdk.postFixup or null;
+   dontStrip = true; # stripped javac crashes with "segmentaion fault"
+-}
++
++  enableParallelBuilding = true;
++  passthru.home = result;
++  passthru.jre = "${result}/jre";
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    echo ${lib.escapeShellArg ''
++      public class HelloWorld {
++        public static void main(String[] args) {
++          System.out.println("Hello World");
++        }
++      }
++    ''} > HelloWorld.java
++    $out/bin/javac HelloWorld.java
++
++    # run on JVM with Graal Compiler
++    $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld
++    $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
++
++    # Ahead-Of-Time compilation
++    $out/bin/native-image --no-server HelloWorld
++    ./helloworld
++    ./helloworld | fgrep 'Hello World'
++
++    # Ahead-Of-Time compilation with --static
++    $out/bin/native-image --no-server --static HelloWorld
++    ./helloworld
++    ./helloworld | fgrep 'Hello World'
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/oracle/graal;
++    description = "High-Performance Polyglot VM";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ volth hlolli ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" /*"aarch64-linux"*/ ];
++  };
++}; in result
++
 diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
-index d72edff24857..a8fe6a0dd72a 100644
+index a8fe6a0dd72a..951682469298 100644
 --- a/pkgs/development/compilers/graalvm/community-edition.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition.nix
-@@ -1,4 +1,5 @@
+@@ -1,49 +1,13 @@
  { stdenv
+-, callPackage
+-, Cocoa
+-, CoreFoundation
+-, Foundation
+-, JavaNativeFoundation
+-, JavaRuntimeSupport
+-, JavaVM
+-, bash
+-, bzip2
+-, curl
+-, ed
+-, fetchFromGitHub
+-, fetchgit
+-, fetchurl
+-, fetchzip
+-, gcc
+-, gfortran
+-, git
+-, glibc
+-, icu
+ , lib
+-, libiconv
+-, libobjc
+-, libresolv
+-, lzma
+-, makeWrapper
+-, mercurial_4
+-, newScope
+-, ninja
 +, callPackage
- , Cocoa
- , CoreFoundation
- , Foundation
-@@ -7,7 +8,6 @@
- , JavaVM
- , bash
- , bzip2
--, clang
- , curl
- , ed
- , fetchFromGitHub
-@@ -23,7 +23,6 @@
- , libiconv
- , libobjc
- , libresolv
--, llvm
- , lzma
- , makeWrapper
- , mercurial_4
-@@ -82,13 +81,14 @@ let
++, darwin
+ , openjdk8
+-, openjdk11
+-, openssl
+-, pcre
+-, perl
+ , python27
+-, readline
+-, ruby
+-, rsync
+-, setJavaClassPath
+-, unzip
+-, which
+-, writeScriptBin
+-, xcodebuild
+-, zlib
+-, pkgs
++, fetchgit
++, fetchurl
++, fetchFromGitHub
++, fetchpatch
+ }:
+ let
+   sdkVersion = "20.0.0";
+@@ -81,31 +45,33 @@ let
      };
    };
    python27withPackages = python27.withPackages (ps: [ ninja-syntax ]);
-+  llvm-sulong = callPackage ./ce/llvm.nix {};
-   # https://github.com/graalvm/openjdk8-jvmci-builder/issues/11#issuecomment-542195999
-   # openjdk8Static = openjdk8.override { static = true; };
-   callPackageGraal8 = newScope ({
-     openjdk = openjdk8.override { static = true; };
-     inherit stdenv sdkVersion fetchFromGitHub
-       makeMxCache makeMxGitCache graalVMSource
--      python27withPackages;
-+      python27withPackages ninja mercurial_4 bash;
-   }
-   );
+-  llvm-sulong = callPackage ./ce/llvm.nix {};
+-  # https://github.com/graalvm/openjdk8-jvmci-builder/issues/11#issuecomment-542195999
+-  # openjdk8Static = openjdk8.override { static = true; };
+-  callPackageGraal8 = newScope ({
+-    openjdk = openjdk8.override { static = true; };
+-    inherit stdenv sdkVersion fetchFromGitHub
+-      makeMxCache makeMxGitCache graalVMSource
+-      python27withPackages ninja mercurial_4 bash;
+-  }
+-  );
++  openjdk8Static = openjdk8.override { static = true; };
  in
-@@ -104,7 +104,8 @@ rec {
-         xcodebuild Cocoa;
+ rec {
+   graalvm8Packages = rec {
+-    mx = callPackageGraal8 ./ce/mx.nix {
+-      inherit makeWrapper fetchzip;
++    mx = callPackage ./ce/mx.nix { inherit python27withPackages; };
++    jvmci8 = callPackage ./ce/jvmci8.nix {
++      openjdk = openjdk8Static;
++      inherit mx makeMxCache;
++      inherit (darwin) libobjc;
++      inherit (darwin.apple_sdk.frameworks)
++        CoreFoundation Foundation JavaNativeFoundation
++        JavaVM JavaRuntimeSupport Cocoa;
++      # inherit libobjc CoreFoundation Foundation
++      #   JavaNativeFoundation JavaRuntimeSupport JavaVM
++      #   xcodebuild Cocoa
++      # libresolv
++      # inherit (darwin) libiconv libobjc;
      };
-     sdk = callPackageGraal8 ./ce/sdk.nix {
--      inherit jvmci mx clang ninja mercurial_4 bash;
-+      inherit jvmci mx;
-+      llvm = llvm-sulong;
+-    jvmci = callPackageGraal8 ./ce/jvmci8.nix {
+-      inherit mx setJavaClassPath;
+-      inherit libobjc CoreFoundation Foundation
+-        JavaNativeFoundation JavaRuntimeSupport JavaVM
+-        xcodebuild Cocoa;
++    sdk = callPackage ./ce/sdk.nix {
++      inherit mx sdkVersion graalVMSource makeMxCache python27withPackages;
++      jvmci = jvmci8;
+     };
+-    sdk = callPackageGraal8 ./ce/sdk.nix {
+-      inherit jvmci mx;
+-      llvm = llvm-sulong;
++
++    graalpython = callPackage ./suites/graalpython/graalpython.nix {
++      inherit sdkVersion;
++      graalvm = sdk;
      };
    };
  }
++
+diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/build.xml b/pkgs/development/compilers/graalvm/suites/graalpython/build.xml
+new file mode 100644
+index 000000000000..67b0adc5c2c1
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/suites/graalpython/build.xml
+@@ -0,0 +1,62 @@
++<project>
++    <target name="graalpython-launcher-compile">
++        <mkdir dir="target/classes"/>
++        <javac srcdir="graalpython/com.oracle.graal.python.shell/src"
++               destdir="target/classes"
++               classpath="${java.class.path}:graalpython/com.oracle.graal.python.shell/src"
++               encoding="UTF-8"
++               includeantruntime="false"
++               debug="true" />
++    </target>
++    <target name="graalpython-launcher-jar">
++        <mkdir dir="target/jar"/>
++        <jar destfile="target/jar/graalpython-launcher.jar" basedir="target/classes">
++             <archives>
++                 <zips>
++                     <restrict>
++                         <path path="${java.class.path}"/>
++                         <name name="*/sulong-toolchain-launchers.jar"/>
++                     </restrict>
++                     <restrict>
++                         <path path="${java.class.path}"/>
++                         <name name="*/launcher-common.jar"/>
++                     </restrict>
++                 </zips>
++             </archives>
++        </jar>
++    </target>
++    <target name="graalpython-antlr-compile">
++        <java classname="org.antlr.v4.Tool"
++              classpath="${java.class.path}"
++              fork="true">
++            <arg value="-package" />
++            <arg value="com.oracle.graal.python.parser.antlr" />
++            <arg value="-o" />
++            <arg value="graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr"/>
++            <arg value="graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr/Python3.g4"/>
++        </java>
++    </target>
++    <target name="graalpython-compile">
++        <delete dir="target/classes"/>
++        <mkdir dir="target/classes"/>
++        <javac srcdir="graalpython/com.oracle.graal.python/src"
++               destdir="target/classes"
++               classpath="target/jar/graalpython-launcher.jar:graalpython/com.oracle.graal.python/src:${java.class.path}"
++               encoding="UTF-8"
++               includeantruntime="false"
++               debug="false"
++               fork="true" />
++    </target>
++    <target name="graalpython-jar">
++        <jar destfile="target/jar/graalpython.jar" basedir="target/classes">
++            <archives>
++                 <zips>
++                     <restrict>
++                         <path path="${java.class.path}"/>
++                         <name name="*org_tukaani_xz-1.8.jar"/>
++                     </restrict>
++                 </zips>
++            </archives>
++        </jar>
++    </target>
++</project>
+diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix b/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
+new file mode 100644
+index 000000000000..606bec2d4909
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
+@@ -0,0 +1,114 @@
++{ stdenv
++, glibc
++, ant
++, lib
++, bzip2
++, graalvm
++, sdkVersion
++, fetchFromGitHub
++, fetchMavenArtifact
++, fetchurl
++, python38
++}:
++
++let mavenDeps = [
++  (fetchurl {
++    url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/antlr-4.7.2-complete.jar";
++    sha256 = "1d40nfkq3ws8g4ksx4gj6l6m2l9j4b605q6sf68z5vvmg5nkhlk8";
++  })
++  (fetchMavenArtifact {
++    version = "1.8";
++    artifactId = "xz";
++    groupId = "org.tukaani";
++    sha256 = "0pgzi9afka6bl2zzbckxj60wx4g4hkzwnkxh8kkcpw73dyrn8ycc";
++  })];
++
++in stdenv.mkDerivation rec {
++  version = sdkVersion;
++  pname = "graalpython";
++  src = fetchFromGitHub {
++    owner = "graalvm";
++    repo = "graalpython";
++    rev = "vm-${version}";
++    sha256 = "0g70zn2vq8j5lxq1zs5w1ndvsxd1jkydxpnjm82b1lvidi69pqrb";
++  };
++
++  mavenDepsCp = builtins.concatStringsSep ":" (builtins.map (p: p.jar or p) mavenDeps);
++
++  buildInputs = [
++    graalvm ant
++  ];
++
++  GRAALVM_BUILD_FLAGS = builtins.concatStringsSep " " [
++    "-Dpolyglot.python.CatchAllExceptions=true"
++    "-Dpolyglot.python.WithThread=true"
++    "-Dorg.graalvm.launcher.relative.home=jre/languages/python/bin/graalpython"
++    "-Dpolyglot.python.CAPI=${placeholder "out"}/jre/languages/python"
++    "-Dpolyglot.python.CoreHome=${placeholder "out"}/jre/languages/python/lib-graalpython"
++    "-Dpolyglot.python.StdLibHome=${placeholder "out"}/jre/languages/python/lib-python/3"
++    "-Dpolyglot.python.Executable=graalpython"
++  ];
++
++  patches = [ ./setup.py.patch ];
++
++  postPatch = ''
++    substituteInPlace graalpython/lib-python/3/distutils/sysconfig_graalpython.py \
++      --replace "g['LDSHARED_LINUX'] = " "g['LDSHARED_LINUX'] = '${graalvm}/jre/languages/llvm/native/bin/graalvm-native-ld -shared ' #" \
++      --replace 'cc_cmd = cc' 'cc_cmd = "${graalvm}/jre/languages/llvm/native/bin/graalvm-native-clang -I${glibc.dev}/include"'
++  '';
++
++  buildPhase = ''
++    export CLASSPATH=''${CLASSPATH-}:${builtins.concatStringsSep ":" [
++      "${graalvm}/jre/languages/llvm/sulong-api.jar"
++      "${graalvm}/jre/lib/graalvm/sulong-toolchain-launchers.jar"
++      "${graalvm}/jre/lib/graalvm/launcher-common.jar"
++      "${graalvm}/jre/lib/truffle/truffle-api.jar"
++      "${graalvm}/jre/lib/truffle/truffle-dsl-processor.jar"
++      mavenDepsCp
++    ]}
++
++    cp ${ ./build.xml } build.xml
++
++    ant graalpython-launcher-compile
++    ant graalpython-launcher-jar
++    ant graalpython-antlr-compile
++    ${python38}/bin/python graalpython/com.oracle.graal.python.parser.antlr/postprocess.py \
++      graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr/*.java
++    ant graalpython-compile
++    ant graalpython-jar
++
++    mkdir -p $out/jre/languages/python
++    cp -r graalpython//com.oracle.graal.python.cext/include $out/jre/languages/python
++    ln -sf ${graalvm}/include/truffle.h $out/jre/languages/python/include
++    ln -sf ${bzip2.dev}/include/bzlib.h $out/jre/languages/python/include
++
++    cp target/jar/*.jar $out/jre/languages/python
++    cp -r graalpython/lib-graalpython $out/jre/languages/python
++    cp -r graalpython/lib-python $out/jre/languages/python
++
++    cd graalpython/com.oracle.graal.python.cext
++
++    export CLASSPATH=''${CLASSPATH-}:${builtins.concatStringsSep ":" [
++      "$out/jre/languages/python/graalpython-launcher.jar"
++      "$out/jre/languages/python/graalpython.jar"
++    ]}
++
++    java -cp $CLASSPATH ${GRAALVM_BUILD_FLAGS} \
++      -Dtruffle.class.path.append=$out/jre/languages/python/graalpython.jar \
++      com.oracle.graal.python.shell.GraalPythonMain \
++      --experimental-options=true \
++      -v -S setup.py $out/jre/languages/python/lib
++
++    native-image  -cp $CLASSPATH ${GRAALVM_BUILD_FLAGS} \
++      --language:llvm --language:regex -H:+AddAllCharsets \
++      --initialize-at-build-time=com.oracle.graal.python,com.oracle.truffle.regex,org.antlr.v4,jline,org.fusesource \
++      com.oracle.graal.python.shell.GraalPythonMain \
++      $out/jre/languages/python/bin/graalpython
++  '';
++
++  installPhase = ''
++    mkdir -p $out/{bin,lib}
++    ln -s $out/jre/languages/python/bin/graalpython $out/bin/graalpython
++    ln -s $out/jre/languages/python/lib/* $out/lib
++  '';
++}
+diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch b/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
+new file mode 100644
+index 000000000000..07889ed5b0dc
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
+@@ -0,0 +1,13 @@
++diff --git a/graalpython/com.oracle.graal.python.cext/setup.py b/graalpython/com.oracle.graal.python.cext/setup.py
++index 397459c21..14b33d5f5 100644
++--- a/graalpython/com.oracle.graal.python.cext/setup.py
+++++ b/graalpython/com.oracle.graal.python.cext/setup.py
++@@ -223,7 +223,7 @@ builtin_exts = (
++     NativeBuiltinModule("_mmap"),
++     NativeBuiltinModule("_struct"),
++     # the above modules are more core, we need them first to deal with later, more complex modules with dependencies
++-    NativeBuiltinModule("_bz2", deps=[Bzip2Depedency("bz2", "bzip2==1.0.8", "BZIP2")], extra_link_args=["-Wl,-rpath,%s/../lib/%s/" % (relative_rpath, SOABI)]),
+++    NativeBuiltinModule("_bz2"),
++ )
++ 
++ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f09b4ff49a38..dc6f88600e0c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8711,13 +8711,7 @@ in
+   jre = jre8;
+   jre_headless = jre8_headless;
+ 
+-  inherit (callPackages ../development/compilers/graalvm/community-edition.nix {
+-    gcc = if stdenv.targetPlatform.isDarwin then gcc8 else gcc;
+-    inherit (darwin.apple_sdk.frameworks)
+-      CoreFoundation Foundation JavaNativeFoundation
+-      JavaVM JavaRuntimeSupport Cocoa;
+-    inherit (darwin) libiconv libobjc libresolv;
+-  }) graalvm8Packages;
++  inherit (callPackages ../development/compilers/graalvm/community-edition.nix { }) graalvm8Packages;
+ 
+   inherit (callPackages ../development/compilers/graalvm/enterprise-edition.nix { })
+     graalvm8-ee
