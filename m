@@ -1,43 +1,80 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Sound Open Firmware support, sof-firmware: init at 1.4.2, update kernel config
-Date: Tue, 28 Apr 2020 05:36:12 +0000
-Message-ID: <86168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sof-firmware: init at 1.4.2
+Date: Tue, 28 Apr 2020 05:36:13 +0000
+Message-ID: <86168.patch.fe7f770666bb@nixpkgs.nixlore.dev>
+In-Reply-To: <86168@nixpkgs.nixlore.dev>
+References: <86168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86168/commits/fe7f770666bbd940b54a7cd6ef366eb6151ef655
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying to get microphone working on X1 Carbon gen7, it requires Sound Open Firmware support, as it looks like all the new Intel machines will require it.
-
-Additionally to updated alsa-lib (#83155), sof firmware files and updated kernel config enables dmic microphone support and sound in general using SOF.
-
-I've tested those changes on kernel versions:
-* 5.4.35 buggy, it didn't work, I've tried tweaking configuration.nix following [archwiki](https://wiki.archlinux.org/index.php/Lenovo_ThinkPad_X1_Carbon_(Gen_7)) but it didn't help
-* 5.5.19 worked out of box, but there were some unrelated Intel DRI issues
-* 5.6.7 worked out of box, for now no issues
-
-SOF kernel support is available from 5.2, but I suggest we leave it enabled from 5.5, `dmesg` looks scary in later versions.
-
-Archlinux also enabled SOF in their default kernel [config](https://git.archlinux.org/svntogit/packages.git/tree/trunk/config?h=packages/linux#n6955)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86168
-base-commit: 2874eebfd27731a8ceef3856be35338affd32eaa
+ nixos/modules/hardware/all-firmware.nix       |  1 +
+ .../linux/firmware/sof-firmware/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 31 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index 16be8bcfdd7d..b07edb0f6acd 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -51,6 +51,7 @@ in {
+         rtlwifi_new-firmware
+         zd1211fw
+         alsa-firmware
++        sof-firmware
+         openelec-dvb-firmware
+       ] ++ optional (pkgs.stdenv.hostPlatform.isAarch32 || pkgs.stdenv.hostPlatform.isAarch64) raspberrypiWirelessFirmware
+         ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
+diff --git a/pkgs/os-specific/linux/firmware/sof-firmware/default.nix b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+new file mode 100644
+index 000000000000..73ab46b3c8a6
+--- /dev/null
++++ b/pkgs/os-specific/linux/firmware/sof-firmware/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchurl }:
++
++with stdenv.lib;
++stdenv.mkDerivation rec {
++  pname = "sof-firmware";
++  version = "1.4.2";
++
++  src = fetchurl {
++    url = "https://www.alsa-project.org/files/pub/misc/sof/${pname}-${version}.tar.bz2";
++    sha256 = "1nkh020gjm45vxd6fvmz63hj16ilff2nl5avvsklajjs6xci1sf5";
++  };
++
++  phases = [ "unpackPhase" "installPhase" ];
++
++  installPhase = ''
++    rm lib/firmware/intel/{sof/LICENCE,sof-tplg/LICENCE}
++    mkdir $out
++    cp -r lib $out/lib
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Sound Open Firmware";
++    homepage = "https://www.sofproject.org/";
++    license = with licenses; [ bsd3 isc ];
++    maintainers = with maintainers; [ lblasc ];
++    platforms = with platforms; linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4ed077889041..a6ba99ce0086 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6666,6 +6666,8 @@ in
+     python = python3;
+   };
+ 
++  sof-firmware = callPackage ../os-specific/linux/firmware/sof-firmware { };
++
+   softhsm = callPackage ../tools/security/softhsm {
+     inherit (darwin) libobjc;
+     inherit (darwin.apple_sdk.frameworks) Security;
