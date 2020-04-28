@@ -1,44 +1,153 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "Thibaut Marty" <github@thibautmarty.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix modules options types where the default is null
-Date: Tue, 28 Apr 2020 17:39:00 +0000
-Message-ID: <86236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix modules options types where the default is null
+Date: Tue, 28 Apr 2020 17:39:01 +0000
+Message-ID: <86236.patch.4a0beed5c0cd@nixpkgs.nixlore.dev>
+In-Reply-To: <86236@nixpkgs.nixlore.dev>
+References: <86236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86236/commits/4a0beed5c0cd04f1641c03847eed83841e9f85fb
 X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They can be caught with `nixos-option -r` on an empty (`{...}:{}`) NixOS
-configuration with warning like:
-```
-hardware.fancontrol.config = «error: The option value `hardware.fancontrol.config' in `/path/to/nixos/modules/services/hardware/fancontrol.nix' is not of type `strings concatenated with "\n"'.»;
-```
-
-They are actually the only kind of type error I get when using an empty configuration (not that bad!).
-
-Obviously, most of the corrected options work well with `null` value, their implementation performs the check.
-An indirect one is `hardware.parallels.package` which defaults to `config.boot.kernelPackages.prl-tools`. `prl-tools` is defined as `null` in `all-packages.nix` if kernel version is older than 4.15.
-
-###### Motivation for this change
-
-Correct options types, remove warnings.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+They can be caught with `nixos-option -r` on an empty ({...}:{}) NixOS
+configuration.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86236
-base-commit: 34444e7b454389924bfcb59708707504ced7ad0f
+ nixos/modules/security/duosec.nix                             | 2 +-
+ nixos/modules/services/audio/icecast.nix                      | 2 +-
+ nixos/modules/services/hardware/fancontrol.nix                | 2 +-
+ nixos/modules/services/misc/gammu-smsd.nix                    | 2 +-
+ .../modules/services/network-filesystems/orangefs/server.nix  | 4 ++--
+ nixos/modules/services/networking/monero.nix                  | 2 +-
+ nixos/modules/services/networking/namecoind.nix               | 2 +-
+ nixos/modules/system/boot/luksroot.nix                        | 2 +-
+ nixos/modules/virtualisation/parallels-guest.nix              | 2 +-
+ 9 files changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/security/duosec.nix b/nixos/modules/security/duosec.nix
+index 71428b82f5da..c47be80b9dc3 100644
+--- a/nixos/modules/security/duosec.nix
++++ b/nixos/modules/security/duosec.nix
+@@ -51,7 +51,7 @@ in
+       };
+ 
+       secretKeyFile = mkOption {
+-        type = types.path;
++        type = types.nullOr types.path;
+         default = null;
+         description = ''
+           A file containing your secret key. The security of your Duo application is tied to the security of your secret key.
+diff --git a/nixos/modules/services/audio/icecast.nix b/nixos/modules/services/audio/icecast.nix
+index 6a8a0f9975b3..e9a54c5c2559 100644
+--- a/nixos/modules/services/audio/icecast.nix
++++ b/nixos/modules/services/audio/icecast.nix
+@@ -47,7 +47,7 @@ in {
+       enable = mkEnableOption "Icecast server";
+ 
+       hostname = mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         description = "DNS name or IP address that will be used for the stream directory lookups or possibily the playlist generation if a Host header is not provided.";
+         default = config.networking.domain;
+       };
+diff --git a/nixos/modules/services/hardware/fancontrol.nix b/nixos/modules/services/hardware/fancontrol.nix
+index bb4541a784da..e1ce11a5aef6 100644
+--- a/nixos/modules/services/hardware/fancontrol.nix
++++ b/nixos/modules/services/hardware/fancontrol.nix
+@@ -12,7 +12,7 @@ in{
+ 
+     config = mkOption {
+       default = null;
+-      type = types.lines;
++      type = types.nullOr types.lines;
+       description = "Fancontrol configuration file content. See <citerefentry><refentrytitle>pwmconfig</refentrytitle><manvolnum>8</manvolnum></citerefentry> from the lm_sensors package.";
+       example = ''
+         # Configuration file generated by pwmconfig
+diff --git a/nixos/modules/services/misc/gammu-smsd.nix b/nixos/modules/services/misc/gammu-smsd.nix
+index 3057d7fd1a09..552725f1384d 100644
+--- a/nixos/modules/services/misc/gammu-smsd.nix
++++ b/nixos/modules/services/misc/gammu-smsd.nix
+@@ -172,7 +172,7 @@ in {
+           };
+ 
+           database = mkOption {
+-            type = types.str;
++            type = types.nullOr types.str;
+             default = null;
+             description = "Database name to store sms data";
+           };
+diff --git a/nixos/modules/services/network-filesystems/orangefs/server.nix b/nixos/modules/services/network-filesystems/orangefs/server.nix
+index 74ebdc134024..8eb754fe6110 100644
+--- a/nixos/modules/services/network-filesystems/orangefs/server.nix
++++ b/nixos/modules/services/network-filesystems/orangefs/server.nix
+@@ -83,14 +83,14 @@ in {
+       };
+ 
+       dataStorageSpace = mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         default = null;
+         example = "/data/storage";
+         description = "Directory for data storage.";
+       };
+ 
+       metadataStorageSpace = mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         default = null;
+         example = "/data/meta";
+         description = "Directory for meta data storage.";
+diff --git a/nixos/modules/services/networking/monero.nix b/nixos/modules/services/networking/monero.nix
+index b95364308682..3e7aaf6efb51 100644
+--- a/nixos/modules/services/networking/monero.nix
++++ b/nixos/modules/services/networking/monero.nix
+@@ -87,7 +87,7 @@ in
+       };
+ 
+       rpc.password = mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         default = null;
+         description = ''
+           Password for RPC connections.
+diff --git a/nixos/modules/services/networking/namecoind.nix b/nixos/modules/services/networking/namecoind.nix
+index ead7f0859434..19cedb7bfc6a 100644
+--- a/nixos/modules/services/networking/namecoind.nix
++++ b/nixos/modules/services/networking/namecoind.nix
+@@ -89,7 +89,7 @@ in
+       };
+ 
+       rpc.password = mkOption {
+-        type = types.str;
++        type = types.nullOr types.str;
+         default = null;
+         description = ''
+           Password for RPC connections.
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 31f1e22cda32..262fffafd173 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -637,7 +637,7 @@ in
+             credential = mkOption {
+               default = null;
+               example = "f1d00200d8dc783f7fb1e10ace8da27f8312d72692abfca2f7e4960a73f48e82e1f7571f6ebfcee9fb434f9886ccc8fcc52a6614d8d2";
+-              type = types.str;
++              type = types.nullOr types.str;
+               description = "The FIDO2 credential ID.";
+             };
+ 
+diff --git a/nixos/modules/virtualisation/parallels-guest.nix b/nixos/modules/virtualisation/parallels-guest.nix
+index 828419fb4b9d..55605b388b7c 100644
+--- a/nixos/modules/virtualisation/parallels-guest.nix
++++ b/nixos/modules/virtualisation/parallels-guest.nix
+@@ -32,7 +32,7 @@ in
+       };
+ 
+       package = mkOption {
+-        type = types.package;
++        type = types.nullOr types.package;
+         default = config.boot.kernelPackages.prl-tools;
+         defaultText = "config.boot.kernelPackages.prl-tools";
+         example = literalExample "config.boot.kernelPackages.prl-tools";
