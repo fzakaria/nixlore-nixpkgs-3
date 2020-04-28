@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python35Packages.scipy fails to build
-Date: Fri, 24 Apr 2020 20:33:00 +0000
-Message-ID: <76499.closed.1587760380@nixpkgs.nixlore.dev>
-In-Reply-To: <76499@nixpkgs.nixlore.dev>
-References: <76499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etcher: 1.5.60 -> 1.5.70
+Date: Tue, 28 Apr 2020 16:48:59 +0000
+Message-ID: <76238.c620727158@nixpkgs.nixlore.dev>
+In-Reply-To: <76238@nixpkgs.nixlore.dev>
+References: <76238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/76499
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/76238#issuecomment-620727158
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/86228
