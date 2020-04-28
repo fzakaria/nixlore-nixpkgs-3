@@ -1,37 +1,41 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "Raymond Gauthier" <jraygauthier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopass-ui: init at 0.7.0
-Date: Tue, 28 Apr 2020 06:00:03 +0000
-Message-ID: <86169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopass-ui: init at 0.7.0
+Date: Tue, 28 Apr 2020 06:00:04 +0000
+Message-ID: <86169.patch.5e1cf2dbc31a@nixpkgs.nixlore.dev>
+In-Reply-To: <86169@nixpkgs.nixlore.dev>
+References: <86169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86169/commits/5e1cf2dbc31ad4fffa3e019b33f696da76eefcbe
 X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package with no equivalent in nixpkgs.
-
-Only proper frontend that I know of for gopass.
-Qtpass kind of works, but not quite as well as this.
-Gopass bridge only allows for read and add from the browser but no edit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86169
-base-commit: a96c2a3c3ae3235307a536b57326c6a973b4cc9b
+ pkgs/applications/misc/gopass-ui/default.nix  |   221 +
+ .../nixify-node-deps-from-pkg-src.sh          |     6 +
+ .../misc/gopass-ui/nixify-node-deps.sh        |    46 +
+ .../misc/gopass-ui/node-composition.nix       |    17 +
+ .../misc/gopass-ui/node-dependencies.nix      |   205 +
+ .../misc/gopass-ui/node-packages.nix          | 16007 ++++++++++++++++
+ pkgs/top-level/all-packages.nix               |     2 +
+ 7 files changed, 16504 insertions(+)
+ create mode 100644 pkgs/applications/misc/gopass-ui/default.nix
+ create mode 100755 pkgs/applications/misc/gopass-ui/nixify-node-deps-from-pkg-src.sh
+ create mode 100755 pkgs/applications/misc/gopass-ui/nixify-node-deps.sh
+ create mode 100644 pkgs/applications/misc/gopass-ui/node-composition.nix
+ create mode 100644 pkgs/applications/misc/gopass-ui/node-dependencies.nix
+ create mode 100644 pkgs/applications/misc/gopass-ui/node-packages.nix
+
+[nixlore: this patch is 608012 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/misc/gopass-ui/default.nix b/pkgs/applications/misc/gopass-ui/default.nix
+diff --git a/pkgs/applications/misc/gopass-ui/nixify-node-deps-from-pkg-src.sh b/pkgs/applications/misc/gopass-ui/nixify-node-deps-from-pkg-src.sh
+diff --git a/pkgs/applications/misc/gopass-ui/nixify-node-deps.sh b/pkgs/applications/misc/gopass-ui/nixify-node-deps.sh
+diff --git a/pkgs/applications/misc/gopass-ui/node-composition.nix b/pkgs/applications/misc/gopass-ui/node-composition.nix
+diff --git a/pkgs/applications/misc/gopass-ui/node-dependencies.nix b/pkgs/applications/misc/gopass-ui/node-dependencies.nix
+diff --git a/pkgs/applications/misc/gopass-ui/node-packages.nix b/pkgs/applications/misc/gopass-ui/node-packages.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/5e1cf2dbc31ad4fffa3e019b33f696da76eefcbe.patch
