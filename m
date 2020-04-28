@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Tue, 28 Apr 2020 08:32:32 +0000
-Message-ID: <81172.c620462122@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2020 08:37:50 +0000
+Message-ID: <81172.c620464930@nixpkgs.nixlore.dev>
 In-Reply-To: <81172@nixpkgs.nixlore.dev>
 References: <81172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-620462122
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#issuecomment-620464930
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you give this a rebase? Than I will merge it.
+> Can you give this a rebase? Than I will merge it.
+
+Done!
