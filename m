@@ -1,15 +1,17 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] nixos/gitlab: Fix services.gitlab.enableStartTLSAuto
-Date: Tue, 28 Apr 2020 12:06:03 +0000
-Message-ID: <86190.merged.1588075563@nixpkgs.nixlore.dev>
-In-Reply-To: <86190@nixpkgs.nixlore.dev>
-References: <86190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: 1.0.0 -> 1.0.6
+Date: Tue, 28 Apr 2020 12:09:28 +0000
+Message-ID: <86096.r401769939@nixpkgs.nixlore.dev>
+In-Reply-To: <86096@nixpkgs.nixlore.dev>
+References: <86096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86190
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86096#pullrequestreview-401769939
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as ac29e16aee742fbca356740941660e20c4e474b2.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
