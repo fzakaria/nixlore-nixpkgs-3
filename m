@@ -1,26 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmtool: Init at 0.20200424
-Date: Tue, 28 Apr 2020 10:06:17 +0000
-Message-ID: <86174.rc416491377@nixpkgs.nixlore.dev>
-In-Reply-To: <86174.patch.1b1fb1bf2c42@nixpkgs.nixlore.dev>
-References: <86174@nixpkgs.nixlore.dev> <86174.patch.1b1fb1bf2c42@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [19.03] nixos/gitlab: Fix services.gitlab.enableStartTLSAuto
+Date: Tue, 28 Apr 2020 10:08:20 +0000
+Message-ID: <86191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86174#discussion_r416491377
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86191
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/kvmtool/default.nix b/pkgs/applications/virtualization/kvmtool/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, fetchgit }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "kvmtool";
-> +  version = "0.20200424";
-> +
-> +  src = fetchgit {
-> +    url = "git://git.kernel.org/pub/scm/linux/kernel/git/will/${pname}.git";
 
-Use `https` here for better security and proxy support.
+###### Motivation for this change
+
+'toString false' results in an empty string, which, in this context,
+is a syntax error. Use boolToString instead.
+
+Fixes #86160
+
+(cherry picked from commit c0a838df38c03cb269061905510c33dd071b517a)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86191
+base-commit: 4a0df0ce263634ea0e5d406931f62e2c21b5f6c7
