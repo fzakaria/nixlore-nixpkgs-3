@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [19.03] nixos/gitlab: Fix services.gitlab.enableStartTLSAuto
-Date: Tue, 28 Apr 2020 12:09:47 +0000
-Message-ID: <86191.merged.1588075787@nixpkgs.nixlore.dev>
-In-Reply-To: <86191@nixpkgs.nixlore.dev>
-References: <86191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: Patch __fish_anypython function to return build input python3
+Date: Tue, 28 Apr 2020 12:11:11 +0000
+Message-ID: <86195.merged.1588075871@nixpkgs.nixlore.dev>
+In-Reply-To: <86195@nixpkgs.nixlore.dev>
+References: <86195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86191
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86195
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-19.09 as 9ffae2a8d0e2ed0f83c6f7a37848a704a68a9163.
+Merged into master as 75717901da4b40ebc2667a0dca79b10304358a87.
