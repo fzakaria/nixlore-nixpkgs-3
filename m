@@ -1,44 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "FrauH0lle" <FrauH0lle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zsh-powerlevel10k:_v1.6.0_=E2=86=92_v1.6.1?=
-Date: Tue, 28 Apr 2020 12:55:59 +0000
-Message-ID: <86203.patch.a78e9182c876@nixpkgs.nixlore.dev>
-In-Reply-To: <86203@nixpkgs.nixlore.dev>
-References: <86203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lutris: 0.5.5 -> 0.5.6
+Date: Tue, 28 Apr 2020 12:56:51 +0000
+Message-ID: <86204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86203/commits/a78e9182c876d89d3baa1bc273450838580c7cda
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86204
+X-GitHub-Login: FrauH0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes since the last release
+###### Motivation for this change
 
-    Bug fixes
-        Configuration wizard no longer redraws screen every second
-        Configuration wizard no longer prints spurious errors before the charset screen
-        Configuration wizard once again honors prompt frame selection
+- Lutris [0.5.6](https://github.com/lutris/lutris/releases/tag/v0.5.6) was released ~ 2 weeks ago
+- Should fix `ntlm_auth: ~/.local/share/lutris/runtime/lib64/libp11-kit.so.0: no version information available (required by /lib64/libgnutls.so.30)` warning
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-index 3b117d4a1ab8..60e58bbcfb9d 100644
---- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-+++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "powerlevel10k";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "powerlevel10k";
-     rev = "v${version}";
--    sha256 = "1v6lwjlc4qrxfv1yjy31xh59ayf7jprm3y87l75d08pzj1v4lsj5";
-+    sha256 = "1hlad5rf6piillmc83bkf03bbw78ylhhfxpxlkdc30ai9y5dpfvv";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/86204
+base-commit: f0fbce667344d62974e780e2306d041da9d43590
