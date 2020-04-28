@@ -1,27 +1,26 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libpsm2: init at 11.2.156
-Date: Tue, 28 Apr 2020 09:10:02 +0000
-Message-ID: <85920.rc416455578@nixpkgs.nixlore.dev>
-In-Reply-To: <85920.rc416447721@nixpkgs.nixlore.dev>
-References: <85920@nixpkgs.nixlore.dev> <85920.rc416447721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use Open Watcom to build VirtualBox BIOS
+Date: Tue, 28 Apr 2020 09:10:35 +0000
+Message-ID: <85772.c620481437@nixpkgs.nixlore.dev>
+In-Reply-To: <85772@nixpkgs.nixlore.dev>
+References: <85772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85920#discussion_r416455578
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85772#issuecomment-620481437
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libpsm2/default.nix b/pkgs/os-specific/linux/libpsm2/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    rmdir $out/usr
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/intel/opa-psm2;
-> +    description = "The PSM2 library supports a number of fabric media and stacks";
-> +    license = stdenv.lib.licenses.gpl2;
-> +    platforms = platforms.linux;
+> LGTM, but watcom codepath currently isn't used anywhere in nixpkgs, so we won't notice sudden breakages. WDYT about building it with this by default, or at least adding a `lowPrio` variant of it into `all-packages.nix`?
 
-Don't think so, your suggestion is safe, thanks
+It's currently pulled in as a dependency of VirtualBox. OfBorg has built VBox with Open Watcom:
+
+See: https://logs.nix.ci/?key=nixos/nixpkgs.85772&attempt_id=dc503e7c-8d77-4539-aaba-7a377929a231
+> Checking for Open Watcom: found version 1.9, OK.
+
+I think the confusion stems from this change:
+
+> + , enableAltBiosSources ? false # Avoids pulling in Open Watcom as a dependency
+
+I chose the comment poorly, because it meant that setting this option to `false` avoids pulling in the dependency. Will change.
