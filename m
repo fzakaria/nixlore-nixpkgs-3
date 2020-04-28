@@ -1,101 +1,101 @@
 From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] redundant code (no change)
-Date: Tue, 28 Apr 2020 18:47:01 +0000
-Message-ID: <86244.patch.a6f54a70d925@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] perform 2 step build to generate static jdk libraries
+Date: Tue, 28 Apr 2020 18:47:02 +0000
+Message-ID: <86244.patch.1a02609f10dc@nixpkgs.nixlore.dev>
 In-Reply-To: <86244@nixpkgs.nixlore.dev>
 References: <86244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/a6f54a70d9253e8f7c02f1da3d8d2054431732a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/1a02609f10dce5d01aad3b7d78294a33ba93c446
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/openjdk/8.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/development/compilers/openjdk/8.nix | 32 ++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
-index d93102bae245..8589e660fb29 100644
+index 8589e660fb29..18f0088d962a 100644
 --- a/pkgs/development/compilers/openjdk/8.nix
 +++ b/pkgs/development/compilers/openjdk/8.nix
 @@ -2,7 +2,7 @@
  , cups, freetype, alsaLib, cacert, perl, liberation_ttf, fontconfig, zlib, glibc
  , libX11, libICE, libXrender, libXext, libXt, libXtst, libXi, libXinerama, libXcursor, libXrandr
  , xorgproto, libxcb, xtrans, libpthreadstubs, libXau, xcbproto, libXdmcp, xcbutilkeysyms
--, autoconf, bzip2, libpng, libjpeg, giflib
-+, autoconf, libpng, libjpeg, giflib
+-, autoconf, libpng, libjpeg, giflib
++, autoconf, libpng, libjpeg, giflib, bzip2
  , openjdk8-bootstrap
  , setJavaClassPath
  , headless ? false
-@@ -97,7 +97,6 @@ let
-         "--enable-static"
-         "--disable-shared"
-       ];
--      # postInstall = "rm -rf $out/lib/*.la";
-     });
-   libX11-static = libX11
-     .overrideAttrs(oldAttrs: {
-@@ -106,7 +105,6 @@ let
-         "--disable-shared"
-         "--enable-malloc0returnsnull"
-       ];
--      # postInstall = "rm -rf $out/lib/*.la";
-     });
-   libpng-static = libpng
-     .overrideAttrs(oldAttrs: {
-@@ -122,7 +120,7 @@ let
+@@ -120,10 +120,10 @@ let
          "--disable-shared"
        ];
      });
--  bzip2-static = bzip2.override { linkStatic = true;};
-+  # bzip2-static = bzip2.override { linkStatic = true;};
+-  # bzip2-static = bzip2.override { linkStatic = true;};
++  bzip2-static = bzip2.override { linkStatic = true;};
  
  
-   openjdk8 = stdenv.mkDerivation {
-@@ -144,7 +142,7 @@ let
+-  openjdk8 = stdenv.mkDerivation {
++  openjdk8 = stdenv.mkDerivation rec {
+     pname = "openjdk" + lib.optionalString headless "-headless";
+     version = "8u${update}-${build}";
+ 
+@@ -142,7 +142,7 @@ let
        gtk2 gnome_vfs GConf glib
      ] ++ lib.optionals (static) [
        autoconf
--      bzip2-static
-+      # bzip2-static
+-      # bzip2-static
++      bzip2-static
        freetype-static
        glibc
        glibc.static
-@@ -191,7 +189,7 @@ let
-       substituteInPlace configure --replace /bin/bash "${bash}/bin/bash"
-       substituteInPlace hotspot/make/linux/adlc_updater --replace /bin/sh "${stdenv.shell}"
-       substituteInPlace hotspot/make/linux/makefiles/dtrace.make --replace /usr/include/sys/sdt.h "/no-such-path"
--      '';
-+    '';
- 
-     configureFlags = [
-       "--with-boot-jdk=${openjdk8-bootstrap.home}"
-@@ -206,7 +204,7 @@ let
+@@ -204,11 +204,7 @@ let
        "--disable-freetype-bundling"
        "--with-zlib=system"
        "--with-giflib=system"
--    ] ++ lib.optionals static [
-+     ] ++ lib.optionals static [
-       "--enable-static-build=yes"
-       "--verbose"
-       "--host=${stdenv.hostPlatform.system}"
-@@ -307,7 +305,7 @@ let
-       if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out/lib/openjdk; fi
-       EOF
-     '';
--/*
-+
-     postFixup = ''
-       # Build the set of output library directories to rpath against
-       LIBDIRS=""
-@@ -326,7 +324,7 @@ let
-         done
-       done
-     '';
--*/
-+
-     disallowedReferences = [ openjdk8-bootstrap ];
+-     ] ++ lib.optionals static [
+-      "--enable-static-build=yes"
+-      "--verbose"
+-      "--host=${stdenv.hostPlatform.system}"
+-    ];
++     ];
  
-     meta = with lib; {
+     separateDebugInfo = true;
+ 
+@@ -225,10 +221,24 @@ let
+       "-Wno-error"
+     ]);
+ 
+-    buildFlags = if (static) then [ "images" ] else [ "all" ];
++    buildFlags = [ "all" ];
+ 
+     doCheck = false; # fails with "No rule to make target 'y'."
+ 
++    # static build here means to include static-jdk-libs
++    # this will require two stage build
++    # https://github.com/oracle/graal/issues/1755#issuecomment-542590772
++    buildPhase = lib.optionalString static ''
++      # Stage1: build statically to generate static-libs
++      ./configure ${toString (configureFlags ++ [ "--enable-static-build=yes" ])}
++      make images
++      mv build STAGE_1
++
++      # Stage2: compile normally
++      ./configure ${toString (configureFlags ++ [ "--enable-static-build=no" ])}
++      make images
++    '';
++
+     installPhase = ''
+       mkdir -p $out/lib
+ 
+@@ -288,6 +298,8 @@ let
+       ln -s $out/lib/openjdk/bin $out/bin
+       ln -s $jre/lib/openjdk/jre/bin $jre/bin
+       ln -s $jre/lib/openjdk/jre $out/jre
++
++      ${lib.optionalString static "cp ./STAGE_1/*/jdk/lib/*.a $out/lib"}
+     '';
+ 
+     propagatedBuildInputs = [ setJavaClassPath ];
