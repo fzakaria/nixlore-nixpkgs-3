@@ -1,17 +1,17 @@
-From: "notpeelz" <notpeelz@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r8125: 9.003.02 -> 9.003.05
-Date: Tue, 28 Apr 2020 23:05:00 +0000
-Message-ID: <85669.c620900221@nixpkgs.nixlore.dev>
-In-Reply-To: <85669@nixpkgs.nixlore.dev>
-References: <85669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: 6.0.0.313 -> 6.8.0.105
+Date: Tue, 28 Apr 2020 23:10:47 +0000
+Message-ID: <85849.c620901907@nixpkgs.nixlore.dev>
+In-Reply-To: <85849@nixpkgs.nixlore.dev>
+References: <85849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85669#issuecomment-620900221
-X-GitHub-Login: notpeelz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85849#issuecomment-620901907
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure, perhaps @jonringer would know.
+Ok. I tried to build `fsharp`, which defaults to the same version on my branch as `fsharp41`in nixpkgs -unstable, and can confirm failure to build with the same error message.
 
-Also note that 9.003.04 is broken on the latest kernel (5.6) as Realtek hasn't released a new version yet.
+What I fail to see is, what I can do about it now...
