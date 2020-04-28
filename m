@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak SSL Certificate problem
-Date: Mon, 27 Apr 2020 17:35:21 +0000
-Message-ID: <82422.closed.1588008921@nixpkgs.nixlore.dev>
-In-Reply-To: <82422@nixpkgs.nixlore.dev>
-References: <82422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] octoprint: 1.3.12 -> 1.4.0, use python3
+Date: Tue, 28 Apr 2020 18:22:45 +0000
+Message-ID: <82392.r402098309@nixpkgs.nixlore.dev>
+In-Reply-To: <82392@nixpkgs.nixlore.dev>
+References: <82392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82422
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82392#pullrequestreview-402098309
+X-GitHub-Login: WhittlesJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Works for me
+
+EDIT: Er, looks like there's a conflict now. Never mind.
+
+Reviewed-by: WhittlesJr <WhittlesJr@users.noreply.github.com>
