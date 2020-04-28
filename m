@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crowbar: init at unstable-2020-04-23
-Date: Tue, 28 Apr 2020 18:54:47 +0000
-Message-ID: <85797.rc416847856@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2020 18:58:19 +0000
+Message-ID: <85797.rc416849932@nixpkgs.nixlore.dev>
 In-Reply-To: <85797.patch.2d39da6ab5b0@nixpkgs.nixlore.dev>
 References: <85797@nixpkgs.nixlore.dev> <85797.patch.2d39da6ab5b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85797#discussion_r416847856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85797#discussion_r416849932
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [ freerdp nmap openvpn python3Packages.paramiko ];
 
-I'm assuming you patched all invocations of nmap
+so you're not bleeding executables into an environment, and I'm assuming these get called through shell commands
 ```suggestion
-  propagatedBuildInputs = [ freerdp openvpn python3Packages.paramiko ];
+  propagatedBuildInputs = [ python3Packages.paramiko ];
+  
+  postFixup = ''
+    wrapProgram $out/bin/crowbar \
+      --prefix  PATH : ${lib.makeBinPath [ freerdp openvpn ]}
+  '';
 ```
