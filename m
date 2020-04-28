@@ -1,42 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/printers: fix example for hardware.printers.ensurePrinters.*.model
-Date: Tue, 28 Apr 2020 20:50:48 +0000
-Message-ID: <86253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/printers: fix example for hardware.printers.ensurePrinters.*.model
+Date: Tue, 28 Apr 2020 20:50:49 +0000
+Message-ID: <86253.patch.6a7713449fa8@nixpkgs.nixlore.dev>
+In-Reply-To: <86253@nixpkgs.nixlore.dev>
+References: <86253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86253/commits/6a7713449fa8016f62eeb5dc8bd66223bd743e4a
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The `version` typo just cost me 30min ;)
-```
-nix-repl> lib.version.majorMinor "1.2.3"
-error: value is a string while a set was expected, at (string):1:1
-
-nix-repl> lib.versions.majorMinor "1.2.3"
-"1.2"
-```
-###### Things done
-
-It's `lib.versions`, not `lib.version`. Also I'm really sure that it's supposed to be the current version of Gutenprint, not Cups, as that's what `lpinfo -m` says on my system (and it works).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It's `lib.versions`, not `lib.version`. Also I'm really sure that it's
+supposed to be the current version of Gutenprint, not Cups, as thats
+what `lpinfo -m` says on my system.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86253
-base-commit: 92212a59df51900437beba6d98dc3da9a84ccdb2
+ nixos/modules/hardware/printers.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
+index 56b91933477d..752de41f26de 100644
+--- a/nixos/modules/hardware/printers.nix
++++ b/nixos/modules/hardware/printers.nix
+@@ -84,7 +84,7 @@ in {
+             model = mkOption {
+               type = types.str;
+               example = literalExample ''
+-                gutenprint.''${lib.version.majorMinor (lib.getVersion pkgs.cups)}://brother-hl-5140/expert
++                gutenprint.''${lib.versions.majorMinor (lib.getVersion pkgs.gutenprint)}://brother-hl-5140/expert
+               '';
+               description = ''
+                 Location of the ppd driver file for the printer.
