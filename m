@@ -1,33 +1,32 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-du: fix with strictDeps
-Date: Tue, 28 Apr 2020 17:09:57 +0000
-Message-ID: <86231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-du: fix with strictDeps
+Date: Tue, 28 Apr 2020 17:09:58 +0000
+Message-ID: <86231.patch.83c66e956fa1@nixpkgs.nixlore.dev>
+In-Reply-To: <86231@nixpkgs.nixlore.dev>
+References: <86231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86231/commits/83c66e956fa16930ac8ccfad199007b494ce6346
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/symphorien/nix-du/issues/4
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86231
-base-commit: 27c7e7d38ab9ae972c2802bcea0253875eeed48e
+ pkgs/tools/package-management/nix-du/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
+index fa1394242d29..417962733af6 100644
+--- a/pkgs/tools/package-management/nix-du/default.nix
++++ b/pkgs/tools/package-management/nix-du/default.nix
+@@ -14,7 +14,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "1a6svl89dcdb5fpvs2i32i6agyhl0sx7kkkw70rqr17fyzl5psai";
+ 
+   doCheck = true;
+-  checkInputs = [ graphviz ];
++  checkInputs = [ nix graphviz ];
+ 
+   buildInputs = [
+     boost
