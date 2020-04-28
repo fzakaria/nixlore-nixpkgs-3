@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/jitsi-meet: init
-Date: Tue, 28 Apr 2020 00:29:09 +0000
-Message-ID: <82920.c620306164@nixpkgs.nixlore.dev>
-In-Reply-To: <82920@nixpkgs.nixlore.dev>
-References: <82920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: 2.085.1 -> 2.091.1
+Date: Tue, 28 Apr 2020 11:50:58 +0000
+Message-ID: <82694.c620557476@nixpkgs.nixlore.dev>
+In-Reply-To: <82694@nixpkgs.nixlore.dev>
+References: <82694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82920#issuecomment-620306164
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/82694#issuecomment-620557476
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixcon-2020-status-update/6914/6
+@worldofpeace I made the change you requested. Can you have a (final?) look?
