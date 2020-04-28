@@ -1,81 +1,28 @@
-From: "Jude Taylor" <jude.taylor@dfinity.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic: fix eval on Darwin
-Date: Tue, 28 Apr 2020 15:43:07 +0000
-Message-ID: <86223.patch.0de627500317@nixpkgs.nixlore.dev>
-In-Reply-To: <86223@nixpkgs.nixlore.dev>
-References: <86223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome: document packaging icon themes
+Date: Tue, 28 Apr 2020 15:52:50 +0000
+Message-ID: <86198.rc416727744@nixpkgs.nixlore.dev>
+In-Reply-To: <86198.patch.6449a4e84b7c@nixpkgs.nixlore.dev>
+References: <86198@nixpkgs.nixlore.dev> <86198.patch.6449a4e84b7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86223/commits/0de6275003170cb82e5f9a3bdfb649ff22b8b12a
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86198#discussion_r416727744
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/adapters.nix      | 4 ++--
- pkgs/stdenv/cross/default.nix | 2 ++
- pkgs/top-level/static.nix     | 9 ++++++---
- 3 files changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/doc/languages-frameworks/gnome.xml b/doc/languages-frameworks/gnome.xml
+> @@ -40,6 +40,23 @@
+>     </para>
+>    </section>
+> 
+> +  <section xml:id="ssec-icon-theme-packaging">
+> +    <title>Packaging icon themes</title>
+> +
+> +    <para>
+> +      Icon themes may inherit from other icon themes. The inheritance is specified using the `Inherits` key in the `index.theme` file distributed with the icon theme. According to the <link xlink:href="https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html">icon theme specification</link> icons not provided by the theme are looked for in its parent icon themes. Therefore the parent themes should be installed as dependencies for a more complete experience regarding the icon sets used.
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 8b23d3dadd2c..03ae3cb8f0e8 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -15,7 +15,7 @@ rec {
-   # Used to override packages in stdenv like Make.  Should not be used
-   # for other dependencies.
-   overrideInStdenv = stdenv: pkgs:
--    stdenv.override (prev: { allowedRequisites = null; extraBuildInputs = prev.extraBuildInputs or [] ++ pkgs; });
-+    stdenv.override (prev: { allowedRequisites = null; extraBuildInputs = (prev.extraBuildInputs or []) ++ pkgs; });
- 
- 
-   # Override the setup script of stdenv.  Useful for testing new
-@@ -34,7 +34,7 @@ rec {
-   makeStaticBinaries = stdenv:
-     let stdenv' = if stdenv.hostPlatform.libc != "glibc" then stdenv else
-       stdenv.override (prev: {
--          extraBuildInputs = prev.extraBuildInputs or [] ++ [
-+          extraBuildInputs = (prev.extraBuildInputs or []) ++ [
-               stdenv.glibc.static
-             ];
-         });
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index cc49af7de3b5..5dbbdf778ea6 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -63,6 +63,8 @@ in lib.init bootStages ++ [
-              # `tryEval` wouldn't catch, wrecking accessing previous stages
-              # when there is a C compiler and everything should be fine.
-              then throw "no C compiler provided for this platform"
-+           else if crossSystem.isDarwin
-+             then buildPackages.llvmPackages.clang
-            else if crossSystem.useLLVM or false
-              then buildPackages.llvmPackages_8.lldClang
-            else buildPackages.gcc;
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index c7db64b99f6f..b372af12b799 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -14,15 +14,18 @@ self: super: let
-   inherit (super.stdenvAdapters) makeStaticBinaries
-                                  makeStaticLibraries
-                                  propagateBuildInputs;
--  inherit (super.lib) foldl optional flip id composeExtensions optionalAttrs;
-+  inherit (super.lib) foldl optional flip id composeExtensions optionalAttrs optionalString;
-   inherit (super) makeSetupHook;
- 
-   # Best effort static binaries. Will still be linked to libSystem,
-   # but more portable than Nix store binaries.
--  makeStaticDarwin = stdenv: stdenv // {
-+  makeStaticDarwin = stdenv_: let stdenv = stdenv_.override {
-+    # extraBuildInputs are dropped in cross.nix, but darwin still needs them
-+    extraBuildInputs = [ self.buildPackages.darwin.CF ];
-+  }; in stdenv // {
-     mkDerivation = args: stdenv.mkDerivation (args // {
-       NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "")
--                      + " -static-libgcc";
-+                      + optionalString stdenv.cc.isGNU " -static-libgcc";
-       nativeBuildInputs = (args.nativeBuildInputs or []) ++ [ (makeSetupHook {
-         substitutions = {
-           libsystem = "${stdenv.cc.libc}/lib/libSystem.B.dylib";
+```suggestion
+      Icon themes may inherit from other icon themes. The inheritance is specified using the <literal>Inherits</literal> key in the <filename>index.theme</filename> file distributed with the icon theme. According to the <link xlink:href="https://specifications.freedesktop.org/icon-theme-spec/icon-theme-spec-latest.html">icon theme specification</link>, icons not provided by the theme are looked for in its parent icon themes. Therefore the parent themes should be installed as dependencies for a more complete experience regarding the icon sets used.
+```
