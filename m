@@ -1,30 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbfd: fix build
-Date: Tue, 28 Apr 2020 22:14:19 +0000
-Message-ID: <86260.rc416956271@nixpkgs.nixlore.dev>
-In-Reply-To: <86260.patch.7550ab98b0a3@nixpkgs.nixlore.dev>
-References: <86260@nixpkgs.nixlore.dev> <86260.patch.7550ab98b0a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] podman: 1.9.0 -> 1.9.1
+Date: Tue, 28 Apr 2020 22:34:15 +0000
+Message-ID: <86262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86260#discussion_r416956271
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86262
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/binutils/build-components-separately.patch b/pkgs/development/tools/misc/binutils/build-components-separately.patch
-> @@ -33,26 +22,27 @@ index 9a183c1628..8728837384 100644
-> [...]
->  -    SHARED_LIBADD="-L`pwd`/../libiberty -liberty -L`pwd`/../intl -lintl -lcygwin -lkernel32"
->  +    SHARED_LIBADD="-liberty -lintl -lcygwin -lkernel32"
->     ;;
->   
-> -   # Hack to build or1k-src on OSX
-> -   or1k*-*-darwin*)
-> +-  # Use built-in libintl on macOS, since it is not provided by libc.
-> ++  # Hack to build or1k-src on OSX
+https://github.com/containers/libpod/releases/tag/v1.9.1
 
-```suggestion
-   # Use built-in libintl on macOS, since it is not provided by libc.
-```
-I don't think it is worth changing the comment
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86262
+base-commit: 05328a49f618ac5c1193c782c4f9f13bbc5be947
