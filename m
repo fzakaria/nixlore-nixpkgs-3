@@ -1,15 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.28.1_=E2=86=92_2.28.2?=
-Date: Tue, 28 Apr 2020 22:46:11 +0000
-Message-ID: <86167.merged.1588113971@nixpkgs.nixlore.dev>
-In-Reply-To: <86167@nixpkgs.nixlore.dev>
-References: <86167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Gnome and Pantheon: install nixos wallpapers
+Date: Tue, 28 Apr 2020 22:56:25 +0000
+Message-ID: <86163.c620897572@nixpkgs.nixlore.dev>
+In-Reply-To: <86163@nixpkgs.nixlore.dev>
+References: <86163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86163#issuecomment-620897572
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8b60a8567b8665665c04b3bad6e7d0f3b5b26b1.
+@ofborg eval
+
+(I have no idea)
