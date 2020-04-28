@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 3.5.385850.0413 -> 5.0.398100.0427
-Date: Tue, 28 Apr 2020 21:37:39 +0000
-Message-ID: <86255.r402231081@nixpkgs.nixlore.dev>
-In-Reply-To: <86255@nixpkgs.nixlore.dev>
-References: <86255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: Wrap packages required to run containers
+Date: Tue, 28 Apr 2020 21:41:23 +0000
+Message-ID: <86249.rc416941178@nixpkgs.nixlore.dev>
+In-Reply-To: <86249.patch.b2a9a3e9cbe3@nixpkgs.nixlore.dev>
+References: <86249@nixpkgs.nixlore.dev> <86249.patch.b2a9a3e9cbe3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86255#pullrequestreview-402231081
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86249#discussion_r416941178
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/podman/wrapper.nix b/pkgs/applications/virtualization/podman/wrapper.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    conmon
+> +    slirp4netns
+> +    fuse-overlayfs
+> +    utillinux
+> +    iptables
+> +  ] ++ extraPackages);
+> +
+> +in runCommandNoCC podman.name {
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+why NoCC?
