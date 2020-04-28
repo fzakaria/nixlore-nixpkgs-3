@@ -1,27 +1,15 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-flash: init at 0.8.0
-Date: Tue, 28 Apr 2020 17:36:25 +0000
-Message-ID: <86221.rc416799128@nixpkgs.nixlore.dev>
-In-Reply-To: <86221.rc416774325@nixpkgs.nixlore.dev>
-References: <86221@nixpkgs.nixlore.dev> <86221.rc416774325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: Clean up build and infra
+Date: Tue, 28 Apr 2020 17:38:32 +0000
+Message-ID: <86080.merged.1588095512@nixpkgs.nixlore.dev>
+In-Reply-To: <86080@nixpkgs.nixlore.dev>
+References: <86080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86221#discussion_r416799128
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86080
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-flash/cargo-lock.patch b/pkgs/development/tools/rust/cargo-flash/cargo-lock.patch
-> @@ -0,0 +1,35 @@
-> [...]
-> + name = "probe-rs"
-> +-version = "0.6.0"
-> ++version = "0.6.2"
-> ++source = "registry+https://github.com/rust-lang/crates.io-index"
-> ++checksum = "9b4508248f016eb7f7a50751b9c3e8f9e25add169feac006aef5115dbb5e42be"
-> + dependencies = [
-> +  "base64",
-> +  "bitfield",
-
-Indeed. I guess they do this on purpose, to keep the version in sync. However, the build breaks without this. What do we do here?
+Merged into staging as 941d2765fd34c31ab77db7b3903d97b7450030af.
