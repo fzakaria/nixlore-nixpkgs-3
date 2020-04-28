@@ -1,18 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
+Subject: Re: [PATCH 0/2] stdenv: parallel xz
 Date: Tue, 28 Apr 2020 09:16:40 +0000
-Message-ID: <85136.c620484662@nixpkgs.nixlore.dev>
-In-Reply-To: <85136@nixpkgs.nixlore.dev>
-References: <85136@nixpkgs.nixlore.dev>
+Message-ID: <85214.c620484664@nixpkgs.nixlore.dev>
+In-Reply-To: <85214@nixpkgs.nixlore.dev>
+References: <85214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136#issuecomment-620484662
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85214#issuecomment-620484664
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it makes sense to reference binutils to get ar.
-> Does cabal-install need 'ar'?
-
-Yes indeed, see the original issue (https://github.com/NixOS/nixpkgs/issues/55995).
+Yes, the man page sounds like that.  I can't quickly see an explicit assurance, but on the other hand I can't see why they might prefer some other fallback behavior.
