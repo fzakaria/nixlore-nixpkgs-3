@@ -1,52 +1,32 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkDerivation mesonFlags: Fix cross file logic to handle more cases
-Date: Tue, 28 Apr 2020 20:52:51 +0000
-Message-ID: <86254.patch.cf858e6d57c4@nixpkgs.nixlore.dev>
-In-Reply-To: <86254@nixpkgs.nixlore.dev>
-References: <86254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: 3.5.385850.0413 -> 5.0.398100.0427
+Date: Tue, 28 Apr 2020 20:53:22 +0000
+Message-ID: <86255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86254/commits/cf858e6d57c4753ca872ef9c24d2c31cb6a1204f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86255
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise eval breaks
----
- pkgs/stdenv/generic/make-derivation.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+###### Motivation for this change
+https://zoom.us/docs/en-us/zoom-v5-0.html
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index e6363ce42c0a..b06541a7e413 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -256,21 +256,19 @@ in rec {
- 
-           mesonFlags = if mesonFlags == null then null else let
-             # See https://mesonbuild.com/Reference-tables.html#cpu-families
--            cpuFamilies = {
--              aarch64  = "aarch64";
--              armv5tel = "arm";
--              armv6l   = "arm";
--              armv7l   = "arm";
--              i686     = "x86";
--              x86_64   = "x86_64";
--            };
-+            cpuFamily = platform: with platform;
-+              /**/ if isAarch64 then "arm"
-+              else if isAarch32 then "aarch64"
-+              else if isx86_32  then "x86"
-+              else if isx86_64  then "x86_64"
-+              else platform.parsed.cpu.family + builtins.toString platform.parsed.cpu.bits;
-             crossFile = builtins.toFile "cross-file.conf" (''
-               [properties]
-               needs_exe_wrapper = true
- 
-               [host_machine]
-               system = '${stdenv.targetPlatform.parsed.kernel.name}'
--              cpu_family = '${cpuFamilies.${stdenv.targetPlatform.parsed.cpu.name}}'
-+              cpu_family = '${cpuFamily stdenv.targetPlatform}'
-               cpu = '${stdenv.targetPlatform.parsed.cpu.name}'
-               endian = ${if stdenv.targetPlatform.isLittleEndian then "'little'" else "'big'"}
-             ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86255
+base-commit: 92212a59df51900437beba6d98dc3da9a84ccdb2
