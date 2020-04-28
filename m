@@ -1,29 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aryairani" <aryairani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] remarkable-mouse: init at 5.2.1
-Date: Tue, 28 Apr 2020 16:37:34 +0000
-Message-ID: <85899.rc416760176@nixpkgs.nixlore.dev>
-In-Reply-To: <85899.patch.92570e6b4c25@nixpkgs.nixlore.dev>
-References: <85899@nixpkgs.nixlore.dev> <85899.patch.92570e6b4c25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 1.0.M1h-alpha -> 1.0.M1j-alpha
+Date: Tue, 28 Apr 2020 16:41:41 +0000
+Message-ID: <85940.rc416762951@nixpkgs.nixlore.dev>
+In-Reply-To: <85940.rc414936162@nixpkgs.nixlore.dev>
+References: <85940@nixpkgs.nixlore.dev> <85940.rc414936162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85899#discussion_r416760176
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85940#discussion_r416762951
+X-GitHub-Login: aryairani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -4,18 +4,18 @@
 > [...]
-> +      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
-> +      --replace "load_library(\"Xinerama\")" "ctypes.cdll.LoadLibrary(\"${libXinerama}/lib/libXinerama.so\")"
-> +    substituteInPlace screeninfo/enumerators/xrandr.py \
-> +      --replace "load_library(\"X11\")" "ctypes.cdll.LoadLibrary(\"${libX11}/lib/libX11.so\")" \
-> +      --replace "load_library(\"Xrandr\")" "ctypes.cdll.LoadLibrary(\"${libXrandr}/lib/libXrandr.so\")"
-> +  '';
-> +
-> +  propagatedBuildInputs = if isPy36 then [ dataclasses ] else [] ;
+> -      sha256 = "0iivm5gmbk0fq0zr3lvck6p1c2i7i54l3rf70z677529w9irzchp";
+> +      sha256 = "1pvdjmasgl22inbr8nlizsg8s5zagn8bzwhaxqmwafkpsskz0hsg";
+>      }
+>    else
+>      fetchurl {
+>        url = "https://github.com/unisonweb/unison/releases/download/release/${milestone_id}/unison-linux64.tar.gz";
+> -      sha256 = "0fb84c1yn8pidflh7kq696j3v4blkvbk1fsqp36h30p7vv676yci";
+> +      sha256 = "0ybs7y7p4wlhzl3vsn60wx9icf8pv09g2r6qcr2pyar76vd142sw";
 
-```suggestion
-  propagatedBuildInputs = lib.optional isPy36 dataclasses;
-```
+No, it doesn't seem to match according to any base32 alphabet I can find (rfc4648 base32, z-base-32, crockford's, base32hex, geohash). 😕
