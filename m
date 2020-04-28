@@ -1,35 +1,31 @@
-From: "James Ottaway" <jamesottaway@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnetCorePackages: Fix `combinePackages` example
-Date: Tue, 28 Apr 2020 12:02:19 +0000
-Message-ID: <86200.patch.6dd40fcf51a4@nixpkgs.nixlore.dev>
-In-Reply-To: <86200@nixpkgs.nixlore.dev>
-References: <86200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: Add passthru.tests
+Date: Tue, 28 Apr 2020 12:02:21 +0000
+Message-ID: <86201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86200/commits/6dd40fcf51a41c0483a9171e4898cf50fbe4926b
-X-GitHub-Login: jamesottaway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86201
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/combine-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 00fb7c6d9b41..a38d44e37efa 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -4,9 +4,9 @@ let cli = builtins.head packages;
- in
- assert lib.assertMsg ((builtins.length packages) != 0)
-     ''You must include at least one package, e.g
--      `with dotnetCorePackages; combinePackages {
--          packages = [ sdk_3_0 aspnetcore_2_1 ];
--       };`'' ;
-+      `with dotnetCorePackages; combinePackages [
-+          sdk_3_0 aspnetcore_2_1
-+       ];`'' ;
-   buildEnv {
-     name = "dotnet-core-combined";
-     paths = packages;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86201
+base-commit: 660d2841372733dfb3424270b1a866e6479ba3b5
