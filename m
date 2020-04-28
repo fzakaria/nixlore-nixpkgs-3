@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "parthy" <parthy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] edk2: Support build on macOS
-Date: Tue, 28 Apr 2020 11:19:53 +0000
-Message-ID: <85603.rc416533393@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2020 11:21:13 +0000
+Message-ID: <85603.rc416534134@nixpkgs.nixlore.dev>
 In-Reply-To: <85603.rc416532417@nixpkgs.nixlore.dev>
 References: <85603@nixpkgs.nixlore.dev> <85603.rc416532417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85603#discussion_r416533393
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85603#discussion_r416534134
+X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -edk2 = stdenv.mkDerivation {
 > +buildStdenv = if stdenv.isDarwin then
 
-Reason is we might want to support FreeBSD at some point too.
+That would suggest that the clang build would work on Linux if `stdenv` is overridden with something using clang, which is not the case. Because of the edk2 build system, clang only works on macOS.
