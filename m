@@ -1,66 +1,37 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.batchgenerators: 0.19.7 -> 0.20.0
-Date: Tue, 28 Apr 2020 15:36:47 +0000
-Message-ID: <86222.patch.bbd49f37ed16@nixpkgs.nixlore.dev>
-In-Reply-To: <86222@nixpkgs.nixlore.dev>
-References: <86222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsStatic: use clang for C compiler on Darwin
+Date: Tue, 28 Apr 2020 15:43:06 +0000
+Message-ID: <86223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86222/commits/bbd49f37ed1693fa241687ecf1456bdd55c1c199
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86223
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../batchgenerators/default.nix               | 20 ++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+###### Motivation for this change
+As title. Looks like people haven't really been using pkgsStatic on Darwin for a long time.
 
-diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
-index 001c3cc19a5e..63aa7883e3a9 100644
---- a/pkgs/development/python-modules/batchgenerators/default.nix
-+++ b/pkgs/development/python-modules/batchgenerators/default.nix
-@@ -1,30 +1,36 @@
- { lib
- , buildPythonPackage
- , isPy27
--, fetchPypi
-+, fetchFromGitHub
- , pytest
- , unittest2
- , future
- , numpy
-+, pillow
- , scipy
- , scikitlearn
- , scikitimage
- , threadpoolctl
- }:
- 
--
- buildPythonPackage rec {
-   pname = "batchgenerators";
--  version = "0.19.7";
-+  version = "0.20.0";
- 
-   disabled = isPy27;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0qqzwqf5r0q6jh8avz4f9kf8x96crvdnkznhf24pbm0faf8yk67q";
-+  src = fetchFromGitHub {
-+    owner = "MIC-DKFZ";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0cc3i4wznqb7lk8n6jkprvkpsby6r7khkxqwn75k8f01mxgjfpvf";
-+    
-   };
- 
--  propagatedBuildInputs = [ future numpy scipy scikitlearn scikitimage threadpoolctl ];
-+  propagatedBuildInputs = [
-+    future numpy pillow scipy scikitlearn scikitimage threadpoolctl
-+  ];
-+
-   checkInputs = [ pytest unittest2 ];
- 
-   checkPhase = "pytest tests";
+In addition to the testing steps listed below, I also ran some manual tests since pkgsStatic has very little test coverage in nixpkgs overall.
+```
+# build a static library
+$ nix-build . -A pkgsStatic.bzip2
+# build a bin that requires CF
+$ nix-build . -A pkgsStatic.htop
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] macOS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86223
+base-commit: 07806dd7bbdda80a50fe7beaf92ca49b885bb21d
