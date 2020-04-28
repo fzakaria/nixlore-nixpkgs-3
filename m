@@ -1,19 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: use clang for C compiler on Darwin
-Date: Tue, 28 Apr 2020 17:05:52 +0000
-Message-ID: <86223.c620736139@nixpkgs.nixlore.dev>
-In-Reply-To: <86223@nixpkgs.nixlore.dev>
-References: <86223@nixpkgs.nixlore.dev>
+Subject: Re: openexr fails to build on Mac OS X since e5e31593cebf0322fff2badcb8f85eb2cd40da74
+Date: Tue, 28 Apr 2020 17:07:33 +0000
+Message-ID: <86134.c620737091@nixpkgs.nixlore.dev>
+In-Reply-To: <86134@nixpkgs.nixlore.dev>
+References: <86134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86223#issuecomment-620736139
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86134#issuecomment-620737091
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-macOS doesn't actually officially support static linking, right? I remember it being brittle and them going to some lengths to break building static executables over time.
-
-Not that I object to supporting it, just wondering if it should maybe have some kind of warning on it.
-
-Edit: Ah, I see; these still link to `libSystem`, so they're not really "static executables", just statically linked to their nixpkgs dependencies.
+Repro'd on 10.14
