@@ -1,26 +1,27 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xpra tracking issue
-Date: Tue, 28 Apr 2020 03:45:12 +0000
-Message-ID: <86164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Itk: 5.0.1 -> 5.1.0
+Date: Tue, 28 Apr 2020 03:52:13 +0000
+Message-ID: <86142.rc416306769@nixpkgs.nixlore.dev>
+In-Reply-To: <86142.patch.5caa76705bd8@nixpkgs.nixlore.dev>
+References: <86142@nixpkgs.nixlore.dev> <86142.patch.5caa76705bd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86164
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142#discussion_r416306769
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the problem** 
+> diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+> @@ -11,10 +11,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +  ];
+> +
+> +
+>    nativeBuildInputs = [ cmake python3 ];
+>    buildInputs = [ itk ];
+>  
+> -  doCheck = true;
+> +  doCheck = !stdenv.isDarwin;  # usual dynamic linker issues
 
-Xpra works well on nixos, however, there are still several missing features/areas for improvement.
-
-**Missing Features**
-* [ ] ipynotify (pyinotify can be added to propagated build inputs fairly easily)
-* [ ] Avahi/printer sharing (half of this is easy, since it just involves adding avahi to propagated build inputs, but also will require patching how xpra calls lpinfo)
-* [ ] Nvenc (now that pycuda is working, should just have to add to propagated build inputs)
-* [ ] Webcam forwarding (requires 'v4l2loopback' kernel module is installed and loaded)
-* [ ] Allow virtualglrun to render apps to xpra
-* [ ] Make xpra work on darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86164
+What do you mean by usual issues? Can we resolve with `preCheck = "export DYLD_LIBRARY_PATH ...`?
