@@ -1,55 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coturn: apply patch for CVE-2020-6061/6062
-Date: Tue, 28 Apr 2020 23:15:18 +0000
-Message-ID: <86268.patch.704a018aaea1@nixpkgs.nixlore.dev>
-In-Reply-To: <86268@nixpkgs.nixlore.dev>
-References: <86268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.python-gitlab: 1.15.0 -> 2.2.0
+Date: Tue, 28 Apr 2020 23:15:19 +0000
+Message-ID: <86269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86268/commits/704a018aaea16e044c1adf33accce6be2884911d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86269
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-6061, CVE-2020-6062
+###### Motivation for this change
 
-An exploitable heap overflow vulnerability exists in the way CoTURN
-4.5.1.1 web server parses POST requests. A specially crafted HTTP
-POST request can lead to information leaks and other misbehavior.
-An attacker needs to send an HTTPS request to trigger this vulnerability.
+upstream releases (see [PyPI](https://pypi.org/project/python-gitlab/2.2.0/#history) for SHA256 hashes & [GitHub](https://github.com/python-gitlab/python-gitlab/releases) for release notes)
 
-An exploitable denial-of-service vulnerability exists in the way
-CoTURN 4.5.1.1 web server parses POST requests. A specially crafted
-HTTP POST request can lead to server crash and denial of service.
-An attacker needs to send an HTTP request to trigger this vulnerability.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+----
+Result of `nixpkgs-review pr 86269` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+- python37Packages.python-gitlab
+
+- python38Packages.python-gitlab
+
 ---
- pkgs/servers/coturn/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
-index 24dc256ba69f..51502c3fd97f 100644
---- a/pkgs/servers/coturn/default.nix
-+++ b/pkgs/servers/coturn/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, openssl, libevent }:
-+{ stdenv, fetchFromGitHub, fetchpatch, openssl, libevent }:
- 
- stdenv.mkDerivation rec {
-   pname = "coturn";
-@@ -13,7 +13,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl libevent ];
- 
--  patches = [ ./pure-configure.patch ];
-+  patches = [
-+    ./pure-configure.patch
-+    (fetchpatch {
-+      name = "CVE-2020-6061+6062.patch";
-+      url = "https://sources.debian.org/data/main/c/coturn/4.5.1.1-1.2/debian/patches/CVE-2020-6061+6062.patch";
-+      sha256 = "0fcy1wp91bb4hlhnp96sf9bs0d9hf3pwx5f7b1r9cfvr3l5c1bk2";
-+    })
-+  ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://coturn.net/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/86269
+base-commit: e91183d98de9d7680ccc6addd193d2878c3a7871
