@@ -1,24 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: propagate makeWrapper arguments
-Date: Tue, 28 Apr 2020 09:53:12 +0000
-Message-ID: <83321.rc416483039@nixpkgs.nixlore.dev>
-In-Reply-To: <83321.rc416230769@nixpkgs.nixlore.dev>
-References: <83321@nixpkgs.nixlore.dev> <83321.rc416230769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Build MELPA package sets without null packages
+Date: Tue, 28 Apr 2020 10:57:08 +0000
+Message-ID: <83378.merged.1588071428@nixpkgs.nixlore.dev>
+In-Reply-To: <83378@nixpkgs.nixlore.dev>
+References: <83378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83321#discussion_r416483039
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83378
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/2.nix b/pkgs/development/python-modules/matplotlib/2.nix
-> @@ -43,7 +43,9 @@ buildPythonPackage rec {
->  
->    buildInputs = [ which sphinx ]
->      ++ stdenv.lib.optional enableGhostscript ghostscript
-> -    ++ stdenv.lib.optional stdenv.isDarwin [ Cocoa ];
-> +    ++ stdenv.lib.optional stdenv.isDarwin Cocoa
-> +    ++ stdenv.lib.optional enableQt wrapQtAppsHook
-
-Right, it should go to `nativeBuildInputs`.
+Merged into master as 14927d85035dc30673bb69e49afba2b21196c3b7.
