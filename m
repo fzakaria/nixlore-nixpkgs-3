@@ -1,19 +1,22 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xpra tracking issue
-Date: Tue, 28 Apr 2020 12:18:28 +0000
-Message-ID: <86164.c620569455@nixpkgs.nixlore.dev>
-In-Reply-To: <86164@nixpkgs.nixlore.dev>
-References: <86164@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libusb_=E2=86=92_libusb-compat-0=5F1,_libusb1_?= =?utf-8?q?=E2=87=A0_libusb?=
+Date: Tue, 28 Apr 2020 12:23:21 +0000
+Message-ID: <86165.rc416568192@nixpkgs.nixlore.dev>
+In-Reply-To: <86165.rc416557249@nixpkgs.nixlore.dev>
+References: <86165@nixpkgs.nixlore.dev> <86165.rc416557249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86164#issuecomment-620569455
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86165#discussion_r416568192
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrt libfakeXinerama license  #43716, we're good thanks to 7d6c70bc74681221f3eeb616b0842c8ce6a49a8b
+> diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+>      boost miniupnpc openssl unbound
+>      cppzmq zeromq pcsclite readline
+>      libsodium hidapi randomx rapidjson
+> -    pythonProtobuf libusb
 
-wrt libfakeXinerama phases #28910, I just tested and I think it's ok to just remove the line. Should I put that into my PR?
-
-EDIT: fix commit hash
+Then it must be broken on master.
