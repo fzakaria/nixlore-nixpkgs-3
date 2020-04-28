@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoPackage: use $out instead of $bin
-Date: Tue, 28 Apr 2020 10:10:29 +0000
-Message-ID: <85535.c620511405@nixpkgs.nixlore.dev>
-In-Reply-To: <85535@nixpkgs.nixlore.dev>
-References: <85535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
+Date: Tue, 28 Apr 2020 10:15:00 +0000
+Message-ID: <85136.c620513710@nixpkgs.nixlore.dev>
+In-Reply-To: <85136@nixpkgs.nixlore.dev>
+References: <85136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85535#issuecomment-620511405
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136#issuecomment-620513710
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you also write a short entry in `doc/manual/release-notes/rl-2009.xml`. This is a breaking change for all out-of-tree `buildGoPackages`.
+@GrahamcOfBorg build cabal-install
