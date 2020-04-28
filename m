@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS system: non-ZFS filesystems not mounting
-Date: Tue, 28 Apr 2020 16:42:03 +0000
-Message-ID: <85875.c620723255@nixpkgs.nixlore.dev>
-In-Reply-To: <85875@nixpkgs.nixlore.dev>
-References: <85875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aflplusplus: 2.59c -> 2.64c
+Date: Tue, 28 Apr 2020 16:51:28 +0000
+Message-ID: <85950.c620728529@nixpkgs.nixlore.dev>
+In-Reply-To: <85950@nixpkgs.nixlore.dev>
+References: <85950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85875#issuecomment-620723255
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85950#issuecomment-620728529
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very odd, especially considering that data2.mount is showing as being started on the rebuild. Is it in the generated `/etc/fstab`? What does `nixos-option -r 'fileSystems."/data2"'` say about the effective settings?
+I've applied the patch you sent in. It seems to be working ok, but I'm on a 64-bit system. Should the unsigaction32.so be built on a 64-bit system? It doesn't build for me. Only unsigaction64.so seems to build for me.
