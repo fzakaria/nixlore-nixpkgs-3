@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Build MELPA package sets without null packages
-Date: Tue, 28 Apr 2020 10:57:08 +0000
-Message-ID: <83378.merged.1588071428@nixpkgs.nixlore.dev>
-In-Reply-To: <83378@nixpkgs.nixlore.dev>
-References: <83378@nixpkgs.nixlore.dev>
+Subject: Re: removing linux kernel config option gives error: option not set correctly: CGROUP_WRITEBACK (wanted 'n', got 'y')
+Date: Tue, 28 Apr 2020 12:18:22 +0000
+Message-ID: <83480.c620569409@nixpkgs.nixlore.dev>
+In-Reply-To: <83480@nixpkgs.nixlore.dev>
+References: <83480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/83378
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/83480#issuecomment-620569409
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14927d85035dc30673bb69e49afba2b21196c3b7.
+`CGROUP_WRITEBACK` is a boolean option within the kernel, depending on `CGROUPS [=y] && MEMCG [=y] && BLK_CGROUP [=y]` which can't be deselected.
