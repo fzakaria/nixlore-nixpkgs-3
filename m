@@ -1,36 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibcCross: add arm entry for meson flags
-Date: Tue, 28 Apr 2020 21:41:09 +0000
-Message-ID: <86259.patch.aa082191a090@nixpkgs.nixlore.dev>
-In-Reply-To: <86259@nixpkgs.nixlore.dev>
-References: <86259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbfd: fix build
+Date: Tue, 28 Apr 2020 21:42:09 +0000
+Message-ID: <86260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86259/commits/aa082191a09047a092cd3b59d7c57f6ae156b210
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86260
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes evaluation of `pkgsCross.arm-embedded.newlibCross`
-in which it would produce the following error:
 
-```
-attribute 'arm' missing, at ... pkgs/stdenv/generic/make-derivation.nix:273:31
-```
+###### Motivation for this change
+
+The patch to separate it from `binutils` didn't apply anymore after
+updating `binutils` to 2.34[1].
+
+[1] #85951
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/generic/make-derivation.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index e6363ce42c0a..e4c0d089b2f7 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -258,6 +258,7 @@ in rec {
-             # See https://mesonbuild.com/Reference-tables.html#cpu-families
-             cpuFamilies = {
-               aarch64  = "aarch64";
-+              arm      = "arm";
-               armv5tel = "arm";
-               armv6l   = "arm";
-               armv7l   = "arm";
+GitHub: https://github.com/NixOS/nixpkgs/pull/86260
+base-commit: d78e0c7f585bfd856656986f4e3089b900d7405c
