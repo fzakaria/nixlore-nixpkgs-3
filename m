@@ -1,50 +1,46 @@
 From: "Enno Lohmeier" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] obs-studio: use addOpenGLRunpath to enable nvenc
-Date: Tue, 28 Apr 2020 14:11:04 +0000
-Message-ID: <86214.patch.c167fbb3eaa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] obs-studio: 25.0.3 -> 25.0.8
+Date: Tue, 28 Apr 2020 14:11:05 +0000
+Message-ID: <86214.patch.a311224450cd@nixpkgs.nixlore.dev>
 In-Reply-To: <86214@nixpkgs.nixlore.dev>
 References: <86214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86214/commits/c167fbb3eaa36a080fdfcb1cae6adbf4b72e6721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86214/commits/a311224450cd986ba297364b26848c09b87cdbe3
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/obs-studio/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/video/obs-studio/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index be2a323943d0..ceee3d022bea 100644
+index ceee3d022bea..45ebf0beb448 100644
 --- a/pkgs/applications/video/obs-studio/default.nix
 +++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -1,6 +1,7 @@
- { config, stdenv
- , mkDerivation
- , fetchFromGitHub
-+, addOpenGLRunpath
- , cmake
- , fdk_aac
- , ffmpeg
-@@ -46,7 +47,7 @@ in mkDerivation rec {
-     sha256 = "11hl3lxvbsm7ackl7qhzgy2x0jsz2dfpi2qxsf8pkp908lrh3b3r";
+@@ -38,13 +38,13 @@ let
+   inherit (stdenv.lib) optional optionals;
+ in mkDerivation rec {
+   pname = "obs-studio";
+-  version = "25.0.3";
++  version = "25.0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "obsproject";
+     repo = "obs-studio";
+     rev = version;
+-    sha256 = "11hl3lxvbsm7ackl7qhzgy2x0jsz2dfpi2qxsf8pkp908lrh3b3r";
++    sha256 = "0j2k65q3wfyfxhvkl6icz4qy0s3kfqhksizy2i3ah7yml266axbj";
    };
  
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ addOpenGLRunpath cmake pkgconfig ];
+   nativeBuildInputs = [ addOpenGLRunpath cmake pkgconfig ];
+@@ -83,6 +83,7 @@ in mkDerivation rec {
  
-   buildInputs = [ curl
-                   fdk_aac
-@@ -80,6 +81,10 @@ in mkDerivation rec {
-         --prefix "LD_LIBRARY_PATH" : "${xorg.libX11.out}/lib:${vlc}/lib"
+   postFixup = stdenv.lib.optionalString stdenv.isLinux ''
+       addOpenGLRunpath $out/lib/lib*.so
++      addOpenGLRunpath $out/lib/obs-plugins/*.so
    '';
  
-+  postFixup = stdenv.lib.optionalString stdenv.isLinux ''
-+      addOpenGLRunpath $out/lib/lib*.so
-+  '';
-+
    meta = with stdenv.lib; {
-     description = "Free and open source software for video recording and live streaming";
-     longDescription = ''
