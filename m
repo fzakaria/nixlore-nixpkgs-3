@@ -1,15 +1,40 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Maxine E. Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Itk: 5.0.1 -> 5.1.0
+Subject: [PATCH 1/1] nomad: 0.11.0 -> 0.11.1
 Date: Tue, 28 Apr 2020 17:18:20 +0000
-Message-ID: <86142.c620742566@nixpkgs.nixlore.dev>
-In-Reply-To: <86142@nixpkgs.nixlore.dev>
-References: <86142@nixpkgs.nixlore.dev>
+Message-ID: <86234.patch.7c824eb9ffca@nixpkgs.nixlore.dev>
+In-Reply-To: <86234@nixpkgs.nixlore.dev>
+References: <86234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142#issuecomment-620742566
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86234/commits/7c824eb9ffcae8809e46280b0919f5ba5a32704c
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp -- h5cc and h5c++ are compiler wrappers so most likely they would be used by other derivations, although it's a bit unseemly to have them fail at runtime.  Not sure what the best solution is here -- these are somewhat incidental programs built by the ITKHDF5 module which aren't needed to compile most programs using ITK (including all reverse deps in the Nixpkgs tree such as ANTs).  Is it worth it to create a wrapper for them?
+---
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index 829ea1000f06..da668b9589af 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "nomad";
+-  version = "0.11.0";
++  version = "0.11.1";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/nomad";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "0jg7h52wlgd2aslx13fs97j3b8g5xfgil3p2jsc4j95l7lmqn7bv";
++    sha256 = "1pcn1bk7sqhhsrm3izqljwyrwdz6bdlplrajvjzka39l3k6f9hgc";
+   };
+ 
+   # ui:
