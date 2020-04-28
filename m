@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thermald: 1.9.1 -> 2.1
-Date: Tue, 28 Apr 2020 00:43:00 +0000
-Message-ID: <86082.merged.1588034580@nixpkgs.nixlore.dev>
-In-Reply-To: <86082@nixpkgs.nixlore.dev>
-References: <86082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/{kate,konqueror,okular}: decrease text mimetype preference
+Date: Tue, 28 Apr 2020 00:56:33 +0000
+Message-ID: <86147.r401427368@nixpkgs.nixlore.dev>
+In-Reply-To: <86147@nixpkgs.nixlore.dev>
+References: <86147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86082
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86147#pullrequestreview-401427368
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6518b5aafc96aea316384f93861ae3c43c2def5.
+Changes requested.
+
+Thanks, can we comment why we need to lower initial preference?
+(preferably the same comment in every file)
