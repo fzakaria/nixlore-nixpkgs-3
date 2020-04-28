@@ -1,21 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: run nginx-config-reload as the nginx user and group
-Date: Mon, 27 Apr 2020 23:47:13 +0000
-Message-ID: <85820.c620293723@nixpkgs.nixlore.dev>
-In-Reply-To: <85820@nixpkgs.nixlore.dev>
-References: <85820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/tests: Allow overriding pkgs independent of lib being tested
+Date: Tue, 28 Apr 2020 00:46:08 +0000
+Message-ID: <86024.r401424202@nixpkgs.nixlore.dev>
+In-Reply-To: <86024@nixpkgs.nixlore.dev>
+References: <86024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85820#issuecomment-620293723
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86024#pullrequestreview-401424202
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @flokli would `AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];` fix the issue in mean time, as @Izorkin proposed?
+Approved.
 
-This won't help. The `nginx-config-reload` unit runs `nginx -t` if the real nginx is already running. So even if it'd have `CAP_NET_BIND_SERVICE`, it still couldn't bind, as the socket is already in use by the real nginx process.
-
-Also, on @Izorkin 's proposed alternative: This will still chown state files around, while the real nginx is still running.
-
-I'm more in favor of not executing `nginx -t` at all, and just handling nginx reloads via the original `systemctl reload nginx.service`. What was the reason for this separate unit in first place?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
