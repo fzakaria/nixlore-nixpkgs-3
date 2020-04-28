@@ -1,33 +1,32 @@
-From: "Richard Marko" <srk@48.io>
+From: "BananchickPasha" <BananchickPasha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proxychains: copy src/proxychains.conf to /etc
-Date: Tue, 28 Apr 2020 16:36:00 +0000
-Message-ID: <86225.patch.e6b5d5401e42@nixpkgs.nixlore.dev>
-In-Reply-To: <86225@nixpkgs.nixlore.dev>
-References: <86225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains rider: backend on .Net Core support
+Date: Tue, 28 Apr 2020 16:46:08 +0000
+Message-ID: <86227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86225/commits/e6b5d5401e42346a0a2190ab10a7ef6442620452
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86227
+X-GitHub-Login: BananchickPasha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As requested by Infinisil in #86225.
----
- pkgs/tools/networking/proxychains/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Developers of Rider-2020.1 changed default backend's runtime from mono to netcore, but bundled netcore cannot find libc++ and other dependencies.
+###### Things done
+Created symlink to NixOS's build of netcore
 
-diff --git a/pkgs/tools/networking/proxychains/default.nix b/pkgs/tools/networking/proxychains/default.nix
-index 6f00c7fc8b74..6ace8e139e13 100644
---- a/pkgs/tools/networking/proxychains/default.nix
-+++ b/pkgs/tools/networking/proxychains/default.nix
-@@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
-     # Temporary work-around; most likely fixed by next upstream release
-     sed -i Makefile -e '/-lpthread/a LDFLAGS+=-ldl'
-   '';
-+  postInstall = ''
-+    cp src/proxychains.conf $out/etc
-+  '';
- 
-   meta = {
-     description = "Proxifier for SOCKS proxies";
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86227
+base-commit: 27c7e7d38ab9ae972c2802bcea0253875eeed48e
