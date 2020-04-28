@@ -1,37 +1,35 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gitlab: Fix services.gitlab.enableStartTLSAuto
-Date: Tue, 28 Apr 2020 07:11:42 +0000
-Message-ID: <86173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gitlab: Fix services.gitlab.enableStartTLSAuto
+Date: Tue, 28 Apr 2020 07:11:43 +0000
+Message-ID: <86173.patch.c0a838df38c0@nixpkgs.nixlore.dev>
+In-Reply-To: <86173@nixpkgs.nixlore.dev>
+References: <86173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86173/commits/c0a838df38c03cb269061905510c33dd071b517a
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-`toString false` results in an empty string, which, in this context,
-is a syntax error. Use `boolToString` instead.
+'toString false' results in an empty string, which, in this context,
+is a syntax error. Use boolToString instead.
 
 Fixes #86160
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86173
-base-commit: 8d1d6454f38edd0f605b5bef23209d92503f0cb0
+ nixos/modules/services/misc/gitlab.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index aa9589853797..730166b04d20 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -180,7 +180,7 @@ let
+         ${optionalString (cfg.smtp.passwordFile != null) ''password: "@smtpPassword@",''}
+         domain: "${cfg.smtp.domain}",
+         ${optionalString (cfg.smtp.authentication != null) "authentication: :${cfg.smtp.authentication},"}
+-        enable_starttls_auto: ${toString cfg.smtp.enableStartTLSAuto},
++        enable_starttls_auto: ${boolToString cfg.smtp.enableStartTLSAuto},
+         ca_file: "/etc/ssl/certs/ca-certificates.crt",
+         openssl_verify_mode: '${cfg.smtp.opensslVerifyMode}'
+       }
