@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cabal-install: wrap to put binutils and ghc into scope
-Date: Tue, 28 Apr 2020 07:43:51 +0000
-Message-ID: <85136.c620438503@nixpkgs.nixlore.dev>
-In-Reply-To: <85136@nixpkgs.nixlore.dev>
-References: <85136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_latest: 2.1.0 -> 3.0.0
+Date: Tue, 28 Apr 2020 07:56:19 +0000
+Message-ID: <85356.c620444359@nixpkgs.nixlore.dev>
+In-Reply-To: <85356@nixpkgs.nixlore.dev>
+References: <85356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85136#issuecomment-620438503
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85356#issuecomment-620444359
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh Okay, so it sounds like we'll be willing to merge this in as long as you remove the reference to `ghc` in the wrapped cabal-install.
-
-I think it makes sense to reference binutils to get `ar`.
+We can revive bazel versions posthumously if some package upgrades to an older version.
