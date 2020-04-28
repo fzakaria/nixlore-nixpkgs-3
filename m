@@ -1,22 +1,20 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jid: 0.7.2 -> 0.7.6
-Date: Tue, 28 Apr 2020 04:49:48 +0000
-Message-ID: <86145.r401495105@nixpkgs.nixlore.dev>
-In-Reply-To: <86145@nixpkgs.nixlore.dev>
-References: <86145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Itk: 5.0.1 -> 5.1.0
+Date: Tue, 28 Apr 2020 05:26:38 +0000
+Message-ID: <86142.r401506642@nixpkgs.nixlore.dev>
+In-Reply-To: <86142@nixpkgs.nixlore.dev>
+References: <86142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86145#pullrequestreview-401495105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142#pullrequestreview-401506642
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 86145 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-- jid
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+looks like h5c++ want's pkg-config to be available at runtime:
+```
+/nix/store/qvb7wnswcaqspp7k6v8ak18llfx89gw0-itk-5.1.0/h5c++
+dir is /nix/store/qvb7wnswcaqspp7k6v8ak18llfx89gw0-itk-5.1.0
+./results/itk/bin/h5c++: line 32: pkg-config: command not found
+```
