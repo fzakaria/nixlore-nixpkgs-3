@@ -1,48 +1,37 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineUnstable: 5.6 -> 5.7
-Date: Tue, 28 Apr 2020 18:46:57 +0000
-Message-ID: <86243.patch.c73ceca1e422@nixpkgs.nixlore.dev>
-In-Reply-To: <86243@nixpkgs.nixlore.dev>
-References: <86243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] WIP: graalvm 19.2.1 -> 20.0.0 (plus some refactoring)
+Date: Tue, 28 Apr 2020 18:46:59 +0000
+Message-ID: <86244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86243/commits/c73ceca1e422082efafccdbc899441b94a5d4924
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Staging updated as well
----
- pkgs/misc/emulators/wine/sources.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index b217d15d1bc4..1933634239ee 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,20 +39,19 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "5.6";
-+    version = "5.7";
-     url = "https://dl.winehq.org/wine/source/5.x/wine-${version}.tar.xz";
--    sha256 = "1rh0pk8mbi3bb0di13swzxn7nwnrbfsfizdv472vv3ymf5z8l6ah";
-+    sha256 = "04j7kf52iz6hkwja1nqfflgxmc8d82pcpcy6qby7avxmdnf9pj8n";
-     inherit (stable) mono gecko32 gecko64;
-   };
- 
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "0hgcz9g5r66jdwxqvzfk5cclmxn9r2biabmz448480fvrkxzafz1";
-+    sha256 = "1ipa01nkraclvcprfp8fpskvrxcg8ml870r7lamhkf37ban2fzpz";
-     owner = "wine-staging";
-     repo = "wine-staging";
--    # rev = "v${version}";
--    rev = "v5.6.1"; # FIXME: replace with "normal line" above when 5.7 out
-+    rev = "v${version}";
-   };
- 
-   winetricks = fetchFromGitHub rec {
+Requested update and refactor https://github.com/NixOS/nixpkgs/issues/83080
+
+Rebased on this pending PR https://github.com/NixOS/nixpkgs/pull/85902
+
+###### Things done
+
+Still WIP, feel free to give feedback. As of this writing I've only compiled the sdk (core) of graalvm for java8. Java11 support should be much easier. As well as splitting some of the modules (FastR/graal-js/GraalRuby etc) as this is too much for 1 person to maintain.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86244
+base-commit: 46fcaf3c8a13f32e2c147fd88f97c4ad2d3b0f27
