@@ -1,19 +1,23 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird graphical glitches
-Date: Tue, 28 Apr 2020 16:25:50 +0000
-Message-ID: <86212.c620713613@nixpkgs.nixlore.dev>
-In-Reply-To: <86212@nixpkgs.nixlore.dev>
-References: <86212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.batchgenerators: 0.19.7 -> 0.20.0
+Date: Tue, 28 Apr 2020 16:31:11 +0000
+Message-ID: <86222.r402011714@nixpkgs.nixlore.dev>
+In-Reply-To: <86222@nixpkgs.nixlore.dev>
+References: <86222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-620713613
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86222#pullrequestreview-402011714
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I'm sorry I missed it. So it's probably not a driver issue since the HD 6870 is listed in `man radeon` (https://www.x.org/releases/current/doc/man/man4/radeon.4.xhtml).
+Approved.
 
-That was the only idea I had concerning these glitches. Do you have any idea how I can diagnose this issue?
+LGTM
 
-I found this especially weird since everything other than menus/popups are working perfectly (No issue on Windows either).
+Result of nixpkgs-review pr 86222 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- python37Packages.batchgenerators
+- python38Packages.batchgenerators
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
