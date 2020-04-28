@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Tue, 28 Apr 2020 09:42:07 +0000
-Message-ID: <81172.rc416476205@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2020 10:02:07 +0000
+Message-ID: <81172.rc416488831@nixpkgs.nixlore.dev>
 In-Reply-To: <81172.rc416451501@nixpkgs.nixlore.dev>
 References: <81172@nixpkgs.nixlore.dev> <81172.rc416451501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r416476205
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r416488831
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,7 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  iptables = iptables-nftables-compat;
 > +  iptables-legacy = callPackage ../os-specific/linux/iptables { nftablesCompat = false; };
 
-There is other software that uses `ipset` and is also not compatible with `iptables-nft`.
-https://github.com/firehol/firehol/issues/352
-https://github.com/rancher/k3s/issues/1114
-May be a good idea to wait for at least `k3s` to be fixed before merging this.
+As far as I can see in both `ferm` and `shorewall` `ipset` is optional. We should remove `ipset` from both in that case.
