@@ -1,13 +1,13 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] iptables: switch from iptables-legacy to iptables-nftables-compat
-Date: Tue, 28 Apr 2020 10:43:53 +0000
-Message-ID: <81172.rc416513553@nixpkgs.nixlore.dev>
+Date: Tue, 28 Apr 2020 13:53:02 +0000
+Message-ID: <81172.rc416631320@nixpkgs.nixlore.dev>
 In-Reply-To: <81172.rc416451501@nixpkgs.nixlore.dev>
 References: <81172@nixpkgs.nixlore.dev> <81172.rc416451501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r416513553
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81172#discussion_r416631320
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,8 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  iptables = iptables-nftables-compat;
 > +  iptables-legacy = callPackage ../os-specific/linux/iptables { nftablesCompat = false; };
 
-For ferm, wouldn't this mean `ferm` firewalls currently using `ipset` (which is possible to specify in ferm syntax, see http://ferm.foo-projects.org/download/2.0/ferm.html (`set`) will break?
-
-If so, we definitely need release notes.
-
-Didn't check the other tools.
+I've updated `ferm` and `shorewall`. `ferm` test is passing but `shorewall` doesn't have a module and test so not sure if it's working. Added some release notes too.
+Still not sure what to do with `k3s` but it seems [`ipset` functionality could be disabled](https://github.com/rancher/k3s/issues/959#issuecomment-571903142) too.
