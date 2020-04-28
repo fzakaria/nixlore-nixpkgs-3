@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blsd: remove
-Date: Tue, 28 Apr 2020 22:18:17 +0000
-Message-ID: <86189.c620884685@nixpkgs.nixlore.dev>
-In-Reply-To: <86189@nixpkgs.nixlore.dev>
-References: <86189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: init at 4.2.0.6
+Date: Tue, 28 Apr 2020 22:18:33 +0000
+Message-ID: <86219.c620884770@nixpkgs.nixlore.dev>
+In-Reply-To: <86219@nixpkgs.nixlore.dev>
+References: <86219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86189#issuecomment-620884685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86219#issuecomment-620884770
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
