@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [19.09] coturn: apply patch for CVE-2020-6061/6062
-Date: Tue, 28 Apr 2020 23:26:20 +0000
-Message-ID: <86271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coturn: apply patch for CVE-2020-6061/6062
+Date: Tue, 28 Apr 2020 23:26:21 +0000
+Message-ID: <86271.patch.ac3ed151f32f@nixpkgs.nixlore.dev>
+In-Reply-To: <86271@nixpkgs.nixlore.dev>
+References: <86271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86271/commits/ac3ed151f32f70060a3bd1208df9b09dfde1a7f7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Fixes: CVE-2020-6061, CVE-2020-6062
 
@@ -24,22 +24,34 @@ CoTURN 4.5.1.1 web server parses POST requests. A specially crafted
 HTTP POST request can lead to server crash and denial of service.
 An attacker needs to send an HTTP request to trigger this vulnerability.
 
-(cherry picked from commit 14ade05e74aaa310a42dab480120311f86f1e859)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 704a018aaea16e044c1adf33accce6be2884911d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86271
-base-commit: a7ceb2536ab11973c59750c4c48994e3064a75fa
+ pkgs/servers/coturn/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
+index 2fbd0bbfb3da..7604291771c2 100644
+--- a/pkgs/servers/coturn/default.nix
++++ b/pkgs/servers/coturn/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, openssl, libevent }:
++{ stdenv, fetchFromGitHub, fetchpatch, openssl, libevent }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "coturn";
+@@ -13,7 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ openssl libevent ];
+ 
+-  patches = [ ./pure-configure.patch ];
++  patches = [
++    ./pure-configure.patch
++    (fetchpatch {
++      name = "CVE-2020-6061+6062.patch";
++      url = "https://sources.debian.org/data/main/c/coturn/4.5.1.1-1.2/debian/patches/CVE-2020-6061+6062.patch";
++      sha256 = "0fcy1wp91bb4hlhnp96sf9bs0d9hf3pwx5f7b1r9cfvr3l5c1bk2";
++    })
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://coturn.net/;
