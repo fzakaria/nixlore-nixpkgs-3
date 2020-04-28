@@ -1,10 +1,12 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: do not depend on systemd indirectly
-Date: Tue, 28 Apr 2020 13:31:06 +0000
-Message-ID: <86208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: do not depend on systemd indirectly
+Date: Tue, 28 Apr 2020 13:31:07 +0000
+Message-ID: <86208.patch.d103dc49986e@nixpkgs.nixlore.dev>
+In-Reply-To: <86208@nixpkgs.nixlore.dev>
+References: <86208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86208/commits/d103dc49986ed4c7a242a832d4f74a85062e2395
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,23 +31,37 @@ explanation) depends on the minimal version of util-linux too.
 
 This makes it that every time we change build flags in systemd
 the linux kernel doesn't have to wastefully rebuild.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86208
-base-commit: 20e67f1fb83b2a4a43571d9a648dee07e2cd15af
+ pkgs/os-specific/linux/kernel/manual-config.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 71505840b869..d73e0a8ac909 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -1,6 +1,6 @@
+ { buildPackages, runCommand, nettools, bc, bison, flex, perl, rsync, gmp, libmpc, mpfr, openssl
+ , libelf, cpio
+-, utillinux
++, utillinuxMinimal
+ , writeTextFile
+ }:
+ 
+@@ -281,7 +281,7 @@ let
+ in
+ 
+ assert stdenv.lib.versionAtLeast version "4.14" -> libelf != null;
+-assert stdenv.lib.versionAtLeast version "4.15" -> utillinux != null;
++assert stdenv.lib.versionAtLeast version "4.15" -> utillinuxMinimal != null;
+ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches configfile) // {
+   pname = "linux";
+   inherit version;
+@@ -292,7 +292,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
+   nativeBuildInputs = [ perl bc nettools openssl rsync gmp libmpc mpfr ]
+       ++ optional  (stdenv.hostPlatform.platform.kernelTarget == "uImage") buildPackages.ubootTools
+       ++ optional  (stdenv.lib.versionAtLeast version "4.14") libelf
+-      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinux
++      ++ optional  (stdenv.lib.versionAtLeast version "4.15") utillinuxMinimal
+       ++ optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
+       ++ optional  (stdenv.lib.versionAtLeast version "5.2")  cpio
+       ;
