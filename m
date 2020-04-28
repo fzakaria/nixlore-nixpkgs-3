@@ -1,433 +1,239 @@
 From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] graalpython added and sulong linking problems fixed
-Date: Tue, 28 Apr 2020 18:47:05 +0000
-Message-ID: <86244.patch.a75126c34287@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] graaljs-js added
+Date: Tue, 28 Apr 2020 18:47:06 +0000
+Message-ID: <86244.patch.ff00a45b1ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <86244@nixpkgs.nixlore.dev>
 References: <86244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/a75126c34287cd27f1f07c641ed0c966dcffe190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86244/commits/ff00a45b1ab3ce3f1b36de4e16ebeecc59d9e61e
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/graalvm/ce/jvmci8.nix           |   1 +
- .../development/compilers/graalvm/ce/llvm.nix |   1 +
- pkgs/development/compilers/graalvm/ce/sdk.nix | 132 +++++++++++++-----
- .../compilers/graalvm/community-edition.nix   |  90 ++++--------
- .../graalvm/suites/graalpython/build.xml      |  62 ++++++++
- .../suites/graalpython/graalpython.nix        | 114 +++++++++++++++
- .../graalvm/suites/graalpython/setup.py.patch |  13 ++
- pkgs/top-level/all-packages.nix               |   8 +-
- 8 files changed, 319 insertions(+), 102 deletions(-)
- create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/build.xml
- create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
- create mode 100644 pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
+ .../compilers/graalvm/ce/graal-mxcache.nix    |   9 +
+ pkgs/development/compilers/graalvm/ce/sdk.nix |  17 +-
+ .../compilers/graalvm/community-edition.nix   |   7 +-
+ .../graalvm/suites/graaljs/build-js.xml       | 112 ++++++++++
+ .../graalvm/suites/graaljs/graaljs.nix        | 194 ++++++++++++++++++
+ 5 files changed, 325 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/compilers/graalvm/suites/graaljs/build-js.xml
+ create mode 100644 pkgs/development/compilers/graalvm/suites/graaljs/graaljs.nix
 
-diff --git a/pkgs/development/compilers/graalvm/ce/jvmci8.nix b/pkgs/development/compilers/graalvm/ce/jvmci8.nix
-index dd5ec37d3f05..be6f3fe4a22a 100644
---- a/pkgs/development/compilers/graalvm/ce/jvmci8.nix
-+++ b/pkgs/development/compilers/graalvm/ce/jvmci8.nix
-@@ -247,3 +247,4 @@ stdenv.mkDerivation rec {
-   dontStrip = true; # stripped javac crashes with "segmentaion fault"
-   inherit (openjdk) meta;
- }
+diff --git a/pkgs/development/compilers/graalvm/ce/graal-mxcache.nix b/pkgs/development/compilers/graalvm/ce/graal-mxcache.nix
+index ea9480473cba..9f8f57f68154 100644
+--- a/pkgs/development/compilers/graalvm/ce/graal-mxcache.nix
++++ b/pkgs/development/compilers/graalvm/ce/graal-mxcache.nix
+@@ -35,7 +35,16 @@
+   rec { sha1 = "53acc3692e0f67f3b4a4e5fa5b4a5a1de1aa7947"; name = "LLVM_PLATFORM_SPECIFIC_SHADOWED_${sha1}/llvm-platform-specific-shadowed.jar"; url = https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/native-image/llvm-shadowed-9.0.0-1.5.2-linux-x86_64.jar; }
+   rec { sha1 = "f2d365a8d432d6b2127acda19c5d3418126db9b0"; name = "LLVM_WRAPPER_SHADOWED_${sha1}/llvm-wrapper-shadowed.jar"; url = https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/native-image/llvm-shadowed-9.0.0-1.5.2.jar; }
+   rec { sha1 = "0801daf22b189bbd9d515614a2b79c92af225d56"; name = "LLVM_WRAPPER_SHADOWED_${sha1}/llvm-wrapper-shadowed.sources.jar"; url = https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/native-image/llvm-shadowed-9.0.0-1.5.2-sources.jar; }
++  rec { sha1 = "c556821b83878d3a327bc07dedc1bf2998f99a8f"; name = "TruffleJSON_${sha1}/trufflejson.jar"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/trufflejson-20180813.jar"; }
++  rec { sha1 = "7d28e2828bfe2ac04dcb8779aded934ac7dc1e52"; name = "NanoHTTPD_${sha1}/nanohttpd.jar"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/nanohttpd-2.3.2-efb2ebf85a2b06f7c508aba9eaad5377e3a01e81.jar"; }
++  rec { sha1 = "a8f5b9e7387e00a57d31be320a8246a7c8128aa4"; name = "NanoHTTPD-WebSocket_${sha1}/nanohttpd-websocket.jar"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/nanohttpd-websocket-2.3.2-efb2ebf85a2b06f7c508aba9eaad5377e3a01e81.jar"; }
++  rec { sha1 = "e6e60889b7211a80b21052a249bd7e0f88f79fee"; name = "Java-WebSocket_${sha1}/java-websocket.jar"; url = "https://repo1.maven.org/maven2/org/java-websocket/Java-WebSocket/1.3.9/Java-WebSocket-1.3.9.jar"; }
++  rec { sha1 = "d67fe31e2dbed0ef912edf57274b89cc1145f376"; name = "VISUALVM_COMMON_${sha1}/visualvm-common.tar.gz"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/visualvm/visualvm-20-6.tar.gz"; }
++  rec { sha1 = "59082db9e4c5a3e1fff58c9c4d7870ace5410bdb"; name = "JDK11_LIBMUSL_STATIC_LIBS_${sha1}/jdk11-libmusl-static-libs.tar.gz"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/jdk-static-libs/labsjdk-ce-11.0.6-jvmci-20.0-b02-musl-static-libs.tar.gz"; }
 +
-diff --git a/pkgs/development/compilers/graalvm/ce/llvm.nix b/pkgs/development/compilers/graalvm/ce/llvm.nix
-index abc80a69fc4f..869a5850616b 100644
---- a/pkgs/development/compilers/graalvm/ce/llvm.nix
-+++ b/pkgs/development/compilers/graalvm/ce/llvm.nix
-@@ -47,3 +47,4 @@ in stdenv.mkDerivation rec {
-   '';
-   dontStrip = true;
- }
 +
+ ] ++ lib.optionals stdenv.isLinux [
+   rec { sha1 = "99376a9944e2dfac27087df54c31915f29c6d47e"; name = "LLVM_ORG_${sha1}/llvm-org.tar.gz"; url = https://lafo.ssw.uni-linz.ac.at/pub/llvm-org/llvm-llvmorg-9.0.0-4-g9cf46c329d-bgf06552bd84-linux-amd64.tar.gz; }
+   rec { sha1 = "d585d7165e658eade76c384d3bf0695560c2bf3a"; name = "LLVM_ORG_COMPILER_RT_LINUX_${sha1}/llvm-org-compiler-rt-linux.tar.gz"; url = https://lafo.ssw.uni-linz.ac.at/pub/llvm-org/compiler-rt-llvmorg-9.0.0-4-g9cf46c329d-bgf06552bd84-linux-amd64.tar.gz; }
++  rec { sha1 = "9f137c26eeacf49aaf9abac5303cb4cb285c5e32"; name = "VISUALVM_PLATFORM_SPECIFIC_${sha1}/visualvm-platform-specific.tar.gz"; url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/visualvm/visualvm-20-6-linux-amd64.tar.gz"; }
+ ]
 diff --git a/pkgs/development/compilers/graalvm/ce/sdk.nix b/pkgs/development/compilers/graalvm/ce/sdk.nix
-index 243a13cfe92c..505d996b7a47 100644
+index 505d996b7a47..cb58cdc88c10 100644
 --- a/pkgs/development/compilers/graalvm/ce/sdk.nix
 +++ b/pkgs/development/compilers/graalvm/ce/sdk.nix
-@@ -1,13 +1,13 @@
- { stdenv
- , lib
--, llvm
- , bash
-+, callPackage
-+, glibc
- , sdkVersion
- , graalVMSource
- , jvmci
- , openjdk
- , makeMxCache
--, makeMxGitCache
- , mx
- , ninja
- , python27withPackages
-@@ -15,14 +15,15 @@
- , zlib
- }:
+@@ -64,6 +64,9 @@ result = stdenv.mkDerivation rec {
+       --replace "exec \"\''${location}/<jre_bin>/java\"" \
+                 "exec \''${location}/../../../../bin/java"
  
--stdenv.mkDerivation rec {
-+let
-+llvmHome = callPackage ./llvm.nix {};
-+result = stdenv.mkDerivation rec {
-   version = sdkVersion;
-   pname = "sdk";
-   src = graalVMSource;
-   buildInputs = [
--    llvm mx ninja python27withPackages
-+    mx ninja python27withPackages
-     mercurial_4 jvmci zlib
--    stdenv.cc.bintools.libc.bin
-   ];
- 
-   patches = [ ./mx_truffle.py.patch ./mx_compiler.py.patch ./sulong_llvm_setjmp.patch ];
-@@ -48,7 +49,7 @@ stdenv.mkDerivation rec {
-     chmod +w -R $NIX_BUILD_TOP/jvmci
- 
-     # replace truffle makefile
--    cp ${./truffle.make} /build/truffle.make
-+    cp ${./truffle.make} $NIX_BUILD_TOP/truffle.make
-     rm $sourceRoot/truffle/src/libffi/patches/others/0001-Add-mx-bootstrap-Makefile.patch
-   '';
- 
-@@ -68,55 +69,120 @@ stdenv.mkDerivation rec {
++    substituteInPlace sdk/mx.sdk/mx_sdk_vm_impl.py \
++      --replace 'use_relpath=True' 'use_relpath=False'
++
+     substituteInPlace truffle/mx.truffle/macro-truffle.properties \
+       --replace '-H:MaxRuntimeCompileMethods=1400' \
                  '-H:MaxRuntimeCompileMethods=2800'
- 
-     substituteInPlace sulong/mx.sulong/suite.py \
--      --replace '<path:LLVM_TOOLCHAIN>' '${llvm}'
-+      --replace '<path:LLVM_TOOLCHAIN>' '${llvmHome}'
- 
-     substituteInPlace sulong/mx.sulong/mx_sulong.py \
-       --replace '#!/usr/bin/env bash' '#!${bash}/bin/bash'
- 
--    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.native/Makefile \
--      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.bitcode/Makefile \
-+      --replace '$(EXTRA_CXXFLAGS)' "-nostdlib -I${llvmHome}/include/c++/v1"
- 
--    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.mock/Makefile \
--      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+    substituteInPlace sulong/projects/com.oracle.truffle.llvm.toolchain.launchers/src/com/oracle/truffle/llvm/toolchain/launchers/common/Driver.java \
-+      --replace 'getLLVMExecutable(exe).toString()' '"${llvmHome}/bin/" + exe'
- 
--    substituteInPlace sulong/projects/com.oracle.truffle.llvm.libraries.native/Makefile \
--      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
--
--    substituteInPlace sulong/tests/com.oracle.truffle.llvm.tests.tck.native/Makefile \
--      --replace '$(CLANG)' '$(CLANG) $(EXTRA_CFLAGS) -fuse-ld=lld -nostdlib'
-+    # Always print compiler errors/warnings (this makes debugging in nix much more plesant)
-+    substituteInPlace substratevm/src/com.oracle.svm.hosted/src/com/oracle/svm/hosted/c/codegen/CCompilerInvoker.java \
-+      --replace '(String line : lines) {' '(String line : lines) {System.out.println(line);'
- 
-     patchShebangs substratevm/mx.substratevm/rebuild-images.sh
--  '';
- 
--  EXTRA_CFLAGS = "-I${stdenv.cc.bintools.libc.dev}/include -I${llvm}/include";
-+    # The patched llvm9 seems clueless about include locations
-+    for mkfile in $(find sulong -type f -name Makefile); do
-+      substituteInPlace $mkfile \
-+        --replace '$(CLANG)' '$(CLANG) -I${glibc.dev}/include -fuse-ld=lld -nostdlib' || true
-+      substituteInPlace $mkfile \
-+        --replace '$(CLANGXX)' '$(CLANGXX) -I${glibc.dev}/include -fuse-ld=lld -nostdlib' || true
-+    done
-+  '';
- 
-   buildPhase = ''
-+    export PATH=$PATH:${llvmHome}/bin
-     export MX_GIT_CACHE='refcache'
--    export JAVA_HOME=/build/openjdk
-+    export JAVA_HOME=$NIX_BUILD_TOP/openjdk
-     export JVMCI_VERSION_CHECK='ignore'
+@@ -103,17 +106,8 @@ result = stdenv.mkDerivation rec {
      export JAVA_HOME=$NIX_BUILD_TOP/jvmci
  
--    cd vm
--    mx-internal \
--     --max-cpus 1 \
--     --dynamicimports substratevm,sulong,vm \
--     --suite compiler \
--     --suite sdk \
--     --suite vm \
--     --suite tools \
--     --suite regex \
--     --suite truffle \
--     --suite sulong \
--     build
-+    ( cd vm
-+      mx-internal \
-+       --max-cpus 1 \
-+       --dynamicimports substratevm,sulong,vm,regex \
-+       --suite compiler \
-+       --suite sdk \
-+       --suite vm \
-+       --suite tools \
-+       --suite regex \
-+       --suite truffle \
-+       --suite sulong \
-+       build )
+     ( cd vm
+-      mx-internal \
+-       --max-cpus 1 \
+-       --dynamicimports substratevm,sulong,vm,regex \
+-       --suite compiler \
+-       --suite sdk \
+-       --suite vm \
+-       --suite tools \
+-       --suite regex \
+-       --suite truffle \
+-       --suite sulong \
+-       build )
++      mx-internal --max-cpus 1 --dynamicimports compiler,vm,regex,tools,truffle,sdk,substratevm,sulong build
++    )
    '';
  
    installPhase = ''
-     mkdir -p $out
-     rm -rf $MX_NIX_OUTPUT_ROOT/GRAALVM_*STAGE1*
-     cp -rf $MX_NIX_OUTPUT_ROOT/GRAALVM*/graalvm-unknown*/{bin,include,jre,lib,release,share} $out
-+    cp sulong/include/truffle.h $out/include
-+
-+    find $out/jre/lib/llvm/bin -type f -executable -exec patchelf \
-+      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib ((placeholder "out") + "/jre/lib/llvm")]} '{}' \;
-+    find $out/jre/lib/llvm/lib -type f -name '*.so*' -exec patchelf \
-+      --set-rpath ${lib.makeLibraryPath [ zlib stdenv.cc.cc.lib ((placeholder "out") + "/jre/lib/llvm")]} '{}' \;
-+
-+    # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
-+    substituteInPlace $out/jre/lib/security/java.security \
-+      --replace file:/dev/random    file:/dev/./urandom \
-+      --replace NativePRNGBlocking  SHA1PRNG
-+
-+    # copy static and dynamic libraries needed for static compilation
-+    cp -rf ${glibc}/lib/* $out/jre/lib/svm/clibraries/linux-amd64/
-+    cp ${glibc.static}/lib/* $out/jre/lib/svm/clibraries/linux-amd64/
-+    cp ${zlib.static}/lib/libz.a $out/jre/lib/svm/clibraries/linux-amd64/libz.a
-   '';
- 
--  preFixup = jvmci.preFixup;
-+  preFixup = jvmci.preFixup + ''
-+    cat <<EOF >> $out/nix-support/setup-hook
-+    if [ -z "\''${GRAALVM_HOME-}" ]; then export GRAALVM_HOME=$out; fi
-+    EOF
-+  '';
-   postFixup = openjdk.postFixup or null;
-   dontStrip = true; # stripped javac crashes with "segmentaion fault"
--}
-+
-+  enableParallelBuilding = true;
-+  passthru.home = result;
-+  passthru.jre = "${result}/jre";
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    echo ${lib.escapeShellArg ''
-+      public class HelloWorld {
-+        public static void main(String[] args) {
-+          System.out.println("Hello World");
-+        }
-+      }
-+    ''} > HelloWorld.java
-+    $out/bin/javac HelloWorld.java
-+
-+    # run on JVM with Graal Compiler
-+    $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld
-+    $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
-+
-+    # Ahead-Of-Time compilation
-+    $out/bin/native-image --no-server HelloWorld
-+    ./helloworld
-+    ./helloworld | fgrep 'Hello World'
-+
-+    # Ahead-Of-Time compilation with --static
-+    $out/bin/native-image --no-server --static HelloWorld
-+    ./helloworld
-+    ./helloworld | fgrep 'Hello World'
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/oracle/graal;
-+    description = "High-Performance Polyglot VM";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ volth hlolli ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" /*"aarch64-linux"*/ ];
-+  };
-+}; in result
-+
+@@ -185,4 +179,3 @@ result = stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" "x86_64-darwin" /*"aarch64-linux"*/ ];
+   };
+ }; in result
+-
 diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
-index a8fe6a0dd72a..951682469298 100644
+index 951682469298..5e9b8f372aca 100644
 --- a/pkgs/development/compilers/graalvm/community-edition.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition.nix
-@@ -1,49 +1,13 @@
- { stdenv
--, callPackage
--, Cocoa
--, CoreFoundation
--, Foundation
--, JavaNativeFoundation
--, JavaRuntimeSupport
--, JavaVM
--, bash
--, bzip2
--, curl
--, ed
--, fetchFromGitHub
--, fetchgit
--, fetchurl
--, fetchzip
--, gcc
--, gfortran
--, git
--, glibc
--, icu
- , lib
--, libiconv
--, libobjc
--, libresolv
--, lzma
--, makeWrapper
--, mercurial_4
--, newScope
--, ninja
-+, callPackage
-+, darwin
- , openjdk8
--, openjdk11
--, openssl
--, pcre
--, perl
- , python27
--, readline
--, ruby
--, rsync
--, setJavaClassPath
--, unzip
--, which
--, writeScriptBin
--, xcodebuild
--, zlib
--, pkgs
-+, fetchgit
-+, fetchurl
-+, fetchFromGitHub
-+, fetchpatch
- }:
- let
-   sdkVersion = "20.0.0";
-@@ -81,31 +45,33 @@ let
-     };
-   };
-   python27withPackages = python27.withPackages (ps: [ ninja-syntax ]);
--  llvm-sulong = callPackage ./ce/llvm.nix {};
--  # https://github.com/graalvm/openjdk8-jvmci-builder/issues/11#issuecomment-542195999
--  # openjdk8Static = openjdk8.override { static = true; };
--  callPackageGraal8 = newScope ({
--    openjdk = openjdk8.override { static = true; };
--    inherit stdenv sdkVersion fetchFromGitHub
--      makeMxCache makeMxGitCache graalVMSource
--      python27withPackages ninja mercurial_4 bash;
--  }
--  );
-+  openjdk8Static = openjdk8.override { static = true; };
+@@ -49,6 +49,7 @@ let
  in
  rec {
    graalvm8Packages = rec {
--    mx = callPackageGraal8 ./ce/mx.nix {
--      inherit makeWrapper fetchzip;
-+    mx = callPackage ./ce/mx.nix { inherit python27withPackages; };
-+    jvmci8 = callPackage ./ce/jvmci8.nix {
-+      openjdk = openjdk8Static;
-+      inherit mx makeMxCache;
-+      inherit (darwin) libobjc;
-+      inherit (darwin.apple_sdk.frameworks)
-+        CoreFoundation Foundation JavaNativeFoundation
-+        JavaVM JavaRuntimeSupport Cocoa;
-+      # inherit libobjc CoreFoundation Foundation
-+      #   JavaNativeFoundation JavaRuntimeSupport JavaVM
-+      #   xcodebuild Cocoa
-+      # libresolv
-+      # inherit (darwin) libiconv libobjc;
++    majorVersion = 8;
+     mx = callPackage ./ce/mx.nix { inherit python27withPackages; };
+     jvmci8 = callPackage ./ce/jvmci8.nix {
+       openjdk = openjdk8Static;
+@@ -67,11 +68,13 @@ rec {
+       inherit mx sdkVersion graalVMSource makeMxCache python27withPackages;
+       jvmci = jvmci8;
      };
--    jvmci = callPackageGraal8 ./ce/jvmci8.nix {
--      inherit mx setJavaClassPath;
--      inherit libobjc CoreFoundation Foundation
--        JavaNativeFoundation JavaRuntimeSupport JavaVM
--        xcodebuild Cocoa;
-+    sdk = callPackage ./ce/sdk.nix {
-+      inherit mx sdkVersion graalVMSource makeMxCache python27withPackages;
-+      jvmci = jvmci8;
+-
+     graalpython = callPackage ./suites/graalpython/graalpython.nix {
+       inherit sdkVersion;
+       graalvm = sdk;
      };
--    sdk = callPackageGraal8 ./ce/sdk.nix {
--      inherit jvmci mx;
--      llvm = llvm-sulong;
-+
-+    graalpython = callPackage ./suites/graalpython/graalpython.nix {
-+      inherit sdkVersion;
++    graaljs = callPackage ./suites/graaljs/graaljs.nix {
++      inherit sdkVersion mx;
 +      graalvm = sdk;
-     };
++    };
    };
  }
-+
-diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/build.xml b/pkgs/development/compilers/graalvm/suites/graalpython/build.xml
+-
+diff --git a/pkgs/development/compilers/graalvm/suites/graaljs/build-js.xml b/pkgs/development/compilers/graalvm/suites/graaljs/build-js.xml
 new file mode 100644
-index 000000000000..67b0adc5c2c1
+index 000000000000..6df0c042d264
 --- /dev/null
-+++ b/pkgs/development/compilers/graalvm/suites/graalpython/build.xml
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/compilers/graalvm/suites/graaljs/build-js.xml
+@@ -0,0 +1,112 @@
 +<project>
-+    <target name="graalpython-launcher-compile">
++    <property name="ant.build.javac.source" value="1.8"/>
++    <property name="ant.build.javac.target" value="1.8"/>
++    <target name="js-launcher">
 +        <mkdir dir="target/classes"/>
-+        <javac srcdir="graalpython/com.oracle.graal.python.shell/src"
++        <javac srcdir="src/com.oracle.truffle.js.shell/src"
 +               destdir="target/classes"
-+               classpath="${java.class.path}:graalpython/com.oracle.graal.python.shell/src"
++               classpath="${java.class.path}:src/com.oracle.truffle.js.shell/src"
 +               encoding="UTF-8"
 +               includeantruntime="false"
++               fork="true"
 +               debug="true" />
-+    </target>
-+    <target name="graalpython-launcher-jar">
 +        <mkdir dir="target/jar"/>
-+        <jar destfile="target/jar/graalpython-launcher.jar" basedir="target/classes">
-+             <archives>
-+                 <zips>
-+                     <restrict>
-+                         <path path="${java.class.path}"/>
-+                         <name name="*/sulong-toolchain-launchers.jar"/>
-+                     </restrict>
-+                     <restrict>
-+                         <path path="${java.class.path}"/>
-+                         <name name="*/launcher-common.jar"/>
-+                     </restrict>
-+                 </zips>
-+             </archives>
++        <jar destfile="target/jar/graaljs-launcher.jar" basedir="target/classes">
++            <manifest>
++                <attribute name="Main-Class" value="com.oracle.truffle.js.shell.JSLauncher"/>
++            </manifest>
 +        </jar>
 +    </target>
-+    <target name="graalpython-antlr-compile">
-+        <java classname="org.antlr.v4.Tool"
-+              classpath="${java.class.path}"
-+              fork="true">
-+            <arg value="-package" />
-+            <arg value="com.oracle.graal.python.parser.antlr" />
-+            <arg value="-o" />
-+            <arg value="graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr"/>
-+            <arg value="graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr/Python3.g4"/>
-+        </java>
-+    </target>
-+    <target name="graalpython-compile">
++    <target name="js-factory">
 +        <delete dir="target/classes"/>
 +        <mkdir dir="target/classes"/>
-+        <javac srcdir="graalpython/com.oracle.graal.python/src"
++        <javac srcdir="src/com.oracle.truffle.js.factory.processor/src"
 +               destdir="target/classes"
-+               classpath="target/jar/graalpython-launcher.jar:graalpython/com.oracle.graal.python/src:${java.class.path}"
++               classpath="${java.class.path}"
 +               encoding="UTF-8"
 +               includeantruntime="false"
-+               debug="false"
-+               fork="true" />
++               fork="true"
++               debug="true" >
++            <src path="src/com.oracle.truffle.js.annotations/src"/>
++            <src path="src/com.oracle.truffle.js.codec/src"/>
++        </javac>
++        <mkdir dir="target/jar"/>
++        <mkdir dir="target/classes/META-INF/services"/>
++        <copy file="src/com.oracle.truffle.js.factory.processor/src/META-INF/services/javax.annotation.processing.Processor"
++              todir="target/classes/META-INF/services" />
++        <jar destfile="target/jar/graaljs-factory-processor.jar" basedir="target/classes" />
 +    </target>
-+    <target name="graalpython-jar">
-+        <jar destfile="target/jar/graalpython.jar" basedir="target/classes">
-+            <archives>
-+                 <zips>
-+                     <restrict>
-+                         <path path="${java.class.path}"/>
-+                         <name name="*org_tukaani_xz-1.8.jar"/>
-+                     </restrict>
-+                 </zips>
-+            </archives>
-+        </jar>
++    <target name="js-scriptengine">
++        <delete dir="target/classes"/>
++        <mkdir dir="target/classes"/>
++        <javac srcdir="src/com.oracle.truffle.js.scriptengine/src"
++               destdir="target/classes"
++               classpath="${java.class.path}"
++               encoding="UTF-8"
++               includeantruntime="false"
++               fork="true"
++               debug="true" />
++        <mkdir dir="target/classes/META-INF/services"/>
++        <echo file="target/classes/META-INF/services/javax.script.ScriptEngineFactory"
++              append="true"
++              message="com.oracle.truffle.js.scriptengine.GraalJSEngineFactory" />
++        <jar
++            destfile="target/jar/graaljs-scriptengine.jar"
++            basedir="target/classes"
++            />
++    </target>
++    <target name="js-graaljs">
++        <delete dir="target/classes"/>
++        <mkdir dir="target/classes"/>
++        <javac
++            destdir="target/classes"
++            classpath="${java.class.path}:target/classes:target/jar/graaljs-scriptengine.jar:target/jar/graaljs-factory-processor.jar"
++            includeantruntime="false"
++            fork="true"
++            debug="true">
++            <src path="src/com.oracle.truffle.js/src"/>
++            <src path="src/com.oracle.js.parser/src"/>
++            <src path="src/com.oracle.truffle.js.parser/src"/>
++            <src path="src/com.oracle.truffle.js.runtime.doubleconv/src"/>
++            <src path="src/com.oracle.truffle.regex.nashorn/src"/>
++            <src path="src/com.oracle.truffle.js.runtime.doubleconv/src" />
++            <compilerarg line="-J-Xms2g -J-Xmx2g" />
++            <compilerarg line="-Xmaxerrs 10000" />
++        </javac>
++        <echo file="target/classes/META-INF/services/com.oracle.truffle.js.runtime.Evaluator"
++              append="true"
++              message="com.oracle.truffle.js.parser.GraalJSEvaluator" />
++        <jar destfile="target/jar/graaljs.jar" basedir="target/classes" />
++    </target>
++    <target name="truffle-js-jdk8">
++        <delete dir="target/classes"/>
++        <mkdir dir="target/classes"/>
++        <javac srcdir="src/com.oracle.truffle.js.jdk8/src"
++               destdir="target/classes"
++               classpath="${java.class.path}:target/jar/graaljs.jar:target/jar/graaljs-scriptengine.jar:target/jar/graaljs-factory-processor.jar:"
++               encoding="UTF-8"
++               includeantruntime="false"
++               fork="true"
++               debug="true" />
++        <jar
++            destfile="target/jar/truffle-js-jdk8.jar"
++            basedir="target/classes"
++            />
++    </target>
++
++    <target name="truffle-js-snapshot-tool">
++        <delete dir="target/classes"/>
++        <mkdir dir="target/classes"/>
++        <javac srcdir="src/com.oracle.truffle.js.snapshot/src"
++               destdir="target/classes"
++               classpath="${java.class.path}:target/jar/graaljs.jar:target/jar/graaljs-scriptengine.jar:target/jar/graaljs-factory-processor.jar:"
++               encoding="UTF-8"
++               includeantruntime="false"
++               fork="true"
++               debug="true" />
++        <jar
++            destfile="target/jar/truffle-js-snapshot-tool.jar"
++            basedir="target/classes"
++            />
 +    </target>
 +</project>
-diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix b/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
+diff --git a/pkgs/development/compilers/graalvm/suites/graaljs/graaljs.nix b/pkgs/development/compilers/graalvm/suites/graaljs/graaljs.nix
 new file mode 100644
-index 000000000000..606bec2d4909
+index 000000000000..478c81d6ab78
 --- /dev/null
-+++ b/pkgs/development/compilers/graalvm/suites/graalpython/graalpython.nix
-@@ -0,0 +1,114 @@
++++ b/pkgs/development/compilers/graalvm/suites/graaljs/graaljs.nix
+@@ -0,0 +1,194 @@
 +{ stdenv
 +, glibc
 +, ant
@@ -435,148 +241,190 @@ index 000000000000..606bec2d4909
 +, bzip2
 +, graalvm
 +, sdkVersion
++, mx
 +, fetchFromGitHub
 +, fetchMavenArtifact
 +, fetchurl
-+, python38
 +}:
 +
-+let mavenDeps = [
-+  (fetchurl {
-+    url = "https://lafo.ssw.uni-linz.ac.at/pub/graal-external-deps/antlr-4.7.2-complete.jar";
-+    sha256 = "1d40nfkq3ws8g4ksx4gj6l6m2l9j4b605q6sf68z5vvmg5nkhlk8";
-+  })
-+  (fetchMavenArtifact {
-+    version = "1.8";
-+    artifactId = "xz";
-+    groupId = "org.tukaani";
-+    sha256 = "0pgzi9afka6bl2zzbckxj60wx4g4hkzwnkxh8kkcpw73dyrn8ycc";
-+  })];
++let
++ mavenDeps = {
++  icu4j = (fetchMavenArtifact {
++    version = "66.1";
++    artifactId = "icu4j";
++    groupId = "com.ibm.icu";
++    sha256 = "06hgh1ndj7gfnh60bknglbcv32g1nx4qsjagfxbw7mkzys9skk2x";
++  });
++  asm = (fetchMavenArtifact {
++    version = "7.1";
++    artifactId = "asm";
++    groupId = "org.ow2.asm";
++    sha256 = "1pnlb1ick32bihpzc599xl9ppd07qhls6pm0xaqwrj9cdlmzmcja";
++  });
++  asm-tree = (fetchMavenArtifact {
++    version = "7.1";
++    artifactId = "asm-tree";
++    groupId = "org.ow2.asm";
++    sha256 = "0wq0n7py73ylp59305wbnp3rc1jklacqr9d2ghfcflha1ci2ps60";
++  });
++  asm-analysis = (fetchMavenArtifact {
++    version = "7.1";
++    artifactId = "asm-analysis";
++    groupId = "org.ow2.asm";
++    sha256 = "0p5534jni1fb8nlls4g40fvqxv8rksax2yphf0jjmnv3398w04j6";
++  });
++  asm-commons = (fetchMavenArtifact {
++    version = "7.1";
++    artifactId = "asm-commons";
++    groupId = "org.ow2.asm";
++    sha256 = "0n6kxicikl5v1r5fqj4xw25c4nac6wbkpggapy2lv67iv24h8ng5";
++  });
++  asm-util = (fetchMavenArtifact {
++    version = "7.1";
++    artifactId = "asm-util";
++    groupId = "org.ow2.asm";
++    sha256 = "06jdqxhgbb6abilnliyl4mf1x1ia9829qcpjvh1i1blnfm8qai52";
++  });
++  jackson-core = (fetchMavenArtifact {
++    version = "2.8.6";
++    artifactId = "jackson-core";
++    groupId = "com.fasterxml.jackson.core";
++    sha256 = "17yal2yvq274ck65hrcj6ghc1dh47zcb7s14xzlxxak6vh3xda0h";
++  });
++  jackson-annotations = (fetchMavenArtifact {
++    version = "2.8.6";
++    artifactId = "jackson-annotations";
++    groupId = "com.fasterxml.jackson.core";
++    sha256 = "1y3kwzdg1kl6aj4rmaglyygfnsijzbd6mihmw2ivsx0i6q7mimwj";
++  });
++  jackson-databind = (fetchMavenArtifact {
++    version = "2.8.6";
++    artifactId = "jackson-databind";
++    groupId = "com.fasterxml.jackson.core";
++    sha256 = "18xs9fn8mpvkg4p223ghdzn254r10bzyiaifdbwg3a7m5z51694j";
++  });
++};
 +
 +in stdenv.mkDerivation rec {
 +  version = sdkVersion;
-+  pname = "graalpython";
++  pname = "graaljs";
 +  src = fetchFromGitHub {
 +    owner = "graalvm";
-+    repo = "graalpython";
++    repo = "graaljs";
 +    rev = "vm-${version}";
-+    sha256 = "0g70zn2vq8j5lxq1zs5w1ndvsxd1jkydxpnjm82b1lvidi69pqrb";
++    sha256 = "1zzp1dg0g4p5gfns17hxn9dkmmxdr33ifyjqw6pxbjy8lhsjsigp";
 +  };
 +
-+  mavenDepsCp = builtins.concatStringsSep ":" (builtins.map (p: p.jar or p) mavenDeps);
++  mavenDepsCp = builtins.concatStringsSep ":" (builtins.map (p: p.jar or p) (builtins.attrValues mavenDeps));
 +
 +  buildInputs = [
-+    graalvm ant
++    graalvm ant mx
 +  ];
 +
-+  GRAALVM_BUILD_FLAGS = builtins.concatStringsSep " " [
-+    "-Dpolyglot.python.CatchAllExceptions=true"
-+    "-Dpolyglot.python.WithThread=true"
-+    "-Dorg.graalvm.launcher.relative.home=jre/languages/python/bin/graalpython"
-+    "-Dpolyglot.python.CAPI=${placeholder "out"}/jre/languages/python"
-+    "-Dpolyglot.python.CoreHome=${placeholder "out"}/jre/languages/python/lib-graalpython"
-+    "-Dpolyglot.python.StdLibHome=${placeholder "out"}/jre/languages/python/lib-python/3"
-+    "-Dpolyglot.python.Executable=graalpython"
-+  ];
-+
-+  patches = [ ./setup.py.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace graalpython/lib-python/3/distutils/sysconfig_graalpython.py \
-+      --replace "g['LDSHARED_LINUX'] = " "g['LDSHARED_LINUX'] = '${graalvm}/jre/languages/llvm/native/bin/graalvm-native-ld -shared ' #" \
-+      --replace 'cc_cmd = cc' 'cc_cmd = "${graalvm}/jre/languages/llvm/native/bin/graalvm-native-clang -I${glibc.dev}/include"'
-+  '';
++  patches = [];
 +
 +  buildPhase = ''
 +    export CLASSPATH=''${CLASSPATH-}:${builtins.concatStringsSep ":" [
-+      "${graalvm}/jre/languages/llvm/sulong-api.jar"
-+      "${graalvm}/jre/lib/graalvm/sulong-toolchain-launchers.jar"
++      "${graalvm}/jre/lib/graal/graal-compiler-match-processor.jar"
++      "${graalvm}/jre/lib/graal/graal-nodeinfo-processor.jar"
++      "${graalvm}/jre/lib/graal/graal-options-processor.jar"
++      "${graalvm}/jre/lib/graal/graal-processor-common.jar"
++      "${graalvm}/jre/lib/graal/graal-replacements-processor.jar"
++      "${graalvm}/jre/lib/graal/graal-serviceprovider-processor.jar"
 +      "${graalvm}/jre/lib/graalvm/launcher-common.jar"
++      "${graalvm}/jre/lib/truffle/locator.jar"
 +      "${graalvm}/jre/lib/truffle/truffle-api.jar"
 +      "${graalvm}/jre/lib/truffle/truffle-dsl-processor.jar"
++      "${graalvm}/jre/lib/truffle/truffle-tck.jar"
++      "${graalvm}/jre/languages/regex/tregex.jar"
++      "${graalvm}/jre/lib/boot/graal-sdk.jar"
++      "${graalvm}/jre/lib/ext/nashorn.jar"
 +      mavenDepsCp
 +    ]}
 +
-+    cp ${ ./build.xml } build.xml
++    ## GRAAL-JS ##
 +
-+    ant graalpython-launcher-compile
-+    ant graalpython-launcher-jar
-+    ant graalpython-antlr-compile
-+    ${python38}/bin/python graalpython/com.oracle.graal.python.parser.antlr/postprocess.py \
-+      graalpython/com.oracle.graal.python/src/com/oracle/graal/python/parser/antlr/*.java
-+    ant graalpython-compile
-+    ant graalpython-jar
++    cp ${ ./build-js.xml } build.xml
++    ant js-launcher
++    ant js-factory
++    ant js-scriptengine
++    ant js-graaljs
++    ant truffle-js-jdk8
++    ant truffle-js-snapshot-tool
 +
-+    mkdir -p $out/jre/languages/python
-+    cp -r graalpython//com.oracle.graal.python.cext/include $out/jre/languages/python
-+    ln -sf ${graalvm}/include/truffle.h $out/jre/languages/python/include
-+    ln -sf ${bzip2.dev}/include/bzlib.h $out/jre/languages/python/include
++    mkdir -p $out/jre/languages/js
++    mkdir -p $out/jre/lib/boot
++    cp ${mavenDeps.asm-analysis.jar} $out/jre/languages/js/asm-analysis.jar
++    cp ${mavenDeps.asm-commons.jar} $out/jre/languages/js/asm-commons.jar
++    cp ${mavenDeps.asm-tree.jar} $out/jre/languages/js/asm-tree.jar
++    cp ${mavenDeps.asm-util.jar} $out/jre/languages/js/asm-util.jar
++    cp ${mavenDeps.asm.jar} $out/jre/languages/js/asm.jar
++    cp ${mavenDeps.icu4j.jar} $out/jre/languages/js/icu4j.jar
++    cp target/jar/graaljs-launcher.jar $out/jre/languages/js
++    cp target/jar/graaljs.jar $out/jre/languages/js
++    cp target/jar/graaljs-scriptengine.jar $out/jre/lib/boot
++    cp target/jar/truffle-js-snapshot-tool.jar $out/jre/languages/js
++    cp target/jar/truffle-js-jdk*.jar $out/jre/languages/js
++    cp src/com.oracle.truffle.js/src/com/oracle/truffle/js/runtime/resources/*.json \
++      $out/jre/languages/js
 +
-+    cp target/jar/*.jar $out/jre/languages/python
-+    cp -r graalpython/lib-graalpython $out/jre/languages/python
-+    cp -r graalpython/lib-python $out/jre/languages/python
-+
-+    cd graalpython/com.oracle.graal.python.cext
-+
-+    export CLASSPATH=''${CLASSPATH-}:${builtins.concatStringsSep ":" [
-+      "$out/jre/languages/python/graalpython-launcher.jar"
-+      "$out/jre/languages/python/graalpython.jar"
++    export TRUFFLE_JARS=${builtins.concatStringsSep ":" [
++      "$out/jre/languages/js/graaljs.jar"
++      "$out/jre/languages/js/graaljs-launcher.jar"
++      "$out/jre/languages/js/asm-analysis.jar"
++      "$out/jre/languages/js/asm-commons.jar"
++      "$out/jre/languages/js/asm-tree.jar"
++      "$out/jre/languages/js/asm-util.jar"
++      "$out/jre/languages/js/asm.jar"
++      "$out/jre/languages/js/icu4j.jar"
 +    ]}
 +
-+    java -cp $CLASSPATH ${GRAALVM_BUILD_FLAGS} \
-+      -Dtruffle.class.path.append=$out/jre/languages/python/graalpython.jar \
-+      com.oracle.graal.python.shell.GraalPythonMain \
-+      --experimental-options=true \
-+      -v -S setup.py $out/jre/languages/python/lib
++   export IMAGE_CLASSPATH=''${TRUFFLE_JARS-}:${builtins.concatStringsSep ":" [
++     "${graalvm}/jre/languages/regex/tregex.jar"
++     "${graalvm}/jre/lib/graalvm/launcher-common.jar"
++     "${graalvm}/jre/lib/graal/graal-compiler-match-processor.jar"
++     "${graalvm}/jre/lib/graal/graal-nodeinfo-processor.jar"
++     "${graalvm}/jre/lib/graal/graal-options-processor.jar"
++     "${graalvm}/jre/lib/graal/graal-processor-common.jar"
++     "${graalvm}/jre/lib/graal/graal-replacements-processor.jar"
++     "${graalvm}/jre/lib/graal/graal-serviceprovider-processor.jar"
++     "${graalvm}/jre/lib/truffle/locator.jar"
++     "${graalvm}/jre/lib/truffle/truffle-api.jar"
++     "${graalvm}/jre/lib/truffle/truffle-dsl-processor.jar"
++     "${graalvm}/jre/lib/boot/graal-sdk.jar"
++     "${graalvm}/jre/lib/ext/nashorn.jar"
++   ]}
 +
-+    native-image  -cp $CLASSPATH ${GRAALVM_BUILD_FLAGS} \
-+      --language:llvm --language:regex -H:+AddAllCharsets \
-+      --initialize-at-build-time=com.oracle.graal.python,com.oracle.truffle.regex,org.antlr.v4,jline,org.fusesource \
-+      com.oracle.graal.python.shell.GraalPythonMain \
-+      $out/jre/languages/python/bin/graalpython
++    native-image -cp $out/jre/languages/js:$IMAGE_CLASSPATH \
++      -J-Xmx3G -H:MaxRuntimeCompileMethods=9000 \
++      -Djvmci.class.path.append=$out/jre/lib/boot/graaljs-scriptengine.jar \
++      -Djvmci.class.path.append=${graalvm}/jre/lib/boot/graal-sdk.jar \
++      -Dtruffle.class.path.append=$out/jre/lib/boot/graaljs-scriptengine.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/graaljs.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/graaljs-launcher.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/icu4j.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/asm.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/asm-analysis.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/asm-commons.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/asm-util.jar \
++      -Dtruffle.class.path.append=$out/jre/languages/js/asm-tree.jar \
++      -Dpolyglot.image-build-time.PreinitializeContexts=js \
++      --language:regex -H:+AddAllCharsets \
++      -H:IncludeResourceBundles=jline.console.completer.CandidateListCompletionHandler \
++      -H:Path=$out/jre/languages/js \
++      -H:ReflectionConfigurationResources=./reflect-config.json \
++      -H:ResourceConfigurationResources=./resource-config.json \
++      --initialize-at-build-time=com.oracle.truffle.js,com.oracle.js.parser,com.oracle.truffle.trufflenode,com.oracle.truffle.regex \
++      --initialize-at-run-time=com.ibm.icu,com.oracle.js.parser.ECMAErrors \
++      com.oracle.truffle.js.shell.JSLauncher \
++      $out/jre/languages/js/bin/js
 +  '';
 +
 +  installPhase = ''
-+    mkdir -p $out/{bin,lib}
-+    ln -s $out/jre/languages/python/bin/graalpython $out/bin/graalpython
-+    ln -s $out/jre/languages/python/lib/* $out/lib
++    mkdir -p $out/bin
++    ln -s $out/jre/languages/js/bin/js $out/bin/js
++    # {builtins.concatStringsSep ";" (builtins.map (x: "cp -rf {x.jar} $out/jre/languages/js/{x.name}.jar") mavenDeps)}
 +  '';
++
++  dontStrip = true;
 +}
-diff --git a/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch b/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
-new file mode 100644
-index 000000000000..07889ed5b0dc
---- /dev/null
-+++ b/pkgs/development/compilers/graalvm/suites/graalpython/setup.py.patch
-@@ -0,0 +1,13 @@
-+diff --git a/graalpython/com.oracle.graal.python.cext/setup.py b/graalpython/com.oracle.graal.python.cext/setup.py
-+index 397459c21..14b33d5f5 100644
-+--- a/graalpython/com.oracle.graal.python.cext/setup.py
-++++ b/graalpython/com.oracle.graal.python.cext/setup.py
-+@@ -223,7 +223,7 @@ builtin_exts = (
-+     NativeBuiltinModule("_mmap"),
-+     NativeBuiltinModule("_struct"),
-+     # the above modules are more core, we need them first to deal with later, more complex modules with dependencies
-+-    NativeBuiltinModule("_bz2", deps=[Bzip2Depedency("bz2", "bzip2==1.0.8", "BZIP2")], extra_link_args=["-Wl,-rpath,%s/../lib/%s/" % (relative_rpath, SOABI)]),
-++    NativeBuiltinModule("_bz2"),
-+ )
-+ 
-+ 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f09b4ff49a38..dc6f88600e0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8711,13 +8711,7 @@ in
-   jre = jre8;
-   jre_headless = jre8_headless;
- 
--  inherit (callPackages ../development/compilers/graalvm/community-edition.nix {
--    gcc = if stdenv.targetPlatform.isDarwin then gcc8 else gcc;
--    inherit (darwin.apple_sdk.frameworks)
--      CoreFoundation Foundation JavaNativeFoundation
--      JavaVM JavaRuntimeSupport Cocoa;
--    inherit (darwin) libiconv libobjc libresolv;
--  }) graalvm8Packages;
-+  inherit (callPackages ../development/compilers/graalvm/community-edition.nix { }) graalvm8Packages;
- 
-   inherit (callPackages ../development/compilers/graalvm/enterprise-edition.nix { })
-     graalvm8-ee
