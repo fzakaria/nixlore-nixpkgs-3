@@ -1,27 +1,25 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Itk: 5.0.1 -> 5.1.0
-Date: Tue, 28 Apr 2020 04:18:15 +0000
-Message-ID: <86142.rc416314601@nixpkgs.nixlore.dev>
-In-Reply-To: <86142.rc416306769@nixpkgs.nixlore.dev>
-References: <86142@nixpkgs.nixlore.dev> <86142.rc416306769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] meson: Clean up build and infra
+Date: Tue, 28 Apr 2020 04:18:21 +0000
+Message-ID: <86080.rc416314629@nixpkgs.nixlore.dev>
+In-Reply-To: <86080.rc415883149@nixpkgs.nixlore.dev>
+References: <86080@nixpkgs.nixlore.dev> <86080.rc415883149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86142#discussion_r416314601
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86080#discussion_r416314629
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
-> @@ -11,10 +11,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ];
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -252,6 +253,41 @@ in rec {
+>            ++ lib.optional (stdenv.buildPlatform.uname.system != null) "-DCMAKE_HOST_SYSTEM_NAME=${stdenv.buildPlatform.uname.system}"
+>            ++ lib.optional (stdenv.buildPlatform.uname.processor != null) "-DCMAKE_HOST_SYSTEM_PROCESSOR=${stdenv.buildPlatform.uname.processor}"
+>            ++ lib.optional (stdenv.buildPlatform.uname.release != null) "-DCMAKE_HOST_SYSTEM_VERSION=${stdenv.buildPlatform.uname.release}";
 > +
-> +
->    nativeBuildInputs = [ cmake python3 ];
->    buildInputs = [ itk ];
->  
-> -  doCheck = true;
-> +  doCheck = !stdenv.isDarwin;  # usual dynamic linker issues
+> +          mesonFlags = if mesonFlags == null then null else let
 
-I tried doing something naive similar to what is done with LD_LIBRARY_PATH already but that didn't work.  I don't really do much development on OS X so don't mind disabling this package if you prefer.
+how can we check without some nasty `O(n)` scan looking for magic value in `passthru`? I rather just wait.
+
+Fair point to the `null` trick being bad.
