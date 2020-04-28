@@ -1,19 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Mailman refactor
-Date: Tue, 28 Apr 2020 10:29:07 +0000
-Message-ID: <86177.rc416505127@nixpkgs.nixlore.dev>
-In-Reply-To: <86177.patch.d5cc8fb892da@nixpkgs.nixlore.dev>
-References: <86177@nixpkgs.nixlore.dev> <86177.patch.d5cc8fb892da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kapacitor: 1.5.1 -> 1.5.4
+Date: Tue, 28 Apr 2020 10:29:30 +0000
+Message-ID: <86176.merged.1588069770@nixpkgs.nixlore.dev>
+In-Reply-To: <86176@nixpkgs.nixlore.dev>
+References: <86176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86177#discussion_r416505127
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86176
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -183,7 +205,17 @@ in {
->        (requirePostfixHash [ "config" "local_recipient_maps" ] "postfix_lmtp")
-
-Since the mailman module already touches postfix config, maybe we should set this in there as well rather than erroring if it isn't set?
+Merged into master as 4dc492db17ea0ac75dd9617053e7ce563a8b16b9.
