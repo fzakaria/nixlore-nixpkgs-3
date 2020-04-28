@@ -1,17 +1,15 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add settings option
-Date: Tue, 28 Apr 2020 17:15:17 +0000
-Message-ID: <85904.c620741066@nixpkgs.nixlore.dev>
-In-Reply-To: <85904@nixpkgs.nixlore.dev>
-References: <85904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab:12.8.8 -> 12.8.9
+Date: Tue, 28 Apr 2020 17:18:28 +0000
+Message-ID: <85623.c620742641@nixpkgs.nixlore.dev>
+In-Reply-To: <85623@nixpkgs.nixlore.dev>
+References: <85623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85904#issuecomment-620741066
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85623#issuecomment-620742641
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a straightforward improvement, I like it. I didn't review the code (only looked at it briefly) and didn't test it, though.
-
-It lacks documentation, though. :) I mean, the description is just a link to another (draft) PR, and that PR is about a specific setting.
+Backported to 19.09 in 7b9f3c89f35, 57df0aad151, 767ca3624c5, 68169a7ffa6 and a7ceb2536ab.
