@@ -1,67 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Meson: Unknown compiler for cross compilation
-Date: Tue, 28 Apr 2020 16:55:42 +0000
-Message-ID: <86229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-flash: init at 0.8.0
+Date: Tue, 28 Apr 2020 16:58:06 +0000
+Message-ID: <86221.rc416774325@nixpkgs.nixlore.dev>
+In-Reply-To: <86221.patch.943b7425848c@nixpkgs.nixlore.dev>
+References: <86221@nixpkgs.nixlore.dev> <86221.patch.943b7425848c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86229
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86221#discussion_r416774325
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/tools/rust/cargo-flash/cargo-lock.patch b/pkgs/development/tools/rust/cargo-flash/cargo-lock.patch
+> @@ -0,0 +1,35 @@
+> [...]
+> + name = "probe-rs"
+> +-version = "0.6.0"
+> ++version = "0.6.2"
+> ++source = "registry+https://github.com/rust-lang/crates.io-index"
+> ++checksum = "9b4508248f016eb7f7a50751b9c3e8f9e25add169feac006aef5115dbb5e42be"
+> + dependencies = [
+> +  "base64",
+> +  "bitfield",
 
-At least the following derivations fail on current `nixos-unstable`:
-
-```
-nixpkgs.pkgsCross.aarch64-multiplatform.fuse
-nixpkgs.pkgsCross.aarch64-multiplatform.xorg.xorgproto
-nixpkgs.pkgsCross.aarch64-multiplatform.glib
-```
-
-All failures have this log in common:
-
-```
-meson.build:1:0: ERROR: Unknown compiler(s): ['cc', 'gcc', 'clang', 'pgcc', 'icc']
-The follow exceptions were encountered:
-Running "cc --version" gave "[Errno 2] No such file or directory: 'cc': 'cc'"
-Running "gcc --version" gave "[Errno 2] No such file or directory: 'gcc': 'gcc'"
-Running "clang --version" gave "[Errno 2] No such file or directory: 'clang': 'clang'"
-Running "pgcc --version" gave "[Errno 2] No such file or directory: 'pgcc': 'pgcc'"
-Running "icc --version" gave "[Errno 2] No such file or directory: 'icc': 'icc'"
-```
-
-**To Reproduce**
-
-Build one of `fuse`, `xorg.xorgproto`, `glib` for `aarch64-multiplatform` on `nixos-unstable`.
-
-**Expected behavior**
-They used to build.
-
-**Additional context**
-
-Git bisect tells me, that one of these commits are to blame:
-
-9073a0cb8b2f419785a60969e11e96733f29b200..6c162416ca4d95b54a9837293e7e0f1b01f4622c
-
-I couldn't bisect further as that would have taken lots of build time.
-
-**Notify maintainers**
-
-As `meson` seems to be the common denominator, meson maintainers: @jtojnar @rasendubi @brandonedens 
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - nixpkgs.pkgsCross.aarch64-multiplatform.fuse
-  - nixpkgs.pkgsCross.aarch64-multiplatform.xorg.xorgproto
-  - nixpkgs.pkgsCross.aarch64-multiplatform.glib
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/86229
+These dependency versions are [pinned precisely](https://github.com/probe-rs/cargo-flash/blob/4d60a470e1530ac8203f1248fbdcf4d1fd41e745/Cargo.toml#L24-L25) in the upstream `Cargo.toml`; if there's fixes from the new versions that are important to pick up, it would probably be a good idea to send a PR bumping the `Cargo.{toml,lock}` upstream.
