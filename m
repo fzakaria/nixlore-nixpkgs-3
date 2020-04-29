@@ -1,15 +1,20 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS system: non-ZFS filesystems not mounting
-Date: Wed, 29 Apr 2020 06:46:10 +0000
-Message-ID: <85875.c621020208@nixpkgs.nixlore.dev>
-In-Reply-To: <85875@nixpkgs.nixlore.dev>
-References: <85875@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual TOC lacks language-specific subsections
+Date: Wed, 29 Apr 2020 07:55:17 +0000
+Message-ID: <85956.c621047969@nixpkgs.nixlore.dev>
+In-Reply-To: <85956@nixpkgs.nixlore.dev>
+References: <85956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85875#issuecomment-621020208
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/85956#issuecomment-621047969
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, so for some reason it's not landing in the fstab. That'll be why it's not getting mounted — but I don't know why this is happening! I use NixOS with zfs on multiple machines, and have never had this problem. `fstab` is implemented by `nixos/modules/tasks/filesystems.nix` and I can't see anything there that would drop a filesystem like this.
+Furthermore, 95dfbe2d632b71a72634d2d65e3f738f500ee5ce renamed the Haskell subsection of the manual:
+
+> -# User's Guide to the Haskell Infrastructure
+> +# Haskell
+
+This change breaks everyone's expectation that https://nixos.org/nixpkgs/manual/#users-guide-to-the-haskell-infrastructure would be a stable link. :-(
