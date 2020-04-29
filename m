@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "c00w" <c00w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtkWithQt4: actually build QVTK libs/headers
-Date: Tue, 28 Apr 2020 21:57:08 +0000
-Message-ID: <84772.r402241710@nixpkgs.nixlore.dev>
-In-Reply-To: <84772@nixpkgs.nixlore.dev>
-References: <84772@nixpkgs.nixlore.dev>
+Subject: Re: Recommend buildGoPackage instead of buildGoModule in the nixpkgs manual
+Date: Wed, 29 Apr 2020 04:28:10 +0000
+Message-ID: <84826.c620982336@nixpkgs.nixlore.dev>
+In-Reply-To: <84826@nixpkgs.nixlore.dev>
+References: <84826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/84772#pullrequestreview-402241710
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/84826#issuecomment-620982336
+X-GitHub-Login: c00w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> long term reproducibility is harder to achieve because we don't know exactly what sources (revision/checksum) are used by this application (sources mirroring is harder)
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+The source dependencies are built into a giant bundle of info inside the module download derivation - you have a fully copy of the source in module fetcher derivation. If that's not enough, we could modify it to generate a vendor directory which would also include the full raw source.
+
+> source dependencies are not shared across packages
+
+Are they with goBuildPackage?
+
+>users can not know the source dependencies of a package
+
+See answer to first question - but I don't think this is true.
+
+CC @kalbasit
