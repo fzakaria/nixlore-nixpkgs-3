@@ -1,27 +1,33 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: missing commands: gcov, gcc-ar, gcc-ranlib and others
-Date: Wed, 29 Apr 2020 02:55:15 +0000
-Message-ID: <86272.c620963557@nixpkgs.nixlore.dev>
-In-Reply-To: <86272@nixpkgs.nixlore.dev>
-References: <86272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] meson: Fix my mistakes
+Date: Wed, 29 Apr 2020 03:00:08 +0000
+Message-ID: <86283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86272#issuecomment-620963557
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86283
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your suggestion. I didn't know I can refer to unwrapped gcc as gcc.cc. I think now I can configure my environment correctly.
+###### Motivation for this change
 
-Using gcc.cc instead of gcc fixes the problem with gcov program. gcov is installed correctly now. Unfortunately g++ form unwrapped gcc doesn't work (somewhat expectedly). Compiling a simple hello world program prints this linker error:
-```
-$ LANG=en_US g++ main.cpp 
-/nix/store/ajrrkivdfvp8dp4vdg5hp1h5hblmanc9-binutils-2.31.1/bin/ld: cannot find crt1.o: No such file or directory
-/nix/store/ajrrkivdfvp8dp4vdg5hp1h5hblmanc9-binutils-2.31.1/bin/ld: cannot find crti.o: No such file or directory
-collect2: error: ld returned 1 exit status
-```
+Fixes #86229 and something that @matthewbauer noticed.
 
-If I build system with both gcc.cc and gcc the same linker error remains. Quick googling showed a thing called package priority. I'll take a look at it. I think using priorities I can configure my system in a way both g++ and gcov work.
+###### Things done
 
-In any case I believe the user experience can be improved here. As a user I believe the best name for the package is gcc and it should provide both wrapped gcc/g++ and gcov.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86283
+base-commit: 7679b8edae18c8bf98b95ce2ca7d6413369f143a
