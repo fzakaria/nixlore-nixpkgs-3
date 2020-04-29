@@ -1,27 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux: install manpages
-Date: Wed, 29 Apr 2020 15:32:30 +0000
-Message-ID: <86296.rc417409262@nixpkgs.nixlore.dev>
-In-Reply-To: <86296.rc417251503@nixpkgs.nixlore.dev>
-References: <86296@nixpkgs.nixlore.dev> <86296.rc417251503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Staging next
+Date: Wed, 29 Apr 2020 15:38:45 +0000
+Message-ID: <86330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296#discussion_r417409262
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86330
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
->    pname = "tmux";
->    version = "3.1";
->  
-> -  outputs = [ "out" "man" ];
-> +  outputs = [ "out" ];
+###### Motivation for this change
 
-> I dom't believe removing the man output is the solution.
-> I am not sure how nix-shell and MANPATH interact
-> `nix-shell --pure -p tmux.man man` does not find the man but my installed tmux brings up the manpage
+###### Things done
 
-Okay, weird, it doesn't work for me. But it's not terribly important. I'll await further guidance how to proceed. :-) Thank you two of your review!
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86330
+base-commit: 26d3ae2f240ae85f27d566e78f7732b6aecec686
