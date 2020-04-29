@@ -1,33 +1,40 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] PHP maintainer team
-Date: Wed, 29 Apr 2020 18:23:58 +0000
-Message-ID: <86342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] maintainers/teams: Add php team
+Date: Wed, 29 Apr 2020 18:23:59 +0000
+Message-ID: <86342.patch.d2fe77de339d@nixpkgs.nixlore.dev>
+In-Reply-To: <86342@nixpkgs.nixlore.dev>
+References: <86342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86342/commits/d2fe77de339d9ee504a299fe90f34ae5337133b2
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/85575
-
-But rebased on master. All approvals we need are already on the other one.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86342
-base-commit: faa134cd435ceda7eea41fa57c3d6a1af7d62e90
+ maintainers/team-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 9fe952e54158..1fed6a4d9bf7 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -43,6 +43,17 @@ with lib.maintainers; {
+     scope = "Maintain GNOME desktop environment and platform.";
+   };
+ 
++  php = {
++    members = [
++      aanderse
++      etu
++      globin
++      ma27
++      talyz
++    ];
++    scope = "Maintain PHP related packages and extensions.";
++  };
++
+   podman = {
+     members = [
+       adisbladis
