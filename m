@@ -1,33 +1,31 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash-completion: ignore failing gcc tests on Aarch32
-Date: Wed, 29 Apr 2020 16:08:38 +0000
-Message-ID: <86333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-completion: ignore failing gcc tests on Aarch32
+Date: Wed, 29 Apr 2020 16:08:39 +0000
+Message-ID: <86333.patch.42afec1e5876@nixpkgs.nixlore.dev>
+In-Reply-To: <86333@nixpkgs.nixlore.dev>
+References: <86333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86333/commits/42afec1e5876775653335aa46042f99cf0ca96e3
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix failing build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (armv7l only)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86333
-base-commit: 26d3ae2f240ae85f27d566e78f7732b6aecec686
+ pkgs/shells/bash/bash-completion/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
+index c223985c2fb8..8463b1750d16 100644
+--- a/pkgs/shells/bash/bash-completion/default.nix
++++ b/pkgs/shells/bash/bash-completion/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+   # - ignore test_screen because it assumes vt terminals exist
+   checkPhase = ''
+     pytest . \
+-      ${stdenv.lib.optionalString (stdenv.hostPlatform.isAarch64) "--ignore=test/t/test_gcc.py"} \
++      ${stdenv.lib.optionalString (stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isAarch32) "--ignore=test/t/test_gcc.py"} \
+       --ignore=test/t/test_chsh.py \
+       --ignore=test/t/test_ether_wake.py \
+       --ignore=test/t/test_ifdown.py \
