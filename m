@@ -1,15 +1,22 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octave 5.2.0 fails to build after latest update of dependencies: relink 'libinterp/liboctinterp.la' with the above command before installing it
-Date: Wed, 29 Apr 2020 22:00:42 +0000
-Message-ID: <86284.c621488166@nixpkgs.nixlore.dev>
-In-Reply-To: <86284@nixpkgs.nixlore.dev>
-References: <86284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] birdtray: 1.8.0 -> 1.8.1
+Date: Wed, 29 Apr 2020 22:13:56 +0000
+Message-ID: <86352.c621493431@nixpkgs.nixlore.dev>
+In-Reply-To: <86352@nixpkgs.nixlore.dev>
+References: <86352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86284#issuecomment-621488166
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86352#issuecomment-621493431
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, same version as that for which Python stuff fails.
+LGTM.
+
+```
+❯ nixpkgs-review pr 86352
+[...]
+1 package built:
+birdtray
+```
