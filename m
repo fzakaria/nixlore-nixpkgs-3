@@ -1,93 +1,124 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Revert "binutils: 2.31.1 -> 2.33.1"
-Date: Wed, 29 Apr 2020 14:28:21 +0000
-Message-ID: <86324.patch.607c4d8bb890@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Revert "libbfd: fix build"
+Date: Wed, 29 Apr 2020 14:28:22 +0000
+Message-ID: <86324.patch.237ef3095c76@nixpkgs.nixlore.dev>
 In-Reply-To: <86324@nixpkgs.nixlore.dev>
 References: <86324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86324/commits/607c4d8bb8909f17e3083bb1504430eb7332a974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86324/commits/237ef3095c7604a36ab231d282fcfce02613130d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit efdb29597a76c526dc0d9a55f8adf2ec5c33b0ee.
+This reverts commit 7550ab98b0a305afda06121e6f135a7556b7e753.
 ---
- .../tools/misc/binutils/default.nix           | 10 +++++--
- .../tools/misc/binutils/no-plugins.patch      | 26 +++++++++----------
- 2 files changed, 20 insertions(+), 16 deletions(-)
+ .../build-components-separately.patch         | 38 +++++++++++++------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index e1ff92d00f4a..cd05ea354ca2 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -16,7 +16,7 @@ let
-   # Remove gold-symbol-visibility patch when updating, the proper fix
-   # is now upstream.
-   # https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=330b90b5ffbbc20c5de6ae6c7f60c40fab2e7a4f;hp=99181ccac0fc7d82e7dabb05dc7466e91f1645d3
--  version = "2.33.1";
-+  version = "2.31.1";
-   basename = "binutils";
-   # The targetPrefix prepended to binary names to allow multiple binuntils on the
-   # PATH to both be usable.
-@@ -31,7 +31,7 @@ let
-   # HACK to ensure that we preserve source from bootstrap binutils to not rebuild LLVM
-   normal-src = stdenv.__bootPackages.binutils-unwrapped.src or (fetchurl {
-     url = "mirror://gnu/binutils/${basename}-${version}.tar.bz2";
--    sha256 = "1cmd0riv37bqy9mwbg6n3523qgr8b3bbm5kwj19sjrasl4yq9d0c";
-+    sha256 = "1l34hn1zkmhr1wcrgf0d4z7r3najxnw3cx2y2fk7v55zjlk3ik7z";
-   });
- in
- 
-@@ -68,6 +68,12 @@ stdenv.mkDerivation {
-   [
-     # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
-     ./gold-symbol-visibility.patch
+diff --git a/pkgs/development/tools/misc/binutils/build-components-separately.patch b/pkgs/development/tools/misc/binutils/build-components-separately.patch
+index 38fa4934a28a..d3cd0d2131cc 100644
+--- a/pkgs/development/tools/misc/binutils/build-components-separately.patch
++++ b/pkgs/development/tools/misc/binutils/build-components-separately.patch
+@@ -1,8 +1,19 @@
++From bc09a9236f67e710d545ac11bcdac7b55dbcc1a0 Mon Sep 17 00:00:00 2001
++From: John Ericson <John.Ericson@Obsidian.Systems>
++Date: Thu, 12 Oct 2017 11:16:57 -0400
++Subject: [PATCH] Build components separately
 +
-+    # https://sourceware.org/bugzilla/show_bug.cgi?id=23428
-+    # un-break features so linking against musl doesn't produce crash-only binaries
-+    ./0001-x86-Add-a-GNU_PROPERTY_X86_ISA_1_USED-note-if-needed.patch
-+    ./0001-x86-Properly-merge-GNU_PROPERTY_X86_ISA_1_USED.patch
-+    ./0001-x86-Properly-add-X86_ISA_1_NEEDED-property.patch
-   ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch;
- 
-   outputs = [ "out" "info" "man" ];
-diff --git a/pkgs/development/tools/misc/binutils/no-plugins.patch b/pkgs/development/tools/misc/binutils/no-plugins.patch
-index 68cf51b7dd3c..9624b7976b70 100644
---- a/pkgs/development/tools/misc/binutils/no-plugins.patch
-+++ b/pkgs/development/tools/misc/binutils/no-plugins.patch
-@@ -1,21 +1,19 @@
--diff --git a/bfd/plugin.c b/bfd/plugin.c
--index 537ab60311..bfe7957f96 100644
----- a/bfd/plugin.c
--+++ b/bfd/plugin.c
--@@ -386,6 +386,7 @@ load_plugin (bfd *abfd)
-+diff -ru binutils-2.27-orig/bfd/plugin.c binutils-2.27/bfd/plugin.c
-+--- binutils-2.27-orig/bfd/plugin.c	2016-10-14 17:46:30.791315555 +0200
-++++ binutils-2.27/bfd/plugin.c	2016-10-14 17:46:38.583298765 +0200
-+@@ -333,6 +333,7 @@
-    if (plugin_program_name == NULL)
-      return found;
++---
++ bfd/configure.ac     | 18 +++---------------
++ opcodes/Makefile.am  | 17 +++++++++++++----
++ opcodes/configure.ac | 45 ++++++---------------------------------------
++ 3 files changed, 22 insertions(+), 58 deletions(-)
++
+ diff --git a/bfd/configure.ac b/bfd/configure.ac
+-index c5bfbd5d..45ad4c26 100644
++index 9a183c1628..8728837384 100644
+ --- a/bfd/configure.ac
+ +++ b/bfd/configure.ac
+-@@ -278,31 +278,19 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
++@@ -241,31 +241,19 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
   
- +#if 0
--   /* Try not to search the same dir twice, by looking at st_dev and
--      st_ino for the dir.  If we are on a file system that always sets
--      st_ino to zero or the actual st_ino is zero we might waste some
--@@ -437,7 +438,7 @@ load_plugin (bfd *abfd)
--       if (found)
-- 	break;
--     }
---
-+   plugin_dir = concat (BINDIR, "/../lib/bfd-plugins", NULL);
-+   p = make_relative_prefix (plugin_program_name,
-+ 			    BINDIR,
-+@@ -364,6 +365,7 @@
-+   free (p);
-+   if (d)
-+     closedir (d);
- +#endif
-+ 
-    return found;
-  }
-- 
+  LT_LIB_M
+  
+@@ -22,26 +33,26 @@ index c5bfbd5d..45ad4c26 100644
+ -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -liberty"
+ -  fi
+ -
++ # More hacks to build DLLs on Windows.
+    case "${host}" in
+-   # More hacks to build DLLs on Windows.
+    *-*-cygwin*)
+      SHARED_LDFLAGS="-no-undefined"
+ -    SHARED_LIBADD="-L`pwd`/../libiberty -liberty -L`pwd`/../intl -lintl -lcygwin -lkernel32"
+ +    SHARED_LIBADD="-liberty -lintl -lcygwin -lkernel32"
+    ;;
+  
+-   # Use built-in libintl on macOS, since it is not provided by libc.
+-   *-*-darwin*)
++   # Hack to build or1k-src on OSX
++   or1k*-*-darwin*)
+ -    SHARED_LIBADD="-L`pwd`/../libiberty/pic -L`pwd`/../intl -liberty -lintl"
+ +    SHARED_LIBADD="-liberty -lintl"
+    ;;
+    esac
+  
+ diff --git a/opcodes/Makefile.am b/opcodes/Makefile.am
+-index 4f06074a..6836c589 100644
++index 925e7ff651..47b395c195 100644
+ --- a/opcodes/Makefile.am
+ +++ b/opcodes/Makefile.am
+-@@ -51,7 +51,7 @@ libopcodes_la_LDFLAGS += -rpath $(rpath_bfdlibdir)
++@@ -52,7 +52,7 @@ libopcodes_la_LDFLAGS += -rpath $(rpath_bfdlibdir)
+  endif
+  
+  # This is where bfd.h lives.
+@@ -50,7 +61,7 @@ index 4f06074a..6836c589 100644
+  
+  BUILD_LIBS = @BUILD_LIBS@
+  BUILD_LIB_DEPS = @BUILD_LIB_DEPS@
+-@@ -301,7 +301,7 @@ OFILES = @BFD_MACHINES@
++@@ -303,7 +303,7 @@ OFILES = @BFD_MACHINES@
+  # development.sh is used to determine -Werror default.
+  CONFIG_STATUS_DEPENDENCIES = $(BFDDIR)/development.sh
+  
+@@ -59,7 +70,7 @@ index 4f06074a..6836c589 100644
+  
+  disassemble.lo: disassemble.c
+  if am__fastdepCC
+-@@ -322,12 +322,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
++@@ -324,12 +324,21 @@ libopcodes_la_SOURCES =  dis-buf.c disassemble.c dis-init.c
+  # old version of libbfd, or to pick up libbfd for the wrong architecture
+  # if host != build. So for building with shared libraries we use a
+  # hardcoded path to libbfd.so instead of relying on the entries in libbfd.la.
+@@ -84,10 +95,10 @@ index 4f06074a..6836c589 100644
+  # the build directory so that we don't have to convert all the
+  # programs that use libopcodes.a simultaneously.  This is a hack which
+ diff --git a/opcodes/configure.ac b/opcodes/configure.ac
+-index 00be9c88..6e589ae4 100644
++index b9f5eb8a4f..ef2c2152b7 100644
+ --- a/opcodes/configure.ac
+ +++ b/opcodes/configure.ac
+-@@ -86,6 +86,7 @@ AC_PROG_INSTALL
++@@ -89,6 +89,7 @@ AC_PROG_INSTALL
+  
+  AC_CHECK_HEADERS(string.h strings.h stdlib.h limits.h)
+  ACX_HEADER_STRING
+@@ -95,7 +106,7 @@ index 00be9c88..6e589ae4 100644
+  
+  AC_CHECK_DECLS([basename, stpcpy])
+  
+-@@ -137,61 +138,27 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
++@@ -134,61 +135,27 @@ AC_CACHE_CHECK(linker --as-needed support, bfd_cv_ld_as_needed,
+  
+  LT_LIB_M
+  
+@@ -162,3 +173,6 @@ index 00be9c88..6e589ae4 100644
+        ;;
+    esac
+  
++-- 
++2.14.2
++
