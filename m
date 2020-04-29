@@ -1,15 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix version number in pkg-config file
-Date: Wed, 29 Apr 2020 12:43:39 +0000
-Message-ID: <86287.c621179320@nixpkgs.nixlore.dev>
-In-Reply-To: <86287@nixpkgs.nixlore.dev>
-References: <86287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux: install manpages
+Date: Wed, 29 Apr 2020 12:45:10 +0000
+Message-ID: <86296.rc417285556@nixpkgs.nixlore.dev>
+In-Reply-To: <86296.rc417251503@nixpkgs.nixlore.dev>
+References: <86296@nixpkgs.nixlore.dev> <86296.rc417251503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86287#issuecomment-621179320
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296#discussion_r417285556
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating GTK in https://github.com/NixOS/nixpkgs/pull/86318.
+> diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+>    pname = "tmux";
+>    version = "3.1";
+>  
+> -  outputs = [ "out" "man" ];
+> +  outputs = [ "out" ];
+
+I dom't believe removing the man output is the solution.
+I am not sure how nix-shell and MANPATH interact
+ `nix-shell --pure -p tmux.man man` does not find the man but my installed tmux brings up the manpage
