@@ -1,65 +1,48 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "xbreak" <xbreak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish: make python an optional dependency
-Date: Wed, 29 Apr 2020 11:53:18 +0000
-Message-ID: <86316.patch.5bf83791297b@nixpkgs.nixlore.dev>
-In-Reply-To: <86316@nixpkgs.nixlore.dev>
-References: <86316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: Add missing include path to pkg-config files
+Date: Wed, 29 Apr 2020 12:15:55 +0000
+Message-ID: <86317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86316/commits/5bf83791297b3042414f29375e4275e2a066c706
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86317
+X-GitHub-Login: xbreak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python is still used for tests, but does not become part of the closure.
+###### Motivation for this change
 
-In addition, nowadays fish only ever uses Python via __fish_anypython,
-so using sed or propagating python isn't necessary anymore.
+To fix #52457.
+
+ This is achieved by patching qtbase `qmake/generators/makefile.cpp` to
+    unconditionally add the missing `-I${includedir}`. The include path is
+    otherwise conditioned on whether it is already available or not. Since there is
+    no unified set of system include paths in nix this cause problems as reported
+    in #52457.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested a _sample_ compilation of pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+pkg-config when this fix is applied to staging:
+```
+ $ grep "Cflags" /nix/store/szikc0g33cgh55ihkfwi983z0psw0ciz-qtdeclarative-5.12.7-dev/lib/pkgconfig/*
+/nix/store/szikc0g33cgh55ihkfwi983z0psw0ciz-qtdeclarative-5.12.7-dev/lib/pkgconfig/Qt5Qml.pc:Cflags: -DQT_QML_LIB -I${includedir}/QtQml -I${includedir}
+/nix/store/szikc0g33cgh55ihkfwi983z0psw0ciz-qtdeclarative-5.12.7-dev/lib/pkgconfig/Qt5Quick.pc:Cflags: -DQT_QUICK_LIB -I${includedir}/QtQuick -I${includedir}
+/nix/store/szikc0g33cgh55ihkfwi983z0psw0ciz-qtdeclarative-5.12.7-dev/lib/pkgconfig/Qt5QuickTest.pc:Cflags: -DQT_QMLTEST_LIB -I${includedir}/QtQuickTest -I${includedir}
+/nix/store/szikc0g33cgh55ihkfwi983z0psw0ciz-qtdeclarative-5.12.7-dev/lib/pkgconfig/Qt5QuickWidgets.pc:Cflags: -DQT_QUICKWIDGETS_LIB -I${includedir}/QtQuickWidgets -I${includedir}
+```
+
 ---
- pkgs/shells/fish/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index b2677715d514..75845702d554 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -19,6 +19,9 @@
- , fishPlugins
- , procps
- 
-+# used to generate autocompletions from manpages and for configuration editing in the browser
-+, usePython ? true
-+
- , runCommand
- , writeText
- , nixosTests
-@@ -200,12 +203,10 @@ let
-     '';
- 
-     # Required binaries during execution
--    # Python: Autocompletion generated from manpages and config editing
-     propagatedBuildInputs = [
-       coreutils
-       gnugrep
-       gnused
--      python3
-       groff
-       gettext
-     ] ++ lib.optional (!stdenv.isDarwin) man-db;
-@@ -237,14 +238,13 @@ let
-              "$out/share/fish/functions/__fish_print_help.fish"
-       sed -e "s|clear;|${getBin ncurses}/bin/clear;|"      \
-           -i "$out/share/fish/functions/fish_default_key_bindings.fish"
--      sed -e "s|python3|${getBin python3}/bin/python3|"    \
--          -i $out/share/fish/functions/{__fish_config_interactive.fish,fish_config.fish,fish_update_completions.fish}
-       sed -i "s|/usr/local/sbin /sbin /usr/sbin||"         \
-              $out/share/fish/completions/{sudo.fish,doas.fish}
-       sed -e "s| awk | ${gawk}/bin/awk |"                  \
-           -i $out/share/fish/functions/{__fish_print_packages.fish,__fish_print_addresses.fish,__fish_describe_command.fish,__fish_complete_man.fish,__fish_complete_convert_options.fish} \
-              $out/share/fish/completions/{cwebp,adb,ezjail-admin,grunt,helm,heroku,lsusb,make,p4,psql,rmmod,vim-addons}.fish
- 
-+    '' + optionalString usePython ''
-       cat > $out/share/fish/functions/__fish_anypython.fish <<EOF
-       function __fish_anypython
-           echo ${python3.interpreter}
+GitHub: https://github.com/NixOS/nixpkgs/pull/86317
+base-commit: c89072465c75c1a9acf51d623cdbc51d1f37c168
