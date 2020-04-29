@@ -1,17 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-fmt: fix erroneous debug output
-Date: Wed, 29 Apr 2020 22:43:58 +0000
-Message-ID: <86335.c621506513@nixpkgs.nixlore.dev>
-In-Reply-To: <86335@nixpkgs.nixlore.dev>
-References: <86335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o: update module configuration
+Date: Wed, 29 Apr 2020 22:56:13 +0000
+Message-ID: <86290.r403096687@nixpkgs.nixlore.dev>
+In-Reply-To: <86290@nixpkgs.nixlore.dev>
+References: <86290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86335#issuecomment-621506513
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86290#pullrequestreview-403096687
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
 
-(testing a deploy)
+cc @NixOS/podman
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
