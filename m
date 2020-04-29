@@ -1,38 +1,44 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "hauleth" <hauleth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.4.1 -> 1.4.3
-Date: Wed, 29 Apr 2020 09:33:18 +0000
-Message-ID: <86298.patch.7b8408fd4b63@nixpkgs.nixlore.dev>
-In-Reply-To: <86298@nixpkgs.nixlore.dev>
-References: <86298@nixpkgs.nixlore.dev>
+Subject: macOS libSystem and other libraries haven't been updated since macOS Sierra
+Date: Wed, 29 Apr 2020 09:35:05 +0000
+Message-ID: <86299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86298/commits/7b8408fd4b634cc81111ca3b04059c51f15b10e8
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86299
+X-GitHub-Login: hauleth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index aa1e004d1afc..c103637c6858 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.4.1";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner  = "djcb";
-     repo   = "mu";
-     rev    = version;
--    sha256 = "0q2ik7fj5k9i76js4ijyxbgrwqff437lass0sd5if2r40rqh0as0";
-+    sha256 = "1i9chd8ks1q4g5pyscsir6pw4kahkx3k8ckzbi8j3gr6jz1qzzsg";
-   };
- 
-   buildInputs = [
+`libSystem` used to build packages is highly outdated.
+
+**To Reproduce**
+
+Build any package that is trying to call `futimens` function on macOS, for example Zig 0.6.
+
+**Expected behavior**
+
+Such package should build.
+
+**Additional context**
+
+Apple published code for libraries for macOS up to 10.15.1 - https://opensource.apple.com
+
+**Notify maintainers**
+
+There is no `meta.maintainers` but @volth was last one that touched that file.
+
+**Metadata**
+
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.7.0, macOS 10.14.6`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels(hauleth): `"darwin, nixpkgs-20.09pre221814.10100a97c89"`
+ - nixpkgs: `/Users/hauleth/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/86299
