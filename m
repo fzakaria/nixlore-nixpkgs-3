@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_dnsmasq:_2.80_=E2=86=92_2.81?=
-Date: Wed, 29 Apr 2020 02:12:59 +0000
-Message-ID: <86277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_dnsmasq:_2.80_=E2=86=92_2.81?=
+Date: Wed, 29 Apr 2020 02:13:00 +0000
+Message-ID: <86277.patch.c9fef6230a09@nixpkgs.nixlore.dev>
+In-Reply-To: <86277@nixpkgs.nixlore.dev>
+References: <86277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86277/commits/c9fef6230a09bb45e8336c7025ec81bb9089f8b0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +19,7 @@ memory leak allows remote attackers to cause a denial of service
 (memory consumption) via vectors involving DHCP response creation.
 
 Changelog:
-```
+
 version 2.81
 	Improve cache behaviour for TCP connections. For ease of
 	implementaion, dnsmasq has always forked a new process to handle
@@ -107,23 +109,35 @@ version 2.81
 	RFC 8624. Thanks to Loganaden Velvindron for the original patch.
 
 	Add --script-on-renewal option.
-```
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86277
-base-commit: d464035ba874539339dc8b42a6860cc3acc2f591
+ pkgs/tools/networking/dnsmasq/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
+index 667eb9feb0c9..055f92141b29 100644
+--- a/pkgs/tools/networking/dnsmasq/default.nix
++++ b/pkgs/tools/networking/dnsmasq/default.nix
+@@ -12,21 +12,13 @@ let
+   ]);
+ in
+ stdenv.mkDerivation rec {
+-  name = "dnsmasq-2.80";
++  name = "dnsmasq-2.81";
+ 
+   src = fetchurl {
+     url = "http://www.thekelleys.org.uk/dnsmasq/${name}.tar.xz";
+-    sha256 = "1fv3g8vikj3sn37x1j6qsywn09w1jipvlv34j3q5qrljbrwa5ayd";
++    sha256 = "1yzq6anwgr5rlnwydpszb51cyhp2vjq29b24ck19flbwac1sk73l";
+   };
+ 
+-  patches = [
+-    # Fix build with nettle 3.5
+-    (fetchpatch {
+-      name = "nettle-3.5.patch";
+-      url = "thekelleys.org.uk/gitweb/?p=dnsmasq.git;a=patch;h=ab73a746a0d6fcac2e682c5548eeb87fb9c9c82e";
+-      sha256 = "1hnixij3jp1p6zc3bx2dr92yyf9jp1ahhl9hiiq7bkbhbrw6mbic";
+-    })
+-  ];
+   postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isLinux ''
+     sed '1i#include <linux/sockios.h>' -i src/dhcp.c
+   '';
