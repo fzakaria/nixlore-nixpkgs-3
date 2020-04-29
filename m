@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gox: 20181025 -> 1.0.1
-Date: Wed, 29 Apr 2020 13:32:18 +0000
-Message-ID: <86178.merged.1588167138@nixpkgs.nixlore.dev>
-In-Reply-To: <86178@nixpkgs.nixlore.dev>
-References: <86178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
+Date: Wed, 29 Apr 2020 14:35:23 +0000
+Message-ID: <86242.c621251933@nixpkgs.nixlore.dev>
+In-Reply-To: <86242@nixpkgs.nixlore.dev>
+References: <86242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86178
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#issuecomment-621251933
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e970627a71265419bf1b785dea6fee6e86ae210f.
+Please rebase and squash the commits into one with commit message according to guidelines https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+
+Feel free to ping me if you need help.
