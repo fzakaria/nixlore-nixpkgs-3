@@ -1,15 +1,25 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 2019.2.0 -> 3000.2
-Date: Wed, 29 Apr 2020 20:17:21 +0000
-Message-ID: <85561.c621439781@nixpkgs.nixlore.dev>
-In-Reply-To: <85561@nixpkgs.nixlore.dev>
-References: <85561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.1.0 -> 2.3.2
+Date: Wed, 29 Apr 2020 20:28:44 +0000
+Message-ID: <85646.rc417591306@nixpkgs.nixlore.dev>
+In-Reply-To: <85646.patch.11a9fbe52839@nixpkgs.nixlore.dev>
+References: <85646@nixpkgs.nixlore.dev> <85646.patch.11a9fbe52839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85561#issuecomment-621439781
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85646#discussion_r417591306
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Salt 3000.2 and 2019.2.4 are out, fixing two CVEs: https://docs.saltstack.com/en/latest/topics/releases/3000.2.html
+> diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+> @@ -2,12 +2,12 @@
+>  
+>  let
+>    pname = "ledger-live-desktop";
+> -  version = "2.1.0";
+> +  version = "2.2.4";
+
+```suggestion
+  version = "2.3.2";
+```
