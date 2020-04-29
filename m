@@ -1,29 +1,31 @@
-From: "pvgoran" <pvgoran@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pykms: fix/enhance logging
-Date: Tue, 28 Apr 2020 17:40:42 +0000
-Message-ID: <81366.rc416801854@nixpkgs.nixlore.dev>
-In-Reply-To: <81366.rc407180136@nixpkgs.nixlore.dev>
-References: <81366@nixpkgs.nixlore.dev> <81366.rc407180136@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 00:55:24 +0000
+Message-ID: <81366.c620930904@nixpkgs.nixlore.dev>
+In-Reply-To: <81366@nixpkgs.nixlore.dev>
+References: <81366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#discussion_r416801854
-X-GitHub-Login: pvgoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/81366#issuecomment-620930904
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pykms/default.nix b/pkgs/tools/networking/pykms/default.nix
-> @@ -29,6 +29,29 @@ let
-> [...]
-> +    (builtins.toFile "log-to-current-directory-by-default.patch" ''
-> +# By default, create log files in current directory.
-> +--- ../original/py-kms/pykms_Client.py
-> ++++ py-kms/pykms_Client.py
-> +@@ -48,5 +48,5 @@
-> +                     'choi' : ["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG", "MINI"]},
-> +         'lfile' : {'help' : 'Use this option to set an output log file. The default is \"pykms_logclient.log\" or type \"STDOUT\" to view log info on stdout.',
-> +-                   'def' : os.path.dirname(os.path.abspath( __file__ )) + "/pykms_logclient.log", 'des' : "logfile"},
+>   @peterhoeg I think this is worth caring for. It's better if the program
+>   works out-of-the-box, without requiring to specify this kind of
+>   parameters.
 
-@peterhoeg I think this is worth caring for. It's better if the program works out-of-the-box, without requiring to specify this kind of parameters.
+But it does though. If you use the module it will log to stdout. Many of the services we expose on nixos do not run when invoked *manually* but require the nixos module to set up the proper environment.
 
-At the very least, I firmly disagree with the way the logging behaviour is tuned by the nixpkgs package right now.
+>   At the very least, I firmly disagree with the way the logging behaviour is
+>   tuned by the nixpkgs package right now.
+
+I'm with you 100% on this. It's ugly AF and your way is much better.
+
+
+In principle, there is nothing wrong with deviating from upstream if the deviation makes more sense. And I am also in agreement with you on this - writing to the binary path is not the way to do it.
+
+If you want to maintain the deviation that's not a problem while we wait for upstream to (maybe) fix things. If not, it's better just to stick to upstream and work around what we need to in the module as that will be the entry point for the vast majority of users.
+
+But inlining the patch is not right - it should be separated out.
