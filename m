@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/wireguard: test against multiple kernel versions
-Date: Wed, 29 Apr 2020 20:55:53 +0000
-Message-ID: <86055.rc417606050@nixpkgs.nixlore.dev>
+Date: Wed, 29 Apr 2020 21:12:38 +0000
+Message-ID: <86055.rc417615000@nixpkgs.nixlore.dev>
 In-Reply-To: <86055.rc416355808@nixpkgs.nixlore.dev>
 References: <86055@nixpkgs.nixlore.dev> <86055.rc416355808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055#discussion_r417606050
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86055#discussion_r417615000
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  kernelVersionsToTest = [ "4.19" "5.4" "latest" ];
 
-Yes. That would be my suggestion.
+fixed. One can also modify the kernels to test using `--arg kernelVersionsToTest` now.
