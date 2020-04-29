@@ -1,33 +1,50 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildDunePackage: add support for parallel build
-Date: Wed, 29 Apr 2020 02:10:30 +0000
-Message-ID: <86276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildDunePackage: add support for parallel build
+Date: Wed, 29 Apr 2020 02:10:31 +0000
+Message-ID: <86276.patch.515ab0c3526e@nixpkgs.nixlore.dev>
+In-Reply-To: <86276@nixpkgs.nixlore.dev>
+References: <86276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86276/commits/515ab0c3526ef17d31d0be6920e540bc0442e382
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 dune allows to specify the number of jobs to build the package.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86276
-base-commit: b7f80f00effeae03c01412b7fb7db0776723b035
+ pkgs/build-support/ocaml/dune.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+index 435bbe89c1c4..b134effab8ac 100644
+--- a/pkgs/build-support/ocaml/dune.nix
++++ b/pkgs/build-support/ocaml/dune.nix
+@@ -1,6 +1,6 @@
+ { stdenv, ocaml, findlib, dune, dune_2, opaline }:
+ 
+-{ pname, version, buildInputs ? [], ... }@args:
++{ pname, version, buildInputs ? [], enableParallelBuilding ? true, ... }@args:
+ 
+ let Dune = if args.useDune2 or false then dune_2 else dune; in
+ 
+@@ -11,14 +11,16 @@ else
+ 
+ stdenv.mkDerivation ({
+ 
++  inherit enableParallelBuilding;
++
+   buildPhase = ''
+     runHook preBuild
+-    dune build -p ${pname}
++    dune build -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
+     runHook postBuild
+   '';
+   checkPhase = ''
+     runHook preCheck
+-    dune runtest -p ${pname}
++    dune runtest -p ${pname} ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
+     runHook postCheck
+   '';
+   installPhase = ''
