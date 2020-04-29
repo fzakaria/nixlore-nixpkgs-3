@@ -1,44 +1,33 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] black: make available as application
-Date: Wed, 29 Apr 2020 23:53:32 +0000
-Message-ID: <86365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] black: make available as application
+Date: Wed, 29 Apr 2020 23:53:33 +0000
+Message-ID: <86365.patch.56aa58c99548@nixpkgs.nixlore.dev>
+In-Reply-To: <86365@nixpkgs.nixlore.dev>
+References: <86365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86365/commits/56aa58c99548ba76b4305cc3cfcf02613d92adff
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make Black available as application, but keep it as a lib, too, because some software in NixPkgs imports it as a module. (At least [`python3Packages.pyls-black`](https://nixos.org/nixos/packages.html?channel=nixpkgs-unstable&query=python%5Cd%5CdPackages%5C.pyls-black%24) 0.4.4 imports it [in `pyls_black/plugin.py`](https://github.com/rupert/pyls-black/blob/v0.4.4/pyls_black/plugin.py#L3).)
-
-###### Motivation for this change
-
-Primary use of this Python package is as an application (CLI tool `black`).
-
-As far as I can see, [Black's documentation](https://black.readthedocs.io/) doesn't even mention the possibility to import it as a module. But it [does warn](https://black.readthedocs.io/en/stable/reference/reference_summary.html) that the exposed internals "are subject to change."
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-----
-
-Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- black
-
+but keep it as a lib, too, because some
+software in NixPkgs imports it as a module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86365
-base-commit: 8e4e6fcf9dc9a1568cd83c33310bcc899c733a39
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a4a88ffc1c2d..7d340e7a1904 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9935,6 +9935,8 @@ in
+   bison = callPackage ../development/tools/parsing/bison { };
+   yacc = bison; # TODO: move to aliases.nix
+ 
++  black = with python3Packages; toPythonApplication black;
++
+   blackmagic = callPackage ../development/tools/misc/blackmagic { };
+ 
+   bloaty = callPackage ../development/tools/bloaty { };
