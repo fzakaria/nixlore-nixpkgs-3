@@ -1,33 +1,138 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Decrease samba error log level
-Date: Wed, 29 Apr 2020 02:01:53 +0000
-Message-ID: <86275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: add use-errors-less-for-normal-daemon-messages.patch
+Date: Wed, 29 Apr 2020 02:01:54 +0000
+Message-ID: <86275.patch.9074013ad758@nixpkgs.nixlore.dev>
+In-Reply-To: <86275@nixpkgs.nixlore.dev>
+References: <86275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86275/commits/9074013ad758f8d7767082cdb515a1fc6c4b1676
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stops spamming journalctl with a bunch of errors from samba services. Upstream PR is:
-
-https://gitlab.com/samba-team/samba/-/merge_requests/1306
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86275
-base-commit: b7f80f00effeae03c01412b7fb7db0776723b035
+ pkgs/servers/samba/4.x.nix                    |   1 +
+ ...rors-less-for-normal-daemon-messages.patch | 100 ++++++++++++++++++
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/servers/samba/use-errors-less-for-normal-daemon-messages.patch
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 44c9676fc777..b3c7f8ebdbcd 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
+     ./patch-source3__libads__kerberos_keytab.c.patch
+     ./4.x-no-persistent-install-dynconfig.patch
+     ./4.x-fix-makeflags-parsing.patch
++    ./use-errors-less-for-normal-daemon-messages.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/servers/samba/use-errors-less-for-normal-daemon-messages.patch b/pkgs/servers/samba/use-errors-less-for-normal-daemon-messages.patch
+new file mode 100644
+index 000000000000..357f1b1e87a5
+--- /dev/null
++++ b/pkgs/servers/samba/use-errors-less-for-normal-daemon-messages.patch
+@@ -0,0 +1,100 @@
++From a1e3ac7c70f701cd499ed7967dbd3b0ba1d3edb5 Mon Sep 17 00:00:00 2001
++From: Matthew Bauer <mjbauer95@gmail.com>
++Date: Tue, 28 Apr 2020 19:54:08 -0500
++Subject: [PATCH] Use errors less for normal daemon messages
++
++These should be considered info / level=6 messages instead.
++
++Upstream PR: https://gitlab.com/samba-team/samba/-/merge_requests/1306
++---
++ lib/util/become_daemon.c          | 4 ++--
++ source3/nmbd/nmbd.c               | 2 +-
++ source3/nmbd/nmbd_become_lmb.c    | 2 +-
++ source3/nmbd/nmbd_subnetdb.c      | 2 +-
++ source3/winbindd/winbindd.c       | 2 +-
++ source3/winbindd/winbindd_cache.c | 2 +-
++ 6 files changed, 7 insertions(+), 7 deletions(-)
++
++diff --git a/lib/util/become_daemon.c b/lib/util/become_daemon.c
++index 89991b7981c..638b7c93a73 100644
++--- a/lib/util/become_daemon.c
+++++ b/lib/util/become_daemon.c
++@@ -132,8 +132,8 @@ void daemon_ready(const char *daemon)
++ 	sd_notifyf(0, "READY=1\nSTATUS=%s: ready to serve connections...",
++ 		   daemon);
++ #endif
++-	DBG_ERR("daemon '%s' finished starting up and ready to serve "
++-		"connections\n", daemon);
+++	DBG_INFO("daemon '%s' finished starting up and ready to serve "
+++		 "connections\n", daemon);
++ }
++ 
++ void daemon_status(const char *daemon, const char *msg)
++diff --git a/source3/nmbd/nmbd.c b/source3/nmbd/nmbd.c
++index 0b881d13f7b..cd77b191774 100644
++--- a/source3/nmbd/nmbd.c
+++++ b/source3/nmbd/nmbd.c
++@@ -56,7 +56,7 @@ struct tevent_context *nmbd_event_context(void)
++ 
++ static void terminate(struct messaging_context *msg)
++ {
++-	DEBUG(0,("Got SIGTERM: going down...\n"));
+++	DEBUG(6,("Got SIGTERM: going down...\n"));
++ 
++ 	/* Write out wins.dat file if samba is a WINS server */
++ 	wins_write_database(0,False);
++diff --git a/source3/nmbd/nmbd_become_lmb.c b/source3/nmbd/nmbd_become_lmb.c
++index 80c699f2d91..1cb51590f88 100644
++--- a/source3/nmbd/nmbd_become_lmb.c
+++++ b/source3/nmbd/nmbd_become_lmb.c
++@@ -140,7 +140,7 @@ static void unbecome_local_master_success(struct subnet_record *subrec,
++ 
++ 	memcpy((char *)&force_new_election, userdata->data, sizeof(bool));
++ 
++-	DEBUG(3,("unbecome_local_master_success: released name %s.\n",
+++	DEBUG(6,("unbecome_local_master_success: released name %s.\n",
++ 		nmb_namestr(released_name)));
++ 
++ 	/* Now reset the workgroup and server state. */
++diff --git a/source3/nmbd/nmbd_subnetdb.c b/source3/nmbd/nmbd_subnetdb.c
++index 5c9e4c7eb26..3afb3894757 100644
++--- a/source3/nmbd/nmbd_subnetdb.c
+++++ b/source3/nmbd/nmbd_subnetdb.c
++@@ -250,7 +250,7 @@ bool create_subnets(void)
++ 		daemon_status("nmbd",
++ 			      "No local IPv4 non-loopback interfaces "
++ 			      "available, waiting for interface ...");
++-		DEBUG(0,("NOTE: NetBIOS name resolution is not supported for "
+++		DEBUG(6,("NOTE: NetBIOS name resolution is not supported for "
++ 			 "Internet Protocol Version 6 (IPv6).\n"));
++ 	}
++ 
++diff --git a/source3/winbindd/winbindd.c b/source3/winbindd/winbindd.c
++index 4397a1bc0d1..d4b93bad218 100644
++--- a/source3/winbindd/winbindd.c
+++++ b/source3/winbindd/winbindd.c
++@@ -244,7 +244,7 @@ static void winbindd_sig_term_handler(struct tevent_context *ev,
++ 
++ 	TALLOC_FREE(p);
++ 
++-	DEBUG(0,("Got sig[%d] terminate (is_parent=%d)\n",
+++	DEBUG(6,("Got sig[%d] terminate (is_parent=%d)\n",
++ 		 signum, is_parent));
++ 	terminate(is_parent);
++ }
++diff --git a/source3/winbindd/winbindd_cache.c b/source3/winbindd/winbindd_cache.c
++index 63368fd1821..730e08acfb9 100644
++--- a/source3/winbindd/winbindd_cache.c
+++++ b/source3/winbindd/winbindd_cache.c
++@@ -3200,7 +3200,7 @@ bool initialize_winbindd_cache(void)
++ 	if (cache_bad) {
++ 		char *db_path;
++ 
++-		DEBUG(0,("initialize_winbindd_cache: clearing cache "
+++		DEBUG(6,("initialize_winbindd_cache: clearing cache "
++ 			"and re-creating with version number %d\n",
++ 			WINBINDD_CACHE_VERSION ));
++ 
++-- 
++2.23.3
++
