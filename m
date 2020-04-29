@@ -1,15 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.1.0 -> 2.3.2
-Date: Wed, 29 Apr 2020 20:30:58 +0000
-Message-ID: <85646.r403013577@nixpkgs.nixlore.dev>
-In-Reply-To: <85646@nixpkgs.nixlore.dev>
-References: <85646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add ACME maintainers team
+Date: Wed, 29 Apr 2020 20:53:50 +0000
+Message-ID: <85589.c621458234@nixpkgs.nixlore.dev>
+In-Reply-To: <85589@nixpkgs.nixlore.dev>
+References: <85589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85646#pullrequestreview-403013577
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85589#issuecomment-621458234
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v2.3.2 has been released.
+@worldofpeace Thanks! Do you know what would be required to get a @NixOS/acme-maintainers team set up manually with the members of this for cc convenience? Seems like we're likely to need to touch ACME stuff again before NixOS/ofborg#421 is merged.
+
+@immae Sorry for not getting around to rebasing with you, feel free to add yourself whenever you send a PR touching ACME stuff again!
