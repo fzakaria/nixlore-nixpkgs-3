@@ -1,18 +1,32 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos.users-groups: Set up subuid/subgid mappings for all normal users
-Date: Wed, 29 Apr 2020 10:28:34 +0000
-Message-ID: <86278.c621116043@nixpkgs.nixlore.dev>
-In-Reply-To: <86278@nixpkgs.nixlore.dev>
-References: <86278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gleam: 0.7.1 -> 0.8.0
+Date: Wed, 29 Apr 2020 10:31:07 +0000
+Message-ID: <86304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86278#issuecomment-621116043
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86304
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like this change makes it impossible to set this up for non-normal users?
+###### Motivation for this change
+https://github.com/gleam-lang/gleam/releases/tag/v0.8.0
 
-No, that's handled here https://github.com/NixOS/nixpkgs/pull/86278/files#diff-60dbc601a44b1bbbcbf2c21e2e64b7c1R317-R325.
-Setting subuids/subgids in a declarative fashion still works the same as before, regardless of `isNormalUser`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86304
+base-commit: 8ce65087c333097ab714d23800b69fc471ec48ca
