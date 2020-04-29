@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.03]_dnsmasq:_2.80_=E2=86=92_2.81?=
-Date: Wed, 29 Apr 2020 02:41:25 +0000
-Message-ID: <86279.c620960853@nixpkgs.nixlore.dev>
-In-Reply-To: <86279@nixpkgs.nixlore.dev>
-References: <86279@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[19.09]_dnsmasq:_2.80_=E2=86=92_2.81?=
+Date: Wed, 29 Apr 2020 02:41:40 +0000
+Message-ID: <86280.c620960918@nixpkgs.nixlore.dev>
+In-Reply-To: <86280@nixpkgs.nixlore.dev>
+References: <86280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86279#issuecomment-620960853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86280#issuecomment-620960918
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
