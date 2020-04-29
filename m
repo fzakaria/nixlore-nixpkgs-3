@@ -1,41 +1,37 @@
-From: "sorokin" <sorokin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: missing commands: gcov, gcc-ar, gcc-ranlib and others
-Date: Wed, 29 Apr 2020 00:03:27 +0000
-Message-ID: <86272@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online_for?= =?utf-8?q?_multi-user.target?=
+Date: Wed, 29 Apr 2020 00:56:24 +0000
+Message-ID: <86273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86272
-X-GitHub-Login: sorokin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-gcc/g++ are not the only commands that are produced by gcc package. There are others. gcov is useful when code coverage need to be computed. gcc-ar/gcc-ranlib are needed when link-time optimization is used.
+Not all systems need to be online to boot up. So, don’t pull
+network-online.target into multi-user.target. Services that need
+online network can still require it.
 
-Apparently newer versions of NixOS don't add these and others gcc commands to system-path/bin.
+This decreases my boot time from ~9s to ~5s.
 
-From what I can see the problem is caused by gcc-wrapper package as it wraps only cpp/gcc/g++ leaving others commands inaccessible.
+###### Motivation for this change
 
-**To Reproduce**
-In shell running gcov prints "gcov: command not found". Same for other commands provided by gcc package.
+###### Things done
 
-**Expected behavior**
-The expected result of running gcov is: "Usage: gcov [OPTION...] SOURCE|OBJ...". Same for other commands.
-
-**Metadata**
-$ shell -p nix-info --run "nix-info -m"
-error: attribute 'system' missing, at (string):1:1
- - system: `0`
- - host os: `Linux 4.19.90, NixOS, 19.09.git.dc8a496 (Loris)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3`
- - channels(root): `"nixos-14.12.335.676e8d7"`
- - channels(ivan): `"nixos-14.12.801.221101a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-The NixOS version I run is 19.09 based on commit 83c8fe6e3c6.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/86272
+GitHub: https://github.com/NixOS/nixpkgs/pull/86273
+base-commit: 002817019b3b7999c0169b801561e0425fc4c715
