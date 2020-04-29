@@ -1,87 +1,33 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "firmero" <firmero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.03] skypeforlinux: 8.58.0.93 -> 8.59.0.77
-Date: Wed, 29 Apr 2020 22:57:53 +0000
-Message-ID: <86354.r403097394@nixpkgs.nixlore.dev>
-In-Reply-To: <86354@nixpkgs.nixlore.dev>
-References: <86354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.window-is-ready-remover: init at unstable-2020-03-25
+Date: Wed, 29 Apr 2020 23:09:22 +0000
+Message-ID: <86361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86354#pullrequestreview-403097394
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86361
+X-GitHub-Login: firmero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change 
 
-Can be merged.
+Window Is Ready - Notification Remover.
 
-Urls and sha same as the `master` version so still alright.
+###### Things done
 
-Tested build and execution of the app. Video stream still ok in settings and made a successfull test call.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Here's my (truncated) output:
-
-```bash
-$ gh pr checkout 86354
-remote: Enumerating objects: 101, done.
-remote: Counting objects: 100% (101/101), done.
-remote: Total 216 (delta 101), reused 101 (delta 101), pack-reused 115
-Receiving objects: 100% (216/216), 125.39 KiB | 7.84 MiB/s, done.
-Resolving deltas: 100% (154/154), completed with 66 local objects.
-From https://github.com/NixOS/nixpkgs
- * [new ref]                 refs/pull/86354/head -> 20.03-skypeforlinux
-Switched to branch '20.03-skypeforlinux'
-
-
-$ nix-shell -I nixpkgs=. -p skypeforlinux
-these derivations will be built:
-  /nix/store/mws1hz6j82kr4nfi2mbdfslh2yv9k3is-skypeforlinux-8.59.0.77.drv
-these paths will be fetched (135.53 MiB download, 644.33 MiB unpacked):
-# ..
-building '/nix/store/mws1hz6j82kr4nfi2mbdfslh2yv9k3is-skypeforlinux-8.59.0.77.drv'...
-patching sources
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-glibPreInstallPhase
-installing
-'/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/usr/bin' -> '/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin'
-'/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/usr/bin/skypeforlinux' -> '/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin/skypeforlinux'
-# ..
-'/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/usr/share/skypeforlinux/swiftshader/libvk_swiftshader.so' -> '/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/share/skypeforlinux/swiftshader/libvk_swiftshader.so'
-glibPreFixupPhase
-gappsWrapperArgsHook
-post-installation fixup
-Wrapping link: '/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin/skypeforlinux'
-shrinking RPATHs of ELF executables and libraries in /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77
-# ..
-shrinking /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/share/skypeforlinux/chrome-sandbox
-rewriting symlink /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin/.skypeforlinux-wrapped to be relative to /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77
-strip is /nix/store/nyhj00w339gk2gaj3faz70gjrnbmam8v-binutils-2.31.1/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin
-patching script interpreter paths in /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77
-checking for references to /build/ in /nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77...
-not an ELF executable
-not an ELF executable
-warning: working around a Linux kernel bug by creating a hole of 729088 bytes in ‘/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/share/skypeforlinux/skypeforlinux’
-cannot find section .interp
-# ..
-cannot find section .interp
-
-$ which skypeforlinux 
-/nix/store/5h0z8bpyarvv5nkh4wbqi5040ksb4avw-skypeforlinux-8.59.0.77/bin/skypeforlinux
-
-$ skypeforlinux 
-Fontconfig warning: "/etc/fonts/fonts.conf", line 86: unknown element "blank"
-(electron) 'setZoomLevel function' is deprecated and will be removed. Please use 'zoomLevel property' instead.
-(electron) 'getZoomLevel function' is deprecated and will be removed. Please use 'zoomLevel property' instead.
-(electron) 'setBadgeCount function' is deprecated and will be removed. Please use 'badgeCount property' instead.
-ioctl failed for wlan0, errno = 19 (No such device)
-ioctl failed for wlp2s0, errno = 19 (No such device)
-ioctl failed for wlp3s0, errno = 19 (No such device)
-^C^C
-```
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86361
+base-commit: 8aee1600f6684521046086dddc3e6a8c1461abe6
