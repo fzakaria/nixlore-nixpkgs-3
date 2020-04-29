@@ -1,35 +1,27 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "toschmidt" <toschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkcdpass: make available as application
-Date: Wed, 29 Apr 2020 07:31:35 +0000
-Message-ID: <85487.c621036734@nixpkgs.nixlore.dev>
-In-Reply-To: <85487@nixpkgs.nixlore.dev>
-References: <85487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mailspring: init at 1.7.8
+Date: Wed, 29 Apr 2020 09:48:00 +0000
+Message-ID: <85492.rc417193802@nixpkgs.nixlore.dev>
+In-Reply-To: <85492.rc416952483@nixpkgs.nixlore.dev>
+References: <85492@nixpkgs.nixlore.dev> <85492.rc416952483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85487#issuecomment-621036734
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85492#discussion_r417193802
+X-GitHub-Login: toschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Your original method sounded reasonable,
+> diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  runtimeDependencies = [
+> +    openssl
+> +    coreutils
+> +    udev.lib
+> +  ];
+> +
+> +  unpackPhase = /* sh */ ''
+> +    dpkg -x $src .
 
-The _method_, yes, but I should have checked the _result_. :see_no_evil:
-
-> but I think tools would probably be a better location.
-
-I've now rebased on current `master` and moved `xkcdpass` into the "TOOLS" section:
-https://github.com/NixOS/nixpkgs/blob/39269244f156254c4f08110e5d8a45a6d876286b/pkgs/top-level/all-packages.nix#L502-L3134
-(Near the end of the section, due to alphabetical ordering.)
-
-After [force-pushing that modified change](https://github.com/NixOS/nixpkgs/compare/f448ba9f6b404e2314e784a9b2d8a15c30aa3871..39269244f156254c4f08110e5d8a45a6d876286b):
-Result of `nixpkgs-review pr 85487` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-- xkcdpass
-
-> I wouldn't worry about moving the other one. It honestly doesn't matter terribly much.
-
-Yeah, left `passwd` where it currently is.
-
-@drewrisinger Please re-review.
+Yes, mailspring depends on a private repo, that implements syncing mails. I found no other way to get the binary than depackaging one of the provided builds.
