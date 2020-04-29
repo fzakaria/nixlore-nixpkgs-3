@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation mesonFlags: Fix cross file logic to handle more cases
-Date: Wed, 29 Apr 2020 02:05:07 +0000
-Message-ID: <86254.rc417028005@nixpkgs.nixlore.dev>
-In-Reply-To: <86254.rc416968374@nixpkgs.nixlore.dev>
-References: <86254@nixpkgs.nixlore.dev> <86254.rc416968374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wtf: 0.28.0 -> 0.29.0
+Date: Wed, 29 Apr 2020 02:42:10 +0000
+Message-ID: <86220.merged.1588128130@nixpkgs.nixlore.dev>
+In-Reply-To: <86220@nixpkgs.nixlore.dev>
+References: <86220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86254#discussion_r417028005
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86220
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -256,21 +256,19 @@ in rec {
-> [...]
-> -              armv6l   = "arm";
-> -              armv7l   = "arm";
-> -              i686     = "x86";
-> -              x86_64   = "x86_64";
-> -            };
-> +            cpuFamily = platform: with platform;
-> +              /**/ if isAarch64 then "arm"
-> +              else if isAarch32 then "aarch64"
-
-Ah, shit!
+Merged into master as de71be7723a5e9e6078420071d28db3815842594.
