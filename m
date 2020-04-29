@@ -1,50 +1,32 @@
-From: "Oleksii Filonenko" <brightone@protonmail.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydroxide: 0.2.11 -> 0.2.14
-Date: Wed, 29 Apr 2020 10:36:55 +0000
-Message-ID: <86308.patch.6d83e9572dd6@nixpkgs.nixlore.dev>
-In-Reply-To: <86308@nixpkgs.nixlore.dev>
-References: <86308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] _3mux: 0.2.0 -> 1.0.1
+Date: Wed, 29 Apr 2020 10:38:47 +0000
+Message-ID: <86309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86308/commits/6d83e9572dd64844ad4b48df5e140fa3476f1056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86309
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/hydroxide/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+###### Motivation for this change
+https://github.com/aaronjanse/3mux/releases/tag/v1.0.1
 
-diff --git a/pkgs/applications/networking/hydroxide/default.nix b/pkgs/applications/networking/hydroxide/default.nix
-index 75c1cdaece96..679b3f4014fa 100644
---- a/pkgs/applications/networking/hydroxide/default.nix
-+++ b/pkgs/applications/networking/hydroxide/default.nix
-@@ -2,24 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hydroxide";
--  version = "0.2.11";
-+  version = "0.2.14";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rn35iyli80kgj3yn93lrx0ybgc8fhvmkvx1d18ill7r4cmavand";
-+    sha256 = "0d8wjyzmw89yhrszz487f7i19rcz7xlx4w2wd4c69k5nsdrs6dys";
-   };
- 
--  modSha256 = "0b19rcif8yiyvhrsjd3q5nsvr580lklamlphx4dk47n456ckcqfp";
--
--  # FIXME: remove with next release
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/emersion/hydroxide/commit/80e0fa6f3e0154338fb0af8a82ca32ae6281dd15.patch";
--      sha256 = "1xi0clzgz14a7sxnwr0li7sz9p05sfh3zh5iqg2qz5f415k9jknj";
--    })
--  ];
-+  modSha256 = "0888ikywclhjb4n7xqxc7hvzlhx1qhf4c3skaddqs3nrxm171jwn";
- 
-   subPackages = [ "cmd/hydroxide" ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86309
+base-commit: 7a36742c3687159e62a03773f8edf075dff23ac7
