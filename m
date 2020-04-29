@@ -1,17 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online?= =?utf-8?q?_for_multi-user.target?=
-Date: Wed, 29 Apr 2020 08:23:50 +0000
-Message-ID: <86273.c621060650@nixpkgs.nixlore.dev>
-In-Reply-To: <86273@nixpkgs.nixlore.dev>
-References: <86273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmux: install manpages
+Date: Wed, 29 Apr 2020 08:24:37 +0000
+Message-ID: <86296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273#issuecomment-621060650
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder how many services will get a changed behavior (undesirable) from online not being requried for multi-user.target.
+###### Motivation for this change
 
-Some might, but then those services have to be fixed with an explicit dependency. @matthewbauer is doing the right thing here.
+On current master, `man tmux` comes empty after in a `nix-shell -p tmux`. This pull request fixes that.
+
+However, I'm a little bit unsure whether this is the correct procedure. I looked at other packages for guidance, but didn't spot a consistent pattern. The packages `feh` and `vdr` both use multiple outputs, as `tmux` did before this pull request; the manpages for `feh` are installed correctly and these for `vdr` are not.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86296
+base-commit: 2b5e2ffe0a619f7315ff00bc2e16664ece2e4dbb
