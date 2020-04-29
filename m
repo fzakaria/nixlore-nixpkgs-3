@@ -1,44 +1,44 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrcpy: 1.12.1 -> 1.13
-Date: Wed, 29 Apr 2020 23:52:42 +0000
-Message-ID: <86364.patch.1a3c3b819b21@nixpkgs.nixlore.dev>
-In-Reply-To: <86364@nixpkgs.nixlore.dev>
-References: <86364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] black: make available as application
+Date: Wed, 29 Apr 2020 23:53:32 +0000
+Message-ID: <86365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86364/commits/1a3c3b819b2195e68ab6729764ab5c0347753f19
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86365
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/scrcpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Make Black available as application, but keep it as a lib, too, because some software in NixPkgs imports it as a module. (At least [`python3Packages.pyls-black`](https://nixos.org/nixos/packages.html?channel=nixpkgs-unstable&query=python%5Cd%5CdPackages%5C.pyls-black%24) 0.4.4 imports it [in `pyls_black/plugin.py`](https://github.com/rupert/pyls-black/blob/v0.4.4/pyls_black/plugin.py#L3).)
 
-diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
-index c47825f90108..a93f7e6aeafc 100644
---- a/pkgs/misc/scrcpy/default.nix
-+++ b/pkgs/misc/scrcpy/default.nix
-@@ -10,10 +10,10 @@
- }:
- 
- let
--  version = "1.12.1";
-+  version = "1.13";
-   prebuilt_server = fetchurl {
-     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
--    sha256 = "1sk6hbbnf4g6q58fspwlh8bn16j73j3i8hlcshqxzhfhl746krb3";
-+    sha256 = "11gqsl2x18hgwdjajag9q8qdxqvdqr9m67zka22z7hnd3k569vjz";
-   };
- in
- stdenv.mkDerivation rec {
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "Genymobile";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "16zi0d2jjm2nlrwkwvsxzfpgy45ami45wfh67wq7na2h2ywfmgcp";
-+    sha256 = "1zc73l5vm4hca8niaa3y76kpk7i9vj89wv4gbxmf1yjmixb71hby";
-   };
- 
-   # postPatch:
+###### Motivation for this change
+
+Primary use of this Python package is as an application (CLI tool `black`).
+
+As far as I can see, [Black's documentation](https://black.readthedocs.io/) doesn't even mention the possibility to import it as a module. But it [does warn](https://black.readthedocs.io/en/stable/reference/reference_summary.html) that the exposed internals "are subject to change."
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+----
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- black
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86365
+base-commit: 8e4e6fcf9dc9a1568cd83c33310bcc899c733a39
