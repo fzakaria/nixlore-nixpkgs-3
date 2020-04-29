@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: add settings option
-Date: Wed, 29 Apr 2020 12:01:35 +0000
-Message-ID: <85904.c621158092@nixpkgs.nixlore.dev>
-In-Reply-To: <85904@nixpkgs.nixlore.dev>
-References: <85904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apostrophe: add alias from uberwriter
+Date: Wed, 29 Apr 2020 12:12:39 +0000
+Message-ID: <85881.merged.1588162359@nixpkgs.nixlore.dev>
+In-Reply-To: <85881@nixpkgs.nixlore.dev>
+References: <85881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85904#issuecomment-621158092
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85881
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wasn't able to reproduce this error locally. Does anyone have any ideas on that?
+Merged into master as 9ae6b51c0c4921ef36e5bf617e57a4b44c5cdf9b.
