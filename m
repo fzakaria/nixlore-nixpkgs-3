@@ -1,17 +1,17 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Migrate some go builds from buildGoPackage to buildGoModule
-Date: Wed, 29 Apr 2020 08:13:00 +0000
-Message-ID: <86282.c621055596@nixpkgs.nixlore.dev>
-In-Reply-To: <86282@nixpkgs.nixlore.dev>
-References: <86282@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd.nix:_don=E2=80=99t_require_online?= =?utf-8?q?_for_multi-user.target?=
+Date: Wed, 29 Apr 2020 08:23:50 +0000
+Message-ID: <86273.c621060650@nixpkgs.nixlore.dev>
+In-Reply-To: <86273@nixpkgs.nixlore.dev>
+References: <86273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86282#issuecomment-621055596
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86273#issuecomment-621060650
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see #84826 for a discussion about this kind of change;)
+> I wonder how many services will get a changed behavior (undesirable) from online not being requried for multi-user.target.
 
-Please see https://github.com/NixOS/nixpkgs/pull/86282#discussion_r417057171 for previous mention in the is PR :) I think I also dropped 50% of the comments on that issue because I got excited a few hours ago.
+Some might, but then those services have to be fixed with an explicit dependency. @matthewbauer is doing the right thing here.
