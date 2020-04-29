@@ -1,29 +1,19 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-language-server: init at 2020-04-24
-Date: Wed, 29 Apr 2020 21:53:53 +0000
-Message-ID: <85930.rc417635221@nixpkgs.nixlore.dev>
-In-Reply-To: <85930.rc417633559@nixpkgs.nixlore.dev>
-References: <85930@nixpkgs.nixlore.dev> <85930.rc417633559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 2019.2.0 -> 3000.2
+Date: Wed, 29 Apr 2020 21:57:58 +0000
+Message-ID: <85561.c621487154@nixpkgs.nixlore.dev>
+In-Reply-To: <85561@nixpkgs.nixlore.dev>
+References: <85561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85930#discussion_r417635221
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/85561#issuecomment-621487154
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/dotnet-modules/python-language-server/default.nix b/pkgs/development/dotnet-modules/python-language-server/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +  dontStrip = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Microsoft Language Server for Python";
-> +    homepage = "https://github.com/microsoft/python-language-server";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ thomasjm ];
-> +    platforms = [ "x86_64-linux" ];
+In that case, I suggest:
+* [ ] this PR should be renamed 2019.2.0 -> 3000.2
+* [ ] After this is merged, create **2x new PR** with backports to [19.09] and [20.03] (see CONTIBUTING.md)
 
-There's a difference between `x86_64` and `x86_64-linux`. `x86_64` contains all `x86_64` platforms (including `x86_64-windows` and `x86_64-genode`), while `x86_64-linux` declares support for ONLY x64 Linux.
-
-`lib.platforms.x86_64-linux` does not exist.
+I'm not sure if the backports should be of 2019.2.4 or 3000.2. I don't know enough about this package to know how much breaking changes there are b/w 2019 & 3000. @Mic92, thoughts?
