@@ -1,27 +1,26 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keybase,kbfs,keybase-gui: 5.3.1 -> 5.4.2
-Date: Wed, 29 Apr 2020 15:26:55 +0000
-Message-ID: <86185.rc417404852@nixpkgs.nixlore.dev>
-In-Reply-To: <86185.rc416473434@nixpkgs.nixlore.dev>
-References: <86185@nixpkgs.nixlore.dev> <86185.rc416473434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium: 0.40.7 -> 0.42.1
+Date: Wed, 29 Apr 2020 15:40:33 +0000
+Message-ID: <86192.rc417415252@nixpkgs.nixlore.dev>
+In-Reply-To: <86192.patch.3ed9beca2b97@nixpkgs.nixlore.dev>
+References: <86192@nixpkgs.nixlore.dev> <86192.patch.3ed9beca2b97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86185#discussion_r417404852
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86192#discussion_r417415252
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-> @@ -4,16 +4,16 @@
-> [...]
->    pname = "keybase-gui";
-> -  version = "5.3.1"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-> +  version = "5.4.2"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
->  
->    src = fetchurl {
->      url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
-> -    sha256 = "00k1xg27arbqpa836c55fhkxjvjbhjgkf6jqzprjzz76zksfdcx4";
-> +    sha256 = "fac7adf20e43e1a23d757bf7ac7a9011ee7a15388ddbc1faa735959473d5331a";
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -573,6 +573,7 @@ mapAliases ({
+>    transmission_gtk = transmission-gtk; # added 2018-01-06
+>    transmission_remote_gtk = transmission-remote-gtk; # added 2018-01-06
+>    transporter = throw "transporter has been removed. It was archived upstream, so it's considered abandoned.";
+> +  trilium = throw "trilium has been removed. Please use trilium-desktop instead.";
 
-Okay base32 now :)
+```suggestion
+  trilium = throw "trilium has been removed. Please use trilium-desktop instead."; # added 2020-04-29
+```
+
+I know the attribute just above doesn't do this, but it would be nice to be relatively uniform with the rest of  the file.
