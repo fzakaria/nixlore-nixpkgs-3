@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lordcirth" <lordcirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weird graphical glitches
-Date: Wed, 29 Apr 2020 17:02:15 +0000
-Message-ID: <86212.c621340061@nixpkgs.nixlore.dev>
-In-Reply-To: <86212@nixpkgs.nixlore.dev>
-References: <86212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ipfs: 0.4.23 -> 0.5.0
+Date: Wed, 29 Apr 2020 17:04:10 +0000
+Message-ID: <86242.c621341095@nixpkgs.nixlore.dev>
+In-Reply-To: <86242@nixpkgs.nixlore.dev>
+References: <86242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/86212#issuecomment-621340061
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86242#issuecomment-621341095
+X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right, clever :-)  I didn't read it properly.  EDIT: I can't remember ever seeing this kind of package composition before.
+Ok, I think this is correct?
