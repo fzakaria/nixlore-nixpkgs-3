@@ -1,35 +1,31 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmux: install manpages
-Date: Wed, 29 Apr 2020 08:24:37 +0000
-Message-ID: <86296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tmux: install manpages
+Date: Wed, 29 Apr 2020 08:24:38 +0000
+Message-ID: <86296.patch.80e8b2853cd6@nixpkgs.nixlore.dev>
+In-Reply-To: <86296@nixpkgs.nixlore.dev>
+References: <86296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86296/commits/80e8b2853cd6178c2484f4a0b91cb4549925b143
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-On current master, `man tmux` comes empty after in a `nix-shell -p tmux`. This pull request fixes that.
-
-However, I'm a little bit unsure whether this is the correct procedure. I looked at other packages for guidance, but didn't spot a consistent pattern. The packages `feh` and `vdr` both use multiple outputs, as `tmux` did before this pull request; the manpages for `feh` are installed correctly and these for `vdr` are not.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86296
-base-commit: 2b5e2ffe0a619f7315ff00bc2e16664ece2e4dbb
+ pkgs/tools/misc/tmux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
+index c8b7dadf44dc..52fda0194b69 100644
+--- a/pkgs/tools/misc/tmux/default.nix
++++ b/pkgs/tools/misc/tmux/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   pname = "tmux";
+   version = "3.1";
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [ "out" ];
+ 
+   src = fetchFromGitHub {
+     owner = "tmux";
