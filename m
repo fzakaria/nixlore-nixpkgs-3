@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] staging: revert the binutils bump
-Date: Wed, 29 Apr 2020 18:05:04 +0000
-Message-ID: <86324.c621372817@nixpkgs.nixlore.dev>
-In-Reply-To: <86324@nixpkgs.nixlore.dev>
-References: <86324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monotone: openssl in botan is not needed, so drop to avoid old openssl
+Date: Wed, 29 Apr 2020 18:08:48 +0000
+Message-ID: <86339.merged.1588183728@nixpkgs.nixlore.dev>
+In-Reply-To: <86339@nixpkgs.nixlore.dev>
+References: <86339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86324#issuecomment-621372817
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86339
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gotta ask, what is with the upstream maintainership of binutils? I've never been closely involved, but it seems like every version bump for us is nightmare. We can't be the only distro facing this.
+Merged into release-20.03 as eaa383919466d64311b1201640122166a21ddbd0.
