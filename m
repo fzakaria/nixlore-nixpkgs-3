@@ -1,31 +1,38 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] birdtray: 1.8.0 -> 1.8.1
-Date: Wed, 29 Apr 2020 20:30:53 +0000
-Message-ID: <86352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] birdtray: 1.8.0 -> 1.8.1
+Date: Wed, 29 Apr 2020 20:30:54 +0000
+Message-ID: <86352.patch.45201a8e09bf@nixpkgs.nixlore.dev>
+In-Reply-To: <86352@nixpkgs.nixlore.dev>
+References: <86352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86352/commits/45201a8e09bfd4648533aa8eb4e038cafd6bd765
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/86352
-base-commit: c2f54edf8e6d3105b1606644165bca2240252984
+ pkgs/applications/misc/birdtray/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/birdtray/default.nix b/pkgs/applications/misc/birdtray/default.nix
+index 00707fc7ec58..5385cf67884d 100644
+--- a/pkgs/applications/misc/birdtray/default.nix
++++ b/pkgs/applications/misc/birdtray/default.nix
+@@ -11,13 +11,13 @@
+ 
+ mkDerivation rec {
+   pname = "birdtray";
+-  version = "1.8.0";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gyunaev";
+     repo = pname;
+     rev = version;
+-    sha256 = "15d0gz889vf9b2a046m93s5kdi6lw2sqjd5gaxgjkjrs20x5vr18";
++    sha256 = "15l8drdmamq1dpqpj0h9ajj2r5vcs23cx421drvhfgs6bqlzd1hl";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
