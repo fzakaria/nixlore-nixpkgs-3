@@ -1,17 +1,33 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk3:_3.24.18_=E2=86=92_3.24.20?=
-Date: Wed, 29 Apr 2020 18:23:45 +0000
-Message-ID: <86318.c621382598@nixpkgs.nixlore.dev>
-In-Reply-To: <86318@nixpkgs.nixlore.dev>
-References: <86318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] PHP maintainer team
+Date: Wed, 29 Apr 2020 18:23:58 +0000
+Message-ID: <86342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86318#issuecomment-621382598
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/86342
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+https://github.com/NixOS/nixpkgs/pull/85575
 
-"Once more unto the breach!" (Might take a while to actually start since I've done this for a few other PRs in the past few minutes.)
+But rebased on master. All approvals we need are already on the other one.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/86342
+base-commit: faa134cd435ceda7eea41fa57c3d6a1af7d62e90
